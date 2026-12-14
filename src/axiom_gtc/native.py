@@ -1,0 +1,257 @@
+"""Explicit native C ABI interface. No silent Python computational fallback.
+
+Load only a trusted locally built library. Python owns argument lifetimes;
+C++ owns and frees the returned buffer. The reference Tensor is a value object.
+"""
+import ast
+import ctypes as C
+from math import isfinite
+from pathlib import Path
+from fractions import Fraction
+from .bounds import bounded_items, budget, exact, MAX_ENTRIES
+from .core import ChainPlan, _integer, _shape
+from .tensor import Tensor
+from .padic import OPERATIONS, _arguments
+from .padic_ball import BALL_OPS, _exp, _op_args, _validate
+from .sparse import SparseTensor, _contract_arguments
+from .live import PlannerSearchLimit, LiveChainPlan, MAX_LIVE_ENTRIES, _options, _matrix_dimensions
+
+
+class NativeEngine:
+    def __init__(self, library):
+        self._lib = C.CDLL(str(Path(library).resolve(strict=True)))
+        lib = self._lib
+        lib.gtc_abi_version.argtypes = []
+        lib.gtc_abi_version.restype = C.c_uint32
+        if lib.gtc_abi_version() != 6:
+            raise RuntimeError('unsupported AXIOM-GTC native ABI')
+        dims = C.POINTER(C.c_size_t)
+        values = C.POINTER(C.c_char_p)
+        lib.gtc_contract.argtypes = [dims, C.c_size_t, values, C.c_size_t,
+                                    dims, C.c_size_t, values, C.c_size_t,
+                                    dims, dims, C.c_size_t, C.c_uint64,
+                                    C.POINTER(C.c_void_p)]
+        lib.gtc_contract.restype = C.c_int
+        lib.gtc_free.argtypes = [C.c_void_p]
+        lib.gtc_free.restype = None
+        output = C.POINTER(C.c_void_p)
+        functions = {
+            'gtc_valuation': [C.c_char_p, C.c_uint32, C.POINTER(C.c_int64)],
+            'gtc_padic_abs': [C.c_char_p, C.c_uint32, output],
+            'gtc_crt': [values, values, C.c_size_t, output],
+            'gtc_crt_recover': [values, values, C.c_size_t, C.c_char_p, C.c_char_p, output],
+            'gtc_rational_reconstruct': [C.c_char_p,C.c_char_p,C.c_char_p,C.c_char_p,output],
+            'gtc_finite_field_rank': [values,C.c_size_t,C.c_size_t,C.c_size_t,C.c_uint32,C.c_uint64,C.POINTER(C.c_size_t)],
+            'gtc_padic_ball': [C.c_char_p,C.c_uint32,C.c_int32,output],
+            'gtc_padic_ball_op': [C.c_uint32,C.c_int32,C.c_int32,C.c_char_p,C.c_int32,C.c_int32,C.c_char_p,C.c_int,output],
+            'gtc_padic_ring': [C.c_char_p,C.c_char_p,C.c_uint32,C.c_uint32,C.c_int,output],
+            'gtc_contract_sparse': [dims,C.c_size_t,dims,values,C.c_size_t,dims,C.c_size_t,dims,values,C.c_size_t,dims,dims,C.c_size_t,C.c_uint64,C.c_size_t,output],
+            'gtc_smith_form': [values,C.c_size_t,C.c_size_t,C.c_size_t,C.c_uint64,output],
+            'gtc_smith_invariants': [values,C.c_size_t,C.c_size_t,C.c_size_t,C.c_uint64,output],
+            'gtc_planar_cost_interval': [values,C.c_size_t,C.c_uint64,C.c_uint32,output],
+            'gtc_chain_plan': [dims,C.c_size_t,C.c_int,C.c_size_t,output],
+            'gtc_chain_live_plan': [dims,C.c_size_t,C.c_int,C.c_size_t,output],
+            'gtc_chain_execute': [dims,C.c_size_t,values,C.c_size_t,C.c_int,C.c_size_t,C.c_uint64,output],
+        }
+        for name, args in functions.items():
+            fn = getattr(lib, name)
+            fn.argtypes = args
+            fn.restype = C.c_int
+
+    @staticmethod
+    def _check(status):
+        if status == 1:
+            raise ValueError('native input or resource budget rejected')
+        if status == 3:
+            raise PlannerSearchLimit('native joint planner search budget exceeded')
+        if status != 0:
+            raise RuntimeError('native computation failed')
+
+    def _result(self, fn, *args):
+        out = C.c_void_p()
+        try:
+            self._check(fn(*args, C.byref(out)))
+            if not out.value:
+                raise RuntimeError('native output missing')
+            return C.string_at(out).decode('ascii').splitlines()
+        finally:
+            if out.value:
+                self._lib.gtc_free(out)
+
+    @staticmethod
+    def _prime_arg(p):
+        if not 2 <= _integer(p) <= 2**31-1:
+            raise ValueError('invalid prime range')
+        return p  # Primality is checked in C++.
+
+    @staticmethod
+    def _integer_array(items):
+        return (C.c_char_p * len(items))(*(str(_integer(x)).encode('ascii') for x in items))
+
+    def valuation(self, x, p):
+        p = self._prime_arg(p)
+        out = C.c_int64()
+        self._check(self._lib.gtc_valuation(str(exact(x)).encode('ascii'),p,C.byref(out)))
+        return out.value
+
+    def padic_abs(self, x, p):
+        return Fraction(self._result(self._lib.gtc_padic_abs,str(exact(x)).encode('ascii'),self._prime_arg(p))[0])
+
+    def padic_ring(self,a,p,precision,*,operation='reduce',b=None):
+        a,b=_arguments(a,p,precision,operation,b)
+        y=None if b is None else str(b).encode('ascii')
+        return int(self._result(self._lib.gtc_padic_ring,str(a).encode('ascii'),y,p,precision,OPERATIONS.index(operation))[0])
+
+    def padic_ball(self,x,p,precision):
+        p=self._prime_arg(p)
+        lines=self._result(self._lib.gtc_padic_ball,str(exact(x)).encode('ascii'),p,_exp(precision))
+        return _validate((p,*map(int,lines)))
+
+    def padic_ball_op(self,a,operation,b=None):
+        a,b=_op_args(a,operation,b)
+        p,v,n,u=a
+        w,m,t=(0,0,None) if b is None else (b[1],b[2],str(b[3]).encode('ascii'))
+        lines=self._result(self._lib.gtc_padic_ball_op,p,v,n,str(u).encode('ascii'),w,m,t,BALL_OPS.index(operation))
+        return _validate((p,*map(int,lines)))
+
+    def _crt_args(self, residues, moduli):
+        a, m = bounded_items(residues,128), bounded_items(moduli,128)
+        if not a or len(a)!=len(m):
+            raise ValueError('require equal nonempty sequences')
+        return self._integer_array(a),self._integer_array(m),len(a)
+
+    def crt(self, residues, moduli):
+        return tuple(map(int,self._result(self._lib.gtc_crt,*self._crt_args(residues,moduli))))
+
+    def crt_recover(self, residues, moduli, lower, upper):
+        lo, hi = str(_integer(lower)).encode('ascii'),str(_integer(upper)).encode('ascii')
+        return int(self._result(self._lib.gtc_crt_recover,*self._crt_args(residues,moduli),lo,hi)[0])
+
+    def rational_reconstruct(self, residue, modulus, numerator_bound, denominator_bound):
+        args = tuple(str(_integer(x)).encode('ascii') for x in (residue,modulus,numerator_bound,denominator_bound))
+        return Fraction(self._result(self._lib.gtc_rational_reconstruct,*args)[0])
+
+    def finite_field_rank(self, matrix, p, *, max_operations=1_000_000):
+        m,n = _shape(matrix)
+        values = self._integer_array([x for row in matrix for x in row])
+        out = C.c_size_t()
+        self._check(self._lib.gtc_finite_field_rank(values,m*n,m,n,self._prime_arg(p),budget(max_operations),C.byref(out)))
+        return out.value
+
+    def smith_invariants(self, matrix, *, max_minor_work=100_000):
+        m,n = _shape(matrix)
+        values = self._integer_array([x for row in matrix for x in row])
+        return tuple(map(int,self._result(self._lib.gtc_smith_invariants,values,m*n,m,n,budget(max_minor_work))))
+
+    def smith_form(self, matrix, *, max_operations=1_000_000):
+        """Return immutable (D, U, V) with D=U*A*V and unimodular U,V."""
+        m,n = _shape(matrix)
+        if max(m,n)>32:
+            raise ValueError('Smith dimension budget exceeded')
+        values = self._integer_array([x for row in matrix for x in row])
+        result = tuple(map(int,self._result(self._lib.gtc_smith_form,values,m*n,m,n,budget(max_operations))))
+        if len(result)!=m*n+m*m+n*n:
+            raise RuntimeError('invalid native Smith certificate size')
+        def rows(start,r,c):
+            return tuple(result[start+i*c:start+(i+1)*c] for i in range(r))
+        return rows(0,m,n),rows(m*n,m,m),rows(m*n+m*m,n,n)
+
+    def planar_cost_interval(self, points, d=2, *, precision=40):
+        if not 1<=_integer(d)<2**64 or not 1<=_integer(precision)<=128:
+            raise ValueError('invalid dimension or precision')
+        pts = bounded_items(points,4096)
+        if not pts:
+            raise ValueError('require at least one site')
+        coords=[]
+        for x,y in pts:
+            for v in (x,y):
+                if type(v) not in (int,float,Fraction) or (type(v) is float and not isfinite(v)):
+                    raise ValueError('require finite real coordinates')
+                coords.append(str(exact(Fraction(v))).encode('ascii'))
+        rows=self._result(self._lib.gtc_planar_cost_interval,(C.c_char_p*len(coords))(*coords),len(pts),d,precision)
+        def parse_hex(s):
+            a,b=s.split('/')
+            return Fraction(int(a,16),int(b,16))
+        return tuple(map(parse_hex,rows))
+
+    def planar_shared_bit_cost(self,points,d=2):
+        lo,hi=self.planar_cost_interval(points,d)
+        if hi and (not lo or hi-lo>lo/Fraction(10**9)):
+            raise ArithmeticError('float cost not certified to relative tolerance; use interval API')
+        result=float((lo+hi)/2)
+        if not isfinite(result) or (result==0 and lo>0):
+            raise OverflowError('geometric cost not representable')
+        return result
+
+    def chain_plan(self, dimensions, *, max_intermediate_entries=None):
+        d = tuple(bounded_items(dimensions,129))
+        if not 2<=len(d)<=129 or any(not 0<_integer(x)<=MAX_ENTRIES for x in d):
+            raise ValueError('invalid chain dimensions')
+        constrained = max_intermediate_entries is not None
+        cap = budget(max_intermediate_entries,MAX_ENTRIES) if constrained else 0
+        cost,tree = self._result(self._lib.gtc_chain_plan,(C.c_size_t*len(d))(*d),len(d),int(constrained),cap)
+        return ChainPlan(d,int(cost),ast.literal_eval(tree))
+
+    @staticmethod
+    def _live_result(d, rows):
+        return LiveChainPlan(d,int(rows[0]),int(rows[1]),ast.literal_eval(rows[2]))
+
+    def live_chain_plan(self, dimensions, *, objective='joint', max_live_entries=MAX_LIVE_ENTRIES):
+        d,mode,cap,_ = _options(dimensions,objective,max_live_entries)
+        rows=self._result(self._lib.gtc_chain_live_plan,(C.c_size_t*len(d))(*d),len(d),mode,cap)
+        return self._live_result(d,rows)
+
+    def execute_live_chain(self, matrices, *, objective='joint', max_live_entries=MAX_LIVE_ENTRIES,
+                           max_multiplications=1_000_000):
+        d,mode,cap,count = _options(_matrix_dimensions(matrices),objective,max_live_entries)
+        work=budget(max_multiplications)
+        values=(C.c_char_p*count)(*(str(x).encode('ascii') for m in matrices for row in m for x in row))
+        rows=self._result(self._lib.gtc_chain_execute,(C.c_size_t*len(d))(*d),len(d),values,count,mode,cap,work)
+        plan=self._live_result(d,rows)
+        values=tuple(map(Fraction,rows[3:]))
+        if len(values)!=d[0]*d[-1]:
+            raise RuntimeError('invalid native chain result size')
+        return [list(values[i*d[-1]:(i+1)*d[-1]]) for i in range(d[0])],plan
+
+    def execute_chain(self, matrices, *, max_multiplications=1_000_000):
+        result,plan=self.execute_live_chain(matrices,objective='work',max_multiplications=max_multiplications)
+        return result,ChainPlan(plan.dimensions,plan.multiplications,plan.tree)
+
+    def contract(self, a, b, axes_a, axes_b, *, max_multiplications=1_000_000):
+        if type(a) is not Tensor or type(b) is not Tensor:
+            raise TypeError('Tensor operands required')
+        aa = tuple(bounded_items(axes_a, len(a.shape)))
+        ab = tuple(bounded_items(axes_b, len(b.shape)))
+        for axes, shape in ((aa,a.shape),(ab,b.shape)):
+            if any(type(i) is not int or not 0 <= i < len(shape) for i in axes) or len(set(axes)) != len(axes):
+                raise ValueError('invalid contraction axes')
+        if tuple(a.shape[i] for i in aa) != tuple(b.shape[i] for i in ab):
+            raise ValueError('incompatible contraction axes')
+        work = budget(max_multiplications)
+        def dims(seq):
+            return (C.c_size_t * len(seq))(*seq)
+        def values(t):
+            return (C.c_char_p * len(t.data))(*(str(x).encode('ascii') for x in t.data))
+        rows = self._result(self._lib.gtc_contract,dims(a.shape),len(a.shape),values(a),len(a.data),
+                            dims(b.shape),len(b.shape),values(b),len(b.data),dims(aa),dims(ab),len(aa),work)
+        shape = tuple(n for i,n in enumerate(a.shape) if i not in aa) + tuple(n for i,n in enumerate(b.shape) if i not in ab)
+        return Tensor(shape,(Fraction(s) for s in rows))
+
+    def contract_sparse(self,a,b,axes_a,axes_b,*,max_multiplications=1_000_000,max_output_entries=MAX_ENTRIES):
+        aa,ba,_,_,shape,work,cap=_contract_arguments(a,b,axes_a,axes_b,max_multiplications,max_output_entries)
+        def dims(seq): return (C.c_size_t*len(seq))(*seq)
+        def args(t):
+            ix=tuple(i for key,_ in t.entries for i in key)
+            val=(C.c_char_p*len(t.entries))(*(str(x).encode('ascii') for _,x in t.entries))
+            return dims(t.shape),len(t.shape),dims(ix),val,len(t.entries)
+        rows=self._result(self._lib.gtc_contract_sparse,*args(a),*args(b),dims(aa),dims(ba),len(aa),work,cap)
+        if len(rows)%2 or len(rows)//2>cap: raise RuntimeError('invalid sparse native result')
+        return SparseTensor(shape,((tuple(map(int,rows[i].split(','))) if rows[i] else (),Fraction(rows[i+1])) for i in range(0,len(rows),2)))
+
+    def matmul(self,a,b,*,max_multiplications=1_000_000):
+        from .core import _shape
+        am,ak=_shape(a); bk,bn=_shape(b)
+        t=self.contract(Tensor((am,ak),(v for row in a for v in row)),
+                        Tensor((bk,bn),(v for row in b for v in row)),[1],[0],
+                        max_multiplications=max_multiplications)
+        return [list(t.data[i*bn:(i+1)*bn]) for i in range(am)]

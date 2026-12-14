@@ -1,0 +1,23 @@
+"""Experimental exact reference kernels, not a general tensor spectrum evaluator."""
+from .core import matmul, chain_plan, execute_chain, valuation, padic_abs, crt, crt_recover, planar_shared_bit_cost, planar_cost_interval
+from .tensor import Tensor, contract
+
+__all__ = ['matmul','chain_plan','execute_chain','valuation','padic_abs','crt','crt_recover','planar_shared_bit_cost','planar_cost_interval','Tensor','contract']
+from .modular import finite_field_rank, smith_invariants, rational_reconstruct
+__all__ += ['finite_field_rank','smith_invariants','rational_reconstruct']
+from .native import NativeEngine
+__all__ += ['NativeEngine']
+from .isolated import IsolatedNativeEngine, NativeWorkerError
+__all__ += ['IsolatedNativeEngine','NativeWorkerError']
+
+from .live import PlannerSearchLimit, LiveChainPlan, live_chain_plan, execute_live_chain
+__all__ += ['PlannerSearchLimit','LiveChainPlan','live_chain_plan','execute_live_chain']
+
+from .padic import padic_ring
+__all__ += ['padic_ring']
+
+from .sparse import SparseTensor, contract_sparse
+__all__ += ['SparseTensor','contract_sparse']
+
+from .padic_ball import padic_ball, padic_ball_op
+__all__ += ['padic_ball','padic_ball_op']

@@ -1,0 +1,133 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp.YOhPBlbGaW/release
+[ 25%] Building CXX object CMakeFiles/axiom_gtc_native.dir/src/gtc.cpp.o
+[ 50%] Linking CXX shared library libaxiom_gtc_native.so
+[ 50%] Built target axiom_gtc_native
+[ 75%] Building CXX object CMakeFiles/native_test.dir/tests/native_test.cpp.o
+[100%] Linking CXX executable native_test
+[100%] Built target native_test
+Internal ctest changing into directory: /tmp/tmp.YOhPBlbGaW/release
+Test project /tmp/tmp.YOhPBlbGaW/release
+    Start 1: native_contract
+1/1 Test #1: native_contract ..................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec
+test_bad_crt (test_core.CoreTests.test_bad_crt) ... ok
+test_bad_valuation (test_core.CoreTests.test_bad_valuation) ... ok
+test_chain_example (test_core.CoreTests.test_chain_example) ... ok
+test_chain_execution (test_core.CoreTests.test_chain_execution) ... ok
+test_chain_exhaustive (test_core.CoreTests.test_chain_exhaustive) ... ok
+test_crt (test_core.CoreTests.test_crt) ... ok
+test_crt_exhaustive (test_core.CoreTests.test_crt_exhaustive) ... ok
+test_fraction (test_core.CoreTests.test_fraction) ... ok
+test_hull_invariance (test_core.CoreTests.test_hull_invariance) ... ok
+test_invalid_chain (test_core.CoreTests.test_invalid_chain) ... ok
+test_invalid_geometry (test_core.CoreTests.test_invalid_geometry) ... ok
+test_product_formula (test_core.CoreTests.test_product_formula) ... ok
+test_single_matrix (test_core.CoreTests.test_single_matrix) ... ok
+test_triangle (test_core.CoreTests.test_triangle) ... ok
+test_valuation (test_core.CoreTests.test_valuation) ... ok
+test_certified_interval (test_hardened.HardenedTests.test_certified_interval) ... ok
+test_constrained_exhaustive (test_hardened.HardenedTests.test_constrained_exhaustive) ... ok
+test_exact_budget (test_hardened.HardenedTests.test_exact_budget) ... ok
+test_geometry_tiny (test_hardened.HardenedTests.test_geometry_tiny) ... ok
+test_modular_bad (test_hardened.HardenedTests.test_modular_bad) ... ok
+test_modular_rank (test_hardened.HardenedTests.test_modular_rank) ... ok
+test_plan_constraint (test_hardened.HardenedTests.test_plan_constraint) ... ok
+test_range_crt (test_hardened.HardenedTests.test_range_crt) ... ok
+test_scalar_outer_fraction (test_hardened.HardenedTests.test_scalar_outer_fraction) ... ok
+test_smith (test_hardened.HardenedTests.test_smith) ... ok
+test_smith_unimodular (test_hardened.HardenedTests.test_smith_unimodular) ... ok
+test_tensor_bad (test_hardened.HardenedTests.test_tensor_bad) ... ok
+test_tensor_matrix (test_hardened.HardenedTests.test_tensor_matrix) ... ok
+test_tensor_multiple_axes (test_hardened.HardenedTests.test_tensor_multiple_axes) ... ok
+test_actual_process_limits (test_isolated_all.AllIsolatedTests.test_actual_process_limits) ... ok
+test_all_operation_families (test_isolated_all.AllIsolatedTests.test_all_operation_families) ... ok
+test_rejection_and_failure_types (test_isolated_all.AllIsolatedTests.test_rejection_and_failure_types) ... ok
+test_large_intermediate_and_single_leaf (test_joint.JointTests.test_large_intermediate_and_single_leaf) ... ok
+test_old_tie_and_real_tradeoff (test_joint.JointTests.test_old_tie_and_real_tradeoff) ... ok
+test_reference_all_distinct_caps (test_joint.JointTests.test_reference_all_distinct_caps) ... ok
+test_search_budget_not_approximate (test_joint.JointTests.test_search_budget_not_approximate) ... ok
+test_all_distinct_caps_and_schedules (test_joint.NativeJointTests.test_all_distinct_caps_and_schedules) ... ok
+test_isolated_default_joint (test_joint.NativeJointTests.test_isolated_default_joint) ... ok
+test_random_larger_and_exact_execution (test_joint.NativeJointTests.test_random_larger_and_exact_execution) ... ok
+test_exhaustive_schedule_optima (test_live.LiveTests.test_exhaustive_schedule_optima) ... ok
+test_right_first_schedule (test_live.LiveTests.test_right_first_schedule) ... ok
+test_tradeoff_and_limits (test_live.LiveTests.test_tradeoff_and_limits) ... ok
+test_native_chain_exact_and_single_call (test_live.NativeLiveTests.test_native_chain_exact_and_single_call) ... ok
+test_native_live_plan_and_caps (test_live.NativeLiveTests.test_native_live_plan_and_caps) ... ok
+test_differential_contraction (test_native.NativeTests.test_differential_contraction) ... ok
+test_isolated_native_contract (test_native.NativeTests.test_isolated_native_contract) ... ok
+test_isolated_worker_limits (test_native.NativeTests.test_isolated_worker_limits) ... ok
+test_matrix (test_native.NativeTests.test_matrix) ... ok
+test_native_chain_execution (test_native.NativeTests.test_native_chain_execution) ... ok
+test_native_chain_plans (test_native.NativeTests.test_native_chain_plans) ... ok
+test_native_concurrency (test_native.NativeTests.test_native_concurrency) ... ok
+test_native_crt (test_native.NativeTests.test_native_crt) ... ok
+test_native_geometry (test_native.NativeTests.test_native_geometry) ... ok
+test_native_padic (test_native.NativeTests.test_native_padic) ... ok
+test_native_rank (test_native.NativeTests.test_native_rank) ... ok
+test_native_smith (test_native.NativeTests.test_native_smith) ... ok
+test_negative_controls (test_native.NativeTests.test_negative_controls) ... ok
+test_no_fallback (test_native.NativeTests.test_no_fallback) ... ok
+test_boundary (test_padic_ring.PadicNativeTests.test_boundary) ... ok
+test_exhaustive (test_padic_ring.PadicNativeTests.test_exhaustive) ... ok
+test_worker (test_padic_ring.PadicNativeTests.test_worker) ... ok
+test_boundary (test_padic_ring.PadicReferenceTests.test_boundary) ... ok
+test_exhaustive (test_padic_ring.PadicReferenceTests.test_exhaustive) ... ok
+test_exhaustive_native (test_reconstruct.NativeRationalReconstructionTests.test_exhaustive_native) ... ok
+test_native_large_and_worker (test_reconstruct.NativeRationalReconstructionTests.test_native_large_and_worker) ... ok
+test_bounds_and_large_exact (test_reconstruct.RationalReconstructionTests.test_bounds_and_large_exact) ... ok
+test_exhaustive_reference (test_reconstruct.RationalReconstructionTests.test_exhaustive_reference) ... ok
+test_exhaustive_small (test_smith_form.SmithFormTests.test_exhaustive_small) ... ok
+test_larger_and_rank_deficient (test_smith_form.SmithFormTests.test_larger_and_rank_deficient) ... ok
+test_random_rectangular (test_smith_form.SmithFormTests.test_random_rectangular) ... ok
+test_rejections (test_smith_form.SmithFormTests.test_rejections) ... ok
+test_worker (test_smith_form.SmithFormTests.test_worker) ... ok
+test_dense_oracle (test_sparse.SparseNativeTests.test_dense_oracle) ... ok
+test_edges (test_sparse.SparseNativeTests.test_edges) ... ok
+test_worker (test_sparse.SparseNativeTests.test_worker) ... ok
+test_constructor (test_sparse.SparseReferenceTests.test_constructor) ... ok
+test_dense_oracle (test_sparse.SparseReferenceTests.test_dense_oracle) ... ok
+test_edges (test_sparse.SparseReferenceTests.test_edges) ... ok
+
+----------------------------------------------------------------------
+Ran 78 tests in 9.327s
+
+OK
+matrix-chain scalar multiplications: 131072; tree: (0, (1, 2))
+3-4-5 triangle shared-bit cost: 6.0
+72: 2-adic magnitude 1/8, 3-adic magnitude 1/9
+CRT result: 97406784; modulus: 1041537223
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp.YOhPBlbGaW/sanitized
+[ 25%] Building CXX object CMakeFiles/axiom_gtc_native.dir/src/gtc.cpp.o
+[ 50%] Linking CXX shared library libaxiom_gtc_native.so
+[ 50%] Built target axiom_gtc_native
+[ 75%] Building CXX object CMakeFiles/native_test.dir/tests/native_test.cpp.o
+[100%] Linking CXX executable native_test
+[100%] Built target native_test
+Internal ctest changing into directory: /tmp/tmp.YOhPBlbGaW/sanitized
+Test project /tmp/tmp.YOhPBlbGaW/sanitized
+    Start 1: native_contract
+1/1 Test #1: native_contract ..................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.02 sec

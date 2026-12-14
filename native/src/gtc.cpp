@@ -1,0 +1,722 @@
+#include "gtc.h"
+#include <gmpxx.h>
+#include <algorithm>
+#include <cstdlib>
+#include <limits>
+#include <map>
+#include <functional>
+#include <cstring>
+#include <stdexcept>
+#include <string>
+#include <vector>
+namespace {
+constexpr size_t entries=100000, rank_limit=16, bits=4096, token_limit=2500;
+constexpr uint64_t work_limit=10000000;
+using Shape=std::vector<size_t>;
+using Rational=mpq_class;
+void require(bool ok) { if (!ok) throw std::invalid_argument("invalid input or budget"); }
+Shape copy_shape(const size_t* p, size_t n) {
+    require(n<=rank_limit && (n==0 || p));
+    return n ? Shape(p,p+n) : Shape{};
+}
+size_t size_of(const Shape& s) {
+    require(s.size()<=rank_limit);
+    size_t n=1;
+    for (auto d:s) { require(d>0 && d<=entries && n<=entries/d); n*=d; }
+    return n;
+}
+void bound(const Rational& x) {
+    require(mpz_sizeinbase(x.get_num_mpz_t(),2)<=bits && mpz_sizeinbase(x.get_den_mpz_t(),2)<=bits);
+}
+bool decimal(const std::string& s, bool negative) {
+    size_t i=negative && !s.empty() && s[0]=='-' ? 1:0;
+    if (i==s.size()) return false;
+    for (;i<s.size();++i) if(s[i]<'0'||s[i]>'9') return false;
+    return true;
+}
+Rational parse(const char* p) {
+    require(p!=nullptr);
+    const size_t n=strnlen(p,token_limit+1);
+    require(n>0 && n<=token_limit);
+    std::string s(p,n); auto sep=s.find('/');
+    auto ns=s.substr(0,sep); auto ds=sep==std::string::npos ? std::string("1"):s.substr(sep+1);
+    require(decimal(ns,true)&&decimal(ds,false));
+    mpz_class a(ns,10),b(ds,10);
+    require(b>0 && mpz_sizeinbase(a.get_mpz_t(),2)<=bits && mpz_sizeinbase(b.get_mpz_t(),2)<=bits);
+    Rational q(a,b); q.canonicalize(); bound(q); return q;
+}
+mpz_class parse_integer(const char* p) {
+    require(p && strnlen(p,token_limit+1)<=token_limit);
+    std::string s(p); require(decimal(s,true));
+    mpz_class z(s,10); require(mpz_sizeinbase(z.get_mpz_t(),2)<=bits); return z;
+}
+void publish(const std::string& value,char** out) {
+    auto* p=static_cast<char*>(std::malloc(value.size()+1));
+    if(!p) throw std::bad_alloc();
+    std::memcpy(p,value.c_str(),value.size()+1); *out=p;
+}
+struct PlannerBudgetExceeded {};
+template<class F> int guard(F f) {
+    try { f(); return 0; } catch(const std::invalid_argument&) {return 1;} catch(const PlannerBudgetExceeded&) {return 3;} catch(...) {return 2;}
+}
+template<class F> int string_result(char** out,F f) {
+    if(!out) return 1;
+    *out=nullptr; return guard([&]{publish(f(),out);});
+}
+void prime(uint32_t p) {
+    require(p>=2 && p<=2147483647U);
+    if(p==2) return;
+    require(p%2!=0);
+    for(uint32_t i=3;i<=p/i;i+=2) require(p%i!=0);
+}
+int64_t valuation_of(const Rational& q,uint32_t p) {
+    require(q!=0);
+    mpz_class factor(p),rest;
+    const auto a=mpz_remove(rest.get_mpz_t(),q.get_num_mpz_t(),factor.get_mpz_t());
+    const auto b=mpz_remove(rest.get_mpz_t(),q.get_den_mpz_t(),factor.get_mpz_t());
+    return static_cast<int64_t>(a)-static_cast<int64_t>(b);
+}
+std::pair<mpz_class,mpz_class> crt_values(const char*const* av,const char*const* pv,size_t n) {
+    require(n>0&&n<=128&&av&&pv);
+    mpz_class x=0,m=1;
+    for(size_t i=0;i<n;++i) {
+        auto a=parse_integer(av[i]),p=parse_integer(pv[i]); mpz_class inv,t;
+        require(p>1&&mpz_invert(inv.get_mpz_t(),m.get_mpz_t(),p.get_mpz_t())!=0);
+        t=(a-x)*inv; mpz_mod(t.get_mpz_t(),t.get_mpz_t(),p.get_mpz_t());
+        x+=m*t; m*=p; require(mpz_sizeinbase(m.get_mpz_t(),2)<=bits);
+    }
+    return {x,m};
+}
+uint64_t mod_power(uint64_t a,uint32_t n,uint32_t p) {
+    uint64_t r=1;
+    for(;n;n>>=1,a=a*a%p) if(n&1U) r=r*a%p;
+    return r;
+}
+Shape free_axes(const Shape& s,const Shape& ax) {
+    Shape f; std::vector<bool> used(s.size());
+    for (auto a:ax) { require(a<s.size()&&!used[a]); used[a]=true; }
+    for(size_t i=0;i<s.size();++i) if(!used[i]) f.push_back(i);
+    return f;
+}
+Shape decode(size_t n,const Shape& s) {
+    Shape r(s.size()); for(size_t i=s.size();i>0;--i) {r[i-1]=n%s[i-1];n/=s[i-1];} return r;
+}
+size_t offset(const Shape& ix,const Shape& s) {
+    size_t n=0; for(size_t i=0;i<s.size();++i) n=n*s[i]+ix[i]; return n;
+}
+}
+extern "C" uint32_t gtc_abi_version(void) {return 6;}
+extern "C" void gtc_free(char* p) {std::free(p);}
+extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
+ const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
+ size_t k,uint64_t work,char** out) {
+    if(!out) return 1;
+    *out=nullptr;
+    try {
+        auto a=copy_shape(as,ar),b=copy_shape(bs,br),ax=copy_shape(aa,k),bx=copy_shape(ba,k);
+        require(an==size_of(a)&&bn==size_of(b)&&av&&bv&&work<=work_limit);
+        auto af=free_axes(a,ax),bf=free_axes(b,bx); Shape shared,os;
+        for(size_t i=0;i<k;++i) {require(a[ax[i]]==b[bx[i]]);shared.push_back(a[ax[i]]);}
+        for(auto i:af) os.push_back(a[i]);
+        for(auto i:bf) os.push_back(b[i]);
+        auto on=size_of(os),sn=size_of(shared); require(on<=work/sn);
+        std::vector<Rational> A,B; A.reserve(an);B.reserve(bn);
+        for(size_t i=0;i<an;++i) A.push_back(parse(av[i]));
+        for(size_t i=0;i<bn;++i) B.push_back(parse(bv[i]));
+        std::string result;
+        for(size_t i=0;i<on;++i) {
+            auto oi=decode(i,os); Shape ai(ar),bi(br);
+            for(size_t j=0;j<af.size();++j) ai[af[j]]=oi[j];
+            for(size_t j=0;j<bf.size();++j) bi[bf[j]]=oi[af.size()+j];
+            Rational sum=0;
+            for(size_t j=0;j<sn;++j) {
+                auto si=decode(j,shared);
+                for(size_t l=0;l<k;++l) {ai[ax[l]]=si[l];bi[bx[l]]=si[l];}
+                Rational term=A[offset(ai,a)]*B[offset(bi,b)]; bound(term);sum+=term;bound(sum);
+            }
+            result+=sum.get_str();result+='\n';
+        }
+        publish(result,out);return 0;
+    } catch(const std::invalid_argument&) {return 1;} catch(const PlannerBudgetExceeded&) {return 3;} catch(...) {return 2;}
+}
+
+extern "C" int gtc_valuation(const char* x,uint32_t p,int64_t* out) {
+    if(!out) return 1;
+    return guard([&]{prime(p); auto v=valuation_of(parse(x),p); *out=v;});
+}
+extern "C" int gtc_padic_abs(const char* x,uint32_t p,char** out) {
+    return string_result(out,[&]{
+        prime(p); auto q=parse(x); if(q==0) return std::string("0\n");
+        auto v=valuation_of(q,p); mpz_class power;
+        mpz_ui_pow_ui(power.get_mpz_t(),p,static_cast<unsigned long>(v<0?-v:v));
+        Rational norm=v>0?Rational(1,power):Rational(power); bound(norm);
+        return norm.get_str()+"\n";
+    });
+}
+extern "C" int gtc_crt(const char*const* av,const char*const* pv,size_t n,char** out) {
+    return string_result(out,[&]{auto [x,m]=crt_values(av,pv,n); return x.get_str()+"\n"+m.get_str()+"\n";});
+}
+extern "C" int gtc_crt_recover(const char*const* av,const char*const* pv,size_t n,
+ const char* lower,const char* upper,char** out) {
+    return string_result(out,[&]{
+        auto lo=parse_integer(lower),hi=parse_integer(upper);require(lo<=hi);
+        auto [x,m]=crt_values(av,pv,n); mpz_class first=x-lo;
+        mpz_mod(first.get_mpz_t(),first.get_mpz_t(),m.get_mpz_t()); first+=lo;
+        require(first<=hi && first+m>hi); return first.get_str()+"\n";
+    });
+}
+extern "C" int gtc_rational_reconstruct(const char* residue,const char* modulus,
+ const char* numerator_bound,const char* denominator_bound,char** out){
+    return string_result(out,[&]{
+        mpz_class x=parse_integer(residue),m=parse_integer(modulus),A=parse_integer(numerator_bound),B=parse_integer(denominator_bound);
+        require(m>1&&A>=0&&B>=1&&B<m&&2*A*B<m);
+        mpz_mod(x.get_mpz_t(),x.get_mpz_t(),m.get_mpz_t());
+        mpz_class r0=m,r1=x,t0=0,t1=1;
+        while(r1>A){
+            mpz_class q=r0/r1,r=r0%r1,t=t0-q*t1;
+            r0=r1;r1=r;t0=t1;t1=t;
+        }
+        if(t1<0){t1=-t1;r1=-r1;}
+        mpz_class g1,g2;
+        mpz_gcd(g1.get_mpz_t(),r1.get_mpz_t(),t1.get_mpz_t());
+        mpz_gcd(g2.get_mpz_t(),t1.get_mpz_t(),m.get_mpz_t());
+        require(t1>=1&&t1<=B&&abs(r1)<=A&&g1==1&&g2==1&&(r1-x*t1)%m==0);
+        Rational result(r1,t1);result.canonicalize();bound(result);
+        return result.get_str()+"\n";
+    });
+}
+extern "C" int gtc_finite_field_rank(const char*const* values,size_t count,size_t m,size_t n,
+ uint32_t p,uint64_t work,size_t* out) {
+    if(!out) return 1;
+    return guard([&]{
+        prime(p); require(values&&count==size_of({m,n})&&work<=work_limit);
+        require(2*static_cast<uint64_t>(std::min(m,n))*count<=work);
+        std::vector<uint64_t> a; a.reserve(count);
+        for(size_t i=0;i<count;++i) {auto z=parse_integer(values[i]);a.push_back(mpz_fdiv_ui(z.get_mpz_t(),p));}
+        size_t r=0;
+        for(size_t j=0;j<n && r<m;++j) {
+            size_t k=r; while(k<m && a[k*n+j]==0) ++k;
+            if(k==m) continue;
+            for(size_t c=0;c<n;++c) std::swap(a[r*n+c],a[k*n+c]);
+            auto inv=mod_power(a[r*n+j],p-2,p);
+            for(size_t c=j;c<n;++c) a[r*n+c]=a[r*n+c]*inv%p;
+            for(size_t i=r+1;i<m;++i) {
+                auto coeff=a[i*n+j]; if(!coeff) continue;
+                for(size_t c=j;c<n;++c) a[i*n+c]=(a[i*n+c]+p-coeff*a[r*n+c]%p)%p;
+            }
+            ++r;
+        }
+        *out=r;
+    });
+}
+extern "C" int gtc_chain_plan(const size_t* dims,size_t count,int constrained,size_t cap,char** out) {
+    return string_result(out,[&]{
+        require(dims&&count>=2&&count<=129&&(constrained==0||constrained==1));
+        require(!constrained||cap<=entries);
+        for(size_t i=0;i<count;++i) require(dims[i]>0&&dims[i]<=entries);
+        const size_t n=count-1;
+        const auto inf=std::numeric_limits<uint64_t>::max();
+        std::vector<uint64_t> cost(n*n,inf); std::vector<size_t> split(n*n,0);
+        auto fits=[&](size_t i,size_t j){return !constrained||static_cast<uint64_t>(dims[i])*dims[j+1]<=cap;};
+        for(size_t i=0;i<n;++i) {require(fits(i,i));cost[i*n+i]=0;}
+        for(size_t len=2;len<=n;++len) for(size_t i=0;i+len<=n;++i) {
+            const size_t j=i+len-1; if(!fits(i,j)) continue;
+            for(size_t k=i;k<j;++k) {
+                auto a=cost[i*n+k],b=cost[(k+1)*n+j];if(a==inf||b==inf)continue;
+                // Max 127 products of three dimensions <= 100000: fits uint64_t.
+                auto c=a+b+static_cast<uint64_t>(dims[i])*dims[k+1]*dims[j+1];
+                if(c<cost[i*n+j]) {cost[i*n+j]=c;split[i*n+j]=k;}
+            }
+        }
+        require(cost[n-1]!=inf);
+        std::function<std::string(size_t,size_t)> tree=[&](size_t i,size_t j){
+            if(i==j) return std::to_string(i);
+            auto k=split[i*n+j];return "("+tree(i,k)+","+tree(k+1,j)+")";
+        };
+        return std::to_string(cost[n-1])+"\n"+tree(0,n-1)+"\n";
+    });
+}
+
+namespace {
+using Z=mpz_class;
+using Point=std::pair<Rational,Rational>;
+uint64_t choose(size_t n,size_t k) {
+    uint64_t c=1;for(size_t i=1;i<=k;++i)c=c*(n-i+1)/i;return c;
+}
+std::vector<Shape> subsets(size_t n,size_t k) {
+    std::vector<Shape> out;Shape ix;
+    std::function<void(size_t)> add=[&](size_t start){
+        if(ix.size()==k){out.push_back(ix);return;}
+        for(size_t i=start;i+(k-ix.size())<=n;++i){ix.push_back(i);add(i+1);ix.pop_back();}
+    };add(0);return out;
+}
+Z determinant(std::vector<Z> a,size_t n) {
+    Z prev=1;int sign=1;
+    for(size_t j=0;j+1<n;++j) {
+        size_t k=j;while(k<n&&a[k*n+j]==0)++k;if(k==n)return 0;
+        if(k!=j){for(size_t c=0;c<n;++c)std::swap(a[k*n+c],a[j*n+c]);sign=-sign;}
+        Z pivot=a[j*n+j];
+        for(size_t i=j+1;i<n;++i){
+            for(size_t c=j+1;c<n;++c){
+                Z num=a[i*n+c]*pivot-a[i*n+j]*a[j*n+c];
+                if(!mpz_divisible_p(num.get_mpz_t(),prev.get_mpz_t()))throw std::logic_error("nonexact Bareiss division");
+                mpz_divexact(a[i*n+c].get_mpz_t(),num.get_mpz_t(),prev.get_mpz_t());
+                require(mpz_sizeinbase(a[i*n+c].get_mpz_t(),2)<=bits);
+            }a[i*n+j]=0;
+        }prev=pivot;
+    }
+    return sign*a.back();
+}
+Rational cross(const Point& o,const Point& a,const Point& b) {
+    return (a.first-o.first)*(b.second-o.second)-(a.second-o.second)*(b.first-o.first);
+}
+std::vector<Point> hull(std::vector<Point> pts) {
+    std::sort(pts.begin(),pts.end());pts.erase(std::unique(pts.begin(),pts.end()),pts.end());
+    if(pts.size()==1)return pts;
+    auto half=[](const std::vector<Point>& points){
+        std::vector<Point> h;
+        for(const auto& p:points){while(h.size()>=2&&cross(h[h.size()-2],h.back(),p)<=0)h.pop_back();h.push_back(p);}
+        h.pop_back();return h;
+    };
+    auto lo=half(pts);std::reverse(pts.begin(),pts.end());auto hi=half(pts);
+    lo.insert(lo.end(),hi.begin(),hi.end());return lo;
+}
+std::pair<Rational,Rational> log_interval(const Rational& x,uint32_t terms) {
+    Rational t=(x-1)/(x+1),t2=t*t,power=t,total=0;
+    for(uint32_t k=0;k<terms;++k){total+=power/(2*k+1);power*=t2;}
+    Rational upper=2*(total+power/((2*terms+1)*(1-t2)));
+    return {2*total,upper};
+}
+std::string hex_q(const Rational& q){return q.get_num().get_str(16)+"/"+q.get_den().get_str(16);}
+}
+extern "C" int gtc_smith_invariants(const char*const* values,size_t count,size_t m,size_t n,uint64_t work,char** out) {
+    return string_result(out,[&]{
+        require(values&&m>0&&n>0&&m<=8&&n<=8&&count==m*n&&work<=work_limit);
+        uint64_t estimate=0;size_t l=std::min(m,n);
+        for(size_t k=1;k<=l;++k)estimate+=choose(m,k)*choose(n,k)*k*k*k;
+        require(estimate<=work);
+        std::vector<Z> a;for(size_t i=0;i<count;++i)a.push_back(parse_integer(values[i]));
+        Z last=1;std::string result;
+        for(size_t k=1;k<=l;++k){
+            Z g=0;auto rows=subsets(m,k),cols=subsets(n,k);
+            for(const auto& rr:rows){
+                for(const auto& cc:cols){
+                    std::vector<Z> sub;for(auto i:rr)for(auto j:cc)sub.push_back(a[i*n+j]);
+                    auto det=determinant(std::move(sub),k);mpz_gcd(g.get_mpz_t(),g.get_mpz_t(),det.get_mpz_t());
+                    if(g==last)break;
+                }if(g==last)break;
+            }
+            if(g==0){for(size_t j=k;j<=l;++j)result+="0\n";break;}
+            if(!mpz_divisible_p(g.get_mpz_t(),last.get_mpz_t()))throw std::logic_error("nonexact divisor");
+            Z d=g/last;result+=d.get_str()+"\n";last=g;
+        }return result;
+    });
+}
+extern "C" int gtc_planar_cost_interval(const char*const* coordinates,size_t sites,uint64_t dimension,uint32_t precision,char** out) {
+    return string_result(out,[&]{
+        require(coordinates&&sites>0&&sites<=4096&&dimension>0&&precision>0&&precision<=128);
+        std::vector<Point> pts;pts.reserve(sites);
+        for(size_t i=0;i<sites;++i)pts.emplace_back(parse(coordinates[2*i]),parse(coordinates[2*i+1]));
+        auto h=hull(std::move(pts));if(h.size()==1||dimension==1)return std::string("0/1\n0/1\n");
+        Z scale=Z(1)<<precision,lo=0,hi=0;
+        for(size_t i=0;i<h.size();++i){
+            const auto& a=h[i];const auto& b=h[(i+1)%h.size()];
+            Rational dx=a.first-b.first,dy=a.second-b.second,sq=(dx*dx+dy*dy)*scale*scale;
+            Z floor=sq.get_num()/sq.get_den(),r;
+            mpz_sqrt(r.get_mpz_t(),floor.get_mpz_t());lo+=r;hi+=r;
+            if(Rational(r*r)!=sq)++hi;
+        }
+        // Import all 64 bits, independent of unsigned long width.
+        Z d;mpz_import(d.get_mpz_t(),1,1,sizeof(dimension),0,0,&dimension);
+        size_t e=mpz_sizeinbase(d.get_mpz_t(),2)-1;Z power=Z(1)<<e;
+        Rational ll(static_cast<unsigned long>(e)),lh(ll);
+        if(d!=power){Rational normalized(d,power);normalized.canonicalize();auto [al,ah]=log_interval(normalized,precision+4);auto [bl,bh]=log_interval(Rational(2),precision+4);ll+=al/bh;lh+=ah/bl;}
+        Rational low(lo,2*scale),high(hi,2*scale);low.canonicalize();high.canonicalize();low*=ll;high*=lh;
+        return hex_q(low)+"\n"+hex_q(high)+"\n";
+    });
+}
+
+namespace {
+// Model: original matrices remain resident, leaf references do not copy them.
+// A parent allocates its whole output while both child results are live.
+// Entry counts exclude allocator overhead, scalar scratch and ABI serialization.
+struct LiveNode {
+    uint64_t work=0;
+    size_t peak=0, split=0;
+    bool valid=false, right_first=false;
+};
+struct LivePlan {
+    Shape dims;
+    size_t n, input=0;
+    std::vector<LiveNode> nodes;
+    const LiveNode& at(size_t i,size_t j) const {return nodes[i*n+j];}
+    size_t output(size_t i,size_t j) const {return dims[i]*dims[j+1];}
+    size_t temporary(size_t i,size_t j) const {return i==j?0:output(i,j);}
+    std::string schedule(size_t i,size_t j) const {
+        if(i==j) return std::to_string(i);
+        const auto& p=at(i,j);
+        return "("+schedule(i,p.split)+","+schedule(p.split+1,j)+","+(p.right_first?"1":"0")+")";
+    }
+    std::string header() const {
+        const auto& p=at(0,n-1);
+        return std::to_string(p.work)+"\n"+std::to_string(input+p.peak)+"\n"+schedule(0,n-1)+"\n";
+    }
+};
+// All alternatives for a subchain have the same output size. A state
+// dominated in work and peak can never improve an enclosing schedule.
+struct Choice {
+    LiveNode node;
+    size_t left=0, right=0;
+};
+void joint_plan(LivePlan& p,size_t cap) {
+    constexpr size_t max_candidates=2000000,max_states=100000;
+    const size_t n=p.n, remaining=cap-p.input;
+    std::vector<std::vector<Choice>> frontiers(n*n);
+    size_t trials=0,retained=n;
+    for(size_t i=0;i<n;++i)frontiers[i*n+i].push_back({LiveNode{0,0,0,true,false},0,0});
+    for(size_t len=2;len<=n;++len)for(size_t i=0;i+len<=n;++i){
+        const size_t j=i+len-1;
+        if(p.dims[i]>entries/p.dims[j+1])continue;
+        const size_t os=p.output(i,j);
+        if(os>remaining)continue;
+        std::map<size_t,Choice> by_peak;
+        for(size_t k=i;k<j;++k){
+            const auto& left=frontiers[i*n+k];const auto& right=frontiers[(k+1)*n+j];
+            if(left.empty()||right.empty())continue;
+            const size_t ls=p.temporary(i,k),rs=p.temporary(k+1,j),combine=ls+rs+os;
+            if(combine>remaining)continue;
+            for(size_t li=0;li<left.size();++li)for(size_t ri=0;ri<right.size();++ri){
+                if(++trials>max_candidates)throw PlannerBudgetExceeded{};
+                const auto& l=left[li].node;const auto& r=right[ri].node;
+                const size_t lp=std::max({l.peak,ls+r.peak,combine}),rp=std::max({r.peak,rs+l.peak,combine});
+                const size_t peak=std::min(lp,rp);
+                if(peak>remaining)continue;
+                const uint64_t work=l.work+r.work+static_cast<uint64_t>(p.dims[i])*p.dims[k+1]*p.dims[j+1];
+                const auto it=by_peak.find(peak);
+                if(it==by_peak.end()||work<it->second.node.work){
+                    by_peak[peak]={{work,peak,k,true,rp<lp},li,ri};
+                    if(by_peak.size()>max_states)throw PlannerBudgetExceeded{};
+                }
+            }
+        }
+        auto& frontier=frontiers[i*n+j];
+        for(const auto& item:by_peak){
+            const auto& c=item.second;
+            if(frontier.empty()||c.node.work<frontier.back().node.work){
+                if(++retained>max_states)throw PlannerBudgetExceeded{};
+                frontier.push_back(c);
+            }
+        }
+    }
+    const auto& root=frontiers[n-1];require(!root.empty());
+    // Sorted by increasing peak, strictly decreasing work; last is best work.
+    std::function<void(size_t,size_t,size_t)> materialize=[&](size_t i,size_t j,size_t index){
+        const auto& c=frontiers[i*n+j][index];p.nodes[i*n+j]=c.node;
+        if(i==j)return;
+        materialize(i,c.node.split,c.left);materialize(c.node.split+1,j,c.right);
+    };
+    materialize(0,n-1,root.size()-1);
+}
+LivePlan live_plan(const size_t* dims,size_t count,int objective,size_t cap) {
+    require(dims&&count>=2&&count<=129&&(objective>=0&&objective<=2)&&cap<=129*entries);
+    for(size_t i=0;i<count;++i)require(dims[i]>0&&dims[i]<=entries);
+    LivePlan p{Shape(dims,dims+count),count-1,0,std::vector<LiveNode>((count-1)*(count-1))};
+    const size_t n=p.n;
+    for(size_t i=0;i<n;++i){
+        require(dims[i]<=entries/dims[i+1]);
+        size_t size=dims[i]*dims[i+1];require(size<=entries-p.input);p.input+=size;
+        p.nodes[i*n+i].valid=true;
+    }
+    require(p.input<=cap);
+    if(objective==2){joint_plan(p,cap);return p;}
+    for(size_t len=2;len<=n;++len)for(size_t i=0;i+len<=n;++i){
+        size_t j=i+len-1;
+        if(dims[i]>entries/dims[j+1])continue;
+        auto& best=p.nodes[i*n+j];
+        for(size_t k=i;k<j;++k){
+            const auto& l=p.at(i,k);const auto& r=p.at(k+1,j);
+            if(!l.valid||!r.valid)continue;
+            const size_t ls=p.temporary(i,k),rs=p.temporary(k+1,j),os=p.output(i,j);
+            const size_t combine=ls+rs+os;
+            const size_t lp=std::max({l.peak,ls+r.peak,combine});
+            const size_t rp=std::max({r.peak,rs+l.peak,combine});
+            const size_t peak=std::min(lp,rp);
+            const uint64_t work=l.work+r.work+static_cast<uint64_t>(dims[i])*dims[k+1]*dims[j+1];
+            if(!best.valid||(objective==0?work<best.work:peak<best.peak))
+                best={work,peak,k,true,rp<lp};
+        }
+    }
+    const auto& root=p.at(0,n-1);require(root.valid&&p.input+root.peak<=cap);
+    return p;
+}
+struct MatrixResult {
+    const std::vector<Rational>* original=nullptr;
+    std::vector<Rational> temporary;
+    const std::vector<Rational>& data() const {return original?*original:temporary;}
+};
+MatrixResult eval_chain(const LivePlan& p,const std::vector<std::vector<Rational>>& originals,
+                        size_t i,size_t j,size_t& live,size_t& peak){
+    if(i==j)return {&originals[i],{}};
+    const auto& node=p.at(i,j);const size_t k=node.split;
+    MatrixResult left,right;
+    if(node.right_first){right=eval_chain(p,originals,k+1,j,live,peak);left=eval_chain(p,originals,i,k,live,peak);}
+    else{left=eval_chain(p,originals,i,k,live,peak);right=eval_chain(p,originals,k+1,j,live,peak);}
+    const auto& a=left.data();const auto& b=right.data();
+    const size_t rows=p.dims[i],inner=p.dims[k+1],cols=p.dims[j+1];
+    MatrixResult result;result.temporary.resize(rows*cols);
+    live+=result.temporary.size();peak=std::max(peak,live);
+    for(size_t x=0;x<rows;++x)for(size_t y=0;y<cols;++y){
+        Rational& sum=result.temporary[x*cols+y];
+        for(size_t z=0;z<inner;++z){Rational term=a[x*inner+z]*b[z*cols+y];bound(term);sum+=term;bound(sum);}
+    }
+    live-=left.temporary.size()+right.temporary.size();
+    return result;
+}
+}
+extern "C" int gtc_chain_live_plan(const size_t* dims,size_t count,int objective,size_t cap,char** out){
+    return string_result(out,[&]{return live_plan(dims,count,objective,cap).header();});
+}
+extern "C" int gtc_chain_execute(const size_t* dims,size_t count,const char*const* values,
+ size_t value_count,int objective,size_t cap,uint64_t work,char** out){
+    return string_result(out,[&]{
+        const auto p=live_plan(dims,count,objective,cap);
+        require(values&&value_count==p.input&&work<=work_limit&&p.at(0,p.n-1).work<=work);
+        std::vector<std::vector<Rational>> originals(p.n);size_t pos=0;
+        for(size_t i=0;i<p.n;++i){auto& a=originals[i];a.reserve(p.output(i,i));
+            for(size_t j=0;j<p.output(i,i);++j)a.push_back(parse(values[pos++]));}
+        size_t live=p.input,peak=live;
+        auto result=eval_chain(p,originals,0,p.n-1,live,peak);
+        if(peak!=p.input+p.at(0,p.n-1).peak||live!=p.input+result.temporary.size())
+            throw std::logic_error("live entry accounting mismatch");
+        std::string output=p.header();
+        for(const auto& q:result.data()){output+=q.get_str();output+='\n';}
+        return output;
+    });
+}
+// Elementary integer row/column operations. Each operation is mirrored in
+// U or V, so D = U*A*V with unimodular transforms by construction.
+extern "C" int gtc_smith_form(const char*const* values,size_t count,size_t m,size_t n,uint64_t work,char** out) {
+    return string_result(out,[&]{
+        require(values&&m>0&&n>0&&m<=32&&n<=32&&count==m*n&&work<=work_limit);
+        std::vector<Z> a,u(m*m),v(n*n);
+        for(size_t i=0;i<count;++i)a.push_back(parse_integer(values[i]));
+        for(size_t i=0;i<m;++i)u[i*m+i]=1;
+        for(size_t j=0;j<n;++j)v[j*n+j]=1;
+        auto charge=[&](size_t k){require(k<=work);work-=k;};
+        auto check=[](const Z& z){require(mpz_sizeinbase(z.get_mpz_t(),2)<=bits);};
+        auto rowswap=[&](size_t i,size_t j){
+            if(i==j)return;
+            charge(n+m);
+            for(size_t c=0;c<n;++c)std::swap(a[i*n+c],a[j*n+c]);
+            for(size_t c=0;c<m;++c)std::swap(u[i*m+c],u[j*m+c]);
+        };
+        auto colswap=[&](size_t i,size_t j){
+            if(i==j)return;
+            charge(m+n);
+            for(size_t r=0;r<m;++r)std::swap(a[r*n+i],a[r*n+j]);
+            for(size_t r=0;r<n;++r)std::swap(v[r*n+i],v[r*n+j]);
+        };
+        auto rowadd=[&](size_t i,size_t j,const Z& q){
+            charge(n+m);check(q);
+            for(size_t c=0;c<n;++c){a[i*n+c]+=q*a[j*n+c];check(a[i*n+c]);}
+            for(size_t c=0;c<m;++c){u[i*m+c]+=q*u[j*m+c];check(u[i*m+c]);}
+        };
+        auto coladd=[&](size_t i,size_t j,const Z& q){
+            charge(m+n);check(q);
+            for(size_t r=0;r<m;++r){a[r*n+i]+=q*a[r*n+j];check(a[r*n+i]);}
+            for(size_t r=0;r<n;++r){v[r*n+i]+=q*v[r*n+j];check(v[r*n+i]);}
+        };
+        for(size_t k=0;k<std::min(m,n);++k){
+            size_t pi=m,pj=n;
+            for(size_t i=k;i<m&&pi==m;++i)for(size_t j=k;j<n;++j){
+                charge(1);if(a[i*n+j]!=0){pi=i;pj=j;break;}
+            }
+            if(pi==m)break;
+            rowswap(k,pi);colswap(k,pj);
+            for(;;){
+                bool restart=false;
+                for(size_t i=k+1;i<m;++i){
+                    charge(1);if(a[i*n+k]==0)continue;
+                    Z q=-(a[i*n+k]/a[k*n+k]);rowadd(i,k,q);
+                    if(a[i*n+k]!=0){rowswap(i,k);restart=true;break;}
+                }
+                if(restart)continue;
+                for(size_t j=k+1;j<n;++j){
+                    charge(1);if(a[k*n+j]==0)continue;
+                    Z q=-(a[k*n+j]/a[k*n+k]);coladd(j,k,q);
+                    if(a[k*n+j]!=0){colswap(j,k);restart=true;break;}
+                }
+                if(restart)continue;
+                // Row and column are clear. A nondivisible trailing entry
+                // produces a smaller nonzero Euclidean remainder next round.
+                for(size_t i=k+1;i<m&&!restart;++i)for(size_t j=k+1;j<n;++j){
+                    charge(1);
+                    if(!mpz_divisible_p(a[i*n+j].get_mpz_t(),a[k*n+k].get_mpz_t())){
+                        rowadd(k,i,Z(1));restart=true;break;
+                    }
+                }
+                if(!restart)break;
+            }
+            if(a[k*n+k]<0){
+                charge(n+m);
+                for(size_t j=0;j<n;++j)a[k*n+j]=-a[k*n+j];
+                for(size_t j=0;j<m;++j)u[k*m+j]=-u[k*m+j];
+            }
+        }
+        // Defensive shape, positivity, and divisibility validation before publishing.
+        for(size_t i=0;i<m;++i)for(size_t j=0;j<n;++j){
+            charge(1);
+            if(i!=j){if(a[i*n+j]!=0)throw std::logic_error("non-diagonal Smith result");}
+            else if(a[i*n+j]<0||(i&&((a[(i-1)*n+i-1]==0&&a[i*n+j]!=0)||
+                (a[(i-1)*n+i-1]!=0&&!mpz_divisible_p(a[i*n+j].get_mpz_t(),a[(i-1)*n+i-1].get_mpz_t())))))
+                throw std::logic_error("invalid Smith divisibility");
+        }
+        std::string result;
+        for(const auto* arr:{&a,&u,&v})for(const auto& z:*arr){result+=z.get_str();result+='\n';}
+        return result;
+    });
+}
+
+// Fixed absolute precision Z/p^N Z, not arbitrary Q_p ball arithmetic.
+extern "C" int gtc_padic_ring(const char* x,const char* y,uint32_t p,uint32_t precision,int operation,char** out) {
+    return string_result(out,[&]{
+        prime(p);require(precision>0&&precision<4096&&operation>=0&&operation<=5);
+        require((operation==0||operation==4)?y==nullptr:y!=nullptr);
+        Z modulus;mpz_ui_pow_ui(modulus.get_mpz_t(),p,precision);
+        require(mpz_sizeinbase(modulus.get_mpz_t(),2)<=bits);
+        auto residue=[&](const char* s){
+            auto q=parse(s);Z inv,r;
+            require(mpz_invert(inv.get_mpz_t(),q.get_den_mpz_t(),modulus.get_mpz_t())!=0);
+            r=q.get_num()*inv;mpz_mod(r.get_mpz_t(),r.get_mpz_t(),modulus.get_mpz_t());return r;
+        };
+        Z a=residue(x),r=a;
+        if(operation==4){require(mpz_invert(r.get_mpz_t(),a.get_mpz_t(),modulus.get_mpz_t())!=0);}
+        else if(operation!=0){
+            Z b=residue(y);
+            switch(operation){
+                case 1:r=a+b;break;
+                case 2:r=a-b;break;
+                case 3:r=a*b;break;
+                case 5:{Z inv;require(mpz_invert(inv.get_mpz_t(),b.get_mpz_t(),modulus.get_mpz_t())!=0);r=a*inv;break;}
+                default:throw std::logic_error("unknown p-adic operation");
+            }
+        }
+        mpz_mod(r.get_mpz_t(),r.get_mpz_t(),modulus.get_mpz_t());return r.get_str()+"\n";
+    });
+}
+
+// Coordinate sparse join, without computing the dense shape product.
+extern "C" int gtc_contract_sparse(const size_t* as,size_t ar,const size_t* ai,const char*const* av,size_t an,
+ const size_t* bs,size_t br,const size_t* bi,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
+ size_t k,uint64_t work,size_t cap,char** out) {
+    return string_result(out,[&]{
+        auto a=copy_shape(as,ar),b=copy_shape(bs,br),ax=copy_shape(aa,k),bx=copy_shape(ba,k);
+        for(const auto* sh:{&a,&b})for(auto d:*sh)require(d>0&&d<=entries);
+        require(an<=entries&&bn<=entries&&work<=work_limit&&cap<=entries);
+        auto af=free_axes(a,ax),bf=free_axes(b,bx);
+        require(af.size()+bf.size()<=rank_limit);
+        for(size_t i=0;i<k;++i)require(a[ax[i]]==b[bx[i]]);
+        using Entry=std::pair<Shape,Rational>;
+        auto load=[](const Shape& s,const size_t* ix,const char*const* val,size_t count){
+            require(!count||(val&&(s.empty()||ix)));
+            std::vector<Entry> result;result.reserve(count);
+            for(size_t i=0;i<count;++i){
+                Shape key;
+                for(size_t j=0;j<s.size();++j){size_t v=ix[i*s.size()+j];require(v<s[j]);key.push_back(v);}
+                require(result.empty()||result.back().first<key);
+                auto q=parse(val[i]);require(q!=0);
+                result.emplace_back(std::move(key),std::move(q));
+            }return result;
+        };
+        auto A=load(a,ai,av,an),B=load(b,bi,bv,bn);
+        auto project=[](const Shape& ix,const Shape& axes){Shape key;for(auto i:axes)key.push_back(ix[i]);return key;};
+        std::map<Shape,std::vector<const Entry*>> grouped;
+        for(const auto& item:B)grouped[project(item.first,bx)].push_back(&item);
+        std::map<Shape,Rational> result;
+        for(const auto& x:A){
+            auto it=grouped.find(project(x.first,ax));if(it==grouped.end())continue;
+            for(const auto* y:it->second){
+                require(work>0);--work;
+                Shape key=project(x.first,af),tail=project(y->first,bf);key.insert(key.end(),tail.begin(),tail.end());
+                auto prev=result.find(key);Rational term=x.second*y->second;bound(term);
+                if(prev!=result.end()){
+                    prev->second+=term;bound(prev->second);
+                    if(prev->second==0)result.erase(prev);
+                }else{require(result.size()<cap);result.emplace(std::move(key),std::move(term));}
+            }
+        }
+        std::string text;
+        for(const auto& item:result){
+            for(size_t j=0;j<item.first.size();++j){if(j)text+=',';text+=std::to_string(item.first[j]);}
+            text+='\n';text+=item.second.get_str();text+='\n';
+        }
+        return text;
+    });
+}
+
+namespace {
+struct PadicBall { int64_t v,n; Z u; };
+void ball_exp(int64_t n) { require(n>=-4095&&n<=4095); }
+Z ball_mod(uint32_t p,int64_t k) {
+    require(k>=0&&k<=4095);
+    // Avoid constructing an oversized modulus even temporarily.
+    unsigned int log_floor=0; for(uint32_t q=p;q>1;q>>=1) ++log_floor;
+    require(k*log_floor<4096);
+    Z m;mpz_ui_pow_ui(m.get_mpz_t(),p,static_cast<unsigned long>(k));
+    require(mpz_sizeinbase(m.get_mpz_t(),2)<=bits);return m;
+}
+Z ball_residue(Z x,const Z& m){mpz_mod(x.get_mpz_t(),x.get_mpz_t(),m.get_mpz_t());return x;}
+Z ball_inverse(const Z& x,const Z& m){Z r;require(mpz_invert(r.get_mpz_t(),x.get_mpz_t(),m.get_mpz_t())!=0);return r;}
+PadicBall ball_read(uint32_t p,int64_t v,int64_t n,const char* u){
+    ball_exp(v);ball_exp(n);require(v<=n);Z z=parse_integer(u);
+    if(v==n)require(z==0);
+    else require(z>0&&z<ball_mod(p,n-v)&&!mpz_divisible_ui_p(z.get_mpz_t(),p));
+    return {v,n,z};
+}
+PadicBall ball_normal(uint32_t p,int64_t v,int64_t n,Z u){
+    ball_exp(v);ball_exp(n);
+    if(v>=n)return {n,n,0};
+    u=ball_residue(u,ball_mod(p,n-v));
+    if(u==0)return {n,n,0};
+    Z prime_z(p),unit;
+    auto removed=mpz_remove(unit.get_mpz_t(),u.get_mpz_t(),prime_z.get_mpz_t());
+    return {v+static_cast<int64_t>(removed),n,unit};
+}
+std::string ball_string(const PadicBall& a){return std::to_string(a.v)+"\n"+std::to_string(a.n)+"\n"+a.u.get_str()+"\n";}
+}
+extern "C" int gtc_padic_ball(const char* x,uint32_t p,int32_t n,char** out){
+    return string_result(out,[&]{
+        prime(p);ball_exp(n);auto q=parse(x);
+        if(q==0)return ball_string({n,n,0});
+        Z a,b,pp(p);
+        auto va=mpz_remove(a.get_mpz_t(),q.get_num_mpz_t(),pp.get_mpz_t());
+        auto vb=mpz_remove(b.get_mpz_t(),q.get_den_mpz_t(),pp.get_mpz_t());
+        auto v=static_cast<int64_t>(va)-static_cast<int64_t>(vb);
+        if(v>=n)return ball_string({n,n,0});
+        ball_exp(v);Z m=ball_mod(p,n-v);
+        return ball_string({v,n,ball_residue(a*ball_inverse(b,m),m)});
+    });
+}
+extern "C" int gtc_padic_ball_op(uint32_t p,int32_t av,int32_t an,const char* au,
+                                  int32_t bv,int32_t bn,const char* bu,int operation,char** out){
+    return string_result(out,[&]{
+        prime(p);require(operation>=0&&operation<=4);require((operation==3)==(bu==nullptr));
+        auto a=ball_read(p,av,an,au);
+        if(operation==3){require(a.u!=0);return ball_string(ball_normal(p,-a.v,a.n-2*a.v,ball_inverse(a.u,ball_mod(p,a.n-a.v))));}
+        auto b=ball_read(p,bv,bn,bu);
+        if(operation<=1){
+            auto n=std::min(a.n,b.n),v=std::min({a.v,b.v,n});
+            if(v==n)return ball_string({n,n,0});
+            Z mod=ball_mod(p,n-v),x=0,y=0;
+            if(a.v<n)x=ball_residue(a.u*ball_mod(p,a.v-v),mod);
+            if(b.v<n)y=ball_residue(b.u*ball_mod(p,b.v-v),mod);
+            if(operation==0)x+=y;else x-=y;
+            return ball_string(ball_normal(p,v,n,x));
+        }
+        if(operation==2)return ball_string(ball_normal(p,a.v+b.v,std::min(a.n+b.v,b.n+a.v),a.u*b.u));
+        require(b.u!=0);
+        auto v=a.v-b.v,n=std::min(a.n-b.v,b.n+a.v-2*b.v);
+        if(a.u==0)return ball_string(ball_normal(p,v,n,0));
+        return ball_string(ball_normal(p,v,n,a.u*ball_inverse(b.u,ball_mod(p,n-v))));
+    });
+}

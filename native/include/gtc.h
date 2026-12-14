@@ -1,0 +1,87 @@
+#ifndef AXIOM_GTC_H
+#define AXIOM_GTC_H
+#include <stddef.h>
+#include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* ABI 6. Caller supplies valid readable arrays and NUL-terminated strings;
+   rank-zero shape/axes may be NULL. Results are owned by this library.
+   Status: 0 success, 1 invalid input/budget, 2 internal failure,
+   3 joint planner search budget exhausted (not an infeasibility result).
+   On error, no result is published. Never pass untrusted raw pointers. */
+uint32_t gtc_abi_version(void);
+int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
+                 const size_t *bs, size_t br, const char *const *bv, size_t bn,
+                 const size_t *aa, const size_t *ba, size_t k, uint64_t work,
+                 char **out);
+/* ABI v2 additional operations. Integer arrays use canonical decimal tokens.
+   CRT outputs x, modulus (two lines); bounded recovery outputs one integer.
+   Prime field operations require a prime <= 2^31-1. */
+int gtc_valuation(const char *x, uint32_t p, int64_t *out);
+int gtc_padic_abs(const char *x, uint32_t p, char **out);
+int gtc_crt(const char *const *residues, const char *const *moduli,
+            size_t count, char **out);
+int gtc_crt_recover(const char *const *residues, const char *const *moduli,
+                    size_t count, const char *lower, const char *upper, char **out);
+/* Unique reduced a/b under 2*A*B < m, 1 <= B < m. Inputs are decimal integers. */
+int gtc_rational_reconstruct(const char *residue, const char *modulus,
+                             const char *numerator_bound, const char *denominator_bound, char **out);
+int gtc_finite_field_rank(const char *const *values, size_t count, size_t rows,
+                          size_t cols, uint32_t p, uint64_t work, size_t *out);
+/* Entry cap 0 means no cap if constrained == 0. Output: cost, tree expression. */
+int gtc_chain_plan(const size_t *dims, size_t count, int constrained,
+                   size_t cap, char **out);
+/* ABI v4: plan and execute a chain entirely natively. All original input
+   entries remain live; temporary matrix entries are counted until released.
+   objective: 0 = minimum work, legacy split tie-break; 1 = minimum live entries;
+   2 = minimum work under live cap, then minimum peak (bounded Pareto search).
+   Schedule tuples (left,right,right_first) retain mathematical operand order.
+   Output: work, peak live entries, schedule, then execution result entries.
+   Modes 0/1 reject the selected plan if it exceeds the cap. Mode 2 considers
+   the cap during planning and rejects if search resources are exhausted.
+   Execution checks the multiplication budget before computing. */
+int gtc_chain_live_plan(const size_t *dims, size_t count, int objective,
+                        size_t live_cap, char **out);
+int gtc_chain_execute(const size_t *dims, size_t count,
+                      const char *const *values, size_t value_count,
+                      int objective, size_t live_cap, uint64_t work, char **out);
+/* Small Smith diagonal invariants, not transformation certificates. */
+int gtc_smith_invariants(const char *const *values, size_t count, size_t rows,
+                         size_t cols, uint64_t work, char **out);
+/* Interleaved rational coordinates; output two base-16 numerator/denominator
+   strings, to preserve large exact interval endpoints without decimal limits. */
+int gtc_planar_cost_interval(const char *const *coordinates, size_t sites,
+                             uint64_t dimension, uint32_t precision, char **out);
+/* Full bounded Smith form. Output D, U, V, row-major integer lines.
+   1..32 rows/columns; logical scan/update and 4096-bit coefficient budgets.
+   D = U*A*V; U and V are unimodular. No partial result on rejection. */
+int gtc_smith_form(const char *const *values, size_t count, size_t rows,
+                   size_t cols, uint64_t work, char **out);
+/* Integral truncated p-adic ring Z/p^precision Z. Output canonical residue.
+   operation 0 reduce, 1 add, 2 subtract, 3 multiply, 4 inverse, 5 divide.
+   y is NULL only for reduce/inverse. Rational inputs must be p-integral;
+   inverse/divisor must be a unit. Modulus uses at most 4096 bits. */
+int gtc_padic_ring(const char *x, const char *y, uint32_t p, uint32_t precision,
+                   int operation, char **out);
+/* Bounded Q_p balls. Output valuation, signed absolute precision, unit
+   (three decimal lines); p is part of the caller's domain. A zero-containing
+   ball is v=N,u=0. Other balls require v<N and canonical p-unit u.
+   Operations: 0 add, 1 sub, 2 mul, 3 inv (y=NULL), 4 div.
+   Exponents in [-4095,4095], relative modulus at most 4096 bits. */
+int gtc_padic_ball(const char *x, uint32_t p, int32_t precision, char **out);
+int gtc_padic_ball_op(uint32_t p, int32_t av, int32_t an, const char *au,
+                      int32_t bv, int32_t bn, const char *bu, int operation, char **out);
+/* Canonical sorted unique nonzero coordinate entries; indices flattened by
+   entry then axis. Null coordinates permitted for rank zero or empty input.
+   Result lines alternate comma-separated coordinate (empty for scalar) and
+   rational value. Cap applies to transient nonzero accumulator entries. */
+int gtc_contract_sparse(const size_t *as, size_t ar, const size_t *ai, const char *const *av, size_t an,
+                        const size_t *bs, size_t br, const size_t *bi, const char *const *bv, size_t bn,
+                        const size_t *aa, const size_t *ba, size_t k, uint64_t work, size_t cap, char **out);
+/* Output format: newline-separated canonical rationals in row-major order. */
+void gtc_free(char *p);
+#ifdef __cplusplus
+}
+#endif
+#endif
