@@ -1,6 +1,6 @@
 # AXIOM-GTC — Master TODO and research gates
 
-Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred performance roadmap. [x] means implemented in the reported local dev6 scope, not necessarily uploaded or validated on GitHub. [ ] means open. The local dev7 bounded p-adic ball implementation has passed local verification and is not promoted. This checklist is not a percentage-weighted completion metric. Close gates only with evidence. Preserve one active implementation branch targeting stage; master is stable.
+Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred performance roadmap. [x] means implemented in the reported dev7 scope now imported to GitHub; local validation does not imply remote CI success. [ ] means open. The local dev7 bounded p-adic ball implementation has passed local verification and is not promoted. This checklist is not a percentage-weighted completion metric. Close gates only with evidence. Preserve one active implementation branch targeting stage; master is stable.
 
 ## G0 — Reference foundation
 - [x] Exact integer/rational matrix multiplication and optimal chain planning, with scalar work budget.
@@ -8,7 +8,7 @@ Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred perform
 - [x] Planar shared-index convex-hull cost, degenerate geometries and input validation.
 - [x] Local test suite and deterministic controls; CI configuration.
 - [x] Initialize private GitHub repository and master/stage/feature branch structure.
-- [ ] Import complete local source, tests, historical progress and validation logs; reconcile with GitHub documentation without overwriting it.
+- [x] Import complete local source, tests, historical progress and validation logs; reconcile with GitHub documentation without overwriting it (source commit `e892e1c`, all 43 Git blob hashes matched).
 - [ ] Configure branch protection and verify exact-head CI on Python 3.10–3.13.
 - [ ] Select distribution license and record provenance of mathematical claims.
 - [ ] Independent review (external dependency tracked separately).
@@ -106,4 +106,4 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 ## Promotion
 See [LIMITATIONS.md](LIMITATIONS.md) for the open implementation limitations and separately tracked blockers. Keep the current foundation gate open. Local dev7 verification: 84 passing test methods (dev6: 78), not a proof of completeness or competitive performance. No new tests executed for this documentation change.
 
-Local validation and import workflow: [DEV7_LOCAL_VALIDATION.md](docs/DEV7_LOCAL_VALIDATION.md). Source import and exact-head CI remain open.
+Local validation and import workflow: [DEV7_LOCAL_VALIDATION.md](docs/DEV7_LOCAL_VALIDATION.md). Source import is complete (43 files); exact-head CI and foundation promotion remain open.

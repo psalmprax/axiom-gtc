@@ -1,6 +1,6 @@
 # AXIOM-GTC — Limitations and external blockers
 
-Status: 2026-12-15. Based on local dev7 validated-scope report; 84 tests passed locally; no remote CI or stage promotion. The complete local implementation has not yet been imported. No new tests executed for this documentation change.
+Status: 2026-12-15. Based on local dev7 validated-scope report; 84 tests passed locally; no remote CI or stage promotion. The complete dev7 archive has been imported (43 files, matching Git blob hashes; source commit `e892e1c`). No new tests executed for this documentation change.
 
 ## Native engineering limitations (open)
 
@@ -32,7 +32,7 @@ Status: 2026-12-15. Based on local dev7 validated-scope report; 84 tests passed 
 
 ## External blockers / dependencies — not implementation limitations
 
-- GitHub repository creation/access: RESOLVED. Private psalmprax/axiom-gtc and master/stage/feature/reference-foundation exist; documentation commits verified. Source import and exact-head CI verification are still open tasks, not an access blocker.
+- GitHub repository creation/access: RESOLVED. Private psalmprax/axiom-gtc and master/stage/feature/reference-foundation exist; documentation and native source commits verified. Exact-head CI verification is still open, not an access blocker.
 - Rust toolchain unavailable in previously used local environment (recheck when implementing); missing Rust implementation remains a limitation.
 - FPGA equipment/silicon resources unavailable locally; hardware gates remain future work.
 - Independent external mathematical/scientific review outstanding; external dependency.
@@ -42,4 +42,4 @@ Status: 2026-12-15. Based on local dev7 validated-scope report; 84 tests passed 
 
 Remain at reference-foundation repair; no compiler/ISA/hardware promotion until in-scope limitations have been addressed with evidence. Future research objectives are tracked in TODO.md, and performance work is deferred in docs/PERFORMANCE_RESEARCH_ROADMAP.md. Do not equate missing external resources with resolved software defects or claim zero limitations based solely on passing tests.
 
-See [dev7 local validation](docs/DEV7_LOCAL_VALIDATION.md). The replacement import script was verified against a temporary local bare repository. Direct Git access from this environment fails DNS resolution for github.com; connected documentation writes work. Full source import remains an open task, not a completed GitHub deployment.
+See [dev7 local validation](docs/DEV7_LOCAL_VALIDATION.md). The replacement import script was verified against a temporary local bare repository. Direct Git access from this environment still fails DNS resolution for github.com; the GitHub connector successfully imported all 43 files without changing their bytes. The feature branch contains the native source; remote CI verification and promotion remain outstanding.
