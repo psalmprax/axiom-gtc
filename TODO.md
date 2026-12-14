@@ -1,6 +1,6 @@
 # AXIOM-GTC — Master TODO and research gates
 
-Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred performance roadmap. [x] means implemented in the reported local dev6 scope, not necessarily uploaded or validated on GitHub. [ ] means open. The interrupted dev7 p-adic ball work is in progress and not promoted. This checklist is not a percentage-weighted completion metric. Close gates only with evidence. Preserve one active implementation branch targeting stage; master is stable.
+Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred performance roadmap. [x] means implemented in the reported local dev6 scope, not necessarily uploaded or validated on GitHub. [ ] means open. The local dev7 bounded p-adic ball implementation has passed local verification and is not promoted. This checklist is not a percentage-weighted completion metric. Close gates only with evidence. Preserve one active implementation branch targeting stage; master is stable.
 
 ## G0 — Reference foundation
 - [x] Exact integer/rational matrix multiplication and optimal chain planning, with scalar work budget.
@@ -23,7 +23,8 @@ Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred perform
 - [x] Bounded full integer SNF transforms and certificate tests (32×32, coefficient/work rejection).
 - [x] Fixed absolute-precision integral p-adic ring operations and unit division.
 - [ ] Byte-level live-memory accounting and stronger security isolation.
-- [ ] Broader numerical precision semantics, precision-propagating Q_p arithmetic including negative valuations (dev7 work in progress, full validation pending).
+- [x] Bounded precision-propagating Q_p ball arithmetic including negative valuations (local dev7, ABI v6).
+- [ ] Correlated uncertainty, automatic refinement and broader numerical precision semantics.
 - [ ] Scalable SNF algorithms, coefficient-growth mitigation, automatic dense/sparse selection, compressed-layout optimisation.
 - [ ] Theorem-level mathematical specification.
 
@@ -103,4 +104,6 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [ ] P12 Report competitive results, limitations, negative results and reproducibility evidence before any superiority claim.
 
 ## Promotion
-See [LIMITATIONS.md](LIMITATIONS.md) for the open implementation limitations and separately tracked blockers. Keep the current foundation gate open. Prior local dev6 report: 78 passing test methods, not a proof of completeness or competitive performance. No new tests executed for this documentation change.
+See [LIMITATIONS.md](LIMITATIONS.md) for the open implementation limitations and separately tracked blockers. Keep the current foundation gate open. Local dev7 verification: 84 passing test methods (dev6: 78), not a proof of completeness or competitive performance. No new tests executed for this documentation change.
+
+Local validation and import workflow: [DEV7_LOCAL_VALIDATION.md](docs/DEV7_LOCAL_VALIDATION.md). Source import and exact-head CI remain open.
