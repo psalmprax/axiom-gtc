@@ -11,7 +11,7 @@ Stable branch: master. Development changes are reviewed through stage before rel
 - [Master TODO and research gates](TODO.md) — consolidated implementation backlog G0–G6 and deferred performance requirements P01–P12.
 - [Limitations and external blockers](LIMITATIONS.md) — current foundation constraints and promotion rules.
 
-- [Dev7 local validation and source import status](docs/DEV7_LOCAL_VALIDATION.md) — 84 local tests, native ABI v6, full source imported; remote CI verification pending.
+- [Dev7 local validation and source import status](docs/DEV7_LOCAL_VALIDATION.md) — 84 local tests, native ABI v6, full source imported; prior dev7 remote CI passed.
 
 ## Native foundation snapshot
 
@@ -21,3 +21,8 @@ Stable branch: master. Development changes are reviewed through stage before rel
 - [Local validation log](docs/validation-dev7.txt)
 
 Run `bash verify-local.sh` from the repository root. Remote CI must be verified before promotion; the foundation gate remains open.
+
+## Current foundation — dev8
+
+- [Dev8 validation and output-budget API](docs/DEV8_VALIDATION.md): native ABI v7, 88 local tests; exact-head remote CI pending.
+- Rebuild the native library before use. NativeEngine accepts `max_output_bytes` (1..64 MiB); oversized serialized results raise NativeOutputLimit. This is not a total-memory limit.

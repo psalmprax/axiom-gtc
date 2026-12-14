@@ -1,6 +1,6 @@
 # AXIOM-GTC — Master TODO and research gates
 
-Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred performance roadmap. [x] means implemented in the reported dev7 scope now imported to GitHub; local validation does not imply remote CI success. [ ] means open. The local dev7 bounded p-adic ball implementation has passed local verification and is not promoted. This checklist is not a percentage-weighted completion metric. Close gates only with evidence. Preserve one active implementation branch targeting stage; master is stable.
+Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred performance roadmap. [x] means implemented in the documented dev7/dev8 scope now imported to GitHub; local validation does not imply remote CI success. [ ] means open. The local dev7 bounded p-adic ball implementation has passed local verification and is not promoted. This checklist is not a percentage-weighted completion metric. Close gates only with evidence. Preserve one active implementation branch targeting stage; master is stable.
 
 ## G0 — Reference foundation
 - [x] Exact integer/rational matrix multiplication and optimal chain planning, with scalar work budget.
@@ -29,6 +29,7 @@ Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred perform
 - [ ] Theorem-level mathematical specification.
 
 ## Native foundation repair (before G1 promotion)
+- [x] Per-thread native serialized output budget with per-engine configuration, distinct exhaustion status, restoration and isolated-worker integration (dev8 ABI v7).
 - [x] Compile C++17/GMP native dense contraction and matrix multiplication; standalone C ABI and explicit Python binding.
 - [x] Differential native vs reference tests, negative controls, standalone sanitizer smoke test; local verification script.
 - [x] Native port of remaining dev2 reference mathematical kernels and chain planner (ABI v2 historical).
@@ -107,3 +108,5 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 See [LIMITATIONS.md](LIMITATIONS.md) for the open implementation limitations and separately tracked blockers. Keep the current foundation gate open. Local dev7 verification: 84 passing test methods (dev6: 78), not a proof of completeness or competitive performance. No new tests executed for this documentation change.
 
 Local validation and import workflow: [DEV7_LOCAL_VALIDATION.md](docs/DEV7_LOCAL_VALIDATION.md). Source import is complete (43 files); exact-head CI and foundation promotion remain open.
+
+Dev8: 88 local tests passed; all eight modified source/test blobs match local validation. Previous dev7 remote CI passed on 67eebbbc; dev8 exact-head CI remains pending. See [DEV8_VALIDATION.md](docs/DEV8_VALIDATION.md).

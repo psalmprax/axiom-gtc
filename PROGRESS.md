@@ -51,3 +51,9 @@ Added C++17/GMP exact dense contraction (including scalar, outer and multi-axis 
 - Native ABI v6 and independent Python reference support signed valuation/absolute precision, canonical zero-containing balls, addition/subtraction/multiplication, inversion and division, including precision propagation and explicit nonzero-divisor checks. Independent uncertainty semantics; not correlated or arbitrary precision arithmetic.
 - Local release CTest, all 84 Python/native unittest methods and standalone ASan/UBSan CTest pass. Six new test methods include 360 seeded exact-rational ball pairs per backend (five operation families), 500 native/reference pairs, boundary and worker checks. No new external mathematical review or performance measurement.
 - Repaired stale publication configuration: existing master/stage branch structure, not repository creation. Full remote source import and remote CI remain outstanding. No promotion to compiler/ISA/hardware stages.
+
+## 0.1.0.dev8 — serialized native output limits
+
+- ABI v7: configurable thread-local output content byte cap; checked incremental serialization and final publication, distinct status 4, no partial result. Python NativeEngine exposes max_output_bytes and NativeOutputLimit, restores thread-local settings, and isolated worker applies its transfer cap.
+- 88/88 local unittest methods, release CTest and standalone ASan/UBSan CTest passed; four new regression methods including 128 mixed-limit concurrent calls. All eight source/test blobs matched locally tested files before atomic publication in f68075c.
+- Dev7 CI succeeded on 67eebbbc (run 49421418720); dev8 exact-head CI pending at recording. No new performance or total-memory claim. Remaining implementation limitations keep promotion gate closed. See docs/DEV8_VALIDATION.md.
