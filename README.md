@@ -24,5 +24,9 @@ Run `bash verify-local.sh` from the repository root. Remote CI must be verified 
 
 ## Current foundation — dev8
 
-- [Dev8 validation and output-budget API](docs/DEV8_VALIDATION.md): native ABI v7, 88 local tests; exact-head remote CI pending.
+- [Dev8 validation and output-budget API](docs/DEV8_VALIDATION.md): native ABI v7, 88 local tests; dev8 exact-head remote CI passed.
 - Rebuild the native library before use. NativeEngine accepts `max_output_bytes` (1..64 MiB); oversized serialized results raise NativeOutputLimit. This is not a total-memory limit.
+
+## Current foundation — dev9
+
+- [Dev9 validation and bulk-input budget](docs/DEV9_VALIDATION.md): 92 local tests; native ABI v7 unchanged. Configurable `max_input_bytes` bounds bulk coefficient C strings; dev9 remote CI pending. This is not a total-memory limit.

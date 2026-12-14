@@ -1,6 +1,6 @@
 # AXIOM-GTC — Limitations and external blockers
 
-Status: 2026-12-15. Based on dev8 local validation: 88 tests passed; prior dev7 remote CI passed; dev8 exact-head CI pending; no stage promotion. The complete dev7 archive has been imported (43 files, matching Git blob hashes; source commit `e892e1c`). No new tests executed for this documentation change.
+Status: 2026-12-15. Based on dev9 local validation: 92 tests passed; dev8 exact-head remote CI passed; dev9 exact-head CI pending; no stage promotion. The complete dev7 archive has been imported (43 files, matching Git blob hashes; source commit `e892e1c`). No new tests executed for this documentation change.
 
 ## Native engineering limitations (open)
 
@@ -9,9 +9,9 @@ Status: 2026-12-15. Based on dev8 local validation: 88 tests passed; prior dev7 
 - N03 — Decimal transport and allocation overhead. Hexadecimal interval endpoints avoid Python digit-conversion limits, but zero-copy and batched interfaces, automatic backend selection and native wheel packaging are absent. Dev8 distinguishes serialized output exhaustion with ABI status 4; the Python wrapper restores per-thread limits and the worker applies its transfer cap conservatively to native output.
 - N04 — Stronger isolation. C ABI requires trusted readable raw pointers and shared library. GMP allocation failure can terminate in-process callers. Optional Linux worker limits CPU, address space, output file size, wall time and transfers; validates output shapes; rejects malformed requests. Trusted harness verifies CPU termination and oversized allocation rejection, not all kernel exhaustion. Parent memory, filesystem/network access and child descendants are not sandboxed. No hostile-input security claim.
 - N05 — Comprehensive fuzzing, concurrency and stress tests. Standalone ASan/UBSan smoke tests cover native operation families, not the entire differential suite. Initial eight-thread stress covers contraction, CRT and rank. Actual native search-exhaustion tests remain open.
-- N06 — Native package distribution, portable builds and supply-chain review. Local CI uses pinned actions, but prior dev7 remote CI succeeded; dev8 exact-head CI remains unverified. Only tested Linux/GCC scope claimed.
+- N06 — Native package distribution, portable builds and supply-chain review. Local CI uses pinned actions, but dev8 exact-head remote CI succeeded; dev9 exact-head CI remains unverified. Only tested Linux/GCC scope claimed.
 - N07 — Hardware-calibrated data movement and geometry costs. Theoretical information cost and logical entries are not physical latency, energy or RAM.
-- N08 — Competitive performance benchmarks. Local dev8 report records 88 passing tests; correctness in tested scope is not speed or memory superiority.
+- N08 — Competitive performance benchmarks. Local dev9 report records 92 passing tests; correctness in tested scope is not speed or memory superiority.
 
 ## Mathematical limitations (open)
 
@@ -45,3 +45,5 @@ Remain at reference-foundation repair; no compiler/ISA/hardware promotion until 
 See [dev7 local validation](docs/DEV7_LOCAL_VALIDATION.md). The replacement import script was verified against a temporary local bare repository. Direct Git access from this environment still fails DNS resolution for github.com; the GitHub connector successfully imported all 43 files without changing their bytes. The feature branch contains the native source; remote CI verification and promotion remain outstanding.
 
 See [dev8 validation](docs/DEV8_VALIDATION.md) for precise byte-budget boundaries. Native source and tests committed atomically, 88 local tests passing; no promotion and no benchmark claim.
+
+Dev9 adds a per-call Python-side aggregate encoded bulk coefficient byte budget (including NUL), but scalar parameters, pointer/index arrays, Python allocation overhead and GMP memory are excluded; direct C ABI input accounting is still missing. See [dev9 validation](docs/DEV9_VALIDATION.md). No total-memory or performance claim.

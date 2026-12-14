@@ -57,3 +57,9 @@ Added C++17/GMP exact dense contraction (including scalar, outer and multi-axis 
 - ABI v7: configurable thread-local output content byte cap; checked incremental serialization and final publication, distinct status 4, no partial result. Python NativeEngine exposes max_output_bytes and NativeOutputLimit, restores thread-local settings, and isolated worker applies its transfer cap.
 - 88/88 local unittest methods, release CTest and standalone ASan/UBSan CTest passed; four new regression methods including 128 mixed-limit concurrent calls. All eight source/test blobs matched locally tested files before atomic publication in f68075c.
 - Dev7 CI succeeded on 67eebbbc (run 49421418720); dev8 exact-head CI pending at recording. No new performance or total-memory claim. Remaining implementation limitations keep promotion gate closed. See docs/DEV8_VALIDATION.md.
+
+## 0.1.0.dev9 — aggregate bulk input limits
+
+- Python C ABI binding now incrementally encodes bulk coefficient arrays under one per-call byte cap; no star-expanded encoded array arguments. Worker passes its transfer cap into the bulk encoder. ABI v7 unchanged.
+- 92/92 local unittest methods, release CTest and standalone ASan/UBSan CTest passed; four new methods, including 128 mixed-limit concurrent calls. Five source/test/package blob hashes matched local files (e157219).
+- Dev8 exact-head remote CI passed (49422195693); dev9 exact-head CI pending. Total memory accounting, scalar parameters and direct C ABI input bounds remain open. No promotion or competitive benchmark claim. See docs/DEV9_VALIDATION.md.

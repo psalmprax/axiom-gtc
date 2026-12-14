@@ -29,6 +29,7 @@ Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred perform
 - [ ] Theorem-level mathematical specification.
 
 ## Native foundation repair (before G1 promotion)
+- [x] Aggregate bulk coefficient input byte budget before Python-to-native transfer (dev9); shared across operands and worker integration.
 - [x] Per-thread native serialized output budget with per-engine configuration, distinct exhaustion status, restoration and isolated-worker integration (dev8 ABI v7).
 - [x] Compile C++17/GMP native dense contraction and matrix multiplication; standalone C ABI and explicit Python binding.
 - [x] Differential native vs reference tests, negative controls, standalone sanitizer smoke test; local verification script.
@@ -109,4 +110,6 @@ See [LIMITATIONS.md](LIMITATIONS.md) for the open implementation limitations and
 
 Local validation and import workflow: [DEV7_LOCAL_VALIDATION.md](docs/DEV7_LOCAL_VALIDATION.md). Source import is complete (43 files); exact-head CI and foundation promotion remain open.
 
-Dev8: 88 local tests passed; all eight modified source/test blobs match local validation. Previous dev7 remote CI passed on 67eebbbc; dev8 exact-head CI remains pending. See [DEV8_VALIDATION.md](docs/DEV8_VALIDATION.md).
+Dev8: 88 local tests passed; all eight modified source/test blobs match local validation. Previous dev7 remote CI passed on 67eebbbc; dev8 exact-head CI passed (run 49422195693). See [DEV8_VALIDATION.md](docs/DEV8_VALIDATION.md).
+
+Dev9: 92 local tests passed; five source/test/package blobs matched local validation. Dev9 exact-head CI pending. See [DEV9_VALIDATION.md](docs/DEV9_VALIDATION.md). Full byte accounting remains open.
