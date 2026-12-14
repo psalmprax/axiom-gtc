@@ -3,7 +3,7 @@
 #include <iostream>
 #define CHECK(x) do { if(!(x)) {std::cerr << "failed line " << __LINE__ << '\n';return 1;} } while(0)
 int main() {
-    CHECK(gtc_abi_version()==6);
+    CHECK(gtc_abi_version()==7);
     size_t sh[]={2},ax[]={0}; const char* a[]={"1/2","2"},*b[]={"4","3"}; char* out=nullptr;
     CHECK(gtc_contract(sh,1,a,2,sh,1,b,2,ax,ax,1,2,&out)==0);
     CHECK(out && std::strcmp(out,"8\n")==0);gtc_free(out);
@@ -78,5 +78,18 @@ int main() {
     CHECK(gtc_contract_sparse(sh,1,nullptr,nullptr,0,sh,1,coords_sparse,tv,2,ax,ax,1,0,0,&out)==0 && !std::strcmp(out,""));gtc_free(out);
     size_t repeated[]={0,0};
     CHECK(gtc_contract_sparse(sh,1,repeated,sv,2,sh,1,coords_sparse,tv,2,ax,ax,1,4,1,&out)==1 && !out);
+    // Check exact byte boundary, rejection without publication, invalid setter
+    // and restoration. Applies to dense, sparse and small arithmetic outputs.
+    const size_t default_limit=64U*1024U*1024U;
+    CHECK(gtc_exchange_output_limit(2)==default_limit);
+    CHECK(gtc_contract(sh,1,a,2,sh,1,b,2,ax,ax,1,2,&out)==0 && !std::strcmp(out,"8\n"));gtc_free(out);
+    CHECK(gtc_exchange_output_limit(1)==2);
+    CHECK(gtc_exchange_output_limit(0)==0 && gtc_exchange_output_limit(default_limit+1)==0);
+    CHECK(gtc_contract(sh,1,a,2,sh,1,b,2,ax,ax,1,2,&out)==4 && !out);
+    CHECK(gtc_crt(residues,moduli,2,&out)==4 && !out);
+    CHECK(gtc_contract_sparse(sh,1,coords_sparse,sv,2,sh,1,coords_sparse,tv,2,ax,ax,1,2,1,&out)==4 && !out);
+    CHECK(gtc_chain_execute(small,3,chain,12,1,16,12,&out)==4 && !out);
+    CHECK(gtc_exchange_output_limit(default_limit)==1);
+    CHECK(gtc_contract(sh,1,a,2,sh,1,b,2,ax,ax,1,2,&out)==0);gtc_free(out);
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";
 }

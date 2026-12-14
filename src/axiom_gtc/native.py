@@ -17,14 +17,26 @@ from .sparse import SparseTensor, _contract_arguments
 from .live import PlannerSearchLimit, LiveChainPlan, MAX_LIVE_ENTRIES, _options, _matrix_dimensions
 
 
+MAX_OUTPUT_BYTES = 64 * 1024**2
+
+
+class NativeOutputLimit(ValueError):
+    """The native serialized result exceeds the configured byte budget."""
+
+
 class NativeEngine:
-    def __init__(self, library):
+    def __init__(self, library, *, max_output_bytes=MAX_OUTPUT_BYTES):
+        self._max_output_bytes = budget(max_output_bytes, MAX_OUTPUT_BYTES)
+        if not self._max_output_bytes:
+            raise ValueError('output byte budget must be positive')
         self._lib = C.CDLL(str(Path(library).resolve(strict=True)))
         lib = self._lib
         lib.gtc_abi_version.argtypes = []
         lib.gtc_abi_version.restype = C.c_uint32
-        if lib.gtc_abi_version() != 6:
+        if lib.gtc_abi_version() != 7:
             raise RuntimeError('unsupported AXIOM-GTC native ABI')
+        lib.gtc_exchange_output_limit.argtypes = [C.c_size_t]
+        lib.gtc_exchange_output_limit.restype = C.c_size_t
         dims = C.POINTER(C.c_size_t)
         values = C.POINTER(C.c_char_p)
         lib.gtc_contract.argtypes = [dims, C.c_size_t, values, C.c_size_t,
@@ -64,19 +76,27 @@ class NativeEngine:
             raise ValueError('native input or resource budget rejected')
         if status == 3:
             raise PlannerSearchLimit('native joint planner search budget exceeded')
+        if status == 4:
+            raise NativeOutputLimit('native serialized output byte budget exceeded')
         if status != 0:
             raise RuntimeError('native computation failed')
 
     def _result(self, fn, *args):
         out = C.c_void_p()
+        previous = self._lib.gtc_exchange_output_limit(self._max_output_bytes)
+        if not previous:
+            raise RuntimeError('native output budget configuration failed')
         try:
             self._check(fn(*args, C.byref(out)))
             if not out.value:
                 raise RuntimeError('native output missing')
             return C.string_at(out).decode('ascii').splitlines()
         finally:
-            if out.value:
-                self._lib.gtc_free(out)
+            try:
+                if out.value:
+                    self._lib.gtc_free(out)
+            finally:
+                self._lib.gtc_exchange_output_limit(previous)
 
     @staticmethod
     def _prime_arg(p):

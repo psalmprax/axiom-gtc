@@ -15,7 +15,7 @@ from .core import ChainPlan, _shape
 from .live import PlannerSearchLimit, LiveChainPlan, MAX_LIVE_ENTRIES, _matrix_dimensions
 from .tensor import Tensor
 from .sparse import SparseTensor, _contract_arguments
-from .native import NativeEngine
+from .native import NativeEngine, NativeOutputLimit
 
 
 class NativeWorkerError(RuntimeError):
@@ -343,7 +343,7 @@ def _worker():
         if len(raw)>cap:
             raise ValueError('transfer limit')
         payload=json.loads(raw)
-        engine=NativeEngine(library)
+        engine=NativeEngine(library,max_output_bytes=cap)
         if type(payload) is dict:
             request=_unwire(payload)
             if set(request)!={'op','args','kwargs'} or request['op'] not in _OPERATIONS:
@@ -373,6 +373,8 @@ def _worker():
             response=['ok',[value.shape,[str(x) for x in value.data]]]
     except PlannerSearchLimit:
         response=['planner_limit',None]
+    except NativeOutputLimit:
+        response=['output_limit',None]
     except (ValueError,TypeError):
         response=['rejected',None]
     except OverflowError:

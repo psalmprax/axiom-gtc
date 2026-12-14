@@ -12,6 +12,18 @@
 namespace {
 constexpr size_t entries=100000, rank_limit=16, bits=4096, token_limit=2500;
 constexpr uint64_t work_limit=10000000;
+constexpr size_t output_ceiling=64U*1024U*1024U;
+thread_local size_t output_limit=output_ceiling;
+struct OutputBudgetExceeded {};
+void check_output(size_t current,size_t additional) {
+    if(current>output_limit || additional>output_limit-current) throw OutputBudgetExceeded{};
+}
+void append_output(std::string& target,const std::string& part) {
+    check_output(target.size(),part.size()); target+=part;
+}
+void append_output(std::string& target,char part) {
+    check_output(target.size(),1); target+=part;
+}
 using Shape=std::vector<size_t>;
 using Rational=mpq_class;
 void require(bool ok) { if (!ok) throw std::invalid_argument("invalid input or budget"); }
@@ -51,13 +63,14 @@ mpz_class parse_integer(const char* p) {
     mpz_class z(s,10); require(mpz_sizeinbase(z.get_mpz_t(),2)<=bits); return z;
 }
 void publish(const std::string& value,char** out) {
+    check_output(0,value.size());
     auto* p=static_cast<char*>(std::malloc(value.size()+1));
     if(!p) throw std::bad_alloc();
     std::memcpy(p,value.c_str(),value.size()+1); *out=p;
 }
 struct PlannerBudgetExceeded {};
 template<class F> int guard(F f) {
-    try { f(); return 0; } catch(const std::invalid_argument&) {return 1;} catch(const PlannerBudgetExceeded&) {return 3;} catch(...) {return 2;}
+    try { f(); return 0; } catch(const std::invalid_argument&) {return 1;} catch(const PlannerBudgetExceeded&) {return 3;} catch(const OutputBudgetExceeded&) {return 4;} catch(...) {return 2;}
 }
 template<class F> int string_result(char** out,F f) {
     if(!out) return 1;
@@ -105,7 +118,11 @@ size_t offset(const Shape& ix,const Shape& s) {
     size_t n=0; for(size_t i=0;i<s.size();++i) n=n*s[i]+ix[i]; return n;
 }
 }
-extern "C" uint32_t gtc_abi_version(void) {return 6;}
+extern "C" uint32_t gtc_abi_version(void) {return 7;}
+extern "C" size_t gtc_exchange_output_limit(size_t limit) {
+    if(limit==0 || limit>output_ceiling) return 0;
+    const size_t previous=output_limit; output_limit=limit; return previous;
+}
 extern "C" void gtc_free(char* p) {std::free(p);}
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
@@ -134,10 +151,10 @@ extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size
                 for(size_t l=0;l<k;++l) {ai[ax[l]]=si[l];bi[bx[l]]=si[l];}
                 Rational term=A[offset(ai,a)]*B[offset(bi,b)]; bound(term);sum+=term;bound(sum);
             }
-            result+=sum.get_str();result+='\n';
+            append_output(result,sum.get_str());append_output(result,'\n');
         }
         publish(result,out);return 0;
-    } catch(const std::invalid_argument&) {return 1;} catch(const PlannerBudgetExceeded&) {return 3;} catch(...) {return 2;}
+    } catch(const std::invalid_argument&) {return 1;} catch(const PlannerBudgetExceeded&) {return 3;} catch(const OutputBudgetExceeded&) {return 4;} catch(...) {return 2;}
 }
 
 extern "C" int gtc_valuation(const char* x,uint32_t p,int64_t* out) {
@@ -306,9 +323,9 @@ extern "C" int gtc_smith_invariants(const char*const* values,size_t count,size_t
                     if(g==last)break;
                 }if(g==last)break;
             }
-            if(g==0){for(size_t j=k;j<=l;++j)result+="0\n";break;}
+            if(g==0){for(size_t j=k;j<=l;++j)append_output(result,"0\n");break;}
             if(!mpz_divisible_p(g.get_mpz_t(),last.get_mpz_t()))throw std::logic_error("nonexact divisor");
-            Z d=g/last;result+=d.get_str()+"\n";last=g;
+            Z d=g/last;append_output(result,d.get_str()+"\n");last=g;
         }return result;
     });
 }
@@ -489,7 +506,7 @@ extern "C" int gtc_chain_execute(const size_t* dims,size_t count,const char*cons
         if(peak!=p.input+p.at(0,p.n-1).peak||live!=p.input+result.temporary.size())
             throw std::logic_error("live entry accounting mismatch");
         std::string output=p.header();
-        for(const auto& q:result.data()){output+=q.get_str();output+='\n';}
+        for(const auto& q:result.data()){append_output(output,q.get_str());append_output(output,'\n');}
         return output;
     });
 }
@@ -572,7 +589,7 @@ extern "C" int gtc_smith_form(const char*const* values,size_t count,size_t m,siz
                 throw std::logic_error("invalid Smith divisibility");
         }
         std::string result;
-        for(const auto* arr:{&a,&u,&v})for(const auto& z:*arr){result+=z.get_str();result+='\n';}
+        for(const auto* arr:{&a,&u,&v})for(const auto& z:*arr){append_output(result,z.get_str());append_output(result,'\n');}
         return result;
     });
 }
@@ -647,8 +664,8 @@ extern "C" int gtc_contract_sparse(const size_t* as,size_t ar,const size_t* ai,c
         }
         std::string text;
         for(const auto& item:result){
-            for(size_t j=0;j<item.first.size();++j){if(j)text+=',';text+=std::to_string(item.first[j]);}
-            text+='\n';text+=item.second.get_str();text+='\n';
+            for(size_t j=0;j<item.first.size();++j){if(j)append_output(text,',');append_output(text,std::to_string(item.first[j]));}
+            append_output(text,'\n');append_output(text,item.second.get_str());append_output(text,'\n');
         }
         return text;
     });

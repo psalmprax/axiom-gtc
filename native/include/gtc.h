@@ -5,12 +5,18 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* ABI 6. Caller supplies valid readable arrays and NUL-terminated strings;
+/* ABI 7. Caller supplies valid readable arrays and NUL-terminated strings;
    rank-zero shape/axes may be NULL. Results are owned by this library.
    Status: 0 success, 1 invalid input/budget, 2 internal failure,
    3 joint planner search budget exhausted (not an infeasibility result).
+   4 serialized output budget exceeded (no partial result).
    On error, no result is published. Never pass untrusted raw pointers. */
 uint32_t gtc_abi_version(void);
+/* Set this thread's serialized output byte limit (excluding the final NUL).
+   Default and maximum: 64 MiB. Valid range: 1..64 MiB. Returns previous
+   limit, or 0 on invalid input without changing the limit. Callers must
+   restore the previous limit when finished. Not a total-memory limit. */
+size_t gtc_exchange_output_limit(size_t limit);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,
