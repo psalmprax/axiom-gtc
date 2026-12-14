@@ -343,7 +343,7 @@ def _worker():
         if len(raw)>cap:
             raise ValueError('transfer limit')
         payload=json.loads(raw)
-        engine=NativeEngine(library,max_output_bytes=cap)
+        engine=NativeEngine(library,max_output_bytes=cap,max_input_bytes=cap)
         if type(payload) is dict:
             request=_unwire(payload)
             if set(request)!={'op','args','kwargs'} or request['op'] not in _OPERATIONS:

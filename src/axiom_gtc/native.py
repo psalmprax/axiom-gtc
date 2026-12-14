@@ -18,14 +18,42 @@ from .live import PlannerSearchLimit, LiveChainPlan, MAX_LIVE_ENTRIES, _options,
 
 
 MAX_OUTPUT_BYTES = 64 * 1024**2
+MAX_INPUT_BYTES = 64 * 1024**2
 
 
 class NativeOutputLimit(ValueError):
     """The native serialized result exceeds the configured byte budget."""
 
 
+class NativeInputLimit(ValueError):
+    """The aggregate encoded bulk coefficient input exceeds its byte budget."""
+
+
+class _InputEncoder:
+    def __init__(self, cap):
+        self.remaining = cap
+
+    def array(self, values, count):
+        # Every nonempty coefficient requires at least one byte and a NUL.
+        if count > self.remaining // 2:
+            raise NativeInputLimit('native bulk coefficient byte budget exceeded')
+        result = (C.c_char_p * count)()
+        for i, value in enumerate(values):
+            data = str(value).encode('ascii')
+            size = len(data) + 1
+            if size > self.remaining:
+                raise NativeInputLimit('native bulk coefficient byte budget exceeded')
+            self.remaining -= size
+            result[i] = data
+        return result
+
+
 class NativeEngine:
-    def __init__(self, library, *, max_output_bytes=MAX_OUTPUT_BYTES):
+    def __init__(self, library, *, max_output_bytes=MAX_OUTPUT_BYTES,
+                 max_input_bytes=MAX_INPUT_BYTES):
+        self._max_input_bytes = budget(max_input_bytes, MAX_INPUT_BYTES)
+        if not self._max_input_bytes:
+            raise ValueError('input byte budget must be positive')
         self._max_output_bytes = budget(max_output_bytes, MAX_OUTPUT_BYTES)
         if not self._max_output_bytes:
             raise ValueError('output byte budget must be positive')
@@ -104,9 +132,8 @@ class NativeEngine:
             raise ValueError('invalid prime range')
         return p  # Primality is checked in C++.
 
-    @staticmethod
-    def _integer_array(items):
-        return (C.c_char_p * len(items))(*(str(_integer(x)).encode('ascii') for x in items))
+    def _inputs(self):
+        return _InputEncoder(self._max_input_bytes)
 
     def valuation(self, x, p):
         p = self._prime_arg(p)
@@ -138,7 +165,8 @@ class NativeEngine:
         a, m = bounded_items(residues,128), bounded_items(moduli,128)
         if not a or len(a)!=len(m):
             raise ValueError('require equal nonempty sequences')
-        return self._integer_array(a),self._integer_array(m),len(a)
+        encoder = self._inputs()
+        return encoder.array(map(_integer,a),len(a)),encoder.array(map(_integer,m),len(m)),len(a)
 
     def crt(self, residues, moduli):
         return tuple(map(int,self._result(self._lib.gtc_crt,*self._crt_args(residues,moduli))))
@@ -153,14 +181,14 @@ class NativeEngine:
 
     def finite_field_rank(self, matrix, p, *, max_operations=1_000_000):
         m,n = _shape(matrix)
-        values = self._integer_array([x for row in matrix for x in row])
+        values = self._inputs().array((_integer(x) for row in matrix for x in row),m*n)
         out = C.c_size_t()
         self._check(self._lib.gtc_finite_field_rank(values,m*n,m,n,self._prime_arg(p),budget(max_operations),C.byref(out)))
         return out.value
 
     def smith_invariants(self, matrix, *, max_minor_work=100_000):
         m,n = _shape(matrix)
-        values = self._integer_array([x for row in matrix for x in row])
+        values = self._inputs().array((_integer(x) for row in matrix for x in row),m*n)
         return tuple(map(int,self._result(self._lib.gtc_smith_invariants,values,m*n,m,n,budget(max_minor_work))))
 
     def smith_form(self, matrix, *, max_operations=1_000_000):
@@ -168,7 +196,7 @@ class NativeEngine:
         m,n = _shape(matrix)
         if max(m,n)>32:
             raise ValueError('Smith dimension budget exceeded')
-        values = self._integer_array([x for row in matrix for x in row])
+        values = self._inputs().array((_integer(x) for row in matrix for x in row),m*n)
         result = tuple(map(int,self._result(self._lib.gtc_smith_form,values,m*n,m,n,budget(max_operations))))
         if len(result)!=m*n+m*m+n*n:
             raise RuntimeError('invalid native Smith certificate size')
@@ -182,13 +210,14 @@ class NativeEngine:
         pts = bounded_items(points,4096)
         if not pts:
             raise ValueError('require at least one site')
-        coords=[]
-        for x,y in pts:
-            for v in (x,y):
-                if type(v) not in (int,float,Fraction) or (type(v) is float and not isfinite(v)):
-                    raise ValueError('require finite real coordinates')
-                coords.append(str(exact(Fraction(v))).encode('ascii'))
-        rows=self._result(self._lib.gtc_planar_cost_interval,(C.c_char_p*len(coords))(*coords),len(pts),d,precision)
+        def coordinates():
+            for x,y in pts:
+                for v in (x,y):
+                    if type(v) not in (int,float,Fraction) or (type(v) is float and not isfinite(v)):
+                        raise ValueError('require finite real coordinates')
+                    yield exact(Fraction(v))
+        coords=self._inputs().array(coordinates(),2*len(pts))
+        rows=self._result(self._lib.gtc_planar_cost_interval,coords,len(pts),d,precision)
         def parse_hex(s):
             a,b=s.split('/')
             return Fraction(int(a,16),int(b,16))
@@ -225,7 +254,7 @@ class NativeEngine:
                            max_multiplications=1_000_000):
         d,mode,cap,count = _options(_matrix_dimensions(matrices),objective,max_live_entries)
         work=budget(max_multiplications)
-        values=(C.c_char_p*count)(*(str(x).encode('ascii') for m in matrices for row in m for x in row))
+        values=self._inputs().array((x for m in matrices for row in m for x in row),count)
         rows=self._result(self._lib.gtc_chain_execute,(C.c_size_t*len(d))(*d),len(d),values,count,mode,cap,work)
         plan=self._live_result(d,rows)
         values=tuple(map(Fraction,rows[3:]))
@@ -250,8 +279,9 @@ class NativeEngine:
         work = budget(max_multiplications)
         def dims(seq):
             return (C.c_size_t * len(seq))(*seq)
+        encoder = self._inputs()
         def values(t):
-            return (C.c_char_p * len(t.data))(*(str(x).encode('ascii') for x in t.data))
+            return encoder.array(t.data,len(t.data))
         rows = self._result(self._lib.gtc_contract,dims(a.shape),len(a.shape),values(a),len(a.data),
                             dims(b.shape),len(b.shape),values(b),len(b.data),dims(aa),dims(ab),len(aa),work)
         shape = tuple(n for i,n in enumerate(a.shape) if i not in aa) + tuple(n for i,n in enumerate(b.shape) if i not in ab)
@@ -260,9 +290,10 @@ class NativeEngine:
     def contract_sparse(self,a,b,axes_a,axes_b,*,max_multiplications=1_000_000,max_output_entries=MAX_ENTRIES):
         aa,ba,_,_,shape,work,cap=_contract_arguments(a,b,axes_a,axes_b,max_multiplications,max_output_entries)
         def dims(seq): return (C.c_size_t*len(seq))(*seq)
+        encoder = self._inputs()
         def args(t):
+            val=encoder.array((x for _,x in t.entries),len(t.entries))
             ix=tuple(i for key,_ in t.entries for i in key)
-            val=(C.c_char_p*len(t.entries))(*(str(x).encode('ascii') for _,x in t.entries))
             return dims(t.shape),len(t.shape),dims(ix),val,len(t.entries)
         rows=self._result(self._lib.gtc_contract_sparse,*args(a),*args(b),dims(aa),dims(ba),len(aa),work,cap)
         if len(rows)%2 or len(rows)//2>cap: raise RuntimeError('invalid sparse native result')

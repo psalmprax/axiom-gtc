@@ -5,8 +5,8 @@ from .tensor import Tensor, contract
 __all__ = ['matmul','chain_plan','execute_chain','valuation','padic_abs','crt','crt_recover','planar_shared_bit_cost','planar_cost_interval','Tensor','contract']
 from .modular import finite_field_rank, smith_invariants, rational_reconstruct
 __all__ += ['finite_field_rank','smith_invariants','rational_reconstruct']
-from .native import NativeEngine, NativeOutputLimit
-__all__ += ['NativeEngine','NativeOutputLimit']
+from .native import NativeEngine, NativeOutputLimit, NativeInputLimit
+__all__ += ['NativeEngine','NativeOutputLimit','NativeInputLimit']
 from .isolated import IsolatedNativeEngine, NativeWorkerError
 __all__ += ['IsolatedNativeEngine','NativeWorkerError']
 
