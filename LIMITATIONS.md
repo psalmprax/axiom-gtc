@@ -1,23 +1,23 @@
 # AXIOM-GTC — Limitations and external blockers
 
-Status: 2026-12-15. Based on the local dev6 validated-scope report; dev7 p-adic ball work is in progress, not a released or fully validated milestone. The complete local implementation has not yet been imported. No new tests executed for this documentation change.
+Status: 2026-12-15. Based on local dev7 validated-scope report; 84 tests passed locally; no remote CI or stage promotion. The complete local implementation has not yet been imported. No new tests executed for this documentation change.
 
 ## Native engineering limitations (open)
 
 - N01 — Byte-level live-memory and GMP allocation accounting. Logical caps on tensor rank, entries, scalar work and coefficient size, and native chain live-entry accounting are not physical byte or RSS limits. Python objects, GMP limbs/scratch, ABI copies, coordinate indices, maps and allocator overhead remain unaccounted. Input matrices remain resident; no general graph scheduling, fusion or interleaved evaluation.
-- N02 — Rust core and versioned ABI consumer/interoperability are not implemented. Existing local C++17/GMP ABI v5 kernels are native, Python is independent reference and interface; no Rust/MLIR/ISA/hardware performance claim.
+- N02 — Rust core and versioned ABI consumer/interoperability are not implemented. Existing local C++17/GMP ABI v6 kernels are native, Python is independent reference and interface; no Rust/MLIR/ISA/hardware performance claim.
 - N03 — Decimal transport and allocation overhead. Hexadecimal interval endpoints avoid Python digit-conversion limits, but zero-copy and batched interfaces, automatic backend selection and native wheel packaging are absent.
 - N04 — Stronger isolation. C ABI requires trusted readable raw pointers and shared library. GMP allocation failure can terminate in-process callers. Optional Linux worker limits CPU, address space, output file size, wall time and transfers; validates output shapes; rejects malformed requests. Trusted harness verifies CPU termination and oversized allocation rejection, not all kernel exhaustion. Parent memory, filesystem/network access and child descendants are not sandboxed. No hostile-input security claim.
 - N05 — Comprehensive fuzzing, concurrency and stress tests. Standalone ASan/UBSan smoke tests cover native operation families, not the entire differential suite. Initial eight-thread stress covers contraction, CRT and rank. Actual native search-exhaustion tests remain open.
 - N06 — Native package distribution, portable builds and supply-chain review. Local CI uses pinned actions, but four-version remote CI remains unverified. Only tested Linux/GCC scope claimed.
 - N07 — Hardware-calibrated data movement and geometry costs. Theoretical information cost and logical entries are not physical latency, energy or RAM.
-- N08 — Competitive performance benchmarks. Prior dev6 report records 78 passing tests; correctness in tested scope is not speed or memory superiority.
+- N08 — Competitive performance benchmarks. Local dev7 report records 84 passing tests; correctness in tested scope is not speed or memory superiority.
 
 ## Mathematical limitations (open)
 
 - M01 — Automatic sparse/dense representation selection and optimised compressed/block layouts. Coordinate sparse contraction counts matching products and bounds transient nonzero output entries, not index-building work, physical bytes or serialization. Accumulation order can affect coefficient-limit rejection; accepted results are exact.
 - M02 — Scalable Smith normal form and coefficient-growth mitigation. Bounded full integer SNF returns D,U,V for matrices up to 32×32. Tests check D=U*A*V, determinants ±1 and canonical diagonal; kernel does not independently multiply the certificate or run formal proof checking on every return. Work counts scan/update units rather than bit complexity; 4096-bit stored coefficient and quotient limits do not bound every GMP scratch value. Feasible inputs may be rejected by caps. No scalable/modular SNF algorithm.
-- M03 — General precision-propagating p-adic field semantics including negative valuations. Dev6 integral ring Z/p^N Z supports reduction, addition, subtraction, multiplication and unit inversion/division at fixed absolute precision; prime <=2^31−1, precision 1..4095, modulus <=4096 bits. No implicit precision adjustment or general Q_p arithmetic in dev6. Dev7 ball implementation is in progress and awaits full regression verification. Ring residues are not exact rationals without certificates.
+- M03 — General precision-propagating p-adic field semantics including negative valuations. Dev6 integral ring Z/p^N Z supports reduction, addition, subtraction, multiplication and unit inversion/division at fixed absolute precision; prime <=2^31−1, precision 1..4095, modulus <=4096 bits. No implicit precision adjustment or general Q_p arithmetic in dev6. Local dev7 ABI v6 bounded field balls now support negative valuations and precision propagation; all 84 local tests pass. Exponents ±4095, unit modulus <=4096 bits. Correlated uncertainty, automatic refinement, unrestricted precision and general number fields remain open. Ring residues are not exact rationals without certificates.
 - M04 — Higher-dimensional certified mean width. Planar shared-index cost has exact convex-hull predicates, integer-square-root grid bounds and rational logarithm with explicit tail. Float wrapper rejects excessive interval widths; precision is bounded and absolute, not universal relative accuracy.
 - M05 — General Euclidean tensor spectrum evaluation. Current planar model is deliberately narrow; no general ETG theorem is claimed.
 - M06 — General arithmetic tensor geometry, number fields and valuation-aware tensor families. Finite-field rank and bounded SNF/CRT/reconstruction are foundations, not a complete ATG implementation.
@@ -41,3 +41,5 @@ Status: 2026-12-15. Based on the local dev6 validated-scope report; dev7 p-adic 
 ## Promotion rule
 
 Remain at reference-foundation repair; no compiler/ISA/hardware promotion until in-scope limitations have been addressed with evidence. Future research objectives are tracked in TODO.md, and performance work is deferred in docs/PERFORMANCE_RESEARCH_ROADMAP.md. Do not equate missing external resources with resolved software defects or claim zero limitations based solely on passing tests.
+
+See [dev7 local validation](docs/DEV7_LOCAL_VALIDATION.md). The replacement import script was verified against a temporary local bare repository. Direct Git access from this environment fails DNS resolution for github.com; connected documentation writes work. Full source import remains an open task, not a completed GitHub deployment.
