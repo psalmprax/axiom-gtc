@@ -1,0 +1,106 @@
+# AXIOM-GTC — Master TODO and research gates
+
+Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred performance roadmap. [x] means implemented in the reported local dev6 scope, not necessarily uploaded or validated on GitHub. [ ] means open. The interrupted dev7 p-adic ball work is in progress and not promoted. This checklist is not a percentage-weighted completion metric. Close gates only with evidence. Preserve one active implementation branch targeting stage; master is stable.
+
+## G0 — Reference foundation
+- [x] Exact integer/rational matrix multiplication and optimal chain planning, with scalar work budget.
+- [x] Rational valuations and p-adic norms, coprime CRT with canonical reconstruction.
+- [x] Planar shared-index convex-hull cost, degenerate geometries and input validation.
+- [x] Local test suite and deterministic controls; CI configuration.
+- [x] Initialize private GitHub repository and master/stage/feature branch structure.
+- [ ] Import complete local source, tests, historical progress and validation logs; reconcile with GitHub documentation without overwriting it.
+- [ ] Configure branch protection and verify exact-head CI on Python 3.10–3.13.
+- [ ] Select distribution license and record provenance of mathematical claims.
+- [ ] Independent review (external dependency tracked separately).
+
+## G0/G1 — Reference hardening
+- [x] Logical input/output/work/coefficient caps and entry-constrained matrix-chain plans.
+- [x] Dense exact typed tensors and explicit multi-axis contraction.
+- [x] Certified planar cost intervals and bounded CRT integer recovery.
+- [x] Finite-field rank and bounded Smith diagonal invariant oracle.
+- [x] Pin local CI actions to full commits.
+- [x] Bounded general coordinate sparse exact contraction, scalar and multi-axis joins, native and reference.
+- [x] Bounded full integer SNF transforms and certificate tests (32×32, coefficient/work rejection).
+- [x] Fixed absolute-precision integral p-adic ring operations and unit division.
+- [ ] Byte-level live-memory accounting and stronger security isolation.
+- [ ] Broader numerical precision semantics, precision-propagating Q_p arithmetic including negative valuations (dev7 work in progress, full validation pending).
+- [ ] Scalable SNF algorithms, coefficient-growth mitigation, automatic dense/sparse selection, compressed-layout optimisation.
+- [ ] Theorem-level mathematical specification.
+
+## Native foundation repair (before G1 promotion)
+- [x] Compile C++17/GMP native dense contraction and matrix multiplication; standalone C ABI and explicit Python binding.
+- [x] Differential native vs reference tests, negative controls, standalone sanitizer smoke test; local verification script.
+- [x] Native port of remaining dev2 reference mathematical kernels and chain planner (ABI v2 historical).
+- [x] Native whole-chain execution and optimal logical peak-entry planning, including evaluation order and caps (ABI v3).
+- [x] Joint work-under-live-entry-cap Pareto planner (ABI v4), default live API; independent exhaustive validation.
+- [x] Bounded rational reconstruction with explicit uniqueness/coprimality checks in Python and C++ (ABI v4).
+- [x] Native Smith certificates, integral p-adic ring and coordinate sparse contraction (ABI v5).
+- [x] Optional Linux subprocess containment across current dev6 native operation families, timeout and transfer rejection tests, actual CPU/AS limit harness.
+- [x] Initial concurrent native smoke tests (256 tasks across eight threads).
+- [ ] Rust core and versioned ABI consumer; differential testing against native and reference code; toolchain lock.
+- [ ] Stress actual native kernel exhaustion, audit parent/worker allocations, stronger security isolation where necessary, byte-level live-memory and GMP allocation accounting.
+- [ ] Native search-exhaustion stress and general DAG optimisation.
+- [ ] Zero-copy or batched interface, fuzzing, broader concurrency, portability and native package build/distribution.
+- [ ] Competitive performance benchmarks with reproducible baselines; no unsupported speed claims.
+
+## G1 — Mathematical fidelity
+- [ ] Review original ETG/ATG and adelic manuscripts; map definitions, hypotheses, propositions and status to implementation spec. No implicit unproved assumptions.
+- [ ] General typed tensor IR and tensor-network planning, advanced sparse layouts and comprehensive resource bounds; integrate dense/sparse contraction primitives.
+- [ ] ETG: higher-dimensional mean-width estimates with error bounds; shared-index instances and negative controls; explicitly separate conjectures from theorems; general Euclidean spectrum scope.
+- [ ] ATG: finite fields, modular matrices, integrate bounded SNF and rational reconstruction, valuation-aware tensor examples, extend integral ring arithmetic to precision-propagating p-adic field semantics; general arithmetic tensor geometry scope.
+- [ ] Adelic comparisons only for proven or explicitly conditional tensor families; certificates and independent review.
+- Gate: small independently calculated fixtures, property tests, rejection of out-of-domain inputs, exact certificates where possible.
+
+## G2 — Representation and optimisation
+- [ ] Tensor-network graph and contraction planning with memory and arithmetic costs; deterministic fallback.
+- [ ] Representation equivalence and cost-aware arithmetic-domain selection (conversion and reconstruction included).
+- [ ] Adaptive topology and representation discovery across dense, sparse, tensor-network, modular, geometric and exact rational representations.
+- [ ] Quantum-inspired complex state evolution and structured search; compare against classical baselines.
+- [ ] Computational operator discovery, cross-domain algebraic invariants, bounded search and verification; recurrent representation refinement.
+- [ ] Hardware-calibrated data movement and geometry cost models; do not identify theoretical geometry with measured energy or latency.
+- [ ] Compare conventional planning with ETG, ATG, combined and negative-control features on frozen workloads.
+- Gate: correctness parity, compilation overhead and resource measurements against strong baselines; no promotion without incremental benefit.
+
+## G3 — Compiler/runtime
+- [ ] Rust-native core and differential tests; toolchain lock and reproducible builds (foundation work starts before G1).
+- [ ] Typed MLIR dialect, verifier, passes and lowering to existing CPU/GPU backends.
+- [ ] Certified numerical error and exact semantics contracts; compositional Lean/SMT checks where applicable.
+- [ ] Runtime resource budgets, profiling, deterministic plan provenance, safe fallback and versioned API.
+- [ ] Optimised native kernels, SIMD/GPU backends and C++ LLVM/MLIR integration where measured benefit justifies them; Python remains interface/reference, not required for native execution.
+- Gate: differential tests, invalid IR rejection, benchmark reproducibility, independent review.
+
+## G4 — ISA/assembler
+- [ ] Profile real workloads and select stable bottleneck primitives before ISA design.
+- [ ] Specify RISC-V custom encodings, ABI, memory semantics, exceptions, and reference interpreter.
+- [ ] Assembler/disassembler, simulator and compiler lowering; differential execution and fuzzing.
+- Gate: instruction-level correctness and incremental performance evidence versus existing ISA/vector extensions.
+
+## G5 — Hardware
+- [ ] RTL for measured bottleneck kernels; reference simulator equivalence and synthesis.
+- [ ] FPGA prototype, timing closure, resource utilisation, latency, throughput and power measurements including transfer costs.
+- [ ] ASIC feasibility only if FPGA/compiler results justify cost; no manufacturing commitment.
+
+## G6 — Integration and research evaluation
+- [ ] Audit overlap with SCIENTIA-X and APEDP before porting reusable functionality.
+- [ ] Optional versioned Python/Rust/C ABI adapters; no circular dependencies; downstream fallback and integration tests.
+- [ ] Quantum simulation benchmarks with low/high entanglement controls, error and rank growth.
+- [ ] Neural/tensor compiler, scientific and exact arithmetic workloads with independent frozen tests, matched resource budgets and reproducible comparisons.
+- [ ] Independent external review; publish only appropriately qualified results.
+
+## Deferred performance research — P01–P12
+See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_ROADMAP.md) for quantitative examples, benchmark protocol, baselines, ablations and caveats. Retained for later; no change to current promotion gate.
+- [ ] P01 Import and verify full native foundation; resolve known in-scope limitations before stage promotion.
+- [ ] P02 Implement byte-level resource accounting and safe native interfaces.
+- [ ] P03 Establish native performance and peak-memory baselines before adding research optimisers.
+- [ ] P04 Benchmark sparse/dense format crossover and automatic representation selection.
+- [ ] P05 Benchmark joint arithmetic/memory planning against strong contraction planners, including search overhead.
+- [ ] P06 Evaluate bounded modular arithmetic and rational reconstruction against direct exact arithmetic.
+- [ ] P07 Specify and validate theorem-level ETG/ATG/adelic semantics; isolate their incremental contribution.
+- [ ] P08 Implement adaptive arithmetic/representation selection with equivalence certificates and bounded search.
+- [ ] P09 Calibrate geometric costs against measured memory traffic, latency and energy.
+- [ ] P10 Benchmark compiler optimisations; only then justify custom ISA, assembler and FPGA work.
+- [ ] P11 Validate integrations with SCIENTIA-X, APEDP, neural networks and quantum simulation on independent workloads.
+- [ ] P12 Report competitive results, limitations, negative results and reproducibility evidence before any superiority claim.
+
+## Promotion
+See [LIMITATIONS.md](LIMITATIONS.md) for the open implementation limitations and separately tracked blockers. Keep the current foundation gate open. Prior local dev6 report: 78 passing test methods, not a proof of completeness or competitive performance. No new tests executed for this documentation change.
