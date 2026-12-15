@@ -3,7 +3,7 @@ import unittest
 from fractions import Fraction as F
 from itertools import product
 from axiom_gtc.finite_certificates import verify_restriction
-from axiom_gtc.sparse_certificates import verify_sparse_restriction, verify_sparse_json
+from axiom_gtc.sparse_certificates import verify_sparse_restriction, verify_sparse_json, discover_coordinate_subrank, verify_sparse_decomposition
 
 
 def entries(shape, values):
@@ -67,6 +67,38 @@ class SparseCertificates(unittest.TestCase):
                 verify_sparse_json(bad)
         obj['target']=[]
         self.assertFalse(verify_sparse_json(json.dumps(obj).encode('ascii')))
+
+
+    def test_coordinate_discovery(self):
+        n=10**9
+        source=[((0,0,0),F(2,3)),((n-1,n-1,n-1),F(-4,5))]
+        result=discover_coordinate_subrank((n,n,n),source,2)
+        self.assertEqual(result['status'],'found')
+        self.assertEqual(result['dimension'],2)
+        self.assertTrue(verify_sparse_restriction((n,n,n),source,(2,2,2),
+                        [((0,0,0),1),((1,1,1),1)],result['maps']))
+        self.assertEqual(discover_coordinate_subrank((n,n,n),source,2,candidate_budget=0)['status'],'exhausted')
+        self.assertEqual(discover_coordinate_subrank((n,n,n),source,2,work_budget=0)['status'],'exhausted')
+        w=[((0,0,1),1),((0,1,0),1),((1,0,0),1)]
+        self.assertEqual(discover_coordinate_subrank((2,2,2),w,2)['status'],'no_coordinate_witness')
+        self.assertEqual(discover_coordinate_subrank((2,2,2),w,2,candidate_budget=1)['status'],'exhausted')
+        full=[((0,0),1),((0,1),1),((1,0),1),((1,1),2)]
+        self.assertEqual(discover_coordinate_subrank((2,2),full,2)['status'],'no_coordinate_witness')
+        gf=[((0,0),2),((1,1),1)]
+        self.assertEqual(discover_coordinate_subrank((2,2),gf,2,prime=3)['status'],'found')
+
+    def test_sparse_decomposition(self):
+        n=10**9
+        term=([((n-1,),F(2,3))],[((n-1,),3)])
+        self.assertTrue(verify_sparse_decomposition((n,n),[((n-1,n-1),2)],(term,)))
+        self.assertFalse(verify_sparse_decomposition((n,n),[],(term,)))
+        binary=([((0,),1)],[((0,),1)])
+        self.assertTrue(verify_sparse_decomposition((1,1),[],(binary,binary),prime=2))
+        self.assertTrue(verify_sparse_decomposition((1,1),[],()))
+        with self.assertRaises(ValueError):
+            verify_sparse_decomposition((2,2),[],(([((0,),1)],),))
+        with self.assertRaises(ValueError):
+            verify_sparse_decomposition((256,256),[],(([((i,),1) for i in range(256)],)*2,))
 
 
 if __name__ == '__main__':
