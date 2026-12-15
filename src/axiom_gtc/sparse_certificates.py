@@ -649,14 +649,7 @@ def discover_order3_subrank2(shape, source, *, prime=None, candidate_budget=256,
     return result('no_block_witness')
 
 
-def sparse_shared_index_tensor(legs, factors):
-    """Build the canonical shared-index product in sparse coordinates.
-
-    Ordered factors are (sorted incident-leg tuple, cardinality).
-    Each factor label determines one digit on each incident leg, with the
-    last incident factor varying fastest. The map from label assignments
-    to tensor coordinates is injective because every factor has a leg.
-    """
+def _shared_index_admission(legs, factors):
     if type(legs) is not int or not 2 <= legs <= 6:
         raise ValueError('invalid leg count')
     if type(factors) not in (tuple, list) or len(factors) > 16:
@@ -682,6 +675,22 @@ def sparse_shared_index_tensor(legs, factors):
     # Include per-coordinate work and deterministic canonical sorting.
     if support * (legs * (1 + support.bit_length()) + visits) > MAX_WORK:
         raise ValueError('shared-index construction work exceeded')
+    return shape, support
+
+
+def sparse_shared_index_tensor(legs, factors):
+    """Build the canonical shared-index product in sparse coordinates.
+
+    Ordered factors are (sorted incident-leg tuple, cardinality).
+    Each factor label determines one digit on each incident leg, with the
+    last incident factor varying fastest. The map from label assignments
+    to tensor coordinates is injective because every factor has a leg.
+    """
+    shape, _ = _shared_index_admission(legs, factors)
+    return shape, _shared_index_entries(legs, factors)
+
+
+def _shared_index_entries(legs, factors):
     entries = []
     for labels in product(*(range(cardinality) for _, cardinality in factors)):
         coordinates = [0] * legs
@@ -689,7 +698,7 @@ def sparse_shared_index_tensor(legs, factors):
             for i in incident:
                 coordinates[i] = coordinates[i] * cardinality + label
         entries.append((tuple(coordinates), 1))
-    return shape, tuple(sorted(entries))
+    return tuple(sorted(entries))
 
 
 def verify_sparse_two_error(shape, y, z, g, e, *, b, q, epsilon):
@@ -735,7 +744,12 @@ def sparse_two_error_cut_bound(legs, factors, z, g, e, cut, *, b, q, epsilon):
     sparse elimination. The observed cut rank is independently measured
     by elimination on z, not computed from the bound or from factor labels.
     """
-    shape, y = sparse_shared_index_tensor(legs, factors)
+    shape, support = _shared_index_admission(legs, factors)
+    blocks = (z, g, e)
+    if (any(type(block) not in (tuple, list) for block in blocks)
+            or support + sum(map(len, blocks)) > MAX_STORED):
+        raise ValueError('aggregate two-error entry budget exceeded')
+    y = _shared_index_entries(legs, factors)
     rank = sparse_flattening_rank(shape, y, cut)
     cut_set = set(cut)
     crossing = prod(d for incident, d in factors

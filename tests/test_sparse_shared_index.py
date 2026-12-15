@@ -4,6 +4,7 @@ from fractions import Fraction
 from itertools import combinations, permutations, product
 from random import Random
 from unittest import TestCase
+from unittest.mock import patch
 
 from axiom_gtc.finite_certificates import shared_index_tensor, two_error_cut_bound
 from axiom_gtc.sparse_certificates import (
@@ -188,3 +189,20 @@ class SparseSharedIndexTests(TestCase):
                 self.assertEqual(replay['source_rank'], 4)
                 self.assertEqual(replay['observed_rank'], observed)
                 self.assertLessEqual(replay['rank_lower'], observed)
+
+    def test_combined_admission_precedes_source_and_rank(self):
+        factors = (((0, 1), 2),)
+        prefix = 'axiom_gtc.sparse_certificates.'
+        with patch(prefix + 'MAX_STORED', 3), \
+                patch(prefix + '_shared_index_entries') as build, \
+                patch(prefix + 'sparse_flattening_rank') as rank:
+            with self.assertRaisesRegex(ValueError, 'aggregate two-error'):
+                sparse_two_error_cut_bound(2, factors, [None, None], (), (),
+                                            (0,), b=0, q=1, epsilon=0)
+            build.assert_not_called()
+            rank.assert_not_called()
+        z = (((0, 0), 1), ((1, 1), 1))
+        with patch(prefix + 'MAX_STORED', 4):
+            self.assertEqual(sparse_two_error_cut_bound(
+                2, factors, z, (), (), (0,), b=0, q=1, epsilon=0
+            )['observed_rank'], 2)
