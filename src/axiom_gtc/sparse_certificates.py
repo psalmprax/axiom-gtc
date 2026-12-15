@@ -240,6 +240,43 @@ def verify_sparse_json(payload):
                                      [_wire_entries(m,p) for m in maps],prime=p)
 
 
+def encode_sparse_restriction_json(source_shape, source, target_shape, target,
+                                   maps, *, prime=None):
+    """Emit deterministic version-1 JSON only for an exactly verified witness.
+
+    Storage limits are applied before materializing the encoded entries.
+    The public decoder independently replays the emitted bytes; a false
+    witness raises instead of producing a purported certificate.
+    """
+    s, t = _shape(source_shape), _shape(target_shape)
+    _field(prime)
+    if len(s) != len(t) or type(maps) not in (tuple, list) or len(maps) != len(s):
+        raise ValueError('one sparse map per leg required')
+    blocks = (source, target, *maps)
+    if (any(type(x) not in (tuple, list) for x in blocks)
+            or sum(map(len, blocks)) > MAX_STORED):
+        raise ValueError('aggregate input entry budget exceeded')
+
+    def encode_entries(shape, block):
+        encoded = []
+        for coordinate, value in _entries(shape, block, prime).items():
+            if isinstance(value, Fraction):
+                value = (value.numerator if value.denominator == 1
+                         else [value.numerator, value.denominator])
+            encoded.append([coordinate, value])
+        return encoded
+
+    obj = dict(version=1, kind='sparse_restriction', prime=prime,
+               source_shape=s, source=encode_entries(s, source),
+               target_shape=t, target=encode_entries(t, target),
+               maps=[encode_entries((m, n), block)
+                     for n, m, block in zip(s, t, maps)])
+    payload = json.dumps(obj, sort_keys=True, separators=(',', ':')).encode('ascii')
+    if verify_sparse_json(payload) is not True:
+        raise ValueError('false sparse restriction witness')
+    return payload
+
+
 def discover_coordinate_subrank(shape, source, dimension, *, prime=None,
                                 candidate_budget=4096, work_budget=MAX_WORK):
     """Bounded induced-diagonal search, not general subrank optimization.

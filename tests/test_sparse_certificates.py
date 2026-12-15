@@ -4,6 +4,7 @@ from fractions import Fraction as F
 from itertools import product
 from axiom_gtc.finite_certificates import verify_restriction
 from axiom_gtc.sparse_certificates import verify_sparse_restriction, verify_sparse_json, discover_coordinate_subrank, verify_sparse_decomposition
+from axiom_gtc.sparse_certificates import discover_matrix_subrank, encode_sparse_restriction_json
 
 
 def entries(shape, values):
@@ -11,6 +12,37 @@ def entries(shape, values):
 
 
 class SparseCertificates(unittest.TestCase):
+
+    def test_restriction_json_export_replays_discovered_matrix(self):
+        shape = (2, 2)
+        target = [((0, 0), 1), ((1, 1), 1)]
+        for prime, source in (
+            (None, [((0, 0), 2), ((0, 1), F(1, 3)), ((1, 1), 1)]),
+            (5, [((0, 0), 2), ((0, 1), 3), ((1, 1), 1)]),
+        ):
+            maps = discover_matrix_subrank(shape, source, 2, prime=prime)['maps']
+            payload = encode_sparse_restriction_json(shape, source, shape, target, maps, prime=prime)
+            self.assertIs(verify_sparse_json(payload), True)
+            self.assertEqual(payload, encode_sparse_restriction_json(
+                list(shape), tuple(source), list(shape), tuple(target), list(maps), prime=prime))
+            obj = json.loads(payload)
+            self.assertEqual(obj['source'][1][1], [1, 3] if prime is None else 3)
+            obj['target'][0][1] = 2
+            self.assertIs(verify_sparse_json(json.dumps(obj).encode('ascii')), False)
+            with self.assertRaisesRegex(ValueError, 'false sparse restriction witness'):
+                encode_sparse_restriction_json(shape, source, shape, [((0, 0), 2), target[1]],
+                                               maps, prime=prime)
+
+    def test_restriction_json_export_admits_only_bounded_wire_data(self):
+        with self.assertRaisesRegex(ValueError, 'aggregate input entry budget exceeded'):
+            encode_sparse_restriction_json((1,), [((0,), 1)] * 4097, (1,), [], ([],))
+        with self.assertRaises(ValueError):
+            encode_sparse_restriction_json((1,), [((0,), True)], (1,), [], ([],))
+        coeff = 2**255 - 1
+        src = [((i,), coeff) for i in range(1600)]
+        with self.assertRaisesRegex(ValueError, 'JSON byte budget'):
+            encode_sparse_restriction_json((1600,), src, (1,), [], ([],))
+
     def test_huge_logical_shape(self):
         n=10**9
         source=[((n-1,n-1,n-1),F(2,3))]
