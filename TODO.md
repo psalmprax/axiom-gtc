@@ -174,9 +174,11 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [ ] R02 deterministic budgeted identity search, cost and independent holdouts.
 - [x] R03 exact field-aware rank for a specified nontrivial bipartition over Q or bounded prime fields.
 - [x] R03 canonical all-cut enumeration with aggregate work preflight and finite rank/subrank bounds; tests for field-specific rank, witnessed monotonicity, direct sums/products and equal-invariant GHZ/W fixtures (candidate CI pending).
-- [ ] R03 stronger spectral invariants and explicit witnessed subrank certificates beyond coordinate lower bound; broader independent differential tests.
+- [x] R03 explicit diagonal restriction subrank certificate and 2x2x2 determinant-pencil discriminant obstruction (zero/nonzero); exhaustive F2 local invertible-map test fixtures, CI pending.
+- [ ] R03 higher-dimensional spectral invariants, automatic subrank witness search and independent differential review.
 - [x] R04 finite exact decomposition, dyadic denominator, divisibility and squared rational Frobenius residual checks; valid and perturbed witnesses; intermediate decomposition addition cap.
-- [ ] R04 shared-index Y structure, theorem hypothesis audit, certified cut-rank estimate and outward-rounded logarithmic bounds.
+- [x] R04 bounded canonical shared-index product construction, crossing-rank verification, finite robust cut-rank theorem hypothesis check, exact outward-rounded dyadic log bound and independent observed rank (candidate CI pending).
+- [ ] R04 independent theorem-proof audit, expanded sparse/shared-index layouts and broader theorem-level differential validation; no asymptotic inference.
 - [ ] R05 ETG normalized geometric cost and conventional-planner ablations.
 - [ ] R06 explicit adelic domains, heights and comparison hypotheses.
 - [ ] R07 primary absolute-shtuka definition and ordinary/local comparison (source-dependent).
