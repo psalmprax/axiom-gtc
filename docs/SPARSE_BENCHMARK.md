@@ -441,3 +441,71 @@ python benchmarks/csr_chain_plan_validate.py build/native/libaxiom_gtc_native.so
 ```
 
 The existing csr_kernel_harness.py also extracts the appended prepared-chain implementation for isolated reproduction. Next: complete public Python A/B and per-plan physical allocation measurements; prepared-chain batched vectors with bounded scratch reuse, adaptive sparse intermediates and general sparse matrix-matrix chains. No claim of compiler-level fusion or general tensor-geometry advantage.
+
+## Batched prepared-chain execution and runtime AVX-512 — 2026-12-15
+
+Source commit 72087f47b1a901945feceb60f18113e5f8a4d490. Optional additive ABI-10 symbol gtc_csr_chain_plan_execute_batch and Python CSRChainPlanI64.execute_batch. Prior immutable prepared-chain exact-head CI passed on 2f074be (49458210143). Existing single-vector, unplanned and general GMP paths are unchanged.
+
+### Design, exactness and resource contract
+
+Apply a fixed immutable matrix chain to a block of 1..128 dense int64 vectors, packed row-major (coordinate i, vector j at i*count+j); output uses the same layout. Reuse the owned matrix pattern and coefficients across all lanes and stages. One native invocation and at most one scratch allocation containing two widest-dimension blocks for a multi-stage nonzero call. Compact stages zero-fill once and evaluate only nonempty rows; compute the next maximum from actual computed row sums, not a second scan over the dense intermediate block. Portable scalar loop specializes counts 4, 8 and 16 and handles every other supported count. On x86-64 GCC/Clang, select AVX-512F+DQ only after runtime CPU feature checks; vectorize magnitude discovery and stage arithmetic for counts 8 and 16, retaining the scalar path for other counts. Compile with -DGTC_DISABLE_BATCH_SIMD to force portable code. No globally raised ISA requirement, no parallel threads, no approximate arithmetic.
+
+The original conservative exact int64 stage bound is checked using the maximum magnitude across the entire block. Because the matrices are shared, this is equivalent to requiring the individual conservative bound for every lane. The bound covers each product and partial sum in canonical coefficient order. SIMD multiply-low and addition are exact under that proof, with no overflow or wrap in accepted computations; unsigned magnitude handles INT64_MIN and rejects it before computation. All shape, aggregate work and byte checks precede arithmetic. Work charges stored matrix coefficients times vector count (including zeros); input byte budget charges the entire dense block; output budget must cover one widest-dimension block. Two scratch blocks, retained plan allocation and allocator overhead are additional costs and not fully charged. Direct final publication occurs only after all potential failure checks; a rejected lane leaves the entire output unchanged. Zero shortcuts follow right-to-left evaluation order. No raw buffer overlap, concurrent mutation or concurrent plan free; Python context manager retains the existing lifetime lock. There is no implicit fallback to arbitrary precision or sparse matrix-matrix chain execution.
+
+Example, with a chain having three input coordinates:
+```python
+from array import array
+with engine.prepare_csr_chain_i64([a_csr, b_csr]) as plan:
+    # Vectors [1,2,3] and [4,5,6], interleaved by coordinate.
+    y = plan.execute_batch(array("q", [1,4,2,5,3,6]), 2)
+```
+Return a flat array('q') with the output coordinates interleaved in the same way. Optional symbol absence raises NotImplementedError. Preparation still costs time and memory; no automatic batching of existing calls.
+
+### Matched prepared-operand batch comparison
+
+All twelve prior prepared chain configurations unchanged. Counts 4 and 16; deterministic independent vectors, with Python arbitrary-precision oracle for every lane. Fixture-specific absolute bounds ensure every intermediate int64 partial sum fits. Seven alternating timing batches per method and configuration, 30 calls per batch at widest dimension <=256, otherwise 10. Baseline: repeated single-vector prepared native calls, independent input and preallocated output vectors. Candidate: one native batch invocation, prepacked interleaved input and preallocated output block. SciPy: prepared int64 CSR matrices multiplied by a dense block (specialized sparse-dense multi-vector product), including returned-block allocation per stage. All evaluate identical right association and mathematical vectors. Input packing, plan preparation, SciPy operand construction and verification excluded from timing. Baseline outputs are separate arrays, candidate/SciPy interleaved blocks; no layout conversion is timed. Full public Python wrapper overhead not measured. Oracle checks after warmup and every timed batch.
+
+Isolated native build from exact previous prepared-chain suffix 6bd57de00c4271e73fb47a2fc3446a02287d6a3d plus appended batch source 6fc669e6a474b0410db1954da29f701182b62173, minimal default-budget guard, GCC 14.2.0 -O3 C++17 with warnings as errors, Linux x86_64 AMD EPYC 9V74 with AVX-512F+DQ, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0; single-thread environment variables. Disassembly confirmed vpmullq instructions in the SIMD build. The 4-vector stage is scalar; both counts can use SIMD magnitude discovery. No claim for other CPU targets or batch sizes. Median microseconds per complete batch, not per vector.
+
+| Case / density | Matrices | Vectors | Repeated single µs | Batch µs | SciPy block µs | Speedup |
+|---|---:|---:|---:|---:|---:|---:|
+| 64 / 1% | 8 | 4 | 6.620 | 5.165 | 24.528 | 1.28x |
+| 64 / 1% | 8 | 16 | 25.454 | 4.298 | 27.493 | 5.92x |
+| 64 / 10% | 4 | 4 | 8.122 | 4.137 | 19.804 | 1.96x |
+| 64 / 10% | 4 | 16 | 37.216 | 4.574 | 30.321 | 8.14x |
+| 256 / 1% | 4 | 4 | 13.857 | 11.261 | 22.077 | 1.23x |
+| 256 / 1% | 4 | 16 | 55.175 | 8.488 | 46.057 | 6.50x |
+| 256 / 5% | 4 | 4 | 31.980 | 20.282 | 52.930 | 1.58x |
+| 256 / 5% | 4 | 16 | 127.814 | 22.716 | 149.565 | 5.63x |
+| 512 / 1% | 8 | 4 | 60.197 | 51.641 | 103.669 | 1.17x |
+| 512 / 1% | 8 | 16 | 240.083 | 41.421 | 271.559 | 5.80x |
+| 1024 / 0.5% | 4 | 4 | 62.914 | 48.257 | 96.007 | 1.30x |
+| 1024 / 0.5% | 4 | 16 | 251.897 | 58.519 | 290.847 | 4.30x |
+| 2048 / 0% | 4 | 4 | 10.264 | 6.147 | 22.518 | 1.67x |
+| 2048 / 0% | 4 | 16 | 41.641 | 21.134 | 34.190 | 1.97x |
+| rectangular / 3% | 4 | 4 | 8.534 | 5.260 | 15.152 | 1.62x |
+| rectangular / 3% | 4 | 16 | 32.358 | 5.061 | 23.623 | 6.39x |
+| wide / 0.001% | 2 | 4 | 49.124 | 46.396 | 48.849 | 1.06x |
+| wide / 0.001% | 2 | 16 | 208.036 | 140.856 | 125.226 | 1.48x |
+| dense-row / 20% | 3 | 4 | 24.125 | 17.123 | 40.164 | 1.41x |
+| dense-row / 20% | 3 | 16 | 96.308 | 15.772 | 113.339 | 6.11x |
+| holdout-wide / 0.02% | 3 | 4 | 99.510 | 103.057 | 83.157 | 0.97x |
+| holdout-wide / 0.02% | 3 | 16 | 376.094 | 112.928 | 276.348 | 3.33x |
+| holdout-rect / 12% | 3 | 4 | 15.436 | 8.237 | 24.694 | 1.87x |
+| holdout-rect / 12% | 3 | 16 | 60.041 | 7.319 | 57.926 | 8.20x |
+
+Batch is faster than repeated prepared GTC calls on 23/24 comparisons and below same-run SciPy block medians on 22/24. All twelve 16-vector comparisons improved over repeated GTC; nonempty gains 1.48–8.20x. 256/5%, 16 vectors: 127.814 -> 22.716 µs, versus SciPy 149.565 µs. New rectangular 12%, 16 vectors: 60.041 -> 7.319 µs. 10000-wide/0.001%, 16 vectors: 208.036 -> 140.856 µs, still slower than SciPy 125.226 µs. 4096-wide/0.02%, 4 vectors: 99.510 -> 103.057 µs, a regression, and slower than SciPy 83.157 µs. The initial scalar block variant regressed on wide cases; tracking maxima during actual row computation reduced that overhead, then explicit runtime SIMD improved the 16-vector case. No universal acceleration or statistical superiority claim: prepared direct ctypes and SciPy allocate differently, shared-host noise, seven repetitions and synthetic fixtures limit generalization. No measured physical memory improvement. Hardware acceleration is conditional; portable timing is not claimed to match SIMD. No new untouched holdout. Do not multiply these ratios with earlier single-vector or preparation comparisons.
+
+[Raw timing data](csr-chain-batch-ab.csv): 504 rows, Git blob 7b2318a1f11d1c3f24b596fe9a6e55b9a094966c. All timed batch results independently verified.
+
+### Validation and reproduction
+
+Isolated differential harness passed 500 seeded rectangular batch patterns with 12,575 exact vector oracle comparisons per build, including counts 1,3,4,8,16,17,128, zero lanes, malformed lengths/counts, insufficient work, INT64_MIN and late-stage overflow rejection with unchanged output. 320 concurrent batch calls sharing an immutable handle per build. Both runtime SIMD-enabled and forced-portable builds passed the same checks, and standalone ASan/UBSan smoke passed on both including exact output-byte boundaries. Added two full-project Python regression methods and direct native smoke. Local full checkout unavailable; full Python/native/Rust CI required, not inferred from isolated results. Native source and raw CSV transfer hashes verified.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python benchmarks/csr_chain_batch_ab.py build/native/libaxiom_gtc_native.so
+python benchmarks/csr_chain_batch_validate.py build/native/libaxiom_gtc_native.so
+```
+
+For isolated reproduction use the existing csr_kernel_harness.py on the exact source revision; for forced-portable validation compile the extracted source with -DGTC_DISABLE_BATCH_SIMD and the same warning/optimization flags. Next: adaptive sparse intermediate blocks and compact dependency maps for wide cases, matched public Python timings (including packing/preparation), independent workloads and physical memory accounting. General sparse matrix-matrix chains, multicore scheduling and geometry-guided fusion remain research/engineering work.

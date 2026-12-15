@@ -37,3 +37,5 @@ Specialized native CSR chain-vector action now evaluates right-associated chains
 Adaptive chain validation and certified direct final-vector publication improve the existing native chain by up to 1.83x on nonempty fixtures (4.87x empty); matched specialized SciPy comparison reports five wins and five losses, not a general competitive claim.
 
 Immutable prepared numeric chain snapshots reuse validation and compact hypersparse rows. Twelve changing-vector prepared-API cases record lower medians than unplanned GTC and same-run SciPy, with preparation cost and logical payload reported separately. See docs/SPARSE_BENCHMARK.md; not a universal or full Python performance claim.
+
+Prepared chain batches now support 1–128 interleaved vectors and runtime-dispatched AVX-512 for counts 8/16. In the isolated prepared-API comparison, 23/24 medians improve over repeated single calls and 22/24 beat same-run SciPy block multiplication; preparation, packing and full Python costs excluded. Wide-case losses documented.

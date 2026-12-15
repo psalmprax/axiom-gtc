@@ -142,7 +142,9 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [x] Adaptive chain validation, borrowed input, one scratch allocation and direct certified final vector; 270 matched native/SciPy timing batches and 820 oracle cases; 1.11–1.83x nonempty gains over previous native chain.
 - [x] Adaptive chain exact-head CI passed (49457320836).
 - [x] Owned immutable prepared numeric chain descriptors and compact hypersparse rows; 2,320 exact oracle cases, 432 timing records including preparation, twelve prepared medians below unplanned and same-run SciPy.
-- [ ] Verify exact-head CI for prepared numeric chain; measure public Python API, retained physical allocations and independent competitive holdouts; batched vectors, adaptive sparse intermediates and general sparse matrix chains remain open.
+- [x] Prepared numeric chain exact-head CI passed (49458210143).
+- [x] Batched prepared-chain execution with guarded runtime AVX-512 and portable fallback; 504 timing records, 12,575 vector oracle comparisons and 320 concurrent batches per build.
+- [ ] Verify exact-head CI for batch candidate; measure public Python and retained physical allocations, new independent workloads, adaptive sparse intermediate blocks and general sparse matrix chains.
 - [ ] S05/S06 remaining: general rational/tensor binary paths, adaptive workspace choices, optimize COO materialization and prepared API, measure allocation costs; pre-freeze new larger/rational/hypersparse cases. See docs/SPARSE_BENCHMARK.md.
 - [ ] Profile native sparse path and reduce serialization, key allocation and conversion overhead; larger and rational frozen holdouts before tuning. Do not add unrelated primitives or bump ABI for compatible changes.
 - [ ] Complete C++ readability cleanup and split translation units incrementally; prime validation repeated-cost optimisation and independent regression checks.
