@@ -75,3 +75,9 @@ Added C++17/GMP exact dense contraction (including scalar, outer and multi-axis 
 - ABI v9: configurable per-thread joint candidate/state budgets within existing hard ceilings; initial leaf states checked, status 3 preserved. Python and worker expose settings and restore or isolate them. No change to legacy work/peak modes.
 - 101/101 local unittest methods, release CTest and standalone ASan/UBSan CTest passed; five new methods, including 128 mixed-budget concurrent calls. Seven source/test/package blobs match local files (8b625bc).
 - Dev10 exact-head CI passed (49425183985). Dev11 exact-head CI pending at recording. Full-default-ceiling stress, allocator accounting and mathematical limitations remain open; no new performance claim or promotion. See docs/DEV11_VALIDATION.md.
+
+## 0.1.0.dev12 — coordinated engineering and mathematical repair
+
+- Dev11 exact-head remote CI passed (49426122766). ABI 10 native zero-copy input i64 dot batches and mean directional width bounds, adaptive representation/domain selection, Smith certificate verification, exact-source p-adic refinement, scalar rational product formula check; CMake install and worker timeout group/environment hardening; initial Rust kernel and C ABI consumer, pinned CI (unverified locally).
+- 108/108 local unittest methods, release CTest and standalone ASan/UBSan CTest passed; 120 adaptive cases and 16-dimensional geometry tests; 50-seed full-chain stress sweep found no full-default-ceiling witness. 36 fresh-process exact-result-matched benchmark samples, no physical-memory reduction established; dense planning overhead remains. All changed source/test/build/benchmark blob hashes matched local records. Dev12 remote CI pending.
+- All 17 limitation categories audited simultaneously; no premature closure. See docs/DEV12_VALIDATION.md, docs/FOUNDATION_LIMITATION_AUDIT.md and docs/MATHEMATICAL_SCOPE.md. No stage promotion.

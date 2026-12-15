@@ -1,6 +1,6 @@
 # AXIOM-GTC — Master TODO and research gates
 
-Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred performance roadmap. [x] means implemented in the documented dev7–dev11 scope now imported to GitHub; local validation does not imply remote CI success. [ ] means open. The local dev7 bounded p-adic ball implementation has passed local verification and is not promoted. This checklist is not a percentage-weighted completion metric. Close gates only with evidence. Preserve one active implementation branch targeting stage; master is stable.
+Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred performance roadmap. [x] means implemented in the documented dev7–dev12 scope now imported to GitHub; local validation does not imply remote CI success. [ ] means open. The local dev7 bounded p-adic ball implementation has passed local verification and is not promoted. This checklist is not a percentage-weighted completion metric. Close gates only with evidence. Preserve one active implementation branch targeting stage; master is stable.
 
 ## G0 — Reference foundation
 - [x] Exact integer/rational matrix multiplication and optimal chain planning, with scalar work budget.
@@ -14,6 +14,9 @@ Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred perform
 - [ ] Independent review (external dependency tracked separately).
 
 ## G0/G1 — Reference hardening
+- [x] Bounded adaptive dense/sparse plan, independent Smith certificate verification, exact-source p-adic refinement and coarse native higher-dimensional mean-width bounds (dev12).
+- [x] Bounded integer dot direct/modular selection with inferred CRT bound; scalar rational product formula check, not general adelic tensor comparison.
+- [ ] Tight normalized geometric price bounds and proposition-level ETG/ATG/adelic verification; full-default native exhaustion witness and Rust execution validation.
 - [x] Logical input/output/work/coefficient caps and entry-constrained matrix-chain plans.
 - [x] Dense exact typed tensors and explicit multi-axis contraction.
 - [x] Certified planar cost intervals and bounded CRT integer recovery.
@@ -29,6 +32,10 @@ Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred perform
 - [ ] Theorem-level mathematical specification.
 
 ## Native foundation repair (before G1 promotion)
+- [x] Native aligned signed-int64 borrowed-buffer batched dot path with exact GMP accumulation, byte/work checks and rejection tests (dev12 ABI 10).
+- [x] Native library/header CMake install verification; worker minimal environment and timeout process-group kill (bounded scope).
+- [x] Initial Rust checked kernel and versioned ABI consumer source + pinned CI configuration (Rust execution validation still open).
+- [x] Pilot exact-integer latency and peak RSS measurement, reproducible script and raw samples; broader competitive benchmarking remains open.
 - [x] Configurable native joint planner candidate and state ceilings; actual reduced-threshold C++ exhaustion, recovery, concurrency and worker propagation tests (dev11 ABI v9).
 - [x] Native per-operation scalar and bulk coefficient input byte accounting, direct ABI rejection and thread-local restoration (dev10 ABI v8).
 - [x] Aggregate bulk coefficient input byte budget before Python-to-native transfer (dev9); shared across operands and worker integration.
@@ -118,4 +125,6 @@ Dev9: 92 local tests passed; five source/test/package blobs matched local valida
 
 Dev10: 96 local tests passed; all six modified source/test/package blobs matched local validation. Dev10 exact-head CI passed (run 49425183985). See [DEV10_VALIDATION.md](docs/DEV10_VALIDATION.md). Complete allocation accounting remains open.
 
-Dev11: 101 local tests passed; seven changed source/test/package blobs matched local validation. Dev11 exact-head CI pending. Full-default-limit stress, fuzzing and complete allocation accounting remain open. See [DEV11_VALIDATION.md](docs/DEV11_VALIDATION.md).
+Dev11: 101 local tests passed; seven changed source/test/package blobs matched local validation. Dev11 exact-head CI passed (run 49426122766). Full-default-limit stress, fuzzing and complete allocation accounting remain open. See [DEV11_VALIDATION.md](docs/DEV11_VALIDATION.md).
+
+Dev12: 108 local tests passed; verified source/test/build/benchmark blob hashes, prior dev11 exact-head CI passed. [All 17 categories audited](docs/FOUNDATION_LIMITATION_AUDIT.md); [validation](docs/DEV12_VALIDATION.md); [mathematical scope](docs/MATHEMATICAL_SCOPE.md). No blanket closure or stage promotion.

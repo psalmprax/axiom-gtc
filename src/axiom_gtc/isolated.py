@@ -4,6 +4,8 @@ This limits a trusted local worker, not a hostile-code security sandbox. The
 caller still owns its Python objects and must trust the shared library.
 """
 import json
+import os
+import signal
 import math
 import subprocess
 import sys
@@ -44,7 +46,7 @@ def _write_json(file, value, cap):
 # Contraction retains its own shape-validated path.
 _OPERATIONS = frozenset(('valuation','padic_abs','padic_ring','padic_ball','padic_ball_op','crt','crt_recover','rational_reconstruct',
                          'finite_field_rank','smith_invariants','smith_form','planar_cost_interval',
-                         'planar_shared_bit_cost','chain_plan','live_chain_plan',
+                         'mean_width_bounds','planar_shared_bit_cost','chain_plan','live_chain_plan',
                          'execute_chain','execute_live_chain','contract_sparse'))
 
 
@@ -184,14 +186,21 @@ class IsolatedNativeEngine:
         with tempfile.TemporaryFile() as inp,tempfile.TemporaryFile() as out:
             _write_json(inp,payload,self.transfer)
             try:
-                result=subprocess.run(cmd,stdin=inp,stdout=out,stderr=subprocess.DEVNULL,
-                                      timeout=self.wall,check=False)
+                with subprocess.Popen(cmd,stdin=inp,stdout=out,stderr=subprocess.DEVNULL,
+                                      start_new_session=True,env={'PATH':os.defpath,'LC_ALL':'C'}) as process:
+                    try:
+                        process.wait(timeout=self.wall)
+                    except subprocess.TimeoutExpired:
+                        try: os.killpg(process.pid,signal.SIGKILL)
+                        except ProcessLookupError: pass
+                        process.wait()
+                        raise
             except subprocess.TimeoutExpired as e:
                 raise NativeWorkerError('native worker exceeded wall-clock limit') from e
             except OSError as e:
                 raise NativeWorkerError('could not start native worker') from e
-            if result.returncode:
-                raise NativeWorkerError(f'native worker failed (exit {result.returncode})')
+            if process.returncode:
+                raise NativeWorkerError(f'native worker failed (exit {process.returncode})')
             out.seek(0);raw=out.read(self.transfer+1)
             if len(raw)>self.transfer:
                 raise NativeWorkerError('native worker output exceeded transfer limit')
@@ -222,6 +231,10 @@ class IsolatedNativeEngine:
             return _unwire(data)
         except (TypeError,KeyError,ValueError,ZeroDivisionError) as e:
             raise NativeWorkerError('invalid worker result') from e
+
+    def mean_width_bounds(self,points):
+        pts=[tuple(bounded_items(p,16)) for p in bounded_items(points,4096)]
+        return tuple(self._call('mean_width_bounds',pts))
 
     def valuation(self,x,p):
         return self._call('valuation',x,p)

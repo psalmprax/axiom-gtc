@@ -37,4 +37,9 @@ Run `bash verify-local.sh` from the repository root. Remote CI must be verified 
 
 ## Current foundation — dev11
 
-- [Dev11 joint planner limits and validation](docs/DEV11_VALIDATION.md): 101 local tests, native ABI v9; rebuild shared library. Configurable joint candidate/state budgets in native and isolated engines; dev11 remote CI pending.
+- [Dev11 joint planner limits and validation](docs/DEV11_VALIDATION.md): 101 local tests, native ABI v9; rebuild shared library. Configurable joint candidate/state budgets in native and isolated engines; dev11 exact-head remote CI passed.
+
+## Current foundation — dev12 coordinated repair
+
+- [Dev12 implementation and pilot validation](docs/DEV12_VALIDATION.md): 108 local tests, native ABI 10; rebuild library. New native binary batch and mean-width bounds; adaptive representation/arithmetic selection, certificate checks, Rust consumer and CI.
+- [Audit of all 17 limitations](docs/FOUNDATION_LIMITATION_AUDIT.md) and [mathematical scope](docs/MATHEMATICAL_SCOPE.md). All open requirements retained. [Raw pilot data](docs/validation-dev12-benchmark.csv). Dev12 exact-head CI and Rust validation pending; no stage promotion.

@@ -21,3 +21,12 @@ __all__ += ['SparseTensor','contract_sparse']
 
 from .padic_ball import padic_ball, padic_ball_op
 __all__ += ['padic_ball','padic_ball_op']
+
+from .foundation import (RepresentationPlan, as_sparse, as_dense, representation_plan,
+                         adaptive_contract, verify_smith, refine_padic, mean_width_bounds,
+                         rational_product_formula)
+__all__ += ['RepresentationPlan','as_sparse','as_dense','representation_plan','adaptive_contract',
+            'verify_smith','refine_padic','mean_width_bounds','rational_product_formula']
+
+from .foundation import ArithmeticPlan, integer_dot
+__all__ += ['ArithmeticPlan','integer_dot']

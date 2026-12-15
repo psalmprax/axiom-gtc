@@ -136,7 +136,7 @@ size_t offset(const Shape& ix,const Shape& s) {
     size_t n=0; for(size_t i=0;i<s.size();++i) n=n*s[i]+ix[i]; return n;
 }
 }
-extern "C" uint32_t gtc_abi_version(void) {return 9;}
+extern "C" uint32_t gtc_abi_version(void) {return 10;}
 extern "C" size_t gtc_exchange_candidate_limit(size_t limit) {
     if(limit==0 || limit>candidate_ceiling) return 0;
     const size_t previous=candidate_limit; candidate_limit=limit; return previous;
@@ -767,5 +767,50 @@ extern "C" int gtc_padic_ball_op(uint32_t p,int32_t av,int32_t an,const char* au
         auto v=a.v-b.v,n=std::min(a.n-b.v,b.n+a.v-2*b.v);
         if(a.u==0)return ball_string(ball_normal(p,v,n,0));
         return ball_string(ball_normal(p,v,n,a.u*ball_inverse(b.u,ball_mod(p,n-v))));
+    });
+}
+
+extern "C" int gtc_mean_width_bounds(const char*const* coords,size_t sites,size_t dim,char** out) {
+    return string_result(out,[&]{
+        require(coords&&sites>0&&sites<=4096&&dim>0&&dim<=rank_limit);
+        std::vector<Rational> lo(dim),hi(dim);
+        for(size_t i=0;i<sites;++i)for(size_t j=0;j<dim;++j){
+            auto x=parse(coords[i*dim+j]);
+            if(i==0){lo[j]=x;hi[j]=x;}
+            else {lo[j]=std::min(lo[j],x);hi[j]=std::max(hi[j],x);}
+        }
+        Rational largest=0,total=0;
+        for(size_t j=0;j<dim;++j){
+            Rational r=hi[j]-lo[j];bound(r);largest=std::max(largest,r);total+=r;
+        }
+        Rational a=dim%2?Rational(1):Rational(7,11), b=dim%2?Rational(1):Rational(2,3);
+        for(size_t k=dim%2?1:2;k<dim;k+=2){a*=Rational(k,k+1);b*=Rational(k,k+1);}
+        return hex_q(a*largest)+"\n"+hex_q(b*total)+"\n";
+    });
+}
+
+extern "C" int gtc_dot_i64_batch(const int64_t* a,const int64_t* b,size_t count,size_t width,uint64_t work,char** out) {
+    return string_result(out,[&]{
+        require(a&&b&&count>0&&width>0&&count<=entries/width&&work<=work_limit);
+        require(reinterpret_cast<uintptr_t>(a)%alignof(int64_t)==0&&reinterpret_cast<uintptr_t>(b)%alignof(int64_t)==0);
+        const size_t n=count*width;
+        require(n<=work);
+        const size_t bytes=n*2*sizeof(int64_t);
+        if(bytes>input_remaining)throw InputBudgetExceeded{};
+        input_remaining-=bytes;
+        // Import all 64 bits, including INT64_MIN, without signed overflow.
+        auto integer=[](int64_t x){
+            uint64_t magnitude=x<0?uint64_t(0)-static_cast<uint64_t>(x):static_cast<uint64_t>(x);
+            Z z;mpz_import(z.get_mpz_t(),1,1,sizeof(magnitude),0,0,&magnitude);
+            if(x<0)z=-z;
+            return z;
+        };
+        std::string result;
+        for(size_t i=0;i<count;++i){
+            Z sum=0;
+            for(size_t j=0;j<width;++j)sum+=integer(a[i*width+j])*integer(b[i*width+j]);
+            append_output(result,sum.get_str());append_output(result,'\n');
+        }
+        return result;
     });
 }

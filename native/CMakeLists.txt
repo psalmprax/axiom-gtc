@@ -21,3 +21,7 @@ enable_testing()
 add_executable(native_test tests/native_test.cpp)
 target_link_libraries(native_test PRIVATE axiom_gtc_native)
 add_test(NAME native_contract COMMAND native_test)
+
+include(GNUInstallDirs)
+install(TARGETS axiom_gtc_native LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+install(FILES include/gtc.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})

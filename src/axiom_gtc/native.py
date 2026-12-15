@@ -69,7 +69,7 @@ class NativeEngine:
         lib = self._lib
         lib.gtc_abi_version.argtypes = []
         lib.gtc_abi_version.restype = C.c_uint32
-        if lib.gtc_abi_version() != 9:
+        if lib.gtc_abi_version() != 10:
             raise RuntimeError('unsupported AXIOM-GTC native ABI')
         lib.gtc_exchange_output_limit.argtypes = [C.c_size_t]
         lib.gtc_exchange_output_limit.restype = C.c_size_t
@@ -102,6 +102,8 @@ class NativeEngine:
             'gtc_contract_sparse': [dims,C.c_size_t,dims,values,C.c_size_t,dims,C.c_size_t,dims,values,C.c_size_t,dims,dims,C.c_size_t,C.c_uint64,C.c_size_t,output],
             'gtc_smith_form': [values,C.c_size_t,C.c_size_t,C.c_size_t,C.c_uint64,output],
             'gtc_smith_invariants': [values,C.c_size_t,C.c_size_t,C.c_size_t,C.c_uint64,output],
+            'gtc_dot_i64_batch': [C.POINTER(C.c_int64),C.POINTER(C.c_int64),C.c_size_t,C.c_size_t,C.c_uint64,output],
+            'gtc_mean_width_bounds': [values,C.c_size_t,C.c_size_t,output],
             'gtc_planar_cost_interval': [values,C.c_size_t,C.c_uint64,C.c_uint32,output],
             'gtc_chain_plan': [dims,C.c_size_t,C.c_int,C.c_size_t,output],
             'gtc_chain_live_plan': [dims,C.c_size_t,C.c_int,C.c_size_t,output],
@@ -259,6 +261,42 @@ class NativeEngine:
             a,b=s.split('/')
             return Fraction(int(a,16),int(b,16))
         return tuple(map(parse_hex,rows))
+
+    def dot_i64_batch(self,a,b,width,*,max_multiplications=1_000_000):
+        """Zero-copy writable native-endian signed 64-bit input; decimal output.
+
+        The caller must not resize or mutate either buffer during the call.
+        Read-only, strided and differently typed buffers are rejected.
+        """
+        if not 1<=_integer(width)<=MAX_ENTRIES:
+            raise ValueError('invalid batch width')
+        work=budget(max_multiplications)
+        av,bv=memoryview(a),memoryview(b)
+        for v in (av,bv):
+            if v.ndim!=1 or v.format!='q' or v.itemsize!=8 or v.readonly or not v.c_contiguous:
+                raise ValueError('require contiguous writable signed int64 buffer (format q)')
+        n=len(av)
+        if not n or n!=len(bv) or n%width or n>MAX_ENTRIES or n>work:
+            raise ValueError('invalid batch dimensions or work budget')
+        if av.nbytes+bv.nbytes>self._max_input_bytes:
+            raise NativeInputLimit('native binary input byte budget exceeded')
+        ptr=C.c_int64*n
+        ap,bp=ptr.from_buffer(av),ptr.from_buffer(bv)
+        if C.addressof(ap)%C.alignment(C.c_int64) or C.addressof(bp)%C.alignment(C.c_int64):
+            raise ValueError('require naturally aligned signed int64 buffers')
+        rows=self._result(self._lib.gtc_dot_i64_batch,ap,bp,n//width,width,work)
+        if len(rows)!=n//width:
+            raise RuntimeError('invalid native batch result size')
+        return tuple(map(int,rows))
+
+    def mean_width_bounds(self, points):
+        pts = [tuple(bounded_items(p,16)) for p in bounded_items(points,4096)]
+        if not pts or not pts[0] or any(len(p)!=len(pts[0]) for p in pts):
+            raise ValueError('invalid site dimensions')
+        dim=len(pts[0])
+        coords=self._inputs().array((exact(x) for row in pts for x in row),len(pts)*dim)
+        rows=self._result(self._lib.gtc_mean_width_bounds,coords,len(pts),dim)
+        return tuple(Fraction(int(a,16),int(b,16)) for a,b in (s.split('/') for s in rows))
 
     def planar_shared_bit_cost(self,points,d=2):
         lo,hi=self.planar_cost_interval(points,d)

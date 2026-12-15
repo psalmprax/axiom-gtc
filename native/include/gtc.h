@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* ABI 9. Caller supplies valid readable arrays and NUL-terminated strings;
+/* ABI 10. Caller supplies valid readable arrays and NUL-terminated strings;
    rank-zero shape/axes may be NULL. Results are owned by this library.
    Status: 0 success, 1 invalid input/budget, 2 internal failure,
    3 joint planner search budget exhausted (not an infeasibility result).
@@ -99,6 +99,15 @@ int gtc_contract_sparse(const size_t *as, size_t ar, const size_t *ai, const cha
                         const size_t *bs, size_t br, const size_t *bi, const char *const *bv, size_t bn,
                         const size_t *aa, const size_t *ba, size_t k, uint64_t work, size_t cap, char **out);
 /* Output format: newline-separated canonical rationals in row-major order. */
+/* Certified coarse mean directional width bounds, dimension 1..16.
+   Input exact rational coordinates, row-major; output two hex rationals. */
+int gtc_mean_width_bounds(const char *const *coords, size_t sites, size_t dim, char **out);
+/* Exact batched dot products on caller-owned contiguous signed int64 arrays.
+   count*width <= 100000; input budget charges both raw arrays in bytes.
+   Outputs one decimal integer per row. Buffers must be naturally aligned;
+   caller must not mutate during call. */
+int gtc_dot_i64_batch(const int64_t *a, const int64_t *b, size_t count, size_t width,
+                      uint64_t work, char **out);
 void gtc_free(char *p);
 #ifdef __cplusplus
 }

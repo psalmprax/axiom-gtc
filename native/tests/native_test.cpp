@@ -3,7 +3,7 @@
 #include <iostream>
 #define CHECK(x) do { if(!(x)) {std::cerr << "failed line " << __LINE__ << '\n';return 1;} } while(0)
 int main() {
-    CHECK(gtc_abi_version()==9);
+    CHECK(gtc_abi_version()==10);
     size_t sh[]={2},ax[]={0}; const char* a[]={"1/2","2"},*b[]={"4","3"}; char* out=nullptr;
     CHECK(gtc_contract(sh,1,a,2,sh,1,b,2,ax,ax,1,2,&out)==0);
     CHECK(out && std::strcmp(out,"8\n")==0);gtc_free(out);
@@ -125,5 +125,14 @@ int main() {
     CHECK(gtc_exchange_state_limit(100000)==3);
     CHECK(gtc_chain_live_plan(tiny,4,2,10,&out)==0);gtc_free(out);
     CHECK(gtc_chain_live_plan(tiny,4,2,3,&out)==1 && !out);
+    const char* sites3[]={"0","0","0","4","0","0"};
+    CHECK(gtc_mean_width_bounds(sites3,2,3,&out)==0 && !std::strcmp(out,"2/1\n2/1\n"));gtc_free(out);
+    CHECK(gtc_mean_width_bounds(sites3,2,0,&out)==1 && !out);
+    int64_t xs[]={INT64_MIN,INT64_MIN,2,3},ys[]={INT64_MIN,INT64_MIN,4,5};
+    CHECK(gtc_dot_i64_batch(xs,ys,2,2,4,&out)==0 && !std::strcmp(out,"170141183460469231731687303715884105728\n23\n"));gtc_free(out);
+    CHECK(gtc_exchange_input_limit(63)==default_limit);
+    CHECK(gtc_dot_i64_batch(xs,ys,2,2,4,&out)==5 && !out);
+    CHECK(gtc_exchange_input_limit(default_limit)==63);
+    CHECK(gtc_dot_i64_batch(xs,ys,2,2,3,&out)==1 && !out);
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";
 }
