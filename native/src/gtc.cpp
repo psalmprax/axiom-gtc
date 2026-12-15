@@ -12,6 +12,8 @@
 namespace {
 constexpr size_t entries=100000, rank_limit=16, bits=4096, token_limit=2500;
 constexpr uint64_t work_limit=10000000;
+constexpr size_t candidate_ceiling=2000000,state_ceiling=100000;
+thread_local size_t candidate_limit=candidate_ceiling,state_limit=state_ceiling;
 constexpr size_t output_ceiling=64U*1024U*1024U;
 thread_local size_t output_limit=output_ceiling;
 constexpr size_t input_ceiling=64U*1024U*1024U;
@@ -134,7 +136,15 @@ size_t offset(const Shape& ix,const Shape& s) {
     size_t n=0; for(size_t i=0;i<s.size();++i) n=n*s[i]+ix[i]; return n;
 }
 }
-extern "C" uint32_t gtc_abi_version(void) {return 8;}
+extern "C" uint32_t gtc_abi_version(void) {return 9;}
+extern "C" size_t gtc_exchange_candidate_limit(size_t limit) {
+    if(limit==0 || limit>candidate_ceiling) return 0;
+    const size_t previous=candidate_limit; candidate_limit=limit; return previous;
+}
+extern "C" size_t gtc_exchange_state_limit(size_t limit) {
+    if(limit==0 || limit>state_ceiling) return 0;
+    const size_t previous=state_limit; state_limit=limit; return previous;
+}
 extern "C" size_t gtc_exchange_input_limit(size_t limit) {
     if(limit==0 || limit>input_ceiling) return 0;
     const size_t previous=input_limit; input_limit=limit; return previous;
@@ -407,8 +417,9 @@ struct Choice {
     size_t left=0, right=0;
 };
 void joint_plan(LivePlan& p,size_t cap) {
-    constexpr size_t max_candidates=2000000,max_states=100000;
+    const size_t max_candidates=candidate_limit,max_states=state_limit;
     const size_t n=p.n, remaining=cap-p.input;
+    if(n>max_states)throw PlannerBudgetExceeded{};
     std::vector<std::vector<Choice>> frontiers(n*n);
     size_t trials=0,retained=n;
     for(size_t i=0;i<n;++i)frontiers[i*n+i].push_back({LiveNode{0,0,0,true,false},0,0});

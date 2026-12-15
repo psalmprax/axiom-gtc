@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* ABI 8. Caller supplies valid readable arrays and NUL-terminated strings;
+/* ABI 9. Caller supplies valid readable arrays and NUL-terminated strings;
    rank-zero shape/axes may be NULL. Results are owned by this library.
    Status: 0 success, 1 invalid input/budget, 2 internal failure,
    3 joint planner search budget exhausted (not an infeasibility result).
@@ -23,6 +23,13 @@ size_t gtc_exchange_output_limit(size_t limit);
    previous limit, or 0 on invalid input. Counts scalar and bulk strings,
    not dimensions, pointer arrays, GMP allocations or total memory. */
 size_t gtc_exchange_input_limit(size_t limit);
+/* Joint planner only. Thread-local candidate-pair and retained-state limits;
+   state limit also bounds temporary peak keys in each cell. Valid ranges
+   1..2000000 and 1..100000 respectively; defaults are their maxima.
+   Return previous limit, or zero on invalid input without changing it.
+   Status 3 on exhaustion; no partial plan. These are counts, not bytes. */
+size_t gtc_exchange_candidate_limit(size_t limit);
+size_t gtc_exchange_state_limit(size_t limit);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

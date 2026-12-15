@@ -3,7 +3,7 @@
 #include <iostream>
 #define CHECK(x) do { if(!(x)) {std::cerr << "failed line " << __LINE__ << '\n';return 1;} } while(0)
 int main() {
-    CHECK(gtc_abi_version()==8);
+    CHECK(gtc_abi_version()==9);
     size_t sh[]={2},ax[]={0}; const char* a[]={"1/2","2"},*b[]={"4","3"}; char* out=nullptr;
     CHECK(gtc_contract(sh,1,a,2,sh,1,b,2,ax,ax,1,2,&out)==0);
     CHECK(out && std::strcmp(out,"8\n")==0);gtc_free(out);
@@ -107,5 +107,23 @@ int main() {
     CHECK(gtc_padic_ring("3","5",2,4,3,&out)==5 && !out);
     CHECK(gtc_exchange_input_limit(default_limit)==3);
     CHECK(gtc_padic_ring("3","5",2,4,3,&out)==0);gtc_free(out);
+    // Native planner exhaustion is distinct from mathematical infeasibility.
+    size_t tiny[]={1,1,1,1};
+    CHECK(gtc_exchange_candidate_limit(1)==2000000);
+    CHECK(gtc_chain_live_plan(tiny,4,2,10,&out)==3 && !out);
+    CHECK(gtc_chain_live_plan(tiny,3,2,10,&out)==0);gtc_free(out);
+    CHECK(gtc_exchange_candidate_limit(0)==0);
+    CHECK(gtc_exchange_candidate_limit(2000001)==0);
+    CHECK(gtc_exchange_candidate_limit(2000000)==1);
+    CHECK(gtc_exchange_state_limit(1)==100000);
+    CHECK(gtc_chain_live_plan(tiny,4,2,10,&out)==3 && !out);
+    CHECK(gtc_chain_live_plan(tiny,2,2,10,&out)==0);gtc_free(out);
+    CHECK(gtc_exchange_state_limit(3)==1);
+    CHECK(gtc_chain_live_plan(tiny,4,2,10,&out)==3 && !out);
+    CHECK(gtc_exchange_state_limit(0)==0);
+    CHECK(gtc_exchange_state_limit(100001)==0);
+    CHECK(gtc_exchange_state_limit(100000)==3);
+    CHECK(gtc_chain_live_plan(tiny,4,2,10,&out)==0);gtc_free(out);
+    CHECK(gtc_chain_live_plan(tiny,4,2,3,&out)==1 && !out);
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";
 }

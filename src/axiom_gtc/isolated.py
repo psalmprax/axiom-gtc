@@ -15,7 +15,7 @@ from .core import ChainPlan, _shape
 from .live import PlannerSearchLimit, LiveChainPlan, MAX_LIVE_ENTRIES, _matrix_dimensions
 from .tensor import Tensor
 from .sparse import SparseTensor, _contract_arguments
-from .native import NativeEngine, NativeOutputLimit
+from .native import NativeEngine, NativeOutputLimit, MAX_PLANNER_CANDIDATES, MAX_PLANNER_STATES
 
 
 class NativeWorkerError(RuntimeError):
@@ -116,13 +116,17 @@ def _tuple_tree(node):
 class IsolatedNativeEngine:
     """Process-limited native kernels on Linux; trusted local library only."""
     def __init__(self, library, *, memory_bytes=256*1024**2, cpu_seconds=10,
-                 wall_seconds=15, transfer_bytes=8*1024**2):
+                 wall_seconds=15, transfer_bytes=8*1024**2,
+                 max_planner_candidates=MAX_PLANNER_CANDIDATES,
+                 max_planner_states=MAX_PLANNER_STATES):
         if not sys.platform.startswith('linux'):
             raise NotImplementedError('Linux resource limits required')
         self.library = str(Path(library).resolve(strict=True))
         self.memory = _limit(memory_bytes,64*1024**2,4*1024**3,'memory limit')
         self.cpu = _limit(cpu_seconds,1,300,'CPU limit')
         self.transfer = _limit(transfer_bytes,128,64*1024**2,'transfer limit')
+        self.candidates = _limit(max_planner_candidates,1,MAX_PLANNER_CANDIDATES,'candidate limit')
+        self.states = _limit(max_planner_states,1,MAX_PLANNER_STATES,'state limit')
         if type(wall_seconds) not in (int,float) or not math.isfinite(wall_seconds) or not 0<wall_seconds<=300:
             raise ValueError('invalid wall-clock limit')
         self.wall = wall_seconds
@@ -175,7 +179,8 @@ class IsolatedNativeEngine:
         root=str(Path(__file__).resolve().parents[1])
         cmd=[sys.executable,'-I','-S','-c',
              'import sys; sys.path.insert(0,sys.argv.pop(1)); from axiom_gtc.isolated import _worker; _worker()',
-             root,self.library,str(self.memory),str(self.cpu),str(self.transfer)]
+             root,self.library,str(self.memory),str(self.cpu),str(self.transfer),
+             str(self.candidates),str(self.states)]
         with tempfile.TemporaryFile() as inp,tempfile.TemporaryFile() as out:
             _write_json(inp,payload,self.transfer)
             try:
@@ -335,7 +340,7 @@ def _plan_wire(p):
 
 
 def _worker():
-    library,mem,cpu,cap=sys.argv[1:]
+    library,mem,cpu,cap,candidates,states=sys.argv[1:]
     mem,cpu,cap=int(mem),int(cpu),int(cap)
     _set_limits(mem,cpu,cap)
     try:
@@ -343,7 +348,8 @@ def _worker():
         if len(raw)>cap:
             raise ValueError('transfer limit')
         payload=json.loads(raw)
-        engine=NativeEngine(library,max_output_bytes=cap,max_input_bytes=cap)
+        engine=NativeEngine(library,max_output_bytes=cap,max_input_bytes=cap,
+                            max_planner_candidates=int(candidates),max_planner_states=int(states))
         if type(payload) is dict:
             request=_unwire(payload)
             if set(request)!={'op','args','kwargs'} or request['op'] not in _OPERATIONS:

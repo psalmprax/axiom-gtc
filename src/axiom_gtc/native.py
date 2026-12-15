@@ -19,6 +19,8 @@ from .live import PlannerSearchLimit, LiveChainPlan, MAX_LIVE_ENTRIES, _options,
 
 MAX_OUTPUT_BYTES = 64 * 1024**2
 MAX_INPUT_BYTES = 64 * 1024**2
+MAX_PLANNER_CANDIDATES = 2_000_000
+MAX_PLANNER_STATES = 100_000
 
 
 class NativeOutputLimit(ValueError):
@@ -50,7 +52,13 @@ class _InputEncoder:
 
 class NativeEngine:
     def __init__(self, library, *, max_output_bytes=MAX_OUTPUT_BYTES,
-                 max_input_bytes=MAX_INPUT_BYTES):
+                 max_input_bytes=MAX_INPUT_BYTES,
+                 max_planner_candidates=MAX_PLANNER_CANDIDATES,
+                 max_planner_states=MAX_PLANNER_STATES):
+        self._max_planner_candidates = budget(max_planner_candidates, MAX_PLANNER_CANDIDATES)
+        self._max_planner_states = budget(max_planner_states, MAX_PLANNER_STATES)
+        if not self._max_planner_candidates or not self._max_planner_states:
+            raise ValueError('planner budgets must be positive')
         self._max_input_bytes = budget(max_input_bytes, MAX_INPUT_BYTES)
         if not self._max_input_bytes:
             raise ValueError('input byte budget must be positive')
@@ -61,12 +69,16 @@ class NativeEngine:
         lib = self._lib
         lib.gtc_abi_version.argtypes = []
         lib.gtc_abi_version.restype = C.c_uint32
-        if lib.gtc_abi_version() != 8:
+        if lib.gtc_abi_version() != 9:
             raise RuntimeError('unsupported AXIOM-GTC native ABI')
         lib.gtc_exchange_output_limit.argtypes = [C.c_size_t]
         lib.gtc_exchange_output_limit.restype = C.c_size_t
         lib.gtc_exchange_input_limit.argtypes = [C.c_size_t]
         lib.gtc_exchange_input_limit.restype = C.c_size_t
+        for name in ('gtc_exchange_candidate_limit','gtc_exchange_state_limit'):
+            fn = getattr(lib,name)
+            fn.argtypes = [C.c_size_t]
+            fn.restype = C.c_size_t
         dims = C.POINTER(C.c_size_t)
         values = C.POINTER(C.c_char_p)
         lib.gtc_contract.argtypes = [dims, C.c_size_t, values, C.c_size_t,
@@ -118,7 +130,19 @@ class NativeEngine:
         if not previous:
             raise RuntimeError('native input budget configuration failed')
         try:
-            self._check(fn(*args))
+            candidates = self._lib.gtc_exchange_candidate_limit(self._max_planner_candidates)
+            if not candidates:
+                raise RuntimeError('native candidate budget configuration failed')
+            try:
+                states = self._lib.gtc_exchange_state_limit(self._max_planner_states)
+                if not states:
+                    raise RuntimeError('native state budget configuration failed')
+                try:
+                    self._check(fn(*args))
+                finally:
+                    self._lib.gtc_exchange_state_limit(states)
+            finally:
+                self._lib.gtc_exchange_candidate_limit(candidates)
         finally:
             self._lib.gtc_exchange_input_limit(previous)
 
