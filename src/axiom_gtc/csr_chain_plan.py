@@ -132,3 +132,47 @@ class CSRChainPlanI64:
             finally:
                 lib.gtc_exchange_output_limit(previous)
             return output
+
+    def execute_batch(self, vectors, vector_count, *, max_multiplications=1_000_000):
+        """Apply the chain to 1..128 dense vectors in row-major block order.
+
+        Input element (i,j) is vectors[i*vector_count+j]. Return a flat
+        array('q') with the same layout for output coordinates. Aggregate
+        work charges every stored coefficient for every vector. Output byte
+        budget covers a widest-dimension block; scratch is additional.
+        Any invalid lane rejects the whole batch. No implicit fallback.
+        """
+        with self._lock:
+            if not self._finalizer.alive:
+                raise ValueError('CSR chain plan is closed')
+            if type(vector_count) is not int or not 1 <= vector_count <= 128:
+                raise ValueError('batch must contain 1..128 vectors')
+            if (type(vectors) is not array or vectors.typecode != 'q'
+                    or vectors.itemsize != 8 or len(vectors) != self._dims[-1]*vector_count):
+                raise ValueError("dense batch must be a correctly sized array('q')")
+            work = budget(max_multiplications)
+            if self._work*vector_count > work:
+                raise ValueError('batch exceeds work budget')
+            from .native import NativeInputLimit
+            if 8*len(vectors) > self._engine._max_input_bytes:
+                raise NativeInputLimit('native chain batch input byte budget exceeded')
+            if 8*max(self._dims)*vector_count > self._engine._max_output_bytes:
+                raise NativeOutputLimit('native chain batch output byte budget exceeded')
+            lib = self._engine._lib
+            try:
+                fn = lib.gtc_csr_chain_plan_execute_batch
+            except AttributeError as exc:
+                raise NotImplementedError('native library lacks the optional CSR chain batch extension') from exc
+            size, pi = C.c_size_t, C.POINTER(C.c_int64)
+            fn.argtypes = [C.c_void_p, pi, size, size, C.c_uint64, pi, size]
+            fn.restype = C.c_int
+            output = array('q', [0])*(self._dims[0]*vector_count)
+            previous = lib.gtc_exchange_output_limit(self._engine._max_output_bytes)
+            if not previous:
+                raise RuntimeError('native output budget configuration failed')
+            try:
+                self._engine._call(fn, self._handle, self._ptr(vectors,C.c_int64,'q'),
+                                   vector_count,len(vectors),work,self._ptr(output,C.c_int64,'q'),len(output))
+            finally:
+                lib.gtc_exchange_output_limit(previous)
+            return output

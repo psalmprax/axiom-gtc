@@ -84,3 +84,39 @@ class CSRChainPlanTests(unittest.TestCase):
             self.e._lib=object()
             with self.assertRaises(NotImplementedError):self.e.prepare_csr_chain_i64([a])
         finally:self.e._lib=original
+
+    def test_batch_layout_and_limits(self):
+        a=self.csr((2,2),[((0,0),2),((0,1),3),((1,1),-1)])
+        b=self.csr((2,2),[((0,1),1),((1,0),-2)])
+        for lanes in (1,3,4,8,16,17,128):
+            vectors=[array('q',[i%5-2,i%7-3]) for i in range(lanes)]
+            block=array('q',(v[j] for j in range(2) for v in vectors))
+            with self.e.prepare_csr_chain_i64([a,b]) as plan:
+                expected=[plan.execute(v) for v in vectors]
+                self.assertEqual(plan.execute_batch(block,lanes).tolist(),
+                                 [v[j] for j in range(2) for v in expected])
+                with self.assertRaises(ValueError):
+                    plan.execute_batch(block,lanes,max_multiplications=5*lanes-1)
+                with self.assertRaises(ValueError):plan.execute_batch(block,0)
+                with self.assertRaises(ValueError):plan.execute_batch(block,True)
+                with self.assertRaises(ValueError):plan.execute_batch(block[:-1],lanes)
+        a=self.csr((1,1),[((0,0),3)])
+        # Creation uses 20 bytes, execution input uses 32 bytes.
+        with NativeEngine(self.lib,max_input_bytes=31).prepare_csr_chain_i64([a]) as plan:
+            with self.assertRaises(NativeInputLimit):plan.execute_batch(array('q',[1]*4),4)
+        with NativeEngine(self.lib,max_output_bytes=31).prepare_csr_chain_i64([a]) as plan:
+            with self.assertRaises(NativeOutputLimit):plan.execute_batch(array('q',[1]*4),4)
+        with NativeEngine(self.lib,max_input_bytes=32,max_output_bytes=32).prepare_csr_chain_i64([a]) as plan:
+            self.assertEqual(plan.execute_batch(array('q',[1]*4),4).tolist(),[3]*4)
+        with self.assertRaises(ValueError):plan.execute_batch(array('q',[1]*4),4)
+
+    def test_batch_late_overflow_rejects_all_lanes(self):
+        a=self.csr((1,1),[((0,0),2**31)])
+        with self.e.prepare_csr_chain_i64([a,a]) as plan:
+            for lanes in (4,8,16,17):
+                x=array('q',[1]*lanes);x[-1]=2
+                with self.assertRaises(ValueError):plan.execute_batch(x,lanes)
+                x[-1]=-2**63
+                with self.assertRaises(ValueError):plan.execute_batch(x,lanes)
+                x[-1]=1
+                self.assertEqual(plan.execute_batch(x,lanes).tolist(),[2**62]*lanes)

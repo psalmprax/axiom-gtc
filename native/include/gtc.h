@@ -172,6 +172,17 @@ int gtc_csr_chain_plan_create(size_t length,const size_t *dims,
 int gtc_csr_chain_plan_execute(const void *handle,const int64_t *vector,
     size_t vector_length,uint64_t work,int64_t *out,size_t out_length);
 void gtc_csr_chain_plan_free(void *handle);
+/* Optional ABI 10: batch action of an owned numeric chain on a row-major
+   block of 1..128 dense int64 vectors. Element (i,j) is buffer[i*count+j].
+   Input/output lengths count all elements. Work counts stored coefficients
+   times count. Input bytes charge the entire block; output bytes must cover
+   a widest-dimension block; actual scratch allocation is additional.
+   All lanes and every intermediate arithmetic stage must be certified;
+   failure leaves the entire output unchanged. Handles and buffer lengths
+   trusted; aligned, nonoverlapping and not concurrently modified. */
+int gtc_csr_chain_plan_execute_batch(const void *handle,
+    const int64_t *vectors,size_t vector_count,size_t input_length,
+    uint64_t work,int64_t *out,size_t output_length);
 void gtc_free(char *p);
 #ifdef __cplusplus
 }

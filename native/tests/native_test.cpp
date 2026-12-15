@@ -259,5 +259,25 @@ int main() {
     gtc_csr_chain_plan_free(pc_handle);gtc_csr_chain_plan_free(nullptr);
     pc_handle=nullptr;pc_payload=99;
     CHECK(gtc_csr_chain_plan_create(1,pc_dims,pc_rows,pc_cols,pc_values,pc_counts,2,&pc_handle,&pc_payload)==1&&!pc_handle&&pc_payload==99);
+    // Batch action shares the immutable chain; late overflow rejects every lane.
+    const size_t bc_dims[]={1,1,1},bc_counts[]={1,1};
+    const uint32_t bc_rp[]={0,1},bc_ci[]={0};
+    const uint32_t* bc_rows[]={bc_rp,bc_rp};const uint32_t* bc_cols[]={bc_ci,bc_ci};
+    const int64_t bc_v[]={int64_t(1)<<31};const int64_t* bc_vals[]={bc_v,bc_v};
+    void* bc_handle=nullptr;size_t bc_payload=0;
+    CHECK(gtc_csr_chain_plan_create(2,bc_dims,bc_rows,bc_cols,bc_vals,bc_counts,2,&bc_handle,&bc_payload)==0);
+    int64_t bc_x[16],bc_y[16];std::fill_n(bc_x,16,1);std::fill_n(bc_y,16,99);
+    bc_x[15]=2;
+    CHECK(gtc_csr_chain_plan_execute_batch(bc_handle,bc_x,16,16,32,bc_y,16)==1&&
+        std::all_of(bc_y,bc_y+16,[](int64_t x){return x==99;}));
+    bc_x[15]=INT64_MIN;
+    CHECK(gtc_csr_chain_plan_execute_batch(bc_handle,bc_x,16,16,32,bc_y,16)==1&&
+        std::all_of(bc_y,bc_y+16,[](int64_t x){return x==99;}));
+    bc_x[15]=1;
+    CHECK(gtc_csr_chain_plan_execute_batch(bc_handle,bc_x,16,16,31,bc_y,16)==1&&
+        std::all_of(bc_y,bc_y+16,[](int64_t x){return x==99;}));
+    CHECK(gtc_csr_chain_plan_execute_batch(bc_handle,bc_x,16,16,32,bc_y,16)==0&&
+        std::all_of(bc_y,bc_y+16,[](int64_t x){return x==(int64_t(1)<<62);}));
+    gtc_csr_chain_plan_free(bc_handle);
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";
 }
