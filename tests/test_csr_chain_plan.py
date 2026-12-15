@@ -138,3 +138,37 @@ class CSRChainPlanTests(unittest.TestCase):
         with self.e.prepare_csr_chain_i64([a,b]) as plan:
             with self.assertRaises(ValueError):plan.execute(array('q',[1]))
             with self.assertRaises(ValueError):plan.execute_batch(array('q',[1]*4),4)
+
+    def test_projected_endpoints_and_lifetime(self):
+        a=self.csr((8,3),[((0,0),2),((0,2),-1)])
+        b=self.csr((3,20),[((0,4),3),((2,19),4)])
+        with self.e.prepare_projected_csr_chain_i64([a,b]) as plan:
+            self.assertEqual(plan.shape,(8,20))
+            self.assertEqual(tuple(plan.input_coordinates),(4,19))
+            self.assertEqual(tuple(plan.output_coordinates),(0,))
+            self.assertEqual(plan.execute(array('q',[2,1])).tolist(),[8])
+            self.assertEqual(plan.execute_batch(array('q',[2,3,1,2]),2).tolist(),[8,10])
+            a._values[0]=0;b._cols[0]=0
+            self.assertEqual(plan.execute(array('q',[2,1])).tolist(),[8])
+            with self.assertRaises(ValueError):plan.execute(array('q',[0]*20))
+            with self.assertRaises(ValueError):plan.execute_batch(array('q',[2,3,1,2]),2,max_multiplications=7)
+        with self.assertRaises(ValueError):plan.execute(array('q',[2,1]))
+
+    def test_projected_budgets_and_empty_output(self):
+        a=self.csr((8,3),[((0,0),2),((0,2),-1)])
+        b=self.csr((3,20),[((0,4),3),((2,19),4)])
+        with NativeEngine(self.lib,max_output_bytes=48).prepare_projected_csr_chain_i64([a,b]) as plan:
+            self.assertEqual(plan.execute_batch(array('q',[2,3,1,2]),2).tolist(),[8,10])
+        with NativeEngine(self.lib,max_output_bytes=47).prepare_projected_csr_chain_i64([a,b]) as plan:
+            with self.assertRaises(NativeOutputLimit):plan.execute_batch(array('q',[2,3,1,2]),2)
+        with self.assertRaises(NativeOutputLimit):
+            NativeEngine(self.lib,max_output_bytes=11).prepare_projected_csr_chain_i64([a,b])
+        empty=self.csr((8,20),[])
+        with self.e.prepare_projected_csr_chain_i64([empty]) as plan:
+            self.assertEqual(tuple(plan.input_coordinates),())
+            self.assertEqual(tuple(plan.output_coordinates),())
+            self.assertEqual(plan.execute_batch(array('q'),16,max_multiplications=0).tolist(),[])
+        left=self.csr((1,1),[]);right=self.csr((1,1),[((0,0),2**63-1)])
+        with self.e.prepare_projected_csr_chain_i64([left,right]) as plan:
+            with self.assertRaises(ValueError):plan.execute(array('q',[2]))
+            self.assertEqual(plan.execute(array('q',[1])).tolist(),[])

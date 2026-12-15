@@ -183,6 +183,30 @@ void gtc_csr_chain_plan_free(void *handle);
 int gtc_csr_chain_plan_execute_batch(const void *handle,
     const int64_t *vectors,size_t vector_count,size_t input_length,
     uint64_t work,int64_t *out,size_t output_length);
+/* Optional ABI 10: projected endpoint chain plan. Same creation input as
+   dense plan, but input rows are the sorted distinct columns referenced by
+   the rightmost matrix (all omitted input coordinates are defined as zero).
+   Output rows are the leftmost compact stage's active rows, all rows for
+   noncompact stages, or no rows for an empty stage. Structural output may
+   contain numeric zeros. Query counts with null buffers and zero capacities,
+   then copy coordinates with sufficient capacities. Coordinate copy charges
+   logical uint32 output bytes. Handle lifetime as for dense plans; free with
+   gtc_csr_chain_plan_free. Dense and projected handles cannot be interchanged.
+   Execute charges packed input bytes and max(output rows, intermediate
+   scratch slots)*count*8 output bytes; actual two scratch blocks and retained
+   allocation not fully charged. Work counts all original coefficients times
+   count. All lanes transactional; empty endpoints may use null buffers.
+   Raw buffers and count pointers aligned, trusted, nonoverlapping. */
+int gtc_csr_chain_projected_create(size_t length,const size_t *dims,
+    const uint32_t *const *rows,const uint32_t *const *cols,
+    const int64_t *const *values,const size_t *counts,uint64_t work,
+    void **handle,size_t *retained_payload);
+int gtc_csr_chain_projected_coordinates(const void *handle,
+    uint32_t *in,size_t in_capacity,uint32_t *out,size_t out_capacity,
+    size_t *in_count,size_t *out_count);
+int gtc_csr_chain_projected_execute(const void *handle,
+    const int64_t *vectors,size_t vector_count,size_t input_length,
+    uint64_t work,int64_t *out,size_t output_length);
 void gtc_free(char *p);
 #ifdef __cplusplus
 }

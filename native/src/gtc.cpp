@@ -1319,16 +1319,18 @@ struct PreparedChainStage {
 struct PreparedChain {
     size_t width=0,work=0,payload=0,scratch_width=0;
     std::vector<PreparedChainStage> stages;
+    bool projected=false;
+    std::vector<uint32_t> input_coordinates;
 };
 uint64_t chain_magnitude(int64_t x){
     const auto u=static_cast<uint64_t>(x);
     return x<0?uint64_t(0)-u:u;
 }
 }
-extern "C" int gtc_csr_chain_plan_create(size_t length,const size_t* dims,
+static int chain_plan_create_impl(size_t length,const size_t* dims,
     const uint32_t* const* rows,const uint32_t* const* cols,
     const int64_t* const* values,const size_t* counts,uint64_t work,
-    void** handle,size_t* retained_payload){
+    void** handle,size_t* retained_payload,bool projected){
     return guard([&]{
         require(length>0&&length<=128&&work<=work_limit);
         require(dims&&rows&&cols&&values&&counts&&handle&&retained_payload);
@@ -1391,8 +1393,58 @@ extern "C" int gtc_csr_chain_plan_create(size_t length,const size_t* dims,
                 for(auto& col:consumer.columns)col=map[col];
             }
         }
+        p->projected=projected;
+        if(projected){
+            // Fixed input projection: all omitted original coordinates are zero.
+            auto& last=p->stages.back();
+            p->input_coordinates=last.columns;
+            std::sort(p->input_coordinates.begin(),p->input_coordinates.end());
+            p->input_coordinates.erase(std::unique(p->input_coordinates.begin(),p->input_coordinates.end()),p->input_coordinates.end());
+            std::vector<uint32_t> map(last.n,0);
+            for(size_t j=0;j<p->input_coordinates.size();++j)map[p->input_coordinates[j]]=static_cast<uint32_t>(j);
+            for(auto& col:last.columns)col=map[col];
+            p->payload+=p->input_coordinates.size()*sizeof(uint32_t);
+        }
         *retained_payload=p->payload;
         *handle=p.release();
+    });
+}
+extern "C" int gtc_csr_chain_plan_create(size_t length,const size_t* dims,
+    const uint32_t* const* rows,const uint32_t* const* cols,const int64_t* const* values,
+    const size_t* counts,uint64_t work,void** handle,size_t* retained_payload){
+    return chain_plan_create_impl(length,dims,rows,cols,values,counts,work,handle,retained_payload,false);
+}
+extern "C" int gtc_csr_chain_projected_create(size_t length,const size_t* dims,
+    const uint32_t* const* rows,const uint32_t* const* cols,const int64_t* const* values,
+    const size_t* counts,uint64_t work,void** handle,size_t* retained_payload){
+    return chain_plan_create_impl(length,dims,rows,cols,values,counts,work,handle,retained_payload,true);
+}
+namespace {
+size_t projected_output_count(const PreparedChain& p){
+    const auto& s=p.stages.front();
+    return !s.max_coefficient?0:s.compact?s.active.size():s.m;
+}
+}
+// Caller supplies either both null coordinate buffers for a size query, or
+// both appropriately sized buffers (null is valid for an empty coordinate set).
+extern "C" int gtc_csr_chain_projected_coordinates(const void* handle,
+    uint32_t* in,size_t in_capacity,uint32_t* out,size_t out_capacity,
+    size_t* in_count,size_t* out_count){
+    return guard([&]{
+        require(handle&&plan_aligned(handle,alignof(PreparedChain))&&in_count&&out_count);
+        require(plan_aligned(in_count,alignof(size_t))&&plan_aligned(out_count,alignof(size_t)));
+        const auto& p=*static_cast<const PreparedChain*>(handle);require(p.projected);
+        const size_t ni=p.input_coordinates.size(),no=projected_output_count(p);
+        if(in||out||in_capacity||out_capacity){
+            require((!ni||in)&&(!no||out)&&plan_aligned(in,alignof(uint32_t))&&plan_aligned(out,alignof(uint32_t)));
+            if(in_capacity<ni||out_capacity<no)throw OutputBudgetExceeded{};
+            check_output(0,(ni+no)*sizeof(uint32_t));
+            if(ni)std::copy(p.input_coordinates.begin(),p.input_coordinates.end(),in);
+            const auto& s=p.stages.front();
+            if(no){if(s.compact)std::copy(s.active.begin(),s.active.end(),out);
+                else for(size_t i=0;i<no;++i)out[i]=static_cast<uint32_t>(i);}
+        }
+        *in_count=ni;*out_count=no;
     });
 }
 extern "C" void gtc_csr_chain_plan_free(void* handle){delete static_cast<PreparedChain*>(handle);}
@@ -1402,6 +1454,7 @@ extern "C" int gtc_csr_chain_plan_execute(const void* handle,const int64_t* vect
         require(handle&&plan_aligned(handle,alignof(PreparedChain))&&vector&&out);
         require(plan_aligned(vector,alignof(int64_t))&&plan_aligned(out,alignof(int64_t)));
         const auto& p=*static_cast<const PreparedChain*>(handle);
+        require(!p.projected);
         const size_t length=p.stages.size(),width=p.width;
         require(vector_length==p.stages.back().n&&out_length==p.stages.front().m);
         require(work<=work_limit&&p.work<=work);
@@ -1472,11 +1525,11 @@ uint64_t batch_magnitude_max(const int64_t* x,size_t count){
 }
 template<size_t Lanes>
 __attribute__((target("avx512f,avx512dq")))
-uint64_t batch_stage_simd(const PreparedChainStage& s,const int64_t* current,int64_t* next,bool need_max){
+uint64_t batch_stage_simd(const PreparedChainStage& s,const int64_t* current,int64_t* next,bool need_max,bool projected_final){
     const auto* rp=s.offsets.data();const auto* ci=s.columns.data();const auto* v=s.coefficients.data();
     if(s.compact){
-        if(!need_max)std::fill_n(next,s.m*Lanes,int64_t(0));
-        else std::fill_n(next+s.active.size()*Lanes,Lanes,int64_t(0));
+        if(!need_max&&!projected_final)std::fill_n(next,s.m*Lanes,int64_t(0));
+        else if(need_max)std::fill_n(next+s.active.size()*Lanes,Lanes,int64_t(0));
     }
     const size_t rows=s.compact?s.active.size():s.m;
     auto maximum=_mm512_setzero_si512();
@@ -1488,7 +1541,7 @@ uint64_t batch_stage_simd(const PreparedChainStage& s,const int64_t* current,int
             const auto a=_mm512_set1_epi64(v[j]);
             for(size_t t=0;t<Lanes/8;++t)sums[t]=_mm512_add_epi64(sums[t],_mm512_mullo_epi64(a,_mm512_loadu_si512(x+8*t)));
         }
-        auto* dst=next+(s.compact&&!need_max?s.active[row]:row)*Lanes;
+        auto* dst=next+(s.compact&&!need_max&&!projected_final?s.active[row]:row)*Lanes;
         for(size_t t=0;t<Lanes/8;++t){
             _mm512_storeu_si512(dst+8*t,sums[t]);
             if(need_max){
@@ -1503,11 +1556,11 @@ uint64_t batch_stage_simd(const PreparedChainStage& s,const int64_t* current,int
 // Four int64 lanes fit a 256-bit register; AVX-512VL+DQ provides
 // exact low-half 64-bit multiplication without a masked 512-bit load.
 __attribute__((target("avx512f,avx512dq,avx512vl")))
-uint64_t batch_stage_simd4(const PreparedChainStage& s,const int64_t* current,int64_t* next,bool need_max){
+uint64_t batch_stage_simd4(const PreparedChainStage& s,const int64_t* current,int64_t* next,bool need_max,bool projected_final){
     const auto* rp=s.offsets.data();const auto* ci=s.columns.data();const auto* v=s.coefficients.data();
     if(s.compact){
-        if(!need_max)std::fill_n(next,s.m*4,int64_t(0));
-        else std::fill_n(next+s.active.size()*4,4,int64_t(0));
+        if(!need_max&&!projected_final)std::fill_n(next,s.m*4,int64_t(0));
+        else if(need_max)std::fill_n(next+s.active.size()*4,4,int64_t(0));
     }
     const size_t rows=s.compact?s.active.size():s.m;
     auto maximum=_mm256_setzero_si256();
@@ -1517,7 +1570,7 @@ uint64_t batch_stage_simd4(const PreparedChainStage& s,const int64_t* current,in
             const auto x=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(current+ci[j]*4));
             sum=_mm256_add_epi64(sum,_mm256_mullo_epi64(_mm256_set1_epi64x(v[j]),x));
         }
-        auto* dst=next+(s.compact&&!need_max?s.active[row]:row)*4;
+        auto* dst=next+(s.compact&&!need_max&&!projected_final?s.active[row]:row)*4;
         _mm256_storeu_si256(reinterpret_cast<__m256i*>(dst),sum);
         if(need_max)maximum=_mm256_max_epu64(maximum,_mm256_abs_epi64(sum));
     }
@@ -1530,17 +1583,21 @@ uint64_t batch_stage_simd4(const PreparedChainStage& s,const int64_t* current,in
 
 // Optional ABI 10: apply an immutable chain to a row-major block of vectors.
 // A batch is transactional: any uncertified lane rejects the whole block.
-extern "C" int gtc_csr_chain_plan_execute_batch(const void* handle,
+static int chain_execute_batch_impl(const void* handle,
     const int64_t* vectors,size_t vector_count,size_t input_length,
-    uint64_t work,int64_t* out,size_t output_length){
+    uint64_t work,int64_t* out,size_t output_length,bool projected){
     return guard([&]{
-        require(handle&&plan_aligned(handle,alignof(PreparedChain))&&vectors&&out);
+        require(handle&&plan_aligned(handle,alignof(PreparedChain))&&(!input_length||vectors)&&(!output_length||out));
         require(plan_aligned(vectors,alignof(int64_t))&&plan_aligned(out,alignof(int64_t)));
         const auto& p=*static_cast<const PreparedChain*>(handle);
         require(vector_count>0&&vector_count<=128&&work<=work_limit);
         require(p.work<=work/vector_count);
-        const size_t lanes=vector_count,length=p.stages.size(),width=p.width;
-        require(input_length==p.stages.back().n*lanes&&output_length==p.stages.front().m*lanes);
+        require(p.projected==projected);
+        const size_t lanes=vector_count,length=p.stages.size();
+        const size_t ni=projected?p.input_coordinates.size():p.stages.back().n;
+        const size_t no=projected?projected_output_count(p):p.stages.front().m;
+        const size_t width=projected?std::max(no,p.scratch_width):p.width;
+        require(input_length==ni*lanes&&output_length==no*lanes);
         const size_t block=width*lanes;
         plan_input_bytes(input_length*sizeof(int64_t));
         check_output(0,block*sizeof(int64_t));
@@ -1549,12 +1606,12 @@ extern "C" int gtc_csr_chain_plan_execute_batch(const void* handle,
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__)) && !defined(GTC_DISABLE_BATCH_SIMD)
         const bool simd=batch_simd_available();
         const bool simd4=simd&&__builtin_cpu_supports("avx512vl");
-        if(simd)current_max=batch_magnitude_max(vectors,input_length);
+        if(simd&&input_length)current_max=batch_magnitude_max(vectors,input_length);
         else
 #endif
         for(size_t j=0;j<input_length;++j)current_max=std::max(current_max,chain_magnitude(vectors[j]));
         require(current_max<=limit);
-        if(!current_max){std::fill_n(out,output_length,int64_t(0));return;}
+        if(!current_max){if(output_length)std::fill_n(out,output_length,int64_t(0));return;}
         std::unique_ptr<int64_t[]> scratch(length>1?new int64_t[2*p.scratch_width*lanes]:nullptr);
         auto execute=[&](auto fixed){
             const size_t stride=decltype(fixed)::value?decltype(fixed)::value:lanes;
@@ -1564,25 +1621,25 @@ extern "C" int gtc_csr_chain_plan_execute_batch(const void* handle,
                 const auto& s=p.stages[i];
                 const auto ma=s.max_coefficient,mb=current_max,rw=s.max_row_width;
                 require(!ma||!mb||(!rw||(ma<=limit/mb&&ma*mb<=limit/rw)));
-                if(!ma||!mb){std::fill_n(out,output_length,int64_t(0));return;}
+                if(!ma||!mb){if(output_length)std::fill_n(out,output_length,int64_t(0));return;}
                 if(!i)next=out;
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__)) && !defined(GTC_DISABLE_BATCH_SIMD)
-                if(simd4&&stride==4)current_max=batch_stage_simd4(s,current,next,i!=0);
-                else if(simd&&stride==8)current_max=batch_stage_simd<8>(s,current,next,i!=0);
-                else if(simd&&stride==16)current_max=batch_stage_simd<16>(s,current,next,i!=0);
+                if(simd4&&stride==4)current_max=batch_stage_simd4(s,current,next,i!=0,projected&&!i);
+                else if(simd&&stride==8)current_max=batch_stage_simd<8>(s,current,next,i!=0,projected&&!i);
+                else if(simd&&stride==16)current_max=batch_stage_simd<16>(s,current,next,i!=0,projected&&!i);
                 else
 #endif
                 {
                 const auto* rp=s.offsets.data();const auto* ci=s.columns.data();
                 const auto* v=s.coefficients.data();
                 if(s.compact){
-                    if(!i)std::fill_n(next,s.m*stride,int64_t(0));
-                    else std::fill_n(next+s.active.size()*stride,stride,int64_t(0));
+                    if(!i&&!projected)std::fill_n(next,s.m*stride,int64_t(0));
+                    else if(i)std::fill_n(next+s.active.size()*stride,stride,int64_t(0));
                 }
                 const size_t rows=s.compact?s.active.size():s.m;
                 current_max=0;
                 for(size_t row=0;row<rows;++row){
-                    const size_t target=s.compact&&!i?s.active[row]:row;
+                    const size_t target=s.compact&&!i&&!projected?s.active[row]:row;
                     // Each lane accumulates in the original coefficient order.
                     // Fixed-width specializations permit compiler unrolling.
                     int64_t sums[128];
@@ -1597,7 +1654,7 @@ extern "C" int gtc_csr_chain_plan_execute_batch(const void* handle,
                 }
                 }
                 if(!i)return;
-                if(!current_max){std::fill_n(out,output_length,int64_t(0));return;}
+                if(!current_max){if(output_length)std::fill_n(out,output_length,int64_t(0));return;}
                 current=next;next=(next==scratch.get()?scratch.get()+p.scratch_width*lanes:scratch.get());
             }
         };
@@ -1608,4 +1665,15 @@ extern "C" int gtc_csr_chain_plan_execute_batch(const void* handle,
             default:execute(std::integral_constant<size_t,0>{});break;
         }
     });
+}
+
+extern "C" int gtc_csr_chain_plan_execute_batch(const void* handle,
+    const int64_t* vectors,size_t vector_count,size_t input_length,
+    uint64_t work,int64_t* out,size_t output_length){
+    return chain_execute_batch_impl(handle,vectors,vector_count,input_length,work,out,output_length,false);
+}
+extern "C" int gtc_csr_chain_projected_execute(const void* handle,
+    const int64_t* vectors,size_t vector_count,size_t input_length,
+    uint64_t work,int64_t* out,size_t output_length){
+    return chain_execute_batch_impl(handle,vectors,vector_count,input_length,work,out,output_length,true);
 }
