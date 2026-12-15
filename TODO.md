@@ -185,8 +185,9 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [ ] R03 non-coordinate subrank witness search beyond coordinate 2x2x2 blocks, larger target dimensions and higher-order tensors; higher-dimensional spectral invariants and independent differential review.
 - [x] R04 finite exact decomposition, dyadic denominator, divisibility and squared rational Frobenius residual checks; valid and perturbed witnesses; intermediate decomposition addition cap.
 - [x] R04 bounded canonical shared-index product construction, crossing-rank verification, finite robust cut-rank theorem hypothesis check, exact outward-rounded dyadic log bound and independent observed rank; exact-head CI passed (49471912926).
-- [x] R04 bounded sparse shared-index products, two-error hypothesis checks and cut-rank replay with 120 dense-reference fixtures and hypersparse exact controls; exact-head CI pending.
-- [ ] R04 independent theorem-proof audit, broader sparse layout and external certificate-schema support, and theorem-level differential validation; no asymptotic inference.
+- [x] R04 bounded sparse shared-index products, two-error hypothesis checks and cut-rank replay with 120 dense-reference fixtures and hypersparse exact controls; exact-head CI passed (49484609657).
+- [x] R04 strict version-1 JSON ingress for bounded rational shared-index cut-bound replay.
+- [ ] R04 independent theorem-proof audit, broader sparse layouts and independent schema review, and theorem-level differential validation; no asymptotic inference.
 - [ ] R05 ETG normalized geometric cost and conventional-planner ablations.
 - [ ] R06 explicit adelic domains, heights and comparison hypotheses.
 - [ ] R07 primary absolute-shtuka definition and ordinary/local comparison (source-dependent).

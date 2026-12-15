@@ -1,4 +1,5 @@
 """Sparse shared-index products and two-error witness replay."""
+import json
 from fractions import Fraction
 from itertools import product
 from random import Random
@@ -9,6 +10,7 @@ from axiom_gtc.sparse_certificates import (
     sparse_shared_index_tensor,
     sparse_two_error_cut_bound,
     verify_sparse_two_error,
+    verify_sparse_json,
 )
 
 
@@ -105,3 +107,32 @@ class SparseSharedIndexTests(TestCase):
                                     b=0, q=1, epsilon=0)
         with self.assertRaisesRegex(ValueError, 'invalid bipartition'):
             sparse_two_error_cut_bound(2, (), entries, (), (), (), b=0, q=1, epsilon=0)
+
+    def test_external_cut_bound_certificate(self):
+        def wire(**updates):
+            certificate = dict(
+                version=1, kind='sparse_shared_index_cut_bound', prime=None,
+                legs=2, factors=[[[0, 1], 2]], cut=[0], b=1, q=3,
+                epsilon=[1, 2], z=[[[0, 0], [-15, 2]], [[1, 1], 1]],
+                g=[[[0, 0], 8]], e=[[[0, 0], [1, 2]]],
+            )
+            return json.dumps(dict(certificate, **updates)).encode('ascii')
+
+        expected = sparse_two_error_cut_bound(
+            2, (((0, 1), 2),), (((0, 0), Fraction(-15, 2)), ((1, 1), 1)),
+            (((0, 0), 8),), (((0, 0), Fraction(1, 2)),), (0,),
+            b=1, q=3, epsilon=Fraction(1, 2),
+        )
+        self.assertIsNotNone(expected)
+        self.assertEqual(verify_sparse_json(wire()), expected)
+        self.assertIsNone(verify_sparse_json(wire(q=4)))
+        for updates in (
+            dict(prime=31), dict(version=True), dict(rank_lower=2),
+            dict(legs=True), dict(cut=[True]), dict(cut=[0, 0]),
+            dict(factors=[[[0, 0], 2]]), dict(factors=[[[0, 1], True]]),
+            dict(epsilon=[2, 4]), dict(epsilon=0.5), dict(epsilon=[1, -2]),
+        ):
+            with self.subTest(updates=updates), self.assertRaises(ValueError):
+                verify_sparse_json(wire(**updates))
+        with self.assertRaises(ValueError):
+            verify_sparse_json(wire().replace(b'"version": 1', b'"version": 1, "version": 1'))

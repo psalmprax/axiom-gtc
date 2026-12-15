@@ -165,3 +165,18 @@ The support-pruned order-three base `97ab6c4` passed exact-head CI ([run 4948396
 The sparse cut-bound replay cross-checks the analytic crossing-factor product with exact sparse elimination on the canonical source, reuses the already implemented conservative rational logarithm bound, and separately computes the observed cut rank of the supplied approximate tensor. An algebraically invalid witness returns no bound; a malformed or over-budget request raises. The constructor, sparse hypothesis validation and rank steps are bounded separately (including per-leg dimension, support, coefficient size, and construction/elimination work), not a process-level resource or wall-time guarantee. This extends the finite implementation to sparse layouts, not the underlying theorem or its formal verification.
 
 Local Python 3.12 testing passed 20 focused test methods, including 120 seeded dense/sparse comparisons with both errors, divisor corruption, an independently spelled-out repeated-factor mixed-radix example, and a hypersparse six-leg exact example with shape `(256,)*6`, 256 stored entries and certified cut rank 256. Controls cover implicit-zero cancellation, invalid shapes/factors/exponents and resource limits. External schema, independent proof audit, wider layouts and physical resource measurement remain open.
+
+## 16. External sparse shared-index cut-bound certificate
+
+`verify_sparse_json` accepts exact ASCII JSON bytes with version 1, kind
+`sparse_shared_index_cut_bound`, and `prime: null`. Its remaining fields
+are exactly `legs, factors, z, g, e, cut, b, q, epsilon`. Factors are ordered
+`[[incident legs], cardinality]` pairs with sorted distinct incident legs.
+The three sparse tensors use lexicographically sorted `[coordinate, value]`
+entries. Nonintegral rationals, including epsilon, use reduced numerator and
+positive denominator pairs. The parser inherits the byte, nesting, exact integer
+and aggregate support caps. No source tensor or claimed rank bound is accepted:
+replay reconstructs the source, checks both error hypotheses, and computes the
+observed rank independently. Invalid hypotheses return None; malformed or
+out-of-budget inputs raise. This is bounded exact replay, not an independent
+proof audit or an asymptotic guarantee.

@@ -143,6 +143,39 @@ def _depth(text):
                 raise ValueError('invalid JSON nesting')
 
 
+def _wire_coefficient(v, prime):
+    if prime is None and type(v) is list:
+        if len(v) != 2 or any(type(x) is not int for x in v):
+            raise ValueError('invalid rational pair')
+        n,d = v
+        if d <= 1 or gcd(n,d) != 1:
+            raise ValueError('noncanonical rational pair')
+        v = Fraction(n,d)
+    if type(v) not in (int,Fraction):
+        raise ValueError('invalid wire coefficient')
+    return v
+
+
+def _wire_shared_cut_bound(obj, common):
+    fields = {'legs', 'factors', 'z', 'g', 'e', 'cut', 'b', 'q', 'epsilon'}
+    if set(obj) != common | fields or obj['prime'] is not None:
+        raise ValueError('unsupported rational shared-index schema')
+    factors = obj['factors']
+    if (type(factors) is not list or len(factors) > 16
+            or any(type(f) is not list or len(f) != 2 or type(f[0]) is not list
+                   for f in factors)):
+        raise ValueError('invalid wire shared factors')
+    blocks = [obj[k] for k in ('z', 'g', 'e')]
+    if any(type(x) is not list for x in blocks) or sum(map(len, blocks)) > MAX_STORED:
+        raise ValueError('aggregate wire entry budget exceeded')
+    if type(obj['cut']) is not list:
+        raise ValueError('invalid wire cut')
+    return sparse_two_error_cut_bound(
+        obj['legs'], [(tuple(incident), d) for incident, d in factors],
+        *(_wire_entries(block, None) for block in blocks), tuple(obj['cut']),
+        b=obj['b'], q=obj['q'], epsilon=_wire_coefficient(obj['epsilon'], None))
+
+
 def _wire_entries(entries, prime):
     if type(entries) is not list or len(entries) > MAX_STORED:
         raise ValueError('invalid wire entries')
@@ -151,21 +184,13 @@ def _wire_entries(entries, prime):
         if type(row) is not list or len(row) != 2:
             raise ValueError('invalid wire entry')
         ix,v = row
-        if prime is None and type(v) is list:
-            if len(v) != 2 or any(type(x) is not int for x in v):
-                raise ValueError('invalid rational pair')
-            n,d = v
-            if d <= 1 or gcd(n,d) != 1:
-                raise ValueError('noncanonical rational pair')
-            v = Fraction(n,d)
-        if type(v) not in (int,Fraction):
-            raise ValueError('invalid wire coefficient')
+        v = _wire_coefficient(v, prime)
         out.append((ix,v))
     return out
 
 
 def verify_sparse_json(payload):
-    """Version 1 sparse restriction or decomposition; exact ASCII JSON.
+    """Version 1 sparse restriction, decomposition or shared-index cut bound.
 
     Prime null denotes Q. Rational nonintegers use reduced [numerator,
     denominator] pairs with positive denominator > 1. No unknown fields,
@@ -182,6 +207,8 @@ def verify_sparse_json(payload):
         raise ValueError('unsupported certificate schema')
     p = obj['prime']
     _field(p)
+    if obj['kind'] == 'sparse_shared_index_cut_bound':
+        return _wire_shared_cut_bound(obj, common)
     if obj['kind'] == 'sparse_decomposition':
         if set(obj) != common | {'shape','target','terms'}:
             raise ValueError('unsupported decomposition schema')
