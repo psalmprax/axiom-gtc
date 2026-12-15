@@ -372,7 +372,11 @@ class NativeEngine:
             return dims(t.shape),len(t.shape),dims(ix),val,len(t.entries)
         rows=self._result(self._lib.gtc_contract_sparse,*args(a),*args(b),dims(aa),dims(ba),len(aa),work,cap)
         if len(rows)%2 or len(rows)//2>cap: raise RuntimeError('invalid sparse native result')
-        return SparseTensor(shape,((tuple(map(int,rows[i].split(','))) if rows[i] else (),Fraction(rows[i+1])) for i in range(0,len(rows),2)))
+        if len(shape)==2:
+            return SparseTensor._from_native_rank2(shape,rows)
+        return SparseTensor(shape,((tuple(map(int,rows[i].split(','))) if rows[i] else (),
+                                   Fraction(rows[i+1]) if '/' in rows[i+1] else int(rows[i+1]))
+                                  for i in range(0,len(rows),2)))
 
     def matmul(self,a,b,*,max_multiplications=1_000_000):
         from .core import _shape

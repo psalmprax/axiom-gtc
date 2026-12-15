@@ -1,6 +1,7 @@
 """Canonical coordinate sparse exact tensors; no dense shape allocation."""
 from dataclasses import dataclass
-from .bounds import MAX_DIM,MAX_ENTRIES,bounded_items,exact,budget
+from fractions import Fraction
+from .bounds import MAX_BITS,MAX_DIM,MAX_ENTRIES,bounded_items,exact,budget
 
 
 @dataclass(frozen=True)
@@ -12,17 +13,71 @@ class SparseTensor:
         shape=tuple(bounded_items(self.shape,16))
         if any(type(n) is not int or not 1<=n<=MAX_DIM for n in shape):
             raise ValueError('invalid sparse shape')
-        values={}
+        # Most native and compressed inputs are already canonical. Validate
+        # in one pass; only sort if an out-of-order coordinate is encountered.
+        values=[]
+        previous=None
+        ordered=True
+        rank=len(shape)
         for ix,value in bounded_items(self.entries,MAX_ENTRIES):
-            ix=tuple(bounded_items(ix,len(shape)))
-            if len(ix)!=len(shape) or any(type(i) is not int or not 0<=i<n for i,n in zip(ix,shape)):
+            if type(ix) is not tuple:
+                ix=tuple(bounded_items(ix,rank))
+            if len(ix)!=rank:
                 raise ValueError('invalid sparse coordinate')
-            exact(value)
-            if not value or ix in values:
+            if rank==2:
+                i,j=ix
+                valid=type(i) is int and type(j) is int and 0<=i<shape[0] and 0<=j<shape[1]
+            else:
+                valid=all(type(i) is int and 0<=i<n for i,n in zip(ix,shape))
+            if not valid:
+                raise ValueError('invalid sparse coordinate')
+            if type(value) is int:
+                if value.bit_length()>MAX_BITS:
+                    raise ValueError('coefficient bit budget exceeded')
+            else:
+                exact(value)
+            if not value or ix==previous:
                 raise ValueError('sparse entries must be unique and nonzero')
-            values[ix]=value
+            if previous is not None and ix<previous:
+                ordered=False
+            values.append((ix,value))
+            previous=ix
+        if not ordered:
+            values.sort(key=lambda item:item[0])
+            if any(values[i-1][0]==values[i][0] for i in range(1,len(values))):
+                raise ValueError('sparse entries must be unique and nonzero')
         object.__setattr__(self,'shape',shape)
-        object.__setattr__(self,'entries',tuple(sorted(values.items())))
+        object.__setattr__(self,'entries',tuple(values))
+
+    @classmethod
+    def _from_native_rank2(cls, shape, rows):
+        """Decode canonical native output in one pass, checking the contract.
+
+        The caller already validated shape, line count and entry budget.
+        This path avoids reconstructing and sorting a second coordinate list.
+        """
+        m,n=shape
+        result=[]
+        previous=(-1,-1)
+        for coordinate,value in zip(rows[::2],rows[1::2]):
+            i,j=map(int,coordinate.split(','))
+            ix=(i,j)
+            if not (0<=i<m and 0<=j<n and ix>previous):
+                raise RuntimeError('invalid native sparse coordinate order or range')
+            v=Fraction(value) if '/' in value else int(value)
+            if not v:
+                raise RuntimeError('invalid native sparse zero entry')
+            if type(v) is int:
+                if v.bit_length()>MAX_BITS:
+                    raise RuntimeError('invalid native sparse coefficient size')
+            else:
+                exact(v)
+            result.append((ix,v))
+            previous=ix
+        obj=object.__new__(cls)
+        object.__setattr__(obj,'shape',shape)
+        object.__setattr__(obj,'entries',tuple(result))
+        return obj
 
 
 def _contract_arguments(a,b,axes_a,axes_b,work,cap):

@@ -686,6 +686,76 @@ extern "C" int gtc_contract_sparse(const size_t* as,size_t ar,const size_t* ai,c
         };
         auto A = load(a, ai, av, an);
         auto B = load(b, bi, bv, bn);
+        // Rank-two A*B: use machine integers only when a conservative
+        // absolute bound proves every product and partial sum fits int64.
+        // Otherwise preserve the generic rational path and its budgets.
+        if (ar == 2 && br == 2 && ax == Shape{1} && bx == Shape{0}) {
+            constexpr uint64_t limit = std::numeric_limits<int64_t>::max();
+            uint64_t max_a = 0, max_b = 0;
+            auto integers = [&](const std::vector<Entry>& input,
+                                std::vector<int64_t>& values, uint64_t& maximum) {
+                values.reserve(input.size());
+                for (const auto& item : input) {
+                    const auto& q = item.second;
+                    if (q.get_den() != 1 || !mpz_fits_slong_p(q.get_num_mpz_t())) return false;
+                    const long v = mpz_get_si(q.get_num_mpz_t());
+                    if (v == std::numeric_limits<long>::min()) return false;
+                    const uint64_t magnitude = static_cast<uint64_t>(v < 0 ? -v : v);
+                    if (magnitude > limit) return false;
+                    maximum = std::max(maximum, magnitude);
+                    values.push_back(static_cast<int64_t>(v));
+                }
+                return true;
+            };
+            std::vector<int64_t> av64, bv64;
+            if (integers(A, av64, max_a) && integers(B, bv64, max_b) &&
+                (!max_a || !max_b || (max_a <= limit / max_b &&
+                                      max_a * max_b <= limit / a[1]))) {
+                // Canonical COO input is already row-major; construct B's
+                // compressed row offsets, with a reusable dense row workspace.
+                std::vector<size_t> rows(b[0] + 1, 0);
+                for (const auto& item : B) ++rows[item.first[0] + 1];
+                for (size_t i = 1; i < rows.size(); ++i) rows[i] += rows[i-1];
+                std::vector<int64_t> sums(b[1], 0);
+                std::vector<unsigned char> seen(b[1], 0);
+                std::vector<size_t> touched;
+                size_t live = 0, pos = 0;
+                std::string text;
+                while (pos < A.size()) {
+                    const size_t row = A[pos].first[0];
+                    while (pos < A.size() && A[pos].first[0] == row) {
+                        const size_t k = A[pos].first[1];
+                        for (size_t j = rows[k]; j < rows[k+1]; ++j) {
+                            require(work > 0);
+                            --work;
+                            const size_t col = B[j].first[1];
+                            if (!seen[col]) { seen[col] = 1; touched.push_back(col); }
+                            const int64_t old = sums[col];
+                            const int64_t next = old + av64[pos] * bv64[j];
+                            if (old == 0 && next != 0) { require(live < cap); ++live; }
+                            else if (old != 0 && next == 0) --live;
+                            sums[col] = next;
+                        }
+                        ++pos;
+                    }
+                    std::sort(touched.begin(), touched.end());
+                    for (auto col : touched) {
+                        if (sums[col]) {
+                            append_output(text, std::to_string(row));
+                            append_output(text, ',');
+                            append_output(text, std::to_string(col));
+                            append_output(text, '\n');
+                            append_output(text, std::to_string(sums[col]));
+                            append_output(text, '\n');
+                        }
+                        sums[col] = 0;
+                        seen[col] = 0;
+                    }
+                    touched.clear();
+                }
+                return text;
+            }
+        }
         auto project = [](const Shape& ix, const Shape& axes) {
             Shape key;
             key.reserve(axes.size());
