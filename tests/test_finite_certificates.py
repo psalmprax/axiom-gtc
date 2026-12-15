@@ -164,5 +164,29 @@ class FiniteCertificates(unittest.TestCase):
             shared_index_tensor(3,(((0,1,2),16),))
 
 
+    def test_log_upper_rounding(self):
+        from axiom_gtc.finite_certificates import _log_error_upper
+        from decimal import Decimal, localcontext
+        with localcontext() as ctx:
+            ctx.prec=100
+            for eps in (F(0),F(1,65536),F(1,4),F(1,2),F(3,4),F(999,1000),F((1<<100)-1,1<<100)):
+                upper=_log_error_upper(eps*eps)
+                x=Decimal(eps.numerator)/Decimal(eps.denominator)
+                expected=(1+x/(1-x*x).sqrt()).ln()/Decimal(2).ln()
+                actual=Decimal(upper.numerator)/Decimal(upper.denominator)
+                self.assertGreaterEqual(actual,expected)
+                self.assertLess(actual-expected,Decimal('0.003929'))
+
+    def test_atg_both_errors_and_invalid_divisibility(self):
+        factors=(((0,1),2),)
+        _,y=shared_index_tensor(2,factors)
+        z=(-7,0,0,F(1,2))
+        g=(8,0,0,0)
+        e=(0,0,0,F(1,2))
+        self.assertIsNotNone(two_error_cut_bound(2,factors,z,g,e,(0,),b=1,q=3,epsilon=F(1,2)))
+        self.assertIsNone(two_error_cut_bound(2,factors,z,g,e,(0,),b=1,q=4,epsilon=F(1,2)))
+        self.assertIsNone(two_error_cut_bound(2,factors,z,g,e,(0,),b=0,q=3,epsilon=F(1,2)))
+
+
 if __name__ == '__main__':
     unittest.main()
