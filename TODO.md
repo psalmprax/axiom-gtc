@@ -169,11 +169,13 @@ See LIMITATIONS.md and PROGRESS.md. All G1–G6 and P01–P12 goals remain disti
 See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md) for sources, exact contracts, reproducible pilot, and acceptance gates.
 - [x] R01/R02 pilot: exact finite bilinear coefficient checker; known seven-product Strassen identity and non-neural three-product convolution rediscovery; 105 corruption controls and search exhaustion.
 - [x] R01 bounded dense local-map restriction verifier over Q and prime fields; exact coefficients, shape and work checks, malformed controls (research module).
-- [ ] R01 production external certificate parser, general decomposition schema, independent verifier audit and wider layouts.
+- [x] R01 bounded dense rank-one decomposition verifier over Q and prime fields; empty-sum, corruption and malformed controls.
+- [ ] R01 production external certificate parser, independent verifier audit and wider layouts.
 - [ ] R02 deterministic budgeted identity search, cost and independent holdouts.
 - [x] R03 exact field-aware rank for a specified nontrivial bipartition over Q or bounded prime fields.
-- [ ] R03 all-cut enumeration, witnessed monotonicity/direct-sum/product tests, rank/subrank intervals and equal-invariant non-equivalence controls.
-- [x] R04 finite exact decomposition, dyadic denominator, divisibility and squared rational Frobenius residual checks; valid and perturbed witnesses.
+- [x] R03 canonical all-cut enumeration with aggregate work preflight and finite rank/subrank bounds; tests for field-specific rank, witnessed monotonicity, direct sums/products and equal-invariant GHZ/W fixtures (candidate CI pending).
+- [ ] R03 stronger spectral invariants and explicit witnessed subrank certificates beyond coordinate lower bound; broader independent differential tests.
+- [x] R04 finite exact decomposition, dyadic denominator, divisibility and squared rational Frobenius residual checks; valid and perturbed witnesses; intermediate decomposition addition cap.
 - [ ] R04 shared-index Y structure, theorem hypothesis audit, certified cut-rank estimate and outward-rounded logarithmic bounds.
 - [ ] R05 ETG normalized geometric cost and conventional-planner ablations.
 - [ ] R06 explicit adelic domains, heights and comparison hypotheses.
