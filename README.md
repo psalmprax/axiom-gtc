@@ -41,3 +41,5 @@ Immutable prepared numeric chain snapshots reuse validation and compact hyperspa
 Prepared chain batches now support 1–128 interleaved vectors and runtime-dispatched AVX-512 for counts 8/16. In the isolated prepared-API comparison, 23/24 medians improve over repeated single calls and 22/24 beat same-run SciPy block multiplication; preparation, packing and full Python costs excluded. Wide-case losses documented.
 
 Compact intermediate dependency remapping reduces requested scratch on hypersparse chains; runtime AVX-512VL accelerates four-vector batches by up to 3.04x versus the prior batch release in matched isolated A/B. Single/16-vector regressions and full API limits documented.
+
+Opt-in fixed-coordinate projected chain endpoints omit unused input coordinates and structurally absent output rows on compact stages. Wide hypersparse prepared execution shows up to 55.71x versus dense endpoints, excluding packing/reconstruction and preparation. Dense API unchanged; see benchmark scope.

@@ -600,3 +600,76 @@ python benchmarks/csr_chain_plan_validate.py /tmp/new.so
 ```
 
 Next: improve wide input/output bandwidth and portable SIMD, measured public Python API and packing overhead, independent larger cases, complete allocator accounting, general matrix-matrix chains. Do not introduce global caches or relaxed bounds to chase timing.
+
+## Fixed-coordinate projected chain endpoints — 2026-12-15
+
+Source commit 7b58671a89c46e6c7866a90a114054a4a357bc29. Prior compact intermediate/four-lane SIMD exact-head CI passed on c996125 (49460755292). Three optional additive ABI-10 symbols: gtc_csr_chain_projected_create, gtc_csr_chain_projected_coordinates, gtc_csr_chain_projected_execute. Python NativeEngine.prepare_projected_csr_chain_i64 returns an owned plan with input_coordinates and output_coordinates. Existing dense plan methods retain dense input/output semantics; handles are mode-checked.
+
+### Representation and contract
+
+A projected plan is an opt-in fixed coordinate layout, not arbitrary sparse input or a general sparse matrix-matrix chain. The rightmost stage's distinct referenced input columns become sorted packed coordinates; remap its indices to these slots. Omitted input coordinates are **defined as zero**. All supplied coefficients, including zeros, are independently validated. The leftmost stage returns its structural active rows if compact, all rows if noncompact, or no rows if empty. Structural output can contain numeric zeros. No rows are removed based on numerical cancellation. Reconstruct the original dense output by scattering returned rows into a zero-filled full array if required. The plan retains the original shape and immutable matrix snapshot. The additional input coordinate map is included in reported logical retained payload, but temporary remapping arrays, vector capacities, object metadata, Python coordinate copies and allocator overhead are not fully counted.
+
+Preparation charges original matrix CSR bytes and work. Coordinate query copies charge uint32 output bytes and publish only after capacity/budget checks. Execution charges packed input bytes and max(output row count, compact intermediate scratch slots)*lanes*8 logical output bytes. Two scratch blocks and retained allocation are additional. Original coefficient count times lanes still charges work, and every arithmetic stage uses the existing conservative exact bound with the packed vector interpreted as the zero-extended dense input. No pruning of unreferenced intermediate active rows, and empty final support cannot hide a prior right-stage overflow. Entire batch transactional; no concurrent handle free, no aliased or mutated buffers. Dense handles are rejected by projected execute/query and projected handles by dense single/batch execution. Both zero-length endpoints may use null buffers. Runtime SIMD and portable fallback remain available; no unconditional CPU instruction requirement. No approximate arithmetic, implicit fallback or automatic projection of arbitrary dense input.
+
+Example (last matrix uses input coordinates 4 and 19):
+```python
+from array import array
+with engine.prepare_projected_csr_chain_i64([a_csr, b_csr]) as plan:
+    print(tuple(plan.input_coordinates), tuple(plan.output_coordinates))
+    # Two vectors, packed by original coordinate in plan.input_coordinates.
+    result = plan.execute_batch(array("q", [2,3,1,2]), 2)
+```
+For a normal dense plan the coordinate properties are ranges over the original dimensions. Projected execute() is count-one batch execution. Do not pass full dense inputs to a projected plan unless the coordinate layout is actually full.
+
+### Matched prepared API comparison
+
+Seven deterministic cases, including new wide rectangular and 100000-wide configurations, two lane counts (4 and 16), seven alternating execution batches per method/configuration, 30 invocations per batch at widest dimension <=4096, otherwise 10. Baseline old dense plan (exact suffix c94c8a6f6074b6fbafa2edb3d8f1a2f89531872e), candidate dense and projected modes (exact suffix 8e6eb8014cf4355135bbcfdc7827f75a9f01b67a), and SciPy prepared int64 CSR block multiplication. Dense inputs contain exactly the same supplied values with zeros in omitted coordinates; dense results checked in full against Python arbitrary-precision integer oracle, projected results checked on returned coordinates and structural omitted rows are known zero. Fixture conservative absolute bounds independently ensure int64 partial sums fit. GTC input/output arrays and descriptors preallocated; SciPy allocates its dense results. Input packing, coordinate queries, dense reconstruction, plan creation/destruction and full Python wrapper overhead excluded from execution timing. Therefore this measures a change in endpoint representation, not a general dense-output speedup; dense-output baseline has a different result layout. Seven creation measurements per method, excluding free and coordinate export.
+
+Isolated GCC C++17 -O3 release builds with identical default-budget guard, warnings as errors, Linux x86_64, runtime SIMD-enabled. Full checkout unavailable locally. Median microseconds per complete batch.
+
+| Case / density | Vectors | Packed input/full | Packed output/full | Old dense µs | New dense µs | Projected µs | SciPy dense µs | Old/projected |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide / 0.001% | 4 | 951/10000 | 950/10000 | 27.269 | 29.224 | 6.322 | 42.153 | 4.31x |
+| wide / 0.001% | 16 | 951/10000 | 950/10000 | 107.249 | 108.527 | 16.464 | 177.504 | 6.51x |
+| wide4096 / 0.02% | 4 | 2266/4096 | 4096/4096 | 37.759 | 34.638 | 26.614 | 71.953 | 1.42x |
+| wide4096 / 0.02% | 16 | 2266/4096 | 4096/4096 | 95.822 | 98.996 | 82.423 | 240.631 | 1.16x |
+| rectangular-wide / 0.0005% | 4 | 150/30000 | 100/20000 | 73.535 | 72.293 | 2.296 | 31.310 | 32.02x |
+| rectangular-wide / 0.0005% | 16 | 150/30000 | 100/20000 | 275.439 | 288.727 | 5.542 | 123.719 | 49.70x |
+| wide100k / 1e-05% | 4 | 997/100000 | 992/100000 | 266.475 | 270.946 | 7.061 | 303.843 | 37.74x |
+| wide100k / 1e-05% | 16 | 997/100000 | 992/100000 | 1214.775 | 1243.444 | 21.806 | 1432.402 | 55.71x |
+| small / 1% | 4 | 33/64 | 64/64 | 1.691 | 1.724 | 1.703 | 12.525 | 0.99x |
+| small / 1% | 16 | 33/64 | 64/64 | 2.808 | 2.816 | 2.560 | 17.540 | 1.10x |
+| dense-row / 20% | 4 | 128/128 | 128/128 | 7.094 | 6.180 | 6.338 | 38.863 | 1.12x |
+| dense-row / 20% | 16 | 128/128 | 128/128 | 14.598 | 11.244 | 11.924 | 112.464 | 1.22x |
+| empty / 0% | 4 | 0/2048 | 0/2048 | 5.694 | 5.761 | 1.106 | 9.635 | 5.15x |
+| empty / 0% | 16 | 0/2048 | 0/2048 | 20.168 | 20.628 | 1.100 | 15.662 | 18.34x |
+
+Projected medians improve over old dense on 13/14 cases and are below same-run SciPy dense medians on 14/14. The 100000-wide/16 case uses 997/100000 input coordinates and 992/100000 output rows (about 99% fewer endpoint elements), 1214.775 -> 21.806 µs (55.71x), SciPy dense 1432.402 µs. Wide rectangular/16: 275.439 -> 5.542 µs (49.70x). These gains assume already packed inputs and compact output is useful to the caller. Small and dense cases have limited benefit; small/4 slightly regressed, and ordinary dense mode results are mixed. No general acceleration or statistically rigorous superiority claim; single host, seven repeats, different representation and allocation contracts. No independent external holdout or physical allocation measurement.
+
+| Case | Old preparation µs | New dense preparation µs | Projected preparation µs |
+|---|---:|---:|---:|
+| wide | 101.412 | 103.705 | 110.686 |
+| wide4096 | 84.737 | 94.853 | 217.246 |
+| rectangular-wide | 73.621 | 80.121 | 81.863 |
+| wide100k | 791.929 | 774.142 | 777.206 |
+| small | 3.365 | 3.365 | 3.725 |
+| dense-row | 41.482 | 44.216 | 75.783 |
+| empty | 12.058 | 11.778 | 11.937 |
+
+Raw [benchmark CSV](csr-chain-projected-ab.csv): 539 records, Git blob b2f4690a59bca345efd8acfcdb86dada4bfc777e. Preparation samples exclude coordinate export; no end-to-end break-even claim.
+
+### Verification
+
+500 seeded projected rectangular patterns, 12,575 exact vector comparisons per SIMD-enabled and forced-portable build; 320 concurrent transactional calls per build, including late overflow, INT64_MIN, work limits, immutable source ownership, wrong-mode rejection, and empty output. Existing dense batch suite (12,575 comparisons and 320 concurrent calls) and dense single plan suite (2,000 comparisons and 320 concurrent calls) rerun on candidate SIMD build, passed. Targeted isolated ASan/UBSan tests passed on both builds, including coordinate capacity/byte boundaries, exact packed execution byte boundary, null empty endpoints and unchanged outputs. Added full Python integration regressions. Local native source and benchmark blobs verified; full repository integration CI and wrapper validation pending at publication.
+
+```bash
+git show c9961258516630ccac8661abdcc57fd18640ddc8:native/src/gtc.cpp > /tmp/old.cpp
+git show 7b58671a89c46e6c7866a90a114054a4a357bc29:native/src/gtc.cpp > /tmp/new.cpp
+python benchmarks/csr_kernel_harness.py /tmp/old.cpp /tmp/old.so
+python benchmarks/csr_kernel_harness.py /tmp/new.cpp /tmp/new.so
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python benchmarks/csr_chain_projected_ab.py /tmp/old.so /tmp/new.so
+python benchmarks/csr_chain_projected_validate.py /tmp/new.so
+```
+
+Next measure the full public Python path, coordinate packing/reconstruction, physical allocation and independent workloads. Arbitrary sparse endpoint supports, general sparse matrix-matrix chains, multicore scheduling and geometry-guided fusion remain open.

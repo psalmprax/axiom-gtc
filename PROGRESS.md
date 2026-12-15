@@ -37,3 +37,6 @@ For new releases, record commit SHA, CI run, changed contract and raw benchmark 
 
 | 62d051c | Batch exact-head CI passed (49459547473). |
 | Compact intermediate + AVX-512VL | Prepared chain internal dependency remapping, four-lane SIMD; 924 final timing records and 924 compact-only records, exact oracle and sanitizer validation on both portable/SIMD builds. [Evidence](docs/SPARSE_BENCHMARK.md). |
+
+| c996125 | Compact dependency/four-lane SIMD exact-head CI passed (49460755292). |
+| 7b58671 | Fixed projected endpoints, additive ABI 10, 25,150 exact vector comparisons across portable/SIMD builds and matched 14-case prepared comparison. Up to 55.71x on wide hypersparse packed endpoints; full integration CI pending. [Evidence](docs/SPARSE_BENCHMARK.md). |
