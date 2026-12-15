@@ -1682,6 +1682,71 @@ uint64_t batch_stage_simd4(const PreparedChainStage& s,const int64_t* current,in
     return *std::max_element(lanes,lanes+4);
 }
 
+// A whole-chain certificate permits compact int32 working storage without
+// changing any original stage rejection. The original int64 path remains
+// available whenever the propagated conservative bound is insufficient.
+bool chain_fits_i32(const PreparedChain& p,uint64_t bound){
+    constexpr uint64_t limit=INT32_MAX;
+    if(bound>limit)return false;
+    for(size_t i=p.stages.size();i-->0;){
+        const auto& s=p.stages[i];
+        if(!s.max_coefficient||!bound)return true;
+        if(bound>limit/s.max_row_width/s.max_coefficient)return false;
+        bound*=s.max_row_width*s.max_coefficient;
+    }
+    return true;
+}
+template<size_t Lanes>
+__attribute__((target("avx512f,avx512dq")))
+void chain_execute_i32(const PreparedChain& p,const int64_t* vectors,size_t input_length,
+                      int64_t* out,size_t output_length,bool projected){
+    // All allocations precede publication; the certificate removes any
+    // later arithmetic rejection path. A zero stage ends evaluation.
+    std::unique_ptr<int32_t[]> storage(new int32_t[input_length+2*p.scratch_width*Lanes]);
+    auto* first=storage.get();
+    for(size_t j=0;j<input_length;j+=8){
+        const auto v=_mm512_loadu_si512(vectors+j);
+        _mm256_storeu_si256(reinterpret_cast<__m256i*>(first+j),_mm512_cvtepi64_epi32(v));
+    }
+    auto* scratch=first+input_length;
+    const int32_t* current=first;int32_t* next=scratch;
+    for(size_t i=p.stages.size();i-->0;){
+        const auto& s=p.stages[i];
+        if(!s.max_coefficient){if(output_length)std::fill_n(out,output_length,int64_t(0));return;}
+        const auto* rp=s.offsets.data();const auto* ci=s.columns.data();const auto* v=s.coefficients.data();
+        if(s.compact){
+            if(i)std::fill_n(next+s.active.size()*Lanes,Lanes,int32_t(0));
+            else if(!projected)std::fill_n(out,s.m*Lanes,int64_t(0));
+        }
+        const size_t full_rows=s.compact?s.active.size():s.m;
+        const bool skip=projected&&!i&&s.skip_zero_rows;
+        if(skip)std::fill_n(out,output_length,int64_t(0));
+        const size_t rows=skip?s.live_rows.size():full_rows;
+        for(size_t q=0;q<rows;++q){
+            const size_t row=skip?s.live_rows[q]:q;
+            __m512i sums[Lanes/16];
+            for(auto& sum:sums)sum=_mm512_setzero_si512();
+            for(size_t j=rp[row];j<rp[row+1];++j){
+                const auto* x=current+ci[j]*Lanes;
+                const auto a=_mm512_set1_epi32(static_cast<int32_t>(v[j]));
+                for(size_t t=0;t<Lanes/16;++t)sums[t]=_mm512_add_epi32(sums[t],_mm512_mullo_epi32(a,_mm512_loadu_si512(x+16*t)));
+            }
+            if(i){
+                auto* dst=next+row*Lanes;
+                for(size_t t=0;t<Lanes/16;++t)_mm512_storeu_si512(dst+16*t,sums[t]);
+            }else{
+                auto* dst=out+(s.compact&&!projected?s.active[row]:row)*Lanes;
+                for(size_t t=0;t<Lanes/16;++t){
+                    _mm512_storeu_si512(dst+16*t,_mm512_cvtepi32_epi64(_mm512_castsi512_si256(sums[t])));
+                    _mm512_storeu_si512(dst+16*t+8,_mm512_cvtepi32_epi64(_mm512_extracti64x4_epi64(sums[t],1)));
+                }
+            }
+        }
+        if(!i)return;
+        current=next;next=(next==scratch?scratch+p.scratch_width*Lanes:scratch);
+    }
+}
+
 }
 #endif
 
@@ -1716,6 +1781,14 @@ static int chain_execute_batch_impl(const void* handle,
         for(size_t j=0;j<input_length;++j)current_max=std::max(current_max,chain_magnitude(vectors[j]));
         require(current_max<=limit);
         if(!current_max){if(output_length)std::fill_n(out,output_length,int64_t(0));return;}
+#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__)) && !defined(GTC_DISABLE_BATCH_SIMD)
+        if(simd&&(lanes==32||lanes==64||lanes==128)&&p.work>=512&&p.work>=3*ni&&chain_fits_i32(p,current_max)){
+            if(lanes==32)chain_execute_i32<32>(p,vectors,input_length,out,output_length,projected);
+            else if(lanes==64)chain_execute_i32<64>(p,vectors,input_length,out,output_length,projected);
+            else chain_execute_i32<128>(p,vectors,input_length,out,output_length,projected);
+            return;
+        }
+#endif
         std::unique_ptr<int64_t[]> scratch(length>1?new int64_t[2*p.scratch_width*lanes]:nullptr);
         auto execute=[&](auto fixed){
             const size_t stride=decltype(fixed)::value?decltype(fixed)::value:lanes;

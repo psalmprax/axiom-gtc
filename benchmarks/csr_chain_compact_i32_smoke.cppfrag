@@ -1,0 +1,31 @@
+#include <cassert>
+int main(){
+    constexpr size_t n=16, lanes=128;
+    uint32_t rp[n+1],ci[n*n];int64_t av[n*n];
+    for(size_t i=0;i<=n;++i)rp[i]=i*n;
+    for(size_t i=0;i<n*n;++i){ci[i]=i%n;av[i]=1;}
+    const size_t dims[]={n,n,n},counts[]={n*n,n*n};
+    const uint32_t* rows[]={rp,rp};const uint32_t* cols[]={ci,ci};const int64_t* values[]={av,av};
+    for(bool projected:{false,true}){
+        void* h=nullptr;size_t payload=0;
+        assert((projected?gtc_csr_chain_projected_create:gtc_csr_chain_plan_create)(2,dims,rows,cols,values,counts,512,&h,&payload)==0);
+        auto exec=projected?gtc_csr_chain_projected_execute:gtc_csr_chain_plan_execute_batch;
+        int64_t x[n*lanes],y[n*lanes];
+        for(int64_t mag:{int64_t(INT32_MAX/256),int64_t(INT32_MAX/256)+1,int64_t(1)<<40}){
+            for(size_t j=0;j<n*lanes;++j)x[j]=j%2?-mag:mag;
+            assert(exec(h,x,lanes,n*lanes,512*lanes,y,n*lanes)==0);
+            for(size_t j=0;j<n*lanes;++j)assert(y[j]==x[j]*256);
+        }
+        std::fill_n(x,n*lanes,int64_t(1)<<55);std::fill_n(y,n*lanes,99);
+        assert(exec(h,x,lanes,n*lanes,512*lanes,y,n*lanes)==1);
+        assert(std::all_of(y,y+n*lanes,[](int64_t v){return v==99;}));
+        std::fill_n(x,n*lanes,1);output_limit=8*n*lanes-1;
+        assert(exec(h,x,lanes,n*lanes,512*lanes,y,n*lanes)==4);
+        assert(std::all_of(y,y+n*lanes,[](int64_t v){return v==99;}));
+        output_limit=8*n*lanes;
+        assert(exec(h,x,lanes,n*lanes,512*lanes,y,n*lanes)==0);
+        assert(std::all_of(y,y+n*lanes,[](int64_t v){return v==256;}));
+        output_limit=64*1024*1024;
+        gtc_csr_chain_plan_free(h);
+    }
+}

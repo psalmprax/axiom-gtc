@@ -223,3 +223,19 @@ class CSRChainPlanTests(unittest.TestCase):
             a=CSRMatrixI64._from_buffers((16,3),array('I',offsets),array('I',columns),array('q',[1,1]))
             for prepare in (self.e.prepare_csr_chain_i64,self.e.prepare_projected_csr_chain_i64):
                 with self.assertRaises(ValueError):prepare([a])
+
+    def test_compact_i32_batch_certificate_and_fallback(self):
+        # Two dense 16x16 stages reach the compact arithmetic threshold.
+        # Their absolute bound is 256 times the input magnitude.
+        a=self.csr((16,16),[((i,j),1) for i in range(16) for j in range(16)])
+        for create in (self.e.prepare_csr_chain_i64,self.e.prepare_projected_csr_chain_i64):
+            with create([a,a]) as p:
+                for lanes in (32,64,128):
+                    for magnitude in ((2**31-1)//256,(2**31-1)//256+1,2**40):
+                        v=[magnitude if j%2==0 else -magnitude for j in range(lanes)]
+                        x=array('q',v*16)
+                        self.assertEqual(p.execute_batch(x,lanes).tolist(),[256*z for z in v]*16)
+                    with self.assertRaises(ValueError):
+                        p.execute_batch(array('q',[2**55]*(16*lanes)),lanes)
+                    with self.assertRaises(ValueError):
+                        p.execute_batch(array('q',[0]*(16*lanes-1)+[-2**63]),lanes)
