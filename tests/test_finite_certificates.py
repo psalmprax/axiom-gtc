@@ -156,7 +156,7 @@ class FiniteCertificates(unittest.TestCase):
         z=list(y)
         z[0]=F(1,2)
         bound=two_error_cut_bound(3,factors,z,zero,residual,(1,),b=1,q=3,epsilon=F(1,4))
-        self.assertEqual(bound,{'source_rank':4,'log_upper':1,'rank_lower':2,'observed_rank':4})
+        self.assertEqual(bound,{'source_rank':4,'log_upper':F(85,256),'rank_lower':3,'observed_rank':4})
         self.assertIsNone(two_error_cut_bound(3,factors,z,zero,residual,(1,),b=1,q=3,epsilon=0))
         with self.assertRaises(ValueError):
             shared_index_tensor(3,(((0,0),2),))
