@@ -1,6 +1,6 @@
 # AXIOM-GTC — Master TODO and research gates
 
-Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred performance roadmap. [x] means implemented in the documented dev7–dev12 scope now imported to GitHub; local validation does not imply remote CI success. [ ] means open. The local dev7 bounded p-adic ball implementation has passed local verification and is not promoted. This checklist is not a percentage-weighted completion metric. Close gates only with evidence. Preserve one active implementation branch targeting stage; master is stable.
+Status: 2026-12-15. All historical TODOs retained; [x] means a bounded implemented requirement, not completion of an entire research area. Reference baseline dev12 is on stage/master. Further reference releases use the finite G0 release gate. Prior development evidence is linked from PROGRESS.md.
 
 ## G0 — Reference foundation
 - [x] Exact integer/rational matrix multiplication and optimal chain planning, with scalar work budget.
@@ -9,14 +9,15 @@ Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred perform
 - [x] Local test suite and deterministic controls; CI configuration.
 - [x] Initialize private GitHub repository and master/stage/feature branch structure.
 - [x] Import complete local source, tests, historical progress and validation logs; reconcile with GitHub documentation without overwriting it (source commit `e892e1c`, all 43 Git blob hashes matched).
-- [ ] Configure branch protection and verify exact-head CI on Python 3.10–3.13.
+- [x] Dev12 exact-head CI: Python 3.10–3.13 and Rust interop passed.
+- [ ] Configure branch protection for stage/master.
 - [ ] Select distribution license and record provenance of mathematical claims.
 - [ ] Independent review (external dependency tracked separately).
 
 ## G0/G1 — Reference hardening
 - [x] Bounded adaptive dense/sparse plan, independent Smith certificate verification, exact-source p-adic refinement and coarse native higher-dimensional mean-width bounds (dev12).
 - [x] Bounded integer dot direct/modular selection with inferred CRT bound; scalar rational product formula check, not general adelic tensor comparison.
-- [ ] Tight normalized geometric price bounds and proposition-level ETG/ATG/adelic verification; full-default native exhaustion witness and Rust execution validation.
+- [ ] Tight normalized geometric price bounds and proposition-level ETG/ATG/adelic verification; full-default native exhaustion witness. Rust interoperability CI passed.
 - [x] Logical input/output/work/coefficient caps and entry-constrained matrix-chain plans.
 - [x] Dense exact typed tensors and explicit multi-axis contraction.
 - [x] Certified planar cost intervals and bounded CRT integer recovery.
@@ -49,7 +50,8 @@ Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred perform
 - [x] Native Smith certificates, integral p-adic ring and coordinate sparse contraction (ABI v5).
 - [x] Optional Linux subprocess containment across current dev6 native operation families, timeout and transfer rejection tests, actual CPU/AS limit harness.
 - [x] Initial concurrent native smoke tests (256 tasks across eight threads).
-- [ ] Rust core and versioned ABI consumer; differential testing against native and reference code; toolchain lock.
+- [x] Bounded Rust checked kernel and versioned ABI consumer; pinned toolchain and interop CI.
+- [ ] Broader Rust core only if profiling and comparative evidence justify it; defer duplicate implementation.
 - [ ] Stress actual native kernel exhaustion, audit parent/worker allocations, stronger security isolation where necessary, byte-level live-memory and GMP allocation accounting.
 - [ ] Native search-exhaustion stress and general DAG optimisation.
 - [ ] Zero-copy or batched interface, fuzzing, broader concurrency, portability and native package build/distribution.
@@ -101,7 +103,8 @@ Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred perform
 
 ## Deferred performance research — P01–P12
 See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_ROADMAP.md) for quantitative examples, benchmark protocol, baselines, ablations and caveats. Retained for later; no change to current promotion gate.
-- [ ] P01 Import and verify full native foundation; resolve known in-scope limitations before stage promotion.
+- [x] P01 Import and verify the bounded native reference baseline; stage/master populated.
+- [ ] Maintain the finite release gate for subsequent candidates; track broader limitations independently.
 - [ ] P02 Implement byte-level resource accounting and safe native interfaces.
 - [ ] P03 Establish native performance and peak-memory baselines before adding research optimisers.
 - [ ] P04 Benchmark sparse/dense format crossover and automatic representation selection.
@@ -114,17 +117,14 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [ ] P11 Validate integrations with SCIENTIA-X, APEDP, neural networks and quantum simulation on independent workloads.
 - [ ] P12 Report competitive results, limitations, negative results and reproducibility evidence before any superiority claim.
 
-## Promotion
-See [LIMITATIONS.md](LIMITATIONS.md) for the open implementation limitations and separately tracked blockers. Keep the current foundation gate open. Local dev7 verification: 84 passing test methods (dev6: 78), not a proof of completeness or competitive performance. No new tests executed for this documentation change.
+## Release and focus
 
-Local validation and import workflow: [DEV7_LOCAL_VALIDATION.md](docs/DEV7_LOCAL_VALIDATION.md). Source import is complete (43 files); exact-head CI and foundation promotion remain open.
+- [x] Record finite [G0 release criteria](docs/G0_RELEASE_GATE.md) and actual reference scope.
+- [x] Freeze sparse benchmark and compare exact small-integer results with SciPy CSR and Python-int oracle; retain negative results.
+- [x] Reuse native sparse projections and ordered insertion without ABI bump; local 108-test suite passed.
+- [ ] Verify exact-head CI for review follow-up; promote through stage.
+- [ ] Profile native sparse path and reduce serialization, key allocation and conversion overhead; larger and rational frozen holdouts before tuning. Do not add unrelated primitives or bump ABI for compatible changes.
+- [ ] Complete C++ readability cleanup and split translation units incrementally; prime validation repeated-cost optimisation and independent regression checks.
+- [ ] Competitive external comparisons and measured memory model remain open (N01/N07/N08).
 
-Dev8: 88 local tests passed; all eight modified source/test blobs match local validation. Previous dev7 remote CI passed on 67eebbbc; dev8 exact-head CI passed (run 49422195693). See [DEV8_VALIDATION.md](docs/DEV8_VALIDATION.md).
-
-Dev9: 92 local tests passed; five source/test/package blobs matched local validation. Dev9 exact-head CI passed (run 49423994958). See [DEV9_VALIDATION.md](docs/DEV9_VALIDATION.md). Full byte accounting remains open.
-
-Dev10: 96 local tests passed; all six modified source/test/package blobs matched local validation. Dev10 exact-head CI passed (run 49425183985). See [DEV10_VALIDATION.md](docs/DEV10_VALIDATION.md). Complete allocation accounting remains open.
-
-Dev11: 101 local tests passed; seven changed source/test/package blobs matched local validation. Dev11 exact-head CI passed (run 49426122766). Full-default-limit stress, fuzzing and complete allocation accounting remain open. See [DEV11_VALIDATION.md](docs/DEV11_VALIDATION.md).
-
-Dev12: 108 local tests passed; verified source/test/build/benchmark blob hashes, prior dev11 exact-head CI passed. [All 17 categories audited](docs/FOUNDATION_LIMITATION_AUDIT.md); [validation](docs/DEV12_VALIDATION.md); [mathematical scope](docs/MATHEMATICAL_SCOPE.md). No blanket closure or stage promotion.
+See LIMITATIONS.md and PROGRESS.md. All G1–G6 and P01–P12 goals remain distinct from the private G0 reference-release criteria.

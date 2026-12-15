@@ -1,57 +1,40 @@
-# AXIOM-GTC — Limitations and external blockers
+# Supported scope and known limitations
 
-Status: 2026-12-15. Based on dev12 local validation: 108 tests passed; dev11 exact-head remote CI passed; dev12 exact-head CI pending; no stage promotion. The complete dev7 archive has been imported (43 files, matching Git blob hashes; source commit `e892e1c`). No new tests executed for this documentation change.
+Current reference baseline: dev12, ABI 10. All five remote jobs passed on 812b695b (run 49428557564); stage/master populated. Follow-up sparse performance work is subject to the [finite G0 release gate](docs/G0_RELEASE_GATE.md). This register is not a claim that all future research is a release blocker.
 
-## Native engineering limitations (open)
+## Supported contract
 
-- N01 — Byte-level live-memory and GMP allocation accounting. Logical caps on tensor rank, entries, scalar work and coefficient size, and native chain live-entry accounting are not physical byte or RSS limits. Python objects, GMP limbs/scratch, ABI copies, coordinate indices, maps and allocator overhead remain unaccounted. Input matrices remain resident; no general graph scheduling, fusion or interleaved evaluation. Dev8 adds a configurable native serialized-output content byte cap (1..64 MiB), checked during multi-entry serialization and before final publication; allocator capacity, GMP scratch, individual conversions and total process memory remain unaccounted.
-- N02 — Rust core and versioned ABI consumer/interoperability are not implemented. Existing C++17/GMP ABI 10 kernels are native, Python is independent reference and interface; no Rust/MLIR/ISA/hardware performance claim.
-- N03 — Decimal transport and allocation overhead. Hexadecimal interval endpoints avoid Python digit-conversion limits, but zero-copy and batched interfaces, automatic backend selection and native wheel packaging are absent. Dev8 distinguishes serialized output exhaustion with ABI status 4; the Python wrapper restores per-thread limits and the worker applies its transfer cap conservatively to native output.
-- N04 — Stronger isolation. C ABI requires trusted readable raw pointers and shared library. GMP allocation failure can terminate in-process callers. Optional Linux worker limits CPU, address space, output file size, wall time and transfers; validates output shapes; rejects malformed requests. Trusted harness verifies CPU termination and oversized allocation rejection, not all kernel exhaustion. Parent memory, filesystem/network access and child descendants are not sandboxed. No hostile-input security claim.
-- N05 — Comprehensive fuzzing, concurrency and stress tests. Standalone ASan/UBSan smoke tests cover native operation families, not the entire differential suite. Initial eight-thread stress covers contraction, CRT and rank. Reduced-threshold native search exhaustion and recovery now tested in dev11; full-ceiling stress and broader fuzzing remain open.
-- N06 — Native package distribution, portable builds and supply-chain review. Local CI uses pinned actions, but dev11 exact-head remote CI succeeded; dev12 exact-head CI remains unverified. Only tested Linux/GCC scope claimed.
-- N07 — Hardware-calibrated data movement and geometry costs. Theoretical information cost and logical entries are not physical latency, energy or RAM.
-- N08 — Competitive performance benchmarks. Local dev12 report records 108 passing tests; correctness in tested scope is not speed or memory superiority.
+Linux, trusted callers and libraries, bounded exact rational/integer kernels. Dense and coordinate-sparse tensors: rank <=16; at most 100,000 stored entries; dimensions <=100,000. Coefficients <=4096 bits; Smith form <=32x32; chains <=128 matrices. Operation-specific budgets may reject otherwise valid mathematical inputs. Input/output byte ceilings count encoded coefficient payloads, not allocator usage. Joint planner minimises arithmetic work under a logical live-entry cap, then peak entries, only within the resident-input, whole-matrix, depth-first binary model and when search completes. Search exhaustion is not infeasibility. No partial result on rejection.
 
-## Mathematical limitations (open)
+## Engineering backlog
 
-- M01 — Automatic sparse/dense representation selection and optimised compressed/block layouts. Coordinate sparse contraction counts matching products and bounds transient nonzero output entries, not index-building work, physical bytes or serialization. Accumulation order can affect coefficient-limit rejection; accepted results are exact.
-- M02 — Scalable Smith normal form and coefficient-growth mitigation. Bounded full integer SNF returns D,U,V for matrices up to 32×32. Tests check D=U*A*V, determinants ±1 and canonical diagonal; kernel does not independently multiply the certificate or run formal proof checking on every return. Work counts scan/update units rather than bit complexity; 4096-bit stored coefficient and quotient limits do not bound every GMP scratch value. Feasible inputs may be rejected by caps. No scalable/modular SNF algorithm.
-- M03 — General precision-propagating p-adic field semantics including negative valuations. Dev6 integral ring Z/p^N Z supports reduction, addition, subtraction, multiplication and unit inversion/division at fixed absolute precision; prime <=2^31−1, precision 1..4095, modulus <=4096 bits. No implicit precision adjustment or general Q_p arithmetic in dev6. Local dev7 ABI v6 bounded field balls now support negative valuations and precision propagation; all 84 local tests pass. Exponents ±4095, unit modulus <=4096 bits. Correlated uncertainty, automatic refinement, unrestricted precision and general number fields remain open. Ring residues are not exact rationals without certificates.
-- M04 — Higher-dimensional certified mean width. Planar shared-index cost has exact convex-hull predicates, integer-square-root grid bounds and rational logarithm with explicit tail. Float wrapper rejects excessive interval widths; precision is bounded and absolute, not universal relative accuracy.
-- M05 — General Euclidean tensor spectrum evaluation. Current planar model is deliberately narrow; no general ETG theorem is claimed.
-- M06 — General arithmetic tensor geometry, number fields and valuation-aware tensor families. Finite-field rank and bounded SNF/CRT/reconstruction are foundations, not a complete ATG implementation.
-- M07 — Adelic comparison engine for proven or explicitly conditional tensor families.
-- M08 — Theorem-level specification and verification. Original manuscripts not yet mapped proposition-by-proposition to verified definitions, assumptions, proofs and implementation. Unproved hypotheses must remain conditional.
-- M09 — Adaptive arithmetic-domain selection and bound inference. CRT reconstructs uniquely within supplied inclusive bounds; rational reconstruction checks reduced candidates under 2*A*B < m, congruence and coprimality. Automatic bound inference, domain switching and reconstruction beyond certified scope remain absent.
+| ID | Open scope |
+|---|---|
+| N01 | Full allocator/GMP limb and scratch accounting, intermediate and parent memory; use process containment rather than shared-library process-global allocator hooks. |
+| N02 | Rust consumer and checked kernel are implemented and CI-verified; larger Rust engine is optional and deferred until profiling establishes a need. |
+| N03 | Borrowed contiguous int64 batched-dot input exists; general tensor/rational binary input and owned output/batching remain open. |
+| N04 | Linux worker caps CPU/address space/transfers/time and kills its process group on timeout; not a security sandbox. Raw C pointers require trusted readable memory, borrowed inputs cannot be mutated concurrently; filesystem/network, escaped descendants and GMP failure remain outside guarantees. |
+| N05 | Full-ceiling exhaustion witnesses, broader fuzz and sanitizer differential runs, maintainable source review. |
+| N06 | Linux native install and Python/Rust CI verified; native wheels, cross-platform builds, license/SBOM review and branch protection pending. |
+| N07 | Physical data-movement/bandwidth, allocation and energy cost calibration; geometric cost and logical entries are not physical metrics. |
+| N08 | Competitive performance remains unproven: [frozen sparse comparison](docs/SPARSE_BENCHMARK.md) includes losses. |
 
-## Planner-specific boundaries
+## Mathematical backlog
 
-- Exact optimality only within resident-input, whole-matrix, depth-first binary schedule model. Legacy work mode selects a tree by old split tie-break and minimises peak for that tree; peak mode minimises logical live entries, not work among all peak-optimal schedules. Default joint Pareto mode minimises work under a live-entry cap, then peak, when search completes. Deterministic limits: 2,000,000 candidate pairs, 100,000 retained states, 100,000 temporary peak keys per planning cell. Search exhaustion is not infeasibility. Dev11 adds configurable native thresholds within these hard ceilings; reduced-limit native rejection, recovery and worker propagation tested. Full-ceiling stress remains open.
-- Native execution checks logical entry transitions; not live byte-level accounting. No fused multiplication, arbitrary graph scheduling, input release/reuse, or measured hardware advantage.
+| ID | Open scope |
+|---|---|
+| M01 | Better sparse layouts, fill-in-aware selection and conversion costs. Current exact matching-product heuristic does not optimise elapsed time or RSS; accumulation order can affect resource rejection. |
+| M02 | Scalable SNF/coefficient-growth mitigation; bounded D=UAV verifier exists, no scalable algorithm. |
+| M03 | Correlated p-adic uncertainty, automatic precision refinement beyond exact-source reevaluation, unrestricted precision and number fields. |
+| M04 | Tight higher-dimensional certified normalized width; raw coarse 1–16D bounds and planar restricted cost are not general ETG. |
+| M05 | General Euclidean tensor spectrum. |
+| M06 | General arithmetic tensor geometry and number-field tensor families. |
+| M07 | Adelic tensor comparison; scalar rational product formula is not a tensor theorem. |
+| M08 | Proposition-level proof audit and formal verification; certificates and scope notes are not a proof of the preprints. |
+| M09 | General arithmetic-domain optimisation; bounded direct/modular integer dot with reconstruction is implemented, not an optimal domain selector. |
 
-## External blockers / dependencies — not implementation limitations
+See [mathematical scope](docs/MATHEMATICAL_SCOPE.md), [historical detailed audit](https://github.com/psalmprax/axiom-gtc/blob/812b695b44f5a56e9e83a595bccb9901f60e7b3c/docs/FOUNDATION_LIMITATION_AUDIT.md) and [TODO](TODO.md). The historical audit remains available with its original claims and acceptance criteria; no open category is silently closed.
 
-- GitHub repository creation/access: RESOLVED. Private psalmprax/axiom-gtc and master/stage/feature/reference-foundation exist; documentation and native source commits verified. Exact-head CI verification is still open, not an access blocker.
-- Rust toolchain unavailable in previously used local environment (recheck when implementing); missing Rust implementation remains a limitation.
-- FPGA equipment/silicon resources unavailable locally; hardware gates remain future work.
-- Independent external mathematical/scientific review outstanding; external dependency.
-- Authenticated local gh CLI previously unavailable; connected GitHub integration works.
+## External dependencies
 
-## Promotion rule
-
-Remain at reference-foundation repair; no compiler/ISA/hardware promotion until in-scope limitations have been addressed with evidence. Future research objectives are tracked in TODO.md, and performance work is deferred in docs/PERFORMANCE_RESEARCH_ROADMAP.md. Do not equate missing external resources with resolved software defects or claim zero limitations based solely on passing tests.
-
-See [dev7 local validation](docs/DEV7_LOCAL_VALIDATION.md). The replacement import script was verified against a temporary local bare repository. Direct Git access from this environment still fails DNS resolution for github.com; the GitHub connector successfully imported all 43 files without changing their bytes. The feature branch contains the native source; remote CI verification and promotion remain outstanding.
-
-See [dev8 validation](docs/DEV8_VALIDATION.md) for precise byte-budget boundaries. Native source and tests committed atomically, 88 local tests passing; no promotion and no benchmark claim.
-
-Dev9 adds a per-call Python-side aggregate encoded bulk coefficient byte budget (including NUL), but scalar parameters, pointer/index arrays, Python allocation overhead and GMP memory are excluded; direct C ABI input accounting is still missing. See [dev9 validation](docs/DEV9_VALIDATION.md). No total-memory or performance claim.
-
-Dev10 supersedes the dev9 native-input gap: parsed scalar and bulk coefficient strings now share a per-operation C++ input byte budget (including NUL), also available to direct C ABI callers. Caller allocations, shape/index/pointer metadata, vector capacity, GMP scratch and total RSS remain outside this accounting; no total-memory or performance claim. See [dev10 validation](docs/DEV10_VALIDATION.md).
-
-Dev11 candidate and state limits are logical counts (including initial leaves), not a physical allocation bound. See [dev11 validation](docs/DEV11_VALIDATION.md) for precise limitations and evidence; no stage promotion.
-
-## Dev12 coordinated audit (current; supersedes historical statements of absence)
-
-See [all 17 limitation categories and acceptance criteria](docs/FOUNDATION_LIMITATION_AUDIT.md), [implementation evidence](docs/DEV12_VALIDATION.md), and [mathematical scope](docs/MATHEMATICAL_SCOPE.md). Native ABI 10 implements borrowed binary batched i64 input and coarse native mean-width bounds; the bounded adaptive representation/domain APIs, Smith verification and exact-source refinement are implemented; Rust consumer/checked kernel source exists but has not been compiled locally. Worker timeout group handling and native install improved. Pilot shows sparse runtime potential and dense planning overhead, not memory reduction or competitive superiority. All broader limitations remain open as specified in the audit. No stage promotion.
+GitHub access/source import resolved. Local Rust compiler unavailable in earlier environment; hosted Rust CI succeeded. FPGA equipment, independent mathematical review and public licensing decision remain external dependencies or decisions. Direct git networking may be unavailable locally; connector publication works. Do not confuse these with implementation defects. Reference releases are governed by the finite gate; G3 compiler, ISA and hardware claims remain unimplemented.

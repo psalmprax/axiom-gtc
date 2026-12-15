@@ -2,7 +2,7 @@
 
 Dependency direction: arithmetic primitives and tensor core → typed representations → verified transformations and planners → compiler lowering → runtime/ISA → hardware. Downstream applications consume optional stable packages; they never become core dependencies.
 
-The Python core is an independent reference oracle and interface, not a permanent performance backend. The first compiled engine is C++17/GMP, with a versioned C ABI; Rust remains the planned central engine and runtime. Do not duplicate kernels without evidence of benefit. Keep the public API narrow until semantics are verified. Add modules only when implemented, not as empty placeholders.
+The Python core is an independent reference oracle and interface, not a permanent performance backend. The first compiled engine is C++17/GMP, with a versioned C ABI; Rust currently provides a small checked-integer kernel and verified ABI consumer; a wider Rust rewrite requires measured benefit. Do not duplicate kernels without evidence of benefit. Keep the public API narrow until semantics are verified. Add modules only when implemented, not as empty placeholders.
 
 ## Semantics
 
@@ -14,7 +14,7 @@ Measure arithmetic counts, coefficient growth, peak allocated memory, communicat
 
 ## Development
 
-Stable `main`; integration `stage`; one active feature branch targeting `stage`. Require CI and review before merge. Never bypass scientific verification by treating a conjecture as a theorem. Keep TODO, LIMITATIONS and PROGRESS current. Branch protection must be configured on GitHub (not enforced by this document).
+Stable `master`; integration `stage`; one active feature branch targeting `stage`. Require exact-head CI and the finite [G0 release gate](G0_RELEASE_GATE.md) for reference releases. Never bypass scientific verification by treating a conjecture as a theorem. Keep TODO, LIMITATIONS and PROGRESS current. Branch protection must be configured on GitHub (not enforced by this document).
 
 ## Reference hardening
 
@@ -44,7 +44,7 @@ Represent elements of Z/p^N Z by their canonical residues in [0,p^N). Convert p-
 
 ## Coordinate sparse tensor contraction (ABI v5)
 
-Use a rank≤16 tuple of dimensions (each 1..100000) and sorted unique nonzero coordinate/value entries (at most 100000). The native implementation does not compute or allocate the dense shape product. Group B entries by their contracted coordinate tuple; traverse canonical A entries, then matching canonical B entries. Each matching pair contributes an exact product to the remaining A axes followed by remaining B axes. Drop exact zeros after each update, and reject if transient nonzero count or matching-product work exceeds the caller budget. The native ABI independently validates shape, coordinate order, uniqueness, nonzero values and paired axes. The reference implements the same accumulation order; dense oracle comparisons verify accepted small results. Coefficient budgets can produce different rejection behaviour from dense evaluation due to accumulation order. Index/map/serialization memory and matching search overhead are not measured by the count budget. No physical memory or speed guarantee.
+Use a rank≤16 tuple of dimensions (each 1..100000) and sorted unique nonzero coordinate/value entries (at most 100000). The native implementation does not compute or allocate the dense shape product. Group B entries by their contracted coordinate tuple; traverse canonical A entries, then matching canonical B entries. Each matching pair contributes an exact product to the remaining A axes followed by remaining B axes. Drop exact zeros after each update, and reject if transient nonzero count or matching-product work exceeds the caller budget. The native ABI independently validates shape, coordinate order, uniqueness, nonzero values and paired axes. The reference implements the same accumulation order; dense oracle comparisons verify accepted small results. Coefficient budgets can produce different rejection behaviour from dense evaluation due to accumulation order. Free-coordinate projections are reused and insertion uses one ordered lookup in the reviewed sparse path. Index/map/serialization memory and matching search overhead are not measured by the count budget. No physical memory or speed guarantee.
 
 ## Bounded p-adic field balls (ABI v6)
 

@@ -1,3 +1,5 @@
+> **Current status:** this is the original deferred research plan. The reference baseline has shipped privately; sparse-contraction measurement is now active under [SPARSE_BENCHMARK.md](SPARSE_BENCHMARK.md) and the [finite G0 gate](G0_RELEASE_GATE.md). Historical statements below describe their recording date, not the current branch status.
+
 # AXIOM-GTC — Performance research and optimisation roadmap
 
 Recorded: 2026-12-15. Status: deferred research backlog; revisit after the native mathematical foundation is hardened. This is a research agenda, not a claim of competitive speedup.
