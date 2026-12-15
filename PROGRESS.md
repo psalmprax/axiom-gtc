@@ -34,3 +34,6 @@ Current release family: bounded reference kernels, ABI 10. Historical developmen
 [Original progress log and dev4→dev5 correction](https://github.com/psalmprax/axiom-gtc/blob/812b695b44f5a56e9e83a595bccb9901f60e7b3c/PROGRESS.md), [dev12 validation](https://github.com/psalmprax/axiom-gtc/blob/812b695b44f5a56e9e83a595bccb9901f60e7b3c/docs/DEV12_VALIDATION.md), [prior audit](https://github.com/psalmprax/axiom-gtc/blob/812b695b44f5a56e9e83a595bccb9901f60e7b3c/docs/FOUNDATION_LIMITATION_AUDIT.md), [archived logs](https://github.com/psalmprax/axiom-gtc/tree/812b695b44f5a56e9e83a595bccb9901f60e7b3c/docs). These links preserve exact provenance rather than manufacture retrospective commits. Future changes use incremental source commits and CI evidence. The finite [G0 release gate](docs/G0_RELEASE_GATE.md) replaces the indefinite no-promotion rule.
 
 For new releases, record commit SHA, CI run, changed contract and raw benchmark artifacts here or in release notes; no duplicate copies of source-snapshot documentation.
+
+| 62d051c | Batch exact-head CI passed (49459547473). |
+| Compact intermediate + AVX-512VL | Prepared chain internal dependency remapping, four-lane SIMD; 924 final timing records and 924 compact-only records, exact oracle and sanitizer validation on both portable/SIMD builds. [Evidence](docs/SPARSE_BENCHMARK.md). |

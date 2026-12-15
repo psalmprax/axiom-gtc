@@ -144,7 +144,9 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [x] Owned immutable prepared numeric chain descriptors and compact hypersparse rows; 2,320 exact oracle cases, 432 timing records including preparation, twelve prepared medians below unplanned and same-run SciPy.
 - [x] Prepared numeric chain exact-head CI passed (49458210143).
 - [x] Batched prepared-chain execution with guarded runtime AVX-512 and portable fallback; 504 timing records, 12,575 vector oracle comparisons and 320 concurrent batches per build.
-- [ ] Verify exact-head CI for batch candidate; measure public Python and retained physical allocations, new independent workloads, adaptive sparse intermediate blocks and general sparse matrix chains.
+- [x] Batch candidate exact-head CI passed (49459547473).
+- [x] Compact intermediate dependency remapping and runtime four-lane AVX-512VL; all twelve four-vector medians improve, mixed single/16-vector results; isolated portable/SIMD correctness and sanitizers.
+- [ ] Verify exact-head CI for compact/SIMD candidate; measure full public Python and physical allocations, independent workloads, wide input/output bandwidth and general sparse matrix chains.
 - [ ] S05/S06 remaining: general rational/tensor binary paths, adaptive workspace choices, optimize COO materialization and prepared API, measure allocation costs; pre-freeze new larger/rational/hypersparse cases. See docs/SPARSE_BENCHMARK.md.
 - [ ] Profile native sparse path and reduce serialization, key allocation and conversion overhead; larger and rational frozen holdouts before tuning. Do not add unrelated primitives or bump ABI for compatible changes.
 - [ ] Complete C++ readability cleanup and split translation units incrementally; prime validation repeated-cost optimisation and independent regression checks.

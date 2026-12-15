@@ -509,3 +509,94 @@ python benchmarks/csr_chain_batch_validate.py build/native/libaxiom_gtc_native.s
 ```
 
 For isolated reproduction use the existing csr_kernel_harness.py on the exact source revision; for forced-portable validation compile the extracted source with -DGTC_DISABLE_BATCH_SIMD and the same warning/optimization flags. Next: adaptive sparse intermediate blocks and compact dependency maps for wide cases, matched public Python timings (including packing/preparation), independent workloads and physical memory accounting. General sparse matrix-matrix chains, multicore scheduling and geometry-guided fusion remain research/engineering work.
+
+## Compact intermediate dependencies and four-lane SIMD — 2026-12-15
+
+Prior batch revision 62d051c889dbce03f6a0f08f8fd2df031b501d92 passed exact-head CI (49459547473). Tested prepared-chain source suffix Git blob be6e83606aae916fb132a077b70102e2b39c00ab (baseline), c94c8a6f6074b6fbafa2edb3d8f1a2f89531872e (candidate). Existing ABI 10 and public Python methods unchanged.
+
+### Design and correctness
+
+Preparation remaps each consuming stage's column indices if its producer has a compact nonempty-row representation. Store intermediate values in active-row order plus one shared zero slot for all structurally absent rows. The remap replaces existing indices in the owned snapshot; retained logical payload is unchanged. The temporary preparation map is full producer row width and is released before returning. Empty producers require no remap because execution exits at the zero stage. Every original coefficient still contributes to the same structural work count and certified bound. Even active rows not referenced by the following stage are evaluated and contribute to the maximum; cannot skip them and accidentally weaken conservative overflow rejection. Final output stays dense in original coordinate order. Both single and batched execution share the new internal mapping. Scratch width is the maximum required intermediate slot count, not the widest endpoint dimension; two alternating buffers still allocated for multistage nonzero input. Intermediate compact stages fill only their shared zero slot, not the dense absent rows. No shared mutable workspace. All original input/output logical byte ceilings and rejection/publication rules unchanged.
+
+For count 4, runtime AVX-512F+DQ+VL enables 256-bit vpmullq across four int64 lanes. Existing 8/16-lane 512-bit paths use direct vector absolute magnitude and unsigned maximum; INT64_MIN magnitude remains 2^63 and is rejected before computation. Other CPUs/counts use existing portable code; -DGTC_DISABLE_BATCH_SIMD forces it. Exact stage bound certifies all signed products/partial sums before computation. No approximation, reassociation, implicit fallback, or unconditional ISA requirement. Output remains unchanged on rejected calls.
+
+For the 10000-wide fixture the intermediate has 949 active rows: two 16-lane scratch buffers request 2*950*16*8 = 243,200 bytes instead of 2*10000*16*8 = 2,560,000 bytes (90.5% smaller). This is derived directly from the allocation size formula and deterministic fixture, not measured RSS, allocator overhead or total memory. Original logical retained payload unchanged; output and input remain dense. Preparation adds a remapping pass and temporary storage.
+
+### Matched A/B
+
+Same twelve fixtures as previous prepared batch benchmark, count 1 (single-vector native symbol), 4 and 16 (batch symbol). Old and new isolated shared libraries, each with its own immutable prepared handle. Prepacked inputs, preallocated caller outputs; identical right association, independent Python exact integer oracle and conservative int64 bounds. SciPy prepared int64 CSR matvec/block comparison includes its result allocation, excludes input packing/plan creation as do both GTC execution timings. Seven alternating execution batches per method/configuration; 100 calls per batch at widest dimension <=256, otherwise 30. Seven separate creation samples per library in fixed old-then-new order, free excluded. Exact oracle after warmup and every timed batch. GCC 14.2.0, -O3 C++17 warnings as errors, Linux x86_64 AMD EPYC 9V74, single-thread environment variables. Host supports AVX-512F+DQ+VL; disassembly verified 256-bit vpmullq. Isolated default-budget guard, not full Python API or full local repository integration. Timings are median microseconds per complete chain/block.
+
+| Case / density | Vectors | Old GTC µs | New GTC µs | SciPy µs | Speedup |
+|---|---:|---:|---:|---:|---:|
+| 64 / 1% | 1 | 1.933 | 1.776 | 21.184 | 1.09x |
+| 64 / 1% | 4 | 5.134 | 2.156 | 24.438 | 2.38x |
+| 64 / 1% | 16 | 4.236 | 4.290 | 31.876 | 0.99x |
+| 64 / 10% | 1 | 2.040 | 2.084 | 10.775 | 0.98x |
+| 64 / 10% | 4 | 4.207 | 2.220 | 16.552 | 1.90x |
+| 64 / 10% | 16 | 4.219 | 4.339 | 29.203 | 0.97x |
+| 256 / 1% | 1 | 3.487 | 3.447 | 12.293 | 1.01x |
+| 256 / 1% | 4 | 10.990 | 4.430 | 23.286 | 2.48x |
+| 256 / 1% | 16 | 8.551 | 8.366 | 43.742 | 1.02x |
+| 256 / 5% | 1 | 8.019 | 8.217 | 19.014 | 0.98x |
+| 256 / 5% | 4 | 20.036 | 8.937 | 51.757 | 2.24x |
+| 256 / 5% | 16 | 21.151 | 22.339 | 148.253 | 0.95x |
+| 512 / 1% | 1 | 15.484 | 15.347 | 36.348 | 1.01x |
+| 512 / 1% | 4 | 44.938 | 16.489 | 102.189 | 2.73x |
+| 512 / 1% | 16 | 34.976 | 32.790 | 281.457 | 1.07x |
+| 1024 / 0.5% | 1 | 16.380 | 16.287 | 27.686 | 1.01x |
+| 1024 / 0.5% | 4 | 47.070 | 18.203 | 97.680 | 2.59x |
+| 1024 / 0.5% | 16 | 42.623 | 43.680 | 271.049 | 0.98x |
+| 2048 / 0% | 1 | 2.570 | 2.580 | 16.022 | 1.00x |
+| 2048 / 0% | 4 | 5.805 | 5.771 | 20.421 | 1.01x |
+| 2048 / 0% | 16 | 21.791 | 20.994 | 31.136 | 1.04x |
+| rectangular / 3% | 1 | 2.100 | 2.015 | 10.997 | 1.04x |
+| rectangular / 3% | 4 | 5.425 | 2.190 | 15.701 | 2.48x |
+| rectangular / 3% | 16 | 4.245 | 4.454 | 22.914 | 0.95x |
+| wide / 0.001% | 1 | 11.446 | 10.367 | 25.832 | 1.10x |
+| wide / 0.001% | 4 | 49.799 | 35.339 | 52.177 | 1.41x |
+| wide / 0.001% | 16 | 138.315 | 121.128 | 114.028 | 1.14x |
+| dense-row / 20% | 1 | 6.692 | 7.360 | 16.625 | 0.91x |
+| dense-row / 20% | 4 | 15.562 | 7.041 | 43.080 | 2.21x |
+| dense-row / 20% | 16 | 15.889 | 15.748 | 117.531 | 1.01x |
+| holdout-wide / 0.02% | 1 | 30.414 | 29.236 | 30.248 | 1.04x |
+| holdout-wide / 0.02% | 4 | 102.651 | 33.792 | 70.746 | 3.04x |
+| holdout-wide / 0.02% | 16 | 96.672 | 93.341 | 224.060 | 1.04x |
+| holdout-rect / 12% | 1 | 3.478 | 3.525 | 10.234 | 0.99x |
+| holdout-rect / 12% | 4 | 8.580 | 4.002 | 22.104 | 2.14x |
+| holdout-rect / 12% | 16 | 7.237 | 7.164 | 55.276 | 1.01x |
+
+All twelve four-vector medians lower (including a negligible empty-case difference), seven of twelve single-vector and seven of twelve 16-vector medians lower. Four-vector gains up to 3.04x (4096-wide 102.651 -> 33.792 µs, versus SciPy 70.746 µs). All twelve four-vector medians lower than SciPy; 35/36 across all counts, with 10000-wide/16 still slower (121.128 vs 114.028 µs). The earlier compact-only experiment had mixed results and is not the final candidate. Single-vector dense-row median regressed ~10%; 16-vector 256/5% ~6%; other small differences could reflect noise. Do not claim every workload improves or general superiority; seven batches, host variance, hardware conditions, differing output allocation and synthetic fixtures limit interpretation. No independent new holdout. No full public API, packing or physical memory benchmark. No cumulative multiplication of ratios.
+
+| Case / density | Old preparation µs | New preparation µs |
+|---|---:|---:|
+| 64 / 1% | 10.025 | 4.948 |
+| 64 / 10% | 9.504 | 8.693 |
+| 256 / 1% | 15.793 | 15.022 |
+| 256 / 5% | 62.283 | 56.604 |
+| 512 / 1% | 112.428 | 106.840 |
+| 1024 / 0.5% | 116.695 | 97.867 |
+| 2048 / 0% | 22.043 | 21.673 |
+| rectangular / 3% | 7.422 | 7.041 |
+| wide / 0.001% | 100.610 | 92.869 |
+| dense-row / 20% | 44.306 | 43.355 |
+| holdout-wide / 0.02% | 83.776 | 92.388 |
+| holdout-rect / 12% | 21.192 | 20.050 |
+
+Creation timings are not alternating; do not infer a general preparation improvement. Wide fixture remapping costs depend on active rows, consuming columns and host. Raw [final data](csr-chain-compact-simd-ab.csv) 924 rows (756 execution batches, 168 creation measurements), SHA dc21be5cd2c65294e265bc6bacdc76fb508b7afc; [compact-only experiment](csr-chain-compact-only-ab.csv) 924 rows, SHA 298421a145560c1fb18a634993b7c3a45dd71979.
+
+### Validation and reproduction
+
+Both SIMD and forced-portable isolated release builds passed existing 500 batch patterns/12,575 exact vector oracle comparisons and 320 concurrent batch calls per build, plus 500 single-vector patterns/2,000 ownership and changing-vector exact comparisons and 320 concurrent single-vector calls per build. Targeted isolated ASan/UBSan tests passed on both builds: compact producer/consumer remapping of present and absent rows, counts 1/4/8/16/17/128, exact logical output-byte boundaries, original retained payload, and rejection for an overflowing bound contributed by an unreferenced active row. Existing batch sanitizer smoke rerun on SIMD build. Added Python integration regression for remapping and preservation of conservative rejection. Full local checkout unavailable; complete remote CI required. Source and raw data Git blob hashes verified.
+
+```bash
+git show 62d051c889dbce03f6a0f08f8fd2df031b501d92:native/src/gtc.cpp > /tmp/old.cpp
+git show HEAD:native/src/gtc.cpp > /tmp/new.cpp
+python benchmarks/csr_kernel_harness.py /tmp/old.cpp /tmp/old.so
+python benchmarks/csr_kernel_harness.py /tmp/new.cpp /tmp/new.so
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python benchmarks/csr_chain_compact_ab.py /tmp/old.so /tmp/new.so
+python benchmarks/csr_chain_batch_validate.py /tmp/new.so
+python benchmarks/csr_chain_plan_validate.py /tmp/new.so
+```
+
+Next: improve wide input/output bandwidth and portable SIMD, measured public Python API and packing overhead, independent larger cases, complete allocator accounting, general matrix-matrix chains. Do not introduce global caches or relaxed bounds to chase timing.

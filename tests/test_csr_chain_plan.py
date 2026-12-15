@@ -120,3 +120,21 @@ class CSRChainPlanTests(unittest.TestCase):
                 with self.assertRaises(ValueError):plan.execute_batch(x,lanes)
                 x[-1]=1
                 self.assertEqual(plan.execute_batch(x,lanes).tolist(),[2**62]*lanes)
+
+    def test_compact_intermediate_dependency_remap(self):
+        a=self.csr((2,100),[((0,5),2),((0,99),3),((1,70),-1)])
+        b=self.csr((100,3),[((5,0),3),((70,1),-4)])
+        with self.e.prepare_csr_chain_i64([a,b]) as plan:
+            self.assertEqual(plan.retained_payload_bytes,92)
+            self.assertEqual(plan.execute(array('q',[2,1,-1])).tolist(),[12,4])
+            for lanes in (1,3,4,8,16,17,128):
+                x=array('q',list(range(lanes))+[1]*lanes+[-1]*lanes)
+                self.assertEqual(plan.execute_batch(x,lanes).tolist(),
+                                 [6*j for j in range(lanes)]+[4]*lanes)
+        # Unreferenced active rows must still contribute to the conservative
+        # stage magnitude bound. A remapped structural zero cannot hide overflow.
+        a=self.csr((1,100),[((0,99),3)])
+        b=self.csr((100,1),[((5,0),2**63-1)])
+        with self.e.prepare_csr_chain_i64([a,b]) as plan:
+            with self.assertRaises(ValueError):plan.execute(array('q',[1]))
+            with self.assertRaises(ValueError):plan.execute_batch(array('q',[1]*4),4)
