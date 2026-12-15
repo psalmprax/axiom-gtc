@@ -201,3 +201,48 @@ All eight medians lower in this run; 128/3% improvement is only ~2%, and timings
 ### Validation
 
 500 seeded rectangular cases and budget variants passed against prior native function and exact Python-int oracle, checking unchanged outputs on rejection. Targeted isolated ASan/UBSan smoke passed for direct/staged outputs, work and output-byte rejection, exact byte boundary, invalid empty offsets and wide sparse mask boundaries. Two new full-project Python methods and native smoke cases committed; full project checkout unavailable locally, so rely on remote full exact-head CI for integration. Source suffix hash verified; no claim of local full-suite count. New test files are CI candidates. Reproduce using the existing csr_kernel_harness.py and csr_native_ab.py with the prior 1eac18e2 and new source commit. The scratch-cache experiment is not part of the published code. Future work: full matched Python and SciPy measurements, explicit reusable workspace API only if benchmarked benefit, native chain execution, physical allocation accounting, independent workloads. No new unrelated primitives or ABI bump.
+
+## Reusable symbolic CSR multiplication schedules — 2026-12-15
+
+Source commit 443f975290d0432947d959767480bc60a765d31c. Optional additive ABI-10 symbols: gtc_csr_plan_create, gtc_csr_plan_execute, gtc_csr_plan_free. Python entry point NativeEngine.prepare_csr_i64, returns CSRPlanI64 context manager. No existing ABI or unplanned API change. Previous direct-output exact-head CI passed on 8b1f060 (49453245439).
+
+### Design and bounded semantics
+
+A plan captures the fixed canonical nonzero coordinate patterns of two compatible CSR matrices, not numeric coefficients. It constructs sorted symbolic output support, a per-A-entry range of matching products and a compact pair (B coefficient index, output slot) for each matching term. Native execution independently verifies all values, lengths, exact work and conservative int64 partial-sum bound; it then evaluates the schedule without row searches or output sorting. Numeric output cancellation is allowed; replacement input values must remain nonzero and follow the original coordinate order. Pattern changes require a new plan. No automatic substitution of this API for general sparse contraction. The existing GMP/text fallback and unplanned CSR remain available.
+
+The preparation cap is min(requested work, 1,000,000 matching products), and symbolic output support is at most 100,000 entries. The retained term schedule uses 8 bytes per term on the tested target plus uint32 row/column and per-A-entry offsets, vector capacity and object overhead. Execution allocates int64 scratch for symbolic output slots. The plan's symbolic support must fit the transient cap, output capacity and output byte budget even when numeric cancellation would produce fewer entries. This is intentionally more conservative than unplanned CSR. Input-byte budgets count pattern arrays at preparation and numeric arrays at execution; output budgets count symbolic output bytes at execution; retained plan memory, scratch and allocator overhead are not fully charged. All numeric validation and scratch allocation precede publication; failure leaves outputs unchanged. The native handle is immutable and reusable concurrently with separate buffers and no concurrent free. The Python context manager serializes execute/close, retains default value arrays, supports explicit replacement array('q') values, and frees the handle once. Do not mutate/resize underlying buffers during calls or use invalid raw handles. No global plan cache or unbounded retained-memory guarantee; caller controls lifetime.
+
+Example:
+```python
+with engine.prepare_csr_i64(a_csr, b_csr) as plan:
+    result = plan.execute()
+    # Optional: plan.execute(new_a_values, new_b_values)
+    # array('q') values, in the original canonical entry order.
+```
+
+### Repeated fixed-pattern native comparison
+
+Exact previous kernel suffix b734e81f42db908ff476dfc7603a9ff53d90ac21 and appended symbolic kernel blob 7bf86ccfecf5a31b5f9598d590a3bb8693f4d65a verified; both paths built in the same isolated shared library using the existing default-budget guard, GCC -O3, C++17, with warnings as errors. Benchmark script [benchmarks/csr_plan_ab.py](../benchmarks/csr_plan_ab.py). Existing eight deterministic fixtures unchanged. Nine alternating batches of repeated native calls per execution method, 100 calls per batch below 512 and 20 otherwise; identical preallocated inputs and caller output buffers. Nine separate plan creation timings (creation only, excluding free); median microseconds. Oracle verification after every timed batch, with Python integers. Preparation amortization is an estimate based on median preparation/(unplanned-planned) and rounded up; excludes destruction and Python object overhead. Empty case timing difference is small and not a reason to use plans for empty products.
+
+| Matrix / density | Unplanned µs | Planned µs | Prepare µs | Execution speedup | Estimated break-even calls |
+|---|---:|---:|---:|---:|---:|
+| 64 / 1% | 3.646 | 1.994 | 3.105 | 1.83x | 2 |
+| 64 / 10% | 12.146 | 6.725 | 22.944 | 1.81x | 5 |
+| 128 / 3% | 14.330 | 6.512 | 22.013 | 2.20x | 3 |
+| 256 / 1% | 17.438 | 7.602 | 22.334 | 2.29x | 3 |
+| 256 / 5% | 260.923 | 93.866 | 1191.242 | 2.78x | 8 |
+| 512 / 1% | 79.783 | 41.166 | 278.126 | 1.94x | 8 |
+| 1024 / 0.5% | 232.111 | 89.339 | 614.710 | 2.60x | 5 |
+| 2048 / 0% | 3.307 | 2.842 | 14.452 | 1.16x | 32 |
+
+All eight execution medians improved; largest gain on 256/5% is approximately 2.78x (260.92 -> 93.87 µs), with preparation ~1.19 ms recovered after approximately eight executions. On 1024/0.5%, ~2.60x and about five calls. One-off operations may be slower once preparation is included. This is direct native timing, not complete Python API or SciPy comparison; no new whole-process memory result. Shared-host variation and the reuse workload restrict generalization. [Raw timing data](csr-plan-ab.csv): 216 records, 144 verified execution timing batches and 72 preparation timings. No claim that every preparation timing separately executed an oracle.
+
+### Validation and reproduction
+
+Isolated differential harness: 500 seeded rectangular patterns, three nonzero coefficient sets each (1,500 exact oracle comparisons), per-case work/capacity/length rejection and unchanged output checks, 320 concurrent native executions. Standalone ASan/UBSan smoke passed, including overflow, zero coefficient rejection, malformed pattern, empty plan and exact symbolic output-byte boundary. Three Python integration test methods and direct native smoke added; full repository checkout unavailable locally, so actual full Python/native/Rust CI remains required. Python wrapper syntax compiled locally; no local full-integration or Python-level timing claim. Reproducible validation script [benchmarks/csr_plan_validate.py](../benchmarks/csr_plan_validate.py). Existing isolated kernel harness includes the appended plan section when extracting the CSR suffix. Run after building the full native library or isolated harness:
+```bash
+python benchmarks/csr_plan_ab.py build/native/libaxiom_gtc_native.so
+python benchmarks/csr_plan_validate.py build/native/libaxiom_gtc_native.so
+```
+
+Next compare full Python APIs, measure retained schedule/scratch allocations and break-even across independent sparsity patterns, then investigate native sparse matrix-chain execution and safe fusion. Do not automatically cache all plans or claim improvement for arbitrary precision, changing sparsity patterns, or single execution.
