@@ -336,3 +336,47 @@ python benchmarks/csr_chain_validate.py build/native/libaxiom_gtc_native.so
 ```
 
 For isolated reproduction, extract the current CSR suffix via benchmarks/csr_kernel_harness.py. Next: matched SciPy sparse-matrix-vector chain benchmark and full API evaluation, measure dense-workspace costs and develop an adaptive sparse-vector path for very wide hypersparse stages; only then extend to general matrix-matrix chains, safe fusion and measured geometry-guided planning.
+
+## Adaptive chain validation and direct final vector — 2026-12-15
+
+Source commit 27876a1b0976779d025e4ac9b7573ed4d6ec49d4. No ABI or public API change. Previous chain-vector exact-head CI passed on 190f926 (49456094256).
+
+### Implementation
+
+Keep the same right-associated CSR chain and exact conservative int64 bounds, aggregate stored-coefficient work, input bytes and widest-vector output-byte contract. Stack metadata replaces two small heap arrays. For empty matrices verify all-zero offsets in one scan. When nnz <= floor(rows/4), aggregate row monotonicity and maximum width before accessing any indices; monotone endpoints certify all offsets. Check column range in a flat pass, and skip per-row uniqueness traversal only if maximum row width <=1. Otherwise use merged row validation and maximum-width tracking, and check the last column's range plus strict increasing order (which certifies all columns). Coefficients and initial vector retain independent validation.
+
+Borrow the initial vector instead of copying it. Use one uninitialized allocation for two alternating dense scratch vectors (every consumed entry is written first). For one matrix, allocate no scratch. After every input has been checked and the final-stage arithmetic bound certified, write directly into the caller's final output. No remaining allocation or rejection path exists in that loop. A zero current vector or zero matrix at the currently evaluated stage allows early zero publication, since all remaining stages multiply zero. Do not short-circuit a left zero matrix before evaluating right-hand stages: their overflow rejection still applies. No raw pointer aliasing or concurrent mutation allowed under existing C ABI contract. Intermediate scratch bytes are still not fully charged; no measured RSS or allocator reduction.
+
+### Matched native-chain comparison with SciPy specialized matvec
+
+Same eight chain fixtures as prior benchmark plus two diagnostic configurations defined before the candidate comparison: wide = [10000,10000,10000] at 0.001% density; dense-row = [128,128,128,128] at 20%. Nine alternating batches per method and case; 100 calls per batch at max dimension <=256, else 30. Inputs, descriptors, and GTC caller outputs preallocated outside timing. Both GTC methods include validation, scratch allocation and computation; SciPy uses prepared int64 CSR operands and successive specialized A @ vector calls, including allocation of each returned vector. This is a comparison of the respective prepared-operand APIs (direct ctypes GTC vs Python SciPy), not pure machine-code throughput, nor a full public Python GTC API or conversion-inclusive comparison. Both evaluate identical right association. Each returned vector checked after warmup and timed batches against independent Python integer oracle; fixture values and row-length bounds ensure int64 partial sums fit. No new untouched holdout: the two added cases were used to choose the adaptive validation variant.
+
+GCC 14.2.0, -O3 C++17 with warnings as errors, Linux x86_64 AMD EPYC 9V74, five visible CPUs, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0; single-thread environment variables. Full checkout unavailable locally, so the exact extracted old/new chain kernel suffixes (Git blobs 7eb32f4b9566e04feaf33150b85dd4f5a414d456 and 0a71f0fe72ec659c376319a315f5995e21dcc868) compiled with the common isolated default-budget guard and same preceding CSR code. Median microseconds per complete chain.
+
+| Case / density | Matrices | Old GTC µs | New GTC µs | SciPy µs | GTC speedup |
+|---|---:|---:|---:|---:|---:|
+| 64 / 1% | 8 | 4.802 | 4.341 | 18.019 | 1.11x |
+| 64 / 10% | 4 | 7.847 | 5.376 | 10.259 | 1.46x |
+| 256 / 1% | 4 | 14.143 | 10.473 | 12.506 | 1.35x |
+| 256 / 5% | 4 | 49.081 | 26.828 | 19.578 | 1.83x |
+| 512 / 1% | 8 | 89.753 | 53.683 | 38.043 | 1.67x |
+| 1024 / 0.5% | 4 | 89.692 | 53.863 | 28.677 | 1.67x |
+| 2048 / 0% | 4 | 24.071 | 4.943 | 16.519 | 4.87x |
+| rectangular / 3% | 4 | 6.720 | 5.572 | 10.989 | 1.21x |
+| wide / 0.001% | 2 | 88.395 | 49.775 | 25.384 | 1.78x |
+| dense-row / 20% | 3 | 33.840 | 20.144 | 13.170 | 1.68x |
+
+All ten new GTC medians lower: nonempty gains 1.11–1.83x, empty 4.87x. 256/5%: 49.081 -> 26.828 µs (1.83x, 45.34% reduction); wide: 88.395 -> 49.775 µs (1.78x). Five medians lower than SciPy, including empty; five slower (largest square, wide and dense-row among them). 1024/0.5% remains about 1.88x slower than SciPy. Do not multiply this gain with earlier generic CSR/chain speedups or claim universal competitive superiority. Nine batches, shared-host noise, different allocation/validation contracts and diagnostic selection limit generalization. [Raw timing data](csr-chain-adaptive-ab.csv), 270 rows, SHA bac3577df06e99f76e89d001a9d78f3671704632. The four-accumulator experiment was not retained: no consistent additional benefit. Separate flat pattern validation helped wide cases but regressed denser cases relative to the merged-pass variant; retain adaptive choice.
+
+### Verification and reproduction
+
+Isolated differential harness passed 500 seeded chains and 320 concurrent independent cases, exact oracle, aggregate work and unchanged-output checks. Standalone ASan/UBSan smoke passed, plus new malformed hypersparse offsets, duplicate/out-of-range columns, invalid coefficients with zero input, and right-stage overflow despite a left empty matrix. Added full-project Python and native regression checks. Full integration CI required; no local full-suite count. Candidate suffix and CSV hashes verified. Reproduction script adds explicit conservative fixture bound assertions and accepts two library paths:
+```bash
+git show 190f92660702c0303335f45499a5f3c615a87ef4:native/src/gtc.cpp > /tmp/old-chain.cpp
+git show 27876a1b0976779d025e4ac9b7573ed4d6ec49d4:native/src/gtc.cpp > /tmp/new-chain.cpp
+python benchmarks/csr_kernel_harness.py /tmp/old-chain.cpp /tmp/old-chain.so
+python benchmarks/csr_kernel_harness.py /tmp/new-chain.cpp /tmp/new-chain.so
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python benchmarks/csr_chain_adaptive_ab.py /tmp/old-chain.so /tmp/new-chain.so
+```
+For a full integration comparison use matching full release libraries instead. Next: immutable prepared numeric chain descriptors to amortize validation with a changed vector, independent full Python benchmark and allocation measurements; adaptive sparse intermediate vectors, general matrix-matrix chains and geometry-guided fusion remain open.
