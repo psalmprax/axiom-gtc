@@ -200,6 +200,12 @@ int main() {
     CHECK(plan_count==99&&plan_rr[0]==99&&plan_rc[0]==99&&plan_rv[0]==99);
     CHECK(gtc_csr_plan_execute(plan_handle,plan_av,2,plan_bv,3,3,2,plan_rr,plan_rc,plan_rv,2,&plan_count)==0);
     CHECK(plan_count==1&&plan_rr[0]==0&&plan_rr[1]==1&&plan_rc[0]==1&&plan_rv[0]==10);
+    // Aggregated coefficient validation must reject INT64_MIN without
+    // signed negation, and leave all output buffers untouched.
+    const int64_t min_plan_values[]={INT64_MIN,-2};
+    plan_count=99;plan_rr[0]=99;plan_rc[0]=99;plan_rv[0]=99;
+    CHECK(gtc_csr_plan_execute(plan_handle,min_plan_values,2,plan_bv,3,3,2,plan_rr,plan_rc,plan_rv,2,&plan_count)==1);
+    CHECK(plan_count==99&&plan_rr[0]==99&&plan_rc[0]==99&&plan_rv[0]==99);
     gtc_csr_plan_free(plan_handle);
     gtc_csr_plan_free(nullptr);
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";

@@ -1099,25 +1099,49 @@ extern "C" int gtc_csr_plan_create(size_t m,size_t k,size_t n,
         require(an<=entries&&bn<=entries&&work<=work_limit&&cap<=entries);
         plan_input_bytes((m+k+2+an+bn)*sizeof(uint32_t));
         plan_pattern(m,k,ar,ac,an);plan_pattern(k,n,br,bc,bn);
-        size_t total=0;
+        size_t total=0,structural=0,max_row=0;
         const size_t limit=std::min<uint64_t>(work,symbolic_work_limit);
-        for(size_t x=0;x<an;++x){
-            const size_t count=br[ac[x]+1]-br[ac[x]];
-            require(count<=limit-total);total+=count;
+        std::vector<uint32_t> row_work(m,0);
+        for(size_t i=0;i<m;++i){
+            size_t products=0;
+            for(size_t x=ar[i];x<ar[i+1];++x){
+                const size_t count=br[ac[x]+1]-br[ac[x]];
+                require(count<=limit-total);total+=count;products+=count;
+            }
+            row_work[i]=static_cast<uint32_t>(products);
+            const size_t row_cap=std::min(products,n);
+            structural+=row_cap;max_row=std::max(max_row,row_cap);
         }
         CsrSymbolicPlan plan{m,k,n,an,bn,{},{},{},{}};
         plan.rows.resize(m+1,0);plan.offsets.resize(an+1,0);
-        plan.terms.reserve(total);
+        plan.terms.reserve(total);plan.cols.reserve(std::min(cap,structural));
+        if(total){
         std::vector<uint32_t> slots(n,0),touched;
+        touched.reserve(max_row);
         std::vector<unsigned char> seen(n,0);
+        const size_t words=(n+63)/64;
+        std::vector<uint64_t> masks(words,0);
         for(size_t i=0;i<m;++i){
-            for(size_t x=ar[i];x<ar[i+1];++x)
-                for(size_t y=br[ac[x]];y<br[ac[x]+1];++y){
-                    const auto j=bc[y];
-                    if(!seen[j]){seen[j]=1;touched.push_back(j);}
+            const auto products=row_work[i];
+            if(products>=words){
+                for(size_t x=ar[i];x<ar[i+1];++x)
+                    for(size_t y=br[ac[x]];y<br[ac[x]+1];++y){
+                        const auto j=bc[y];masks[j/64]|=uint64_t(1)<<(j%64);
+                    }
+                for(size_t w=0;w<words;++w){
+                    auto mask=masks[w];
+                    while(mask){touched.push_back(static_cast<uint32_t>(w*64+__builtin_ctzll(mask)));mask&=mask-1;}
+                    masks[w]=0;
                 }
+            }else{
+                for(size_t x=ar[i];x<ar[i+1];++x)
+                    for(size_t y=br[ac[x]];y<br[ac[x]+1];++y){
+                        const auto j=bc[y];
+                        if(!seen[j]){seen[j]=1;touched.push_back(j);}
+                    }
+                std::sort(touched.begin(),touched.end());
+            }
             require(touched.size()<=cap-plan.cols.size());
-            std::sort(touched.begin(),touched.end());
             for(auto j:touched){slots[j]=static_cast<uint32_t>(plan.cols.size());plan.cols.push_back(j);seen[j]=0;}
             touched.clear();
             for(size_t x=ar[i];x<ar[i+1];++x){
@@ -1126,6 +1150,7 @@ extern "C" int gtc_csr_plan_create(size_t m,size_t k,size_t n,
                 plan.offsets[x+1]=static_cast<uint32_t>(plan.terms.size());
             }
             plan.rows[i+1]=static_cast<uint32_t>(plan.cols.size());
+        }
         }
         auto* result=new CsrSymbolicPlan(std::move(plan));
         *symbolic_nnz=result->cols.size();*products=result->terms.size();*out=result;
@@ -1150,10 +1175,14 @@ extern "C" int gtc_csr_plan_execute(const void* handle,
         check_output((p.m+1)*sizeof(uint32_t),p.cols.size()*(sizeof(uint32_t)+sizeof(int64_t)));
         auto bound_values=[](const int64_t* v,size_t count){
             uint64_t largest=0;
+            bool invalid=false;
             for(size_t i=0;i<count;++i){
-                require(v[i]!=0&&v[i]!=std::numeric_limits<int64_t>::min());
-                largest=std::max(largest,static_cast<uint64_t>(v[i]<0?-v[i]:v[i]));
+                const auto x=v[i];
+                invalid |= x==0;
+                const auto u=static_cast<uint64_t>(x);
+                largest=std::max(largest,x<0?uint64_t(0)-u:u);
             }
+            require(!invalid&&largest<=static_cast<uint64_t>(std::numeric_limits<int64_t>::max()));
             return largest;
         };
         constexpr uint64_t limit=std::numeric_limits<int64_t>::max();
