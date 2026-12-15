@@ -5,7 +5,7 @@ lexicographically sorted, nonzero and duplicate-free. No dense tensor allocation
 """
 import json
 from fractions import Fraction
-from itertools import product
+from itertools import combinations, product
 from math import gcd, prod
 from .finite_certificates import _field, _q, _reduce
 
@@ -192,3 +192,108 @@ def verify_sparse_json(payload):
     return verify_sparse_restriction(s,_wire_entries(obj['source'],p),
                                      t,_wire_entries(obj['target'],p),
                                      [_wire_entries(m,p) for m in maps],prime=p)
+
+
+def discover_coordinate_subrank(shape, source, dimension, *, prime=None,
+                                candidate_budget=4096, work_budget=MAX_WORK):
+    """Bounded induced-diagonal search, not general subrank optimization.
+
+    Choose support entries with distinct coordinates on each leg. Reject
+    any off-diagonal support in the induced coordinate box. Normalize
+    diagonal weights by invertible scaling on leg zero. A found map is
+    replayed through the independent sparse restriction verifier.
+    """
+    shape = _shape(shape)
+    _field(prime)
+    legs = len(shape)
+    if legs < 2 or type(dimension) is not int or not 1 <= dimension <= min(min(shape),16):
+        raise ValueError('unsupported diagonal dimension')
+    if type(candidate_budget) is not int or not 0 <= candidate_budget <= 4096:
+        raise ValueError('invalid candidate budget')
+    if type(work_budget) is not int or not 0 <= work_budget <= MAX_WORK:
+        raise ValueError('invalid work budget')
+    a = _entries(shape,source,prime)
+    if len(a)+dimension*(legs+1) > MAX_STORED:
+        raise ValueError('aggregate witness storage exceeded')
+    examined = work = 0
+    candidate_cost = (len(a)+dimension)*(legs+1)
+    replay_cost = len(a)*(2*legs+1)
+    for selected in combinations(a,dimension):
+        if examined >= candidate_budget or work+candidate_cost+replay_cost > work_budget:
+            return {'status':'exhausted','examined':examined,'work':work}
+        examined += 1
+        work += candidate_cost
+        lookup = [{ix[i]:j for j,ix in enumerate(selected)} for i in range(legs)]
+        if any(len(index) != dimension for index in lookup):
+            continue
+        valid = True
+        for ix in a:
+            labels = [index.get(v) for index,v in zip(lookup,ix)]
+            if None not in labels and len(set(labels)) != 1:
+                valid = False
+                break
+        if not valid:
+            continue
+        maps = []
+        for i in range(legs):
+            block = []
+            for j,ix in enumerate(selected):
+                weight = 1
+                if i == 0:
+                    weight = _q(1/a[ix]) if prime is None else pow(a[ix],-1,prime)
+                block.append(((j,ix[i]),weight))
+            maps.append(tuple(block))
+        target_shape = (dimension,)*legs
+        target = tuple(((j,)*legs,1) for j in range(dimension))
+        if not verify_sparse_restriction(shape,source,target_shape,target,maps,prime=prime):
+            raise ArithmeticError('coordinate discovery replay mismatch')
+        return {'status':'found','examined':examined,'work':work+replay_cost,
+                'dimension':dimension,'maps':tuple(maps)}
+    return {'status':'no_coordinate_witness','examined':examined,'work':work}
+
+
+def verify_sparse_decomposition(shape, target, terms, *, prime=None):
+    """Verify a sparse sum of rank-one products without densifying.
+
+    Each term is a sequence of sparse one-dimensional coordinate vectors.
+    Input, expansion, intermediate accumulator and coefficient limits are
+    the same as for sparse restrictions.
+    """
+    shape = _shape(shape)
+    _field(prime)
+    if type(terms) not in (tuple,list) or len(terms) > MAX_STORED:
+        raise ValueError('invalid term count')
+    if type(target) not in (tuple,list) or len(target) > MAX_STORED:
+        raise ValueError('invalid target entry count')
+    count = len(target)
+    # Charge structural term visits as well as stored coefficients.
+    work = len(terms)*(len(shape)+1)
+    checked = []
+    for term in terms:
+        if type(term) not in (tuple,list) or len(term) != len(shape):
+            raise ValueError('one sparse vector per leg required')
+        if any(type(v) not in (tuple,list) for v in term):
+            raise ValueError('invalid sparse vector')
+        count += sum(map(len,term))
+        if count > MAX_STORED:
+            raise ValueError('aggregate decomposition input budget exceeded')
+        work += prod(map(len,term))*(len(shape)+1)
+        if work > MAX_WORK:
+            raise ValueError('decomposition expansion work exceeded')
+        checked.append(tuple(_entries((d,),v,prime) for d,v in zip(shape,term)))
+    b = _entries(shape,target,prime)
+    acc = {}
+    for term in checked:
+        for path in product(*(v.items() for v in term)):
+            ix = tuple(coord[0] for coord,_ in path)
+            v = 1
+            for _,factor in path:
+                v = _reduce(v*factor,prime)
+            v = _reduce(acc.get(ix,0)+v,prime)
+            if v:
+                if ix not in acc and len(acc) >= MAX_STORED:
+                    raise ValueError('decomposition accumulator budget exceeded')
+                acc[ix] = v
+            else:
+                acc.pop(ix,None)
+    return acc == b
