@@ -3,7 +3,7 @@
 #include <iostream>
 #define CHECK(x) do { if(!(x)) {std::cerr << "failed line " << __LINE__ << '\n';return 1;} } while(0)
 int main() {
-    CHECK(gtc_abi_version()==7);
+    CHECK(gtc_abi_version()==8);
     size_t sh[]={2},ax[]={0}; const char* a[]={"1/2","2"},*b[]={"4","3"}; char* out=nullptr;
     CHECK(gtc_contract(sh,1,a,2,sh,1,b,2,ax,ax,1,2,&out)==0);
     CHECK(out && std::strcmp(out,"8\n")==0);gtc_free(out);
@@ -91,5 +91,21 @@ int main() {
     CHECK(gtc_chain_execute(small,3,chain,12,1,16,12,&out)==4 && !out);
     CHECK(gtc_exchange_output_limit(default_limit)==1);
     CHECK(gtc_contract(sh,1,a,2,sh,1,b,2,ax,ax,1,2,&out)==0);gtc_free(out);
+    // Aggregate input budget counts every parsed C string including NUL.
+    CHECK(gtc_exchange_input_limit(10)==default_limit);
+    CHECK(gtc_contract(sh,1,a,2,sh,1,b,2,ax,ax,1,2,&out)==0);gtc_free(out);
+    CHECK(gtc_exchange_input_limit(7)==10);
+    CHECK(gtc_contract(sh,1,a,2,sh,1,b,2,ax,ax,1,2,&out)==5 && !out);
+    CHECK(gtc_exchange_input_limit(0)==0 && gtc_exchange_input_limit(default_limit+1)==0);
+    CHECK(gtc_finite_field_rank(vals,4,2,2,3,16,&rank)==5 && rank==2);
+    CHECK(gtc_exchange_input_limit(8)==7);
+    CHECK(gtc_finite_field_rank(vals,4,2,2,3,16,&rank)==0 && rank==2);
+    CHECK(gtc_exchange_input_limit(3)==8);
+    int64_t input_v=99;
+    CHECK(gtc_valuation("8",2,&input_v)==0 && input_v==3);
+    CHECK(gtc_valuation("1024",2,&input_v)==5 && input_v==3);
+    CHECK(gtc_padic_ring("3","5",2,4,3,&out)==5 && !out);
+    CHECK(gtc_exchange_input_limit(default_limit)==3);
+    CHECK(gtc_padic_ring("3","5",2,4,3,&out)==0);gtc_free(out);
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";
 }

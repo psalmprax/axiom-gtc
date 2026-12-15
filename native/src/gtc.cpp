@@ -14,6 +14,15 @@ constexpr size_t entries=100000, rank_limit=16, bits=4096, token_limit=2500;
 constexpr uint64_t work_limit=10000000;
 constexpr size_t output_ceiling=64U*1024U*1024U;
 thread_local size_t output_limit=output_ceiling;
+constexpr size_t input_ceiling=64U*1024U*1024U;
+thread_local size_t input_limit=input_ceiling;
+thread_local size_t input_remaining=input_ceiling;
+struct InputBudgetExceeded {};
+struct InputScope {
+    size_t previous=input_remaining;
+    InputScope() { input_remaining=input_limit; }
+    ~InputScope() { input_remaining=previous; }
+};
 struct OutputBudgetExceeded {};
 void check_output(size_t current,size_t additional) {
     if(current>output_limit || additional>output_limit-current) throw OutputBudgetExceeded{};
@@ -46,10 +55,16 @@ bool decimal(const std::string& s, bool negative) {
     for (;i<s.size();++i) if(s[i]<'0'||s[i]>'9') return false;
     return true;
 }
-Rational parse(const char* p) {
+size_t coefficient_length(const char* p) {
     require(p!=nullptr);
     const size_t n=strnlen(p,token_limit+1);
     require(n>0 && n<=token_limit);
+    if(n+1>input_remaining) throw InputBudgetExceeded{};
+    input_remaining-=n+1;
+    return n;
+}
+Rational parse(const char* p) {
+    const size_t n=coefficient_length(p);
     std::string s(p,n); auto sep=s.find('/');
     auto ns=s.substr(0,sep); auto ds=sep==std::string::npos ? std::string("1"):s.substr(sep+1);
     require(decimal(ns,true)&&decimal(ds,false));
@@ -58,8 +73,8 @@ Rational parse(const char* p) {
     Rational q(a,b); q.canonicalize(); bound(q); return q;
 }
 mpz_class parse_integer(const char* p) {
-    require(p && strnlen(p,token_limit+1)<=token_limit);
-    std::string s(p); require(decimal(s,true));
+    const size_t n=coefficient_length(p);
+    std::string s(p,n); require(decimal(s,true));
     mpz_class z(s,10); require(mpz_sizeinbase(z.get_mpz_t(),2)<=bits); return z;
 }
 void publish(const std::string& value,char** out) {
@@ -70,7 +85,8 @@ void publish(const std::string& value,char** out) {
 }
 struct PlannerBudgetExceeded {};
 template<class F> int guard(F f) {
-    try { f(); return 0; } catch(const std::invalid_argument&) {return 1;} catch(const PlannerBudgetExceeded&) {return 3;} catch(const OutputBudgetExceeded&) {return 4;} catch(...) {return 2;}
+    InputScope scope;
+    try { f(); return 0; } catch(const std::invalid_argument&) {return 1;} catch(const PlannerBudgetExceeded&) {return 3;} catch(const OutputBudgetExceeded&) {return 4;} catch(const InputBudgetExceeded&) {return 5;} catch(...) {return 2;}
 }
 template<class F> int string_result(char** out,F f) {
     if(!out) return 1;
@@ -118,7 +134,11 @@ size_t offset(const Shape& ix,const Shape& s) {
     size_t n=0; for(size_t i=0;i<s.size();++i) n=n*s[i]+ix[i]; return n;
 }
 }
-extern "C" uint32_t gtc_abi_version(void) {return 7;}
+extern "C" uint32_t gtc_abi_version(void) {return 8;}
+extern "C" size_t gtc_exchange_input_limit(size_t limit) {
+    if(limit==0 || limit>input_ceiling) return 0;
+    const size_t previous=input_limit; input_limit=limit; return previous;
+}
 extern "C" size_t gtc_exchange_output_limit(size_t limit) {
     if(limit==0 || limit>output_ceiling) return 0;
     const size_t previous=output_limit; output_limit=limit; return previous;
@@ -129,6 +149,7 @@ extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size
  size_t k,uint64_t work,char** out) {
     if(!out) return 1;
     *out=nullptr;
+    InputScope scope;
     try {
         auto a=copy_shape(as,ar),b=copy_shape(bs,br),ax=copy_shape(aa,k),bx=copy_shape(ba,k);
         require(an==size_of(a)&&bn==size_of(b)&&av&&bv&&work<=work_limit);
@@ -154,7 +175,7 @@ extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size
             append_output(result,sum.get_str());append_output(result,'\n');
         }
         publish(result,out);return 0;
-    } catch(const std::invalid_argument&) {return 1;} catch(const PlannerBudgetExceeded&) {return 3;} catch(const OutputBudgetExceeded&) {return 4;} catch(...) {return 2;}
+    } catch(const std::invalid_argument&) {return 1;} catch(const PlannerBudgetExceeded&) {return 3;} catch(const OutputBudgetExceeded&) {return 4;} catch(const InputBudgetExceeded&) {return 5;} catch(...) {return 2;}
 }
 
 extern "C" int gtc_valuation(const char* x,uint32_t p,int64_t* out) {

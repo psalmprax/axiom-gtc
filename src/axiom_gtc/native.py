@@ -26,7 +26,7 @@ class NativeOutputLimit(ValueError):
 
 
 class NativeInputLimit(ValueError):
-    """The aggregate encoded bulk coefficient input exceeds its byte budget."""
+    """The aggregate coefficient input exceeds its byte budget."""
 
 
 class _InputEncoder:
@@ -61,10 +61,12 @@ class NativeEngine:
         lib = self._lib
         lib.gtc_abi_version.argtypes = []
         lib.gtc_abi_version.restype = C.c_uint32
-        if lib.gtc_abi_version() != 7:
+        if lib.gtc_abi_version() != 8:
             raise RuntimeError('unsupported AXIOM-GTC native ABI')
         lib.gtc_exchange_output_limit.argtypes = [C.c_size_t]
         lib.gtc_exchange_output_limit.restype = C.c_size_t
+        lib.gtc_exchange_input_limit.argtypes = [C.c_size_t]
+        lib.gtc_exchange_input_limit.restype = C.c_size_t
         dims = C.POINTER(C.c_size_t)
         values = C.POINTER(C.c_char_p)
         lib.gtc_contract.argtypes = [dims, C.c_size_t, values, C.c_size_t,
@@ -106,8 +108,19 @@ class NativeEngine:
             raise PlannerSearchLimit('native joint planner search budget exceeded')
         if status == 4:
             raise NativeOutputLimit('native serialized output byte budget exceeded')
+        if status == 5:
+            raise NativeInputLimit('native coefficient input byte budget exceeded')
         if status != 0:
             raise RuntimeError('native computation failed')
+
+    def _call(self, fn, *args):
+        previous = self._lib.gtc_exchange_input_limit(self._max_input_bytes)
+        if not previous:
+            raise RuntimeError('native input budget configuration failed')
+        try:
+            self._check(fn(*args))
+        finally:
+            self._lib.gtc_exchange_input_limit(previous)
 
     def _result(self, fn, *args):
         out = C.c_void_p()
@@ -115,7 +128,7 @@ class NativeEngine:
         if not previous:
             raise RuntimeError('native output budget configuration failed')
         try:
-            self._check(fn(*args, C.byref(out)))
+            self._call(fn,*args,C.byref(out))
             if not out.value:
                 raise RuntimeError('native output missing')
             return C.string_at(out).decode('ascii').splitlines()
@@ -138,7 +151,7 @@ class NativeEngine:
     def valuation(self, x, p):
         p = self._prime_arg(p)
         out = C.c_int64()
-        self._check(self._lib.gtc_valuation(str(exact(x)).encode('ascii'),p,C.byref(out)))
+        self._call(self._lib.gtc_valuation,str(exact(x)).encode('ascii'),p,C.byref(out))
         return out.value
 
     def padic_abs(self, x, p):
@@ -183,7 +196,7 @@ class NativeEngine:
         m,n = _shape(matrix)
         values = self._inputs().array((_integer(x) for row in matrix for x in row),m*n)
         out = C.c_size_t()
-        self._check(self._lib.gtc_finite_field_rank(values,m*n,m,n,self._prime_arg(p),budget(max_operations),C.byref(out)))
+        self._call(self._lib.gtc_finite_field_rank,values,m*n,m,n,self._prime_arg(p),budget(max_operations),C.byref(out))
         return out.value
 
     def smith_invariants(self, matrix, *, max_minor_work=100_000):
