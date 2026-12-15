@@ -173,7 +173,8 @@ The broader entries below and above remain open unless their full gate is met.
 - [x] G1/R05 bounded slice: exact segment-normalized radical widths for affine rank 0–2, certified diameter/tree/box and planar-projection enclosures above rank 2, and finite shared-index prices.
 - [x] G1/P06 bounded slice: rational dot by denominator clearing and signed CRT; independently replay residues and the uniqueness bound.
 - [x] P06/N09 capacity pilot: cross coefficient width with vector length, compare direct/modular/auto with FLINT and a Python exact oracle, and publish rejections and conversion-inclusive losses.
-- [ ] R05 make higher-dimensional enclosures tighter on nonplanar fixtures; connect the certified price to a typed network and run paired conventional-price/Euclidean-price ablations.
+- [x] R05 finite layout slice: certify the sum of geometric prices on the same explicit shared-index network across fixed placements; only select when intervals strictly separate.
+- [ ] R05 tighten nonplanar enclosures beyond the current plane/tree/box intersection; integrate the price with typed contraction planning and measure paired conventional-price/Euclidean-price ablations.
 - [ ] P06/P08 evaluate rational certificate overhead and a measurable arithmetic selector, without treating CRT work counts as wall time.
 - [ ] R04/R06 map the precise theorem hypotheses to independently checked finite tensor/place/height examples; preserve the distinction between local certificates and asymptotic or adelic conclusions.
 

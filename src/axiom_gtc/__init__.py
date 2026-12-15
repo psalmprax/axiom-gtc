@@ -45,3 +45,6 @@ __all__ += ['NormalizedWidth','normalized_mean_width','shared_index_price_bounds
 
 from .arithmetic_certificates import RationalDotCertificate, certify_rational_dot, verify_rational_dot
 __all__ += ['RationalDotCertificate','certify_rational_dot','verify_rational_dot']
+
+from .geometric_layout import LayoutPrice, LayoutComparison, compare_shared_index_layouts
+__all__ += ['LayoutPrice','LayoutComparison','compare_shared_index_layouts']

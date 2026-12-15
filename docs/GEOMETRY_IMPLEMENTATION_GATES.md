@@ -6,6 +6,12 @@
 - `shared_index_price_bounds(sites, index_size)` encloses this width times the binary logarithm of the index cardinality. A rectangular 3-by-1 site hull has price exactly 12 for an index with eight values. This prices one specified finite index, not an arbitrary tensor.
 - `certify_rational_dot(left, right)` computes a bounded exact rational dot by clearing denominators and reconstructing a signed integer from residues; `verify_rational_dot` checks the claimed rational result by independent residue folding and a uniqueness interval, without calling CRT reconstruction. The current caps are 256 terms, 256-bit input coefficients and per-vector common denominator, and a fixed modulus product. This is a domain-selection primitive, not a proof of arithmetic tensor geometry.
 
+## Finite network layout comparison
+
+`compare_shared_index_layouts(layouts, indices)` takes the same explicitly listed shared-index capacities and participant IDs in up to 16 candidate placements. It sums each shared index's rational price enclosure and reports a winner only when its upper endpoint is strictly below every competing lower endpoint. Identical and overlapping intervals remain undecided. The aggregate cap is a structural work proxy, not a byte, energy or latency budget. It does not construct placements or choose a contraction order.
+
+For example, place sites 0, 1 and 2 at `(0, 1, 4)` or `(0, 4, 1)` on a line. Share a four-valued index across (0,1) and a two-valued index across (1,2). A topology-only score sees the same two edges and cardinalities. The certified geometric sums are **5** and **11** respectively. This is a semantic positive control, not a workload speedup.
+
 ## Why the Euclidean enclosure is valid
 
 For a unit direction, directional width is the largest projected coordinate minus the smallest. Its normalized mean divides the average by the mean absolute projection of a unit segment. Equivalently, average width against a standard Gaussian direction and divide by the mean absolute value of a standard real Gaussian; the radial factor cancels. Translation does not change it, and embedding into more ambient dimensions does not change the normalized quantity.
