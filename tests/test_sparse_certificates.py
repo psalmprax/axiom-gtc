@@ -1,0 +1,73 @@
+import json
+import unittest
+from fractions import Fraction as F
+from itertools import product
+from axiom_gtc.finite_certificates import verify_restriction
+from axiom_gtc.sparse_certificates import verify_sparse_restriction, verify_sparse_json
+
+
+def entries(shape, values):
+    return [(ix,v) for ix,v in zip(product(*(range(d) for d in shape)),values) if v]
+
+
+class SparseCertificates(unittest.TestCase):
+    def test_huge_logical_shape(self):
+        n=10**9
+        source=[((n-1,n-1,n-1),F(2,3))]
+        maps=([((0,n-1),3)], [((0,n-1),1)], [((0,n-1),1)])
+        self.assertTrue(verify_sparse_restriction((n,n,n),source,(1,1,1),[((0,0,0),2)],maps))
+        self.assertFalse(verify_sparse_restriction((n,n,n),source,(1,1,1),[],maps))
+
+    def test_cancellation_and_unexpected_output(self):
+        a=[((0,),1),((1,),1)]
+        m=([((0,0),1),((0,1),1)],)
+        self.assertTrue(verify_sparse_restriction((2,),a,(1,),[],m,prime=2))
+        self.assertFalse(verify_sparse_restriction((2,),a,(1,),[],m))
+        self.assertTrue(verify_sparse_restriction((2,),a,(1,),[],([],)))
+
+    def test_dense_differential(self):
+        for a in product(range(2),repeat=4):
+            for m in product(range(2),repeat=4):
+                eye=(1,0,0,1)
+                for p in (None,2,3):
+                    y=tuple(sum(m[2*i+k]*a[2*k+j] for k in range(2)) for i,j in product(range(2),repeat=2))
+                    if p is not None:
+                        y=tuple(v%p for v in y)
+                    for target in (y,((y[0]+1) if p is None else (y[0]+1)%p,*y[1:])):
+                        dense=verify_restriction((2,2),a,(2,2),target,(m,eye),prime=p)
+                        sparse=verify_sparse_restriction((2,2),entries((2,2),a),(2,2),entries((2,2),target),(entries((2,2),m),entries((2,2),eye)),prime=p)
+                        self.assertEqual(dense,sparse)
+
+    def test_malformed_and_budgets(self):
+        for bad in ([((0,),0)],[((0,),1),((0,),2)],[((1,),1),((0,),1)],[((True,),1)],[((2,),1)]):
+            with self.assertRaises(ValueError):
+                verify_sparse_restriction((2,),bad,(1,),[],([],))
+        with self.assertRaises(ValueError):
+            verify_sparse_restriction((1,1),[((0,0),1)],(256,256),[],([((i,0),1) for i in range(256)],)*2)
+        with self.assertRaises(ValueError):
+            verify_sparse_restriction((1,1),[((0,0),1)],(65,65),[],([((i,0),1) for i in range(65)],)*2)
+        with self.assertRaises(ValueError):
+            verify_sparse_restriction((5000,),[((i,),1) for i in range(4097)],(1,),[],([],))
+
+    def test_wire(self):
+        obj={'version':1,'kind':'sparse_restriction','prime':None,'source_shape':[2],
+             'source':[[[0],[1,2]]],'target_shape':[1],'target':[[[0],1]],
+             'maps':[[[[0,0],2]]]}
+        raw=json.dumps(obj).encode('ascii')
+        self.assertTrue(verify_sparse_json(raw))
+        for bad in (raw.replace(b'"version": 1',b'"version": 1, "version": 1'),
+                    raw.replace(b'"version": 1',b'"version": true'),
+                    raw.replace(b'[1, 2]',b'[2, 4]'),
+                    raw.replace(b'[1, 2]',b'0.5'),
+                    raw.replace(b'[1, 2]',b'NaN'),
+                    b'['*13+b']'*13,b' '*131073,
+                    raw.replace(b'[1, 2]',b'1'+b'0'*79),
+                    raw.replace(b'"prime": null',b'"prime": null, "extra": 0')):
+            with self.assertRaises(ValueError):
+                verify_sparse_json(bad)
+        obj['target']=[]
+        self.assertFalse(verify_sparse_json(json.dumps(obj).encode('ascii')))
+
+
+if __name__ == '__main__':
+    unittest.main()
