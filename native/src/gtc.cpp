@@ -677,21 +677,48 @@ extern "C" int gtc_contract_sparse(const size_t* as,size_t ar,const size_t* ai,c
                 result.emplace_back(std::move(key),std::move(q));
             }return result;
         };
-        auto A=load(a,ai,av,an),B=load(b,bi,bv,bn);
-        auto project=[](const Shape& ix,const Shape& axes){Shape key;for(auto i:axes)key.push_back(ix[i]);return key;};
-        std::map<Shape,std::vector<const Entry*>> grouped;
-        for(const auto& item:B)grouped[project(item.first,bx)].push_back(&item);
-        std::map<Shape,Rational> result;
-        for(const auto& x:A){
-            auto it=grouped.find(project(x.first,ax));if(it==grouped.end())continue;
-            for(const auto* y:it->second){
-                require(work>0);--work;
-                Shape key=project(x.first,af),tail=project(y->first,bf);key.insert(key.end(),tail.begin(),tail.end());
-                auto prev=result.find(key);Rational term=x.second*y->second;bound(term);
-                if(prev!=result.end()){
-                    prev->second+=term;bound(prev->second);
-                    if(prev->second==0)result.erase(prev);
-                }else{require(result.size()<cap);result.emplace(std::move(key),std::move(term));}
+        // Precompute the right-hand free coordinates once, and the left-hand
+        // free coordinates once per input entry. Preserve canonical traversal
+        // and the transient output cap, including exact cancellation.
+        struct Match {
+            const Entry* entry;
+            Shape free;
+        };
+        auto A = load(a, ai, av, an);
+        auto B = load(b, bi, bv, bn);
+        auto project = [](const Shape& ix, const Shape& axes) {
+            Shape key;
+            key.reserve(axes.size());
+            for (auto i : axes) key.push_back(ix[i]);
+            return key;
+        };
+        std::map<Shape, std::vector<Match>> grouped;
+        for (const auto& item : B) {
+            grouped[project(item.first, bx)].push_back({&item, project(item.first, bf)});
+        }
+        std::map<Shape, Rational> result;
+        for (const auto& x : A) {
+            auto it = grouped.find(project(x.first, ax));
+            if (it == grouped.end()) continue;
+            const auto prefix = project(x.first, af);
+            for (const auto& match : it->second) {
+                require(work > 0);
+                --work;
+                Shape key;
+                key.reserve(prefix.size() + match.free.size());
+                key.insert(key.end(), prefix.begin(), prefix.end());
+                key.insert(key.end(), match.free.begin(), match.free.end());
+                auto prev = result.lower_bound(key);
+                Rational term = x.second * match.entry->second;
+                bound(term);
+                if (prev != result.end() && prev->first == key) {
+                    prev->second += term;
+                    bound(prev->second);
+                    if (prev->second == 0) result.erase(prev);
+                } else {
+                    require(result.size() < cap);
+                    result.emplace_hint(prev, std::move(key), std::move(term));
+                }
             }
         }
         std::string text;
