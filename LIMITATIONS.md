@@ -1,17 +1,17 @@
 # AXIOM-GTC — Limitations and external blockers
 
-Status: 2026-12-15. Based on dev10 local validation: 96 tests passed; dev9 exact-head remote CI passed; dev10 exact-head CI pending; no stage promotion. The complete dev7 archive has been imported (43 files, matching Git blob hashes; source commit `e892e1c`). No new tests executed for this documentation change.
+Status: 2026-12-15. Based on dev11 local validation: 101 tests passed; dev10 exact-head remote CI passed; dev11 exact-head CI pending; no stage promotion. The complete dev7 archive has been imported (43 files, matching Git blob hashes; source commit `e892e1c`). No new tests executed for this documentation change.
 
 ## Native engineering limitations (open)
 
 - N01 — Byte-level live-memory and GMP allocation accounting. Logical caps on tensor rank, entries, scalar work and coefficient size, and native chain live-entry accounting are not physical byte or RSS limits. Python objects, GMP limbs/scratch, ABI copies, coordinate indices, maps and allocator overhead remain unaccounted. Input matrices remain resident; no general graph scheduling, fusion or interleaved evaluation. Dev8 adds a configurable native serialized-output content byte cap (1..64 MiB), checked during multi-entry serialization and before final publication; allocator capacity, GMP scratch, individual conversions and total process memory remain unaccounted.
-- N02 — Rust core and versioned ABI consumer/interoperability are not implemented. Existing C++17/GMP ABI v8 kernels are native, Python is independent reference and interface; no Rust/MLIR/ISA/hardware performance claim.
+- N02 — Rust core and versioned ABI consumer/interoperability are not implemented. Existing C++17/GMP ABI v9 kernels are native, Python is independent reference and interface; no Rust/MLIR/ISA/hardware performance claim.
 - N03 — Decimal transport and allocation overhead. Hexadecimal interval endpoints avoid Python digit-conversion limits, but zero-copy and batched interfaces, automatic backend selection and native wheel packaging are absent. Dev8 distinguishes serialized output exhaustion with ABI status 4; the Python wrapper restores per-thread limits and the worker applies its transfer cap conservatively to native output.
 - N04 — Stronger isolation. C ABI requires trusted readable raw pointers and shared library. GMP allocation failure can terminate in-process callers. Optional Linux worker limits CPU, address space, output file size, wall time and transfers; validates output shapes; rejects malformed requests. Trusted harness verifies CPU termination and oversized allocation rejection, not all kernel exhaustion. Parent memory, filesystem/network access and child descendants are not sandboxed. No hostile-input security claim.
-- N05 — Comprehensive fuzzing, concurrency and stress tests. Standalone ASan/UBSan smoke tests cover native operation families, not the entire differential suite. Initial eight-thread stress covers contraction, CRT and rank. Actual native search-exhaustion tests remain open.
-- N06 — Native package distribution, portable builds and supply-chain review. Local CI uses pinned actions, but dev9 exact-head remote CI succeeded; dev10 exact-head CI remains unverified. Only tested Linux/GCC scope claimed.
+- N05 — Comprehensive fuzzing, concurrency and stress tests. Standalone ASan/UBSan smoke tests cover native operation families, not the entire differential suite. Initial eight-thread stress covers contraction, CRT and rank. Reduced-threshold native search exhaustion and recovery now tested in dev11; full-ceiling stress and broader fuzzing remain open.
+- N06 — Native package distribution, portable builds and supply-chain review. Local CI uses pinned actions, but dev10 exact-head remote CI succeeded; dev11 exact-head CI remains unverified. Only tested Linux/GCC scope claimed.
 - N07 — Hardware-calibrated data movement and geometry costs. Theoretical information cost and logical entries are not physical latency, energy or RAM.
-- N08 — Competitive performance benchmarks. Local dev10 report records 96 passing tests; correctness in tested scope is not speed or memory superiority.
+- N08 — Competitive performance benchmarks. Local dev11 report records 101 passing tests; correctness in tested scope is not speed or memory superiority.
 
 ## Mathematical limitations (open)
 
@@ -27,7 +27,7 @@ Status: 2026-12-15. Based on dev10 local validation: 96 tests passed; dev9 exact
 
 ## Planner-specific boundaries
 
-- Exact optimality only within resident-input, whole-matrix, depth-first binary schedule model. Legacy work mode selects a tree by old split tie-break and minimises peak for that tree; peak mode minimises logical live entries, not work among all peak-optimal schedules. Default joint Pareto mode minimises work under a live-entry cap, then peak, when search completes. Deterministic limits: 2,000,000 candidate pairs, 100,000 retained states, 100,000 temporary peak keys per planning cell. Search exhaustion is not infeasibility. Native thresholds exist but only reduced-limit reference rejection has been forced in prior tests.
+- Exact optimality only within resident-input, whole-matrix, depth-first binary schedule model. Legacy work mode selects a tree by old split tie-break and minimises peak for that tree; peak mode minimises logical live entries, not work among all peak-optimal schedules. Default joint Pareto mode minimises work under a live-entry cap, then peak, when search completes. Deterministic limits: 2,000,000 candidate pairs, 100,000 retained states, 100,000 temporary peak keys per planning cell. Search exhaustion is not infeasibility. Dev11 adds configurable native thresholds within these hard ceilings; reduced-limit native rejection, recovery and worker propagation tested. Full-ceiling stress remains open.
 - Native execution checks logical entry transitions; not live byte-level accounting. No fused multiplication, arbitrary graph scheduling, input release/reuse, or measured hardware advantage.
 
 ## External blockers / dependencies — not implementation limitations
@@ -49,3 +49,5 @@ See [dev8 validation](docs/DEV8_VALIDATION.md) for precise byte-budget boundarie
 Dev9 adds a per-call Python-side aggregate encoded bulk coefficient byte budget (including NUL), but scalar parameters, pointer/index arrays, Python allocation overhead and GMP memory are excluded; direct C ABI input accounting is still missing. See [dev9 validation](docs/DEV9_VALIDATION.md). No total-memory or performance claim.
 
 Dev10 supersedes the dev9 native-input gap: parsed scalar and bulk coefficient strings now share a per-operation C++ input byte budget (including NUL), also available to direct C ABI callers. Caller allocations, shape/index/pointer metadata, vector capacity, GMP scratch and total RSS remain outside this accounting; no total-memory or performance claim. See [dev10 validation](docs/DEV10_VALIDATION.md).
+
+Dev11 candidate and state limits are logical counts (including initial leaves), not a physical allocation bound. See [dev11 validation](docs/DEV11_VALIDATION.md) for precise limitations and evidence; no stage promotion.

@@ -69,3 +69,9 @@ Added C++17/GMP exact dense contraction (including scalar, outer and multi-axis 
 - ABI v8 adds thread-local per-operation input-byte accounting in both native coefficient parsers, including scalar and bulk strings, status 5, and scoped reset. Python applies/restores its configured limit for all native computational calls; worker integration inherited.
 - 96/96 local unittest methods, release and standalone ASan/UBSan CTest passed; four new methods including 128 mixed-budget concurrent calls. Six source/test/package blob hashes matched local files (4c5090b).
 - Dev9 exact-head CI passed (49423994958). Dev10 exact-head CI pending at recording. Full allocation accounting remains open; no new research-stage promotion or performance claim. See docs/DEV10_VALIDATION.md.
+
+## 0.1.0.dev11 — native planner exhaustion controls
+
+- ABI v9: configurable per-thread joint candidate/state budgets within existing hard ceilings; initial leaf states checked, status 3 preserved. Python and worker expose settings and restore or isolate them. No change to legacy work/peak modes.
+- 101/101 local unittest methods, release CTest and standalone ASan/UBSan CTest passed; five new methods, including 128 mixed-budget concurrent calls. Seven source/test/package blobs match local files (8b625bc).
+- Dev10 exact-head CI passed (49425183985). Dev11 exact-head CI pending at recording. Full-default-ceiling stress, allocator accounting and mathematical limitations remain open; no new performance claim or promotion. See docs/DEV11_VALIDATION.md.

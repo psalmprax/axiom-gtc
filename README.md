@@ -33,4 +33,8 @@ Run `bash verify-local.sh` from the repository root. Remote CI must be verified 
 
 ## Current foundation — dev10
 
-- [Dev10 native input accounting](docs/DEV10_VALIDATION.md): 96 local tests, native ABI v8; rebuild the shared library. Input budget now covers scalar and bulk coefficient strings in C++, including direct ABI callers. Dev10 remote CI pending. Not a total-memory limit.
+- [Dev10 native input accounting](docs/DEV10_VALIDATION.md): 96 local tests, native ABI v8; rebuild the shared library. Input budget now covers scalar and bulk coefficient strings in C++, including direct ABI callers. Dev10 exact-head remote CI passed. Not a total-memory limit.
+
+## Current foundation — dev11
+
+- [Dev11 joint planner limits and validation](docs/DEV11_VALIDATION.md): 101 local tests, native ABI v9; rebuild shared library. Configurable joint candidate/state budgets in native and isolated engines; dev11 remote CI pending.

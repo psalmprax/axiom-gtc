@@ -1,6 +1,6 @@
 # AXIOM-GTC — Master TODO and research gates
 
-Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred performance roadmap. [x] means implemented in the documented dev7–dev10 scope now imported to GitHub; local validation does not imply remote CI success. [ ] means open. The local dev7 bounded p-adic ball implementation has passed local verification and is not promoted. This checklist is not a percentage-weighted completion metric. Close gates only with evidence. Preserve one active implementation branch targeting stage; master is stable.
+Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred performance roadmap. [x] means implemented in the documented dev7–dev11 scope now imported to GitHub; local validation does not imply remote CI success. [ ] means open. The local dev7 bounded p-adic ball implementation has passed local verification and is not promoted. This checklist is not a percentage-weighted completion metric. Close gates only with evidence. Preserve one active implementation branch targeting stage; master is stable.
 
 ## G0 — Reference foundation
 - [x] Exact integer/rational matrix multiplication and optimal chain planning, with scalar work budget.
@@ -29,6 +29,7 @@ Status: 2026-12-15. Reconciled from the local dev6 TODO and the deferred perform
 - [ ] Theorem-level mathematical specification.
 
 ## Native foundation repair (before G1 promotion)
+- [x] Configurable native joint planner candidate and state ceilings; actual reduced-threshold C++ exhaustion, recovery, concurrency and worker propagation tests (dev11 ABI v9).
 - [x] Native per-operation scalar and bulk coefficient input byte accounting, direct ABI rejection and thread-local restoration (dev10 ABI v8).
 - [x] Aggregate bulk coefficient input byte budget before Python-to-native transfer (dev9); shared across operands and worker integration.
 - [x] Per-thread native serialized output budget with per-engine configuration, distinct exhaustion status, restoration and isolated-worker integration (dev8 ABI v7).
@@ -115,4 +116,6 @@ Dev8: 88 local tests passed; all eight modified source/test blobs match local va
 
 Dev9: 92 local tests passed; five source/test/package blobs matched local validation. Dev9 exact-head CI passed (run 49423994958). See [DEV9_VALIDATION.md](docs/DEV9_VALIDATION.md). Full byte accounting remains open.
 
-Dev10: 96 local tests passed; all six modified source/test/package blobs matched local validation. Dev10 exact-head CI pending. See [DEV10_VALIDATION.md](docs/DEV10_VALIDATION.md). Complete allocation accounting remains open.
+Dev10: 96 local tests passed; all six modified source/test/package blobs matched local validation. Dev10 exact-head CI passed (run 49425183985). See [DEV10_VALIDATION.md](docs/DEV10_VALIDATION.md). Complete allocation accounting remains open.
+
+Dev11: 101 local tests passed; seven changed source/test/package blobs matched local validation. Dev11 exact-head CI pending. Full-default-limit stress, fuzzing and complete allocation accounting remain open. See [DEV11_VALIDATION.md](docs/DEV11_VALIDATION.md).
