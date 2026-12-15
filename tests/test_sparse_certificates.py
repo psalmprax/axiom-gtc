@@ -101,5 +101,27 @@ class SparseCertificates(unittest.TestCase):
             verify_sparse_decomposition((256,256),[],(([((i,),1) for i in range(256)],)*2,))
 
 
+    def test_wire_decomposition(self):
+        obj={'version':1,'kind':'sparse_decomposition','prime':None,'shape':[2,2],
+             'target':[[[0,1],1]],'terms':[[[[[0],[1,2]]],[[[1],2]]]]}
+        self.assertTrue(verify_sparse_json(json.dumps(obj).encode('ascii')))
+        obj['target']=[]
+        self.assertFalse(verify_sparse_json(json.dumps(obj).encode('ascii')))
+        obj['unknown']=0
+        with self.assertRaises(ValueError):
+            verify_sparse_json(json.dumps(obj).encode('ascii'))
+
+    def test_exhaustive_coordinate_witness_oracle(self):
+        # For a binary 2x2x2 support, every full coordinate box contains
+        # all eight positions. A dimension-two coordinate diagonal exists
+        # precisely when there are two complementary nonzero positions.
+        for vals in product(range(2),repeat=8):
+            support=[i for i,v in enumerate(vals) if v]
+            expected=(len(support)==2 and support[0]^support[1]==7)
+            source=entries((2,2,2),vals)
+            actual=discover_coordinate_subrank((2,2,2),source,2,prime=2)
+            self.assertEqual(actual['status'],'found' if expected else 'no_coordinate_witness')
+
+
 if __name__ == '__main__':
     unittest.main()
