@@ -933,6 +933,10 @@ extern "C" int gtc_csr_matmul_i64(size_t m,size_t k,size_t n,
         constexpr uint64_t limit=std::numeric_limits<int64_t>::max();
         auto validate=[&](size_t rows,size_t cols,const uint32_t* rp,const uint32_t* ci,const int64_t* val,size_t nnz){
             require(rp[0]==0&&rp[rows]==nnz);
+            if(!nnz){
+                require(std::all_of(rp,rp+rows+1,[](uint32_t x){return x==0;}));
+                return uint64_t(0);
+            }
             uint64_t largest=0;
             for(size_t i=0;i<rows;++i){
                 require(rp[i]<=rp[i+1]&&rp[i+1]<=nnz);
@@ -957,32 +961,39 @@ extern "C" int gtc_csr_matmul_i64(size_t m,size_t k,size_t n,
         std::vector<uint32_t> row_work(m,0);
         uint64_t total=0;
         size_t structural_cap=0;
+        size_t max_row=0;
         for(size_t i=0;i<m;++i){
             uint64_t products=0;
             for(size_t x=ar[i];x<ar[i+1];++x)
                 products+=br[ac[x]+1]-br[ac[x]];
             require(products<=work-total);
             total+=products;row_work[i]=static_cast<uint32_t>(products);
-            structural_cap+=static_cast<size_t>(std::min<uint64_t>(products,n));
+            const auto row_cap=static_cast<size_t>(std::min<uint64_t>(products,n));
+            structural_cap+=row_cap;max_row=std::max(max_row,row_cap);
         }
         if(!total){
             std::fill(cr,cr+m+1,0);*count=0;return;
         }
         const bool track_live=structural_cap>cap;
-        std::vector<uint32_t> row(m+1,0),col,touched;
+        const size_t publish_limit=std::min(capacity,(output_limit-row_bytes)/entry_bytes);
+        const bool direct=structural_cap<=publish_limit;
+        std::vector<uint32_t> row,col,touched;
         const size_t words=(n+63)/64;
         std::vector<uint64_t> masks(words,0);
         std::vector<int64_t> val,sums(n,0);
         std::vector<unsigned char> seen(n,0);
-        const size_t initial=std::min({capacity,structural_cap,(output_limit-row_bytes)/entry_bytes});
-        col.reserve(initial);val.reserve(initial);
-        touched.reserve(std::min<size_t>(n,256));
+        // All allocations precede direct publication. The structural bound
+        // certifies both transient entries and output capacity; no rejection
+        // remains possible in the direct loop. Otherwise use staged outputs.
+        if(!direct){row.resize(m+1,0);col.reserve(publish_limit<structural_cap?publish_limit:structural_cap);val.reserve(col.capacity());}
+        touched.reserve(max_row);
         size_t live=0;
-        const size_t publish_limit=std::min(capacity,(output_limit-row_bytes)/entry_bytes);
+        auto execute=[&](auto direct_mode){
+        size_t written=0;
         auto emit=[&](uint32_t j){
             if(sums[j]){
-                if(col.size()>=publish_limit)throw OutputBudgetExceeded{};
-                col.push_back(j);val.push_back(sums[j]);
+                if constexpr(decltype(direct_mode)::value){cc[written]=j;cv[written++]=sums[j];}
+                else {if(col.size()>=publish_limit)throw OutputBudgetExceeded{};col.push_back(j);val.push_back(sums[j]);}
             }
             sums[j]=0;seen[j]=0;
         };
@@ -1001,7 +1012,7 @@ extern "C" int gtc_csr_matmul_i64(size_t m,size_t k,size_t n,
                         masks[j/64] |= uint64_t(1) << (j%64);
                     }
                     const int64_t old=sums[j],next=old+coefficient*bv[y];
-                    if constexpr(decltype(track)::value){
+                    if constexpr(!decltype(direct_mode)::value && decltype(track)::value){
                         if(!old&&next){require(live<cap);++live;}
                         else if(old&&!next)--live;
                     }
@@ -1009,6 +1020,7 @@ extern "C" int gtc_csr_matmul_i64(size_t m,size_t k,size_t n,
                 }
             }
         };
+        if constexpr(decltype(direct_mode)::value)cr[0]=0;
         for(size_t i=0;i<m;++i){
             if(row_work[i]>=(n+3)/4){
                 if(track_live)accumulate(std::true_type{},std::integral_constant<int,1>{},i);
@@ -1034,10 +1046,16 @@ extern "C" int gtc_csr_matmul_i64(size_t m,size_t k,size_t n,
                 for(auto j:touched)emit(j);
                 touched.clear();
             }
-            row[i+1]=static_cast<uint32_t>(col.size());
+            if constexpr(decltype(direct_mode)::value)cr[i+1]=static_cast<uint32_t>(written);
+            else row[i+1]=static_cast<uint32_t>(col.size());
         }
-        std::copy(row.begin(),row.end(),cr);
-        if(!col.empty()){std::copy(col.begin(),col.end(),cc);std::copy(val.begin(),val.end(),cv);}
-        *count=col.size();
+        if constexpr(decltype(direct_mode)::value)*count=written;
+        else{
+            std::copy(row.begin(),row.end(),cr);
+            if(!col.empty()){std::copy(col.begin(),col.end(),cc);std::copy(val.begin(),val.end(),cv);}
+            *count=col.size();
+        }
+        };
+        if(direct)execute(std::true_type{});else execute(std::false_type{});
     });
 }

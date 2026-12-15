@@ -151,3 +151,30 @@ class CSRIntegerTests(unittest.TestCase):
             self.assertEqual(c.nnz,0)
             with self.assertRaises(NativeOutputLimit):
                 NativeEngine(self.lib,max_output_bytes=7).csr_matmul_i64(x,b)
+
+    def test_direct_and_staged_publication_agree(self):
+        for n in (130,100000):
+            a=self.csr((1,2),[((0,0),2),((0,1),-2)])
+            b=self.csr((2,n),[((0,0),3),((0,63),5),((0,64),7),((0,129),9),
+                              ((1,0),3),((1,64),7),((1,129),10)])
+            staged=self.e.csr_matmul_i64(a,b,max_output_entries=4)
+            direct=self.e.csr_matmul_i64(a,b,max_output_entries=7)
+            self.assertEqual(staged.to_sparse(),direct.to_sparse())
+            self.assertEqual(direct.to_sparse().entries,(((0,63),10),((0,129),-2)))
+            self.assertEqual(NativeEngine(self.lib,max_output_bytes=32)
+                .csr_matmul_i64(a,b,max_output_entries=7).to_sparse(),direct.to_sparse())
+            with self.assertRaises(NativeOutputLimit):
+                NativeEngine(self.lib,max_output_bytes=31).csr_matmul_i64(a,b,max_output_entries=7)
+
+    def test_empty_offsets_are_still_validated(self):
+        u32,i64=C.c_uint32,C.c_int64
+        ar=(u32*3)(0,1,0);br=(u32*2)(0,1)
+        bc=(u32*1)(0);bv=(i64*1)(3)
+        rr=(u32*3)(99,99,99);count=C.c_size_t(99)
+        self.assertEqual(self.e._csr(2,1,1,ar,None,None,0,br,bc,bv,1,0,0,
+                                    rr,None,None,0,C.byref(count)),1)
+        self.assertEqual((list(rr),count.value),([99,99,99],99))
+        ar[1]=0
+        self.assertEqual(self.e._csr(2,1,1,ar,None,None,0,br,bc,bv,1,0,0,
+                                    rr,None,None,0,C.byref(count)),0)
+        self.assertEqual((list(rr),count.value),([0,0,0],0))
