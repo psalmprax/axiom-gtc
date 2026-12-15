@@ -168,10 +168,13 @@ See LIMITATIONS.md and PROGRESS.md. All G1–G6 and P01–P12 goals remain disti
 ## Active research — R01–R10
 See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md) for sources, exact contracts, reproducible pilot, and acceptance gates.
 - [x] R01/R02 pilot: exact finite bilinear coefficient checker; known seven-product Strassen identity and non-neural three-product convolution rediscovery; 105 corruption controls and search exhaustion.
-- [ ] R01 production bounded tensor restriction/decomposition certificates.
+- [x] R01 bounded dense local-map restriction verifier over Q and prime fields; exact coefficients, shape and work checks, malformed controls (research module).
+- [ ] R01 production external certificate parser, general decomposition schema, independent verifier audit and wider layouts.
 - [ ] R02 deterministic budgeted identity search, cost and independent holdouts.
-- [ ] R03 finite spectral obstructions and field-aware rank/subrank bounds.
-- [ ] R04 finite dyadic two-error ATG witnesses and certified cut-rank estimate.
+- [x] R03 exact field-aware rank for a specified nontrivial bipartition over Q or bounded prime fields.
+- [ ] R03 all-cut enumeration, witnessed monotonicity/direct-sum/product tests, rank/subrank intervals and equal-invariant non-equivalence controls.
+- [x] R04 finite exact decomposition, dyadic denominator, divisibility and squared rational Frobenius residual checks; valid and perturbed witnesses.
+- [ ] R04 shared-index Y structure, theorem hypothesis audit, certified cut-rank estimate and outward-rounded logarithmic bounds.
 - [ ] R05 ETG normalized geometric cost and conventional-planner ablations.
 - [ ] R06 explicit adelic domains, heights and comparison hypotheses.
 - [ ] R07 primary absolute-shtuka definition and ordinary/local comparison (source-dependent).
