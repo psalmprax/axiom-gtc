@@ -59,3 +59,6 @@ See [R01–R10 source investigation and roadmap](docs/STRASSEN_ATG_DISCOVERY.md)
 ### Certified finite geometry and arithmetic
 
 `normalized_mean_width` encloses the segment-normalized mean width of finite rational site sets; affine ranks 0–2 also return an exact radical expression. `shared_index_price_bounds` prices one specified shared index. `certify_rational_dot` and `verify_rational_dot` compute and independently check a bounded rational dot via modular residues. See the [proof scope and remaining gates](docs/GEOMETRY_IMPLEMENTATION_GATES.md) and [FLINT capacity comparison](docs/INTEGER_DOT_CAPACITY.md). These APIs are not a general tensor spectrum or adelic comparison solver.
+
+
+For repeated exact sparse contractions with fixed coordinate patterns, [prepare the contraction](docs/PROJECTED_SPARSE_PLAN.md) and optionally request only the outputs the caller needs. The values-only view is scoped; use the standard plan if all supplied values must be checked.

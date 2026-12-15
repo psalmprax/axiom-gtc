@@ -165,6 +165,14 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 
 See LIMITATIONS.md and PROGRESS.md. All G1–G6 and P01–P12 goals remain distinct from the private G0 reference-release criteria.
 
+## Repeated sparse contraction continuation
+
+- [x] G2/S05 bounded slice: prepare fixed coordinate patterns for repeated exact full or requested-output contraction, with structural work, output and packed-index caps.
+- [x] G2 scoped projection: reuse a values-only execution view that checks only participating coefficients; maintain a separate all-input-checked API.
+- [x] N08 validation: compare the prepared selected path against full Python/native and a cached requested-output baseline; report setup, retained payload, Python allocation peak and process RSS separately. See [measurements and remaining limits](docs/PROJECTED_SPARSE_PLAN.md).
+- [ ] G2/N01 implement native execution for the packed projector and a workload-based setup break-even selector; add memory/energy trials on independent workloads before choosing a default. Retain the current full and checked fallbacks.
+- [ ] G2/S05 extend tested contraction chains without materializing unused intermediates, preserving an executable exactness and allocation contract. A binary projection is not a general fused tensor-network compiler.
+
 ## Geometry implementation continuation
 
 See the [source-to-code map and acceptance gates](docs/GEOMETRY_IMPLEMENTATION_GATES.md).
