@@ -380,3 +380,64 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   python benchmarks/csr_chain_adaptive_ab.py /tmp/old-chain.so /tmp/new-chain.so
 ```
 For a full integration comparison use matching full release libraries instead. Next: immutable prepared numeric chain descriptors to amortize validation with a changed vector, independent full Python benchmark and allocation measurements; adaptive sparse intermediate vectors, general matrix-matrix chains and geometry-guided fusion remain open.
+
+## Immutable prepared numeric chain plans — 2026-12-15
+
+Source commit 68f1082a4566742024e3907d01e7ac027692dfdc. Additive ABI-10 symbols gtc_csr_chain_plan_create, gtc_csr_chain_plan_execute and gtc_csr_chain_plan_free. Python NativeEngine.prepare_csr_chain_i64 returns CSRChainPlanI64. Prior adaptive chain exact-head CI passed on cf19f163 (49457320836). Existing unplanned and general GMP paths are unchanged.
+
+### Design and bounded semantics
+
+A prepared chain owns a snapshot of all validated original CSR patterns and numeric coefficients for 1..128 compatible matrices. Preparation charges the original CSR payload and aggregate stored-coefficient work, verifies canonical structure, coefficients and limits, and caches maximum absolute coefficients and row widths. No caller buffer is retained. The source matrices may be released or changed after preparation; changes do not affect the snapshot. No automatic global cache. To change matrix coefficients or structure, prepare a new plan.
+
+For stages with at most floor(m/4) nonempty rows, store only their row numbers and compact offsets; empty matrices retain no row/column/value arrays. Other stages retain full CSR. This changes neither row order nor arithmetic. A compact stage clears its dense output vector and evaluates only nonempty rows. Preparation reports logical retained array bytes (excluding object metadata, vector capacity, allocator overhead and scratch). This payload does not exceed the original CSR payload under the chosen threshold. Copies are still additional memory when the original matrices remain alive; no total-process-memory reduction is claimed.
+
+Execution validates each changing dense int64 vector, charges its input bytes and one widest-vector output budget, and rechecks the full chain work count. Each stage independently certifies the same max-row-width * max-absolute-matrix-value * max-absolute-current-vector-value bound as the unplanned chain. Reject INT64_MIN or uncertified partial sums before arithmetic. Two dense scratch vectors in one allocation for multi-stage nonzero cases; final stage writes directly only after all potential failure checks. Zero shortcuts follow right-to-left evaluation order and do not hide an overflowing right stage. Failure leaves caller output unchanged. Immutable native handle can be shared across concurrent executions with separate output buffers, no concurrent free. Python context manager serializes execute/close and frees once. Raw handles and buffer lengths remain trusted. No concurrent mutation of input arrays during creation/execution. No implicit arbitrary-precision fallback or general matrix-matrix chain implementation.
+
+Example:
+```python
+from array import array
+with engine.prepare_csr_chain_i64([a_csr, b_csr]) as plan:
+    y1 = plan.execute(array("q", [1, 2, 3]))
+    y2 = plan.execute(array("q", [3, 2, 1]))
+    print(plan.retained_payload_bytes)
+```
+The last matrix must have three columns in this example. Close explicitly or use the context manager. Optional symbol absence raises NotImplementedError. A plan prepared with an explicit larger work cap must also receive a sufficient cap on execution.
+
+### Matched prepared-operand API comparison, changing vectors
+
+All ten fixtures from the prior adaptive chain benchmark plus two configurations fixed before this implementation comparison: holdout-wide = [4096,4096,4096,4096] at 0.02%, holdout-rect = [96,256,32,128] at 12%. Four deterministic vectors per fixture, varied during each timing batch. All four outputs verified against independent Python arbitrary-precision integer oracle before timing, final output checked after each batch. Conservative bounds independently ensure int64 partial sums fit in both libraries.
+
+Both GTC methods use preallocated raw input/output arrays and prepared ctypes arguments. Unplanned includes repeated matrix validation; prepared includes new-vector validation, allocation of scratch and computation but excludes snapshot creation. SciPy uses preconstructed int64 CSR matrices and successive specialized A @ vector calls, including allocation of each result. Matrix/vector conversion and output verification are outside all timed paths. This is a prepared-operand API comparison, not a pure kernel or full public Python API comparison; GTC caller outputs are reused while SciPy allocates. Nine alternating execution batches per method and fixture, 100 calls per batch when widest dimension <=256, otherwise 32. Nine separate plan creation timings, excluding free and original operand conversion. Estimated break-even relative to unplanned GTC = ceil(median preparation/(median unplanned - median prepared)), excludes destruction and Python overhead.
+
+Same isolated build containing exact prior chain suffix 0a71f0fe72ec659c376319a315f5995e21dcc868 and new plan suffix 6bd57de00c4271e73fb47a2fc3446a02287d6a3d, minimal default-budget guard, GCC 14.2.0 -O3 C++17 with warnings as errors, Linux x86_64 AMD EPYC 9V74, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, single-thread environment variables. Full repository checkout unavailable locally. All timings below in microseconds per complete chain (prepare is per plan).
+
+| Case / density | Matrices | Unplanned µs | Prepared µs | SciPy µs | Prepare µs | Speedup | Break-even calls |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 64 / 1% | 8 | 4.622 | 1.693 | 19.789 | 8.333 | 2.73x | 3 |
+| 64 / 10% | 4 | 6.688 | 2.199 | 12.512 | 9.394 | 3.04x | 3 |
+| 256 / 1% | 4 | 11.955 | 3.574 | 14.576 | 15.684 | 3.34x | 2 |
+| 256 / 5% | 4 | 29.403 | 9.008 | 22.878 | 58.718 | 3.26x | 3 |
+| 512 / 1% | 8 | 62.641 | 17.315 | 45.311 | 109.264 | 3.62x | 3 |
+| 1024 / 0.5% | 4 | 62.380 | 20.625 | 30.550 | 117.146 | 3.02x | 3 |
+| 2048 / 0% | 4 | 5.992 | 2.723 | 17.617 | 21.873 | 2.20x | 7 |
+| rectangular / 3% | 4 | 5.690 | 2.150 | 12.090 | 7.351 | 2.65x | 3 |
+| wide / 0.001% | 2 | 54.051 | 14.043 | 22.399 | 99.419 | 3.85x | 3 |
+| dense-row / 20% | 3 | 19.851 | 6.404 | 13.742 | 43.194 | 3.10x | 4 |
+| holdout-wide / 0.02% | 3 | 77.122 | 23.785 | 27.425 | 101.362 | 3.24x | 2 |
+| holdout-rect / 12% | 3 | 10.760 | 3.583 | 10.216 | 21.742 | 3.00x | 4 |
+
+All twelve prepared medians lower than unplanned and same-run SciPy. Nonempty gains 2.65–3.85x against unplanned GTC. Wide 10000/0.001%: 54.051 -> 14.043 µs, versus SciPy 22.399 µs, logical retained payload 39,200 vs original 104,008 bytes (62.31% smaller; not RSS). Largest square nonempty original fixture 1024/0.5%: 62.380 -> 20.625 µs versus SciPy 30.550 µs, preparation 117.146 µs. Preparation and retained snapshot memory are real costs. No claim that all one-off operations beat SciPy or unplanned; nine batches, shared-host variability, distinct allocation/validation contracts and small synthetic workload set limit generalization. New configurations are additional predeclared diagnostics, not a separate external independent evaluation. No new full Python timing or physical memory measurement. Do not multiply this gain with prior comparisons.
+
+[Raw timing data](csr-chain-plan-ab.csv): 432 rows, 324 execution timing batches and 108 preparation measurements, Git blob 872b4ac27f46e3f70f7834184db1ac4fadf67c4d.
+
+### Verification and reproduction
+
+Isolated differential harness passed 500 seeded rectangular chains, three changing vectors plus a post-source-mutation vector each (2,000 exact comparisons), 320 concurrent executions sharing one immutable native handle, work/length/creation rejection and unchanged-output checks. Standalone ASan/UBSan smoke passed, including ownership, compact rows, output byte boundary, invalid INT64_MIN, and right-stage overflow despite left zero. Added four Python integration methods and native smoke tests; source syntax compiled, native plan source/benchmark/test transfer hashes verified. Full local checkout unavailable, so full Python/native/Rust CI remains required; no claimed full local-suite count.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python benchmarks/csr_chain_plan_ab.py build/native/libaxiom_gtc_native.so
+python benchmarks/csr_chain_plan_validate.py build/native/libaxiom_gtc_native.so
+```
+
+The existing csr_kernel_harness.py also extracts the appended prepared-chain implementation for isolated reproduction. Next: complete public Python A/B and per-plan physical allocation measurements; prepared-chain batched vectors with bounded scratch reuse, adaptive sparse intermediates and general sparse matrix-matrix chains. No claim of compiler-level fusion or general tensor-geometry advantage.

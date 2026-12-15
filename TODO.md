@@ -140,7 +140,9 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [x] Native right-associated CSR chain-vector action; 500 seeded and 320 concurrent chain oracle comparisons; 144 timing batches, 3.46–9.59x on nonempty cases versus successive CSR calls.
 - [x] Chain-vector action exact-head CI passed (49456094256).
 - [x] Adaptive chain validation, borrowed input, one scratch allocation and direct certified final vector; 270 matched native/SciPy timing batches and 820 oracle cases; 1.11–1.83x nonempty gains over previous native chain.
-- [ ] Verify exact-head CI for adaptive chain; measure complete public Python API and allocations, immutable prepared chain descriptors and independent competitive holdouts; adaptive sparse vectors and general sparse matrix chains remain open.
+- [x] Adaptive chain exact-head CI passed (49457320836).
+- [x] Owned immutable prepared numeric chain descriptors and compact hypersparse rows; 2,320 exact oracle cases, 432 timing records including preparation, twelve prepared medians below unplanned and same-run SciPy.
+- [ ] Verify exact-head CI for prepared numeric chain; measure public Python API, retained physical allocations and independent competitive holdouts; batched vectors, adaptive sparse intermediates and general sparse matrix chains remain open.
 - [ ] S05/S06 remaining: general rational/tensor binary paths, adaptive workspace choices, optimize COO materialization and prepared API, measure allocation costs; pre-freeze new larger/rational/hypersparse cases. See docs/SPARSE_BENCHMARK.md.
 - [ ] Profile native sparse path and reduce serialization, key allocation and conversion overhead; larger and rational frozen holdouts before tuning. Do not add unrelated primitives or bump ABI for compatible changes.
 - [ ] Complete C++ readability cleanup and split translation units incrementally; prime validation repeated-cost optimisation and independent regression checks.

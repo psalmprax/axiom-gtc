@@ -35,3 +35,5 @@ Stable branch: master; integration: stage; active development: feature/reference
 Specialized native CSR chain-vector action now evaluates right-associated chains without intermediate CSR objects; isolated prepared-ctypes A/B improves 3.46–9.59x on seven nonempty cases. See benchmark scope and remaining competitive evaluation in docs/SPARSE_BENCHMARK.md.
 
 Adaptive chain validation and certified direct final-vector publication improve the existing native chain by up to 1.83x on nonempty fixtures (4.87x empty); matched specialized SciPy comparison reports five wins and five losses, not a general competitive claim.
+
+Immutable prepared numeric chain snapshots reuse validation and compact hypersparse rows. Twelve changing-vector prepared-API cases record lower medians than unplanned GTC and same-run SciPy, with preparation cost and logical payload reported separately. See docs/SPARSE_BENCHMARK.md; not a universal or full Python performance claim.
