@@ -4,6 +4,7 @@ Load only a trusted locally built library. Python owns argument lifetimes;
 C++ owns and frees the returned buffer. The reference Tensor is a value object.
 """
 import ast
+from array import array
 import ctypes as C
 from math import isfinite
 from pathlib import Path
@@ -14,6 +15,7 @@ from .tensor import Tensor
 from .padic import OPERATIONS, _arguments
 from .padic_ball import BALL_OPS, _exp, _op_args, _validate
 from .sparse import SparseTensor, _contract_arguments
+from .csr import CSRMatrixI64, I64_MAX
 from .live import PlannerSearchLimit, LiveChainPlan, MAX_LIVE_ENTRIES, _options, _matrix_dimensions
 
 
@@ -109,6 +111,15 @@ class NativeEngine:
             'gtc_chain_live_plan': [dims,C.c_size_t,C.c_int,C.c_size_t,output],
             'gtc_chain_execute': [dims,C.c_size_t,values,C.c_size_t,C.c_int,C.c_size_t,C.c_uint64,output],
         }
+        # Additive capability; older ABI 10 libraries still work.
+        self._csr = getattr(lib, 'gtc_csr_matmul_i64', None)
+        if self._csr is not None:
+            u32, i64 = C.POINTER(C.c_uint32), C.POINTER(C.c_int64)
+            self._csr.argtypes = [
+                C.c_size_t,C.c_size_t,C.c_size_t,u32,u32,i64,C.c_size_t,
+                u32,u32,i64,C.c_size_t,C.c_uint64,C.c_size_t,u32,u32,i64,
+                C.c_size_t,C.POINTER(C.c_size_t)]
+            self._csr.restype = C.c_int
         for name, args in functions.items():
             fn = getattr(lib, name)
             fn.argtypes = args
@@ -362,8 +373,56 @@ class NativeEngine:
         shape = tuple(n for i,n in enumerate(a.shape) if i not in aa) + tuple(n for i,n in enumerate(b.shape) if i not in ab)
         return Tensor(shape,(Fraction(s) for s in rows))
 
+    def csr_matmul_i64(self,a,b,*,max_multiplications=1_000_000,max_output_entries=MAX_ENTRIES):
+        """Exact binary CSR product. Explicit API rejects uncertified bounds."""
+        if self._csr is None:
+            raise NotImplementedError('native library lacks the optional CSR extension')
+        if type(a) is not CSRMatrixI64 or type(b) is not CSRMatrixI64 or a.shape[1]!=b.shape[0]:
+            raise ValueError('compatible CSRMatrixI64 operands required')
+        m,k=a.shape
+        n=b.shape[1]
+        work,cap=budget(max_multiplications),budget(max_output_entries,MAX_ENTRIES)
+        for x in (a,b):
+            if (not all(type(d) is int and 1<=d<=MAX_ENTRIES for d in x.shape)
+                    or len(x._rows)!=x.shape[0]+1 or len(x._cols)!=x.nnz or x.nnz>MAX_ENTRIES):
+                raise ValueError('invalid CSR buffer lengths')
+        if k*a._max_abs*b._max_abs>I64_MAX:
+            raise ValueError('integer accumulation bound not certified')
+        if a.nbytes+b.nbytes>self._max_input_bytes:
+            raise NativeInputLimit('native binary CSR input byte budget exceeded')
+        row_bytes=4*(m+1)
+        if row_bytes>self._max_output_bytes:
+            raise NativeOutputLimit('native binary CSR output byte budget exceeded')
+        capacity=min(cap,m*n,(self._max_output_bytes-row_bytes)//12)
+        rows=array('I',[0])*(m+1)
+        cols=array('I',[0])*capacity
+        values=array('q',[0])*capacity
+        def ptr(buf,typ): return (typ*len(buf)).from_buffer(buf) if buf else None
+        def args(x): return (ptr(x._rows,C.c_uint32),ptr(x._cols,C.c_uint32),ptr(x._values,C.c_int64),x.nnz)
+        count=C.c_size_t()
+        previous=self._lib.gtc_exchange_output_limit(self._max_output_bytes)
+        if not previous: raise RuntimeError('native output budget configuration failed')
+        try:
+            self._call(self._csr,m,k,n,*args(a),*args(b),work,cap,
+                       ptr(rows,C.c_uint32),ptr(cols,C.c_uint32),ptr(values,C.c_int64),capacity,C.byref(count))
+        finally:
+            self._lib.gtc_exchange_output_limit(previous)
+        if count.value>capacity or rows[-1]!=count.value:
+            raise RuntimeError('invalid native CSR result size')
+        del cols[count.value:]
+        del values[count.value:]
+        return CSRMatrixI64._from_buffers((m,n),rows,cols,values)
+
     def contract_sparse(self,a,b,axes_a,axes_b,*,max_multiplications=1_000_000,max_output_entries=MAX_ENTRIES):
         aa,ba,_,_,shape,work,cap=_contract_arguments(a,b,axes_a,axes_b,max_multiplications,max_output_entries)
+        # Preserve text-budget semantics for callers with custom byte caps.
+        # Default caps dominate all possible bounded int64 text/CSR payloads.
+        if (self._csr is not None and len(a.shape)==len(b.shape)==2 and aa==(1,) and ba==(0,)
+                and self._max_input_bytes==MAX_INPUT_BYTES and self._max_output_bytes==MAX_OUTPUT_BYTES
+                and all(type(v) is int and -I64_MAX<=v<=I64_MAX for t in (a,b) for _,v in t.entries)):
+            ca,cb=CSRMatrixI64.from_sparse(a),CSRMatrixI64.from_sparse(b)
+            if a.shape[1]*ca._max_abs*cb._max_abs<=I64_MAX:
+                return self.csr_matmul_i64(ca,cb,max_multiplications=work,max_output_entries=cap).to_sparse()
         def dims(seq): return (C.c_size_t*len(seq))(*seq)
         encoder = self._inputs()
         def args(t):

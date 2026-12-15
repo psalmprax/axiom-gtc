@@ -108,6 +108,17 @@ int gtc_mean_width_bounds(const char *const *coords, size_t sites, size_t dim, c
    caller must not mutate during call. */
 int gtc_dot_i64_batch(const int64_t *a, const int64_t *b, size_t count, size_t width,
                       uint64_t work, char **out);
+/* Optional ABI 10 extension: canonical CSR int64 product. Arrays must be
+   readable/writable, aligned and nonoverlapping. Row pointers have m+1/k+1/m+1
+   elements; column/value arrays have an/bn/capacity entries. Sorted unique
+   nonzero entries required. Status 1 if int64 bound not certified. Binary
+   input/output limits include offsets, indices and coefficients. On failure
+   all outputs and count unchanged. Insufficient output capacity is status 4. */
+int gtc_csr_matmul_i64(size_t m, size_t k, size_t n,
+    const uint32_t *ar, const uint32_t *ac, const int64_t *av, size_t an,
+    const uint32_t *br, const uint32_t *bc, const int64_t *bv, size_t bn,
+    uint64_t work, size_t cap, uint32_t *cr, uint32_t *cc, int64_t *cv,
+    size_t capacity, size_t *count);
 void gtc_free(char *p);
 #ifdef __cplusplus
 }

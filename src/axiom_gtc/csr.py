@@ -1,0 +1,79 @@
+"""Owned, reusable CSR buffers for certified exact signed-int64 matrices."""
+from array import array
+from .sparse import SparseTensor
+
+I64_MAX = (1 << 63) - 1
+
+
+class CSRMatrixI64:
+    """Canonical CSR with owned native-endian buffers; no decimal encoding.
+
+    Public views are read-only. Do not mutate backing storage through private
+    attributes or memoryview.obj, especially during a native call.
+    """
+    __slots__ = ('_shape', '_rows', '_cols', '_values', '_max_abs')
+
+    @classmethod
+    def from_sparse(cls, tensor):
+        if type(tensor) is not SparseTensor or len(tensor.shape) != 2:
+            raise TypeError('rank-two SparseTensor required')
+        m, n = tensor.shape
+        rows = array('I', [0]) * (m + 1)
+        cols, values = array('I'), array('q')
+        if rows.itemsize != 4 or values.itemsize != 8:
+            raise RuntimeError('unsupported CSR buffer widths')
+        largest = 0
+        for (i,j), v in tensor.entries:
+            if type(v) is not int or not -I64_MAX <= v <= I64_MAX:
+                raise ValueError('CSR requires signed int64 integers, excluding INT64_MIN')
+            rows[i+1] += 1
+            cols.append(j)
+            values.append(v)
+            largest = max(largest, abs(v))
+        for i in range(m):
+            rows[i+1] += rows[i]
+        return cls._from_buffers((m,n), rows, cols, values, largest)
+
+    @classmethod
+    def _from_buffers(cls, shape, rows, cols, values, largest=None):
+        obj = object.__new__(cls)
+        obj._shape, obj._rows, obj._cols, obj._values = shape, rows, cols, values
+        obj._max_abs = max(map(abs, values), default=0) if largest is None else largest
+        return obj
+
+    @property
+    def shape(self): return self._shape
+
+    @property
+    def row_offsets(self): return memoryview(self._rows).toreadonly()
+
+    @property
+    def columns(self): return memoryview(self._cols).toreadonly()
+
+    @property
+    def values(self): return memoryview(self._values).toreadonly()
+
+    @property
+    def nnz(self): return len(self._values)
+
+    @property
+    def nbytes(self): return 4*len(self._rows)+12*self.nnz
+
+    def to_sparse(self):
+        m,n = self.shape
+        rows,cols,values = self._rows,self._cols,self._values
+        if len(rows)!=m+1 or rows[0]!=0 or rows[-1]!=len(cols) or len(cols)!=len(values):
+            raise RuntimeError('invalid native CSR lengths')
+        entries=[]
+        for i in range(m):
+            start,end=rows[i],rows[i+1]
+            if not start<=end<=len(values): raise RuntimeError('invalid native CSR offsets')
+            previous=-1
+            for j,v in zip(cols[start:end],values[start:end]):
+                if not previous<j<n or not v: raise RuntimeError('invalid native CSR entry')
+                entries.append(((i,j),v))
+                previous=j
+        obj=object.__new__(SparseTensor)
+        object.__setattr__(obj,'shape',self.shape)
+        object.__setattr__(obj,'entries',tuple(entries))
+        return obj

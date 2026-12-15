@@ -144,5 +144,12 @@ int main() {
     const char* sm_big[]={"4611686018427387904","1","-1"};
     CHECK(gtc_contract_sparse(sm_shape,2,sm_a,sm_big,3,sm_shape,2,sm_b,sm_bv,2,sm_ax,sm_bx,1,3,2,&out)==0
           && !std::strcmp(out,"0,0\n4611686018427387904\n"));gtc_free(out);
+    // Binary CSR exact result, rejection without publishing caller buffers.
+    uint32_t csr_r[]={0,1},csr_c[]={0},csr_or[]={99,99},csr_oc[]={99};
+    int64_t csr_v[]={3},csr_ov[]={99};size_t csr_count=99;
+    CHECK(gtc_csr_matmul_i64(1,1,1,csr_r,csr_c,csr_v,1,csr_r,csr_c,csr_v,1,0,1,csr_or,csr_oc,csr_ov,1,&csr_count)==1);
+    CHECK(csr_count==99 && csr_or[0]==99 && csr_oc[0]==99 && csr_ov[0]==99);
+    CHECK(gtc_csr_matmul_i64(1,1,1,csr_r,csr_c,csr_v,1,csr_r,csr_c,csr_v,1,1,1,csr_or,csr_oc,csr_ov,1,&csr_count)==0);
+    CHECK(csr_count==1 && csr_or[0]==0 && csr_or[1]==1 && csr_oc[0]==0 && csr_ov[0]==9);
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";
 }

@@ -1,0 +1,86 @@
+import ctypes as C
+import os
+import random
+import unittest
+from fractions import Fraction
+from axiom_gtc import (NativeEngine, NativeInputLimit, NativeOutputLimit,
+                       CSRMatrixI64, SparseTensor, contract_sparse)
+
+
+@unittest.skipUnless(os.environ.get('GTC_NATIVE_LIBRARY'), 'native library path not configured')
+class CSRIntegerTests(unittest.TestCase):
+    def setUp(self):
+        self.lib = os.environ['GTC_NATIVE_LIBRARY']
+        self.e = NativeEngine(self.lib)
+
+    def csr(self, shape, entries):
+        return CSRMatrixI64.from_sparse(SparseTensor(shape, entries))
+
+    def test_seeded_rectangular_and_reuse(self):
+        rng = random.Random(731209)
+        for _ in range(160):
+            m,k,n = (rng.randint(1,12) for _ in range(3))
+            def make(r,c):
+                return SparseTensor((r,c), (((i,j),rng.choice((-11,-1,1,11)))
+                    for i in range(r) for j in range(c) if rng.random()<0.25))
+            a,b = make(m,k),make(k,n)
+            ca,cb = CSRMatrixI64.from_sparse(a),CSRMatrixI64.from_sparse(b)
+            expected=contract_sparse(a,b,[1],[0])
+            for _ in range(2):
+                self.assertEqual(self.e.csr_matmul_i64(ca,cb).to_sparse(),expected)
+            self.assertEqual(self.e.contract_sparse(a,b,[1],[0]),expected)
+            self.assertEqual(ca.to_sparse(),a)
+            self.assertTrue(ca.values.readonly)
+
+    def test_binary_byte_exact_boundaries(self):
+        a=self.csr((1,1),[((0,0),2)])
+        b=self.csr((1,1),[((0,0),3)])
+        self.assertEqual(a.nbytes,20)
+        self.assertEqual(NativeEngine(self.lib,max_input_bytes=40,max_output_bytes=20)
+                         .csr_matmul_i64(a,b).values.tolist(),[6])
+        with self.assertRaises(NativeInputLimit):
+            NativeEngine(self.lib,max_input_bytes=39).csr_matmul_i64(a,b)
+        with self.assertRaises(NativeOutputLimit):
+            NativeEngine(self.lib,max_output_bytes=19).csr_matmul_i64(a,b)
+        # The existing COO/text contract still uses its historical byte limits.
+        self.assertEqual(NativeEngine(self.lib,max_input_bytes=4,max_output_bytes=6)
+                         .contract_sparse(a.to_sparse(),b.to_sparse(),[1],[0]).entries,(((0,0),6),))
+
+    def test_cancellation_caps_and_empty(self):
+        a=self.csr((2,2),[((0,0),1),((1,0),1),((1,1),-1)])
+        b=self.csr((2,1),[((0,0),1),((1,0),1)])
+        c=self.e.csr_matmul_i64(a,b,max_output_entries=2,max_multiplications=3)
+        self.assertEqual(c.row_offsets.tolist(),[0,1,1])
+        self.assertEqual(c.values.tolist(),[1])
+        for opts in ({'max_output_entries':1},{'max_multiplications':2}):
+            with self.assertRaises(ValueError): self.e.csr_matmul_i64(a,b,**opts)
+        empty=self.csr((2,2),[])
+        self.assertEqual(self.e.csr_matmul_i64(empty,b,max_output_entries=0,max_multiplications=0).nnz,0)
+
+    def test_uncertified_bounds_and_legacy_fallback(self):
+        a=SparseTensor((1,2),[((0,0),2**62),((0,1),2**62)])
+        b=SparseTensor((2,1),[((0,0),2),((1,0),2)])
+        with self.assertRaises(ValueError):
+            self.e.csr_matmul_i64(CSRMatrixI64.from_sparse(a),CSRMatrixI64.from_sparse(b))
+        self.assertEqual(self.e.contract_sparse(a,b,[1],[0]).entries,(((0,0),2**64),))
+        with self.assertRaises(ValueError):
+            self.csr((1,1),[((0,0),Fraction(1,2))])
+
+    def test_direct_abi_invalid_and_no_partial_publication(self):
+        u32,i64=C.c_uint32,C.c_int64
+        rp=(u32*2)(0,1); ci=(u32*1)(0); v=(i64*1)(2)
+        out_r=(u32*2)(99,99); out_c=(u32*1)(99); out_v=(i64*1)(99); count=C.c_size_t(99)
+        def call(a_r=rp,a_c=ci,work=1,cap=1,capacity=1):
+            return self.e._csr(1,1,1,a_r,a_c,v,1,rp,ci,v,1,work,cap,out_r,out_c,out_v,capacity,C.byref(count))
+        for args,status in (({'a_r':(u32*2)(1,1)},1),({'a_c':(u32*1)(1)},1),({'work':0},1),({'capacity':0},4)):
+            self.assertEqual(call(**args),status)
+            self.assertEqual((list(out_r),list(out_c),list(out_v),count.value),([99,99],[99],[99],99))
+        self.assertEqual(call(),0)
+        self.assertEqual((list(out_r),list(out_c),list(out_v),count.value),([0,1],[0],[4],1))
+
+    def test_older_abi_optional_extension(self):
+        a=SparseTensor((1,1),[((0,0),2)])
+        self.e._csr=None
+        self.assertEqual(self.e.contract_sparse(a,a,[1],[0]).entries,(((0,0),4),))
+        with self.assertRaises(NotImplementedError):
+            self.e.csr_matmul_i64(CSRMatrixI64.from_sparse(a),CSRMatrixI64.from_sparse(a))

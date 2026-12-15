@@ -30,3 +30,6 @@ __all__ += ['RepresentationPlan','as_sparse','as_dense','representation_plan','a
 
 from .foundation import ArithmeticPlan, integer_dot
 __all__ += ['ArithmeticPlan','integer_dot']
+
+from .csr import CSRMatrixI64
+__all__ += ['CSRMatrixI64']

@@ -911,3 +911,71 @@ extern "C" int gtc_dot_i64_batch(const int64_t* a,const int64_t* b,size_t count,
         return result;
     });
 }
+
+// Optional ABI 10 extension. Caller owns buffers; publish only on success.
+extern "C" int gtc_csr_matmul_i64(size_t m,size_t k,size_t n,
+    const uint32_t* ar,const uint32_t* ac,const int64_t* av,size_t an,
+    const uint32_t* br,const uint32_t* bc,const int64_t* bv,size_t bn,
+    uint64_t work,size_t cap,uint32_t* cr,uint32_t* cc,int64_t* cv,
+    size_t capacity,size_t* count) {
+    return guard([&]{
+        require(m>0&&m<=entries&&k>0&&k<=entries&&n>0&&n<=entries);
+        require(an<=entries&&bn<=entries&&work<=work_limit&&cap<=entries&&capacity<=cap);
+        require(ar&&br&&cr&&count&&(!an||(ac&&av))&&(!bn||(bc&&bv))&&(!capacity||(cc&&cv)));
+        auto aligned=[](const void* p,size_t a){return reinterpret_cast<uintptr_t>(p)%a==0;};
+        require(aligned(ar,alignof(uint32_t))&&aligned(ac,alignof(uint32_t))&&aligned(av,alignof(int64_t))&&
+                aligned(br,alignof(uint32_t))&&aligned(bc,alignof(uint32_t))&&aligned(bv,alignof(int64_t))&&
+                aligned(cr,alignof(uint32_t))&&aligned(cc,alignof(uint32_t))&&aligned(cv,alignof(int64_t))&&aligned(count,alignof(size_t)));
+        const size_t bytes=(m+k+2)*sizeof(uint32_t)+(an+bn)*(sizeof(uint32_t)+sizeof(int64_t));
+        if(bytes>input_remaining)throw InputBudgetExceeded{};
+        input_remaining-=bytes;
+        constexpr uint64_t limit=std::numeric_limits<int64_t>::max();
+        auto validate=[&](size_t rows,size_t cols,const uint32_t* rp,const uint32_t* ci,const int64_t* val,size_t nnz){
+            require(rp[0]==0&&rp[rows]==nnz);
+            uint64_t largest=0;
+            for(size_t i=0;i<rows;++i){
+                require(rp[i]<=rp[i+1]&&rp[i+1]<=nnz);
+                for(size_t j=rp[i];j<rp[i+1];++j){
+                    require(ci[j]<cols&&(j==rp[i]||ci[j-1]<ci[j])&&val[j]!=0);
+                    require(val[j]!=std::numeric_limits<int64_t>::min());
+                    largest=std::max(largest,static_cast<uint64_t>(val[j]<0?-val[j]:val[j]));
+                }
+            }
+            return largest;
+        };
+        const auto ma=validate(m,k,ar,ac,av,an),mb=validate(k,n,br,bc,bv,bn);
+        require(!ma||!mb||(ma<=limit/mb&&ma*mb<=limit/k));
+        const size_t row_bytes=(m+1)*sizeof(uint32_t),entry_bytes=sizeof(uint32_t)+sizeof(int64_t);
+        check_output(0,row_bytes);
+        std::vector<uint32_t> row(m+1,0),col,touched;
+        std::vector<int64_t> val,sums(n,0);
+        std::vector<unsigned char> seen(n,0);
+        size_t live=0;
+        for(size_t i=0;i<m;++i){
+            for(size_t x=ar[i];x<ar[i+1];++x){
+                for(size_t y=br[ac[x]];y<br[ac[x]+1];++y){
+                    require(work>0);--work;
+                    const auto j=bc[y];
+                    if(!seen[j]){seen[j]=1;touched.push_back(j);}
+                    const int64_t old=sums[j],next=old+av[x]*bv[y];
+                    if(!old&&next){require(live<cap);++live;}
+                    else if(old&&!next)--live;
+                    sums[j]=next;
+                }
+            }
+            std::sort(touched.begin(),touched.end());
+            for(auto j:touched){
+                if(sums[j]){
+                    if(col.size()>=capacity)throw OutputBudgetExceeded{};
+                    check_output(row_bytes,(col.size()+1)*entry_bytes);
+                    col.push_back(j);val.push_back(sums[j]);
+                }
+                sums[j]=0;seen[j]=0;
+            }
+            touched.clear();row[i+1]=static_cast<uint32_t>(col.size());
+        }
+        std::copy(row.begin(),row.end(),cr);
+        if(!col.empty()){std::copy(col.begin(),col.end(),cc);std::copy(val.begin(),val.end(),cv);}
+        *count=col.size();
+    });
+}
