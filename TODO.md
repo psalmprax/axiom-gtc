@@ -178,8 +178,9 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] R03 explicit diagonal restriction subrank certificate and 2x2x2 determinant-pencil discriminant obstruction (zero/nonzero); exhaustive F2 local invertible-map test fixtures; exact-head CI passed (49471912926).
 - [x] R03 deterministic induced-coordinate diagonal subrank discovery with replayed witnesses, distinct exhaustion status, and exhaustive 256 binary support fixtures (exact-head CI passed: 49472958863).
 - [x] R03 bounded sparse cut rank over Q and prime fields with fill-in, work and coefficient-growth safeguards; local reference tests and exact-head CI passed (49473899504).
-- [x] R03 bounded non-coordinate matrix subrank witnesses with sparse exact replay over Q and prime fields; local controls passed, exact-head CI pending.
-- [ ] R03 non-coordinate subrank witness search for tensors of order three and higher, higher-dimensional spectral invariants and independent differential review.
+- [x] R03 bounded non-coordinate matrix subrank witnesses with sparse exact replay over Q and prime fields; local controls and exact-head CI passed (49474503568).
+- [x] R03 bounded order-three mixed-map witnesses for subrank two from coordinate 2x2x2 blocks over small prime fields; local orbit/replay tests passed, exact-head CI pending.
+- [ ] R03 non-coordinate subrank witness search beyond coordinate 2x2x2 blocks, larger target dimensions, rational fields and higher-order tensors; higher-dimensional spectral invariants and independent differential review.
 - [x] R04 finite exact decomposition, dyadic denominator, divisibility and squared rational Frobenius residual checks; valid and perturbed witnesses; intermediate decomposition addition cap.
 - [x] R04 bounded canonical shared-index product construction, crossing-rank verification, finite robust cut-rank theorem hypothesis check, exact outward-rounded dyadic log bound and independent observed rank; exact-head CI passed (49471912926).
 - [ ] R04 independent theorem-proof audit, expanded sparse/shared-index layouts and broader theorem-level differential validation; no asymptotic inference.
