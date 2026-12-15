@@ -1311,7 +1311,7 @@ namespace {
 // preparation. No cached caller pointers or shared mutable work buffers.
 struct PreparedChainStage {
     size_t m,n;
-    uint64_t max_coefficient=0,max_row_width=0;
+    uint64_t max_coefficient=0,max_row_width=0,max_input=0;
     bool compact=false,skip_zero_rows=false;
     std::vector<uint32_t> offsets,columns,active,live_rows;
     std::vector<int64_t> coefficients;
@@ -1350,20 +1350,36 @@ static int chain_plan_create_impl(size_t length,const size_t* dims,
             p->work+=nnz;
             plan_input_bytes((m+1)*sizeof(uint32_t)+nnz*(sizeof(uint32_t)+sizeof(int64_t)));
             require((!nnz||values[i])&&plan_aligned(values[i],alignof(int64_t)));
-            plan_pattern(m,n,rows[i],cols[i],nnz);
+            const auto* rp=rows[i];const auto* ci=cols[i];
+            require(rp&&(!nnz||ci)&&plan_aligned(rp,alignof(uint32_t))&&plan_aligned(ci,alignof(uint32_t)));
+            require(rp[0]==0&&rp[m]==nnz);
             PreparedChainStage s{};s.m=m;s.n=n;
             size_t active=0;
-            for(size_t j=0;j<m;++j){
-                const auto count=rows[i][j+1]-rows[i][j];
-                active+=count!=0;
-                s.max_row_width=std::max<uint64_t>(s.max_row_width,count);
+            bool invalid=false;
+            if(!nnz){require(std::all_of(rp,rp+m+1,[](uint32_t x){return x==0;}));}
+            else if(nnz<=m/4){
+                for(size_t j=0;j<m;++j){
+                    const auto a=rp[j],b=rp[j+1];invalid|=a>b;
+                    active+=a!=b;s.max_row_width=std::max<uint64_t>(s.max_row_width,b-a);
+                }
+                require(!invalid);
+                for(size_t j=0;j<nnz;++j)invalid|=ci[j]>=n;
+                if(s.max_row_width>1)for(size_t row=0;row<m;++row)
+                    for(size_t j=static_cast<size_t>(rp[row])+1;j<rp[row+1];++j)invalid|=ci[j-1]>=ci[j];
+            }else{
+                for(size_t row=0;row<m;++row){
+                    const size_t a=rp[row],b=rp[row+1];require(a<=b&&b<=nnz);
+                    active+=a!=b;s.max_row_width=std::max<uint64_t>(s.max_row_width,b-a);
+                    if(a!=b){invalid|=ci[b-1]>=n;for(size_t j=a+1;j<b;++j)invalid|=ci[j-1]>=ci[j];}
+                }
             }
             for(size_t j=0;j<nnz;++j){
-                require(values[i][j]!=0);
+                invalid|=values[i][j]==0;
                 s.max_coefficient=std::max(s.max_coefficient,chain_magnitude(values[i][j]));
             }
-            require(s.max_coefficient<=static_cast<uint64_t>(std::numeric_limits<int64_t>::max()));
+            require(!invalid&&s.max_coefficient<=static_cast<uint64_t>(std::numeric_limits<int64_t>::max()));
             if(nnz){
+                s.max_input=(static_cast<uint64_t>(std::numeric_limits<int64_t>::max())/s.max_row_width)/s.max_coefficient;
                 s.columns.assign(cols[i],cols[i]+nnz);
                 s.coefficients.assign(values[i],values[i]+nnz);
                 s.compact=active<=m/4;
@@ -1381,7 +1397,7 @@ static int chain_plan_create_impl(size_t length,const size_t* dims,
         // For intermediate compact stages, store one slot per active row
         // and one shared zero slot for all structurally absent rows. Remap
         // the consuming stage's columns once; original work and bounds stay.
-        for(size_t i=1;i<length;++i){
+        if(!projected)for(size_t i=1;i<length;++i){
             const auto& producer=p->stages[i];
             auto& consumer=p->stages[i-1];
             if(!producer.max_coefficient)continue;
@@ -1412,11 +1428,14 @@ static int chain_plan_create_impl(size_t length,const size_t* dims,
                 if(!shrink&&!producer.compact&&live_count==nr){
                     p->scratch_width=std::max(p->scratch_width,nr);continue;
                 }
+                if(i==1&&!compact&&live_count>=nr-nr/8){
+                    p->scratch_width=std::max(p->scratch_width,nr);continue;
+                }
                 const auto absent=std::numeric_limits<uint32_t>::max();
-                std::vector<uint32_t> map(nr+size_t(producer.compact),absent);
+                std::vector<uint32_t> map(producer.m,absent);
                 size_t pos=0;
                 for(size_t row=0;row<nr;++row)if(producer.offsets[row]!=producer.offsets[row+1]){
-                    map[row]=static_cast<uint32_t>(shrink?pos:row);
+                    map[producer.compact?producer.active[row]:row]=static_cast<uint32_t>(shrink?pos:row);
                     if(shrink){
                         const auto original=producer.compact?producer.active[row]:static_cast<uint32_t>(row);
                         if(producer.compact)producer.active[pos]=original;
@@ -1454,7 +1473,7 @@ static int chain_plan_create_impl(size_t length,const size_t* dims,
                 const size_t nr=first.compact?first.active.size():first.m;
                 size_t live=0;
                 for(size_t row=0;row<nr;++row)live+=first.offsets[row]!=first.offsets[row+1];
-                if(live<=nr/4&&p->payload<=original_payload&&live<=(original_payload-p->payload)/sizeof(uint32_t)){
+                if(live<=nr/2&&p->payload<=original_payload&&live<=(original_payload-p->payload)/sizeof(uint32_t)){
                     first.skip_zero_rows=true;first.live_rows.reserve(live);
                     for(size_t row=0;row<nr;++row)if(first.offsets[row]!=first.offsets[row+1])
                         first.live_rows.push_back(static_cast<uint32_t>(row));
@@ -1463,12 +1482,23 @@ static int chain_plan_create_impl(size_t length,const size_t* dims,
             }
             // Fixed input projection: all omitted original coordinates are zero.
             auto& last=p->stages.back();
-            p->input_coordinates=last.columns;
-            std::sort(p->input_coordinates.begin(),p->input_coordinates.end());
-            p->input_coordinates.erase(std::unique(p->input_coordinates.begin(),p->input_coordinates.end()),p->input_coordinates.end());
-            std::vector<uint32_t> map(last.n,0);
-            for(size_t j=0;j<p->input_coordinates.size();++j)map[p->input_coordinates[j]]=static_cast<uint32_t>(j);
-            for(auto& col:last.columns)col=map[col];
+            if(!last.columns.empty()){
+                std::vector<uint32_t> map(last.n,0);
+                if(last.n<=last.columns.size()*8){
+                    for(auto col:last.columns)map[col]=1;
+                    p->input_coordinates.reserve(std::min(last.n,last.columns.size()));
+                    for(size_t j=0;j<last.n;++j)if(map[j]){
+                        map[j]=static_cast<uint32_t>(p->input_coordinates.size());
+                        p->input_coordinates.push_back(static_cast<uint32_t>(j));
+                    }
+                }else{
+                    p->input_coordinates=last.columns;
+                    std::sort(p->input_coordinates.begin(),p->input_coordinates.end());
+                    p->input_coordinates.erase(std::unique(p->input_coordinates.begin(),p->input_coordinates.end()),p->input_coordinates.end());
+                    for(size_t j=0;j<p->input_coordinates.size();++j)map[p->input_coordinates[j]]=static_cast<uint32_t>(j);
+                }
+                for(auto& col:last.columns)col=map[col];
+            }
             p->payload+=p->input_coordinates.size()*sizeof(uint32_t);
         }
         *retained_payload=p->payload;
@@ -1536,8 +1566,8 @@ extern "C" int gtc_csr_chain_plan_execute(const void* handle,const int64_t* vect
         int64_t* next=scratch.get();
         for(size_t i=length;i-->0;){
             const auto& s=p.stages[i];
-            const auto ma=s.max_coefficient,mb=current_max,rw=s.max_row_width;
-            require(!ma||!mb||(!rw||(ma<=limit/mb&&ma*mb<=limit/rw)));
+            const auto ma=s.max_coefficient,mb=current_max;
+            require(!ma||mb<=s.max_input);
             if(!ma||!mb){std::fill_n(out,out_length,int64_t(0));return;}
             if(!i)next=out;
             current_max=0;
@@ -1693,14 +1723,17 @@ static int chain_execute_batch_impl(const void* handle,
             int64_t* next=scratch.get();
             for(size_t i=length;i-->0;){
                 const auto& s=p.stages[i];
-                const auto ma=s.max_coefficient,mb=current_max,rw=s.max_row_width;
-                require(!ma||!mb||(!rw||(ma<=limit/mb&&ma*mb<=limit/rw)));
+                const auto ma=s.max_coefficient,mb=current_max;
+                require(!ma||mb<=s.max_input);
                 if(!ma||!mb){if(output_length)std::fill_n(out,output_length,int64_t(0));return;}
                 if(!i)next=out;
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__)) && !defined(GTC_DISABLE_BATCH_SIMD)
                 if(simd4&&stride==4)current_max=batch_stage_simd4(s,current,next,i!=0,projected&&!i);
                 else if(simd&&stride==8)current_max=batch_stage_simd<8>(s,current,next,i!=0,projected&&!i);
                 else if(simd&&stride==16)current_max=batch_stage_simd<16>(s,current,next,i!=0,projected&&!i);
+                else if(simd&&stride==32)current_max=batch_stage_simd<32>(s,current,next,i!=0,projected&&!i);
+                else if(simd&&stride==64)current_max=batch_stage_simd<64>(s,current,next,i!=0,projected&&!i);
+                else if(simd&&stride==128)current_max=batch_stage_simd<128>(s,current,next,i!=0,projected&&!i);
                 else
 #endif
                 {

@@ -198,3 +198,28 @@ class CSRChainPlanTests(unittest.TestCase):
             self.assertEqual(tuple(p.output_coordinates),(0,1))
             for lanes in (1,4,8,16,17):
                 self.assertEqual(p.execute_batch(array('q',[2]*lanes),lanes).tolist(),[0]*(2*lanes))
+
+    def test_large_batch_and_adaptive_pruning_bounds(self):
+        a=self.csr((1,8),[((0,0),2),((0,7),7)])
+        b=self.csr((8,1),[((i,0),1) for i in range(7)])
+        with self.e.prepare_projected_csr_chain_i64([a,b]) as p:
+            self.assertEqual(tuple(p.input_coordinates),(0,))
+            self.assertEqual(tuple(p.output_coordinates),(0,))
+            for lanes in (32,64,128):
+                x=array('q',range(lanes))
+                self.assertEqual(p.execute_batch(x,lanes).tolist(),[2*i for i in range(lanes)])
+                with self.assertRaises(ValueError):
+                    p.execute_batch(x,lanes,max_multiplications=9*lanes-1)
+        a=self.csr((1,8),[((0,0),2),((0,7),2**63-1)])
+        with self.e.prepare_projected_csr_chain_i64([a,b]) as p:
+            for lanes in (32,64,128):
+                with self.assertRaises(ValueError):p.execute_batch(array('q',[1]*lanes),lanes)
+                self.assertEqual(p.execute_batch(array('q',[0]*lanes),lanes).tolist(),[0]*lanes)
+
+    def test_prepared_hypersparse_validation(self):
+        for offsets,columns in (([0,3]+[2]*15,[0,2]),
+                                ([0,2]+[2]*15,[0,0]),
+                                ([0,2]+[2]*15,[0,3])):
+            a=CSRMatrixI64._from_buffers((16,3),array('I',offsets),array('I',columns),array('q',[1,1]))
+            for prepare in (self.e.prepare_csr_chain_i64,self.e.prepare_projected_csr_chain_i64):
+                with self.assertRaises(ValueError):prepare([a])
