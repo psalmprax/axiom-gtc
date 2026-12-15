@@ -174,3 +174,30 @@ python benchmarks/csr_native_ab.py /tmp/old-gtc.so /tmp/new-gtc.so
 ```
 
 The benchmark script also accepts full shared libraries for future integration A/B measurements. Next measure full prepared/COO APIs and independently frozen workloads on matching source checkouts; retain exact arithmetic fallback and ABI. Remaining costs include Python boundary, caller output over-allocation, staged output copy, full width row sums, validation and allocation; persistent workspaces and native-owned output are not implemented here.
+
+## Certified direct CSR output — 2026-12-15
+
+Source commit ebae4aa3702af41445ab4f9b09ef6ff933169db0. ABI 10 unchanged. Prior bitset exact-head CI passed on 1eac18e2 (49452085190); promotion through stage/master is independent of the new candidate.
+
+For output structural upper bound S=sum_i min(p_i,n), let Q=min(caller capacity, floor((output byte cap - row offset bytes)/12)). When S<=Q (and capacity<=transient entry cap, already validated), all output and transient entry limits are certified before arithmetic. Work and integer bounds are independently preflighted. Allocate all row scratch, bit masks, and touched-index capacity (max_i min(p_i,n)) before writing caller buffers. Then write result entries directly, skipping staged output allocation and copying. The supported GCC/libstdc++ sort of trivial indices is in-place; the direct path relies on no allocation/throw during emission, arithmetic or sort. Caller pointers remain trusted, aligned, nonoverlapping and unmodified by concurrent callers. If the bound cannot certify capacity, keep staging and rejection checks; failure leaves output sentinels unchanged. Empty input row offsets are validated by an all-zero scan, not skipped. No persistent workspace cache retained.
+
+### Isolated native API comparison
+
+Same existing harness and eight fixtures as prior native A/B, exact extracted kernel suffixes verified by Git blob hashes: baseline 0cbb8c0f4ab6c5a7a014b306f49f23dc5de769b9, candidate b734e81f42db908ff476dfc7603a9ff53d90ac21. Linux x86_64 AMD EPYC 9V74, five visible CPUs, GCC 14.2.0, -O3 C++17, Python 3.13.5. Both libraries use identical minimal default-budget guard; inputs and caller outputs preallocated. Nine alternating paired timing batches per variant, 100 calls per batch below 512 and 20 otherwise; output checked against Python-int oracle after every batch. Raw [144 timing batches](csr-direct-ab.csv), hash f752ebbef677240bf6db873032e5acc8059bb534. Median microseconds per direct native call; not full API or new SciPy performance.
+
+| Matrix / density | Previous native µs | New native µs | Speedup |
+|---|---:|---:|---:|
+| 64 / 1% | 4.481 | 3.891 | 1.15x |
+| 64 / 10% | 13.469 | 12.277 | 1.10x |
+| 128 / 3% | 14.779 | 14.508 | 1.02x |
+| 256 / 1% | 21.168 | 18.558 | 1.14x |
+| 256 / 5% | 314.711 | 263.204 | 1.20x |
+| 512 / 1% | 89.958 | 75.800 | 1.19x |
+| 1024 / 0.5% | 305.198 | 238.617 | 1.28x |
+| 2048 / 0% | 10.338 | 3.245 | 3.19x |
+
+All eight medians lower in this run; 128/3% improvement is only ~2%, and timings have substantial overlap. Largest nonempty case 305.20 -> 238.62 µs (1.28x); 2048 empty 10.34 -> 3.25 µs (3.19x). No statistical superiority or physical-memory claim. First thread-local scratch cache experiment regressed seven of eight medians; discarded. Initial direct path regressed empty case; all-zero offset validation added before final measurement. Separate from prior Python/SciPy comparisons; do not multiply speedups across timing scopes.
+
+### Validation
+
+500 seeded rectangular cases and budget variants passed against prior native function and exact Python-int oracle, checking unchanged outputs on rejection. Targeted isolated ASan/UBSan smoke passed for direct/staged outputs, work and output-byte rejection, exact byte boundary, invalid empty offsets and wide sparse mask boundaries. Two new full-project Python methods and native smoke cases committed; full project checkout unavailable locally, so rely on remote full exact-head CI for integration. Source suffix hash verified; no claim of local full-suite count. New test files are CI candidates. Reproduce using the existing csr_kernel_harness.py and csr_native_ab.py with the prior 1eac18e2 and new source commit. The scratch-cache experiment is not part of the published code. Future work: full matched Python and SciPy measurements, explicit reusable workspace API only if benchmarked benefit, native chain execution, physical allocation accounting, independent workloads. No new unrelated primitives or ABI bump.

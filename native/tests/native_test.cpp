@@ -1,4 +1,5 @@
 #include "gtc.h"
+#include <algorithm>
 #include <cstring>
 #include <iostream>
 #define CHECK(x) do { if(!(x)) {std::cerr << "failed line " << __LINE__ << '\n';return 1;} } while(0)
