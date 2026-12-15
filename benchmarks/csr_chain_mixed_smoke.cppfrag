@@ -1,0 +1,55 @@
+#include <cassert>
+#include <iostream>
+int main(){
+    // Two full narrow stages followed by a wide stage; exact widening.
+    size_t dims[]={16,16,16,16},counts[]={256,256,256};
+    uint32_t rp[17],ci[256];int64_t low[256],high[256];
+    for(size_t i=0;i<17;++i)rp[i]=static_cast<uint32_t>(16*i);
+    for(size_t j=0;j<256;++j){ci[j]=static_cast<uint32_t>(j%16);low[j]=1;high[j]=int64_t(1)<<25;}
+    const uint32_t* rows[]={rp,rp,rp};const uint32_t* cols[]={ci,ci,ci};
+    const int64_t* vals[]={high,low,low};
+    for(bool projected:{false,true}){
+        auto create=projected?gtc_csr_chain_projected_create:gtc_csr_chain_plan_create;
+        auto run=projected?gtc_csr_chain_projected_execute:gtc_csr_chain_plan_execute_batch;
+        void* h=nullptr;size_t payload=0;
+        assert(create(3,dims,rows,cols,vals,counts,768,&h,&payload)==0);
+        for(size_t lanes=1;lanes<=128;++lanes){
+            // Exactly sized allocations expose masked-tail overreads to ASan.
+            std::vector<int64_t> x(16*lanes),y(16*lanes,99);
+            for(size_t j=0;j<16;++j)for(size_t k=0;k<lanes;++k)x[j*lanes+k]=static_cast<int64_t>(k%5)-2;
+            assert(run(h,x.data(),lanes,x.size(),768*lanes,y.data(),y.size())==0);
+            for(size_t j=0;j<y.size();++j)assert(y[j]==(static_cast<int64_t>(j%lanes%5)-2)*(int64_t(1)<<37));
+            std::fill(y.begin(),y.end(),99);x.back()=INT64_MIN;
+            assert(run(h,x.data(),lanes,x.size(),768*lanes,y.data(),y.size())==1);
+            assert(std::all_of(y.begin(),y.end(),[](int64_t v){return v==99;}));
+        }
+        gtc_csr_chain_plan_free(h);
+        // After the narrow prefix the original int64 certificate rejects.
+        std::fill_n(high,256,int64_t(1)<<60);
+        assert(create(3,dims,rows,cols,vals,counts,768,&h,&payload)==0);
+        for(size_t lanes:{32u,48u,64u,96u,128u}){
+            std::vector<int64_t> x(16*lanes,1),y(16*lanes,99);
+            assert(run(h,x.data(),lanes,x.size(),768*lanes,y.data(),y.size())==1);
+            assert(std::all_of(y.begin(),y.end(),[](int64_t v){return v==99;}));
+        }
+        gtc_csr_chain_plan_free(h);std::fill_n(high,256,int64_t(1)<<25);
+    }
+    // Narrow compact producer has a shared zero slot. Widen it as well.
+    size_t cd[]={16,100,16},cn[]={257,256};uint32_t cr[17],br[101],cc[257];int64_t cv[257];
+    for(size_t i=0;i<=16;++i)cr[i]=static_cast<uint32_t>(16*i+(i==16));
+    for(size_t i=0;i<=100;++i)br[i]=static_cast<uint32_t>(16*std::min(i,size_t(16)));
+    for(size_t j=0;j<257;++j){cc[j]=j==256?99:static_cast<uint32_t>(j%16);cv[j]=int64_t(1)<<25;}
+    const uint32_t* rr[]={cr,br};const uint32_t* cs[]={cc,ci};const int64_t* vs[]={cv,low};
+    for(bool projected:{false,true}){
+        auto create=projected?gtc_csr_chain_projected_create:gtc_csr_chain_plan_create;
+        auto run=projected?gtc_csr_chain_projected_execute:gtc_csr_chain_plan_execute_batch;
+        void* h=nullptr;size_t payload=0;assert(create(2,cd,rr,cs,vs,cn,513,&h,&payload)==0);
+        for(size_t lanes:{32u,48u,64u,96u,128u}){
+            std::vector<int64_t> x(16*lanes,1),y(16*lanes,99);
+            assert(run(h,x.data(),lanes,x.size(),513*lanes,y.data(),y.size())==0);
+            assert(std::all_of(y.begin(),y.end(),[](int64_t v){return v==(int64_t(1)<<33);}));
+        }
+        gtc_csr_chain_plan_free(h);
+    }
+    std::cout<<"all-lane and mixed-width sanitizer smoke passed\n";
+}

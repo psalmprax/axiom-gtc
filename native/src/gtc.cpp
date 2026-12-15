@@ -1653,6 +1653,46 @@ uint64_t batch_stage_simd(const PreparedChainStage& s,const int64_t* current,int
     alignas(64) uint64_t lanes[8];_mm512_storeu_si512(lanes,maximum);
     return *std::max_element(lanes,lanes+8);
 }
+// Vectorize arbitrary lane counts with full 8-lane groups and a masked tail.
+// A tail load/store never accesses elements past the logical block row.
+__attribute__((target("avx512f,avx512dq")))
+uint64_t batch_stage_simd_dynamic(const PreparedChainStage& s,const int64_t* current,int64_t* next,
+                                  size_t stride,bool need_max,bool projected_final){
+    const auto* rp=s.offsets.data();const auto* ci=s.columns.data();const auto* v=s.coefficients.data();
+    if(s.compact){
+        if(!need_max&&!projected_final)std::fill_n(next,s.m*stride,int64_t(0));
+        else if(need_max)std::fill_n(next+s.active.size()*stride,stride,int64_t(0));
+    }
+    const size_t full_rows=s.compact?s.active.size():s.m;
+    const bool skip=projected_final&&s.skip_zero_rows;
+    if(skip)std::fill_n(next,full_rows*stride,int64_t(0));
+    const size_t rows=skip?s.live_rows.size():full_rows;
+    const size_t groups=stride/8,tail=stride%8;
+    const auto mask=static_cast<__mmask8>((1u<<tail)-1u);
+    auto maximum=_mm512_setzero_si512();
+    for(size_t q=0;q<rows;++q){
+        const size_t row=skip?s.live_rows[q]:q;
+        auto* dst=next+(s.compact&&!need_max&&!projected_final?s.active[row]:row)*stride;
+        __m512i sums[16];
+        for(size_t t=0;t<groups+size_t(tail!=0);++t)sums[t]=_mm512_setzero_si512();
+        for(size_t j=rp[row];j<rp[row+1];++j){
+            const auto* x=current+ci[j]*stride;
+            const auto a=_mm512_set1_epi64(v[j]);
+            for(size_t t=0;t<groups;++t)sums[t]=_mm512_add_epi64(sums[t],_mm512_mullo_epi64(a,_mm512_loadu_si512(x+8*t)));
+            if(tail)sums[groups]=_mm512_add_epi64(sums[groups],_mm512_mullo_epi64(a,_mm512_maskz_loadu_epi64(mask,x+8*groups)));
+        }
+        for(size_t t=0;t<groups;++t){
+            _mm512_storeu_si512(dst+8*t,sums[t]);
+            if(need_max)maximum=_mm512_max_epu64(maximum,_mm512_abs_epi64(sums[t]));
+        }
+        if(tail){
+            _mm512_mask_storeu_epi64(dst+8*groups,mask,sums[groups]);
+            if(need_max)maximum=_mm512_max_epu64(maximum,_mm512_abs_epi64(sums[groups]));
+        }
+    }
+    alignas(64) uint64_t lanes[8];_mm512_storeu_si512(lanes,maximum);
+    return *std::max_element(lanes,lanes+8);
+}
 // Four int64 lanes fit a 256-bit register; AVX-512VL+DQ provides
 // exact low-half 64-bit multiplication without a masked 512-bit load.
 __attribute__((target("avx512f,avx512dq,avx512vl")))
@@ -1747,6 +1787,79 @@ void chain_execute_i32(const PreparedChain& p,const int64_t* vectors,size_t inpu
     }
 }
 
+template<size_t Lanes>
+__attribute__((target("avx512f,avx512dq")))
+bool chain_execute_i32_prefix(const PreparedChain& p,const int64_t* vectors,size_t input_length,
+                      int64_t* out,size_t output_length,bool projected,
+                      size_t& remaining,uint64_t& current_max,std::unique_ptr<int64_t[]>& wide){
+    // Compute a certified narrow prefix, then widen once if necessary.
+    // Only the final stage can publish; all preceding values remain private.
+    std::unique_ptr<int32_t[]> storage(new int32_t[input_length+2*p.scratch_width*Lanes]);
+    auto* first=storage.get();
+    for(size_t j=0;j<input_length;j+=8){
+        const auto v=_mm512_loadu_si512(vectors+j);
+        _mm256_storeu_si256(reinterpret_cast<__m256i*>(first+j),_mm512_cvtepi64_epi32(v));
+    }
+    auto* scratch=first+input_length;
+    const int32_t* current=first;int32_t* next=scratch;
+    for(size_t i=p.stages.size();i-->0;){
+        const auto& s=p.stages[i];
+        if(!s.max_coefficient||!current_max){if(output_length)std::fill_n(out,output_length,int64_t(0));return true;}
+        require(current_max<=s.max_input);
+        if(current_max>static_cast<uint64_t>(INT32_MAX)/s.max_row_width/s.max_coefficient){
+            // Caller only enters if the first stage can be narrowed.
+            // The previous compact or full producer wrote exactly these slots.
+            const auto& producer=p.stages[i+1];
+            const size_t count=(producer.compact?producer.active.size()+1:producer.m)*Lanes;
+            wide.reset(new int64_t[2*p.scratch_width*Lanes]);
+            for(size_t j=0;j<count;j+=8){
+                const auto x=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(current+j));
+                _mm512_storeu_si512(wide.get()+j,_mm512_cvtepi32_epi64(x));
+            }
+            remaining=i+1;
+            return false;
+        }
+        auto maximum=_mm512_setzero_si512();
+        const auto* rp=s.offsets.data();const auto* ci=s.columns.data();const auto* v=s.coefficients.data();
+        if(s.compact){
+            if(i)std::fill_n(next+s.active.size()*Lanes,Lanes,int32_t(0));
+            else if(!projected)std::fill_n(out,s.m*Lanes,int64_t(0));
+        }
+        const size_t full_rows=s.compact?s.active.size():s.m;
+        const bool skip=projected&&!i&&s.skip_zero_rows;
+        if(skip)std::fill_n(out,output_length,int64_t(0));
+        const size_t rows=skip?s.live_rows.size():full_rows;
+        for(size_t q=0;q<rows;++q){
+            const size_t row=skip?s.live_rows[q]:q;
+            __m512i sums[Lanes/16];
+            for(auto& sum:sums)sum=_mm512_setzero_si512();
+            for(size_t j=rp[row];j<rp[row+1];++j){
+                const auto* x=current+ci[j]*Lanes;
+                const auto a=_mm512_set1_epi32(static_cast<int32_t>(v[j]));
+                for(size_t t=0;t<Lanes/16;++t)sums[t]=_mm512_add_epi32(sums[t],_mm512_mullo_epi32(a,_mm512_loadu_si512(x+16*t)));
+            }
+            if(i){
+                auto* dst=next+row*Lanes;
+                for(size_t t=0;t<Lanes/16;++t){
+                    _mm512_storeu_si512(dst+16*t,sums[t]);
+                    maximum=_mm512_max_epu32(maximum,_mm512_abs_epi32(sums[t]));
+                }
+            }else{
+                auto* dst=out+(s.compact&&!projected?s.active[row]:row)*Lanes;
+                for(size_t t=0;t<Lanes/16;++t){
+                    _mm512_storeu_si512(dst+16*t,_mm512_cvtepi32_epi64(_mm512_castsi512_si256(sums[t])));
+                    _mm512_storeu_si512(dst+16*t+8,_mm512_cvtepi32_epi64(_mm512_extracti64x4_epi64(sums[t],1)));
+                }
+            }
+        }
+        if(!i)return true;
+        alignas(64) uint32_t maxima[16];_mm512_storeu_si512(maxima,maximum);
+        current_max=*std::max_element(maxima,maxima+16);
+        current=next;next=(next==scratch?scratch+p.scratch_width*Lanes:scratch);
+    }
+    return true;
+}
+
 }
 #endif
 
@@ -1781,20 +1894,35 @@ static int chain_execute_batch_impl(const void* handle,
         for(size_t j=0;j<input_length;++j)current_max=std::max(current_max,chain_magnitude(vectors[j]));
         require(current_max<=limit);
         if(!current_max){if(output_length)std::fill_n(out,output_length,int64_t(0));return;}
+        std::unique_ptr<int64_t[]> scratch;
+        size_t remaining=length;
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__)) && !defined(GTC_DISABLE_BATCH_SIMD)
-        if(simd&&(lanes==32||lanes==64||lanes==128)&&p.work>=512&&p.work>=3*ni&&chain_fits_i32(p,current_max)){
+        if(simd&&(lanes==32||lanes==48||lanes==64||lanes==96||lanes==128)&&p.work>=512&&p.work>=3*ni&&chain_fits_i32(p,current_max)){
             if(lanes==32)chain_execute_i32<32>(p,vectors,input_length,out,output_length,projected);
+            else if(lanes==48)chain_execute_i32<48>(p,vectors,input_length,out,output_length,projected);
+            else if(lanes==96)chain_execute_i32<96>(p,vectors,input_length,out,output_length,projected);
             else if(lanes==64)chain_execute_i32<64>(p,vectors,input_length,out,output_length,projected);
             else chain_execute_i32<128>(p,vectors,input_length,out,output_length,projected);
             return;
         }
+        const auto& first_stage=p.stages.back();
+        if(simd&&(lanes==32||lanes==48||lanes==64||lanes==96||lanes==128)&&p.work>=512&&p.work>=3*ni&&length>1&&
+                first_stage.max_coefficient&&current_max<=static_cast<uint64_t>(INT32_MAX)/first_stage.max_row_width/first_stage.max_coefficient){
+            bool done;
+            if(lanes==32)done=chain_execute_i32_prefix<32>(p,vectors,input_length,out,output_length,projected,remaining,current_max,scratch);
+            else if(lanes==48)done=chain_execute_i32_prefix<48>(p,vectors,input_length,out,output_length,projected,remaining,current_max,scratch);
+            else if(lanes==96)done=chain_execute_i32_prefix<96>(p,vectors,input_length,out,output_length,projected,remaining,current_max,scratch);
+            else if(lanes==64)done=chain_execute_i32_prefix<64>(p,vectors,input_length,out,output_length,projected,remaining,current_max,scratch);
+            else done=chain_execute_i32_prefix<128>(p,vectors,input_length,out,output_length,projected,remaining,current_max,scratch);
+            if(done)return;
+        }
 #endif
-        std::unique_ptr<int64_t[]> scratch(length>1?new int64_t[2*p.scratch_width*lanes]:nullptr);
+        if(!scratch&&length>1)scratch.reset(new int64_t[2*p.scratch_width*lanes]);
         auto execute=[&](auto fixed){
             const size_t stride=decltype(fixed)::value?decltype(fixed)::value:lanes;
-            const int64_t* current=vectors;
-            int64_t* next=scratch.get();
-            for(size_t i=length;i-->0;){
+            const int64_t* current=remaining==length?vectors:scratch.get();
+            int64_t* next=remaining==length?scratch.get():scratch.get()+p.scratch_width*lanes;
+            for(size_t i=remaining;i-->0;){
                 const auto& s=p.stages[i];
                 const auto ma=s.max_coefficient,mb=current_max;
                 require(!ma||mb<=s.max_input);
@@ -1807,6 +1935,10 @@ static int chain_execute_batch_impl(const void* handle,
                 else if(simd&&stride==32)current_max=batch_stage_simd<32>(s,current,next,i!=0,projected&&!i);
                 else if(simd&&stride==64)current_max=batch_stage_simd<64>(s,current,next,i!=0,projected&&!i);
                 else if(simd&&stride==128)current_max=batch_stage_simd<128>(s,current,next,i!=0,projected&&!i);
+                else if(simd&&stride==24)current_max=batch_stage_simd<24>(s,current,next,i!=0,projected&&!i);
+                else if(simd&&stride==48)current_max=batch_stage_simd<48>(s,current,next,i!=0,projected&&!i);
+                else if(simd&&stride==96)current_max=batch_stage_simd<96>(s,current,next,i!=0,projected&&!i);
+                else if(simd&&stride>=5)current_max=batch_stage_simd_dynamic(s,current,next,stride,i!=0,projected&&!i);
                 else
 #endif
                 {

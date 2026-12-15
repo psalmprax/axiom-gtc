@@ -239,3 +239,21 @@ class CSRChainPlanTests(unittest.TestCase):
                         p.execute_batch(array('q',[2**55]*(16*lanes)),lanes)
                     with self.assertRaises(ValueError):
                         p.execute_batch(array('q',[0]*(16*lanes-1)+[-2**63]),lanes)
+
+    def test_mixed_width_prefix_and_arbitrary_lanes(self):
+        low=self.csr((16,16),[((i,j),1) for i in range(16) for j in range(16)])
+        high=self.csr((16,16),[((i,j),2**25) for i in range(16) for j in range(16)])
+        huge=self.csr((16,16),[((i,j),2**60) for i in range(16) for j in range(16)])
+        for create in (self.e.prepare_csr_chain_i64,self.e.prepare_projected_csr_chain_i64):
+            with create([high,low,low]) as plan:
+                for lanes in (5,7,9,17,24,32,48,64,96,127,128):
+                    row=[i%5-2 for i in range(lanes)]
+                    x=array('q',row*16)
+                    self.assertEqual(plan.execute_batch(x,lanes).tolist(),
+                                     [v*2**37 for v in row]*16)
+                    x[-1]=-2**63
+                    with self.assertRaises(ValueError):plan.execute_batch(x,lanes)
+            with create([huge,low,low]) as plan:
+                for lanes in (32,48,64,96,128):
+                    with self.assertRaises(ValueError):
+                        plan.execute_batch(array('q',[1]*(16*lanes)),lanes)
