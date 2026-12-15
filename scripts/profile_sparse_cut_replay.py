@@ -9,6 +9,7 @@ CPU and elapsed counters bracket only verification. Work descriptors below
 describe inputs, not executed primitive counts or a conversion to time.
 """
 import argparse
+from fractions import Fraction
 import hashlib
 import json
 import platform
@@ -32,6 +33,16 @@ DIGESTS = {
     "small": "079cbaa03e60c554335060556b7aaac84676501868dbb1928f3e2dd514cff8d9",
     "rational": "5ce6931c6e5f5892e22f761cc66fbbd532590eef5c9df4825a8ca7af20e657cc",
     "hypersparse-rational": "5967e06a1973808e97b003ba9f170b184163c76db603d5d371fcf14e60c72d5f",
+}
+
+
+# Golden claims from the finite bound on the frozen inputs. For residual
+# cases, s=1/4 and the dyadic log ceiling is 169/256, so the lower
+# multiplier is (3/4)*(3 - 169/256)/4 = 1797/4096.
+EXPECTED_BOUNDS = {
+    "small": (Fraction(0), 4),
+    "rational": (Fraction(169, 256), 29),
+    "hypersparse-rational": (Fraction(169, 256), 225),
 }
 
 
@@ -61,12 +72,15 @@ def sample(case):
     result = verify_sparse_json(payload)
     cpu = time.process_time_ns() - cpu_start
     wall = time.perf_counter_ns() - wall_start
-    if (result is None or result["source_rank"] != rank
-            or result["observed_rank"] != rank):
-        raise AssertionError(f"unexpected exact rank result: {result!r}")
+    log_upper, rank_lower = EXPECTED_BOUNDS[case[0]]
+    expected = dict(source_rank=rank, log_upper=log_upper,
+                    rank_lower=rank_lower, observed_rank=rank)
+    if result != expected:
+        raise AssertionError(f"unexpected exact cut-bound result: {result!r}")
     return dict(case=case[0], payload_sha256=digest,
                 payload_bytes=len(payload), inferred_source_entries=rank,
-                residual_entries=int(case[4]), rank=rank, cpu_ns=cpu,
+                residual_entries=int(case[4]), rank=rank, rank_lower=rank_lower,
+                log_upper=[log_upper.numerator, log_upper.denominator], cpu_ns=cpu,
                 wall_ns=wall, child_peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
 
