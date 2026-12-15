@@ -1,6 +1,6 @@
 """Bounded dense exact research certificates; no asymptotic or native claims."""
 from fractions import Fraction
-from itertools import product
+from itertools import combinations, product
 from math import prod
 
 MAX_ENTRIES = 256
@@ -118,7 +118,7 @@ def verify_two_error(shape, y, z, g, e, *, b, q, epsilon):
     y,z,g,e = (_values(v,n,None) for v in (y,z,g,e))
     if any((1<<b)%v.denominator for v in z) or any(v.denominator != 1 or v.numerator%(1<<q) for v in g):
         return False
-    if any(a != c+d+f for a,c,d,f in zip(y,z,g,e)):
+    if any(a != _q(_q(c+d)+f) for a,c,d,f in zip(y,z,g,e)):
         return False
     # Bound accumulation as well as input coefficient sizes.
     def squared_norm(v):
@@ -127,3 +127,70 @@ def verify_two_error(shape, y, z, g, e, *, b, q, epsilon):
             total = _q(total + _q(x*x))
         return total
     return squared_norm(e) <= _q(_q(eps*eps)*squared_norm(y))
+
+
+def verify_decomposition(shape, values, terms, *, prime=None):
+    """Check a sum of rank-one outer products in the same bounded field.
+
+    Each term contains one vector per leg. Empty sum denotes zero.
+    A verified term count is an upper bound on rank, not necessarily optimal.
+    """
+    shape = _shape(shape)
+    _field(prime)
+    if type(terms) not in (tuple, list):
+        raise ValueError('expected sequence of rank-one terms')
+    if len(terms) > MAX_ENTRIES or prod(shape)*max(1,len(terms))*(len(shape)+1) > MAX_WORK:
+        raise ValueError('work bound exceeded')
+    target = _values(values, prod(shape), prime)
+    checked = []
+    for term in terms:
+        if type(term) not in (tuple,list) or len(term) != len(shape):
+            raise ValueError('one vector per leg required')
+        checked.append(tuple(_values(v,n,prime) for v,n in zip(term,shape)))
+    for ix, expected in zip(_indices(shape), target):
+        total = 0
+        for term in checked:
+            v = 1
+            for i,vector in zip(ix,term):
+                v = _reduce(v*vector[i],prime)
+            total = _reduce(total+v,prime)
+        if total != expected:
+            return False
+    return True
+
+
+def all_cut_ranks(shape, values, *, prime=None):
+    """Canonical cuts containing leg zero, excluding the full set.
+
+    Preflight aggregate elimination work, not only individual cuts.
+    """
+    shape = _shape(shape)
+    _field(prime)
+    if len(shape) < 2:
+        raise ValueError('at least two legs required')
+    cuts = [(0,)+tail for k in range(len(shape)-1)
+            for tail in combinations(range(1,len(shape)),k)]
+    entries = prod(shape)
+    def cost(cut):
+        rows = prod(shape[i] for i in cut)
+        return entries*min(rows,entries//rows)
+    if sum(cost(cut) for cut in cuts) > MAX_WORK:
+        raise ValueError('aggregate cut work bound exceeded')
+    values = _values(values,entries,prime)
+    return {cut:flattening_rank(shape,values,cut,prime=prime) for cut in cuts}
+
+
+def rank_bounds(shape, values, *, prime=None):
+    """Finite tensor-rank and subrank bounds, not asymptotic invariants.
+
+    Slice expansion along all but a largest leg gives the universal upper
+    bound; the nonzero coordinate basis expansion is a second upper bound.
+    A nonzero entry certifies subrank >= 1 by local coordinate projections.
+    """
+    shape = _shape(shape)
+    _field(prime)
+    values = _values(values,prod(shape),prime)
+    ranks = all_cut_ranks(shape,values,prime=prime)
+    nonzeros = sum(v != 0 for v in values)
+    return {'rank':(max(ranks.values()),min(nonzeros,prod(shape)//max(shape))),
+            'subrank':(int(nonzeros > 0),min(ranks.values()))}
