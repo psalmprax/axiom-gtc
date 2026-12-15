@@ -172,3 +172,29 @@ class CSRChainPlanTests(unittest.TestCase):
         with self.e.prepare_projected_csr_chain_i64([left,right]) as plan:
             with self.assertRaises(ValueError):plan.execute(array('q',[2]))
             self.assertEqual(plan.execute(array('q',[1])).tolist(),[])
+
+    def test_projected_structural_zero_pruning_preserves_bounds(self):
+        a=self.csr((1,8),[((0,0),1),((0,1),2**63-1)])
+        b=self.csr((8,1),[((0,0),1)])
+        with self.e.prepare_projected_csr_chain_i64([a,b]) as p:
+            # Removed coefficient still contributes to original certification.
+            for lanes in (1,4,8,16,17):
+                with self.assertRaises(ValueError):
+                    p.execute_batch(array('q',[2]*lanes),lanes)
+        a=self.csr((1,8),[((0,0),1),((0,1),7)])
+        with self.e.prepare_projected_csr_chain_i64([a,b]) as p:
+            for lanes in (1,4,8,16,17):
+                x=array('q',[2]*lanes)
+                with self.assertRaises(ValueError):
+                    p.execute_batch(x,lanes,max_multiplications=3*lanes-1)
+                self.assertEqual(p.execute_batch(x,lanes,max_multiplications=3*lanes).tolist(),[2]*lanes)
+
+    def test_projected_propagation_preserves_output_coordinates(self):
+        a=self.csr((8,8),[((0,0),2),((1,1),3)])
+        b=self.csr((8,8),[((0,1),5)])
+        c=self.csr((8,1),[((0,0),1)])
+        with self.e.prepare_projected_csr_chain_i64([a,b,c]) as p:
+            self.assertEqual(tuple(p.input_coordinates),(0,))
+            self.assertEqual(tuple(p.output_coordinates),(0,1))
+            for lanes in (1,4,8,16,17):
+                self.assertEqual(p.execute_batch(array('q',[2]*lanes),lanes).tolist(),[0]*(2*lanes))

@@ -1312,8 +1312,8 @@ namespace {
 struct PreparedChainStage {
     size_t m,n;
     uint64_t max_coefficient=0,max_row_width=0;
-    bool compact=false;
-    std::vector<uint32_t> offsets,columns,active;
+    bool compact=false,skip_zero_rows=false;
+    std::vector<uint32_t> offsets,columns,active,live_rows;
     std::vector<int64_t> coefficients;
 };
 struct PreparedChain {
@@ -1395,6 +1395,72 @@ static int chain_plan_create_impl(size_t length,const size_t* dims,
         }
         p->projected=projected;
         if(projected){
+            // Right-to-left support propagation. Discard only provably zero
+            // products and intermediate rows. Keep original arithmetic bounds,
+            // structural work, and final coordinate layout unchanged.
+            const size_t original_payload=p->payload;
+            p->scratch_width=0;
+            for(size_t i=length;i-->1;){
+                auto& producer=p->stages[i];
+                auto& consumer=p->stages[i-1];
+                if(!producer.max_coefficient)continue;
+                const size_t nr=producer.compact?producer.active.size():producer.m;
+                size_t live_count=0;
+                for(size_t row=0;row<nr;++row)live_count+=producer.offsets[row]!=producer.offsets[row+1];
+                const bool compact=producer.compact||live_count<=producer.m/4;
+                const bool shrink=compact&&live_count<nr;
+                if(!shrink&&!producer.compact&&live_count==nr){
+                    p->scratch_width=std::max(p->scratch_width,nr);continue;
+                }
+                const auto absent=std::numeric_limits<uint32_t>::max();
+                std::vector<uint32_t> map(nr+size_t(producer.compact),absent);
+                size_t pos=0;
+                for(size_t row=0;row<nr;++row)if(producer.offsets[row]!=producer.offsets[row+1]){
+                    map[row]=static_cast<uint32_t>(shrink?pos:row);
+                    if(shrink){
+                        const auto original=producer.compact?producer.active[row]:static_cast<uint32_t>(row);
+                        if(producer.compact)producer.active[pos]=original;
+                        else producer.active.push_back(original);
+                        producer.offsets[pos+1]=producer.offsets[row+1];
+                    }
+                    ++pos;
+                }
+                if(shrink){
+                    producer.compact=true;
+                    producer.active.resize(live_count);producer.offsets.resize(live_count+1);
+                }
+                p->scratch_width=std::max(p->scratch_width,producer.compact?producer.active.size()+1:producer.m);
+                if(consumer.columns.empty())continue;
+                size_t write=0,first=0;
+                for(size_t row=0;row+1<consumer.offsets.size();++row){
+                    const size_t end=consumer.offsets[row+1];
+                    for(size_t j=first;j<end;++j){
+                        const auto slot=map[consumer.columns[j]];
+                        if(slot!=absent){consumer.columns[write]=slot;consumer.coefficients[write++]=consumer.coefficients[j];}
+                    }
+                    consumer.offsets[row+1]=static_cast<uint32_t>(write);
+                    first=end;
+                }
+                consumer.columns.resize(write);consumer.coefficients.resize(write);
+            }
+            // Logical payload excludes spare vector capacity, as before.
+            p->payload=0;
+            for(const auto& s:p->stages)p->payload+=(s.offsets.size()+s.columns.size()+s.active.size())*sizeof(uint32_t)
+                    +s.coefficients.size()*sizeof(int64_t);
+            // Preserve original projected output coordinates. Add a live-row
+            // index only when its logical payload fits within the savings.
+            auto& first=p->stages.front();
+            if(first.max_coefficient){
+                const size_t nr=first.compact?first.active.size():first.m;
+                size_t live=0;
+                for(size_t row=0;row<nr;++row)live+=first.offsets[row]!=first.offsets[row+1];
+                if(live<=nr/4&&p->payload<=original_payload&&live<=(original_payload-p->payload)/sizeof(uint32_t)){
+                    first.skip_zero_rows=true;first.live_rows.reserve(live);
+                    for(size_t row=0;row<nr;++row)if(first.offsets[row]!=first.offsets[row+1])
+                        first.live_rows.push_back(static_cast<uint32_t>(row));
+                    p->payload+=first.live_rows.size()*sizeof(uint32_t);
+                }
+            }
             // Fixed input projection: all omitted original coordinates are zero.
             auto& last=p->stages.back();
             p->input_coordinates=last.columns;
@@ -1531,9 +1597,13 @@ uint64_t batch_stage_simd(const PreparedChainStage& s,const int64_t* current,int
         if(!need_max&&!projected_final)std::fill_n(next,s.m*Lanes,int64_t(0));
         else if(need_max)std::fill_n(next+s.active.size()*Lanes,Lanes,int64_t(0));
     }
-    const size_t rows=s.compact?s.active.size():s.m;
+    const size_t full_rows=s.compact?s.active.size():s.m;
+    const bool skip=projected_final&&s.skip_zero_rows;
+    if(skip)std::fill_n(next,full_rows*Lanes,int64_t(0));
+    const size_t rows=skip?s.live_rows.size():full_rows;
     auto maximum=_mm512_setzero_si512();
-    for(size_t row=0;row<rows;++row){
+    for(size_t q=0;q<rows;++q){
+        const size_t row=skip?s.live_rows[q]:q;
         __m512i sums[Lanes/8];
         for(auto& sum:sums)sum=_mm512_setzero_si512();
         for(size_t j=rp[row];j<rp[row+1];++j){
@@ -1562,9 +1632,13 @@ uint64_t batch_stage_simd4(const PreparedChainStage& s,const int64_t* current,in
         if(!need_max&&!projected_final)std::fill_n(next,s.m*4,int64_t(0));
         else if(need_max)std::fill_n(next+s.active.size()*4,4,int64_t(0));
     }
-    const size_t rows=s.compact?s.active.size():s.m;
+    const size_t full_rows=s.compact?s.active.size():s.m;
+    const bool skip=projected_final&&s.skip_zero_rows;
+    if(skip)std::fill_n(next,full_rows*4,int64_t(0));
+    const size_t rows=skip?s.live_rows.size():full_rows;
     auto maximum=_mm256_setzero_si256();
-    for(size_t row=0;row<rows;++row){
+    for(size_t q=0;q<rows;++q){
+        const size_t row=skip?s.live_rows[q]:q;
         auto sum=_mm256_setzero_si256();
         for(size_t j=rp[row];j<rp[row+1];++j){
             const auto x=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(current+ci[j]*4));
@@ -1636,9 +1710,13 @@ static int chain_execute_batch_impl(const void* handle,
                     if(!i&&!projected)std::fill_n(next,s.m*stride,int64_t(0));
                     else if(i)std::fill_n(next+s.active.size()*stride,stride,int64_t(0));
                 }
-                const size_t rows=s.compact?s.active.size():s.m;
+                const size_t full_rows=s.compact?s.active.size():s.m;
+                const bool skip=projected&&!i&&s.skip_zero_rows;
+                if(skip)std::fill_n(next,full_rows*stride,int64_t(0));
+                const size_t rows=skip?s.live_rows.size():full_rows;
                 current_max=0;
-                for(size_t row=0;row<rows;++row){
+                for(size_t q=0;q<rows;++q){
+                    const size_t row=skip?s.live_rows[q]:q;
                     const size_t target=s.compact&&!i&&!projected?s.active[row]:row;
                     // Each lane accumulates in the original coefficient order.
                     // Fixed-width specializations permit compiler unrolling.
