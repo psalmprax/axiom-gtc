@@ -1305,3 +1305,131 @@ extern "C" int gtc_csr_chain_apply_i64(size_t length,const size_t* dims,
         }
     });
 }
+
+namespace {
+// Owned numeric chain: original matrices can be released or changed after
+// preparation. No cached caller pointers or shared mutable work buffers.
+struct PreparedChainStage {
+    size_t m,n;
+    uint64_t max_coefficient=0,max_row_width=0;
+    bool compact=false;
+    std::vector<uint32_t> offsets,columns,active;
+    std::vector<int64_t> coefficients;
+};
+struct PreparedChain {
+    size_t width=0,work=0,payload=0;
+    std::vector<PreparedChainStage> stages;
+};
+uint64_t chain_magnitude(int64_t x){
+    const auto u=static_cast<uint64_t>(x);
+    return x<0?uint64_t(0)-u:u;
+}
+}
+extern "C" int gtc_csr_chain_plan_create(size_t length,const size_t* dims,
+    const uint32_t* const* rows,const uint32_t* const* cols,
+    const int64_t* const* values,const size_t* counts,uint64_t work,
+    void** handle,size_t* retained_payload){
+    return guard([&]{
+        require(length>0&&length<=128&&work<=work_limit);
+        require(dims&&rows&&cols&&values&&counts&&handle&&retained_payload);
+        require(plan_aligned(dims,alignof(size_t))&&plan_aligned(counts,alignof(size_t))&&
+                plan_aligned(rows,alignof(const uint32_t*))&&plan_aligned(cols,alignof(const uint32_t*))&&
+                plan_aligned(values,alignof(const int64_t*))&&plan_aligned(handle,alignof(void*))&&
+                plan_aligned(retained_payload,alignof(size_t)));
+        auto p=std::make_unique<PreparedChain>();
+        for(size_t i=0;i<=length;++i){
+            require(dims[i]>0&&dims[i]<=entries);
+            p->width=std::max(p->width,dims[i]);
+        }
+        p->stages.reserve(length);
+        for(size_t i=0;i<length;++i){
+            const size_t m=dims[i],n=dims[i+1],nnz=counts[i];
+            require(nnz<=entries&&nnz<=work-p->work);
+            p->work+=nnz;
+            plan_input_bytes((m+1)*sizeof(uint32_t)+nnz*(sizeof(uint32_t)+sizeof(int64_t)));
+            require((!nnz||values[i])&&plan_aligned(values[i],alignof(int64_t)));
+            plan_pattern(m,n,rows[i],cols[i],nnz);
+            PreparedChainStage s{};s.m=m;s.n=n;
+            size_t active=0;
+            for(size_t j=0;j<m;++j){
+                const auto count=rows[i][j+1]-rows[i][j];
+                active+=count!=0;
+                s.max_row_width=std::max<uint64_t>(s.max_row_width,count);
+            }
+            for(size_t j=0;j<nnz;++j){
+                require(values[i][j]!=0);
+                s.max_coefficient=std::max(s.max_coefficient,chain_magnitude(values[i][j]));
+            }
+            require(s.max_coefficient<=static_cast<uint64_t>(std::numeric_limits<int64_t>::max()));
+            if(nnz){
+                s.columns.assign(cols[i],cols[i]+nnz);
+                s.coefficients.assign(values[i],values[i]+nnz);
+                s.compact=active<=m/4;
+                if(s.compact){
+                    s.active.reserve(active);s.offsets.reserve(active+1);s.offsets.push_back(0);
+                    for(size_t j=0;j<m;++j)if(rows[i][j]!=rows[i][j+1]){
+                        s.active.push_back(static_cast<uint32_t>(j));s.offsets.push_back(rows[i][j+1]);
+                    }
+                }else s.offsets.assign(rows[i],rows[i]+m+1);
+            }
+            p->payload+=(s.offsets.size()+s.columns.size()+s.active.size())*sizeof(uint32_t)
+                        +s.coefficients.size()*sizeof(int64_t);
+            p->stages.push_back(std::move(s));
+        }
+        *retained_payload=p->payload;
+        *handle=p.release();
+    });
+}
+extern "C" void gtc_csr_chain_plan_free(void* handle){delete static_cast<PreparedChain*>(handle);}
+extern "C" int gtc_csr_chain_plan_execute(const void* handle,const int64_t* vector,
+    size_t vector_length,uint64_t work,int64_t* out,size_t out_length){
+    return guard([&]{
+        require(handle&&plan_aligned(handle,alignof(PreparedChain))&&vector&&out);
+        require(plan_aligned(vector,alignof(int64_t))&&plan_aligned(out,alignof(int64_t)));
+        const auto& p=*static_cast<const PreparedChain*>(handle);
+        const size_t length=p.stages.size(),width=p.width;
+        require(vector_length==p.stages.back().n&&out_length==p.stages.front().m);
+        require(work<=work_limit&&p.work<=work);
+        plan_input_bytes(vector_length*sizeof(int64_t));
+        check_output(0,width*sizeof(int64_t));
+        constexpr uint64_t limit=std::numeric_limits<int64_t>::max();
+        uint64_t current_max=0;
+        for(size_t j=0;j<vector_length;++j)current_max=std::max(current_max,chain_magnitude(vector[j]));
+        require(current_max<=limit);
+        if(!current_max){std::fill_n(out,out_length,int64_t(0));return;}
+        std::unique_ptr<int64_t[]> scratch(length>1?new int64_t[2*width]:nullptr);
+        const int64_t* current=vector;
+        int64_t* next=scratch.get();
+        for(size_t i=length;i-->0;){
+            const auto& s=p.stages[i];
+            const auto ma=s.max_coefficient,mb=current_max,rw=s.max_row_width;
+            require(!ma||!mb||(!rw||(ma<=limit/mb&&ma*mb<=limit/rw)));
+            if(!ma||!mb){std::fill_n(out,out_length,int64_t(0));return;}
+            if(!i)next=out;
+            current_max=0;
+            const auto* rp=s.offsets.data();const auto* ci=s.columns.data();
+            const auto* v=s.coefficients.data();
+            // Compact rows need only a contiguous zero fill and nonempty row
+            // products; canonical full CSR stays preferable for denser rows.
+            if(s.compact){
+                std::fill_n(next,s.m,int64_t(0));
+                for(size_t row=0;row<s.active.size();++row){
+                    int64_t sum=0;
+                    for(size_t j=rp[row];j<rp[row+1];++j)sum+=v[j]*current[ci[j]];
+                    next[s.active[row]]=sum;
+                    if(i)current_max=std::max(current_max,chain_magnitude(sum));
+                }
+            }else{
+                for(size_t row=0;row<s.m;++row){
+                    int64_t sum=0;
+                    for(size_t j=rp[row];j<rp[row+1];++j)sum+=v[j]*current[ci[j]];
+                    next[row]=sum;
+                    if(i)current_max=std::max(current_max,chain_magnitude(sum));
+                }
+            }
+            if(!i)return;
+            if(!current_max){std::fill_n(out,out_length,int64_t(0));return;}
+            current=next;next=(next==scratch.get()?scratch.get()+width:scratch.get());
+        }
+    });
+}

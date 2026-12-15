@@ -240,5 +240,24 @@ int main() {
     const int64_t zo_large[]={INT64_MAX},zo_vec[]={2};const int64_t* zo_vals[]={nullptr,zo_large};
     int64_t zo_out=99;
     CHECK(gtc_csr_chain_apply_i64(2,zo_dims,zo_rows,zo_cols,zo_vals,zo_counts,zo_vec,1,1,&zo_out,1)==1&&zo_out==99);
+    // Owned chain snapshot, compact nonempty rows and transactional execution.
+    const size_t pc_dims[]={8,3},pc_counts[]={2};
+    uint32_t pc_rp[]={0,2,2,2,2,2,2,2,2},pc_ci[]={0,2};
+    int64_t pc_vals[]={3,-3};const int64_t* pc_values[]={pc_vals};
+    const uint32_t* pc_rows[]={pc_rp};const uint32_t* pc_cols[]={pc_ci};
+    void* pc_handle=nullptr;size_t pc_payload=99;
+    CHECK(gtc_csr_chain_plan_create(1,pc_dims,pc_rows,pc_cols,pc_values,pc_counts,2,&pc_handle,&pc_payload)==0);
+    CHECK(pc_handle&&pc_payload==36);
+    pc_vals[0]=0;pc_ci[1]=99;pc_rp[1]=0;
+    int64_t pc_x[]={2,0,1},pc_out[8];std::fill_n(pc_out,8,99);
+    CHECK(gtc_csr_chain_plan_execute(pc_handle,pc_x,3,1,pc_out,8)==1&&pc_out[0]==99);
+    CHECK(gtc_csr_chain_plan_execute(pc_handle,pc_x,3,2,pc_out,8)==0&&pc_out[0]==3);
+    CHECK(std::all_of(pc_out+1,pc_out+8,[](int64_t x){return x==0;}));
+    pc_x[0]=INT64_MIN;std::fill_n(pc_out,8,99);
+    CHECK(gtc_csr_chain_plan_execute(pc_handle,pc_x,3,2,pc_out,8)==1&&
+          std::all_of(pc_out,pc_out+8,[](int64_t x){return x==99;}));
+    gtc_csr_chain_plan_free(pc_handle);gtc_csr_chain_plan_free(nullptr);
+    pc_handle=nullptr;pc_payload=99;
+    CHECK(gtc_csr_chain_plan_create(1,pc_dims,pc_rows,pc_cols,pc_values,pc_counts,2,&pc_handle,&pc_payload)==1&&!pc_handle&&pc_payload==99);
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";
 }

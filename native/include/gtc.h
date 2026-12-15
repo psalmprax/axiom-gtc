@@ -155,6 +155,23 @@ int gtc_csr_chain_apply_i64(size_t length,const size_t *dims,
     const int64_t *const *values,const size_t *counts,
     const int64_t *vector,size_t vector_length,uint64_t work,
     int64_t *out,size_t out_length);
+/* Optional ABI 10: owned immutable numeric chain snapshot. Creation
+   copies canonical CSR patterns and coefficients; length 1..128. Charges
+   original CSR payload and aggregate stored-coefficient work. Returns
+   logical retained array bytes (not allocator overhead). Handle and bytes
+   unchanged on failure. Execution charges vector input and one widest
+   vector of output bytes, rechecks work and exact stage bounds. Dense output
+   unchanged on failure. Concurrent execution requires separate outputs;
+   never free concurrently. Source arrays may be released after creation.
+   All pointers/lengths trusted, aligned, nonoverlapping as applicable and
+   not mutated during the call. Free each successful handle once. */
+int gtc_csr_chain_plan_create(size_t length,const size_t *dims,
+    const uint32_t *const *rows,const uint32_t *const *cols,
+    const int64_t *const *values,const size_t *counts,uint64_t work,
+    void **handle,size_t *retained_payload);
+int gtc_csr_chain_plan_execute(const void *handle,const int64_t *vector,
+    size_t vector_length,uint64_t work,int64_t *out,size_t out_length);
+void gtc_csr_chain_plan_free(void *handle);
 void gtc_free(char *p);
 #ifdef __cplusplus
 }

@@ -36,3 +36,6 @@ __all__ += ['CSRMatrixI64']
 
 from .csr_plan import CSRPlanI64
 __all__ += ['CSRPlanI64']
+
+from .csr_chain_plan import CSRChainPlanI64
+__all__ += ['CSRChainPlanI64']

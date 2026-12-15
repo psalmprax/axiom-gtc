@@ -373,6 +373,11 @@ class NativeEngine:
         shape = tuple(n for i,n in enumerate(a.shape) if i not in aa) + tuple(n for i,n in enumerate(b.shape) if i not in ab)
         return Tensor(shape,(Fraction(s) for s in rows))
 
+    def prepare_csr_chain_i64(self,matrices,*,max_multiplications=1_000_000):
+        """Own an immutable numeric CSR chain for repeated vector actions."""
+        from .csr_chain_plan import CSRChainPlanI64
+        return CSRChainPlanI64(self,matrices,max_multiplications=max_multiplications)
+
     def csr_chain_apply_i64(self,matrices,vector,*,max_multiplications=1_000_000):
         """Apply a right-associated CSR chain to a dense exact int64 vector."""
         from .csr_chain import chain_apply
