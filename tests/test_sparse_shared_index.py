@@ -206,3 +206,21 @@ class SparseSharedIndexTests(TestCase):
             self.assertEqual(sparse_two_error_cut_bound(
                 2, factors, z, (), (), (0,), b=0, q=1, epsilon=0
             )['observed_rank'], 2)
+
+    def test_bad_metadata_and_witness_precede_rank(self):
+        factors = (((0, 1), 2),)
+        prefix = 'axiom_gtc.sparse_certificates.'
+        with patch(prefix + '_shared_index_entries') as build, \
+                patch(prefix + 'sparse_flattening_rank') as rank:
+            for cut, b, q, epsilon in (((), 0, 1, 0), ((0,), -1, 1, 0),
+                                       ((0,), 0, 0, 0), ((0,), 0, 1, 1)):
+                with self.assertRaises(ValueError):
+                    sparse_two_error_cut_bound(2, factors, (), (), (), cut,
+                                                b=b, q=q, epsilon=epsilon)
+            build.assert_not_called()
+            rank.assert_not_called()
+        with patch(prefix + 'sparse_flattening_rank') as rank:
+            self.assertIsNone(sparse_two_error_cut_bound(
+                2, factors, (), (), (), (0,), b=0, q=1, epsilon=0
+            ))
+            rank.assert_not_called()

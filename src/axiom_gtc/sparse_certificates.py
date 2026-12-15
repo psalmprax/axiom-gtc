@@ -345,6 +345,13 @@ def verify_sparse_decomposition(shape, target, terms, *, prime=None):
     return acc == b
 
 
+def _check_cut(cut, legs):
+    if (type(cut) is not tuple or not 1 <= len(cut) < legs
+            or any(type(i) is not int or not 0 <= i < legs for i in cut)
+            or len(set(cut)) != len(cut)):
+        raise ValueError('invalid bipartition')
+
+
 def sparse_flattening_rank(shape, entries, cut, *, prime=None):
     """Return exact rank across a nontrivial cut without dense allocation.
 
@@ -355,10 +362,7 @@ def sparse_flattening_rank(shape, entries, cut, *, prime=None):
     """
     shape = _shape(shape)
     _field(prime)
-    if (type(cut) is not tuple or not 1 <= len(cut) < len(shape)
-            or any(type(i) is not int or not 0 <= i < len(shape) for i in cut)
-            or len(set(cut)) != len(cut)):
-        raise ValueError('invalid bipartition')
+    _check_cut(cut, len(shape))
     return len(_sparse_pivot_profile(shape, _entries(shape, entries, prime),
                                      tuple(sorted(cut)), prime))
 
@@ -701,6 +705,16 @@ def _shared_index_entries(legs, factors):
     return tuple(sorted(entries))
 
 
+def _two_error_parameters(b, q, epsilon):
+    if (type(b) is not int or type(q) is not int
+            or not 0 <= b <= 255 or not 1 <= q <= 255):
+        raise ValueError('invalid dyadic exponents')
+    eps = _q(epsilon)
+    if not 0 <= eps < 1:
+        raise ValueError('invalid relative error')
+    return eps
+
+
 def verify_sparse_two_error(shape, y, z, g, e, *, b, q, epsilon):
     """Check finite rational two-error hypotheses across all coordinates.
 
@@ -708,12 +722,7 @@ def verify_sparse_two_error(shape, y, z, g, e, *, b, q, epsilon):
     raise; algebraically invalid witnesses return False.
     """
     shape = _shape(shape)
-    if (type(b) is not int or type(q) is not int
-            or not 0 <= b <= 255 or not 1 <= q <= 255):
-        raise ValueError('invalid dyadic exponents')
-    eps = _q(epsilon)
-    if not 0 <= eps < 1:
-        raise ValueError('invalid relative error')
+    eps = _two_error_parameters(b, q, epsilon)
     blocks = (y, z, g, e)
     if (any(type(block) not in (tuple, list) for block in blocks)
             or sum(map(len, blocks)) > MAX_STORED):
@@ -749,16 +758,17 @@ def sparse_two_error_cut_bound(legs, factors, z, g, e, cut, *, b, q, epsilon):
     if (any(type(block) not in (tuple, list) for block in blocks)
             or support + sum(map(len, blocks)) > MAX_STORED):
         raise ValueError('aggregate two-error entry budget exceeded')
+    _check_cut(cut, legs)
+    eps = _two_error_parameters(b, q, epsilon)
     y = _shared_index_entries(legs, factors)
+    if not verify_sparse_two_error(shape, y, z, g, e, b=b, q=q, epsilon=eps):
+        return None
     rank = sparse_flattening_rank(shape, y, cut)
     cut_set = set(cut)
     crossing = prod(d for incident, d in factors
                     if cut_set.intersection(incident) and not cut_set.issuperset(incident))
     if rank != crossing:
         raise ArithmeticError('shared-index cut rank mismatch')
-    if not verify_sparse_two_error(shape, y, z, g, e, b=b, q=q, epsilon=epsilon):
-        return None
-    eps = _q(epsilon)
     squared = eps * eps
     log_upper = _log_error_upper(squared)
     lower = max(Fraction(0), (1 - squared) * rank * (q - log_upper) / (q + b))
