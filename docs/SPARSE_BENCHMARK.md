@@ -736,3 +736,114 @@ python benchmarks/csr_chain_projected_validate.py /tmp/new.so
 ```
 
 Next measure public Python end-to-end including preparation/packing and independent cases, address wide4096 regression and physical allocation accounting before claiming broader performance. General sparse matrix-matrix chains, adaptive arbitrary sparse inputs, multicore scheduling and geometry-guided fusion remain open.
+
+## Adaptive pruning preparation and wider batch SIMD — 2026-12-15
+
+Source commit c52240b909d2958ce865644c85ef8dca3536253d. Prior zero-pruning exact-head CI passed on 09cd7b4 (49463110010). No ABI or public interface change.
+
+### Implementation
+
+- Cache the exact conservative maximum admissible input magnitude for each nonempty stage: floor(floor(INT64_MAX / original_max_row_width) / original_max_coefficient). This is equivalent to the prior product bound, including the zero-input case and cases in which the bound is zero. Retain the original coefficient/row maxima, work accounting, evaluation order, and all-lane transactional publication.
+- Merge row validation and structural statistics discovery; adapt sparse offset validation to row density, certify monotone endpoints before indexing any column, and aggregate coefficient zero/unsigned magnitude validation. Empty rows still validated. No unchecked or weakened validation.
+- For projected mode remap original consumer columns directly during right-to-left pruning instead of a redundant compact remap followed by a pruning remap. For the last consuming stage only, if its producer stays noncompact and at least 7/8 of rows remain live (integer threshold nr-floor(nr/8)), retaining structural zero terms avoids a pruning pass without changing intermediate scratch width. All such terms evaluate exactly to zero. Increase the final live-row indexing threshold from one-quarter to one-half of stored rows, still subject to the original logical-payload savings test. Selection is heuristic, not a universal crossover proof.
+- Use direct marking and sorted coordinate enumeration when input dimension <=8 times the last-stage stored coefficient count; otherwise sort and deduplicate. Skip projection map allocation for empty input support. Endpoint layouts unchanged.
+- Dispatch 32-, 64-, and 128-lane batches to the existing AVX-512F+DQ template (four, eight, or sixteen 512-bit lane groups). Other counts keep existing dispatch/fallback. Runtime capability guard and GTC_DISABLE_BATCH_SIMD unchanged. No general SIMD claim for arbitrary lane counts or other processor architectures.
+- Dense plans share improved validation and cached stage bounds; full dense performance has not been remeasured. Logical budgets remain as previously documented; retained capacities, scratch and temporary preparation allocations not fully charged.
+
+### Matched projected A/B
+
+Same nine previous fixtures, plus two diagnostic configurations selected and tested after final candidate selection: new-wide-rect [3072,6144,1024,4096] at 0.008% and new-medium-deep six 320x320 matrices at 0.9%. No subsequent tuning on these two results; not an external independent benchmark. Batch counts 4,16,32,64,128. Seven alternating execution batches and seven alternating creation measurements per method/case; creation excludes free and coordinate export. 30 invocations per batch at widest dimension <=4096, otherwise 10. Inputs prepacked and caller outputs preallocated, identical projected layouts verified. Independent Python integer oracle verified at warmup and after each timed batch; conservative fixture bounds ensure intermediate int64 values fit. No new SciPy comparison; no packing, reconstruction, full Python wrapper or physical memory benchmark. Isolated GCC C++17 -O3 warnings-as-errors release libraries with common default-budget guard on Linux x86_64 AMD EPYC 9V74, single-thread environment variables. Baseline suffix 22c036dc674eca1b5f40e9b262216549b946da87; candidate e73e5e6b6240a1bc8188e3949860b044bed76ebd.
+
+| Case / density | Vectors | Old projected µs | New projected µs | Speedup |
+|---|---:|---:|---:|---:|
+| wide / 0.001% | 4 | 5.369 | 5.530 | 0.97x |
+| wide / 0.001% | 16 | 14.716 | 16.349 | 0.90x |
+| wide / 0.001% | 32 | 60.013 | 26.093 | 2.30x |
+| wide / 0.001% | 64 | 135.490 | 60.017 | 2.26x |
+| wide / 0.001% | 128 | 243.876 | 119.630 | 2.04x |
+| wide4096 / 0.02% | 4 | 39.412 | 31.796 | 1.24x |
+| wide4096 / 0.02% | 16 | 79.673 | 79.997 | 1.00x |
+| wide4096 / 0.02% | 32 | 489.937 | 135.308 | 3.62x |
+| wide4096 / 0.02% | 64 | 834.626 | 234.370 | 3.56x |
+| wide4096 / 0.02% | 128 | 1716.889 | 505.958 | 3.39x |
+| rectangular-wide / 0.0005% | 4 | 1.873 | 1.877 | 1.00x |
+| rectangular-wide / 0.0005% | 16 | 3.314 | 3.291 | 1.01x |
+| rectangular-wide / 0.0005% | 32 | 9.461 | 5.000 | 1.89x |
+| rectangular-wide / 0.0005% | 64 | 20.519 | 8.103 | 2.53x |
+| rectangular-wide / 0.0005% | 128 | 36.544 | 18.754 | 1.95x |
+| wide100k / 1e-05% | 4 | 5.333 | 5.301 | 1.01x |
+| wide100k / 1e-05% | 16 | 16.483 | 14.931 | 1.10x |
+| wide100k / 1e-05% | 32 | 59.730 | 36.681 | 1.63x |
+| wide100k / 1e-05% | 64 | 136.959 | 55.644 | 2.46x |
+| wide100k / 1e-05% | 128 | 230.775 | 107.302 | 2.15x |
+| small / 1% | 4 | 1.580 | 1.573 | 1.00x |
+| small / 1% | 16 | 2.279 | 2.291 | 0.99x |
+| small / 1% | 32 | 6.272 | 2.836 | 2.21x |
+| small / 1% | 64 | 11.494 | 4.016 | 2.86x |
+| small / 1% | 128 | 21.526 | 7.446 | 2.89x |
+| dense-row / 20% | 4 | 6.146 | 6.137 | 1.00x |
+| dense-row / 20% | 16 | 13.682 | 13.258 | 1.03x |
+| dense-row / 20% | 32 | 140.198 | 20.184 | 6.95x |
+| dense-row / 20% | 64 | 267.127 | 54.131 | 4.93x |
+| dense-row / 20% | 128 | 539.246 | 122.678 | 4.40x |
+| empty / 0% | 4 | 1.087 | 1.072 | 1.01x |
+| empty / 0% | 16 | 1.083 | 1.076 | 1.01x |
+| empty / 0% | 32 | 1.074 | 1.061 | 1.01x |
+| empty / 0% | 64 | 1.084 | 1.061 | 1.02x |
+| empty / 0% | 128 | 1.075 | 1.069 | 1.01x |
+| deep-wide / 0.002% | 4 | 10.601 | 10.269 | 1.03x |
+| deep-wide / 0.002% | 16 | 29.844 | 29.062 | 1.03x |
+| deep-wide / 0.002% | 32 | 141.594 | 56.855 | 2.49x |
+| deep-wide / 0.002% | 64 | 254.121 | 109.708 | 2.32x |
+| deep-wide / 0.002% | 128 | 509.113 | 213.713 | 2.38x |
+| deep-medium / 0.03% | 4 | 14.859 | 12.496 | 1.19x |
+| deep-medium / 0.03% | 16 | 36.832 | 34.167 | 1.08x |
+| deep-medium / 0.03% | 32 | 189.179 | 53.741 | 3.52x |
+| deep-medium / 0.03% | 64 | 346.188 | 94.465 | 3.66x |
+| deep-medium / 0.03% | 128 | 657.059 | 189.995 | 3.46x |
+| new-wide-rect / 0.008% | 4 | 5.041 | 4.966 | 1.01x |
+| new-wide-rect / 0.008% | 16 | 13.265 | 13.319 | 1.00x |
+| new-wide-rect / 0.008% | 32 | 54.526 | 22.889 | 2.38x |
+| new-wide-rect / 0.008% | 64 | 101.250 | 39.462 | 2.57x |
+| new-wide-rect / 0.008% | 128 | 208.439 | 83.765 | 2.49x |
+| new-medium-deep / 0.9% | 4 | 7.400 | 7.653 | 0.97x |
+| new-medium-deep / 0.9% | 16 | 15.294 | 15.093 | 1.01x |
+| new-medium-deep / 0.9% | 32 | 124.142 | 21.729 | 5.71x |
+| new-medium-deep / 0.9% | 64 | 236.339 | 53.324 | 4.43x |
+| new-medium-deep / 0.9% | 128 | 444.169 | 97.040 | 4.58x |
+
+48/55 execution medians improved, all 30 nonempty 32/64/128-lane comparisons improved. Maximum 6.95x on dense-row/32 (140.198 -> 20.184 µs); 4096/4 (39.412 -> 31.796 µs, 19.32% lower) and 4096/16 (79.673 -> 79.997 µs, 0.41% higher). This is evidence against the immediately preceding pruned kernel, not proof of recovery relative to the pre-prune revision. Small/16, wide/4 and /16, rectangular-wide/4, new-wide-rect/16 and new-medium-deep/4 have slower medians; some differences are negligible, others not. Shared-host noise, seven repetitions and hardware-specific speed gains preclude universal performance claims. Earlier variants were measured and superseded; raw data retained below. Do not combine gains across earlier benchmarks.
+
+| Case | Old preparation µs | New preparation µs | Speedup |
+|---|---:|---:|---:|
+| wide | 122.745 | 100.050 | 1.23x |
+| wide4096 | 359.681 | 228.493 | 1.57x |
+| rectangular-wide | 70.255 | 43.555 | 1.61x |
+| wide100k | 733.031 | 718.129 | 1.02x |
+| small | 4.537 | 3.906 | 1.16x |
+| dense-row | 89.535 | 21.071 | 4.25x |
+| empty | 10.916 | 2.664 | 4.10x |
+| deep-wide | 423.636 | 274.493 | 1.54x |
+| deep-medium | 157.266 | 106.701 | 1.47x |
+| new-wide-rect | 69.654 | 65.338 | 1.07x |
+| new-medium-deep | 58.357 | 29.325 | 1.99x |
+
+All eleven preparation medians lower. Dense-row 89.535 -> 21.071 µs (~4.25x). Empty preparation 10.916 -> 2.664 µs (~4.10x); empty case is not representative of nonempty arithmetic.
+
+Raw [final measurements](csr-chain-adaptive-prune-ab.csv): 924 records (770 execution batches, 154 creation samples), blob 1c110d6da292b8fe439a1b45a86a9bf56a19ce20. Earlier variants: [initial](csr-chain-adaptive-prune-initial.csv), [wider SIMD, quarter threshold](csr-chain-adaptive-prune-simd-experiment.csv), [half threshold diagnostic](csr-chain-adaptive-prune-threshold-experiment.csv).
+
+### Verification and reproduction
+
+Isolated SIMD and forced-portable release builds passed expanded 500-pattern projected validation (15,047 exact vector comparisons and 320 concurrent transactional calls per build, including new 32/64 counts), existing dense batch suite (12,575 exact comparisons and 320 concurrent calls per build), and dense single plan suite (2,000 exact comparisons and 320 concurrent calls per build). Targeted ASan/UBSan tests passed on both builds for malformed sparse offsets and columns, 32/64/128-lane arithmetic and byte boundaries, retained structural-zero coefficient overflow and unchanged output. Prior zero-pruning sanitizer smoke rerun on SIMD build. New Python integration methods committed; full local checkout unavailable, full exact-head CI required. Source and raw benchmark Git blob hashes verified. No local full-suite count, no new physical allocation result.
+
+```bash
+git show 09cd7b463a6985c8bbceb331bceb9a7838f3209d:native/src/gtc.cpp > /tmp/old.cpp
+git show c52240b909d2958ce865644c85ef8dca3536253d:native/src/gtc.cpp > /tmp/new.cpp
+python benchmarks/csr_kernel_harness.py /tmp/old.cpp /tmp/old.so
+python benchmarks/csr_kernel_harness.py /tmp/new.cpp /tmp/new.so
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python benchmarks/csr_chain_adaptive_prune_ab.py /tmp/old.so /tmp/new.so
+python benchmarks/csr_chain_adaptive_prune_validate.py /tmp/new.so
+```
+
+Next measure public Python API including preparation/packing, retained physical allocation, direct pre-prune A/B for wide4096, independent competitive cases, arbitrary-count SIMD and portable performance. General sparse matrix-matrix chains, multicore execution and geometry-guided fusion remain open.

@@ -45,3 +45,5 @@ Compact intermediate dependency remapping reduces requested scratch on hyperspar
 Opt-in fixed-coordinate projected chain endpoints omit unused input coordinates and structurally absent output rows on compact stages. Wide hypersparse prepared execution shows up to 55.71x versus dense endpoints, excluding packing/reconstruction and preparation. Dense API unchanged; see benchmark scope.
 
 Projected chains now propagate structural zeros through intermediate dependencies, preserving original arithmetic certification and endpoint layouts. Matched projected-to-projected A/B improves up to 1.78x on deeper diagnostics; preparation and wide-case regressions documented.
+
+Adaptive pruning preparation and 32/64/128-vector AVX-512 dispatch improve all 30 nonempty large-batch medians in a same-layout projected A/B (up to 6.95x); 11/11 preparation medians improve. Small batch losses and measurement scope documented.

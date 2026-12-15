@@ -43,3 +43,6 @@ For new releases, record commit SHA, CI run, changed contract and raw benchmark 
 
 | bedc8f6 | Projected endpoint exact-head CI passed (49462161319). |
 | 50a38c5 | Certified structural-zero propagation and intermediate slot compaction, bounded final live-row index; 378 timing records, 25,150 projected oracle comparisons across both builds, dense regression and targeted sanitizer checks. [Evidence](docs/SPARSE_BENCHMARK.md). |
+
+| 09cd7b4 | Structural pruning exact-head CI passed (49463110010). |
+| c52240b | Adaptive preparation and pruning, cached exact stage bounds, wider SIMD; 924 final timing records and 30/30 nonempty larger-batch improvements; both portable/SIMD differential suites passed. [Evidence](docs/SPARSE_BENCHMARK.md). |

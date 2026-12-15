@@ -150,7 +150,9 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [x] Fixed-coordinate projected chain endpoints, native coordinate query and typed Python interface; isolated projected/dense/SciPy A/B and portable/SIMD correctness.
 - [x] Projected endpoint exact-head CI passed (49462161319).
 - [x] Certified zero propagation and compact intermediate row pruning, original arithmetic/work bounds and endpoint maps preserved; isolated SIMD/portable tests and same-layout A/B.
-- [ ] Verify zero-pruning exact-head CI; investigate wide4096 regression, public Python packing/preparation and physical allocations, independent workloads and general sparse matrix chains.
+- [x] Zero-pruning exact-head CI passed (49463110010).
+- [x] Adaptive pruning preparation, cached exact stage bounds and runtime 32/64/128-lane SIMD; matched same-layout A/B and expanded portable/SIMD oracle tests. Wide4096/4 improved against immediate predecessor.
+- [ ] Verify adaptive-pruning exact-head CI; direct pre-prune wide4096 comparison, full public Python packing/preparation, physical allocations, independent workloads, arbitrary-count SIMD and general sparse matrix chains.
 - [ ] S05/S06 remaining: general rational/tensor binary paths, adaptive workspace choices, optimize COO materialization and prepared API, measure allocation costs; pre-freeze new larger/rational/hypersparse cases. See docs/SPARSE_BENCHMARK.md.
 - [ ] Profile native sparse path and reduce serialization, key allocation and conversion overhead; larger and rational frozen holdouts before tuning. Do not add unrelated primitives or bump ABI for compatible changes.
 - [ ] Complete C++ readability cleanup and split translation units incrementally; prime validation repeated-cost optimisation and independent regression checks.
