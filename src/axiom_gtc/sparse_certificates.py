@@ -165,7 +165,7 @@ def _wire_entries(entries, prime):
 
 
 def verify_sparse_json(payload):
-    """Version 1 sparse restriction only; ASCII bytes, exact JSON numbers.
+    """Version 1 sparse restriction or decomposition; exact ASCII JSON.
 
     Prime null denotes Q. Rational nonintegers use reduced [numerator,
     denominator] pairs with positive denominator > 1. No unknown fields,
@@ -177,11 +177,30 @@ def verify_sparse_json(payload):
     _depth(text)
     obj = json.loads(text,parse_int=_json_int,parse_float=_reject,
                      parse_constant=_reject,object_pairs_hook=_object)
-    keys = {'version','kind','prime','source_shape','source','target_shape','target','maps'}
-    if type(obj) is not dict or set(obj) != keys or type(obj['version']) is not int or obj['version'] != 1 or obj['kind'] != 'sparse_restriction':
+    common = {'version','kind','prime'}
+    if type(obj) is not dict or not common.issubset(obj) or type(obj['version']) is not int or obj['version'] != 1:
         raise ValueError('unsupported certificate schema')
     p = obj['prime']
     _field(p)
+    if obj['kind'] == 'sparse_decomposition':
+        if set(obj) != common | {'shape','target','terms'}:
+            raise ValueError('unsupported decomposition schema')
+        shape = _shape(obj['shape'])
+        terms, target = obj['terms'], obj['target']
+        if type(terms) is not list or len(terms) > MAX_STORED or type(target) is not list or len(target) > MAX_STORED:
+            raise ValueError('invalid wire term or target count')
+        count = len(target)
+        parsed = []
+        for term in terms:
+            if type(term) is not list or len(term) != len(shape) or any(type(v) is not list for v in term):
+                raise ValueError('invalid wire sparse term')
+            count += sum(map(len,term))
+            if count > MAX_STORED:
+                raise ValueError('aggregate wire entry budget exceeded')
+            parsed.append(tuple(_wire_entries(v,p) for v in term))
+        return verify_sparse_decomposition(shape,_wire_entries(target,p),parsed,prime=p)
+    if obj['kind'] != 'sparse_restriction' or set(obj) != common | {'source_shape','source','target_shape','target','maps'}:
+        raise ValueError('unsupported restriction schema')
     s,t = _shape(obj['source_shape']),_shape(obj['target_shape'])
     maps = obj['maps']
     if type(maps) is not list or len(maps) != len(s) or len(s) != len(t):
