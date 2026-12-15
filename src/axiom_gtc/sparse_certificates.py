@@ -332,10 +332,15 @@ def sparse_flattening_rank(shape, entries, cut, *, prime=None):
             or any(type(i) is not int or not 0 <= i < len(shape) for i in cut)
             or len(set(cut)) != len(cut)):
         raise ValueError('invalid bipartition')
-    left = tuple(sorted(cut))
+    return len(_sparse_pivot_profile(shape, _entries(shape, entries, prime),
+                                     tuple(sorted(cut)), prime))
+
+
+def _sparse_pivot_profile(shape, entries, left, prime, stop_at=None):
+    """Retain the original row and leading column of each independent row."""
     right = tuple(i for i in range(len(shape)) if i not in left)
     rows = {}
-    for ix, value in _entries(shape, entries, prime).items():
+    for ix, value in entries.items():
         row = tuple(ix[i] for i in left)
         col = tuple(ix[i] for i in right)
         rows.setdefault(row, {})[col] = value
@@ -343,6 +348,7 @@ def sparse_flattening_rank(shape, entries, cut, *, prime=None):
     live = len(entries)
     work = len(entries) * len(shape)
     basis = {}
+    profile = []
     for row_key in sorted(rows):
         row = rows.pop(row_key)
         while row:
@@ -353,6 +359,9 @@ def sparse_flattening_rank(shape, entries, cut, *, prime=None):
             pivot = basis.get(col)
             if pivot is None:
                 basis[col] = row
+                profile.append((row_key, col))
+                if len(profile) == stop_at:
+                    return profile
                 break
             work += len(pivot)
             if work > MAX_WORK:
@@ -379,4 +388,58 @@ def sparse_flattening_rank(shape, entries, cut, *, prime=None):
                 elif was_present:
                     del row[key]
                     live -= 1
-    return len(basis)
+    return profile
+
+
+def discover_matrix_subrank(shape, source, dimension, *, prime=None):
+    """Find a bounded, replayed linear restriction of a matrix to I_dimension.
+
+    The first independent original rows and their pivots select an invertible
+    minor. Applying its inverse on the left and projecting on the right
+    gives the witness. Can mix coordinates; not a higher-order tensor search.
+    If bounded elimination completes below dimension, report exact matrix
+    rank. Malformed input or exceeded proof budgets raise ValueError.
+    """
+    shape = _shape(shape)
+    _field(prime)
+    if (len(shape) != 2 or type(dimension) is not int
+            or not 1 <= dimension <= min(min(shape), 16)):
+        raise ValueError('unsupported matrix diagonal dimension')
+    entries = _entries(shape, source, prime)
+    profile = _sparse_pivot_profile(shape, entries, (0,), prime, stop_at=dimension)
+    if len(profile) < dimension:
+        return {'status': 'insufficient_rank', 'rank': len(profile)}
+
+    rows = tuple(row[0] for row, _ in profile)
+    cols = tuple(col[0] for _, col in profile)
+    augmented = [
+        [entries.get((i, j), 0) for j in cols]
+        + [int(k == r) for k in range(dimension)]
+        for r, i in enumerate(rows)
+    ]
+    for p in range(dimension):
+        # The selected original minor has nonsingular leading subminors by
+        # construction: its top-left k block gained a pivot at step k.
+        value = augmented[p][p]
+        if not value:
+            raise ArithmeticError('matrix witness minor has a zero pivot')
+        inv = _q(1 / value) if prime is None else pow(value, -1, prime)
+        augmented[p] = [_reduce(v * inv, prime) for v in augmented[p]]
+        for k, row in enumerate(augmented):
+            if k != p and row[p]:
+                factor = row[p]
+                augmented[k] = [
+                    _reduce(v - _reduce(factor * w, prime), prime)
+                    for v, w in zip(row, augmented[p])
+                ]
+
+    left = tuple(sorted(((out, src), v)
+                        for out, row in enumerate(augmented)
+                        for src, v in zip(rows, row[dimension:]) if v))
+    right = tuple(((out, src), 1) for out, src in enumerate(cols))
+    maps = (left, right)
+    target = tuple(((i, i), 1) for i in range(dimension))
+    if not verify_sparse_restriction(shape, source, (dimension,) * 2,
+                                     target, maps, prime=prime):
+        raise ArithmeticError('matrix subrank witness replay mismatch')
+    return {'status': 'found', 'dimension': dimension, 'maps': maps}

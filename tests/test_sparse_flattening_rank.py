@@ -5,7 +5,12 @@ from random import Random
 from unittest import TestCase
 
 from axiom_gtc.finite_certificates import flattening_rank
-from axiom_gtc.sparse_certificates import sparse_flattening_rank
+from axiom_gtc.sparse_certificates import (
+    discover_coordinate_subrank,
+    discover_matrix_subrank,
+    sparse_flattening_rank,
+    verify_sparse_restriction,
+)
 
 
 class SparseFlatteningRankTests(TestCase):
@@ -70,3 +75,76 @@ class SparseFlatteningRankTests(TestCase):
             sparse_flattening_rank((2, 2), [((0, 0), 1)] * 2, (0,))
         with self.assertRaisesRegex(ValueError, 'prime field'):
             sparse_flattening_rank((2, 2), [], (0,), prime=4)
+
+
+class MatrixSubrankTests(TestCase):
+    def assert_replays(self, shape, entries, dimension, result, prime=None):
+        self.assertEqual(result['status'], 'found')
+        self.assertTrue(
+            verify_sparse_restriction(shape, entries, (dimension, dimension),
+                                      [((i, i), 1) for i in range(dimension)],
+                                      result['maps'], prime=prime)
+        )
+
+    def test_non_coordinate_rational_witness(self):
+        shape = (2, 2)
+        entries = [((0, 0), 1), ((0, 1), 1), ((1, 0), 1), ((1, 1), 2)]
+        self.assertEqual(discover_coordinate_subrank(shape, entries, 2)['status'],
+                         'no_coordinate_witness')
+        result = discover_matrix_subrank(shape, entries, 2)
+        self.assert_replays(shape, entries, 2, result)
+        self.assertEqual(result, discover_matrix_subrank(shape, entries, 2))
+        self.assertEqual(len(result['maps'][0]), 4)
+
+    def test_exhaustive_2_by_3(self):
+        shape = (2, 3)
+        coords = list(product(range(2), range(3)))
+        for prime in (None, 2, 3):
+            for values in product(range(2), repeat=6):
+                entries = [(ix, v) for ix, v in zip(coords, values) if v]
+                rank = flattening_rank(shape, values, (0,), prime=prime)
+                for d in (1, 2):
+                    result = discover_matrix_subrank(shape, entries, d, prime=prime)
+                    if rank >= d:
+                        self.assert_replays(shape, entries, d, result, prime)
+                    else:
+                        self.assertEqual(result, {'status': 'insufficient_rank', 'rank': rank})
+
+    def test_seeded_4_by_5(self):
+        rng = Random(91751)
+        shape = (4, 5)
+        coords = list(product(range(4), range(5)))
+        for prime in (None, 2, 7):
+            for _ in range(50):
+                if prime is None:
+                    values = [Fraction(rng.randrange(-2, 3), rng.randrange(1, 4))
+                              for _ in coords]
+                else:
+                    values = [rng.randrange(prime) for _ in coords]
+                entries = [(ix, v) for ix, v in zip(coords, values) if v]
+                rank = flattening_rank(shape, values, (0,), prime=prime)
+                for d in range(1, 5):
+                    result = discover_matrix_subrank(shape, entries, d, prime=prime)
+                    if rank >= d:
+                        self.assert_replays(shape, entries, d, result, prime)
+                    else:
+                        self.assertEqual(result, {'status': 'insufficient_rank', 'rank': rank})
+
+    def test_huge_shape_with_nonmonotone_pivots(self):
+        shape = (10**9, 10**9)
+        entries = [((0, 10**9 - 1), 1), ((10**9 - 1, 0), 2),
+                   ((10**9 - 1, 10**9 - 1), 1)]
+        for prime in (None, 3):
+            self.assert_replays(shape, entries, 2,
+                                discover_matrix_subrank(shape, entries, 2, prime=prime), prime)
+
+    def test_invalid_dimension_field_and_certificate_storage(self):
+        for shape, dimension in [((2, 2, 2), 2), ((2, 2), 3), ((2, 2), True),
+                                 ((20, 20), 17)]:
+            with self.assertRaisesRegex(ValueError, 'diagonal dimension'):
+                discover_matrix_subrank(shape, [], dimension)
+        with self.assertRaisesRegex(ValueError, 'prime field'):
+            discover_matrix_subrank((2, 2), [], 1, prime=4)
+        entries = [((i, i), 1) for i in range(4096)]
+        with self.assertRaisesRegex(ValueError, 'aggregate input entry budget'):
+            discover_matrix_subrank((4096, 4096), entries, 1, prime=2)
