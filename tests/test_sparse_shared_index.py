@@ -1,7 +1,7 @@
 """Sparse shared-index products and two-error witness replay."""
 import json
 from fractions import Fraction
-from itertools import product
+from itertools import combinations, permutations, product
 from random import Random
 from unittest import TestCase
 
@@ -136,3 +136,55 @@ class SparseSharedIndexTests(TestCase):
                 verify_sparse_json(wire(**updates))
         with self.assertRaises(ValueError):
             verify_sparse_json(wire().replace(b'"version": 1', b'"version": 1, "version": 1'))
+
+    def test_exact_minor_oracle_with_nonzero_residuals(self):
+        # Two crossing binary factors give I_4. Discover observed rank
+        # through all minors, independently of sparse or dense elimination.
+        def rank_by_minors(matrix):
+            for size in range(4, 0, -1):
+                indices = tuple(combinations(range(4), size))
+                terms = tuple((perm, (-1) ** sum(
+                    perm[i] > perm[j]
+                    for i in range(size) for j in range(i+1, size)))
+                    for perm in permutations(range(size)))
+                for rows, cols in product(indices, repeat=2):
+                    if sum(sign * product_of(matrix[rows[i]][cols[perm[i]]]
+                                             for i in range(size))
+                           for perm, sign in terms):
+                        return size
+            return 0
+
+        def product_of(values):
+            value = 1
+            for factor in values:
+                value *= factor
+            return value
+
+        random = Random(20261215)
+        factors = (((0, 1), 2),) * 2
+        support = tuple(product(range(4), repeat=2))
+        for trial in range(80):
+            if trial % 4 == 0:
+                position = trial // 4 % 4
+                residual = {(position, position): Fraction(1)}
+                expected_rank = 3
+            else:
+                residual = {
+                    ix: Fraction(random.choice((-1, 1)), 2)
+                    for ix in random.sample(support, random.randrange(1, 5))
+                }
+                expected_rank = None
+            matrix = [[int(i == j) - residual.get((i, j), 0)
+                       for j in range(4)] for i in range(4)]
+            z = tuple(((i, j), matrix[i][j]) for i, j in support if matrix[i][j])
+            e = tuple(sorted(residual.items()))
+            observed = rank_by_minors(matrix)
+            if expected_rank is not None:
+                self.assertEqual(observed, expected_rank)
+            self.assertLessEqual(sum(value * value for value in residual.values()), 1)
+            for cut in ((0,), (1,)):
+                replay = sparse_two_error_cut_bound(2, factors, z, (), e, cut,
+                                                    b=1, q=3, epsilon=Fraction(1, 2))
+                self.assertEqual(replay['source_rank'], 4)
+                self.assertEqual(replay['observed_rank'], observed)
+                self.assertLessEqual(replay['rank_lower'], observed)
