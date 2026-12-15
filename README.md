@@ -29,4 +29,8 @@ Run `bash verify-local.sh` from the repository root. Remote CI must be verified 
 
 ## Current foundation — dev9
 
-- [Dev9 validation and bulk-input budget](docs/DEV9_VALIDATION.md): 92 local tests; native ABI v7 unchanged. Configurable `max_input_bytes` bounds bulk coefficient C strings; dev9 remote CI pending. This is not a total-memory limit.
+- [Dev9 validation and bulk-input budget](docs/DEV9_VALIDATION.md): 92 local tests; native ABI v7 unchanged. Configurable `max_input_bytes` bounds bulk coefficient C strings; dev9 exact-head remote CI passed. This is not a total-memory limit.
+
+## Current foundation — dev10
+
+- [Dev10 native input accounting](docs/DEV10_VALIDATION.md): 96 local tests, native ABI v8; rebuild the shared library. Input budget now covers scalar and bulk coefficient strings in C++, including direct ABI callers. Dev10 remote CI pending. Not a total-memory limit.
