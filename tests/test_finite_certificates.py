@@ -1,6 +1,7 @@
 import unittest
+from itertools import product
 from fractions import Fraction as F
-from axiom_gtc.finite_certificates import verify_restriction, flattening_rank, verify_two_error
+from axiom_gtc.finite_certificates import verify_restriction, flattening_rank, verify_two_error, verify_decomposition, all_cut_ranks, rank_bounds
 
 
 class FiniteCertificates(unittest.TestCase):
@@ -37,6 +38,50 @@ class FiniteCertificates(unittest.TestCase):
             verify_two_error((1,),(1,),(1,),(0,),(0,),b=0,q=1,epsilon=0.1)
         with self.assertRaises(ValueError):
             flattening_rank((1,1),(1<<256,),(0,))
+
+
+    def test_decomposition(self):
+        terms=(((1,0),(1,0),(1,0)),((0,1),(0,1),(0,1)))
+        ghz=(1,0,0,0,0,0,0,1)
+        self.assertTrue(verify_decomposition((2,2,2),ghz,terms))
+        self.assertFalse(verify_decomposition((2,2,2),ghz,terms[:1]))
+        self.assertTrue(verify_decomposition((2,2),(0,)*4,()))
+        self.assertTrue(verify_decomposition((1,1),(0,),(((1,),(1,)),)*2,prime=2))
+        with self.assertRaises(ValueError):
+            verify_decomposition((2,2),(0,)*4,(((1,0),),))
+        with self.assertRaises(ValueError):
+            verify_decomposition((2,2),(0,)*4,(((1,0),(1,0)),)*257)
+
+    def test_all_cuts_and_bounds(self):
+        ghz=(1,0,0,0,0,0,0,1)
+        w=(0,1,1,0,1,0,0,0)
+        self.assertEqual(all_cut_ranks((2,2,2),ghz),{(0,):2,(0,1):2,(0,2):2})
+        self.assertEqual(all_cut_ranks((2,2,2),ghz),all_cut_ranks((2,2,2),w))
+        self.assertEqual(rank_bounds((2,2,2),ghz),{'rank':(2,2),'subrank':(1,2)})
+        self.assertEqual(rank_bounds((2,2),(0,)*4),{'rank':(0,0),'subrank':(0,0)})
+        self.assertEqual(len(all_cut_ranks((1,)*6,(1,))),31)
+        with self.assertRaises(ValueError):
+            all_cut_ranks((2,2,2,2,2,8),(0,)*256)
+
+    def test_exhaustive_binary_matrix_rank_and_bounds(self):
+        for a,b,c,d in product(range(2),repeat=4):
+            vals=(a,b,c,d)
+            for p in (None,2,3):
+                det=a*d-b*c
+                expected=2 if (det if p is None else det%p) else int(any(vals))
+                self.assertEqual(flattening_rank((2,2),vals,(0,),prime=p),expected)
+                bounds=rank_bounds((2,2),vals,prime=p)
+                self.assertLessEqual(bounds['rank'][0],expected)
+                self.assertGreaterEqual(bounds['rank'][1],expected)
+
+    def test_restriction_rank_monotonicity(self):
+        # Exhaustive 2x2 binary matrices and row projections over F2.
+        for vals in product(range(2),repeat=4):
+            source_rank=flattening_rank((2,2),vals,(0,),prime=2)
+            for a,b in product(range(2),repeat=2):
+                out=((a*vals[0]+b*vals[2])%2,(a*vals[1]+b*vals[3])%2)
+                self.assertTrue(verify_restriction((2,2),vals,(1,2),out,((a,b),(1,0,0,1)),prime=2))
+                self.assertLessEqual(flattening_rank((1,2),out,(0,),prime=2),source_rank)
 
 
 if __name__ == '__main__':
