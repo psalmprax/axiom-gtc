@@ -208,5 +208,16 @@ int main() {
     CHECK(plan_count==99&&plan_rr[0]==99&&plan_rc[0]==99&&plan_rv[0]==99);
     gtc_csr_plan_free(plan_handle);
     gtc_csr_plan_free(nullptr);
+    // Right-associated chain-vector action, transactional overflow rejection.
+    const size_t chain_dims[]={1,1,1},chain_counts[]={1,1};
+    const uint32_t chain_rp[]={0,1},chain_ci[]={0};
+    const uint32_t* chain_rows[]={chain_rp,chain_rp};
+    const uint32_t* chain_cols[]={chain_ci,chain_ci};
+    int64_t chain_val[]={3};const int64_t* chain_values[]={chain_val,chain_val};
+    const int64_t chain_x[]={2};int64_t chain_out[]={99};
+    CHECK(gtc_csr_chain_apply_i64(2,chain_dims,chain_rows,chain_cols,chain_values,chain_counts,chain_x,1,1,chain_out,1)==1&&chain_out[0]==99);
+    CHECK(gtc_csr_chain_apply_i64(2,chain_dims,chain_rows,chain_cols,chain_values,chain_counts,chain_x,1,2,chain_out,1)==0&&chain_out[0]==18);
+    chain_out[0]=99;chain_val[0]=int64_t(1)<<31;
+    CHECK(gtc_csr_chain_apply_i64(2,chain_dims,chain_rows,chain_cols,chain_values,chain_counts,chain_x,1,2,chain_out,1)==1&&chain_out[0]==99);
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";
 }

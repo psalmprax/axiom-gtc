@@ -1205,3 +1205,64 @@ extern "C" int gtc_csr_plan_execute(const void* handle,
         *count=written;
     });
 }
+
+// Optional ABI 10 extension: apply a right-associated CSR matrix chain to
+// a dense vector without materializing intermediate CSR matrices.
+extern "C" int gtc_csr_chain_apply_i64(size_t length,const size_t* dims,
+    const uint32_t* const* rows,const uint32_t* const* cols,
+    const int64_t* const* values,const size_t* counts,
+    const int64_t* vector,size_t vector_length,uint64_t work,
+    int64_t* out,size_t out_length){
+    return guard([&]{
+        require(length>0&&length<=128&&work<=work_limit);
+        require(dims&&rows&&cols&&values&&counts&&vector&&out);
+        require(plan_aligned(dims,alignof(size_t))&&plan_aligned(counts,alignof(size_t))&&
+                plan_aligned(rows,alignof(const uint32_t*))&&plan_aligned(cols,alignof(const uint32_t*))&&
+                plan_aligned(values,alignof(const int64_t*))&&plan_aligned(vector,alignof(int64_t))&&
+                plan_aligned(out,alignof(int64_t)));
+        size_t width=0;
+        for(size_t i=0;i<=length;++i){require(dims[i]>0&&dims[i]<=entries);width=std::max(width,dims[i]);}
+        require(vector_length==dims[length]&&out_length==dims[0]);
+        plan_input_bytes(vector_length*sizeof(int64_t));
+        check_output(0,width*sizeof(int64_t));
+        constexpr uint64_t limit=std::numeric_limits<int64_t>::max();
+        auto magnitude=[](int64_t x){const auto u=static_cast<uint64_t>(x);return x<0?uint64_t(0)-u:u;};
+        // Preflight all original inputs and the cumulative structural work.
+        uint64_t remaining=work;
+        std::vector<uint64_t> maxima(length,0),row_width(length,0);
+        for(size_t i=0;i<length;++i){
+            const size_t nnz=counts[i];
+            require(nnz<=entries&&nnz<=remaining);remaining-=nnz;
+            require((!nnz||values[i])&&plan_aligned(values[i],alignof(int64_t)));
+            plan_input_bytes((dims[i]+1)*sizeof(uint32_t)+nnz*(sizeof(uint32_t)+sizeof(int64_t)));
+            plan_pattern(dims[i],dims[i+1],rows[i],cols[i],nnz);
+            bool zero=false;
+            for(size_t j=0;j<nnz;++j){zero|=values[i][j]==0;maxima[i]=std::max(maxima[i],magnitude(values[i][j]));}
+            require(!zero&&maxima[i]<=limit);
+            for(size_t j=0;j<dims[i];++j)row_width[i]=std::max<uint64_t>(row_width[i],rows[i][j+1]-rows[i][j]);
+        }
+        uint64_t current_max=0;
+        for(size_t j=0;j<vector_length;++j)current_max=std::max(current_max,magnitude(vector[j]));
+        require(current_max<=limit);
+        // Two bounded dense work vectors, no intermediate coordinate arrays.
+        std::vector<int64_t> a(width),b(width);
+        std::copy(vector,vector+vector_length,a.begin());
+        for(size_t i=length;i-->0;){
+            const auto ma=maxima[i],mb=current_max,rw=row_width[i];
+            require(!ma||!mb||(!rw||(ma<=limit/mb&&ma*mb<=limit/rw)));
+            current_max=0;
+            if(!ma||!mb){std::fill_n(b.begin(),dims[i],int64_t(0));}
+            else{
+                const auto* rp=rows[i];const auto* ci=cols[i];const auto* v=values[i];
+                for(size_t row=0;row<dims[i];++row){
+                    int64_t sum=0;
+                    for(size_t j=rp[row];j<rp[row+1];++j)sum+=v[j]*a[ci[j]];
+                    b[row]=sum;current_max=std::max(current_max,magnitude(sum));
+                }
+            }
+            a.swap(b);
+        }
+        // Publication only after every stage has succeeded.
+        std::copy_n(a.begin(),out_length,out);
+    });
+}

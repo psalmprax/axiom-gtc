@@ -141,6 +141,20 @@ int gtc_csr_plan_execute(const void *handle,
     uint64_t work, size_t cap, uint32_t *cr, uint32_t *cc, int64_t *cv,
     size_t capacity, size_t *count);
 void gtc_csr_plan_free(void *handle);
+/* Optional ABI 10: right-associated CSR matrix chain applied to a dense
+   int64 vector. length 1..128; dims has length+1 entries, and rows/cols/
+   values/counts each have length entries. Canonical nonzero CSR operands;
+   dense vector may contain zeros. Work counts aggregate stored coefficients,
+   input bytes count all CSR arrays and vector, output bytes bound one vector
+   of the widest dimension. Each stage independently certifies signed-int64
+   partial sums. Output is dense, length dims[0]; unchanged on failure.
+   All arrays and pointer lengths are trusted; aligned, readable/writable
+   as applicable and not modified during execution; output nonoverlapping. */
+int gtc_csr_chain_apply_i64(size_t length,const size_t *dims,
+    const uint32_t *const *rows,const uint32_t *const *cols,
+    const int64_t *const *values,const size_t *counts,
+    const int64_t *vector,size_t vector_length,uint64_t work,
+    int64_t *out,size_t out_length);
 void gtc_free(char *p);
 #ifdef __cplusplus
 }
