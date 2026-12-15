@@ -1,5 +1,7 @@
 """Owned, reusable CSR buffers for certified exact signed-int64 matrices."""
 from array import array
+from itertools import islice, repeat
+from operator import lt
 from .sparse import SparseTensor
 
 I64_MAX = (1 << 63) - 1
@@ -29,7 +31,9 @@ class CSRMatrixI64:
             rows[i+1] += 1
             cols.append(j)
             values.append(v)
-            largest = max(largest, abs(v))
+            magnitude = abs(v)
+            if magnitude > largest:
+                largest = magnitude
         for i in range(m):
             rows[i+1] += rows[i]
         return cls._from_buffers((m,n), rows, cols, values, largest)
@@ -38,7 +42,9 @@ class CSRMatrixI64:
     def _from_buffers(cls, shape, rows, cols, values, largest=None):
         obj = object.__new__(cls)
         obj._shape, obj._rows, obj._cols, obj._values = shape, rows, cols, values
-        obj._max_abs = max(map(abs, values), default=0) if largest is None else largest
+        # A native result already has certified values. Avoid scanning every
+        # output coefficient just to cache a bound that may never be used.
+        obj._max_abs = largest
         return obj
 
     @property
@@ -68,11 +74,24 @@ class CSRMatrixI64:
         for i in range(m):
             start,end=rows[i],rows[i+1]
             if not start<=end<=len(values): raise RuntimeError('invalid native CSR offsets')
-            previous=-1
-            for j,v in zip(cols[start:end],values[start:end]):
-                if not previous<j<n or not v: raise RuntimeError('invalid native CSR entry')
-                entries.append(((i,j),v))
-                previous=j
+            if start==end:
+                continue
+            if end-start<=8:
+                previous=-1
+                for j,v in zip(cols[start:end],values[start:end]):
+                    if not previous<j<n or not v:
+                        raise RuntimeError('invalid native CSR entry')
+                    entries.append(((i,j),v))
+                    previous=j
+                continue
+            indices=cols[start:end].tolist()
+            coefficients=values[start:end].tolist()
+            # C-level iteration for order checking and materialization;
+            # still reject duplicates, disorder, range errors and zeros.
+            if (indices[0]<0 or indices[-1]>=n or 0 in coefficients
+                    or not all(map(lt,indices,islice(indices,1,None)))):
+                raise RuntimeError('invalid native CSR entry')
+            entries.extend(zip(zip(repeat(i),indices),coefficients))
         obj=object.__new__(SparseTensor)
         object.__setattr__(obj,'shape',self.shape)
         object.__setattr__(obj,'entries',tuple(entries))

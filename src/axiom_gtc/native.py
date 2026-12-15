@@ -386,7 +386,8 @@ class NativeEngine:
             if (not all(type(d) is int and 1<=d<=MAX_ENTRIES for d in x.shape)
                     or len(x._rows)!=x.shape[0]+1 or len(x._cols)!=x.nnz or x.nnz>MAX_ENTRIES):
                 raise ValueError('invalid CSR buffer lengths')
-        if k*a._max_abs*b._max_abs>I64_MAX:
+        if (a._max_abs is not None and b._max_abs is not None
+                and k*a._max_abs*b._max_abs>I64_MAX):
             raise ValueError('integer accumulation bound not certified')
         if a.nbytes+b.nbytes>self._max_input_bytes:
             raise NativeInputLimit('native binary CSR input byte budget exceeded')
@@ -418,11 +419,17 @@ class NativeEngine:
         # Preserve text-budget semantics for callers with custom byte caps.
         # Default caps dominate all possible bounded int64 text/CSR payloads.
         if (self._csr is not None and len(a.shape)==len(b.shape)==2 and aa==(1,) and ba==(0,)
-                and self._max_input_bytes==MAX_INPUT_BYTES and self._max_output_bytes==MAX_OUTPUT_BYTES
-                and all(type(v) is int and -I64_MAX<=v<=I64_MAX for t in (a,b) for _,v in t.entries)):
-            ca,cb=CSRMatrixI64.from_sparse(a),CSRMatrixI64.from_sparse(b)
-            if a.shape[1]*ca._max_abs*cb._max_abs<=I64_MAX:
-                return self.csr_matmul_i64(ca,cb,max_multiplications=work,max_output_entries=cap).to_sparse()
+                and self._max_input_bytes==MAX_INPUT_BYTES and self._max_output_bytes==MAX_OUTPUT_BYTES):
+            # The conversion validates coefficients and computes bounds in
+            # one pass. Only conversion rejection can select the GMP path;
+            # never retry a failed native computation silently.
+            try:
+                ca,cb=CSRMatrixI64.from_sparse(a),CSRMatrixI64.from_sparse(b)
+            except ValueError:
+                pass
+            else:
+                if a.shape[1]*ca._max_abs*cb._max_abs<=I64_MAX:
+                    return self.csr_matmul_i64(ca,cb,max_multiplications=work,max_output_entries=cap).to_sparse()
         def dims(seq): return (C.c_size_t*len(seq))(*seq)
         encoder = self._inputs()
         def args(t):

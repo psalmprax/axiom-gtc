@@ -9,6 +9,7 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include <type_traits>
 namespace {
 constexpr size_t entries=100000, rank_limit=16, bits=4096, token_limit=2500;
 constexpr uint64_t work_limit=10000000;
@@ -947,32 +948,68 @@ extern "C" int gtc_csr_matmul_i64(size_t m,size_t k,size_t n,
         require(!ma||!mb||(ma<=limit/mb&&ma*mb<=limit/k));
         const size_t row_bytes=(m+1)*sizeof(uint32_t),entry_bytes=sizeof(uint32_t)+sizeof(int64_t);
         check_output(0,row_bytes);
+        // A structural work preflight also gives an upper bound on the
+        // number of live nonzeros. When that bound fits the entry budget,
+        // the accumulator need not maintain a live counter per product.
+        std::vector<uint32_t> row_work(m,0);
+        uint64_t total=0;
+        for(size_t i=0;i<m;++i){
+            uint64_t products=0;
+            for(size_t x=ar[i];x<ar[i+1];++x)
+                products+=br[ac[x]+1]-br[ac[x]];
+            require(products<=work-total);
+            total+=products;row_work[i]=static_cast<uint32_t>(products);
+        }
+        const bool track_live=total>cap && m>cap/n;
         std::vector<uint32_t> row(m+1,0),col,touched;
         std::vector<int64_t> val,sums(n,0);
         std::vector<unsigned char> seen(n,0);
+        const size_t initial=std::min({capacity,static_cast<size_t>(total),an+bn});
+        col.reserve(initial);val.reserve(initial);
+        touched.reserve(std::min<size_t>(n,256));
         size_t live=0;
-        for(size_t i=0;i<m;++i){
+        const size_t publish_limit=std::min(capacity,(output_limit-row_bytes)/entry_bytes);
+        auto emit=[&](uint32_t j){
+            if(sums[j]){
+                if(col.size()>=publish_limit)throw OutputBudgetExceeded{};
+                col.push_back(j);val.push_back(sums[j]);
+            }
+            sums[j]=0;seen[j]=0;
+        };
+        // Specialize outside the inner product loop. Dense-row mode avoids
+        // touched-index bookkeeping; scan cost is bounded by four times the
+        // structural product count. Sparse-row mode sorts touched columns.
+        auto accumulate=[&](auto track,auto dense,size_t i){
             for(size_t x=ar[i];x<ar[i+1];++x){
-                for(size_t y=br[ac[x]];y<br[ac[x]+1];++y){
-                    require(work>0);--work;
+                const size_t first=br[ac[x]],last=br[ac[x]+1];
+                const int64_t coefficient=av[x];
+                for(size_t y=first;y<last;++y){
                     const auto j=bc[y];
-                    if(!seen[j]){seen[j]=1;touched.push_back(j);}
-                    const int64_t old=sums[j],next=old+av[x]*bv[y];
-                    if(!old&&next){require(live<cap);++live;}
-                    else if(old&&!next)--live;
+                    if constexpr(!decltype(dense)::value){
+                        if(!seen[j]){seen[j]=1;touched.push_back(j);}
+                    }
+                    const int64_t old=sums[j],next=old+coefficient*bv[y];
+                    if constexpr(decltype(track)::value){
+                        if(!old&&next){require(live<cap);++live;}
+                        else if(old&&!next)--live;
+                    }
                     sums[j]=next;
                 }
             }
-            std::sort(touched.begin(),touched.end());
-            for(auto j:touched){
-                if(sums[j]){
-                    if(col.size()>=capacity)throw OutputBudgetExceeded{};
-                    check_output(row_bytes,(col.size()+1)*entry_bytes);
-                    col.push_back(j);val.push_back(sums[j]);
-                }
-                sums[j]=0;seen[j]=0;
+        };
+        for(size_t i=0;i<m;++i){
+            if(row_work[i]>=(n+3)/4){
+                if(track_live)accumulate(std::true_type{},std::true_type{},i);
+                else accumulate(std::false_type{},std::true_type{},i);
+                for(uint32_t j=0;j<n;++j)if(sums[j])emit(j);
+            }else if(row_work[i]){
+                if(track_live)accumulate(std::true_type{},std::false_type{},i);
+                else accumulate(std::false_type{},std::false_type{},i);
+                std::sort(touched.begin(),touched.end());
+                for(auto j:touched)emit(j);
+                touched.clear();
             }
-            touched.clear();row[i+1]=static_cast<uint32_t>(col.size());
+            row[i+1]=static_cast<uint32_t>(col.size());
         }
         std::copy(row.begin(),row.end(),cr);
         if(!col.empty()){std::copy(col.begin(),col.end(),cc);std::copy(val.begin(),val.end(),cv);}

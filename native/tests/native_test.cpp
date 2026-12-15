@@ -151,5 +151,16 @@ int main() {
     CHECK(csr_count==99 && csr_or[0]==99 && csr_oc[0]==99 && csr_ov[0]==99);
     CHECK(gtc_csr_matmul_i64(1,1,1,csr_r,csr_c,csr_v,1,csr_r,csr_c,csr_v,1,1,1,csr_or,csr_oc,csr_ov,1,&csr_count)==0);
     CHECK(csr_count==1 && csr_or[0]==0 && csr_or[1]==1 && csr_oc[0]==0 && csr_ov[0]==9);
+    // Both row strategies must retain transient caps and no publication.
+    const uint32_t ra[]={0,2},ca[]={0,1},rb[]={0,2,3};
+    const int64_t va[]={2,-2},vb[]={3,5,3};
+    for(size_t width:{size_t(12),size_t(100000)}){
+        uint32_t cb[]={0,static_cast<uint32_t>(width-1),0};
+        uint32_t rr[]={99,99},rc[]={99,99};int64_t rv[]={99,99};size_t cnt=99;
+        CHECK(gtc_csr_matmul_i64(1,2,width,ra,ca,va,2,rb,cb,vb,3,3,1,rr,rc,rv,1,&cnt)==1);
+        CHECK(cnt==99 && rr[0]==99 && rc[0]==99 && rv[0]==99);
+        CHECK(gtc_csr_matmul_i64(1,2,width,ra,ca,va,2,rb,cb,vb,3,3,2,rr,rc,rv,2,&cnt)==0);
+        CHECK(cnt==1 && rr[0]==0 && rr[1]==1 && rc[0]==width-1 && rv[0]==10);
+    }
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";
 }

@@ -84,3 +84,48 @@ class CSRIntegerTests(unittest.TestCase):
         self.assertEqual(self.e.contract_sparse(a,a,[1],[0]).entries,(((0,0),4),))
         with self.assertRaises(NotImplementedError):
             self.e.csr_matmul_i64(CSRMatrixI64.from_sparse(a),CSRMatrixI64.from_sparse(a))
+
+    def test_adaptive_row_emission_and_reused_result_bounds(self):
+        # Dense touched row exercises scanning; wide hypersparse exercises sort.
+        for n in (12, 100000):
+            a = self.csr((1,2), [((0,0),2),((0,1),-2)])
+            b = self.csr((2,n), [((0,0),3),((0,n-1),5),((1,0),3)])
+            c = self.e.csr_matmul_i64(a,b)
+            self.assertEqual(c.to_sparse().entries, (((0,n-1),10),))
+            d = self.csr((n,1), [((n-1,0),7)])
+            self.assertEqual(self.e.csr_matmul_i64(c,d).values.tolist(), [70])
+            # Two live entries occur before the first one cancels. The
+            # global transient cap must apply in either row strategy.
+            with self.assertRaises(ValueError):
+                self.e.csr_matmul_i64(a,b,max_output_entries=1)
+            self.assertEqual(self.e.csr_matmul_i64(a,b,max_output_entries=2)
+                             .to_sparse(), c.to_sparse())
+        big = self.csr((1,1), [((0,0),2**31)])
+        product = self.e.csr_matmul_i64(big,big)
+        self.assertIsNone(product._max_abs)
+        with self.assertRaises(ValueError):
+            self.e.csr_matmul_i64(product,big)
+        # Rejection cannot change reusable operands.
+        self.assertEqual(product.values.tolist(), [2**62])
+
+    def test_bulk_materialization_rejects_malformed_rows(self):
+        from array import array
+        for offsets, columns, values in (([0,2],[1,1],[2,3]),
+                                         ([0,2],[1,0],[2,3]),
+                                         ([0,1],[2],[3]),
+                                         ([0,1],[1],[0])):
+            bad = CSRMatrixI64._from_buffers((1,2), array('I',offsets),
+                                            array('I',columns), array('q',values))
+            with self.assertRaises(RuntimeError):
+                bad.to_sparse()
+        for cols, vals in ((list(range(8))+[7], [1]*9),
+                           (list(range(7))+[8,7], [1]*9),
+                           (list(range(8))+[10], [1]*9),
+                           (list(range(9)), [1]*8+[0])):
+            bad = CSRMatrixI64._from_buffers((1,10), array('I',[0,9]),
+                                            array('I',cols), array('q',vals))
+            with self.assertRaises(RuntimeError):
+                bad.to_sparse()
+        good = self.csr((1,16), [((0,j),j+1) for j in range(16)])
+        self.assertEqual(good.to_sparse().entries,
+                         tuple(((0,j),j+1) for j in range(16)))
