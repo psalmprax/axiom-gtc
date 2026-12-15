@@ -134,7 +134,9 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [x] Certified direct output and empty-offset validation; isolated native A/B, 500 differential cases and sanitizer smoke. Scratch cache experiment rejected for performance regressions.
 - [x] Direct-output exact-head CI passed (49453245439).
 - [x] Reusable bounded symbolic CSR schedule and typed context-manager API; 500 patterns / 1500 changed-value oracle comparisons, 216 timing records, up to 2.78x repeated native execution gain.
-- [ ] Verify full exact-head integration CI for reusable plan; measure full Python API and plan memory/break-even, then native sparse chains and independent competitive benchmarks.
+- [x] Reusable plan exact-head integration CI passed (49454212562).
+- [x] Accelerate symbolic preparation using adaptive bitsets, bounded reservations and zero-work bypass; aggregate safe numeric validation; 288 timing records and 1500 changed-value oracle comparisons.
+- [ ] Verify exact-head CI for optimized preparation; measure full Python API and plan memory/break-even, then native sparse chains and independent competitive benchmarks.
 - [ ] S05/S06 remaining: general rational/tensor binary paths, adaptive workspace choices, optimize COO materialization and prepared API, measure allocation costs; pre-freeze new larger/rational/hypersparse cases. See docs/SPARSE_BENCHMARK.md.
 - [ ] Profile native sparse path and reduce serialization, key allocation and conversion overhead; larger and rational frozen holdouts before tuning. Do not add unrelated primitives or bump ABI for compatible changes.
 - [ ] Complete C++ readability cleanup and split translation units incrementally; prime validation repeated-cost optimisation and independent regression checks.

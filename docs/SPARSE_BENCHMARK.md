@@ -246,3 +246,41 @@ python benchmarks/csr_plan_validate.py build/native/libaxiom_gtc_native.so
 ```
 
 Next compare full Python APIs, measure retained schedule/scratch allocations and break-even across independent sparsity patterns, then investigate native sparse matrix-chain execution and safe fusion. Do not automatically cache all plans or claim improvement for arbitrary precision, changing sparsity patterns, or single execution.
+
+## Faster symbolic preparation and numeric validation — 2026-12-15
+
+Source commit 6669e9ef66bed5a5eaf3bd6549dc8ac77ed21cd6. ABI 10 unchanged. Prior symbolic-plan exact-head CI passed on 36081a7 (49454212562).
+
+Symbolic preparation now preflights matching-product counts per row, uses their sum to reserve bounded output/term vectors, and skips workspace creation entirely for zero matching products. For rows with at least ceil(n/64) products, use bitset enumeration of the sorted symbolic support instead of sorting touched columns. Sparse wide rows still sort. Canonical term order, fixed-pattern schedule, work/capacity semantics and public API unchanged. Structural reservation can allocate more upfront; no allocator-memory reduction claim. Numeric validation aggregates zero detection and the maximum unsigned magnitude, then rejects invalid coefficients in one check. Unsigned subtraction represents the magnitude of INT64_MIN without undefined signed negation; that magnitude is rejected before computation. Every value is still checked, even if it has no matching product. No arithmetic bound is weakened.
+
+### Matched native-plan A/B
+
+Same eight deterministic fixtures and direct ctypes interface as prior plan study, now old vs optimized planned execution and preparation. Extracted old plan suffix blob 7bf86ccfecf5a31b5f9598d590a3bb8693f4d65a and new suffix e4e36a4fc272473e780bb193af4acb01292bfe9e; common unplanned kernel and default-budget guard unchanged. GCC 14.2.0, -O3 C++17 with warnings as errors, Linux x86_64 AMD EPYC 9V74, five visible CPUs, Python 3.13.5. Separate local shared libraries. Nine preparation timings per variant (free excluded) followed by nine alternating execution batches per variant, 100 calls per batch below 512 and 20 otherwise, preallocated caller outputs. Verify exact Python integer oracle after each warmup and timed execution batch. Medians in microseconds, not full Python API or SciPy timings.
+
+| Matrix / density | Old prepare µs | New prepare µs | Prepare gain | Old execute µs | New execute µs | Execution gain |
+|---|---:|---:|---:|---:|---:|---:|
+| 64 / 1% | 3.676 | 3.536 | 1.04x | 1.897 | 1.833 | 1.04x |
+| 64 / 10% | 27.972 | 15.773 | 1.77x | 6.626 | 6.044 | 1.10x |
+| 128 / 3% | 20.250 | 15.864 | 1.28x | 6.569 | 5.628 | 1.17x |
+| 256 / 1% | 19.089 | 19.038 | 1.00x | 7.264 | 5.938 | 1.22x |
+| 256 / 5% | 958.043 | 230.515 | 4.16x | 73.552 | 65.276 | 1.13x |
+| 512 / 1% | 273.589 | 95.543 | 2.86x | 37.285 | 30.829 | 1.21x |
+| 1024 / 0.5% | 623.633 | 344.004 | 1.81x | 68.823 | 61.049 | 1.13x |
+| 2048 / 0% | 14.982 | 12.749 | 1.18x | 2.809 | 2.838 | 0.99x |
+
+All eight preparation medians lower, seven execution medians lower; empty execution 2.809 -> 2.838 µs (~1% slower, plausibly noise). 256/5% preparation 958.043 -> 230.515 µs (4.16x, 75.94% reduction), execution 73.552 -> 65.276 µs (1.13x, 11.25% reduction). 512/1% preparation 273.589 -> 95.543 µs (2.86x), execution 37.285 -> 30.829 µs (1.21x). No general superiority or statistically rigorous speed claim. Separate matched run from previous plan/unplanned timings; do not combine ratios. Raw [288 timing records](csr-plan-preparation-ab.csv): 144 oracle-verified execution batches and 144 creation measurements; SHA 7c253ae75038b8e609a517a416e2f99dc63a08f1. No per-kernel memory or new external baseline measured. Group-by-output arithmetic, packed index/int32 variant and caller-output scratch variants were explored but not retained because execution results were not consistently better. This candidate keeps the existing term schedule.
+
+### Verification and reproduction
+
+Isolated differential harness: 500 seeded rectangular patterns, three changed coefficient sets each (1500 exact oracle comparisons), rejection/sentinel checks and 320 concurrent executions passed. Isolated ASan/UBSan smoke passed, including explicit INT64_MIN rejection and unchanged output checks. Full repository checkout unavailable locally; integration CI required. Source suffix and CSV Git hashes matched local tested files. The added full-project smoke assertion is a CI candidate. No ABI bump or new public API.
+
+Reproduce with full builds or isolated suffix harness on both revisions:
+```bash
+git show 36081a7dc5fc1b645b493bc9fb331becbe976ed9:native/src/gtc.cpp > /tmp/old-plan.cpp
+git show 6669e9ef66bed5a5eaf3bd6549dc8ac77ed21cd6:native/src/gtc.cpp > /tmp/new-plan.cpp
+python benchmarks/csr_kernel_harness.py /tmp/old-plan.cpp /tmp/old-plan.so
+python benchmarks/csr_kernel_harness.py /tmp/new-plan.cpp /tmp/new-plan.so
+python benchmarks/csr_plan_preparation_ab.py /tmp/old-plan.so /tmp/new-plan.so
+```
+
+Future work: full Python API and matched external benchmark; retained schedule allocation measurement; native sparse chains and fusion with explicit semantics. This change is scoped to symbolic CSR preparation and validation, not compiler lowering or native chain execution.
