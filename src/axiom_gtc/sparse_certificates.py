@@ -499,6 +499,9 @@ def discover_order3_subrank2(shape, source, *, prime=None, candidate_budget=256,
     For each block, solve its determinant pencil over Q or enumerate
     projective directions over a prime field p <= 31. Two rank-one combinations
     whose left and right factors are each independent yield a witness.
+    Empty slices and blocks missing a row or column are pruned on support:
+    they cannot become the diagonal by invertible local maps. Candidate
+    budget counts nonempty slice pairs within visited row/column pairs.
     Exhausting the restricted family never gives a tensor subrank upper
     bound. Budget exhaustion returns no map; proof budget errors fail shut.
     """
@@ -513,19 +516,26 @@ def discover_order3_subrank2(shape, source, *, prime=None, candidate_budget=256,
     if type(work_budget) is not int or not 0 <= work_budget <= MAX_WORK:
         raise ValueError('invalid work budget')
     entries = _entries(shape, source, prime)
-    examined = work = 0
+    examined = work = row_column_pairs = empty_slice_pairs = support_rejected = 0
 
     def result(status, **extra):
-        return {'status': status, 'examined': examined, 'work': work, **extra}
+        return {'status': status, 'examined': examined, 'work': work,
+                'row_column_pairs': row_column_pairs,
+                'empty_slice_pairs': empty_slice_pairs,
+                'support_rejected': support_rejected, **extra}
 
-    # Charge support scans and an upper bound on structural sort work.
-    prep = 3 * len(entries) * (1 + len(entries).bit_length())
+    # Charge support scans, cell indexing and structural sort work.
+    prep = len(entries) * (4 + 3 * len(entries).bit_length())
     if prep > work_budget:
         return result('exhausted')
     work += prep
     axes = tuple(sorted({ix[leg] for ix in entries}) for leg in range(3))
     if any(len(axis) < 2 for axis in axes):
         return result('no_block_witness')
+    slices_by_cell = {}
+    for i, j, k in entries:
+        slices_by_cell.setdefault((i, j), []).append(k)
+    total_slice_pairs = len(axes[2]) * (len(axes[2]) - 1) // 2
     directions = (tuple((1, t) for t in range(prime)) + ((0, 1),)
                   if prime is not None else ())
     # At most eight stored inputs inside a selected block, each mapping to
@@ -534,8 +544,22 @@ def discover_order3_subrank2(shape, source, *, prime=None, candidate_budget=256,
 
     for rows in combinations(axes[0], 2):
         for cols in combinations(axes[1], 2):
-            for slices in combinations(axes[2], 2):
-                block_work = 16 if prime is not None else 80
+            if work + 8 > work_budget:
+                return result('exhausted')
+            work += 8
+            row_column_pairs += 1
+            groups = tuple(slices_by_cell.get((i, j), ()) for i in rows for j in cols)
+            length = sum(map(len, groups))
+            # Charge before building and sorting the support union.
+            gather = length * (1 + length.bit_length())
+            if work + gather > work_budget:
+                return result('exhausted')
+            work += gather
+            eligible = sorted({k for group in groups for k in group})
+            empty_slice_pairs += total_slice_pairs - len(eligible) * (len(eligible) - 1) // 2
+
+            for slices in combinations(eligible, 2):
+                block_work = 24
                 if examined >= candidate_budget or work + block_work > work_budget:
                     return result('exhausted')
                 examined += 1
@@ -544,9 +568,19 @@ def discover_order3_subrank2(shape, source, *, prime=None, candidate_budget=256,
                     tuple(entries.get((i, j, k), 0) for i in rows for j in cols)
                     for k in slices
                 )
+                occupied = tuple(x or y for x, y in zip(first, second))
+                if not ((occupied[0] or occupied[1]) and (occupied[2] or occupied[3])
+                        and (occupied[0] or occupied[2]) and (occupied[1] or occupied[3])):
+                    support_rejected += 1
+                    continue
                 rank_ones = []
-                candidates = (directions if prime is not None else
-                              _rational_rank_one_directions(first, second))
+                if prime is None:
+                    if work + 64 > work_budget:
+                        return result('exhausted')
+                    work += 64
+                    candidates = _rational_rank_one_directions(first, second)
+                else:
+                    candidates = directions
                 for a, b in candidates:
                     if work + 32 > work_budget:
                         return result('exhausted')

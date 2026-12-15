@@ -65,7 +65,7 @@ class OrderThreeSubrankTests(TestCase):
             + [((1, 1, hi), 1), ((0, hi, 1), 1)]))
         result = discover_order3_subrank2(shape, entries, prime=5)
         self.assert_replay(shape, entries, result, 5)
-        self.assertGreater(result['examined'], 1)
+        self.assertGreater(result['empty_slice_pairs'], 0)
 
     def test_w_obstruction_is_only_no_block_witness(self):
         w = (((0, 0, 1), 1), ((0, 1, 0), 1), ((1, 0, 0), 1))
@@ -166,3 +166,41 @@ class RationalOrderThreeSubrankTests(TestCase):
         entries = (((0, 0, 0), big), ((0, 1, 1), 1), ((1, 1, 0), big))
         with self.assertRaisesRegex(ValueError, 'coefficient bound'):
             discover_order3_subrank2((2, 2, 2), entries)
+
+
+class OrderThreeSparsePrefilterTests(TestCase):
+    def test_many_irrelevant_slices_do_not_consume_candidate_budget(self):
+        hi = 10**9 - 1
+        shape = (10**9,) * 3
+        entries = (((0, 0, 64), 1), ((1, 1, 65), 1)) + tuple(
+            ((hi, hi, k), 1) for k in range(64))
+        for prime in (None, 2, 31):
+            result = discover_order3_subrank2(
+                shape, entries, prime=prime, candidate_budget=1)
+            self.assertEqual(result['status'], 'found')
+            self.assertEqual(result['examined'], 1)
+            self.assertEqual(result['row_column_pairs'], 1)
+            self.assertEqual(result['empty_slice_pairs'], 2144)
+            self.assertTrue(verify_sparse_restriction(
+                shape, entries, (2, 2, 2), TARGET, result['maps'], prime=prime))
+
+    def test_occupied_slices_with_missing_row_or_column_are_rejected(self):
+        entries = (((0, 0, 0), 1), ((0, 0, 1), 1), ((1, 1, 2), 1))
+        stopped = discover_order3_subrank2((2, 2, 3), entries, prime=31,
+                                          candidate_budget=1)
+        self.assertEqual(stopped['status'], 'exhausted')
+        self.assertEqual(stopped['support_rejected'], 1)
+        self.assertNotIn('maps', stopped)
+        result = discover_order3_subrank2((2, 2, 3), entries, prime=31)
+        self.assertEqual(result['status'], 'found')
+        self.assertTrue(verify_sparse_restriction(
+            (2, 2, 3), entries, (2, 2, 2), TARGET, result['maps'], prime=31))
+
+    def test_visited_empty_cell_pair_work_is_charged(self):
+        entries = (((0, 0, 0), 1), ((1, 1, 1), 1), ((5, 5, 2), 1))
+        for budget in (31, 32, 40, 50):
+            result = discover_order3_subrank2((6, 6, 3), entries,
+                                              prime=2, work_budget=budget)
+            self.assertEqual(result['status'], 'exhausted')
+            self.assertLessEqual(result['work'], budget)
+            self.assertNotIn('maps', result)
