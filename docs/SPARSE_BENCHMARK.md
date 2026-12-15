@@ -100,3 +100,40 @@ Largest prepared GTC API median is 3.05 ms, versus 54.13 ms with COO conversions
 ### Validation and next work
 
 119/119 local regression tests (six new methods), CMake install, release CTest and standalone ASan/UBSan CTest pass. 160 seeded rectangular cases with repeated operand use, byte boundary tests, overflow fallback, cancellation/caps, malformed direct ABI and unchanged output sentinel checks, optional-symbol fallback. Separate exact-head CI required for promotion. ABI 10 unchanged. Next: reduce COO conversion/materialization, avoid redundant output max scanning, adaptive row accumulator and allocation strategy, profile prepared path and benchmark independent holdouts; SIMD/multicore only with evidence. Do not equate exact int64 scope with arbitrary-precision or tensor-geometry superiority.
+
+## Structural preflight and adaptive row kernel — 2026-12-15
+
+Source commit ec58b09dc88ee0d0034c7b69061f0aae0942a4a2. ABI 10 unchanged. Six changed source/test/benchmark blobs match locally validated files.
+
+### Changes and guarantees
+
+- Count matching products before arithmetic, enforcing the exact work cap. At most min(total matching products, m*n) entries can be nonzero at any instant, so when this structural bound fits the global transient cap, omit per-product live-counter bookkeeping. Otherwise retain the counter and canonical accumulation order. This avoids redundant checks, not the resource contract.
+- Choose dense row scanning when structural row work is at least ceil(n/4); the scan adds at most four column visits per matching product, with no touched-column bookkeeping in this path. Otherwise maintain touched indices and sort only those. The threshold is a heuristic, not a measured universal crossover or actual fill prediction. Empty rows skip arithmetic.
+- Compute effective binary publication capacity once, reserve bounded native vectors and retain staged publication only on success. Structural preflight can change which rejection is reported first if multiple budgets are violated. Actual intermediate allocation and vector capacity remain outside logical byte caps.
+- Eliminate redundant coefficient pre-scans during COO-to-CSR dispatch; only failed conversion or uncertified arithmetic can select GMP before native execution. Native-produced CSR results no longer immediately scan all output coefficients for a cached maximum; the next native call still independently validates integer bounds. For rows with more than eight output entries, use bulk Python iteration/materialization while retaining coordinate-order, range, uniqueness and nonzero checks. Small rows retain the direct validated loop. No unchecked retry after native rejection.
+- 121/121 local tests passed in full verify-local.sh; after clarifying the new branch test, reran all eight CSR tests and expanded standalone release and ASan/UBSan CTest, all passed. Both dense and sparse row strategies reject transient cap 1 before cancellation and accept cap 2; direct ABI output sentinels remain unchanged on failure. Reused native result overflow and malformed small/large output row checks added. Native header and ABI unchanged.
+
+### Matched warm-process benchmark
+
+New script [benchmarks/csr_paired.py](../benchmarks/csr_paired.py), predeclared before code changes. Four original frozen fixtures and two added fixtures (128/3%, 512/1%, same deterministic fixture generator); five timed repetitions per method per fixture, alternating method order; one untimed warmup per method. Each revision ran in its own warm Python process, not fresh per sample. SciPy also receives canonical prepared operands in the prepared scope; conversion-inclusive methods retain coordinate result construction. Imports, fixture generation, preparation for prepared scope and verification excluded from timing. Both GTC and SciPy outputs independently compared against exact Python-int oracle after every sample. These are matched-workload runs, not statistically paired trials across revisions. Linux 6.18.64 x86_64 glibc2.41, Python 3.13.5, GCC 14.2.0, SciPy 1.17.0, NumPy 2.3.5; OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=MKL_NUM_THREADS=1. Source checkouts and native libraries matched the revisions. Baseline is ee58b13/eaf2226 binary CSR, not the older fresh-process baseline. Do not compare these warm-process timings directly with previous fresh-process timings.
+
+| Matrix / density | Old end ms | New end ms | SciPy end ms | End speedup | Old prepared ms | New prepared ms | SciPy prepared ms | Prepared speedup |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 64 / 1% | 0.188 | 0.152 | 0.269 | 1.24x | 0.041 | 0.036 | 0.059 | 1.15x |
+| 64 / 10% | 1.481 | 1.305 | 1.366 | 1.14x | 0.310 | 0.201 | 0.180 | 1.55x |
+| 256 / 1% | 2.089 | 1.937 | 1.349 | 1.08x | 0.306 | 0.249 | 0.171 | 1.23x |
+| 256 / 5% | 27.465 | 17.542 | 19.137 | 1.57x | 3.445 | 2.134 | 1.876 | 1.61x |
+| 128 / 3% | 1.750 | 1.603 | 1.316 | 1.09x | 0.283 | 0.223 | 0.156 | 1.27x |
+| 512 / 1% | 10.274 | 9.826 | 9.070 | 1.05x | 1.819 | 1.074 | 0.704 | 1.69x |
+
+All twelve GTC medians improved versus the warm baseline. Largest original fixture: conversion-inclusive 27.464537 -> 17.541744 ms (1.57x, 36.13% reduction); prepared 3.445208 -> 2.134085 ms (1.61x, 38.06% reduction). The new conversion-inclusive median is slightly below same-run SciPy 19.136817 ms; prepared GTC remains slower than SciPy 1.876085 ms. Added 512/1% prepared case improves 1.819047 -> 1.074327 ms (1.69x), still slower than SciPy 0.703616 ms. Five repeats and wide timing ranges (e.g. final 512/1% end 8.73-46.41 ms) do not establish stable superiority or general acceleration. All measurements include actual exact result construction in their stated scopes. Whole benchmark process peak RSS 123420 KiB baseline, 122544 KiB experimental A, 122864 KiB final; includes both libraries and verification across all fixtures, cannot isolate per-kernel memory or establish memory superiority.
+
+[Raw warm-process samples](csr-warm-comparison.csv): 360 rows, 120 baseline + 120 experimental A + 120 final, all exact digests match. Experimental A used post-accumulation density-based emission and bulk conversion; several conversion-inclusive medians regressed, so it was superseded by structural work preflight and specialized row accumulation. A was tested locally but not committed; raw timings preserved for transparency (C++ blob 19704dce695cf174436cac810d42b7551aec2d5c, CSR Python blob c006cca9ca40e7bd9a6a5df92ab7908e0914f4d0). Added fixtures were declared before code changes but evaluated for both candidates; they are not untouched independent final holdouts. Further evaluation requires new independently selected larger/hypersparse, rational and large-integer workloads. No general exact-arithmetic, tensor-geometry or hardware superiority claim.
+
+Reproduce with release-built matching library in each checkout:
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src \
+  python benchmarks/csr_paired.py build/native/libaxiom_gtc_native.so
+```
+
+Next focus: retain native CSR across chains, improve capacity allocation and conversion APIs, profile prepared multiplication and consider symbolic output-size estimation, allocation/workspace reuse and adaptive hypersparse accumulators. Full allocation accounting remains open. No unrelated primitives or ABI bump.

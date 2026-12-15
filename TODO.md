@@ -126,7 +126,9 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [x] S01/S02/S03/S04 (bounded scope): profile sparse Python boundary; certified int64 fast path with internal compressed row indexing, reusable row accumulators and validated canonical decoding; 113 tests passed, same frozen benchmark 1.45–2.98x faster than previous rerun.
 - [x] Integer sparse optimisation exact-head CI passed (49431985712).
 - [x] S05/S06 bounded binary CSR extension: reusable typed input and typed caller-owned output, compatible ABI 10, 119 tests and both frozen benchmark scopes.
-- [ ] Verify exact-head CI for binary CSR candidate and promote through stage.
+- [x] Binary CSR exact-head CI passed (49433930949).
+- [x] Structural work preflight, certified removal of redundant live-entry accounting, adaptive dense/sparse row kernel and validated bulk Python conversion (121 local tests); new matched warm benchmark with two added cases, 360 oracle-matched samples.
+- [ ] Verify exact-head CI for adaptive row candidate and promote through stage.
 - [ ] S05/S06 remaining: general rational/tensor binary paths, adaptive workspace choices, optimize COO materialization and prepared API, measure allocation costs; pre-freeze new larger/rational/hypersparse cases. See docs/SPARSE_BENCHMARK.md.
 - [ ] Profile native sparse path and reduce serialization, key allocation and conversion overhead; larger and rational frozen holdouts before tuning. Do not add unrelated primitives or bump ABI for compatible changes.
 - [ ] Complete C++ readability cleanup and split translation units incrementally; prime validation repeated-cost optimisation and independent regression checks.

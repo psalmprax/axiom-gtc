@@ -1,6 +1,6 @@
 # Supported scope and known limitations
 
-Verified reference baseline 0bbdcb9, ABI 10, all five jobs passed (49429609022). Integer sparse speed repair 333c6c7 exact-head CI passed (49431985712). Binary CSR candidate eaf2226 has 119 local tests and release/sanitizer smoke checks; new remote CI pending at recording. Follow-up sparse performance work is subject to the [finite G0 release gate](docs/G0_RELEASE_GATE.md). This register is not a claim that all future research is a release blocker.
+Verified reference baseline 0bbdcb9, ABI 10, all five jobs passed (49429609022). Integer sparse speed repair 333c6c7 exact-head CI passed (49431985712). Binary CSR candidate ee58b13 exact-head CI passed (49433930949). Adaptive row candidate ec58b09 has 121 local tests plus final focused checks; exact-head remote validation pending at recording. Follow-up sparse performance work is subject to the [finite G0 release gate](docs/G0_RELEASE_GATE.md). This register is not a claim that all future research is a release blocker.
 
 ## Supported contract
 
@@ -40,3 +40,5 @@ See [mathematical scope](docs/MATHEMATICAL_SCOPE.md), [historical detailed audit
 GitHub access/source import resolved. Local Rust compiler unavailable in earlier environment; hosted Rust CI succeeded. FPGA equipment, independent mathematical review and public licensing decision remain external dependencies or decisions. Direct git networking may be unavailable locally; connector publication works. Do not confuse these with implementation defects. Reference releases are governed by the finite gate; G3 compiler, ISA and hardware claims remain unimplemented.
 
 Binary CSR limits count logical row offsets, indices and coefficients, not output capacity, vector capacity, process memory or all intermediate allocations. Largest end-to-end fixture 54.13 ms vs SciPy 34.22 ms; prepared CSR 3.05 ms vs SciPy 1.79 ms. Three repeats per condition; prior baseline comparison across runs. See docs/SPARSE_BENCHMARK.md.
+
+Adaptive row selection and structural live-entry proof reduce redundant work, but thresholds are heuristic; full allocator accounting, persistent output workspace and wide/hypersparse/rational optimisation remain open. Matched warm-process largest fixture 17.54 ms vs SciPy 19.14 ms conversion-inclusive; prepared 2.13 ms vs SciPy 1.88 ms. Five repetitions, noisy host, no general competitive claim; separate from fresh-process timings. See docs/SPARSE_BENCHMARK.md.
