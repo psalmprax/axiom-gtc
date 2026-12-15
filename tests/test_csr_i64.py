@@ -129,3 +129,25 @@ class CSRIntegerTests(unittest.TestCase):
         good = self.csr((1,16), [((0,j),j+1) for j in range(16)])
         self.assertEqual(good.to_sparse().entries,
                          tuple(((0,j),j+1) for j in range(16)))
+
+    def test_mask_word_boundaries_and_transient_budget(self):
+        for n in (130,100000):
+            a=self.csr((1,2),[((0,0),2),((0,1),-2)])
+            b=self.csr((2,n),[((0,0),3),((0,63),5),((0,64),7),((0,129),9),
+                              ((1,0),3),((1,64),7),((1,129),10)])
+            with self.assertRaises(ValueError):
+                self.e.csr_matmul_i64(a,b,max_output_entries=3)
+            c=self.e.csr_matmul_i64(a,b,max_output_entries=4,max_multiplications=7)
+            self.assertEqual(c.to_sparse().entries,(((0,63),10),((0,129),-2)))
+            with self.assertRaises(ValueError):
+                self.e.csr_matmul_i64(a,b,max_multiplications=6)
+
+    def test_zero_product_fast_path(self):
+        a=self.csr((1,2),[((0,0),1)])
+        b=self.csr((2,130),[((1,129),2)])
+        for x in (a,self.csr((1,2),[])):
+            c=self.e.csr_matmul_i64(x,b,max_multiplications=0,max_output_entries=0)
+            self.assertEqual(c.row_offsets.tolist(),[0,0])
+            self.assertEqual(c.nnz,0)
+            with self.assertRaises(NativeOutputLimit):
+                NativeEngine(self.lib,max_output_bytes=7).csr_matmul_i64(x,b)

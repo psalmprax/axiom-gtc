@@ -948,23 +948,33 @@ extern "C" int gtc_csr_matmul_i64(size_t m,size_t k,size_t n,
         require(!ma||!mb||(ma<=limit/mb&&ma*mb<=limit/k));
         const size_t row_bytes=(m+1)*sizeof(uint32_t),entry_bytes=sizeof(uint32_t)+sizeof(int64_t);
         check_output(0,row_bytes);
+        if(!an||!bn){
+            std::fill(cr,cr+m+1,0);*count=0;return;
+        }
         // A structural work preflight also gives an upper bound on the
         // number of live nonzeros. When that bound fits the entry budget,
         // the accumulator need not maintain a live counter per product.
         std::vector<uint32_t> row_work(m,0);
         uint64_t total=0;
+        size_t structural_cap=0;
         for(size_t i=0;i<m;++i){
             uint64_t products=0;
             for(size_t x=ar[i];x<ar[i+1];++x)
                 products+=br[ac[x]+1]-br[ac[x]];
             require(products<=work-total);
             total+=products;row_work[i]=static_cast<uint32_t>(products);
+            structural_cap+=static_cast<size_t>(std::min<uint64_t>(products,n));
         }
-        const bool track_live=total>cap && m>cap/n;
+        if(!total){
+            std::fill(cr,cr+m+1,0);*count=0;return;
+        }
+        const bool track_live=structural_cap>cap;
         std::vector<uint32_t> row(m+1,0),col,touched;
+        const size_t words=(n+63)/64;
+        std::vector<uint64_t> masks(words,0);
         std::vector<int64_t> val,sums(n,0);
         std::vector<unsigned char> seen(n,0);
-        const size_t initial=std::min({capacity,static_cast<size_t>(total),an+bn});
+        const size_t initial=std::min({capacity,structural_cap,(output_limit-row_bytes)/entry_bytes});
         col.reserve(initial);val.reserve(initial);
         touched.reserve(std::min<size_t>(n,256));
         size_t live=0;
@@ -979,14 +989,16 @@ extern "C" int gtc_csr_matmul_i64(size_t m,size_t k,size_t n,
         // Specialize outside the inner product loop. Dense-row mode avoids
         // touched-index bookkeeping; scan cost is bounded by four times the
         // structural product count. Sparse-row mode sorts touched columns.
-        auto accumulate=[&](auto track,auto dense,size_t i){
+        auto accumulate=[&](auto track,auto mode,size_t i){
             for(size_t x=ar[i];x<ar[i+1];++x){
                 const size_t first=br[ac[x]],last=br[ac[x]+1];
                 const int64_t coefficient=av[x];
                 for(size_t y=first;y<last;++y){
                     const auto j=bc[y];
-                    if constexpr(!decltype(dense)::value){
+                    if constexpr(decltype(mode)::value==0){
                         if(!seen[j]){seen[j]=1;touched.push_back(j);}
+                    } else if constexpr(decltype(mode)::value==2){
+                        masks[j/64] |= uint64_t(1) << (j%64);
                     }
                     const int64_t old=sums[j],next=old+coefficient*bv[y];
                     if constexpr(decltype(track)::value){
@@ -999,12 +1011,25 @@ extern "C" int gtc_csr_matmul_i64(size_t m,size_t k,size_t n,
         };
         for(size_t i=0;i<m;++i){
             if(row_work[i]>=(n+3)/4){
-                if(track_live)accumulate(std::true_type{},std::true_type{},i);
-                else accumulate(std::false_type{},std::true_type{},i);
+                if(track_live)accumulate(std::true_type{},std::integral_constant<int,1>{},i);
+                else accumulate(std::false_type{},std::integral_constant<int,1>{},i);
                 for(uint32_t j=0;j<n;++j)if(sums[j])emit(j);
+            }else if(row_work[i]>=words){
+                // A bounded scan of 64-column masks emits sorted columns
+                // without sorting touched indices. No scan for empty rows.
+                if(track_live)accumulate(std::true_type{},std::integral_constant<int,2>{},i);
+                else accumulate(std::false_type{},std::integral_constant<int,2>{},i);
+                for(size_t w=0;w<words;++w){
+                    auto mask=masks[w];
+                    while(mask){
+                        const auto j=static_cast<uint32_t>(w*64+__builtin_ctzll(mask));
+                        emit(j);mask&=mask-1;
+                    }
+                    masks[w]=0;
+                }
             }else if(row_work[i]){
-                if(track_live)accumulate(std::true_type{},std::false_type{},i);
-                else accumulate(std::false_type{},std::false_type{},i);
+                if(track_live)accumulate(std::true_type{},std::integral_constant<int,0>{},i);
+                else accumulate(std::false_type{},std::integral_constant<int,0>{},i);
                 std::sort(touched.begin(),touched.end());
                 for(auto j:touched)emit(j);
                 touched.clear();

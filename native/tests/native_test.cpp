@@ -162,5 +162,17 @@ int main() {
         CHECK(gtc_csr_matmul_i64(1,2,width,ra,ca,va,2,rb,cb,vb,3,3,2,rr,rc,rv,2,&cnt)==0);
         CHECK(cnt==1 && rr[0]==0 && rr[1]==1 && rc[0]==width-1 && rv[0]==10);
     }
+    // Bit-mask word boundaries, cancellation and transient cap.
+    const uint32_t mask_ar[]={0,2},mask_ac[]={0,1},mask_br[]={0,4,7};
+    const uint32_t mask_bc[]={0,63,64,129,0,64,129};
+    const int64_t mask_av[]={2,-2},mask_bv[]={3,5,7,9,3,7,10};
+    for(size_t width:{size_t(130),size_t(100000)}){
+        uint32_t rr[]={99,99},rc[]={99,99,99,99};
+        int64_t rv[]={99,99,99,99};size_t cnt=99;
+        CHECK(gtc_csr_matmul_i64(1,2,width,mask_ar,mask_ac,mask_av,2,mask_br,mask_bc,mask_bv,7,7,3,rr,rc,rv,3,&cnt)==1);
+        CHECK(cnt==99&&rr[0]==99&&rc[0]==99&&rv[0]==99);
+        CHECK(gtc_csr_matmul_i64(1,2,width,mask_ar,mask_ac,mask_av,2,mask_br,mask_bc,mask_bv,7,7,4,rr,rc,rv,4,&cnt)==0);
+        CHECK(cnt==2&&rr[0]==0&&rr[1]==2&&rc[0]==63&&rc[1]==129&&rv[0]==10&&rv[1]==-2);
+    }
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";
 }
