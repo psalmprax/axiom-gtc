@@ -194,3 +194,100 @@ def rank_bounds(shape, values, *, prime=None):
     nonzeros = sum(v != 0 for v in values)
     return {'rank':(max(ranks.values()),min(nonzeros,prod(shape)//max(shape))),
             'subrank':(int(nonzeros > 0),min(ranks.values()))}
+
+
+def verify_subrank(shape, values, dimension, maps, *, prime=None):
+    """Certify a restriction to the unit diagonal of the specified dimension."""
+    shape = _shape(shape)
+    _field(prime)
+    if len(shape) < 2 or type(dimension) is not int or not 1 <= dimension <= min(shape):
+        raise ValueError('invalid diagonal dimension')
+    target_shape = _shape((dimension,)*len(shape))
+    target = tuple(int(len(set(ix)) == 1) for ix in _indices(target_shape))
+    return verify_restriction(shape,values,target_shape,target,maps,prime=prime)
+
+
+def pencil_discriminant(values, *, prime=None):
+    """Discriminant of det(x*A+y*B) for the two 2x2 slices.
+
+    Its vanishing is invariant under invertible local maps. The scalar
+    itself is a relative invariant, not an absolute equivalence invariant.
+    """
+    _field(prime)
+    a,b,c,d,e,f,g,h = _values(values,8,prime)
+    def mul(x,y):
+        return _reduce(x*y,prime)
+    def add(x,y):
+        return _reduce(x+y,prime)
+    def sub(x,y):
+        return _reduce(x-y,prime)
+    u = sub(mul(a,d),mul(b,c))
+    v = sub(add(mul(a,h),mul(e,d)),add(mul(b,g),mul(f,c)))
+    w = sub(mul(e,h),mul(f,g))
+    return sub(mul(v,v),mul(mul(4,u),w))
+
+
+def shared_index_tensor(legs, factors):
+    """Canonical grouped-basis product of independent diagonal factors.
+
+    Factors are (sorted tuple of incident legs, cardinality); repeated
+    factors are independent. Local mixed-radix coordinates follow factor
+    order, with the last incident factor varying fastest.
+    """
+    if type(legs) is not int or not 2 <= legs <= 6:
+        raise ValueError('invalid leg count')
+    if type(factors) not in (tuple,list) or len(factors) > 16:
+        raise ValueError('invalid factor count')
+    dimensions = [1]*legs
+    for factor in factors:
+        if type(factor) not in (tuple,list) or len(factor) != 2:
+            raise ValueError('invalid shared factor')
+        incident,d = factor
+        if type(incident) is not tuple or not incident or len(incident)>legs or any(type(i) is not int or not 0 <= i < legs for i in incident) or tuple(sorted(set(incident))) != incident:
+            raise ValueError('invalid incident legs')
+        if type(d) is not int or not 1 <= d <= 16:
+            raise ValueError('invalid shared cardinality')
+        for i in incident:
+            dimensions[i] *= d
+        _shape(tuple(dimensions))
+    shape = _shape(tuple(dimensions))
+    values = [0]*prod(shape)
+    for labels in product(*(range(d) for _,d in factors)):
+        coordinates = [0]*legs
+        for (incident,d),label in zip(factors,labels):
+            for i in incident:
+                coordinates[i] = coordinates[i]*d+label
+        values[_offset(coordinates,shape)] = 1
+    return shape,tuple(values)
+
+
+def two_error_cut_bound(legs, factors, z, g, e, cut, *, b, q, epsilon):
+    """Finite shared-index theorem check with a rigorous conservative bound.
+
+    Uses an integer upper bound k on log2(1+eps/sqrt(1-eps**2)):
+    (2**k-1)**2*(1-eps**2) >= eps**2. No float rounding.
+    Returns None for an invalid witness; raises on unsupported resources.
+    """
+    shape,y = shared_index_tensor(legs,factors)
+    r = flattening_rank(shape,y,cut)
+    cut_set = set(cut)
+    crossing = prod(d for incident,d in factors
+                    if cut_set.intersection(incident) and not cut_set.issuperset(incident))
+    if r != crossing:
+        raise ArithmeticError('shared-index cut rank mismatch')
+    if not verify_two_error(shape,y,z,g,e,b=b,q=q,epsilon=epsilon):
+        return None
+    eps = _q(epsilon)
+    squared = eps*eps
+    k = 0
+    while ((1<<k)-1)**2*(1-squared) < squared:
+        k += 1
+        if k > MAX_BITS:
+            raise ValueError('log bound budget exceeded')
+    lower = max(Fraction(0),(1-squared)*r*Fraction(q-k,q+b))
+    integer_lower = -(-lower.numerator//lower.denominator)
+    observed = flattening_rank(shape,z,cut)
+    if observed < integer_lower:
+        raise ArithmeticError('finite rank theorem inconsistency')
+    return {'source_rank':r,'log_upper':k,'rank_lower':integer_lower,
+            'observed_rank':observed}
