@@ -156,10 +156,25 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [x] Certified compact int32 scratch and SIMD for eligible large batches; matched 924 timing records, full isolated oracle and sanitizer checks. Rejected inconsistent modular and OpenMP experiments.
 - [x] Compact-i32 exact-head CI passed (49465641689).
 - [x] Masked-tail SIMD for arbitrary counts >=5 (existing fixed paths retained), fixed 24/48/96 specializations and certified int32 prefixes with one widening transition; 672 final timing records and all-count differential/sanitizer coverage.
-- [ ] Verify mixed-width exact-head CI; reusable workspace, narrowing after wide stages, full Python/packing, physical memory, independent benchmarks, direct pre-prune wide4096 comparison and general sparse matrix chains.
+- [x] Mixed-width exact-head CI passed (49467842133).
+- [ ] Reusable workspace, narrowing after wide stages, full Python/packing, physical memory, independent benchmarks, direct pre-prune wide4096 comparison and general sparse matrix chains.
 - [ ] S05/S06 remaining: general rational/tensor binary paths, adaptive workspace choices, optimize COO materialization and prepared API, measure allocation costs; pre-freeze new larger/rational/hypersparse cases. See docs/SPARSE_BENCHMARK.md.
 - [ ] Profile native sparse path and reduce serialization, key allocation and conversion overhead; larger and rational frozen holdouts before tuning. Do not add unrelated primitives or bump ABI for compatible changes.
 - [ ] Complete C++ readability cleanup and split translation units incrementally; prime validation repeated-cost optimisation and independent regression checks.
 - [ ] Competitive external comparisons and measured memory model remain open (N01/N07/N08).
 
 See LIMITATIONS.md and PROGRESS.md. All G1–G6 and P01–P12 goals remain distinct from the private G0 reference-release criteria.
+
+## Active research — R01–R10
+See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md) for sources, exact contracts, reproducible pilot, and acceptance gates.
+- [x] R01/R02 pilot: exact finite bilinear coefficient checker; known seven-product Strassen identity and non-neural three-product convolution rediscovery; 105 corruption controls and search exhaustion.
+- [ ] R01 production bounded tensor restriction/decomposition certificates.
+- [ ] R02 deterministic budgeted identity search, cost and independent holdouts.
+- [ ] R03 finite spectral obstructions and field-aware rank/subrank bounds.
+- [ ] R04 finite dyadic two-error ATG witnesses and certified cut-rank estimate.
+- [ ] R05 ETG normalized geometric cost and conventional-planner ablations.
+- [ ] R06 explicit adelic domains, heights and comparison hypotheses.
+- [ ] R07 primary absolute-shtuka definition and ordinary/local comparison (source-dependent).
+- [ ] R08 pinned Lean semantic bridges and independent proof replay.
+- [ ] R09 proof-producing IR, certified lowering and bounded discovery feedback.
+- [ ] R10 independent competitive evaluation and optional downstream interfaces.

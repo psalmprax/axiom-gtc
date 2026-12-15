@@ -51,3 +51,6 @@ Adaptive pruning preparation and 32/64/128-vector AVX-512 dispatch improve all 3
 Certified compact int32 working storage and AVX-512 for eligible 32/64/128-vector prepared chains improve isolated projected execution by up to 2.08x, with int64 fallback. 26/30 nonempty large-batch medians improve; memory, selection and benchmark limits documented.
 
 Runtime masked-tail SIMD and fixed 24/48/96 specializations accelerate formerly scalar batch counts; certified narrow prefixes widen once to int64 when needed. Same-layout projected A/B: 39/42 lower medians, up to 11.57x on diagnostic workloads, mixed 64-vector cases up to 1.63x; benchmark scope and regressions documented.
+
+## Proof-producing mathematical discovery (research)
+See [R01–R10 source investigation and roadmap](docs/STRASSEN_ATG_DISCOVERY.md). Standalone finite experiment verifies the known Strassen seven-product identity and deterministically rediscovers the three-product convolution identity. No claim of novel mathematics, general compiler, or runtime speedup from this experiment.
