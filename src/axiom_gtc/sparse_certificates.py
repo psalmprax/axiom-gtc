@@ -7,7 +7,7 @@ import json
 from fractions import Fraction
 from itertools import combinations, product
 from math import gcd, isqrt, prod
-from .finite_certificates import _field, _q, _reduce
+from .finite_certificates import _field, _log_error_upper, _q, _reduce
 
 MAX_DIM = 10**9
 MAX_STORED = 4096
@@ -620,3 +620,110 @@ def discover_order3_subrank2(shape, source, *, prime=None, candidate_budget=256,
                         return result('found', dimension=2, maps=maps)
                     rank_ones.append(((a, b), u, v))
     return result('no_block_witness')
+
+
+def sparse_shared_index_tensor(legs, factors):
+    """Build the canonical shared-index product in sparse coordinates.
+
+    Ordered factors are (sorted incident-leg tuple, cardinality).
+    Each factor label determines one digit on each incident leg, with the
+    last incident factor varying fastest. The map from label assignments
+    to tensor coordinates is injective because every factor has a leg.
+    """
+    if type(legs) is not int or not 2 <= legs <= 6:
+        raise ValueError('invalid leg count')
+    if type(factors) not in (tuple, list) or len(factors) > 16:
+        raise ValueError('invalid factor count')
+    shape = [1] * legs
+    for factor in factors:
+        if type(factor) not in (tuple, list) or len(factor) != 2:
+            raise ValueError('invalid shared factor')
+        incident, cardinality = factor
+        if (type(incident) is not tuple or not incident or len(incident) > legs
+                or any(type(i) is not int or not 0 <= i < legs for i in incident)
+                or tuple(sorted(set(incident))) != incident):
+            raise ValueError('invalid incident legs')
+        if type(cardinality) is not int or not 1 <= cardinality <= 16:
+            raise ValueError('invalid shared cardinality')
+        for i in incident:
+            shape[i] *= cardinality
+    shape = _shape(shape)
+    support = prod(cardinality for _, cardinality in factors)
+    if support > MAX_STORED:
+        raise ValueError('shared-index support budget exceeded')
+    visits = sum(len(incident)+1 for incident, _ in factors)
+    # Include per-coordinate work and deterministic canonical sorting.
+    if support * (legs * (1 + support.bit_length()) + visits) > MAX_WORK:
+        raise ValueError('shared-index construction work exceeded')
+    entries = []
+    for labels in product(*(range(cardinality) for _, cardinality in factors)):
+        coordinates = [0] * legs
+        for (incident, cardinality), label in zip(factors, labels):
+            for i in incident:
+                coordinates[i] = coordinates[i] * cardinality + label
+        entries.append((tuple(coordinates), 1))
+    return shape, tuple(sorted(entries))
+
+
+def verify_sparse_two_error(shape, y, z, g, e, *, b, q, epsilon):
+    """Check finite rational two-error hypotheses across all coordinates.
+
+    Missing entries are exactly zero. Badly formed or out-of-budget inputs
+    raise; algebraically invalid witnesses return False.
+    """
+    shape = _shape(shape)
+    if (type(b) is not int or type(q) is not int
+            or not 0 <= b <= 255 or not 1 <= q <= 255):
+        raise ValueError('invalid dyadic exponents')
+    eps = _q(epsilon)
+    if not 0 <= eps < 1:
+        raise ValueError('invalid relative error')
+    blocks = (y, z, g, e)
+    if (any(type(block) not in (tuple, list) for block in blocks)
+            or sum(map(len, blocks)) > MAX_STORED):
+        raise ValueError('aggregate two-error entry budget exceeded')
+    y, z, g, e = (_entries(shape, block, None) for block in blocks)
+    if any((1 << b) % v.denominator for v in z.values()):
+        return False
+    if any(v.denominator != 1 or v.numerator % (1 << q) for v in g.values()):
+        return False
+    for coordinate in sorted(y.keys() | z.keys() | g.keys() | e.keys()):
+        value = _q(_q(z.get(coordinate, 0) + g.get(coordinate, 0)) + e.get(coordinate, 0))
+        if y.get(coordinate, 0) != value:
+            return False
+
+    def squared_norm(entries):
+        total = Fraction(0)
+        for value in entries.values():
+            total = _q(total + _q(value * value))
+        return total
+
+    return squared_norm(e) <= _q(_q(eps * eps) * squared_norm(y))
+
+
+def sparse_two_error_cut_bound(legs, factors, z, g, e, cut, *, b, q, epsilon):
+    """Verify the finite shared-index cut-rank bound without dense allocation.
+
+    The expected source rank from crossing factors is cross-checked with
+    sparse elimination. The observed cut rank is independently measured
+    by elimination on z, not computed from the bound or from factor labels.
+    """
+    shape, y = sparse_shared_index_tensor(legs, factors)
+    rank = sparse_flattening_rank(shape, y, cut)
+    cut_set = set(cut)
+    crossing = prod(d for incident, d in factors
+                    if cut_set.intersection(incident) and not cut_set.issuperset(incident))
+    if rank != crossing:
+        raise ArithmeticError('shared-index cut rank mismatch')
+    if not verify_sparse_two_error(shape, y, z, g, e, b=b, q=q, epsilon=epsilon):
+        return None
+    eps = _q(epsilon)
+    squared = eps * eps
+    log_upper = _log_error_upper(squared)
+    lower = max(Fraction(0), (1 - squared) * rank * (q - log_upper) / (q + b))
+    rank_lower = -(-lower.numerator // lower.denominator)
+    observed = sparse_flattening_rank(shape, z, cut)
+    if observed < rank_lower:
+        raise ArithmeticError('finite rank theorem inconsistency')
+    return {'source_rank': rank, 'log_upper': log_upper,
+            'rank_lower': rank_lower, 'observed_rank': observed}
