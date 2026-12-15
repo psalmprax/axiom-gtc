@@ -128,7 +128,9 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [x] S05/S06 bounded binary CSR extension: reusable typed input and typed caller-owned output, compatible ABI 10, 119 tests and both frozen benchmark scopes.
 - [x] Binary CSR exact-head CI passed (49433930949).
 - [x] Structural work preflight, certified removal of redundant live-entry accounting, adaptive dense/sparse row kernel and validated bulk Python conversion (121 local tests); new matched warm benchmark with two added cases, 360 oracle-matched samples.
-- [ ] Verify exact-head CI for adaptive row candidate and promote through stage.
+- [x] Adaptive row candidate 21abd163 exact-head CI passed (49435655097); promoted to stage/master.
+- [x] Tighter structural output bound, bitset row emission and empty-product fast path; 500 isolated differential cases plus budget variants; eight native A/B median improvements.
+- [ ] Verify full integration CI for bitset candidate; repeat complete prepared/COO and competitive benchmark on matching full builds.
 - [ ] S05/S06 remaining: general rational/tensor binary paths, adaptive workspace choices, optimize COO materialization and prepared API, measure allocation costs; pre-freeze new larger/rational/hypersparse cases. See docs/SPARSE_BENCHMARK.md.
 - [ ] Profile native sparse path and reduce serialization, key allocation and conversion overhead; larger and rational frozen holdouts before tuning. Do not add unrelated primitives or bump ABI for compatible changes.
 - [ ] Complete C++ readability cleanup and split translation units incrementally; prime validation repeated-cost optimisation and independent regression checks.

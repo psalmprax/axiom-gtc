@@ -137,3 +137,40 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src \
 ```
 
 Next focus: retain native CSR across chains, improve capacity allocation and conversion APIs, profile prepared multiplication and consider symbolic output-size estimation, allocation/workspace reuse and adaptive hypersparse accumulators. Full allocation accounting remains open. No unrelated primitives or ABI bump.
+
+## Native bitset emission and tighter structural output bound — 2026-12-15
+
+Source commit 56a76753908ee7f586d52f57e511eb0c261ca872, ABI 10 unchanged. The earlier adaptive CSR revision 21abd163 passed all five remote CI jobs (49435655097) and was fast-forwarded to stage/master. This new candidate remains subject to exact-head CI.
+
+For row i, let p_i be matching products. A tighter upper bound on global transient live entries is S=sum_i min(p_i,n). Use S to decide whether per-product live checks can safely be omitted and to reserve output vectors once, capped by caller capacity and logical output bytes. This may reserve more storage up front than the previous heuristic; it is not an allocator-memory guarantee. For intermediate row density, track touched columns using 64-bit masks and emit set bits in increasing order; dense rows still scan directly, very sparse wide rows still sort touched columns. Mask scan is selected only when ceil(n/64)<=p_i and the dense-row threshold is not met. __builtin_ctzll is called only with nonzero masks (GCC/Clang target). Zero-product cases return canonical empty CSR after input validation and row-output byte checks. Work, exact integer arithmetic, transient caps and no-partial-publication semantics are preserved.
+
+### Isolated native API A/B comparison
+
+This is **not the full prepared Python API benchmark**, and not a new SciPy comparison. Full current source checkout was unavailable locally. Extracted the exact C++ CSR function from previous and candidate revisions into standalone shared libraries with identical minimal default-budget guard wrappers; verified Git blob hashes of the extracted function: baseline ec13a09ff86c28cdb3ba1d024866a1cc88f9782d; candidate 0cbb8c0f4ab6c5a7a014b306f49f23dc5de769b9. Both compiled using GCC 14.2.0, -O3 -std=c++17, with warnings as errors. Linux x86_64 glibc2.41, AMD EPYC 9V74, five visible CPUs, Python 3.13.5. Inputs and caller output buffers preallocated, direct ctypes calls include native validation, arithmetic, staging allocation and publication. Verification outside timed interval against independently computed Python integer oracle, after warmup and each timed batch. Nine alternating paired timing batches per variant/fixture, 100 calls per batch below 512 and 20 otherwise. Report median microseconds per native call. Raw data [csr-native-ab.csv](csr-native-ab.csv). Different host and timing scope from earlier whole Python/SciPy measurements; do not combine speedup ratios.
+
+| Matrix / density | Previous native µs | New native µs | Speedup |
+|---|---:|---:|---:|
+| 64 / 1% | 3.702 | 3.459 | 1.07x |
+| 64 / 10% | 16.015 | 12.695 | 1.26x |
+| 128 / 3% | 19.295 | 14.629 | 1.32x |
+| 256 / 1% | 22.399 | 17.891 | 1.25x |
+| 256 / 5% | 369.066 | 288.422 | 1.28x |
+| 512 / 1% | 208.233 | 77.136 | 2.70x |
+| 1024 / 0.5% | 571.621 | 238.328 | 2.40x |
+| 2048 / 0% | 18.213 | 10.245 | 1.78x |
+
+All eight final median measurements improve. 144 timing batches with matching results at each batch boundary (not 144 independent full integration tests). Early experiment initially regressed on empty matrices; empty fast path added before final rerun. Initial 1024/1% fixture produced 101721 output entries and exceeded the existing 100000 cap; omitted and replaced by the documented 0.5% fixture. No new untouched holdout claim; 1024/0.5% and empty case are additional diagnostics. Nine batches and shared-host variation do not establish universal superiority. No per-kernel memory or SciPy measurement in this batch.
+
+### Validation and reproduction
+
+Isolated native differential harness passed 500 seeded rectangular cases and budget variants against the previous function and Python integer oracle, including 64-bit word boundaries, wide sparse rows, cancellations, work/capacity rejection, unchanged output sentinels, empty/disjoint products. Standalone candidate ASan/UBSan smoke passed. Added two integration regression methods and direct native smoke tests to the repository; full project test matrix and Rust verification must be obtained from exact-head CI, not inferred from isolated results.
+
+```bash
+git show 21abd163d08797c4ef217095f3090cc9f1ce5ff5:native/src/gtc.cpp > /tmp/old-gtc.cpp
+git show 56a76753908ee7f586d52f57e511eb0c261ca872:native/src/gtc.cpp > /tmp/new-gtc.cpp
+python benchmarks/csr_kernel_harness.py /tmp/old-gtc.cpp /tmp/old-gtc.so
+python benchmarks/csr_kernel_harness.py /tmp/new-gtc.cpp /tmp/new-gtc.so
+python benchmarks/csr_native_ab.py /tmp/old-gtc.so /tmp/new-gtc.so
+```
+
+The benchmark script also accepts full shared libraries for future integration A/B measurements. Next measure full prepared/COO APIs and independently frozen workloads on matching source checkouts; retain exact arithmetic fallback and ABI. Remaining costs include Python boundary, caller output over-allocation, staged output copy, full width row sums, validation and allocation; persistent workspaces and native-owned output are not implemented here.
