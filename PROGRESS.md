@@ -49,3 +49,6 @@ For new releases, record commit SHA, CI run, changed contract and raw benchmark 
 
 | 3c87266 | Adaptive-pruning exact-head CI passed (49464319734). |
 | 631d375 | Certified compact int32 storage/SIMD, original int64 fallback; 924 final timing records and 59,244 existing isolated oracle comparisons across both builds, targeted differential and sanitizer checks. Up to 2.08x large-batch acceleration. [Evidence](docs/SPARSE_BENCHMARK.md). |
+
+| 0c73955 | Compact-i32 exact-head CI passed (49465641689). |
+| 1fd88c2 | Masked-tail SIMD, fixed 24/48/96 specializations, certified narrow prefix with one exact widening; 672 matched timing records and all-count old/new differential tests on both builds; up to 11.57x diagnostic acceleration. [Evidence](docs/SPARSE_BENCHMARK.md). |

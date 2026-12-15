@@ -49,3 +49,5 @@ Projected chains now propagate structural zeros through intermediate dependencie
 Adaptive pruning preparation and 32/64/128-vector AVX-512 dispatch improve all 30 nonempty large-batch medians in a same-layout projected A/B (up to 6.95x); 11/11 preparation medians improve. Small batch losses and measurement scope documented.
 
 Certified compact int32 working storage and AVX-512 for eligible 32/64/128-vector prepared chains improve isolated projected execution by up to 2.08x, with int64 fallback. 26/30 nonempty large-batch medians improve; memory, selection and benchmark limits documented.
+
+Runtime masked-tail SIMD and fixed 24/48/96 specializations accelerate formerly scalar batch counts; certified narrow prefixes widen once to int64 when needed. Same-layout projected A/B: 39/42 lower medians, up to 11.57x on diagnostic workloads, mixed 64-vector cases up to 1.63x; benchmark scope and regressions documented.

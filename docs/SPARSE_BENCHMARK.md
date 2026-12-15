@@ -920,3 +920,91 @@ python benchmarks/csr_chain_compact_i32_validate.py /tmp/old.so /tmp/new.so
 ```
 
 Next investigate arbitrary-count SIMD, selective per-stage mixed-width certificates, reusable caller-owned workspace and stronger end-to-end/independent evidence. Multicore not retained; general matrix-matrix chains, physical allocation accounting and full public Python timing remain open.
+
+## Arbitrary-count SIMD and certified mixed-width chain prefixes — 2026-12-15
+
+Source commit 1fd88c27125f6a65e9d555c35d28765b8ef658bd. Prior compact-i32 exact-head CI passed on 0c73955 (49465641689). No public API or ABI change.
+
+### Design and correctness
+
+On x86-64 hosts with runtime AVX-512F+DQ support, previously scalar batch counts >=5 now use full eight-lane int64 SIMD groups and a masked tail (including counts 5–7, where only the tail is used). Inactive tail lanes load as zero and stores are masked, preserving logical buffer lengths and the exact maximum-magnitude reduction. Existing fixed-count paths are preserved; add fixed 24/48/96 int64 templates and 48/96 compact-int32 specializations. Counts 1–3 remain scalar; count 4 retains existing AVX-512VL detection. Forced-portable build retains scalar fallback. No unconditional ISA requirement.
+
+For compute-heavy batches of 32/48/64/96/128 vectors meeting the existing work and input-density heuristic, keep the existing whole-chain compact int32 proof and fast path. If that sufficient proof fails but the first evaluated stage certifies int32, execute a compact narrow prefix. At each subsequent stage check the original int64 input-magnitude limit, and certify int32 with the original maximum coefficient and row width against the actual maximum of the preceding computed block. The narrow partial sums fit within +/-INT32_MAX; maximum discovery covers all computed rows and lanes (including unreferenced active rows). If int32 no longer suffices but int64 does, widen the previous stage's exact stored slots (including the compact shared zero) once into private int64 scratch, then resume the existing int64 stage loop at the correct stage. Do not attempt to narrow again after widening. If the original int64 check fails, reject before publishing any output. Zero shortcuts follow original evaluation order. No change to endpoint layout, conservative arithmetic acceptance, logical byte budgets or structural work charge. Mixed mode can temporarily own narrow and wide work allocations at the transition; no measured memory reduction or reusable workspace. No shared mutable plan state. No approximate arithmetic or reassociation.
+
+### Matched projected-to-projected A/B
+
+Six fixtures: four previously measured configurations (wide4096, dense-row, deep-medium, medium-deep) and two purpose-built mixed-width cases (mixed-dense = three 128x128 matrices at 20%; mixed-deep = four 96x96 matrices at 10%; coefficients of the leftmost matrix multiplied by 2^25, causing the whole-chain i32 certificate to fail while allowing a narrow prefix). These are diagnostic workloads chosen for this optimization, not independent holdouts. Seven lane counts: 9,17,24,48,64,96,127. Prepacked input and preallocated output, identical projected layouts and right association; independent Python integer oracle after warmup and every timed batch, with conservative fixture bounds independently checked. Seven alternating timing batches per method/configuration, 30 invocations per batch at widest dimension <=4096; seven alternating preparation measurements per method/case. Creation/free, packing, coordinate export, reconstruction and full Python wrapper excluded from execution timing, but internal packing and widening included. Isolated GCC C++17 -O3 warnings-as-errors build on AMD EPYC 9V74, AVX-512F/DQ/VL, single-thread environment variables. Baseline suffix 202a0103b2dd8252f406d3d406b96c06a0b70783; tested candidate suffix 6f399844d7bfc9072c21299e0dce37e9748b71c1. Same local default-budget guard and preceding CSR prefix. Full repository checkout unavailable locally. No new SciPy comparison; no claim about full Python performance. Median microseconds per complete batch.
+
+| Case / density | Vectors | Previous | Candidate | Speedup |
+|---|---:|---:|---:|---:|
+| wide4096 / 0.02% | 9 | 194.117 | 122.921 | 1.58x |
+| wide4096 / 0.02% | 17 | 277.380 | 173.237 | 1.60x |
+| wide4096 / 0.02% | 24 | 346.226 | 97.695 | 3.54x |
+| wide4096 / 0.02% | 48 | 677.762 | 147.235 | 4.60x |
+| wide4096 / 0.02% | 64 | 203.676 | 202.191 | 1.01x |
+| wide4096 / 0.02% | 96 | 1254.009 | 302.243 | 4.15x |
+| wide4096 / 0.02% | 127 | 1609.628 | 824.276 | 1.95x |
+| dense-row / 20% | 9 | 46.787 | 36.622 | 1.28x |
+| dense-row / 20% | 17 | 80.580 | 43.749 | 1.84x |
+| dense-row / 20% | 24 | 101.709 | 19.347 | 5.26x |
+| dense-row / 20% | 48 | 189.991 | 22.597 | 8.41x |
+| dense-row / 20% | 64 | 30.168 | 32.236 | 0.94x |
+| dense-row / 20% | 96 | 340.511 | 47.399 | 7.18x |
+| dense-row / 20% | 127 | 449.413 | 190.055 | 2.36x |
+| deep-medium / 0.03% | 9 | 88.722 | 57.543 | 1.54x |
+| deep-medium / 0.03% | 17 | 120.898 | 73.644 | 1.64x |
+| deep-medium / 0.03% | 24 | 144.265 | 46.321 | 3.11x |
+| deep-medium / 0.03% | 48 | 275.624 | 60.290 | 4.57x |
+| deep-medium / 0.03% | 64 | 74.403 | 76.900 | 0.97x |
+| deep-medium / 0.03% | 96 | 533.180 | 129.568 | 4.12x |
+| deep-medium / 0.03% | 127 | 689.029 | 327.549 | 2.10x |
+| medium-deep / 0.9% | 9 | 56.743 | 36.706 | 1.55x |
+| medium-deep / 0.9% | 17 | 85.584 | 47.009 | 1.82x |
+| medium-deep / 0.9% | 24 | 166.643 | 19.203 | 8.68x |
+| medium-deep / 0.9% | 48 | 307.209 | 26.561 | 11.57x |
+| medium-deep / 0.9% | 64 | 34.762 | 35.458 | 0.98x |
+| medium-deep / 0.9% | 96 | 354.809 | 52.774 | 6.72x |
+| medium-deep / 0.9% | 127 | 462.414 | 187.962 | 2.46x |
+| mixed-dense / 20% | 9 | 49.561 | 37.052 | 1.34x |
+| mixed-dense / 20% | 17 | 81.578 | 46.290 | 1.76x |
+| mixed-dense / 20% | 24 | 97.072 | 15.598 | 6.22x |
+| mixed-dense / 20% | 48 | 179.727 | 27.498 | 6.54x |
+| mixed-dense / 20% | 64 | 56.404 | 34.673 | 1.63x |
+| mixed-dense / 20% | 96 | 344.593 | 58.976 | 5.84x |
+| mixed-dense / 20% | 127 | 459.781 | 192.026 | 2.39x |
+| mixed-deep / 10% | 9 | 20.521 | 15.427 | 1.33x |
+| mixed-deep / 10% | 17 | 38.212 | 18.860 | 2.03x |
+| mixed-deep / 10% | 24 | 41.957 | 8.547 | 4.91x |
+| mixed-deep / 10% | 48 | 83.629 | 12.192 | 6.86x |
+| mixed-deep / 10% | 64 | 23.882 | 17.491 | 1.37x |
+| mixed-deep / 10% | 96 | 145.437 | 25.462 | 5.71x |
+| mixed-deep / 10% | 127 | 197.353 | 83.429 | 2.37x |
+
+39/42 medians lower. All 36 configurations with newly vectorized counts improved, including medium-deep/48 (307.209 -> 26.561 us, 11.57x), dense-row/48 (189.991 -> 22.597 us, 8.41x), mixed-deep/48 (83.629 -> 12.192 us, 6.86x). At 64 lanes, mixed-dense (56.404 -> 34.673 us, 1.63x) and mixed-deep (23.882 -> 17.491 us, 1.37x) improve on the mixed-prefix candidate. Three other 64-lane cases regress: dense-row 30.168 -> 32.236 us (~6.9% longer), deep-medium 74.403 -> 76.900 us (~3.4% longer), medium-deep 34.762 -> 35.458 us (~2.0% longer). These unchanged whole-chain path timings may reflect shared-host variation/code placement; no proven speedup for existing fixed counts in general. Earlier dynamic-only variant (with mixed prefix but before fixed 24/48/96 specializations) retained as experimental evidence. Its 42/42 lower medians are from a different run, not the final candidate. Do not multiply prior speedup ratios. No statistical superiority or general workload claim.
+
+| Case | Old preparation us | New preparation us |
+|---|---:|---:|
+| wide4096 | 209.483 | 212.357 |
+| dense-row | 21.312 | 21.091 |
+| deep-medium | 98.908 | 106.349 |
+| medium-deep | 22.373 | 23.565 |
+| mixed-dense | 20.781 | 20.641 |
+| mixed-deep | 8.994 | 9.084 |
+
+Creation code unchanged; two of six preparation medians lower, no claimed preparation acceleration. Raw [final data](csr-chain-mixed-ab.csv) 672 records (588 execution batches, 84 creation samples), blob 723218a1d93766b31171fb94424263c92c900cce; [initial experiment](csr-chain-mixed-initial.csv) 672 records, blob 01e7d84e3aafab840b9ba496818d51775ba6b6d7. No physical allocation benchmark or new independent holdout.
+
+### Verification and reproduction
+
+Isolated SIMD-enabled and forced-portable release builds passed existing projected (15,047), dense batch (12,575), and single/ownership (2,000) exact oracle comparisons per build (59,244 across both), plus 1,920 concurrent calls across both builds. New 173-configuration validator covers all 1..128 counts, compact and full narrow-to-wide transitions, cancellation, int64 rejection, negative values, INT64_MIN and unchanged outputs. 40,384 exact vector comparisons per run across old and new dense/projected paths; 80 unchanged arithmetic rejection checks per run; both candidate builds passed (80,768 comparisons including repeated baseline checks). Previous compact-i32 validator rerun, 14,208 exact comparisons and 44 arithmetic rejections per run, both passed. Targeted isolated ASan/UBSan smoke passed on both builds with exactly sized input/output buffers, all counts, compact shared-zero widening and late rejection. Added full Python regression and standalone sanitizer fragment. Exact tested source and data blob hashes verified. Full integration CI required; no claimed full local-suite count.
+
+```bash
+git show 0c73955bdb2157e90dfde0c48759735b1ed4eaeb:native/src/gtc.cpp > /tmp/old.cpp
+git show 1fd88c27125f6a65e9d555c35d28765b8ef658bd:native/src/gtc.cpp > /tmp/new.cpp
+python benchmarks/csr_kernel_harness.py /tmp/old.cpp /tmp/old.so
+python benchmarks/csr_kernel_harness.py /tmp/new.cpp /tmp/new.so
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python benchmarks/csr_chain_mixed_ab.py /tmp/old.so /tmp/new.so
+python benchmarks/csr_chain_mixed_validate.py /tmp/old.so /tmp/new.so
+```
+
+Next investigate reusable caller-owned workspace (not implemented here), selective narrowing after wide stages, stronger independent and full Python performance evidence, physical allocation accounting, and general sparse matrix-matrix chains. Multicore remains experimental.
