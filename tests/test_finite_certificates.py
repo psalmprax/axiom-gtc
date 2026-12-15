@@ -84,5 +84,33 @@ class FiniteCertificates(unittest.TestCase):
                 self.assertLessEqual(flattening_rank((1,2),out,(0,),prime=2),source_rank)
 
 
+    def test_direct_sum_and_product(self):
+        # Independent coordinate construction of direct sum and legwise product.
+        a=(1,1,0,1,1,0,0,1)
+        b=(1,0,0,0,0,0,0,0)
+        def entry(v, ix):
+            return v[4*ix[0]+2*ix[1]+ix[2]]
+        ds=[]
+        tp=[]
+        for ix in product(range(4),repeat=3):
+            ds.append(entry(a,ix) if all(i<2 for i in ix) else
+                      entry(b,tuple(i-2 for i in ix)) if all(i>=2 for i in ix) else 0)
+            tp.append(entry(a,tuple(i//2 for i in ix))*entry(b,tuple(i%2 for i in ix)))
+        for p in (None,2,3):
+            ra=all_cut_ranks((2,2,2),a,prime=p)
+            rb=all_cut_ranks((2,2,2),b,prime=p)
+            self.assertEqual(all_cut_ranks((4,4,4),ds,prime=p),{k:ra[k]+rb[k] for k in ra})
+            self.assertEqual(all_cut_ranks((4,4,4),tp,prime=p),{k:ra[k]*rb[k] for k in ra})
+
+    def test_fractional_decomposition_and_restriction(self):
+        self.assertTrue(verify_decomposition((2,2),(F(1,2),1,F(1,3),F(2,3)),
+                         (((F(1,2),F(1,3)),(1,2)),)))
+        self.assertTrue(verify_restriction((2,2),(1,2,3,4),(1,1),(F(5,2),),
+                         ((F(1,2),F(1,2)),(F(1,2),F(1,2)))))
+        self.assertEqual(flattening_rank((2,2),(F(1,2),1,F(1,3),F(2,3)),(0,)),1)
+        with self.assertRaises(ValueError):
+            verify_two_error((1,),(0,),(1<<255,),(1<<255,),(-(1<<255),),b=0,q=1,epsilon=0)
+
+
 if __name__ == '__main__':
     unittest.main()
