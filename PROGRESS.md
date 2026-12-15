@@ -40,3 +40,6 @@ For new releases, record commit SHA, CI run, changed contract and raw benchmark 
 
 | c996125 | Compact dependency/four-lane SIMD exact-head CI passed (49460755292). |
 | 7b58671 | Fixed projected endpoints, additive ABI 10, 25,150 exact vector comparisons across portable/SIMD builds and matched 14-case prepared comparison. Up to 55.71x on wide hypersparse packed endpoints; full integration CI pending. [Evidence](docs/SPARSE_BENCHMARK.md). |
+
+| bedc8f6 | Projected endpoint exact-head CI passed (49462161319). |
+| 50a38c5 | Certified structural-zero propagation and intermediate slot compaction, bounded final live-row index; 378 timing records, 25,150 projected oracle comparisons across both builds, dense regression and targeted sanitizer checks. [Evidence](docs/SPARSE_BENCHMARK.md). |

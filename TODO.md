@@ -148,7 +148,9 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [x] Compact intermediate dependency remapping and runtime four-lane AVX-512VL; all twelve four-vector medians improve, mixed single/16-vector results; isolated portable/SIMD correctness and sanitizers.
 - [x] Compact/SIMD exact-head CI passed (49460755292).
 - [x] Fixed-coordinate projected chain endpoints, native coordinate query and typed Python interface; isolated projected/dense/SciPy A/B and portable/SIMD correctness.
-- [ ] Verify projected endpoint integration CI; measure public Python packing/reconstruction, retained physical memory and independent cases; arbitrary sparse endpoint supports and general sparse matrix chains remain open.
+- [x] Projected endpoint exact-head CI passed (49462161319).
+- [x] Certified zero propagation and compact intermediate row pruning, original arithmetic/work bounds and endpoint maps preserved; isolated SIMD/portable tests and same-layout A/B.
+- [ ] Verify zero-pruning exact-head CI; investigate wide4096 regression, public Python packing/preparation and physical allocations, independent workloads and general sparse matrix chains.
 - [ ] S05/S06 remaining: general rational/tensor binary paths, adaptive workspace choices, optimize COO materialization and prepared API, measure allocation costs; pre-freeze new larger/rational/hypersparse cases. See docs/SPARSE_BENCHMARK.md.
 - [ ] Profile native sparse path and reduce serialization, key allocation and conversion overhead; larger and rational frozen holdouts before tuning. Do not add unrelated primitives or bump ABI for compatible changes.
 - [ ] Complete C++ readability cleanup and split translation units incrementally; prime validation repeated-cost optimisation and independent regression checks.

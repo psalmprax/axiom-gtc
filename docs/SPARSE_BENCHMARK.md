@@ -673,3 +673,66 @@ python benchmarks/csr_chain_projected_validate.py /tmp/new.so
 ```
 
 Next measure the full public Python path, coordinate packing/reconstruction, physical allocation and independent workloads. Arbitrary sparse endpoint supports, general sparse matrix-matrix chains, multicore scheduling and geometry-guided fusion remain open.
+
+## Certified structural zero propagation — 2026-12-15
+
+Source commit 50a38c5f021dccf6f179f4a70cbffb6384381edd. Prior projected endpoint exact-head CI passed on bedc8f6 (49462161319). No public API or ABI change. Opt-in projected plans now propagate structural support right-to-left during creation. A product whose input coordinate is provably zero for every packed input may be removed; a row without surviving terms is provably zero. Compact intermediate slots and remap consuming columns accordingly. Preserve original coefficient maxima, maximum row widths, work accounting, evaluation order, endpoint coordinate lists, and all-stage conservative overflow checks, including original large coefficients multiplying structural zeros. All potentially nonzero intermediate rows are still evaluated, whether used by the next stage or not. A final-stage live-row index is added only when at most a quarter of its original stored rows remain live and the index fits within logical payload savings. Final output is zero-filled in the original coordinate order before evaluating those rows. Dense mode retains original semantics; its performance was not remeasured. Logical scratch/output budget follows compact intermediate slot count, and may be smaller than before. Vector capacities, temporary remapping arrays and allocator overhead are not fully counted; reduced logical retained lengths do not prove reduced retained physical allocation.
+
+For structural support S_j at the input of matrix A_j, a row is potentially nonzero iff it contains a nonzero coefficient at a column in S_j. Induction proves every removed product is zero. This does not predict numerical cancellation. Original conservative arithmetic and work certification remain deliberately stronger than necessary after pruning; no reassociation or change to accepted arithmetic bounds.
+
+### Same-layout projected A/B
+
+Seven previous projected fixtures plus two deeper diagnostics, deep-wide = four 10000x10000 matrices at 0.002%, deep-medium = four 2048x2048 matrices at 0.03%. Both old and new projected plans return identical coordinate maps and packed outputs for identical inputs. Seven alternating execution batches per method/configuration, 30 invocations per batch at widest dimension <=4096, otherwise 10. Native preallocated buffers, independent Python exact integer oracle after warmup and each timed batch; conservative fixture bounds ensure no overflow. Creation samples seven per method, fixed old-then-new order, free excluded. No new SciPy comparison; unlike the previous dense/projected comparison, this A/B holds endpoint layout constant. Packing, Python wrapper, coordinate export and reconstruction excluded. Isolated GCC 14.2.0 C++17 -O3 builds, warnings as errors, same default-budget guard, x86-64 AVX-512-capable host, single-thread environment variables. Old suffix blob 8e6eb8014cf4355135bbcfdc7827f75a9f01b67a; final candidate 22c036dc674eca1b5f40e9b262216549b946da87.
+
+| Case / density | Vectors | Old projected µs | Pruned projected µs | Gain |
+|---|---:|---:|---:|---:|
+| wide / 0.001% | 4 | 5.890 | 5.342 | 1.10x |
+| wide / 0.001% | 16 | 15.350 | 14.729 | 1.04x |
+| wide4096 / 0.02% | 4 | 28.170 | 34.767 | 0.81x |
+| wide4096 / 0.02% | 16 | 81.528 | 77.465 | 1.05x |
+| rectangular-wide / 0.0005% | 4 | 1.930 | 1.879 | 1.03x |
+| rectangular-wide / 0.0005% | 16 | 3.393 | 3.341 | 1.02x |
+| wide100k / 1e-05% | 4 | 6.077 | 5.369 | 1.13x |
+| wide100k / 1e-05% | 16 | 16.544 | 15.266 | 1.08x |
+| small / 1% | 4 | 1.646 | 1.571 | 1.05x |
+| small / 1% | 16 | 2.503 | 2.261 | 1.11x |
+| dense-row / 20% | 4 | 5.872 | 5.931 | 0.99x |
+| dense-row / 20% | 16 | 14.524 | 13.994 | 1.04x |
+| empty / 0% | 4 | 1.062 | 1.066 | 1.00x |
+| empty / 0% | 16 | 1.049 | 1.055 | 0.99x |
+| deep-wide / 0.002% | 4 | 17.851 | 10.003 | 1.78x |
+| deep-wide / 0.002% | 16 | 50.109 | 29.116 | 1.72x |
+| deep-medium / 0.03% | 4 | 17.546 | 13.909 | 1.26x |
+| deep-medium / 0.03% | 16 | 53.021 | 34.993 | 1.52x |
+
+14/18 medians lower. Deep-wide four-vector 17.851 -> 10.003 µs (1.78x), sixteen-vector 50.109 -> 29.116 µs (1.72x). Exact structural counts on deep-wide: 8000 original terms, 2466 retained (69.175% fewer arithmetic terms per vector); deep-medium 5032 -> 2271. Original structural work charge unchanged. Wide4096/4 regresses 28.170 -> 34.767 µs (23.4% longer); dense-row/4 and empty cases slightly regress. Preparation adds work and may outweigh gains for few calls. Earlier prune-only and compact-row experiments showed mixed results; final candidate adds bounded live-output-row index. No universal acceleration or new external baseline claim. New deeper diagnostics were used to evaluate variants, not independent final holdouts. Seven repetitions and shared-host variation limit generalization.
+
+| Case | Old prepare µs | New prepare µs |
+|---|---:|---:|
+| wide | 112.428 | 110.035 |
+| wide4096 | 200.780 | 342.312 |
+| rectangular-wide | 85.397 | 70.836 |
+| wide100k | 794.558 | 681.409 |
+| small | 3.716 | 4.617 |
+| dense-row | 83.205 | 87.420 |
+| empty | 13.571 | 10.856 |
+| deep-wide | 341.601 | 377.895 |
+| deep-medium | 66.470 | 126.028 |
+
+Raw [final measurements](csr-chain-zero-prune-ab.csv): 378 records, 252 oracle-verified execution batches and 126 creation measurements. Blob 4f54e365fe492838ae4c12feda1a7009deecc82f. Earlier experiments retained as separate raw CSVs where available. No full public API or physical memory benchmark.
+
+### Verification
+
+Both SIMD and forced-portable isolated release builds passed projected differential suite: 500 seeded patterns and 12,575 exact vector comparisons per build, 320 concurrent transactional calls per build. Candidate SIMD also passed existing dense batch 12,575 comparisons/320 concurrent calls and dense single-plan 2,000 comparisons/320 concurrent calls. Targeted isolated ASan/UBSan tests passed on both builds, including structural-zero coefficient overflow rejection, original work charge, propagation across three matrices and unchanged output on failure. Two Python integration methods committed. Full repository integration CI required; no claimed full local-suite count. Exact source and benchmark transfer hashes checked.
+
+```bash
+git show bedc8f6c2218570705bde006b0faf2b0c64894a1:native/src/gtc.cpp > /tmp/old.cpp
+git show 50a38c5f021dccf6f179f4a70cbffb6384381edd:native/src/gtc.cpp > /tmp/new.cpp
+python benchmarks/csr_kernel_harness.py /tmp/old.cpp /tmp/old.so
+python benchmarks/csr_kernel_harness.py /tmp/new.cpp /tmp/new.so
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python benchmarks/csr_chain_zero_prune_ab.py /tmp/old.so /tmp/new.so
+python benchmarks/csr_chain_projected_validate.py /tmp/new.so
+```
+
+Next measure public Python end-to-end including preparation/packing and independent cases, address wide4096 regression and physical allocation accounting before claiming broader performance. General sparse matrix-matrix chains, adaptive arbitrary sparse inputs, multicore scheduling and geometry-guided fusion remain open.
