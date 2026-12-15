@@ -31,3 +31,5 @@ ABI 10 is the reference-release interface. Compatible changes do not increment t
 - [Backlog](TODO.md), [research roadmap](docs/PERFORMANCE_RESEARCH_ROADMAP.md), [progress and historical evidence](PROGRESS.md).
 
 Stable branch: master; integration: stage; active development: feature/reference-foundation. The verified dev12 reference baseline was fast-forwarded to stage and master. CI is required before further integration. This is a private research repository; no public distribution license has been selected.
+
+Specialized native CSR chain-vector action now evaluates right-associated chains without intermediate CSR objects; isolated prepared-ctypes A/B improves 3.46–9.59x on seven nonempty cases. See benchmark scope and remaining competitive evaluation in docs/SPARSE_BENCHMARK.md.

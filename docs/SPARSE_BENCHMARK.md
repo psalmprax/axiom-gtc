@@ -284,3 +284,55 @@ python benchmarks/csr_plan_preparation_ab.py /tmp/old-plan.so /tmp/new-plan.so
 ```
 
 Future work: full Python API and matched external benchmark; retained schedule allocation measurement; native sparse chains and fusion with explicit semantics. This change is scoped to symbolic CSR preparation and validation, not compiler lowering or native chain execution.
+
+## Native right-associated sparse matrix-chain vector action — 2026-12-15
+
+Source commit 864fcd9efae161a930b64c566e0fad8d9c5cfde8. Additive ABI-10 symbol gtc_csr_chain_apply_i64 and Python NativeEngine.csr_chain_apply_i64. Prior optimized symbolic preparation exact-head CI passed on 9a17ecc (49455275585). This is a specialized chain-vector operation, not a general sparse matrix-matrix chain compiler or an automatic planner.
+
+### Design and resource contract
+
+Evaluate A0 @ (A1 @ (... @ v)) with 1..128 compatible canonical CSR matrices, using two reusable-within-call dense int64 work vectors sized by the widest dimension (at most 100,000). Avoid intermediate CSR objects, indices, row offsets and cross-language calls. The final result is a dense int64 vector. All matrix patterns and nonzero coefficients are validated once per call; initial vector may contain zeros. The cumulative work budget charges every stored matrix coefficient, including those multiplied by zero (conservative for zero-vector shortcuts). The aggregate input-byte budget counts all CSR payloads and the dense vector; pointer arrays and metadata are not charged. The output-byte budget must cover one dense vector of the widest dimension, including the initial input width; actual two-buffer storage and allocator overhead are not fully charged. This contract intentionally differs from the per-product CSR nonzero and output-byte caps.
+
+For each stage, independently certify max row nnz * max absolute matrix coefficient * max absolute current vector value <= INT64_MAX, using division before multiplication. The absolute bound covers all intermediate products and partial sums. Unsigned magnitude handles INT64_MIN safely and rejects it; conservative rejection can occur even if cancellation would fit. Update the vector maximum during row accumulation. If any stage fails, the caller output is unchanged. No approximation, implicit fallback, reordering or reassociation. Only trusted, aligned, correctly sized and non-mutated raw arrays. No retained plan, no shared workspace cache, no parallel kernel.
+
+Example:
+```python
+from array import array
+result = engine.csr_chain_apply_i64(
+    [a_csr, b_csr, c_csr],
+    array("q", [1, 2, 3]),
+    max_multiplications=1_000_000,
+)
+```
+
+All inner dimensions must match, and the final matrix must have three columns for this example. The Python wrapper returns an array('q') and raises NotImplementedError if an older ABI-10 library lacks the optional symbol. The new path does not replace the existing general GMP kernels.
+
+### Matched chain-vector native API comparison
+
+Seven deterministic nonempty cases and one empty case. Square fixtures use the indicated dimension, density and chain length; rectangular case dimensions [32,128,64,256,16] at 3%. Both algorithms evaluate the identical right-associated expression and produce the same dense vector. Baseline: repeated calls to the current unplanned CSR matrix multiplication function with a one-column CSR operand, preallocated alternating CSR buffers, and final dense materialization. Candidate: one native chain action call with prepared descriptors and preallocated dense output. Both exclude Python input fixture generation, conversion to native arrays and argument preparation outside each timed callable; baseline includes successive ctypes invocations and final dense materialization. Candidate includes all per-call validation, dense scratch allocations and computation. Thus this measures specialized direct-ctypes chain API execution, not a pure kernel comparison or complete public Python API performance.
+
+Exact extracted previous symbolic suffix e4e36a4fc272473e780bb193af4acb01292bfe9e and appended chain code blob 7eb32f4b9566e04feaf33150b85dd4f5a414d456 verified. Isolated native shared library with common minimal default-budget guard, GCC 14.2.0 -O3 C++17, warnings as errors, Linux x86_64 AMD EPYC 9V74, five visible CPUs, Python 3.13.5. Nine alternating batches per method and case, 50 calls per batch at max dimension <=256, otherwise 20. Both warmed up, oracle checked after each batch using independently computed Python arbitrary-precision integers. Medians in microseconds.
+
+| Matrix / density | Matrices | Sequential CSR µs | Native chain µs | Speedup |
+|---|---:|---:|---:|---:|
+| 64 / 1% | 8 | 45.552 | 4.749 | 9.59x |
+| 64 / 10% | 4 | 47.501 | 9.106 | 5.22x |
+| 256 / 1% | 4 | 112.809 | 15.297 | 7.37x |
+| 256 / 5% | 4 | 203.107 | 58.712 | 3.46x |
+| 512 / 1% | 8 | 441.476 | 108.025 | 4.09x |
+| 1024 / 0.5% | 4 | 564.003 | 107.133 | 5.26x |
+| 2048 / 0% | 4 | 399.320 | 26.626 | 15.00x |
+| rectangular / 3% | 4 | 35.366 | 7.688 | 4.60x |
+
+All eight medians improved. Nonempty case gains range from 3.46x to 9.59x; the largest square nonempty fixture 1024/0.5%, four matrices, improved from 564.003 to 107.133 µs (5.26x). Empty case 14.997x, not representative of nonempty arithmetic. These results do not generalize to full matrix-matrix chains, arbitrary-precision arithmetic, arbitrary sparsity, or comparisons with SciPy's specialized matvec. No new external competitive baseline, allocator/RSS measurement or full public Python API timing in this batch. Do not combine with earlier multiplication or plan speedups. [Raw timing data](csr-chain-ab.csv), 144 records, SHA 6e699bd79fa22c5d06fb92d14f49fa5ee1bc840e. Nine batches and host noise limit statistical claims.
+
+### Verification and reproduction
+
+Isolated differential harness passed 500 seeded rectangular chains and 320 additional concurrent independent chains, comparing both native methods to exact integer oracle and checking insufficient aggregate work rejection with unchanged output. Isolated ASan/UBSan smoke passed (late-stage overflow, INT64_MIN, malformed offsets, zero values, work and output-byte boundaries). Python wrapper and three integration methods syntax-compiled locally; full checkout unavailable locally, so the complete native/Python/Rust matrix, including aggregate input-byte boundary tests, is subject to remote CI. Source/benchmark/test transfer blob hashes verified. Native ABI version unchanged.
+
+```bash
+python benchmarks/csr_chain_ab.py build/native/libaxiom_gtc_native.so
+python benchmarks/csr_chain_validate.py build/native/libaxiom_gtc_native.so
+```
+
+For isolated reproduction, extract the current CSR suffix via benchmarks/csr_kernel_harness.py. Next: matched SciPy sparse-matrix-vector chain benchmark and full API evaluation, measure dense-workspace costs and develop an adaptive sparse-vector path for very wide hypersparse stages; only then extend to general matrix-matrix chains, safe fusion and measured geometry-guided planning.
