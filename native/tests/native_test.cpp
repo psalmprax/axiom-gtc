@@ -187,5 +187,20 @@ int main() {
             CHECK(cnt==2&&rr[0]==0&&rr[1]==2&&rc[0]==63&&rc[1]==129&&rv[0]==10&&rv[1]==-2&&rc[2]==99);
         }
     }
+    // Fixed-pattern reusable plan; capacity checks are conservative.
+    const uint32_t plan_ar[]={0,2},plan_ac[]={0,1},plan_br[]={0,2,3},plan_bc[]={0,1,0};
+    const int64_t plan_av[]={2,-2},plan_bv[]={3,5,3};
+    void* plan_handle=nullptr;size_t plan_nnz=99,plan_products=99;
+    CHECK(gtc_csr_plan_create(1,2,2,plan_ar,plan_ac,2,plan_br,plan_bc,3,3,2,&plan_handle,&plan_nnz,&plan_products)==0);
+    CHECK(plan_handle&&plan_nnz==2&&plan_products==3);
+    uint32_t plan_rr[]={99,99},plan_rc[]={99,99};int64_t plan_rv[]={99,99};size_t plan_count=99;
+    CHECK(gtc_csr_plan_execute(plan_handle,plan_av,2,plan_bv,3,2,2,plan_rr,plan_rc,plan_rv,2,&plan_count)==1);
+    CHECK(plan_count==99&&plan_rr[0]==99&&plan_rc[0]==99&&plan_rv[0]==99);
+    CHECK(gtc_csr_plan_execute(plan_handle,plan_av,2,plan_bv,3,3,2,plan_rr,plan_rc,plan_rv,1,&plan_count)==4);
+    CHECK(plan_count==99&&plan_rr[0]==99&&plan_rc[0]==99&&plan_rv[0]==99);
+    CHECK(gtc_csr_plan_execute(plan_handle,plan_av,2,plan_bv,3,3,2,plan_rr,plan_rc,plan_rv,2,&plan_count)==0);
+    CHECK(plan_count==1&&plan_rr[0]==0&&plan_rr[1]==1&&plan_rc[0]==1&&plan_rv[0]==10);
+    gtc_csr_plan_free(plan_handle);
+    gtc_csr_plan_free(nullptr);
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";
 }

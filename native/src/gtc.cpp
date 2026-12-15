@@ -10,6 +10,7 @@
 #include <string>
 #include <vector>
 #include <type_traits>
+#include <utility>
 namespace {
 constexpr size_t entries=100000, rank_limit=16, bits=4096, token_limit=2500;
 constexpr uint64_t work_limit=10000000;
@@ -1057,5 +1058,121 @@ extern "C" int gtc_csr_matmul_i64(size_t m,size_t k,size_t n,
         }
         };
         if(direct)execute(std::true_type{});else execute(std::false_type{});
+    });
+}
+
+namespace {
+// Immutable schedule for a fixed canonical CSR pattern. Numeric values are
+// supplied separately and independently checked on every execution.
+struct CsrSymbolicPlan {
+    size_t m,k,n,an,bn;
+    std::vector<uint32_t> rows,cols,offsets;
+    struct Term { uint32_t b,slot; };
+    std::vector<Term> terms;
+};
+constexpr size_t symbolic_work_limit=1000000;
+void plan_input_bytes(size_t bytes){
+    if(bytes>input_remaining)throw InputBudgetExceeded{};
+    input_remaining-=bytes;
+}
+bool plan_aligned(const void* p,size_t alignment){
+    return reinterpret_cast<uintptr_t>(p)%alignment==0;
+}
+void plan_pattern(size_t rows,size_t cols,const uint32_t* rp,const uint32_t* ci,size_t nnz){
+    require(rp&&(!nnz||ci)&&plan_aligned(rp,alignof(uint32_t))&&plan_aligned(ci,alignof(uint32_t)));
+    require(rp[0]==0&&rp[rows]==nnz);
+    for(size_t i=0;i<rows;++i){
+        require(rp[i]<=rp[i+1]&&rp[i+1]<=nnz);
+        for(size_t j=rp[i];j<rp[i+1];++j)
+            require(ci[j]<cols&&(j==rp[i]||ci[j-1]<ci[j]));
+    }
+}
+}
+extern "C" int gtc_csr_plan_create(size_t m,size_t k,size_t n,
+    const uint32_t* ar,const uint32_t* ac,size_t an,
+    const uint32_t* br,const uint32_t* bc,size_t bn,
+    uint64_t work,size_t cap,void** out,size_t* symbolic_nnz,size_t* products){
+    return guard([&]{
+        require(out&&symbolic_nnz&&products&&plan_aligned(out,alignof(void*))&&
+                plan_aligned(symbolic_nnz,alignof(size_t))&&plan_aligned(products,alignof(size_t)));
+        require(m>0&&m<=entries&&k>0&&k<=entries&&n>0&&n<=entries);
+        require(an<=entries&&bn<=entries&&work<=work_limit&&cap<=entries);
+        plan_input_bytes((m+k+2+an+bn)*sizeof(uint32_t));
+        plan_pattern(m,k,ar,ac,an);plan_pattern(k,n,br,bc,bn);
+        size_t total=0;
+        const size_t limit=std::min<uint64_t>(work,symbolic_work_limit);
+        for(size_t x=0;x<an;++x){
+            const size_t count=br[ac[x]+1]-br[ac[x]];
+            require(count<=limit-total);total+=count;
+        }
+        CsrSymbolicPlan plan{m,k,n,an,bn,{},{},{},{}};
+        plan.rows.resize(m+1,0);plan.offsets.resize(an+1,0);
+        plan.terms.reserve(total);
+        std::vector<uint32_t> slots(n,0),touched;
+        std::vector<unsigned char> seen(n,0);
+        for(size_t i=0;i<m;++i){
+            for(size_t x=ar[i];x<ar[i+1];++x)
+                for(size_t y=br[ac[x]];y<br[ac[x]+1];++y){
+                    const auto j=bc[y];
+                    if(!seen[j]){seen[j]=1;touched.push_back(j);}
+                }
+            require(touched.size()<=cap-plan.cols.size());
+            std::sort(touched.begin(),touched.end());
+            for(auto j:touched){slots[j]=static_cast<uint32_t>(plan.cols.size());plan.cols.push_back(j);seen[j]=0;}
+            touched.clear();
+            for(size_t x=ar[i];x<ar[i+1];++x){
+                for(size_t y=br[ac[x]];y<br[ac[x]+1];++y)
+                    plan.terms.push_back({static_cast<uint32_t>(y),slots[bc[y]]});
+                plan.offsets[x+1]=static_cast<uint32_t>(plan.terms.size());
+            }
+            plan.rows[i+1]=static_cast<uint32_t>(plan.cols.size());
+        }
+        auto* result=new CsrSymbolicPlan(std::move(plan));
+        *symbolic_nnz=result->cols.size();*products=result->terms.size();*out=result;
+    });
+}
+extern "C" void gtc_csr_plan_free(void* handle){delete static_cast<CsrSymbolicPlan*>(handle);}
+extern "C" int gtc_csr_plan_execute(const void* handle,
+    const int64_t* av,size_t an,const int64_t* bv,size_t bn,
+    uint64_t work,size_t cap,uint32_t* cr,uint32_t* cc,int64_t* cv,
+    size_t capacity,size_t* count){
+    return guard([&]{
+        require(handle&&plan_aligned(handle,alignof(CsrSymbolicPlan)));
+        const auto& p=*static_cast<const CsrSymbolicPlan*>(handle);
+        require(an==p.an&&bn==p.bn&&work<=work_limit&&cap<=entries&&capacity<=cap);
+        require(cr&&count&&(!an||av)&&(!bn||bv)&&(!capacity||(cc&&cv)));
+        require(plan_aligned(av,alignof(int64_t))&&plan_aligned(bv,alignof(int64_t))&&
+                plan_aligned(cr,alignof(uint32_t))&&plan_aligned(cc,alignof(uint32_t))&&
+                plan_aligned(cv,alignof(int64_t))&&plan_aligned(count,alignof(size_t)));
+        plan_input_bytes((an+bn)*sizeof(int64_t));
+        require(p.terms.size()<=work&&p.cols.size()<=cap);
+        if(p.cols.size()>capacity)throw OutputBudgetExceeded{};
+        check_output((p.m+1)*sizeof(uint32_t),p.cols.size()*(sizeof(uint32_t)+sizeof(int64_t)));
+        auto bound_values=[](const int64_t* v,size_t count){
+            uint64_t largest=0;
+            for(size_t i=0;i<count;++i){
+                require(v[i]!=0&&v[i]!=std::numeric_limits<int64_t>::min());
+                largest=std::max(largest,static_cast<uint64_t>(v[i]<0?-v[i]:v[i]));
+            }
+            return largest;
+        };
+        constexpr uint64_t limit=std::numeric_limits<int64_t>::max();
+        const auto ma=bound_values(av,an),mb=bound_values(bv,bn);
+        require(!ma||!mb||(ma<=limit/mb&&ma*mb<=limit/p.k));
+        std::vector<int64_t> sums(p.cols.size(),0);
+        for(size_t x=0;x<an;++x){
+            const int64_t coefficient=av[x];
+            for(size_t j=p.offsets[x];j<p.offsets[x+1];++j){
+                const auto t=p.terms[j];sums[t.slot]+=coefficient*bv[t.b];
+            }
+        }
+        // All potential errors and allocations precede publication.
+        size_t written=0;cr[0]=0;
+        for(size_t i=0;i<p.m;++i){
+            for(size_t j=p.rows[i];j<p.rows[i+1];++j)
+                if(sums[j]){cc[written]=p.cols[j];cv[written++]=sums[j];}
+            cr[i+1]=static_cast<uint32_t>(written);
+        }
+        *count=written;
     });
 }

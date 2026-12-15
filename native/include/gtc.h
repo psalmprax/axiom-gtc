@@ -119,6 +119,28 @@ int gtc_csr_matmul_i64(size_t m, size_t k, size_t n,
     const uint32_t *br, const uint32_t *bc, const int64_t *bv, size_t bn,
     uint64_t work, size_t cap, uint32_t *cr, uint32_t *cc, int64_t *cv,
     size_t capacity, size_t *count);
+/* Optional ABI 10 reusable fixed-pattern CSR schedule. Pattern arrays have
+   m+1/k+1 offsets and an/bn indices, canonical sorted unique coordinates.
+   Copies a bounded schedule (at most 1,000,000 matching products and cap
+   symbolic entries). Creation counts pattern bytes, not retained allocation.
+   Success publishes a new owned handle and symbolic counts; failure leaves
+   all outputs unchanged. Free once; no concurrent free/use. Concurrent
+   executions may share an immutable handle with distinct output buffers.
+   Execute values follow original pattern order, all nonzero int64 excluding
+   INT64_MIN; arithmetic bound independently verified. Requires full symbolic
+   support to fit cap, capacity and output bytes even after cancellation.
+   Input budget counts numeric arrays; no partial output on failure. All raw
+   buffers must be aligned, nonoverlapping as applicable and not concurrently
+   modified. Handles and pointer lengths are trusted. */
+int gtc_csr_plan_create(size_t m, size_t k, size_t n,
+    const uint32_t *ar, const uint32_t *ac, size_t an,
+    const uint32_t *br, const uint32_t *bc, size_t bn,
+    uint64_t work, size_t cap, void **out, size_t *symbolic_nnz, size_t *products);
+int gtc_csr_plan_execute(const void *handle,
+    const int64_t *av, size_t an, const int64_t *bv, size_t bn,
+    uint64_t work, size_t cap, uint32_t *cr, uint32_t *cc, int64_t *cv,
+    size_t capacity, size_t *count);
+void gtc_csr_plan_free(void *handle);
 void gtc_free(char *p);
 #ifdef __cplusplus
 }

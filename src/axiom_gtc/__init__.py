@@ -33,3 +33,6 @@ __all__ += ['ArithmeticPlan','integer_dot']
 
 from .csr import CSRMatrixI64
 __all__ += ['CSRMatrixI64']
+
+from .csr_plan import CSRPlanI64
+__all__ += ['CSRPlanI64']
