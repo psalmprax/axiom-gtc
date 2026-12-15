@@ -6,7 +6,7 @@ lexicographically sorted, nonzero and duplicate-free. No dense tensor allocation
 import json
 from fractions import Fraction
 from itertools import combinations, product
-from math import gcd, prod
+from math import gcd, isqrt, prod
 from .finite_certificates import _field, _q, _reduce
 
 MAX_DIM = 10**9
@@ -446,14 +446,15 @@ def discover_matrix_subrank(shape, source, dimension, *, prime=None):
 
 
 def _det2(a, b, c, d, prime):
-    return (a * d - b * c) % prime
+    return _reduce(_reduce(a * d, prime) - _reduce(b * c, prime), prime)
 
 
 def _inverse_columns2(u, v, prime):
-    """Inverse of the two-column matrix [u v], over F_p."""
-    inv = pow(_det2(u[0], v[0], u[1], v[1], prime), -1, prime)
-    return ((v[1] * inv % prime, -v[0] * inv % prime),
-            (-u[1] * inv % prime, u[0] * inv % prime))
+    """Exact inverse of the two-column matrix [u v]."""
+    det = _det2(u[0], v[0], u[1], v[1], prime)
+    inv = _q(1 / det) if prime is None else pow(det, -1, prime)
+    return ((_reduce(v[1] * inv, prime), _reduce(-v[0] * inv, prime)),
+            (_reduce(-u[1] * inv, prime), _reduce(u[0] * inv, prime)))
 
 
 def _rank_one_factors2(matrix, prime):
@@ -463,16 +464,40 @@ def _rank_one_factors2(matrix, prime):
     u = (a, c) if a or c else (b, d)
     pivot_row = 0 if u[0] else 1
     row = matrix[2 * pivot_row:2 * pivot_row + 2]
-    inv = pow(u[pivot_row], -1, prime)
-    return u, tuple(v * inv % prime for v in row)
+    inv = _q(1 / u[pivot_row]) if prime is None else pow(u[pivot_row], -1, prime)
+    return u, tuple(_reduce(v * inv, prime) for v in row)
 
 
-def discover_order3_subrank2(shape, source, *, prime, candidate_budget=256,
+def _rational_rank_one_directions(first, second):
+    # Homogeneous det(s * first + t * second) = c*s² + b*s*t + a*t².
+    c, a = _det2(*first, None), _det2(*second, None)
+    a0, a1, a2, a3 = first
+    b0, b1, b2, b3 = second
+    b = _q(_q(_q(a0*b3) + _q(b0*a3)) - _q(_q(a1*b2) + _q(b1*a2)))
+    if not a:
+        if not b:
+            # At most the direction at infinity unless the polynomial is
+            # identically zero. In either case no certifying pair exists.
+            return ()
+        return ((1, _q(-c / b)), (0, 1))
+    delta = _q(_q(b*b) - _q(4*_q(a*c)))
+    if delta <= 0:
+        return ()
+    n, d = isqrt(delta.numerator), isqrt(delta.denominator)
+    if n*n != delta.numerator or d*d != delta.denominator:
+        return ()
+    discriminant_root = Fraction(n, d)
+    denominator = _q(2*a)
+    return ((1, _q(_q(-b - discriminant_root) / denominator)),
+            (1, _q(_q(-b + discriminant_root) / denominator)))
+
+
+def discover_order3_subrank2(shape, source, *, prime=None, candidate_budget=256,
                              work_budget=MAX_WORK):
     """Search coordinate 2x2x2 blocks for a *mixed-map* diagonal witness.
 
-    For each block, enumerate projective directions of its two matrix
-    slices over a prime field p <= 31. Two rank-one slice combinations
+    For each block, solve its determinant pencil over Q or enumerate
+    projective directions over a prime field p <= 31. Two rank-one combinations
     whose left and right factors are each independent yield a witness.
     Exhausting the restricted family never gives a tensor subrank upper
     bound. Budget exhaustion returns no map; proof budget errors fail shut.
@@ -481,8 +506,8 @@ def discover_order3_subrank2(shape, source, *, prime, candidate_budget=256,
     _field(prime)
     if len(shape) != 3 or min(shape) < 2:
         raise ValueError('expected an order-three tensor with dimensions at least two')
-    if prime is None or prime > 31:
-        raise ValueError('order-three search requires a prime field p <= 31')
+    if prime is not None and prime > 31:
+        raise ValueError('order-three search requires Q or a prime field p <= 31')
     if type(candidate_budget) is not int or not 0 <= candidate_budget <= MAX_STORED:
         raise ValueError('invalid candidate budget')
     if type(work_budget) is not int or not 0 <= work_budget <= MAX_WORK:
@@ -501,7 +526,8 @@ def discover_order3_subrank2(shape, source, *, prime, candidate_budget=256,
     axes = tuple(sorted({ix[leg] for ix in entries}) for leg in range(3))
     if any(len(axis) < 2 for axis in axes):
         return result('no_block_witness')
-    directions = tuple((1, t) for t in range(prime)) + ((0, 1),)
+    directions = (tuple((1, t) for t in range(prime)) + ((0, 1),)
+                  if prime is not None else ())
     # At most eight stored inputs inside a selected block, each mapping to
     # at most eight output paths; replay also scans all input support.
     replay = 3 * len(entries) + 8 * 8 * 4
@@ -509,7 +535,7 @@ def discover_order3_subrank2(shape, source, *, prime, candidate_budget=256,
     for rows in combinations(axes[0], 2):
         for cols in combinations(axes[1], 2):
             for slices in combinations(axes[2], 2):
-                block_work = 16
+                block_work = 16 if prime is not None else 80
                 if examined >= candidate_budget or work + block_work > work_budget:
                     return result('exhausted')
                 examined += 1
@@ -519,12 +545,15 @@ def discover_order3_subrank2(shape, source, *, prime, candidate_budget=256,
                     for k in slices
                 )
                 rank_ones = []
-                for a, b in directions:
+                candidates = (directions if prime is not None else
+                              _rational_rank_one_directions(first, second))
+                for a, b in candidates:
                     if work + 32 > work_budget:
                         return result('exhausted')
                     work += 32
                     factors = _rank_one_factors2(
-                        tuple((a*x + b*y) % prime for x, y in zip(first, second)),
+                        tuple(_reduce(_reduce(a*x, prime) + _reduce(b*y, prime), prime)
+                              for x, y in zip(first, second)),
                         prime,
                     )
                     if factors is None:

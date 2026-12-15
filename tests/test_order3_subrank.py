@@ -1,5 +1,7 @@
 """Order-three mixed-map witness controls and a small orbit oracle."""
+from fractions import Fraction
 from itertools import product
+from math import isqrt
 from unittest import TestCase
 
 from axiom_gtc.sparse_certificates import (
@@ -87,7 +89,7 @@ class OrderThreeSubrankTests(TestCase):
             (2, 2, 2), TARGET, prime=2, candidate_budget=0)['status'], 'exhausted')
 
     def test_invalid_inputs(self):
-        for prime in (None, 4, 37, True):
+        for prime in (4, 37, True):
             with self.subTest(prime=prime), self.assertRaises(ValueError):
                 discover_order3_subrank2((2, 2, 2), TARGET, prime=prime)
         for shape in ((2, 2), (1, 2, 2), (2, 2, 2, 2)):
@@ -95,3 +97,72 @@ class OrderThreeSubrankTests(TestCase):
                 discover_order3_subrank2(shape, TARGET, prime=2)
         with self.assertRaisesRegex(ValueError, 'duplicate'):
             discover_order3_subrank2((2, 2, 2), (TARGET[0],)*2, prime=2)
+
+
+class RationalOrderThreeSubrankTests(TestCase):
+    def assert_replay(self, entries, result):
+        self.assertEqual(result['status'], 'found')
+        self.assertTrue(verify_sparse_restriction(
+            (2, 2, 2), entries, (2, 2, 2), TARGET, result['maps']))
+
+    def test_exact_discriminant_oracle_on_ternary_coefficients(self):
+        # A regular binary quadratic splits into two distinct rational
+        # projective roots iff its discriminant is a nonzero square. This
+        # includes a simple root at infinity when the leading term is zero.
+        # With two distinct roots, the nonzero singular slices are rank one.
+        # Their factors must be independent on both sides: otherwise every
+        # combination would be singular, contrary to regularity.
+        for values in product((-1, 0, 1), repeat=8):
+            a, b, c, d, e, f, g, h = values
+            # Lexicographic tensor layout varies the slice axis fastest.
+            det_at_0 = a*g - c*e
+            det_at_1 = (a+b)*(g+h) - (c+d)*(e+f)
+            det_at_inf = b*h - d*f
+            linear = det_at_1 - det_at_0 - det_at_inf
+            disc = linear**2 - 4*det_at_0*det_at_inf
+            split = disc > 0 and isqrt(disc)**2 == disc
+            entries = tuple((ix, v) for ix, v in zip(COORDS, values) if v)
+            result = discover_order3_subrank2((2, 2, 2), entries)
+            if split:
+                self.assert_replay(entries, result)
+            else:
+                self.assertEqual(result['status'], 'no_block_witness')
+                self.assertNotIn('rank', result)
+
+    def test_known_fractional_change_of_basis_and_determinism(self):
+        # Build two rank-one terms directly with invertible factor pairs,
+        # an oracle different from finding quadratic roots.
+        u1, u2 = (Fraction(2, 3), 1), (1, Fraction(3, 5))
+        v1, v2 = (1, Fraction(-3, 7)), (Fraction(5, 2), 1)
+        w1, w2 = (Fraction(1, 5), Fraction(-1, 3)), (1, Fraction(7, 11))
+        entries = tuple((ix, v) for ix in COORDS
+                        if (v := u1[ix[0]]*v1[ix[1]]*w1[ix[2]]
+                            + u2[ix[0]]*v2[ix[1]]*w2[ix[2]]))
+        result = discover_order3_subrank2((2, 2, 2), entries)
+        self.assert_replay(entries, result)
+        self.assertEqual(result, discover_order3_subrank2((2, 2, 2), entries, prime=None))
+        self.assertEqual(discover_coordinate_subrank(
+            (2, 2, 2), entries, 2)['status'], 'no_coordinate_witness')
+
+    def test_no_rational_root_repeated_root_and_infinity(self):
+        # Identity and the 90-degree rotation give det(I+tR)=1+t².
+        nonsplit = (((0, 0, 0), 1), ((0, 1, 1), -1),
+                    ((1, 0, 1), 1), ((1, 1, 0), 1))
+        w = (((0, 0, 1), 1), ((0, 1, 0), 1), ((1, 0, 0), 1))
+        for entries in (nonsplit, w):
+            self.assertEqual(discover_order3_subrank2(
+                (2, 2, 2), entries)['status'], 'no_block_witness')
+        self.assert_replay(TARGET, discover_order3_subrank2((2, 2, 2), TARGET))
+
+    def test_rational_budget_and_coefficient_growth_fail_closed(self):
+        complete = discover_order3_subrank2((2, 2, 2), TARGET)
+        partial = discover_order3_subrank2(
+            (2, 2, 2), TARGET, work_budget=complete['work'] - 1)
+        self.assertEqual(partial['status'], 'exhausted')
+        self.assertNotIn('maps', partial)
+        self.assertEqual(complete, discover_order3_subrank2(
+            (2, 2, 2), TARGET, work_budget=complete['work']))
+        big = 1 << 250
+        entries = (((0, 0, 0), big), ((0, 1, 1), 1), ((1, 1, 0), big))
+        with self.assertRaisesRegex(ValueError, 'coefficient bound'):
+            discover_order3_subrank2((2, 2, 2), entries)
