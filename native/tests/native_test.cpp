@@ -219,5 +219,26 @@ int main() {
     CHECK(gtc_csr_chain_apply_i64(2,chain_dims,chain_rows,chain_cols,chain_values,chain_counts,chain_x,1,2,chain_out,1)==0&&chain_out[0]==18);
     chain_out[0]=99;chain_val[0]=int64_t(1)<<31;
     CHECK(gtc_csr_chain_apply_i64(2,chain_dims,chain_rows,chain_cols,chain_values,chain_counts,chain_x,1,2,chain_out,1)==1&&chain_out[0]==99);
+    // Hypersparse validation and zero shortcuts preserve rejection.
+    const size_t hs_dims[]={8,3},hs_counts[]={2};
+    uint32_t hs_rp[]={0,2,2,2,2,2,2,2,2},hs_ci[]={0,2};
+    const uint32_t* hs_rows[]={hs_rp};const uint32_t* hs_cols[]={hs_ci};
+    int64_t hs_vals[]={3,-3},hs_vec[]={2,0,2},hs_out[8];
+    const int64_t* hs_values[]={hs_vals};
+    auto hs_call=[&](){return gtc_csr_chain_apply_i64(1,hs_dims,hs_rows,hs_cols,hs_values,hs_counts,hs_vec,3,2,hs_out,8);};
+    auto hs_unchanged=[&](){return std::all_of(hs_out,hs_out+8,[](int64_t a){return a==99;});};
+    std::fill_n(hs_out,8,99);hs_rp[1]=3;
+    CHECK(hs_call()==1&&hs_unchanged());hs_rp[1]=2;
+    hs_ci[1]=0;CHECK(hs_call()==1&&hs_unchanged());
+    hs_ci[1]=3;CHECK(hs_call()==1&&hs_unchanged());hs_ci[1]=2;
+    hs_vec[0]=hs_vec[2]=0;hs_vals[1]=0;
+    CHECK(hs_call()==1&&hs_unchanged());hs_vals[1]=-3;
+    CHECK(hs_call()==0&&std::all_of(hs_out,hs_out+8,[](int64_t a){return a==0;}));
+    const size_t zo_dims[]={1,1,1},zo_counts[]={0,1};
+    const uint32_t zo_r0[]={0,0},zo_r1[]={0,1},zo_ci[]={0};
+    const uint32_t* zo_rows[]={zo_r0,zo_r1};const uint32_t* zo_cols[]={nullptr,zo_ci};
+    const int64_t zo_large[]={INT64_MAX},zo_vec[]={2};const int64_t* zo_vals[]={nullptr,zo_large};
+    int64_t zo_out=99;
+    CHECK(gtc_csr_chain_apply_i64(2,zo_dims,zo_rows,zo_cols,zo_vals,zo_counts,zo_vec,1,1,&zo_out,1)==1&&zo_out==99);
     std::cout << "Native ABI contraction, arithmetic and geometry checks passed\n";
 }

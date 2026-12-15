@@ -10,6 +10,7 @@
 #include <string>
 #include <vector>
 #include <type_traits>
+#include <memory>
 #include <utility>
 namespace {
 constexpr size_t entries=100000, rank_limit=16, bits=4096, token_limit=2500;
@@ -1229,40 +1230,78 @@ extern "C" int gtc_csr_chain_apply_i64(size_t length,const size_t* dims,
         auto magnitude=[](int64_t x){const auto u=static_cast<uint64_t>(x);return x<0?uint64_t(0)-u:u;};
         // Preflight all original inputs and the cumulative structural work.
         uint64_t remaining=work;
-        std::vector<uint64_t> maxima(length,0),row_width(length,0);
+        uint64_t maxima[128]={},row_width[128]={};
         for(size_t i=0;i<length;++i){
             const size_t nnz=counts[i];
             require(nnz<=entries&&nnz<=remaining);remaining-=nnz;
             require((!nnz||values[i])&&plan_aligned(values[i],alignof(int64_t)));
             plan_input_bytes((dims[i]+1)*sizeof(uint32_t)+nnz*(sizeof(uint32_t)+sizeof(int64_t)));
-            plan_pattern(dims[i],dims[i+1],rows[i],cols[i],nnz);
+            const auto* rp=rows[i];const auto* ci=cols[i];
+            require(rp&&(!nnz||ci)&&plan_aligned(rp,alignof(uint32_t))&&plan_aligned(ci,alignof(uint32_t)));
+            require(rp[0]==0&&rp[dims[i]]==nnz);
+            bool invalid=false;
+            if(!nnz){
+                require(std::all_of(rp,rp+dims[i]+1,[](uint32_t x){return x==0;}));
+            }else if(nnz<=dims[i]/4){
+                uint32_t widest=0;
+                for(size_t j=0;j<dims[i];++j){
+                    const auto first=rp[j],last=rp[j+1];
+                    invalid |= first>last;
+                    widest=std::max(widest,last-first);
+                }
+                require(!invalid);
+                row_width[i]=widest;
+                // Monotone endpoints certify every row offset before access.
+                for(size_t x=0;x<nnz;++x)invalid |= ci[x]>=dims[i+1];
+                if(widest>1){
+                    for(size_t j=0;j<dims[i];++j){
+                        const size_t first=rp[j],last=rp[j+1];
+                        for(size_t x=first+1;x<last;++x)invalid |= ci[x-1]>=ci[x];
+                    }
+                }
+                require(!invalid);
+            }else{
+                for(size_t j=0;j<dims[i];++j){
+                    const size_t first=rp[j],last=rp[j+1];
+                    require(first<=last&&last<=nnz);
+                    row_width[i]=std::max<uint64_t>(row_width[i],last-first);
+                    if(first==last)continue;
+                    invalid |= ci[last-1]>=dims[i+1];
+                    for(size_t x=first+1;x<last;++x)invalid |= ci[x-1]>=ci[x];
+                }
+                require(!invalid);
+            }
             bool zero=false;
             for(size_t j=0;j<nnz;++j){zero|=values[i][j]==0;maxima[i]=std::max(maxima[i],magnitude(values[i][j]));}
             require(!zero&&maxima[i]<=limit);
-            for(size_t j=0;j<dims[i];++j)row_width[i]=std::max<uint64_t>(row_width[i],rows[i][j+1]-rows[i][j]);
         }
         uint64_t current_max=0;
         for(size_t j=0;j<vector_length;++j)current_max=std::max(current_max,magnitude(vector[j]));
         require(current_max<=limit);
-        // Two bounded dense work vectors, no intermediate coordinate arrays.
-        std::vector<int64_t> a(width),b(width);
-        std::copy(vector,vector+vector_length,a.begin());
+        // Original vector is borrowed. All inputs have been validated; a zero
+        // intermediate stays zero through every remaining stage.
+        if(!current_max){std::fill_n(out,out_length,int64_t(0));return;}
+        std::unique_ptr<int64_t[]> scratch(length>1?new int64_t[2*width]:nullptr);
+        const int64_t* current=vector;
+        int64_t* next=scratch.get();
         for(size_t i=length;i-->0;){
             const auto ma=maxima[i],mb=current_max,rw=row_width[i];
             require(!ma||!mb||(!rw||(ma<=limit/mb&&ma*mb<=limit/rw)));
+            if(!ma||!mb){std::fill_n(out,out_length,int64_t(0));return;}
+            // Final stage has no remaining failure path. Its arithmetic is
+            // certified before publication; only intermediate stages use scratch.
+            if(i==0)next=out;
             current_max=0;
-            if(!ma||!mb){std::fill_n(b.begin(),dims[i],int64_t(0));}
-            else{
-                const auto* rp=rows[i];const auto* ci=cols[i];const auto* v=values[i];
-                for(size_t row=0;row<dims[i];++row){
-                    int64_t sum=0;
-                    for(size_t j=rp[row];j<rp[row+1];++j)sum+=v[j]*a[ci[j]];
-                    b[row]=sum;current_max=std::max(current_max,magnitude(sum));
-                }
+            const auto* rp=rows[i];const auto* ci=cols[i];const auto* v=values[i];
+            for(size_t row=0;row<dims[i];++row){
+                int64_t sum=0;
+                for(size_t j=rp[row];j<rp[row+1];++j)sum+=v[j]*current[ci[j]];
+                next[row]=sum;
+                if(i)current_max=std::max(current_max,magnitude(sum));
             }
-            a.swap(b);
+            if(!i)return;
+            if(!current_max){std::fill_n(out,out_length,int64_t(0));return;}
+            current=next;next=(next==scratch.get()?scratch.get()+width:scratch.get());
         }
-        // Publication only after every stage has succeeded.
-        std::copy_n(a.begin(),out_length,out);
     });
 }

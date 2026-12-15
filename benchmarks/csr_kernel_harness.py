@@ -13,6 +13,7 @@ PREAMBLE = r'''#include <algorithm>
 #include <vector>
 #include <limits>
 #include <type_traits>
+#include <memory>
 #include <stdexcept>
 constexpr size_t entries=100000;
 constexpr uint64_t work_limit=10000000;

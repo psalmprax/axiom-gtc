@@ -54,3 +54,25 @@ class CSRChainTests(unittest.TestCase):
         for mats,v in (([],x),([a,empty],x),([a],array('q',[1,2])),([a]*129,x)):
             with self.assertRaises(ValueError): self.e.csr_chain_apply_i64(mats,v)
         with self.assertRaises(ValueError): self.e.csr_chain_apply_i64([a],[2])
+
+    def test_hypersparse_validation_and_zero_shortcut(self):
+        # The optimized validation path must still check malformed patterns,
+        # even when the dense input is zero.
+        from array import array
+        zero=array('q',[0,0,0])
+        for offsets,indices in (
+            ([0,3,2,2,2,2,2,2,2],[0,2]),
+            ([0,2,2,2,2,2,2,2,2],[0,0]),
+            ([0,2,2,2,2,2,2,2,2],[0,3])):
+            bad=CSRMatrixI64._from_buffers((8,3),array('I',offsets),
+                                           array('I',indices),array('q',[3,-3]))
+            with self.assertRaises(ValueError):
+                self.e.csr_chain_apply_i64([bad],zero)
+        good=self.csr((8,3),[((0,0),3),((0,2),-3)])
+        self.assertEqual(self.e.csr_chain_apply_i64([good],array('q',[2,0,2])).tolist(),[0]*8)
+        self.assertEqual(self.e.csr_chain_apply_i64([good],zero).tolist(),[0]*8)
+        # A left zero matrix cannot hide a right-stage overflow.
+        empty=self.csr((1,1),[])
+        huge=self.csr((1,1),[((0,0),2**63-1)])
+        with self.assertRaises(ValueError):
+            self.e.csr_chain_apply_i64([empty,huge],array('q',[2]))
