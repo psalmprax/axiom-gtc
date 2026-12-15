@@ -39,3 +39,9 @@ __all__ += ['CSRPlanI64']
 
 from .csr_chain_plan import CSRChainPlanI64
 __all__ += ['CSRChainPlanI64']
+
+from .euclidean_width import NormalizedWidth, normalized_mean_width, shared_index_price_bounds
+__all__ += ['NormalizedWidth','normalized_mean_width','shared_index_price_bounds']
+
+from .arithmetic_certificates import RationalDotCertificate, certify_rational_dot, verify_rational_dot
+__all__ += ['RationalDotCertificate','certify_rational_dot','verify_rational_dot']

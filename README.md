@@ -54,3 +54,8 @@ Runtime masked-tail SIMD and fixed 24/48/96 specializations accelerate formerly 
 
 ## Proof-producing mathematical discovery (research)
 See [R01–R10 source investigation and roadmap](docs/STRASSEN_ATG_DISCOVERY.md). Standalone finite experiment verifies the known Strassen seven-product identity and deterministically rediscovers the three-product convolution identity. No claim of novel mathematics, general compiler, or runtime speedup from this experiment.
+
+
+### Certified finite geometry and arithmetic
+
+`normalized_mean_width` encloses the segment-normalized mean width of finite rational site sets; affine ranks 0–2 also return an exact radical expression. `shared_index_price_bounds` prices one specified shared index. `certify_rational_dot` and `verify_rational_dot` compute and independently check a bounded rational dot via modular residues. See the [proof scope and remaining gates](docs/GEOMETRY_IMPLEMENTATION_GATES.md) and [FLINT capacity comparison](docs/INTEGER_DOT_CAPACITY.md). These APIs are not a general tensor spectrum or adelic comparison solver.

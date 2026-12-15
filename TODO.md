@@ -165,6 +165,18 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 
 See LIMITATIONS.md and PROGRESS.md. All G1–G6 and P01–P12 goals remain distinct from the private G0 reference-release criteria.
 
+## Geometry implementation continuation
+
+See the [source-to-code map and acceptance gates](docs/GEOMETRY_IMPLEMENTATION_GATES.md).
+The broader entries below and above remain open unless their full gate is met.
+
+- [x] G1/R05 bounded slice: exact segment-normalized radical widths for affine rank 0–2, certified diameter/tree/box and planar-projection enclosures above rank 2, and finite shared-index prices.
+- [x] G1/P06 bounded slice: rational dot by denominator clearing and signed CRT; independently replay residues and the uniqueness bound.
+- [x] P06/N09 capacity pilot: cross coefficient width with vector length, compare direct/modular/auto with FLINT and a Python exact oracle, and publish rejections and conversion-inclusive losses.
+- [ ] R05 make higher-dimensional enclosures tighter on nonplanar fixtures; connect the certified price to a typed network and run paired conventional-price/Euclidean-price ablations.
+- [ ] P06/P08 evaluate rational certificate overhead and a measurable arithmetic selector, without treating CRT work counts as wall time.
+- [ ] R04/R06 map the precise theorem hypotheses to independently checked finite tensor/place/height examples; preserve the distinction between local certificates and asymptotic or adelic conclusions.
+
 ## Active research — R01–R10
 See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md) for sources, exact contracts, reproducible pilot, and acceptance gates.
 - [x] R01/R02 pilot: exact finite bilinear coefficient checker; known seven-product Strassen identity and non-neural three-product convolution rediscovery; 105 corruption controls and search exhaustion.
