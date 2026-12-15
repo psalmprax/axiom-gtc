@@ -122,7 +122,10 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [x] Record finite [G0 release criteria](docs/G0_RELEASE_GATE.md) and actual reference scope.
 - [x] Freeze sparse benchmark and compare exact small-integer results with SciPy CSR and Python-int oracle; retain negative results.
 - [x] Reuse native sparse projections and ordered insertion without ABI bump; local 108-test suite passed.
-- [ ] Verify exact-head CI for review follow-up; promote through stage.
+- [x] Review follow-up exact-head CI (49429609022) passed; stage/master promoted to 0bbdcb9.
+- [x] S01/S02/S03/S04 (bounded scope): profile sparse Python boundary; certified int64 fast path with internal compressed row indexing, reusable row accumulators and validated canonical decoding; 113 tests passed, same frozen benchmark 1.45–2.98x faster than previous rerun.
+- [ ] Verify exact-head CI for integer sparse optimisation and promote through stage.
+- [ ] S05/S06: compatible typed sparse input/output, reusable workspace choices, avoid remaining GMP/text conversion and measure allocation costs; pre-freeze new larger/rational/hypersparse cases. See docs/SPARSE_BENCHMARK.md.
 - [ ] Profile native sparse path and reduce serialization, key allocation and conversion overhead; larger and rational frozen holdouts before tuning. Do not add unrelated primitives or bump ABI for compatible changes.
 - [ ] Complete C++ readability cleanup and split translation units incrementally; prime validation repeated-cost optimisation and independent regression checks.
 - [ ] Competitive external comparisons and measured memory model remain open (N01/N07/N08).

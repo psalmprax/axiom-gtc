@@ -1,6 +1,6 @@
 # Supported scope and known limitations
 
-Current reference baseline: dev12, ABI 10. All five remote jobs passed on 812b695b (run 49428557564); stage/master populated. Follow-up sparse performance work is subject to the [finite G0 release gate](docs/G0_RELEASE_GATE.md). This register is not a claim that all future research is a release blocker.
+Verified reference baseline 0bbdcb9, ABI 10, all five jobs passed (49429609022). Candidate integer sparse speed repair 92b5b27 has 113 local tests and release/sanitizer smoke checks; remote exact-head validation pending at recording. Follow-up sparse performance work is subject to the [finite G0 release gate](docs/G0_RELEASE_GATE.md). This register is not a claim that all future research is a release blocker.
 
 ## Supported contract
 
@@ -17,13 +17,13 @@ Linux, trusted callers and libraries, bounded exact rational/integer kernels. De
 | N05 | Full-ceiling exhaustion witnesses, broader fuzz and sanitizer differential runs, maintainable source review. |
 | N06 | Linux native install and Python/Rust CI verified; native wheels, cross-platform builds, license/SBOM review and branch protection pending. |
 | N07 | Physical data-movement/bandwidth, allocation and energy cost calibration; geometric cost and logical entries are not physical metrics. |
-| N08 | Competitive performance remains unproven: [frozen sparse comparison](docs/SPARSE_BENCHMARK.md) includes losses. |
+| N08 | Competitive performance remains unproven: [frozen sparse comparison](docs/SPARSE_BENCHMARK.md) shows 1.45–2.98x improvement over our prior rerun but ~3.28x slower than SciPy on the largest case. General rational/tensor, larger and independent performance holdouts remain open. |
 
 ## Mathematical backlog
 
 | ID | Open scope |
 |---|---|
-| M01 | Better sparse layouts, fill-in-aware selection and conversion costs. Current exact matching-product heuristic does not optimise elapsed time or RSS; accumulation order can affect resource rejection. |
+| M01 | Certified int64 matrix path with internal compressed rows is implemented; persistent typed CSR/CSF, adaptive workspaces, fill-in-aware selection and conversion costs remain open. Current exact matching-product heuristic does not optimise elapsed time or RSS; accumulation order can affect resource rejection. |
 | M02 | Scalable SNF/coefficient-growth mitigation; bounded D=UAV verifier exists, no scalable algorithm. |
 | M03 | Correlated p-adic uncertainty, automatic precision refinement beyond exact-source reevaluation, unrestricted precision and number fields. |
 | M04 | Tight higher-dimensional certified normalized width; raw coarse 1–16D bounds and planar restricted cost are not general ETG. |

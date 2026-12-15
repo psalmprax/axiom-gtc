@@ -25,7 +25,7 @@ ABI 10 is the reference-release interface. Compatible changes do not increment t
 
 ## Evidence and scope
 
-- [Frozen sparse comparison](docs/SPARSE_BENCHMARK.md) — exact results against SciPy CSR and an independent integer oracle; slower on larger fixtures, not a competitive-performance claim.
+- [Frozen sparse comparison](docs/SPARSE_BENCHMARK.md) — certified int64 sparse fast path; 1.45–2.98x faster than our previous rerun on four frozen fixtures, exact oracle agreement; still slower than SciPy on larger fixtures.
 - [G0 release criteria](docs/G0_RELEASE_GATE.md) — finite scope; reference releases need not solve future compiler research.
 - [Architecture](docs/ARCHITECTURE.md), [mathematical scope](docs/MATHEMATICAL_SCOPE.md) and [limitations](LIMITATIONS.md).
 - [Backlog](TODO.md), [research roadmap](docs/PERFORMANCE_RESEARCH_ROADMAP.md), [progress and historical evidence](PROGRESS.md).
