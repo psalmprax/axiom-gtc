@@ -170,14 +170,15 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] R01/R02 pilot: exact finite bilinear coefficient checker; known seven-product Strassen identity and non-neural three-product convolution rediscovery; 105 corruption controls and search exhaustion.
 - [x] R01 bounded dense local-map restriction verifier over Q and prime fields; exact coefficients, shape and work checks, malformed controls (research module).
 - [x] R01 bounded dense rank-one decomposition verifier over Q and prime fields; empty-sum, corruption and malformed controls.
-- [x] R01 bounded sparse restriction and rank-one decomposition certificates with exact implicit-zero checking and aggregate work/storage limits; strict versioned ASCII JSON ingress for both schemas (candidate CI pending).
+- [x] R01 bounded sparse restriction and rank-one decomposition certificates with exact implicit-zero checking and aggregate work/storage limits; strict versioned ASCII JSON ingress for both schemas (exact-head CI passed: 49472958863).
 - [ ] R01 production parser review, independent verifier audit, compressed map formats and physical memory isolation.
 - [ ] R02 deterministic budgeted identity search, cost and independent holdouts.
 - [x] R03 exact field-aware rank for a specified nontrivial bipartition over Q or bounded prime fields.
 - [x] R03 canonical all-cut enumeration with aggregate work preflight and finite rank/subrank bounds; tests for field-specific rank, witnessed monotonicity, direct sums/products and equal-invariant GHZ/W fixtures; exact-head CI passed (49471356437).
 - [x] R03 explicit diagonal restriction subrank certificate and 2x2x2 determinant-pencil discriminant obstruction (zero/nonzero); exhaustive F2 local invertible-map test fixtures; exact-head CI passed (49471912926).
-- [x] R03 deterministic induced-coordinate diagonal subrank discovery with replayed witnesses, distinct exhaustion status, and exhaustive 256 binary support fixtures (candidate CI pending).
-- [ ] R03 sparse cut rank, non-coordinate subrank witness search, higher-dimensional spectral invariants and independent differential review.
+- [x] R03 deterministic induced-coordinate diagonal subrank discovery with replayed witnesses, distinct exhaustion status, and exhaustive 256 binary support fixtures (exact-head CI passed: 49472958863).
+- [x] R03 bounded sparse cut rank over Q and prime fields with fill-in, work and coefficient-growth safeguards; local reference tests passed, exact-head CI pending.
+- [ ] R03 non-coordinate subrank witness search, higher-dimensional spectral invariants and independent differential review.
 - [x] R04 finite exact decomposition, dyadic denominator, divisibility and squared rational Frobenius residual checks; valid and perturbed witnesses; intermediate decomposition addition cap.
 - [x] R04 bounded canonical shared-index product construction, crossing-rank verification, finite robust cut-rank theorem hypothesis check, exact outward-rounded dyadic log bound and independent observed rank; exact-head CI passed (49471912926).
 - [ ] R04 independent theorem-proof audit, expanded sparse/shared-index layouts and broader theorem-level differential validation; no asymptotic inference.

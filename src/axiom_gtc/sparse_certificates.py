@@ -316,3 +316,67 @@ def verify_sparse_decomposition(shape, target, terms, *, prime=None):
             else:
                 acc.pop(ix,None)
     return acc == b
+
+
+def sparse_flattening_rank(shape, entries, cut, *, prime=None):
+    """Return exact rank across a nontrivial cut without dense allocation.
+
+    Accepts canonical sparse tensor entries over Q or a bounded prime field.
+    The input support and live elimination support are each capped by
+    MAX_STORED. MAX_WORK caps pivot searches and elimination updates.
+    Exceeding any bound raises ValueError without returning a partial rank.
+    """
+    shape = _shape(shape)
+    _field(prime)
+    if (type(cut) is not tuple or not 1 <= len(cut) < len(shape)
+            or any(type(i) is not int or not 0 <= i < len(shape) for i in cut)
+            or len(set(cut)) != len(cut)):
+        raise ValueError('invalid bipartition')
+    left = tuple(sorted(cut))
+    right = tuple(i for i in range(len(shape)) if i not in left)
+    rows = {}
+    for ix, value in _entries(shape, entries, prime).items():
+        row = tuple(ix[i] for i in left)
+        col = tuple(ix[i] for i in right)
+        rows.setdefault(row, {})[col] = value
+
+    live = len(entries)
+    work = len(entries) * len(shape)
+    basis = {}
+    for row_key in sorted(rows):
+        row = rows.pop(row_key)
+        while row:
+            work += len(row)
+            if work > MAX_WORK:
+                raise ValueError('sparse elimination work exceeded')
+            col = min(row)
+            pivot = basis.get(col)
+            if pivot is None:
+                basis[col] = row
+                break
+            work += len(pivot)
+            if work > MAX_WORK:
+                raise ValueError('sparse elimination work exceeded')
+            if prime is None:
+                factor = _reduce(row[col] / pivot[col], None)
+            else:
+                factor = row[col] * pow(pivot[col], -1, prime) % prime
+            # The leading entry vanishes exactly. Remove it first so peak
+            # support is measured after this known cancellation.
+            del row[col]
+            live -= 1
+            for key, value in pivot.items():
+                if key == col:
+                    continue
+                was_present = key in row
+                reduced = _reduce(row.get(key, 0) - _reduce(factor * value, prime), prime)
+                if reduced:
+                    if not was_present:
+                        if live == MAX_STORED:
+                            raise ValueError('sparse elimination storage exceeded')
+                        live += 1
+                    row[key] = reduced
+                elif was_present:
+                    del row[key]
+                    live -= 1
+    return len(basis)
