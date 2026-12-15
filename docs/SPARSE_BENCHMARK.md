@@ -52,3 +52,51 @@ Raw samples appended to [sparse-frozen.csv](sparse-frozen.csv) (96 total across 
 ### Next performance gate
 
 Profile binary input/output and result materialization separately; avoid decimal/GMP input load and text output in a compatible typed CSR interface. Add pre-frozen larger, rational and hypersparse workloads, compare conversion-inclusive and kernel-only costs, and investigate accumulator/workspace selection. Do not claim general tensor-geometry or hardware speedup. Competitive parity on the larger fixtures is not achieved; no new unrelated primitives, Rust rewrite or ABI bump.
+
+## Persistent binary CSR extension — 2026-12-15
+
+Source commit: eaf22268d8341aad4cc64059919b0b72947d3d70; comparison to the prior completed 92b5b273 run above (not a fresh paired baseline). Optional additive ABI 10 symbol gtc_csr_matmul_i64, with Python CSRMatrixI64 and NativeEngine.csr_matmul_i64. Older ABI 10 libraries continue to use existing text-based methods; explicit CSR API reports unavailable if the symbol is missing. All eight changed source/test/benchmark Git blobs match the locally validated files.
+
+### Implementation and usage
+
+```python
+from axiom_gtc import NativeEngine, SparseTensor, CSRMatrixI64
+e = NativeEngine("build/native/libaxiom_gtc_native.so")
+a = CSRMatrixI64.from_sparse(SparseTensor((2,2), [((0,1),2)]))
+b = CSRMatrixI64.from_sparse(SparseTensor((2,2), [((1,0),3)]))
+c = e.csr_matmul_i64(a,b)
+assert c.values.tolist() == [6]
+# Reuse c as a CSR operand without converting it to text or COO.
+```
+
+Owned native-endian uint32 row offsets and column indices, int64 coefficient arrays. ctypes borrows contiguous input buffers; outputs are staged in native vectors and copied into caller-provided arrays on success, then trimmed. This is not zero-copy output. Public views are read-only; callers must not mutate backing storage via private attributes or memoryview.obj or concurrently modify buffers. C ABI pointers must be aligned, readable/writable and output buffers nonoverlapping. Native independently validates CSR dimensions, offsets, indices, nonzero values, overflow bound K*max|A|*max|B| <= INT64_MAX, and work/transient nonzero limits. INT64_MIN and uncertified bounds rejected by explicit CSR API. Binary byte budgets include row offsets, indices and coefficients. Failure leaves all caller outputs unchanged. Existing contract_sparse uses CSR automatically only for certified integer rank-two A[1] × B[0] and default byte caps; otherwise retains historical text semantics and general GMP fallback. Workspace and allocated output capacity remain additional costs; full allocator accounting, sparse-width-adaptive workspace and typed arbitrary-precision CSR remain open.
+
+### End-to-end results (unchanged frozen script)
+
+24 new fresh-process samples, 3 repetitions per method per fixture, independent Python-int oracle verified all. Timer includes COO construction and output materialization as before. Same environment and workload as the previous completed run; no new paired prior-GTC run in this turn. Compare cautiously across runs on this shared host.
+
+| Matrix / density | Prior GTC ms | New GTC ms | New-run SciPy ms | GTC speedup | Previous/new GTC max RSS KiB |
+|---|---:|---:|---:|---:|---:|
+| 64 / 1% | 0.519067 | 0.341485 | 0.909302 | 1.52x | 97076 / 96972 |
+| 64 / 10% | 3.682410 | 1.957729 | 3.465470 | 1.88x | 97584 / 97496 |
+| 256 / 1% | 4.126322 | 2.516396 | 4.113973 | 1.64x | 97716 / 98260 |
+| 256 / 5% | 73.738916 | 54.129248 | 34.220365 | 1.36x | 107592 / 105680 |
+
+Largest case is 26.59% lower than the prior completed run, 3.89x lower time relative to the earlier 210.376435 ms baseline, but remains 1.58x slower than same-run SciPy. Three small-case medians beat same-run SciPy, not a robust general claim: SciPy itself varies across runs (e.g. largest median 22.47 to 34.22 ms). Largest GTC RSS 1912 KiB (~1.87 MiB) lower than prior run; 256/1% RSS increases. No uniform memory advantage. Raw data appended to sparse-frozen.csv.
+
+### Prepared CSR operands and canonical compressed output
+
+New script [benchmarks/csr_persistent.py](../benchmarks/csr_persistent.py), same frozen fixtures and independent exact oracle. Both libraries receive prepared CSR operands; timer includes native API invocation, validation, allocation and canonical CSR result construction (SciPy sum_duplicates/eliminate_zeros/sort_indices), not initial representation conversion or COO output materialization. Verification digest is outside the timer. Fresh process per sample, 24 samples, three repetitions per condition.
+
+| Matrix / density | GTC ms | SciPy ms | GTC relative to SciPy |
+|---|---:|---:|---:|
+| 64 / 1% | 0.151264 | 0.137603 | 1.10x slower |
+| 64 / 10% | 0.295827 | 0.322729 | 1.09x faster |
+| 256 / 1% | 0.653498 | 0.214819 | 3.04x slower |
+| 256 / 5% | 3.054784 | 1.785968 | 1.71x slower |
+
+Largest prepared GTC API median is 3.05 ms, versus 54.13 ms with COO conversions. These scopes differ: the ratio is not a kernel speedup claim. Prepared SciPy also benefits from not converting coordinates. This isolates remaining opportunity at the Python/representation boundary. Raw [prepared-CSR samples](csr-persistent.csv). Whole-process RSS includes input preparation and verification, not just timed kernel. Seven-repeat attempt timed out without complete results; rerun with three repetitions. Subsequent experimental dense-row scan and lazy bound changes passed tests but combined benchmark timed out; reverted them to the measured source rather than publish an unmeasured gain. All 48 completed samples in the two published scopes matched the exact oracle. No new frozen performance holdouts in this batch; add independent larger/hypersparse/rational cases before further tuning.
+
+### Validation and next work
+
+119/119 local regression tests (six new methods), CMake install, release CTest and standalone ASan/UBSan CTest pass. 160 seeded rectangular cases with repeated operand use, byte boundary tests, overflow fallback, cancellation/caps, malformed direct ABI and unchanged output sentinel checks, optional-symbol fallback. Separate exact-head CI required for promotion. ABI 10 unchanged. Next: reduce COO conversion/materialization, avoid redundant output max scanning, adaptive row accumulator and allocation strategy, profile prepared path and benchmark independent holdouts; SIMD/multicore only with evidence. Do not equate exact int64 scope with arbitrary-precision or tensor-geometry superiority.

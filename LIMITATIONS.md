@@ -1,6 +1,6 @@
 # Supported scope and known limitations
 
-Verified reference baseline 0bbdcb9, ABI 10, all five jobs passed (49429609022). Candidate integer sparse speed repair 92b5b27 has 113 local tests and release/sanitizer smoke checks; remote exact-head validation pending at recording. Follow-up sparse performance work is subject to the [finite G0 release gate](docs/G0_RELEASE_GATE.md). This register is not a claim that all future research is a release blocker.
+Verified reference baseline 0bbdcb9, ABI 10, all five jobs passed (49429609022). Integer sparse speed repair 333c6c7 exact-head CI passed (49431985712). Binary CSR candidate eaf2226 has 119 local tests and release/sanitizer smoke checks; new remote CI pending at recording. Follow-up sparse performance work is subject to the [finite G0 release gate](docs/G0_RELEASE_GATE.md). This register is not a claim that all future research is a release blocker.
 
 ## Supported contract
 
@@ -23,7 +23,7 @@ Linux, trusted callers and libraries, bounded exact rational/integer kernels. De
 
 | ID | Open scope |
 |---|---|
-| M01 | Certified int64 matrix path with internal compressed rows is implemented; persistent typed CSR/CSF, adaptive workspaces, fill-in-aware selection and conversion costs remain open. Current exact matching-product heuristic does not optimise elapsed time or RSS; accumulation order can affect resource rejection. |
+| M01 | Certified int64 matrix path with internal compressed rows is implemented; persistent typed int64 CSR implemented; general rational CSR/CSF, adaptive workspaces, fill-in-aware selection and conversion costs remain open. Current exact matching-product heuristic does not optimise elapsed time or RSS; accumulation order can affect resource rejection. |
 | M02 | Scalable SNF/coefficient-growth mitigation; bounded D=UAV verifier exists, no scalable algorithm. |
 | M03 | Correlated p-adic uncertainty, automatic precision refinement beyond exact-source reevaluation, unrestricted precision and number fields. |
 | M04 | Tight higher-dimensional certified normalized width; raw coarse 1–16D bounds and planar restricted cost are not general ETG. |
@@ -38,3 +38,5 @@ See [mathematical scope](docs/MATHEMATICAL_SCOPE.md), [historical detailed audit
 ## External dependencies
 
 GitHub access/source import resolved. Local Rust compiler unavailable in earlier environment; hosted Rust CI succeeded. FPGA equipment, independent mathematical review and public licensing decision remain external dependencies or decisions. Direct git networking may be unavailable locally; connector publication works. Do not confuse these with implementation defects. Reference releases are governed by the finite gate; G3 compiler, ISA and hardware claims remain unimplemented.
+
+Binary CSR limits count logical row offsets, indices and coefficients, not output capacity, vector capacity, process memory or all intermediate allocations. Largest end-to-end fixture 54.13 ms vs SciPy 34.22 ms; prepared CSR 3.05 ms vs SciPy 1.79 ms. Three repeats per condition; prior baseline comparison across runs. See docs/SPARSE_BENCHMARK.md.
