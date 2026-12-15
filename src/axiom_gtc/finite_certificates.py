@@ -1,7 +1,7 @@
 """Bounded dense exact research certificates; no asymptotic or native claims."""
 from fractions import Fraction
 from itertools import combinations, product
-from math import prod
+from math import isqrt, prod
 
 MAX_ENTRIES = 256
 MAX_BITS = 256
@@ -264,8 +264,8 @@ def shared_index_tensor(legs, factors):
 def two_error_cut_bound(legs, factors, z, g, e, cut, *, b, q, epsilon):
     """Finite shared-index theorem check with a rigorous conservative bound.
 
-    Uses an integer upper bound k on log2(1+eps/sqrt(1-eps**2)):
-    (2**k-1)**2*(1-eps**2) >= eps**2. No float rounding.
+    Uses an exact outward-rounded rational upper bound on the logarithm.
+    Integer square-root rounding and integer power comparisons avoid floats.
     Returns None for an invalid witness; raises on unsupported resources.
     """
     shape,y = shared_index_tensor(legs,factors)
@@ -279,15 +279,33 @@ def two_error_cut_bound(legs, factors, z, g, e, cut, *, b, q, epsilon):
         return None
     eps = _q(epsilon)
     squared = eps*eps
-    k = 0
-    while ((1<<k)-1)**2*(1-squared) < squared:
-        k += 1
-        if k > MAX_BITS:
-            raise ValueError('log bound budget exceeded')
-    lower = max(Fraction(0),(1-squared)*r*Fraction(q-k,q+b))
+    k = _log_error_upper(squared)
+    lower = max(Fraction(0),(1-squared)*r*(q-k)/(q+b))
     integer_lower = -(-lower.numerator//lower.denominator)
     observed = flattening_rank(shape,z,cut)
     if observed < integer_lower:
         raise ArithmeticError('finite rank theorem inconsistency')
     return {'source_rank':r,'log_upper':k,'rank_lower':integer_lower,
             'observed_rank':observed}
+
+
+def _log_error_upper(squared):
+    """Upper bound log2(1+sqrt(s/(1-s))) within 1/256 + 2^-16/ln(2).
+
+    Fixed dyadic sqrt scale and log grid; with 256-bit input rational
+    components the power comparison integers have bounded size.
+    """
+    if not squared:
+        return Fraction(0)
+    ratio = squared/(1-squared)
+    scale = 1<<16
+    numerator = ratio.numerator*scale*scale
+    denominator = ratio.denominator
+    root = isqrt(numerator//denominator)
+    if root*root*denominator < numerator:
+        root += 1
+    # (1+root/scale)**256 <= 2**k. ceil(log2) via bit length.
+    powered = (scale+root)**256
+    shift = 16*256
+    ceil_log = (powered-1).bit_length()
+    return Fraction(max(0,ceil_log-shift),256)
