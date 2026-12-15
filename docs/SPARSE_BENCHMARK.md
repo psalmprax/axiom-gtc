@@ -847,3 +847,76 @@ python benchmarks/csr_chain_adaptive_prune_validate.py /tmp/new.so
 ```
 
 Next measure public Python API including preparation/packing, retained physical allocation, direct pre-prune A/B for wide4096, independent competitive cases, arbitrary-count SIMD and portable performance. General sparse matrix-matrix chains, multicore execution and geometry-guided fusion remain open.
+
+## Certified compact int32 SIMD working storage — 2026-12-15
+
+Source commit 631d3753c4a42652a5c7931d4e750e7355f904ba. Prior adaptive-pruning exact-head CI passed on 3c87266 (49464319734). ABI 10 and public interfaces unchanged. Existing int64 SIMD/portable paths remain.
+
+### Arithmetic and storage proof
+
+After all original shape, work, byte and input-magnitude checks, consider compact arithmetic only for SIMD-capable x86-64, 32/64/128 lanes, original stored work >=512 and >=3 times the packed input row count (dense mode: full input width). This is an empirical compute-intensity heuristic, not a proven crossover. Propagate a whole-chain conservative bound from the actual maximum absolute input using each ORIGINAL row width and coefficient maximum. At each nonzero stage require the current bound <= floor(floor(INT32_MAX / original_max_row_width) / original_max_coefficient), then multiply by those original maxima. A structurally empty stage ends the proof as it ends original evaluation. All accepted products and partial sums fit in [-INT32_MAX,INT32_MAX], so the original stage int64 certificate is necessarily satisfied. If proof fails, execute the existing int64 path with its per-stage actual magnitude checks: do not reject a valid int64 workload based on the stronger i32 sufficient condition. This also handles cancellation and INT32_MIN or larger inputs that are valid int64. Initial INT64_MIN rejection and original work charge unchanged. Retain all original output layout and structural pruning semantics; no reassociation or approximate arithmetic.
+
+The certified path packs each input int64 to int32 once, stores two int32 scratch blocks, uses 16 arithmetic lanes per 512-bit register, and widens final results exactly to int64. Every intermediate element read is first initialized by the preceding stage (including shared zero slots). All allocations precede publication; after proof there is no arithmetic rejection path. No repeated intermediate magnitude scans needed on this path. Original logical input/output byte limits stay unchanged. Scratch requests use input_length*4 + 2*scratch_width*lanes*4 bytes versus the prior 2*scratch_width*lanes*8 bytes; the internal intermediate buffers are half size but the packed input allocation is extra, so total requested working storage is not always smaller. For equal input and scratch width of 128 and 128 lanes, this is 196608 vs 262144 requested bytes (25% less), excluding retained snapshots, external input/output and allocator overhead. No measured RSS claim. No new unconditional ISA requirement or parallel runtime dependency.
+
+### Matched projected-to-projected A/B
+
+Same eleven fixtures as adaptive-prune study, 4/16/32/64/128 vectors, identical projected maps, independent exact Python integer oracle after warmup and every timed batch, preallocated caller outputs, seven alternating execution batches and seven alternating preparation measurements per method/case. 30 invocations per batch at widest dimension <=4096, otherwise 10. Timing excludes preparation, input packing at application boundary, coordinate export, reconstruction and full Python wrapper overhead; candidate's internal packing IS included. Same extracted prefix/default-budget guard and GCC C++17 -O3 warnings-as-errors build on AMD EPYC 9V74, five visible CPUs, CPU quota four cores, AVX-512F/DQ, single-thread environment variables. Baseline suffix e73e5e6b6240a1bc8188e3949860b044bed76ebd and final candidate 202a0103b2dd8252f406d3d406b96c06a0b70783 Git blobs verified. No new independent fixture or SciPy comparison; isolated native rather than full checkout. All values in microseconds per complete batch.
+
+| Case / density | Vectors | Previous | Compact candidate | Speedup |
+|---|---:|---:|---:|---:|
+| wide / 0.001% | 32 | 35.235 | 34.611 | 1.02x |
+| wide / 0.001% | 64 | 60.175 | 59.523 | 1.01x |
+| wide / 0.001% | 128 | 129.319 | 134.295 | 0.96x |
+| wide4096 / 0.02% | 32 | 161.571 | 145.810 | 1.11x |
+| wide4096 / 0.02% | 64 | 269.431 | 210.347 | 1.28x |
+| wide4096 / 0.02% | 128 | 585.143 | 484.200 | 1.21x |
+| rectangular-wide / 0.0005% | 32 | 4.953 | 4.953 | 1.00x |
+| rectangular-wide / 0.0005% | 64 | 8.752 | 8.297 | 1.05x |
+| rectangular-wide / 0.0005% | 128 | 15.385 | 15.259 | 1.01x |
+| wide100k / 1e-05% | 32 | 30.093 | 30.069 | 1.00x |
+| wide100k / 1e-05% | 64 | 67.105 | 57.082 | 1.18x |
+| wide100k / 1e-05% | 128 | 128.399 | 137.975 | 0.93x |
+| small / 1% | 32 | 4.026 | 2.860 | 1.41x |
+| small / 1% | 64 | 4.092 | 4.098 | 1.00x |
+| small / 1% | 128 | 8.242 | 6.953 | 1.19x |
+| dense-row / 20% | 32 | 23.169 | 13.705 | 1.69x |
+| dense-row / 20% | 64 | 66.470 | 35.498 | 1.87x |
+| dense-row / 20% | 128 | 125.803 | 60.604 | 2.08x |
+| empty / 0% | 32 | 1.076 | 1.090 | 0.99x |
+| empty / 0% | 64 | 1.073 | 1.079 | 0.99x |
+| empty / 0% | 128 | 1.098 | 1.114 | 0.99x |
+| deep-wide / 0.002% | 32 | 68.552 | 67.485 | 1.02x |
+| deep-wide / 0.002% | 64 | 112.745 | 107.504 | 1.05x |
+| deep-wide / 0.002% | 128 | 229.649 | 220.690 | 1.04x |
+| deep-medium / 0.03% | 32 | 57.900 | 45.417 | 1.27x |
+| deep-medium / 0.03% | 64 | 113.264 | 94.381 | 1.20x |
+| deep-medium / 0.03% | 128 | 231.278 | 167.197 | 1.38x |
+| new-wide-rect / 0.008% | 32 | 23.586 | 20.116 | 1.17x |
+| new-wide-rect / 0.008% | 64 | 45.105 | 39.703 | 1.14x |
+| new-wide-rect / 0.008% | 128 | 100.668 | 80.728 | 1.25x |
+| new-medium-deep / 0.9% | 32 | 25.511 | 17.953 | 1.42x |
+| new-medium-deep / 0.9% | 64 | 49.728 | 35.568 | 1.40x |
+| new-medium-deep / 0.9% | 128 | 119.197 | 76.663 | 1.55x |
+
+42/55 total medians lower, 26/30 nonempty large-batch medians lower. Dense-row/128: 125.803 -> 60.604 us (2.08x), /64: 66.470 -> 35.498 us (1.87x); wide4096/128 585.143 -> 484.200 us (1.21x), deep-medium/128 231.278 -> 167.197 us (1.38x), new-medium-deep/128 119.197 -> 76.663 us (1.55x). Wide100k/128 128.399 -> 137.975 us (~7.5% slower), even though this fixture does not select compact arithmetic under the final heuristic; host variation and code placement may contribute. Do not attribute timing differences in unchanged small-batch or preparation code to the new arithmetic path. Six of eleven preparation medians lower, but creation code unchanged. No general acceleration or statistically rigorous superiority claim; seven batches and host variation limit inference. Dense endpoint execution correctness tested, performance not measured.
+
+Rejected experiments: interleaved 32-bit modular arithmetic with 64-bit storage offered small inconsistent gains; unconditional compact-storage selection for original work >=512 hurt very sparse wide cases, motivating the additional input-width heuristic; four-thread OpenMP prototype (static row partition, threshold rows>=128 and stage stored terms*lanes>=100000) regressed multiple cases including dense-row/64 (24.961 -> 66.371 us) and new-medium-deep/128 (79.521 -> 321.407 us) versus serial compact variant. Host has four-core quota; these measurements do not rule out a better persistent-worker design on other hosts. OpenMP code and build dependency not retained.
+
+Raw [final measurements](csr-chain-compact-i32-ab.csv), 924 records (770 execution batches, 154 preparation samples), blob 60dcfb90d72ba7c3122682f1f463ed7e0b4ae544. [Modular experiment](csr-chain-compact-i32-modular-experiment.csv), [unconditional storage experiment](csr-chain-compact-i32-unconditional-experiment.csv), [OpenMP experiment](csr-chain-compact-i32-parallel-experiment.csv). Experiments used only 32/64/128 lanes, identical layouts and same oracle; OpenMP compared the selected serial candidate to its parallel prototype, not to the previous released int64 baseline.
+
+### Verification
+
+Both SIMD and forced-portable release builds passed existing projected (15,047 exact vector comparisons), dense batch (12,575), and single/ownership (2,000) suites per build, plus 320 concurrent calls per suite per build (59,244 exact comparisons, 1,920 concurrent calls across both builds). Targeted 60-pattern validator compared old/new dense and projected modes, including exact i32 boundary, fallback above boundary, negative values, larger signed int64, and late overflow; 14,208 successful vector oracle comparisons per validator run counting both old and new, 44 arithmetic-rejection checks and 240 INT64_MIN unchanged-output checks per run. Both new SIMD and forced-portable builds passed (28,416 comparisons including repeated baseline checks). Targeted standalone ASan/UBSan smoke passed on both for exact threshold, fallback, overflow and logical byte boundary. Added full Python regression and standalone sanitizer fragment. Full local checkout unavailable; complete remote CI required, no local full-suite count.
+
+Reproduction (the existing adaptive-prune benchmark is unchanged):
+```bash
+git show 3c87266c4f9a6f3f1471efd20f691a89f612bef0:native/src/gtc.cpp > /tmp/old.cpp
+git show 631d3753c4a42652a5c7931d4e750e7355f904ba:native/src/gtc.cpp > /tmp/new.cpp
+python benchmarks/csr_kernel_harness.py /tmp/old.cpp /tmp/old.so
+python benchmarks/csr_kernel_harness.py /tmp/new.cpp /tmp/new.so
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python benchmarks/csr_chain_adaptive_prune_ab.py /tmp/old.so /tmp/new.so
+python benchmarks/csr_chain_compact_i32_validate.py /tmp/old.so /tmp/new.so
+```
+
+Next investigate arbitrary-count SIMD, selective per-stage mixed-width certificates, reusable caller-owned workspace and stronger end-to-end/independent evidence. Multicore not retained; general matrix-matrix chains, physical allocation accounting and full public Python timing remain open.

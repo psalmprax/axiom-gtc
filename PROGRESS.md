@@ -46,3 +46,6 @@ For new releases, record commit SHA, CI run, changed contract and raw benchmark 
 
 | 09cd7b4 | Structural pruning exact-head CI passed (49463110010). |
 | c52240b | Adaptive preparation and pruning, cached exact stage bounds, wider SIMD; 924 final timing records and 30/30 nonempty larger-batch improvements; both portable/SIMD differential suites passed. [Evidence](docs/SPARSE_BENCHMARK.md). |
+
+| 3c87266 | Adaptive-pruning exact-head CI passed (49464319734). |
+| 631d375 | Certified compact int32 storage/SIMD, original int64 fallback; 924 final timing records and 59,244 existing isolated oracle comparisons across both builds, targeted differential and sanitizer checks. Up to 2.08x large-batch acceleration. [Evidence](docs/SPARSE_BENCHMARK.md). |

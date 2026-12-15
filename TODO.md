@@ -152,7 +152,9 @@ See [Performance research and optimisation roadmap](docs/PERFORMANCE_RESEARCH_RO
 - [x] Certified zero propagation and compact intermediate row pruning, original arithmetic/work bounds and endpoint maps preserved; isolated SIMD/portable tests and same-layout A/B.
 - [x] Zero-pruning exact-head CI passed (49463110010).
 - [x] Adaptive pruning preparation, cached exact stage bounds and runtime 32/64/128-lane SIMD; matched same-layout A/B and expanded portable/SIMD oracle tests. Wide4096/4 improved against immediate predecessor.
-- [ ] Verify adaptive-pruning exact-head CI; direct pre-prune wide4096 comparison, full public Python packing/preparation, physical allocations, independent workloads, arbitrary-count SIMD and general sparse matrix chains.
+- [x] Adaptive-pruning exact-head CI passed (49464319734).
+- [x] Certified compact int32 scratch and SIMD for eligible large batches; matched 924 timing records, full isolated oracle and sanitizer checks. Rejected inconsistent modular and OpenMP experiments.
+- [ ] Verify compact-i32 exact-head CI; investigate arbitrary-count SIMD, selective mixed-width stages, reusable workspace; full Python/packing, physical memory, independent benchmarks, direct pre-prune wide4096 comparison and general sparse matrix chains.
 - [ ] S05/S06 remaining: general rational/tensor binary paths, adaptive workspace choices, optimize COO materialization and prepared API, measure allocation costs; pre-freeze new larger/rational/hypersparse cases. See docs/SPARSE_BENCHMARK.md.
 - [ ] Profile native sparse path and reduce serialization, key allocation and conversion overhead; larger and rational frozen holdouts before tuning. Do not add unrelated primitives or bump ABI for compatible changes.
 - [ ] Complete C++ readability cleanup and split translation units incrementally; prime validation repeated-cost optimisation and independent regression checks.

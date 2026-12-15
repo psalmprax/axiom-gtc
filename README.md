@@ -47,3 +47,5 @@ Opt-in fixed-coordinate projected chain endpoints omit unused input coordinates 
 Projected chains now propagate structural zeros through intermediate dependencies, preserving original arithmetic certification and endpoint layouts. Matched projected-to-projected A/B improves up to 1.78x on deeper diagnostics; preparation and wide-case regressions documented.
 
 Adaptive pruning preparation and 32/64/128-vector AVX-512 dispatch improve all 30 nonempty large-batch medians in a same-layout projected A/B (up to 6.95x); 11/11 preparation medians improve. Small batch losses and measurement scope documented.
+
+Certified compact int32 working storage and AVX-512 for eligible 32/64/128-vector prepared chains improve isolated projected execution by up to 2.08x, with int64 fallback. 26/30 nonempty large-batch medians improve; memory, selection and benchmark limits documented.
