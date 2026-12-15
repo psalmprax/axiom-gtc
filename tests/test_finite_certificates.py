@@ -61,7 +61,7 @@ class FiniteCertificates(unittest.TestCase):
         self.assertEqual(rank_bounds((2,2),(0,)*4),{'rank':(0,0),'subrank':(0,0)})
         self.assertEqual(len(all_cut_ranks((1,)*6,(1,))),31)
         with self.assertRaises(ValueError):
-            all_cut_ranks((2,2,2,2,2,8),(0,)*256)
+            all_cut_ranks((4,4,4,4,1,1),(0,)*256)
 
     def test_exhaustive_binary_matrix_rank_and_bounds(self):
         for a,b,c,d in product(range(2),repeat=4):
