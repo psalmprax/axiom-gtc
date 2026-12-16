@@ -157,6 +157,42 @@ extern "C" size_t gtc_exchange_output_limit(size_t limit) {
     const size_t previous=output_limit; output_limit=limit; return previous;
 }
 extern "C" void gtc_free(char* p) {std::free(p);}
+namespace {
+uint32_t projected_index(const uint8_t* p, bool narrow) {
+    uint32_t v=uint32_t(p[0]) | (uint32_t(p[1]) << 8);
+    if(!narrow) v |= (uint32_t(p[2]) << 16) | (uint32_t(p[3]) << 24);
+    return v;
+}
+template<bool Compact>
+int projected_terms(const uint8_t* p,size_t bytes,const int64_t* a,size_t an,
+                    const int64_t* b,size_t bn,int64_t* out,size_t n) {
+    constexpr size_t width=Compact?2:4, stride=2*width+4;
+    for(size_t offset=0;offset<bytes;offset+=stride) {
+        const auto i=projected_index(p+offset,Compact);
+        const auto j=projected_index(p+offset+width,Compact);
+        const auto k=projected_index(p+offset+2*width,false);
+        if(i>=an || j>=bn || k>=n) return 1;
+        int64_t product, sum;
+        if(__builtin_mul_overflow(a[i],b[j],&product) ||
+           __builtin_add_overflow(out[k],product,&sum)) return 6;
+        out[k]=sum;
+    }
+    return 0;
+}
+}
+extern "C" int gtc_projected_terms_i64(const uint8_t* p,size_t bytes,int compact,
+                                       const int64_t* a,size_t an,const int64_t* b,size_t bn,
+                                       int64_t* out,size_t n) {
+    if((compact!=0 && compact!=1) || bytes>16000000 || bytes%(compact?8:12) ||
+       an>entries || bn>entries || n>entries ||
+       (bytes && (!p || !an || !bn || !n)) || (an && !a) || (bn && !b) || (n && !out))
+        return 1;
+    if((an+bn)*sizeof(int64_t)>input_limit) return 5;
+    if(n*sizeof(int64_t)>output_limit) return 4;
+    if(n) std::fill_n(out,n,0);
+    return compact?projected_terms<true>(p,bytes,a,an,b,bn,out,n)
+                  :projected_terms<false>(p,bytes,a,an,b,bn,out,n);
+}
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
  size_t k,uint64_t work,char** out) {

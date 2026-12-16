@@ -2,7 +2,12 @@
 from fractions import Fraction
 from itertools import product
 from random import Random
+import ctypes as C
+import os
+from struct import pack
 import unittest
+
+from axiom_gtc import NativeEngine
 
 from axiom_gtc.coordinate_sparse_plan import (
     ProjectedContraction, prepare_coordinate_contraction,
@@ -166,6 +171,61 @@ class CoordinateContractionTests(unittest.TestCase):
         self.assertEqual(projected.execute((), (2,)), ProjectedContraction((), ((),), (0,)))
         empty = prepare_coordinate_contraction(o, o, (), (), output_coordinates=())
         self.assertEqual(empty.execute((2,), (5,)), ProjectedContraction((), (), ()))
+
+
+@unittest.skipUnless(os.environ.get('GTC_NATIVE_LIBRARY'), 'native library not configured')
+class NativeProjectedTermsTests(unittest.TestCase):
+    def setUp(self):
+        self.engine = NativeEngine(os.environ['GTC_NATIVE_LIBRARY'])
+        if self.engine._projected_terms_i64 is None:
+            self.skipTest('optional projection symbol unavailable')
+
+    def test_exact_native_and_fallbacks(self):
+        a = SparseTensor((2, 3), tuple(((i, k), 1) for i in range(2) for k in range(3)))
+        b = SparseTensor((3, 1), tuple(((i, 0), 1) for i in range(3)))
+        q = prepare_coordinate_contraction(a, b, (1,), (0,), output_coordinates=((1, 0),))
+        view = q.selected_values_plan()
+        rng = Random(19776)
+        frames = [((None, float('nan'), 1 << 4096) +
+                   tuple(rng.randrange(-100, 100) for _ in range(3)),
+                   tuple(rng.randrange(-100, 100) for _ in range(3))) for _ in range(70)]
+        hi = (1 << 63) - 1
+        frames += [((None, None, None, x, y, z), rhs) for x, y, z, rhs in (
+            (hi, 1, -hi, (1, 1, 1)),             # overflow in the partial sum
+            (hi, hi, 3, (2, -2, 1)),             # overflow in a product
+            (-(1 << 63), 0, 0, (1, 1, 1)),       # asymmetric word range
+            (1 << 300, 11, 0, (1, 1, 1)),        # unbounded integer path
+            (Fraction(3, 7), -1, 2, (7, 3, 1)),  # rational path
+        )]
+        missing = NativeEngine(os.environ['GTC_NATIVE_LIBRARY'])
+        missing._projected_terms_i64 = None
+        capped = NativeEngine(os.environ['GTC_NATIVE_LIBRARY'], max_input_bytes=1, max_output_bytes=1)
+        for left, right in frames:
+            expected = (sum(x*y for x, y in zip(left[3:], right, strict=True)),)
+            for engine in (self.engine, missing, capped):
+                self.assertEqual(view.execute(left, right, native=engine), expected)
+        with self.assertRaisesRegex(ValueError, 'coefficient'):
+            view.execute((None, None, None, 1 << 4095, 1 << 4095, -(1 << 4095)),
+                         (1, 1, 1), native=self.engine)
+
+    def test_raw_native_bounds_overflow_and_decoding(self):
+        fn = self.engine._projected_terms_i64
+        a, b, out = (C.c_int64*2)(2, -3), (C.c_int64*2)(4, 5), (C.c_int64*2)(8, 8)
+        for compact, fmt in ((0, '<III'), (1, '<HHI')):
+            valid = pack(fmt, 0, 1, 1) + pack(fmt, 1, 0, 1)
+            self.assertEqual(fn(valid, len(valid), compact, a, 2, b, 2, out, 2), 0)
+            self.assertEqual(tuple(out), (0, -2))
+            self.assertEqual(fn(valid, len(valid)-1, compact, a, 2, b, 2, out, 2), 1)
+            for i, j, k in ((2, 0, 0), (0, 2, 0), (0, 0, 2)):
+                bad = pack(fmt, i, j, k)
+                self.assertEqual(fn(bad, len(bad), compact, a, 2, b, 2, out, 2), 1)
+        self.assertIsNone(self.engine._run_projected_terms(pack('<HHI', 0, 0, 0), True,
+                          [(1 << 63)-1], [2], 1))
+        wide_left = [0]*65_537
+        wide_left[-1] = -9
+        self.assertEqual(self.engine._run_projected_terms(pack('<III', 65536, 0, 1),
+                         False, wide_left, [5], 2), (0, -45))
+        self.assertEqual(fn(b'', 0, 1, None, 0, None, 0, None, 0), 0)
 
 
 if __name__ == '__main__':

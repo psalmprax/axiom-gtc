@@ -81,6 +81,13 @@ class NativeEngine:
             fn = getattr(lib,name)
             fn.argtypes = [C.c_size_t]
             fn.restype = C.c_size_t
+        self._projected_terms_i64 = getattr(lib, 'gtc_projected_terms_i64', None)
+        if self._projected_terms_i64 is not None:
+            i64s = C.POINTER(C.c_int64)
+            self._projected_terms_i64.argtypes = [C.c_char_p, C.c_size_t, C.c_int,
+                                                  i64s, C.c_size_t, i64s, C.c_size_t,
+                                                  i64s, C.c_size_t]
+            self._projected_terms_i64.restype = C.c_int
         dims = C.POINTER(C.c_size_t)
         values = C.POINTER(C.c_char_p)
         lib.gtc_contract.argtypes = [dims, C.c_size_t, values, C.c_size_t,
@@ -124,6 +131,30 @@ class NativeEngine:
             fn = getattr(lib, name)
             fn.argtypes = args
             fn.restype = C.c_int
+
+    def _run_projected_terms(self, terms, compact, left, right, outputs):
+        """Return None if the optional signed-word path is inapplicable."""
+        fn = self._projected_terms_i64
+        if fn is None or not terms:
+            return None
+        if (len(left) + len(right))*8 > self._max_input_bytes or outputs*8 > self._max_output_bytes:
+            return None
+        try:
+            a, b = array('q', left), array('q', right)
+        except OverflowError:
+            return None
+        out = array('q', [0]) * outputs
+        if a.itemsize != C.sizeof(C.c_int64):
+            return None
+        def buffer(values):
+            return (C.c_int64 * len(values)).from_buffer(values)
+        status = fn(terms, len(terms), compact, buffer(a), len(a), buffer(b), len(b),
+                    buffer(out), outputs)
+        if status in (4, 5, 6):
+            return None
+        if status:
+            raise RuntimeError(f'native projected terms failed (status {status})')
+        return tuple(out)
 
     @staticmethod
     def _check(status):

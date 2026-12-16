@@ -45,17 +45,34 @@ class _SelectedValuesPlan:
     def referenced_input_counts(self):
         return len(self._left_indices) // _INDEX.size, len(self._right_indices) // _INDEX.size
 
-    def execute(self, left_values, right_values):
+    def execute(self, left_values, right_values, *, native=None):
         """Return exact values aligned to the original projected coordinates.
 
         Both inputs must be full immutable tuples of correct length. Unreferenced
         slots are neither read nor validated. Use the original plan's execute
         for global input validation. This is not a full contraction.
+
+        An explicit NativeEngine may accelerate signed-word integers; unsupported
+        libraries, word overflow, and other exact domains use the checked path.
         """
         if (type(left_values) is not tuple or type(right_values) is not tuple
                 or len(left_values) != self.left_count
                 or len(right_values) != self.right_count):
             raise ValueError('selected values require immutable tuples of the fixed lengths')
+
+        if (native is not None and native._projected_terms_i64 is not None
+                and self._terms):
+            def gather_words(values, packed):
+                return [values[i] for (i,) in _INDEX.iter_unpack(packed)]
+            left = gather_words(left_values, self._left_indices)
+            right = gather_words(right_values, self._right_indices)
+            if (all(type(v) is int for v in left)
+                    and all(type(v) is int for v in right)):
+                result = native._run_projected_terms(
+                    self._terms, self._compact, left, right, self.output_slots)
+                if result is not None:
+                    return result
+            del left, right
 
         def gather(values, packed):
             out = []

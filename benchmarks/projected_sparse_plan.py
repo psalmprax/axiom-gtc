@@ -70,13 +70,14 @@ def indexed_pushdown(case):
     return execute, None
 
 
-def prepared(case, selected_only=False):
+def prepared(case, selected_only=False, native=None):
     _, a_shape, b_shape, a_slots, b_slots, request, _ = case
     a, b = tensor(a_shape, a_slots, (1,)*len(a_slots)), tensor(b_shape, b_slots, (1,)*len(b_slots))
     plan = prepare_coordinate_contraction(a, b, (1,), (0,), output_coordinates=request)
     if selected_only:
         view = plan.selected_values_plan()
-        return view.execute, view.packed_payload_bytes
+        execute = view.execute if native is None else lambda a, b: view.execute(a, b, native=native)
+        return execute, view.packed_payload_bytes
     return lambda left, right: plan.execute(left, right).values, plan.packed_payload_bytes
 
 
@@ -85,6 +86,8 @@ def builders(native):
               "indexed_pushdown": indexed_pushdown, "prepared": prepared,
               "prepared_selected": lambda case: prepared(case, True)}
     if native is not None:
+        if native._projected_terms_i64 is not None:
+            result["native_selected"] = lambda case: prepared(case, True, native)
         result["native_full"] = lambda case: full_then_select(case, native.contract_sparse)
     return result
 

@@ -30,6 +30,13 @@ size_t gtc_exchange_input_limit(size_t limit);
    Status 3 on exhaustion; no partial plan. These are counts, not bytes. */
 size_t gtc_exchange_candidate_limit(size_t limit);
 size_t gtc_exchange_state_limit(size_t limit);
+/* Optional ABI 10 extension. Packed little-endian (left, right, output)
+   records use (u16,u16,u32) or (u32,u32,u32). Coefficients and scratch
+   use host int64_t. Buffers must not alias. Status 6 requests an exact
+   fallback after signed overflow. Scratch is unspecified on any error. */
+int gtc_projected_terms_i64(const uint8_t *terms, size_t term_bytes, int compact,
+                            const int64_t *a, size_t an, const int64_t *b, size_t bn,
+                            int64_t *scratch, size_t outputs);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,
