@@ -109,3 +109,57 @@ class ScalarMultiplyTests(unittest.TestCase):
                         constrained=NativeEngine(self.lib,max_output_bytes=cap-1)
                         with self.assertRaises(NativeOutputLimit):
                             constrained.multiply_integer(x,y,max_bits=limit)
+
+    def test_explicit_transport_limits_restore_ambient_state(self):
+        lib=self.engine._lib
+        names=('input','output','candidate','state')
+        functions=[getattr(lib,'gtc_exchange_'+name+'_limit') for name in names]
+        old=[fn(17) for fn in functions]
+        try:
+            self.assertEqual(self.engine.multiply_integer(3,-3),-9)
+            limited=self.engine._mul_integer_limited
+            raw=b'\x00\x03'
+            for ib,ob,expected in ((4,2,0),(3,2,5),(4,1,4),(0,2,1)):
+                out=C.create_string_buffer(b'\x11'*8,8)
+                written=C.c_size_t(999)
+                self.assertEqual(limited(raw,2,raw,2,8,ib,ob,out,8,C.byref(written)),expected)
+                if expected:
+                    self.assertEqual(written.value,0)
+                    self.assertEqual(out.raw,b'\x11'*8)
+                else:
+                    self.assertEqual(out.raw[:written.value],b'\x00\x09')
+                self.assertEqual([fn(17) for fn in functions],[17]*4)
+            with self.engine.prepare_integer(-3) as a,self.engine.prepare_integer(5) as b:
+                self.assertEqual(a.multiply(b),-15)
+            self.assertEqual([fn(17) for fn in functions],[17]*4)
+            # Old optional ABI path still works without planner changes.
+            self.engine._mul_integer_limited=None
+            self.assertEqual(self.engine.multiply_integer(7,7),49)
+            self.assertEqual([fn(17) for fn in functions],[17]*4)
+        finally:
+            for fn,previous in zip(functions,old):
+                fn(previous)
+
+    def test_adaptive_scalar_same_budgets(self):
+        rng=Random(58291)
+        for width in (1,64,128,512,1024,1025,2048,4096,65536):
+            a=(1<<(width-1))|rng.getrandbits(width-1)
+            b=-((1<<(width-1))|rng.getrandbits(width-1))
+            for x,y in ((a,b),(a,a),(0,b),(a,1)):
+                bits=max(1,x.bit_length(),y.bit_length(),(x*y).bit_length())
+                for threshold in (0,1024,2**24):
+                    self.assertEqual(self.engine.multiply_integer_adaptive(x,y,
+                        python_max_bits=threshold,max_bits=bits),x*y)
+                    if bits>1:
+                        with self.assertRaises(ValueError):
+                            self.engine.multiply_integer_adaptive(x,y,
+                                python_max_bits=threshold,max_bits=bits-1)
+        for threshold in (0,1024):
+            with self.assertRaises(NativeInputLimit):
+                NativeEngine(self.lib,max_input_bytes=3).multiply_integer_adaptive(3,3,python_max_bits=threshold)
+            with self.assertRaises(NativeOutputLimit):
+                NativeEngine(self.lib,max_output_bytes=1).multiply_integer_adaptive(3,3,python_max_bits=threshold)
+        with self.assertRaises(ValueError):
+            self.engine.multiply_integer_adaptive(1,1,python_max_bits=-1)
+        with self.assertRaises(TypeError):
+            self.engine.multiply_integer_adaptive(True,1,python_max_bits=1024)

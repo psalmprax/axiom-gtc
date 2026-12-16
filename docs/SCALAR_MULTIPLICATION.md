@@ -126,3 +126,40 @@ improve consistently (random 1,024 bits 0.89x, 65,536 bits 0.92x);
 some asymmetric medians also regressed. Shared-host noise and few
 large repetitions limit conclusions. Not a new multiplication theorem,
 full API comparison, or claim to beat GMP; full-library CI required.
+
+## Single-call scalar transport limits and opt-in Python/native dispatch
+
+Optional limited ABI symbols apply the caller's input/output byte limits
+inside the native call and restore thread-local state on success or
+failure. Matrix planner limits are not configured for scalar calls.
+The existing ABI-10 symbols remain available; old libraries use a
+scalar-specific input-limit exchange instead of the matrix planner
+exchange. The same object used twice is packed once when the limited
+symbol supports aliasing read-only inputs. Prepared operands also use
+the limited symbols when available.
+
+```python
+# Explicitly choose a caller-calibrated crossover:
+result = engine.multiply_integer_adaptive(a,b,python_max_bits=1024)
+```
+
+The Python route checks identical logical signed-binary input/output
+budgets and actual result width. Larger inputs use the native path
+without retrying failures. No global default threshold or automatic
+fallback is introduced. Python's raw multiplication itself remains
+faster for very small trusted ints; the additional checks enforce the
+AXIOM contract.
+
+An isolated wrapper/ABI pilot used the same optimized native kernel
+for old and new wrapper methods, seven randomized route-order
+rounds, independent Python exact-result checks. The adaptive arm
+used an illustrative 1,024-bit threshold. The 10,209 local checks
+covered old/new/adaptive exact and budget outcomes, native prepared
+symbols and TLS restoration; full public-wrapper tests run in CI.
+[Raw pilot medians](scalar-wrapper-isolated.csv). Random 64–1,024-bit
+products showed 1.47–1.67x faster bounded native calls and
+4.47–9.76x faster adaptive calls vs the old bounded wrapper.
+Large products remained dominated by GMP, with noisy mixed results.
+These are isolated wrapper measurements, not full checkout or
+portable crossover evidence. Repeat the public API benchmark with
+both complete checkouts before adopting a default threshold.

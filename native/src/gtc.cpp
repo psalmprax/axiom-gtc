@@ -537,6 +537,40 @@ extern "C" int gtc_mul_prepared_integer(const void* a,const void* b,size_t max_b
         publish_dot(result,out,cap,written);
     });
 }
+namespace {
+struct ScalarTransportScope {
+    size_t previous_input=input_limit,previous_output=output_limit;
+    ScalarTransportScope(size_t in,size_t out) {input_limit=in;output_limit=out;}
+    ~ScalarTransportScope(){input_limit=previous_input;output_limit=previous_output;}
+};
+bool scalar_limits_valid(size_t in,size_t out) {
+    return in && in<=input_ceiling && out && out<=output_ceiling;
+}
+}
+extern "C" int gtc_mul_integer_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return gtc_mul_integer(a,an,b,bn,max_bits,out,cap,written);
+}
+extern "C" int gtc_integer_prepare_limited(const uint8_t* data,size_t n,size_t max_bits,
+    size_t max_input,void** out) {
+    if(!out) return 1;
+    *out=nullptr;
+    if(!scalar_limits_valid(max_input,output_limit)) return 1;
+    ScalarTransportScope scope(max_input,output_limit);
+    return gtc_integer_prepare(data,n,max_bits,out);
+}
+extern "C" int gtc_mul_prepared_integer_limited(const void* a,const void* b,size_t max_bits,
+    size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return gtc_mul_prepared_integer(a,b,max_bits,out,cap,written);
+}
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
  size_t k,uint64_t work,char** out) {

@@ -252,3 +252,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Reproducible rotated scalar ABI pilot across 13 widths with Python oracle, optional FLINT, old/new singleton and preparation-inclusive/reuse comparison. Keep automatic backend dispatch disabled pending full API and independent calibration.
 
 - [x] Bounded eight-limb mpn stack route, word bit scans and equal-magnitude squaring; native paired pilot, portable and independent exactness checks. Keep large unrelated route unchanged; investigate regression/noise on dedicated host before expanding stack threshold.
+
+- [x] Scalar transport-limit ABI wrappers, scoped restoration, old-library fallback without planner round trips, explicit caller-selected Python/native crossover; isolated wrapper A/B and exactness checks. Full API holdouts and FLINT crossover calibration remain open.

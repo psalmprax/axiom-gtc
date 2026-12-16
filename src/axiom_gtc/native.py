@@ -95,6 +95,11 @@ class NativeEngine:
                                           C.c_size_t, C.c_void_p, C.c_size_t,
                                           C.POINTER(C.c_size_t)]
             self._mul_integer.restype = C.c_int
+        self._mul_integer_limited = getattr(lib, 'gtc_mul_integer_limited', None)
+        if self._mul_integer_limited is not None:
+            self._mul_integer_limited.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._mul_integer_limited.restype = C.c_int
         self._dot_binary = getattr(lib, 'gtc_dot_binary', None)
         if self._dot_binary is not None:
             self._dot_binary.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t,
@@ -207,6 +212,16 @@ class NativeEngine:
                     self._lib.gtc_exchange_state_limit(states)
             finally:
                 self._lib.gtc_exchange_candidate_limit(candidates)
+        finally:
+            self._lib.gtc_exchange_input_limit(previous)
+
+    def _legacy_scalar_call(self,fn,*args):
+        # Scalar operations never use the joint matrix planner.
+        previous=self._lib.gtc_exchange_input_limit(self._max_input_bytes)
+        if not previous:
+            raise RuntimeError('native input budget configuration failed')
+        try:
+            self._check(fn(*args))
         finally:
             self._lib.gtc_exchange_input_limit(previous)
 
@@ -338,14 +353,7 @@ class NativeEngine:
             raise ValueError('prepared operands belong to a different engine')
         return a.multiply(b,max_bits=max_bits)
 
-    def multiply_integer(self, a, b, *, max_bits=2**21):
-        """Exact scalar GMP product, with explicit input/result bit ceiling.
-
-        Does not change the existing tensor/dot coefficient bounds. The
-        optional ABI-10 symbol must be present in the native library.
-        """
-        if self._mul_integer is None:
-            raise NotImplementedError('native library does not support scalar multiplication')
+    def _validate_scalar(self,a,b,max_bits):
         if type(a) is not int or type(b) is not int:
             raise TypeError('scalar multiplication requires exact integers')
         if not budget(max_bits, 2**24):
@@ -359,23 +367,61 @@ class NativeEngine:
         lower=1+(ab+bb-1+7)//8 if ab and bb else 1
         if lower>self._max_output_bytes:
             raise NativeOutputLimit('native scalar output byte budget exceeded')
+        return ab,bb,an,bn
+
+    def multiply_integer(self, a, b, *, max_bits=2**21):
+        """Exact native scalar product, with explicit input/result bit ceiling.
+
+        Does not change the existing tensor/dot coefficient bounds. The
+        optional ABI-10 symbol must be present in the native library.
+        """
+        if self._mul_integer is None:
+            raise NotImplementedError('native library does not support scalar multiplication')
+        ab,bb,an,bn=self._validate_scalar(a,b,max_bits)
         def pack(value,width):
             return bytes((value<0,))+abs(value).to_bytes(width-1,'little')
         cap=min(self._max_output_bytes,1+(min(max_bits,ab+bb)+7)//8) if ab and bb else 1
         out,written=C.create_string_buffer(cap),C.c_size_t()
-        previous=self._lib.gtc_exchange_output_limit(self._max_output_bytes)
-        if not previous:
-            raise RuntimeError('native output budget configuration failed')
-        try:
-            self._call(self._mul_integer,pack(a,an),an,pack(b,bn),bn,max_bits,
-                       out,cap,C.byref(written))
-        finally:
-            self._lib.gtc_exchange_output_limit(previous)
+        pa=pack(a,an)
+        if self._mul_integer_limited is not None:
+            pb=pa if a is b else pack(b,bn)
+            self._check(self._mul_integer_limited(pa,an,pb,bn,max_bits,
+                self._max_input_bytes,self._max_output_bytes,out,cap,C.byref(written)))
+        else:
+            pb=pack(b,bn)
+            previous=self._lib.gtc_exchange_output_limit(self._max_output_bytes)
+            if not previous:
+                raise RuntimeError('native output budget configuration failed')
+            try:
+                self._legacy_scalar_call(self._mul_integer,pa,an,pb,bn,max_bits,
+                                         out,cap,C.byref(written))
+            finally:
+                self._lib.gtc_exchange_output_limit(previous)
         if not 1<=written.value<=cap:
             raise RuntimeError('invalid native scalar output size')
         raw=C.string_at(out,written.value)
         mag=int.from_bytes(raw[1:],'little')
         return -mag if raw[0] else mag
+
+    def multiply_integer_adaptive(self,a,b,*,python_max_bits,max_bits=2**21):
+        """Opt-in, caller-selected Python/native crossover, with equal budgets.
+
+        This is explicit dispatch, not a fallback from a rejected native call.
+        No universal hardware-independent threshold is asserted.
+        """
+        if type(a) is not int or type(b) is not int:
+            raise TypeError('scalar multiplication requires exact integers')
+        budget(python_max_bits,2**24)
+        if max(a.bit_length(),b.bit_length())>python_max_bits:
+            return self.multiply_integer(a,b,max_bits=max_bits)
+        self._validate_scalar(a,b,max_bits)
+        result=a*b
+        bits=result.bit_length()
+        if bits>max_bits:
+            raise ValueError('scalar bit budget exceeded')
+        if 1+(bits+7)//8>self._max_output_bytes:
+            raise NativeOutputLimit('native scalar output byte budget exceeded')
+        return result
 
     def dot_binary(self, a, b, *, max_multiplications=1_000_000):
         """Exact opt-in dot for two reusable prepared binary integer operands.

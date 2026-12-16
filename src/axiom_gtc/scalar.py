@@ -36,12 +36,25 @@ class PreparedInteger:
         execute.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.POINTER(C.c_size_t)]
         execute.restype=C.c_int
         free.argtypes=[C.c_void_p];free.restype=None
+        create_limited=getattr(lib,'gtc_integer_prepare_limited',None)
+        execute_limited=getattr(lib,'gtc_mul_prepared_integer_limited',None)
+        if create_limited is not None:
+            create_limited.argtypes=[C.c_char_p,C.c_size_t,C.c_size_t,C.c_size_t,C.POINTER(C.c_void_p)]
+            create_limited.restype=C.c_int
+        if execute_limited is not None:
+            execute_limited.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t,C.c_size_t,C.c_size_t,
+                                      C.c_void_p,C.c_size_t,C.POINTER(C.c_size_t)]
+            execute_limited.restype=C.c_int
+        self._execute_limited=execute_limited
         raw=bytes((value<0,))+abs(value).to_bytes(size-1,'little')
         handle=C.c_void_p()
         self._engine=engine;self._execute=execute;self._lock=RLock()
         self._bits=bits;self._bytes=size
         try:
-            engine._call(create,raw,size,max_bits,C.byref(handle))
+            if create_limited is not None:
+                engine._check(create_limited(raw,size,max_bits,engine._max_input_bytes,C.byref(handle)))
+            else:
+                engine._legacy_scalar_call(create,raw,size,max_bits,C.byref(handle))
             if not handle.value:
                 raise RuntimeError('invalid prepared scalar handle')
             self._handle=handle
@@ -90,12 +103,17 @@ class PreparedInteger:
                 raise NativeOutputLimit('native scalar output byte budget exceeded')
             cap=min(engine._max_output_bytes,1+(min(max_bits,ab+bb)+7)//8) if ab and bb else 1
             out,written=C.create_string_buffer(cap),C.c_size_t()
-            previous=engine._lib.gtc_exchange_output_limit(engine._max_output_bytes)
-            if not previous:raise RuntimeError('native output budget configuration failed')
-            try:
-                engine._call(self._execute,self._handle,other._handle,max_bits,out,cap,C.byref(written))
-            finally:
-                engine._lib.gtc_exchange_output_limit(previous)
+            if self._execute_limited is not None:
+                engine._check(self._execute_limited(self._handle,other._handle,max_bits,
+                    engine._max_input_bytes,engine._max_output_bytes,out,cap,C.byref(written)))
+            else:
+                previous=engine._lib.gtc_exchange_output_limit(engine._max_output_bytes)
+                if not previous:raise RuntimeError('native output budget configuration failed')
+                try:
+                    engine._legacy_scalar_call(self._execute,self._handle,other._handle,max_bits,
+                                               out,cap,C.byref(written))
+                finally:
+                    engine._lib.gtc_exchange_output_limit(previous)
             if not 1<=written.value<=cap:
                 raise RuntimeError('invalid prepared scalar result size')
             raw=C.string_at(out,written.value)
