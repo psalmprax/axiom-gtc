@@ -172,7 +172,8 @@ See LIMITATIONS.md and PROGRESS.md. All G1–G6 and P01–P12 goals remain disti
 - [x] N08 validation: compare the prepared selected path against full Python/native and a cached requested-output baseline; report setup, retained payload, Python allocation peak and process RSS separately. See [measurements and remaining limits](docs/PROJECTED_SPARSE_PLAN.md).
 - [x] G2/N01 opt-in native packed projector with bounded signed-word accumulation, exact fallbacks and matched timing/peak memory evidence.
 - [x] G2/N08 stream selected plans directly without parent term/coordinate buffers; benchmark setup and separate traced memory from process RSS.
-- [ ] G2/N01 implement and independently evaluate a workload-based amortization selector; include rational, tiny, high-reuse and realistic sparse workloads plus memory/energy and persistent-byte trials before choosing a default. Retain the current full and checked fallbacks.
+- [x] G2/N01 opt-in measurement-based reuse selector: compare setup and warm ranges with observed-byte gates; validate against held-out coefficient frames including rational and word overflow.
+- [ ] G2/N01 independently validate selector and reusable profile identity on representative caller patterns; validate cheaper calibration and memory/energy/persistent-byte trials before choosing a default. Retain checked and full fallbacks.
 - [ ] G2/S05 extend tested contraction chains without materializing unused intermediates, preserving an executable exactness and allocation contract. A binary projection is not a general fused tensor-network compiler.
 
 ## Geometry implementation continuation

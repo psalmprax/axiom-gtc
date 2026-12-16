@@ -52,3 +52,7 @@ __all__ += ['LayoutPrice','LayoutComparison','compare_shared_index_layouts']
 from .coordinate_sparse_plan import (ProjectedContraction, prepare_coordinate_contraction,
                                      prepare_coordinate_selected_values)
 __all__ += ['ProjectedContraction','prepare_coordinate_contraction']
+__all__ += ['prepare_coordinate_selected_values']
+
+from .projection_selection import ProjectionRouteDecision, ProjectionRouteProfile, select_projection_route
+__all__ += ['ProjectionRouteDecision', 'ProjectionRouteProfile', 'select_projection_route']
