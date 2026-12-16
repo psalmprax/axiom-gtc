@@ -629,3 +629,71 @@ class ScalarMultiplyTests(unittest.TestCase):
         finally:
             for f,previous in zip(exchange,old):
                 f(previous)
+
+    def test_adaptive_wide_product_selection_and_limits(self):
+        from math import prod
+        from axiom_gtc import PackedIntegerProduct
+        rng=Random(52093)
+        a=(1<<127)+17
+        b=(1<<127)+19
+        # Same low/high bytes but different middle bits: sampled
+        # fingerprints can collide; exact grouping must never merge them.
+        collisions=[(1<<255)+(i<<96)+3 for i in range(256)]
+        cases=[[],[0],[1],[-1],[3]*100000,[a]*1024,[a,b]*128,
+               [a<<i for i in range(0,512,8)],collisions,
+               [rng.getrandbits(256)|1 for _ in range(128)],
+               [a]*512+[rng.getrandbits(128)|1 for _ in range(512)],
+               [0]+[a]*128, [1<<i for i in range(128)]]
+        for n in (63,64,65,255,256,257):
+            cases.append([rng.getrandbits(32)|1 for _ in range(n)])
+            cases.append([a,b]*(n//2)+([a] if n%2 else []))
+        with self.engine.product_packed_workspace(max_bits=2**24) as ws:
+            for vals in cases:
+                z=prod(vals)
+                bits=max([1,z.bit_length(),*(v.bit_length() for v in vals)])
+                p=self.engine.prepare_product_packed(vals)
+                self.assertEqual(ws.product(p,max_bits=bits,adaptive=True),z)
+                self.assertEqual(ws.product(p,max_bits=bits),z)
+                if bits>1:
+                    with self.assertRaises(ValueError):
+                        ws.product(p,max_bits=bits-1,adaptive=True)
+            p=self.engine.prepare_product_packed([3,5])
+            with self.assertRaises(TypeError):ws.product(p,adaptive=1)
+            with self.assertRaises(ValueError):
+                ws.product(p,adaptive=True,group_repeated=True)
+            for raw in (b'\x00'*5,b'\x01\0\0\0\x01',b'\x02\0\0\0\0\0'):
+                with self.assertRaises(ValueError):
+                    ws.product(PackedIntegerProduct(raw,1),adaptive=True)
+            ws._execute_adaptive=None
+            self.assertEqual(ws.product(p),15)
+            with self.assertRaises(NotImplementedError):ws.product(p,adaptive=True)
+        with NativeEngine(self.lib,max_input_bytes=11).product_packed_workspace() as ws:
+            with self.assertRaises(NativeInputLimit):
+                ws.product(p,adaptive=True)
+        with NativeEngine(self.lib,max_output_bytes=1).product_packed_workspace() as ws:
+            with self.assertRaises(NativeOutputLimit):
+                ws.product(p,adaptive=True)
+
+    def test_adaptive_wide_native_atomic_and_tls(self):
+        raw=self.engine.prepare_product_packed([3,3]).payload
+        exchange=[self.engine._lib.gtc_exchange_input_limit,self.engine._lib.gtc_exchange_output_limit]
+        old=[f(17) for f in exchange]
+        try:
+            with self.engine.product_packed_workspace(max_bits=8,max_factors=2) as ws:
+                for p,n,bits,ib,ob,status in (
+                    (raw,1,8,64,64,1),(raw[:-1],2,8,64,64,1),
+                    (raw,2,9,64,64,1),(raw,2,3,64,64,1),
+                    (raw,2,8,11,64,5),(raw,2,8,64,1,4)):
+                    out=C.create_string_buffer(b'\x11'*8,8)
+                    written=C.c_size_t(999)
+                    self.assertEqual(ws._execute_adaptive(ws._handle,p,len(p),n,bits,ib,ob,
+                                                          out,8,C.byref(written)),status)
+                    self.assertEqual(written.value,0)
+                    self.assertEqual(out.raw,b'\x11'*8)
+                    self.assertEqual([f(17) for f in exchange],[17,17])
+                self.assertEqual(ws.product(self.engine.prepare_product_packed([3,3]),
+                                            adaptive=True),9)
+                self.assertEqual([f(17) for f in exchange],[17,17])
+        finally:
+            for f,previous in zip(exchange,old):
+                f(previous)

@@ -139,6 +139,12 @@ int gtc_product_wide_workspace_execute(void* handle,const uint8_t* data,size_t b
    Explicit opt-in; sorting overhead may regress unique inputs. */
 int gtc_product_wide_workspace_execute_grouped(void* handle,const uint8_t* data,size_t bytes,size_t count,
     size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 adaptive wide product: bounded structural sampling
+   selects ordinary or exact grouped execution. Fingerprints are routing
+   hints only, never an equality test. Same ownership and limits as wide
+   workspace; single worker, no automatic fallback after rejection. */
+int gtc_product_wide_workspace_execute_adaptive(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

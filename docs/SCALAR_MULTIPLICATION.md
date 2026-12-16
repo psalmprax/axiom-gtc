@@ -475,3 +475,48 @@ enable globally. The rejected adjacent-only prototype showed mixed
 short-run and skewed performance; the sorted weighted version is
 the opt-in implementation. Full public API and CI separate; no
 new asymptotic single-product algorithm or independent FLINT comparison.
+
+## Bounded structure-aware dispatch (opt-in)
+
+Baseline `1d16c06e5378b86e4b4abe1135610232302f42cc`.
+
+```python
+with engine.product_packed_workspace(max_bits=2**24) as ws:
+    result = ws.product(packed, adaptive=True)
+```
+
+All original factors are validated once, before route selection. Sample
+four evenly spaced blocks of eight adjacent nontrivial descriptors when
+there are at least 64 descriptors and either 256 or more descriptors or
+an odd-product lower bound of at least 64 bits per descriptor. Use at
+most 32 fingerprints combining up to eight bytes at each end, width
+and residual shift. Sort the sample and count duplicate fingerprints;
+select grouping at eight duplicate observations for wider inputs or 24
+for narrow inputs. The thresholds are heuristics, not universal crossover
+claims. If selected, compress exact adjacent runs, sort and merge exact
+descriptors, and compute the same grouped weighted product. Fingerprints
+are solely a routing hint and may collide or miss repetitions; no
+mathematical equality is inferred from them. Ordinary and explicitly
+grouped routes remain available; adaptive is mutually exclusive with
+explicit grouping and remains opt-in. Single worker. No input limit
+changes or retry after failure. Regression tests include deliberately
+colliding fingerprints, boundary counts, atomic failure and TLS.
+
+Isolated GCC C++17 -O3 native and portable builds passed 5,742 checks
+each (11,484 executions, not distinct cases), comprising the prior
+4,177 regression and 1,565 repeated-input checks with independent Python
+exact oracle. The full public API and collision controls are separately
+covered by new repository tests.
+[Matched 16-workload pilot](scalar-product-adaptive-isolated.csv):
+three modes in one candidate library, same host, four seeded buffers per
+case, nine randomized route-order rounds, prepacked inputs, ctypes and
+Python result decoding, warmed independent workspaces. Repeated
+1024x1024-bit products: 8.917 ms ordinary, 2.253 ms grouped, 2.260 ms
+adaptive (3.947x ordinary); alternating 1.370x ordinary; shifted 2.723x.
+Random 128x32-bit: 6.644/20.121/7.722 us respectively; adaptive
+2.606x grouped but 0.860x ordinary. The small random and power-of-two
+cases retain overhead/noise. The sample may miss localized repetitions
+or overpredict grouping; no automatic global default, no guarantee of
+matching the fastest route. Large workloads have only one iteration per
+round. Full checkout CI and independent holdout/resource benchmarks
+remain required.

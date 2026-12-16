@@ -1018,7 +1018,7 @@ extern "C" int gtc_product_wide_workspace_create(size_t max_count,size_t max_bit
 extern "C" void gtc_product_wide_workspace_free(void* handle) {
     delete static_cast<WideProductWorkspace*>(handle);
 }
-template<bool Grouped>
+template<bool Grouped,bool Adaptive=false>
 static int wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
     size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
     if(!written) return 1;
@@ -1076,14 +1076,48 @@ static int wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,
         require(lower<=max_bits);
         const size_t min_output=1+(lower+7)/8;
         check_output(0,min_output);if(min_output>cap) throw OutputBudgetExceeded{};
-        if constexpr(Grouped) {
-            // Exact byte/shift equality, not a probabilistic hash.
-            // Signs and whole low-zero-byte offsets were already accounted for.
+        bool grouped=Grouped;
+        if constexpr(Adaptive) {
+            // Four stratified blocks of eight adjacent descriptors. Fingerprints
+            // are only a routing heuristic; exact grouping still uses memcmp.
+            const size_t n=ws.factors.size();
+            if(n>=64 && (n>=256 || lower-shift>=n*64)) {
+                std::array<uint64_t,32> sample{};
+                size_t k=0;
+                for(size_t block=0;block<4;++block) {
+                    const size_t base=block*(n-8)/3;
+                    for(size_t j=0;j<8;++j) {
+                        const auto& f=ws.factors[base+j];
+                        const auto* p=data+f.offset;
+                        uint64_t x=0,y=0;
+                        const size_t take=std::min(size_t(8),f.width);
+                        std::memcpy(&x,p,take);
+                        std::memcpy(&y,p+f.width-take,take);
+                        sample[k++]=x^(y*UINT64_C(0x9e3779b97f4a7c15))^(uint64_t(f.width)*UINT64_C(0xbf58476d1ce4e5b9))^f.shift;
+                    }
+                }
+                std::sort(sample.begin(),sample.end());
+                size_t duplicates=0;
+                for(size_t i=1;i<sample.size();++i) duplicates+=sample[i]==sample[i-1];
+                grouped=duplicates>=(lower-shift<n*64?24U:8U);
+            }
+        }
+        if(grouped) {
             auto less=[&](const WideProductFactor& a,const WideProductFactor& b) {
                 if(a.width!=b.width) return a.width<b.width;
                 if(a.shift!=b.shift) return a.shift<b.shift;
                 return std::memcmp(data+a.offset,data+b.offset,a.width)<0;
             };
+            if constexpr(Adaptive) {
+                size_t unique=0;
+                for(const auto f:ws.factors) {
+                    if(unique && f.width==ws.factors[unique-1].width && f.shift==ws.factors[unique-1].shift &&
+                       std::memcmp(data+f.offset,data+ws.factors[unique-1].offset,f.width)==0)
+                        ws.factors[unique-1].repetitions+=f.repetitions;
+                    else ws.factors[unique++]=f;
+                }
+                ws.factors.resize(unique);
+            }
             std::sort(ws.factors.begin(),ws.factors.end(),less);
             size_t unique=0;
             for(const auto f:ws.factors) {
@@ -1093,8 +1127,8 @@ static int wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,
             ws.factors.resize(unique);
             ws.weights.clear();ws.weights.push_back(0);
             for(const auto& f:ws.factors) ws.weights.push_back(ws.weights.back()+f.width*f.repetitions);
-        }
-        wide_product_range<Grouped>(ws.result,ws,data,0,ws.factors.size(),0);
+            wide_product_range<true>(ws.result,ws,data,0,ws.factors.size(),0);
+        } else wide_product_range<false>(ws.result,ws,data,0,ws.factors.size(),0);
         require(mpz_sizeinbase(ws.result.get_mpz_t(),2)+shift<=max_bits);
         if(shift) mpz_mul_2exp(ws.result.get_mpz_t(),ws.result.get_mpz_t(),shift);
         if(negative) mpz_neg(ws.result.get_mpz_t(),ws.result.get_mpz_t());
@@ -1108,6 +1142,10 @@ extern "C" int gtc_product_wide_workspace_execute(void* handle,const uint8_t* da
 extern "C" int gtc_product_wide_workspace_execute_grouped(void* handle,const uint8_t* data,size_t bytes,size_t count,
     size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
     return wide_workspace_execute<true>(handle,data,bytes,count,max_bits,max_input,max_output,out,cap,written);
+}
+extern "C" int gtc_product_wide_workspace_execute_adaptive(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    return wide_workspace_execute<false,true>(handle,data,bytes,count,max_bits,max_input,max_output,out,cap,written);
 }
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,

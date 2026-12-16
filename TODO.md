@@ -268,3 +268,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Opt-in arbitrary-width framed workspace, low-zero-byte/bit extraction, bounded scratch reuse, exact validation and isolated paired native/portable pilot. Parallel reusable scratch, worker pools, calibrated dispatch and independent full API/resource comparisons remain open.
 
 - [x] Opt-in exact repeated-factor grouping (adjacent compression, deterministic nonadjacent equality, exponentiation and bounded weighted merge tree), native/portable differential and regression checks, isolated matched pilot; keep default ungrouped. Parallel workspace, automatic structure-aware dispatch, independent resource and full API benchmarks, sparse polynomial and new integer-multiplication research remain open.
+
+- [x] Opt-in bounded structure-aware wide workspace dispatch between ordinary and exact grouped modes; native/portable oracle and paired three-arm pilot. Retain explicit modes/default; sampling thresholds need independent holdouts; parallel reusable scratch, compressed exponent transport, sparse polynomial multiplication and physical resource measurement remain open.

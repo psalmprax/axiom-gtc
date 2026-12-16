@@ -259,6 +259,11 @@ class WideIntegerProductWorkspace:
             grouped.argtypes=execute.argtypes
             grouped.restype=C.c_int
         self._execute_grouped=grouped
+        adaptive=getattr(lib,'gtc_product_wide_workspace_execute_adaptive',None)
+        if adaptive is not None:
+            adaptive.argtypes=execute.argtypes
+            adaptive.restype=C.c_int
+        self._execute_adaptive=adaptive
         free.argtypes=[C.c_void_p];free.restype=None
         self._engine=engine;self._execute=execute;self._lock=RLock()
         self._max_bits=max_bits;self._max_factors=max_factors
@@ -291,14 +296,17 @@ class WideIntegerProductWorkspace:
     def __reduce_ex__(self,protocol):
         raise TypeError('product workspaces cannot be copied or serialized')
 
-    def product(self,packed,*,max_bits=None,group_repeated=False):
-        """Opt into exact repeated-factor grouping for structured inputs.
+    def product(self,packed,*,max_bits=None,group_repeated=False,adaptive=False):
+        """Select ordinary, explicitly grouped, or adaptive exact products.
 
-        The ordinary product route remains the default. Grouping performs
-        comparisons and sorting and may be slower for unique factors.
+        Adaptive sampling selects grouping only when repetition is likely.
+        The ordinary route remains the default; explicit grouping and
+        adaptive selection are mutually exclusive.
         """
-        if type(group_repeated) is not bool:
-            raise TypeError('group_repeated must be a bool')
+        if type(group_repeated) is not bool or type(adaptive) is not bool:
+            raise TypeError('group_repeated and adaptive must be bools')
+        if group_repeated and adaptive:
+            raise ValueError('choose explicit grouping or adaptive selection, not both')
         with self._lock:
             if not self._finalizer.alive:
                 raise ValueError('wide product workspace is closed')
@@ -318,9 +326,10 @@ class WideIntegerProductWorkspace:
             cap=min(engine._max_output_bytes,1+(min(max_bits,upper)+7)//8)
             if self._out is None or C.sizeof(self._out)<cap:
                 self._out=C.create_string_buffer(cap)
-            execute=self._execute_grouped if group_repeated else self._execute
+            execute=(self._execute_adaptive if adaptive else
+                     self._execute_grouped if group_repeated else self._execute)
             if execute is None:
-                raise NotImplementedError('native library lacks repeated-factor grouping')
+                raise NotImplementedError('native library lacks requested product route')
             engine._check(execute(self._handle,raw,len(raw),packed.count,max_bits,
                 engine._max_input_bytes,engine._max_output_bytes,self._out,cap,C.byref(self._written)))
             if not 1<=self._written.value<=cap:
