@@ -69,3 +69,6 @@ __all__ += ['coordinate_projection_profile_scope','decode_projection_profiles','
 
 from .coordinate_sparse_plan import prepare_canonical_coordinate_matmul
 __all__ += ['prepare_canonical_coordinate_matmul']
+
+from .unit_support import prepare_unit_support_intersection
+__all__ += ["prepare_unit_support_intersection"]
