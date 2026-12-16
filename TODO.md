@@ -179,6 +179,12 @@ See LIMITATIONS.md and PROGRESS.md. All G1–G6 and P01–P12 goals remain disti
 - [ ] G2/N01 independently validate reused profiles on representative caller patterns and compare memory/energy/persistent-byte trials before any change to defaults. Retain checked and full fallbacks.
 - [ ] G2/S05 extend tested contraction chains without materializing unused intermediates, preserving an executable exactness and allocation contract. A binary projection is not a general fused tensor-network compiler.
 
+### Model-size pilot — frozen quantized inference
+- [ ] Pick a real frozen quantized layer. Test for exact structure first and keep the original dense encoding if the exact certificate fails or the factors do not save bytes.
+- [ ] Serialize verified factors plus all required scales, zero points, denominators, and metadata. Compare actual layer and full-checkpoint bytes with a matched dense quantized baseline and verify bit-identical quantized outputs after reload.
+- [ ] Execute directly from the saved factors without rebuilding dense weights. Measure cold load time, setup and conversion, peak RAM, and inference latency against an optimized integer baseline, including break-even reuse.
+- [ ] Evaluate approximate low-rank compression separately, on held-out task accuracy as well as size and latency. Do not treat approximation as the exact path or extrapolate a per-layer entry count to whole-model storage.
+
 ## Geometry implementation continuation
 
 See the [source-to-code map and acceptance gates](docs/GEOMETRY_IMPLEMENTATION_GATES.md).
