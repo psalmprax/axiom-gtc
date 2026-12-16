@@ -324,6 +324,20 @@ class NativeEngine:
             return Fraction(int(a,16),int(b,16))
         return tuple(map(parse_hex,rows))
 
+    def prepare_integer(self, value, *, max_bits=2**21):
+        """Own an immutable native GMP integer for repeated scalar products."""
+        from .scalar import PreparedInteger
+        return PreparedInteger(self,value,max_bits=max_bits)
+
+    def multiply_prepared_integer(self, a, b, *, max_bits=2**21):
+        """Multiply two live operands owned by this engine."""
+        from .scalar import PreparedInteger
+        if type(a) is not PreparedInteger or type(b) is not PreparedInteger:
+            raise TypeError('prepared scalar operands required')
+        if a._engine is not self or b._engine is not self:
+            raise ValueError('prepared operands belong to a different engine')
+        return a.multiply(b,max_bits=max_bits)
+
     def multiply_integer(self, a, b, *, max_bits=2**21):
         """Exact scalar GMP product, with explicit input/result bit ceiling.
 

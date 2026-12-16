@@ -1,0 +1,103 @@
+"""Immutable native GMP handles for opt-in repeated integer multiplication."""
+import ctypes as C
+from threading import RLock
+from weakref import finalize
+
+from .bounds import budget
+from .native import NativeInputLimit, NativeOutputLimit
+
+
+class PreparedInteger:
+    """An owned GMP integer. Close explicitly or use a context manager.
+
+    Creation copies its input. Handle memory is not a physical RAM budget;
+    callers control the number of retained handles. Execution charges both
+    logical input sizes even for repeated operands.
+    """
+
+    def __init__(self, engine, value, *, max_bits=2**21):
+        if type(value) is not int:
+            raise TypeError('prepared scalar requires an exact integer')
+        bits=value.bit_length()
+        if not budget(max_bits,2**24) or bits>max_bits:
+            raise ValueError('scalar bit budget exceeded')
+        size=1+(bits+7)//8
+        if size>engine._max_input_bytes:
+            raise NativeInputLimit('native scalar input byte budget exceeded')
+        lib=engine._lib
+        try:
+            create=lib.gtc_integer_prepare
+            execute=lib.gtc_mul_prepared_integer
+            free=lib.gtc_integer_free
+        except AttributeError as exc:
+            raise NotImplementedError('native library lacks prepared scalar extension') from exc
+        create.argtypes=[C.c_char_p,C.c_size_t,C.c_size_t,C.POINTER(C.c_void_p)]
+        create.restype=C.c_int
+        execute.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.POINTER(C.c_size_t)]
+        execute.restype=C.c_int
+        free.argtypes=[C.c_void_p];free.restype=None
+        raw=bytes((value<0,))+abs(value).to_bytes(size-1,'little')
+        handle=C.c_void_p()
+        self._engine=engine;self._execute=execute;self._lock=RLock()
+        self._bits=bits;self._bytes=size
+        try:
+            engine._call(create,raw,size,max_bits,C.byref(handle))
+            if not handle.value:
+                raise RuntimeError('invalid prepared scalar handle')
+            self._handle=handle
+            self._finalizer=finalize(self,free,handle)
+        except BaseException:
+            if handle.value:free(handle)
+            raise
+
+    @property
+    def bit_length(self):
+        return self._bits
+
+    def close(self):
+        with self._lock:self._finalizer()
+
+    def __enter__(self):
+        with self._lock:
+            if not self._finalizer.alive:
+                raise ValueError('prepared scalar is closed')
+        return self
+
+    def __exit__(self,*exc):
+        self.close()
+
+    def __reduce_ex__(self,protocol):
+        raise TypeError('prepared scalars cannot be copied or serialized')
+
+    def multiply(self,other,*,max_bits=2**21):
+        if type(other) is not PreparedInteger or other._engine is not self._engine:
+            raise ValueError('prepared scalars must belong to the same engine')
+        if not budget(max_bits,2**24):
+            raise ValueError('scalar bit budget must be positive')
+        # Deterministic lock order prevents A*B versus B*A deadlocks.
+        first,second=sorted((self,other),key=id)
+        with first._lock,second._lock:
+            if not self._finalizer.alive or not other._finalizer.alive:
+                raise ValueError('prepared scalar is closed')
+            ab,bb=self._bits,other._bits
+            if max(ab,bb)>max_bits or (ab and bb and ab+bb-1>max_bits):
+                raise ValueError('scalar bit budget exceeded')
+            engine=self._engine
+            if self._bytes+other._bytes>engine._max_input_bytes:
+                raise NativeInputLimit('native scalar input byte budget exceeded')
+            lower=1+(ab+bb-1+7)//8 if ab and bb else 1
+            if lower>engine._max_output_bytes:
+                raise NativeOutputLimit('native scalar output byte budget exceeded')
+            cap=min(engine._max_output_bytes,1+(min(max_bits,ab+bb)+7)//8) if ab and bb else 1
+            out,written=C.create_string_buffer(cap),C.c_size_t()
+            previous=engine._lib.gtc_exchange_output_limit(engine._max_output_bytes)
+            if not previous:raise RuntimeError('native output budget configuration failed')
+            try:
+                engine._call(self._execute,self._handle,other._handle,max_bits,out,cap,C.byref(written))
+            finally:
+                engine._lib.gtc_exchange_output_limit(previous)
+            if not 1<=written.value<=cap:
+                raise RuntimeError('invalid prepared scalar result size')
+            raw=C.string_at(out,written.value)
+            mag=int.from_bytes(raw[1:],'little')
+            return -mag if raw[0] else mag

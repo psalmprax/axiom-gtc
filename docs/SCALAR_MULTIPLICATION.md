@@ -49,3 +49,23 @@ or universal superiority is claimed.
 
 The isolated diagnostic has a limited scope; rerun the full native
 library comparison on a dedicated host before selecting thresholds.
+
+## Reusable native GMP operands
+
+```python
+with engine.prepare_integer(large_a) as a, engine.prepare_integer(large_b) as b:
+    product = engine.multiply_prepared_integer(a,b)
+    square = a.multiply(a)
+```
+
+Preparation copies the integer into immutable GMP storage. Product execution
+does not re-import either operand. Creation charges input bytes; multiplication
+charges both original logical input payload sizes and checks the caller's bit
+and output budgets independently. Explicit close/context management releases
+the handle, finalization is a backup; operands from different engine instances
+are rejected. Ordered locks protect both handles against concurrent close.
+No serialization, copying or untrusted native handles are supported. Result
+scratch allocation and physical RAM limits remain distinct. The local native
+excerpt passed 684 prepared-scalar cases (including exact results and rejections);
+full Python wrapper/ownership coverage is in CI. No prepared speedup is claimed
+until matched timing includes preparation and repeated execution.

@@ -60,6 +60,15 @@ int gtc_dot_compact(const uint8_t* a, size_t an, size_t aw, size_t anz,
    Input/output transport limits apply; not a physical RAM/CPU budget. */
 int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
                     size_t max_bits,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 immutable scalar handle. Creation copies canonical bytes;
+   on failure *out is NULL. Free exactly once; no concurrent destruction.
+   Prepared multiplication charges both original logical input sizes and
+   the same bit/output budgets as gtc_mul_integer. Trusted valid handles
+   from this library only, nonoverlapping output, *written=0 on failure. */
+int gtc_integer_prepare(const uint8_t* data,size_t n,size_t max_bits,void** out);
+void gtc_integer_free(void* value);
+int gtc_mul_prepared_integer(const void* a,const void* b,size_t max_bits,
+                             uint8_t* out,size_t capacity,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

@@ -442,6 +442,60 @@ extern "C" int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_
         publish_dot(result,out,cap,written);
     });
 }
+namespace {
+struct PreparedInteger {
+    mpz_class value;
+    size_t bits=0,bytes=0;
+};
+}
+extern "C" int gtc_integer_prepare(const uint8_t* data,size_t n,size_t max_bits,void** out) {
+    if(!out) return 1;
+    *out=nullptr;
+    return guard([&]{
+        require(data && n && max_bits && max_bits<=16777216 && n-1<=(max_bits+7)/8);
+        if(n>input_remaining) throw InputBudgetExceeded{};
+        require(data[0]<=1 && (n==1 ? data[0]==0 : data[n-1]!=0));
+        auto value=std::make_unique<PreparedInteger>();
+        if(n>1) {
+            size_t top=0;
+            for(unsigned v=data[n-1];v;v>>=1) ++top;
+            value->bits=(n-2)*8+top;
+            require(value->bits<=max_bits);
+            import_dot_magnitude(value->value,data+1,n-1);
+            if(data[0]) mpz_neg(value->value.get_mpz_t(),value->value.get_mpz_t());
+        }
+        value->bytes=n;
+        *out=value.release();
+    });
+}
+extern "C" void gtc_integer_free(void* value) {
+    delete static_cast<PreparedInteger*>(value);
+}
+extern "C" int gtc_mul_prepared_integer(const void* a,const void* b,size_t max_bits,
+                                         uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    return guard([&]{
+        require(a && b && out && max_bits && max_bits<=16777216);
+        const auto& x=*static_cast<const PreparedInteger*>(a);
+        const auto& y=*static_cast<const PreparedInteger*>(b);
+        if(x.bytes>input_remaining || y.bytes>input_remaining-x.bytes) throw InputBudgetExceeded{};
+        require(x.bits<=max_bits && y.bits<=max_bits);
+        if(!x.bits || !y.bits) {
+            check_output(0,1);
+            if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0; *written=1; return;
+        }
+        require(x.bits+y.bits-1<=max_bits);
+        const size_t min_output=1+(x.bits+y.bits-1+7)/8;
+        check_output(0,min_output);
+        if(min_output>cap) throw OutputBudgetExceeded{};
+        mpz_class result;
+        mpz_mul(result.get_mpz_t(),x.value.get_mpz_t(),y.value.get_mpz_t());
+        require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+        publish_dot(result,out,cap,written);
+    });
+}
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
  size_t k,uint64_t work,char** out) {

@@ -77,3 +77,6 @@ from .rank2_skeleton import (Rank2SkeletonCertificate, discover_rank2_skeleton,
                              verify_rank2_skeleton, prepare_rank2_skeleton)
 __all__ += ["Rank2SkeletonCertificate", "discover_rank2_skeleton",
             "verify_rank2_skeleton", "prepare_rank2_skeleton"]
+
+from .scalar import PreparedInteger
+__all__ += ['PreparedInteger']

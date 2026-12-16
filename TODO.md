@@ -246,3 +246,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [ ] Resource-contained large scalar worker and physical memory/energy evaluation; do not silently expand tensor or dot limits.
 
 - [x] Scalar unsigned 128-bit word-size route, conditional direct GMP limb export, and isolated exactness/old-new timing pilot; full-repository CI and independent performance validation required.
+
+- [x] Opt-in immutable GMP scalar operand handles, deterministic close/concurrency ownership, same bit and logical byte limits, local native differential cases; full exact-head CI required.

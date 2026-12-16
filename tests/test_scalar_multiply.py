@@ -62,3 +62,30 @@ class ScalarMultiplyTests(unittest.TestCase):
                 self.assertEqual(fn(prepare((a,)),prepare((b,))),a*b)
             with self.assertRaises(ValueError):
                 fn(prepare((1<<2048,)),prepare((1<<2048,)))
+
+    def test_prepared_reuse_lifecycle_and_budgets(self):
+        import copy
+        rng=Random(71832)
+        for width in (1,64,2048,4096,65536,1048576):
+            a=-(1<<(width-1))|0
+            b=(1<<(width-1))|rng.getrandbits(width-1)
+            with self.engine.prepare_integer(a) as x, self.engine.prepare_integer(b) as y:
+                self.assertEqual(self.engine.multiply_prepared_integer(x,y),a*b)
+                self.assertEqual(x.multiply(x),a*a)
+                self.assertEqual(y.multiply(x),a*b)
+                with self.assertRaises(TypeError):copy.copy(x)
+                with self.assertRaises(ValueError):x.multiply(y,max_bits=max(1,(a*b).bit_length()-1)) if width>1 else x.multiply(y,max_bits=0)
+            x.close()
+            with self.assertRaises(ValueError):x.multiply(y)
+        with self.engine.prepare_integer(0) as zero, self.engine.prepare_integer(-3) as neg:
+            self.assertEqual(zero.multiply(neg),0)
+            other=NativeEngine(self.lib)
+            with other.prepare_integer(2) as foreign:
+                with self.assertRaises(ValueError):neg.multiply(foreign)
+                with self.assertRaises(ValueError):other.multiply_prepared_integer(zero,neg)
+        small=NativeEngine(self.lib,max_input_bytes=3)
+        with small.prepare_integer(2) as x,small.prepare_integer(3) as y:
+            with self.assertRaises(NativeInputLimit):x.multiply(y)
+        small=NativeEngine(self.lib,max_output_bytes=1)
+        with small.prepare_integer(2) as x,small.prepare_integer(3) as y:
+            with self.assertRaises(NativeOutputLimit):x.multiply(y)
