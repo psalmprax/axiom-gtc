@@ -266,3 +266,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Opt-in reusable signed-int64 product workspace with depth scratch and output-buffer reuse, exact power-of-two extraction, owned lifecycle and differential native/portable pilot. General arbitrary-width/parallel scratch, physical memory and independent full API calibration remain open.
 
 - [x] Opt-in arbitrary-width framed workspace, low-zero-byte/bit extraction, bounded scratch reuse, exact validation and isolated paired native/portable pilot. Parallel reusable scratch, worker pools, calibrated dispatch and independent full API/resource comparisons remain open.
+
+- [x] Opt-in exact repeated-factor grouping (adjacent compression, deterministic nonadjacent equality, exponentiation and bounded weighted merge tree), native/portable differential and regression checks, isolated matched pilot; keep default ungrouped. Parallel workspace, automatic structure-aware dispatch, independent resource and full API benchmarks, sparse polynomial and new integer-multiplication research remain open.

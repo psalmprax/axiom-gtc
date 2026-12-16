@@ -944,21 +944,33 @@ extern "C" int gtc_product_i64_workspace_execute(void* handle,const uint8_t* dat
     });
 }
 namespace {
-struct WideProductFactor {size_t offset,width; unsigned shift;};
+struct WideProductFactor {size_t offset,width; unsigned shift,repetitions;};
 struct WideProductWorkspace {
     size_t max_count,max_bits;
     std::vector<WideProductFactor> factors;
+    std::vector<size_t> weights;
     mpz_class result,operand;
-    std::array<mpz_class,18> right,merge;
+    // At most 16 weighted splits, then at most 17 count splits.
+    std::array<mpz_class,34> right,merge;
     WideProductWorkspace(size_t count,size_t limit):max_count(count),max_bits(limit) {}
 };
+template<bool Grouped>
 void wide_product_range(mpz_class& result,WideProductWorkspace& ws,const uint8_t* data,
                         size_t first,size_t last,size_t depth) {
-    if(last-first>8) {
+    if(last-first>(Grouped?1U:8U)) {
         size_t mid=first+(last-first)/2;
+        if constexpr(Grouped) {
+            if(depth<16) {
+                const size_t target=ws.weights[first]+(ws.weights[last]-ws.weights[first])/2;
+                auto it=std::lower_bound(ws.weights.begin()+first+1,ws.weights.begin()+last,target);
+                mid=static_cast<size_t>(it-ws.weights.begin());
+                if(mid==last) --mid;
+                else if(mid>first+1 && target-ws.weights[mid-1]<ws.weights[mid]-target) --mid;
+            }
+        }
         auto& right=ws.right[depth];
-        wide_product_range(result,ws,data,first,mid,depth+1);
-        wide_product_range(right,ws,data,mid,last,depth+1);
+        wide_product_range<Grouped>(result,ws,data,first,mid,depth+1);
+        wide_product_range<Grouped>(right,ws,data,mid,last,depth+1);
         auto& merged=ws.merge[depth];
         mpz_mul(merged.get_mpz_t(),result.get_mpz_t(),right.get_mpz_t());
         mpz_swap(result.get_mpz_t(),merged.get_mpz_t());
@@ -968,6 +980,13 @@ void wide_product_range(mpz_class& result,WideProductWorkspace& ws,const uint8_t
     unsigned long pending=1;
     for(size_t i=first;i<last;++i) {
         const auto& f=ws.factors[i];const auto* p=data+f.offset;
+        if constexpr(Grouped) {
+            // Grouped leaves contain exactly one distinct magnitude.
+            import_dot_magnitude(result,p,f.width);
+            if(f.shift) mpz_fdiv_q_2exp(result.get_mpz_t(),result.get_mpz_t(),f.shift);
+            if(f.repetitions>1) mpz_pow_ui(result.get_mpz_t(),result.get_mpz_t(),f.repetitions);
+            return;
+        }
         if(f.width<=sizeof(unsigned long)) {
             unsigned long word=0,combined;
 #if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
@@ -999,7 +1018,8 @@ extern "C" int gtc_product_wide_workspace_create(size_t max_count,size_t max_bit
 extern "C" void gtc_product_wide_workspace_free(void* handle) {
     delete static_cast<WideProductWorkspace*>(handle);
 }
-extern "C" int gtc_product_wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
+template<bool Grouped>
+static int wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
     size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
     if(!written) return 1;
     *written=0;
@@ -1036,7 +1056,17 @@ extern "C" int gtc_product_wide_workspace_execute(void* handle,const uint8_t* da
             shift+=8*skip+trailing;
             const size_t trimmed=n-1-skip;
             if(trimmed==1 && (p[1+skip]>>trailing)==1) continue;
-            ws.factors.push_back({start+skip,trimmed,trailing});
+            if constexpr(Grouped) {
+                if(!ws.factors.empty()) {
+                    auto& prev=ws.factors.back();
+                    if(prev.width==trimmed && prev.shift==trailing &&
+                       std::memcmp(data+prev.offset,p+1+skip,trimmed)==0) {
+                        ++prev.repetitions;
+                        continue;
+                    }
+                }
+            }
+            ws.factors.push_back({start+skip,trimmed,trailing,1});
         }
         require(offset==bytes);
         if(zero) {
@@ -1046,12 +1076,38 @@ extern "C" int gtc_product_wide_workspace_execute(void* handle,const uint8_t* da
         require(lower<=max_bits);
         const size_t min_output=1+(lower+7)/8;
         check_output(0,min_output);if(min_output>cap) throw OutputBudgetExceeded{};
-        wide_product_range(ws.result,ws,data,0,ws.factors.size(),0);
+        if constexpr(Grouped) {
+            // Exact byte/shift equality, not a probabilistic hash.
+            // Signs and whole low-zero-byte offsets were already accounted for.
+            auto less=[&](const WideProductFactor& a,const WideProductFactor& b) {
+                if(a.width!=b.width) return a.width<b.width;
+                if(a.shift!=b.shift) return a.shift<b.shift;
+                return std::memcmp(data+a.offset,data+b.offset,a.width)<0;
+            };
+            std::sort(ws.factors.begin(),ws.factors.end(),less);
+            size_t unique=0;
+            for(const auto f:ws.factors) {
+                if(unique && !less(ws.factors[unique-1],f)) ws.factors[unique-1].repetitions+=f.repetitions;
+                else ws.factors[unique++]=f;
+            }
+            ws.factors.resize(unique);
+            ws.weights.clear();ws.weights.push_back(0);
+            for(const auto& f:ws.factors) ws.weights.push_back(ws.weights.back()+f.width*f.repetitions);
+        }
+        wide_product_range<Grouped>(ws.result,ws,data,0,ws.factors.size(),0);
         require(mpz_sizeinbase(ws.result.get_mpz_t(),2)+shift<=max_bits);
         if(shift) mpz_mul_2exp(ws.result.get_mpz_t(),ws.result.get_mpz_t(),shift);
         if(negative) mpz_neg(ws.result.get_mpz_t(),ws.result.get_mpz_t());
         publish_dot(ws.result,out,cap,written);
     });
+}
+extern "C" int gtc_product_wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    return wide_workspace_execute<false>(handle,data,bytes,count,max_bits,max_input,max_output,out,cap,written);
+}
+extern "C" int gtc_product_wide_workspace_execute_grouped(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    return wide_workspace_execute<true>(handle,data,bytes,count,max_bits,max_input,max_output,out,cap,written);
 }
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,

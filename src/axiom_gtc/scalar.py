@@ -254,6 +254,11 @@ class WideIntegerProductWorkspace:
         execute.argtypes=[C.c_void_p,C.c_char_p,size,size,size,size,size,
                           C.c_void_p,size,C.POINTER(size)]
         execute.restype=C.c_int
+        grouped=getattr(lib,'gtc_product_wide_workspace_execute_grouped',None)
+        if grouped is not None:
+            grouped.argtypes=execute.argtypes
+            grouped.restype=C.c_int
+        self._execute_grouped=grouped
         free.argtypes=[C.c_void_p];free.restype=None
         self._engine=engine;self._execute=execute;self._lock=RLock()
         self._max_bits=max_bits;self._max_factors=max_factors
@@ -286,7 +291,14 @@ class WideIntegerProductWorkspace:
     def __reduce_ex__(self,protocol):
         raise TypeError('product workspaces cannot be copied or serialized')
 
-    def product(self,packed,*,max_bits=None):
+    def product(self,packed,*,max_bits=None,group_repeated=False):
+        """Opt into exact repeated-factor grouping for structured inputs.
+
+        The ordinary product route remains the default. Grouping performs
+        comparisons and sorting and may be slower for unique factors.
+        """
+        if type(group_repeated) is not bool:
+            raise TypeError('group_repeated must be a bool')
         with self._lock:
             if not self._finalizer.alive:
                 raise ValueError('wide product workspace is closed')
@@ -306,7 +318,10 @@ class WideIntegerProductWorkspace:
             cap=min(engine._max_output_bytes,1+(min(max_bits,upper)+7)//8)
             if self._out is None or C.sizeof(self._out)<cap:
                 self._out=C.create_string_buffer(cap)
-            engine._check(self._execute(self._handle,raw,len(raw),packed.count,max_bits,
+            execute=self._execute_grouped if group_repeated else self._execute
+            if execute is None:
+                raise NotImplementedError('native library lacks repeated-factor grouping')
+            engine._check(execute(self._handle,raw,len(raw),packed.count,max_bits,
                 engine._max_input_bytes,engine._max_output_bytes,self._out,cap,C.byref(self._written)))
             if not 1<=self._written.value<=cap:
                 raise RuntimeError('invalid wide workspace output size')

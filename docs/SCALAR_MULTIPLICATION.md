@@ -431,3 +431,47 @@ Workspace lifecycle hardening: int64 iterable preparation now occurs outside
 its execution lock and lifetime is rechecked immediately before calling C.
 A user iterator that closes the workspace cannot pass a stale handle; nested
 products during preparation remain independent. Regression tests cover both.
+
+## Exact repeated-factor grouping (opt-in)
+
+Baseline `50f3ef94b8cf81054a250a52151bd9ea515446b0`.
+
+```python
+with engine.product_packed_workspace(max_bits=2**24) as ws:
+    result = ws.product(packed, group_repeated=True)
+```
+
+Adjacent runs are compressed during parsing. Remaining descriptors are
+sorted by trimmed byte width, residual bit shift and exact byte comparison;
+identical descriptors are merged into multiplicities. This deliberately
+does not identify every equivalent odd factor with different residual
+shifts, but never merges unequal ones. Signs and low zero bits are accounted
+for before grouping. Compute each distinct odd component with GMP
+`mpz_pow_ui`, and merge using prefix weights (trimmed bytes times
+multiplicity). Limit weighted splits to 16 levels, then count-balance;
+34 scratch slots bound recursion for at most 100,000 factors. No hash
+collision assumption, approximate equality, or result cache. Every
+original factor and byte remains charged and validated, including after
+zero. Reuse the same handle, preserve exact output admission and atomic
+failure, and retain the original arithmetic route as default. The
+grouped route is single-worker and may allocate extra sorting/weight
+scratch. No global memory/CPU quota or secure erasure claim.
+
+Local final isolated GCC C++17 -O3 -Wall -Wextra -Wpedantic -Werror
+baseline, grouped native/portable and original-route native/portable
+all passed 5,742 checks each (4,177 preceding regression checks plus
+1,565 repeated-input/sign/shift/limit/reuse checks): 28,710 executions,
+not distinct cases. Independent Python balanced product oracle.
+[16 matched workloads](scalar-product-grouped-isolated.csv): four
+distinct seeded buffers per workload, nine randomized A/B order rounds,
+warm workspace, prepacked inputs, ctypes calls plus Python result decode.
+At 1,024 repeated 1,024-bit factors: 8.090 ms vs 2.167 ms (3.734x);
+256 repeated 4,096-bit factors: 7.902 vs 2.155 ms (3.668x).
+Alternating two factors: 1.454x; skewed repeated/random: 1.193x.
+Short-run 8/32 cases improved 1.145/1.183x. Random small inputs
+regressed to 0.429x; zero-heavy case to 0.744x. Some timings have
+only one iteration per round, and the shared host is noisy. Do not
+enable globally. The rejected adjacent-only prototype showed mixed
+short-run and skewed performance; the sorted weighted version is
+the opt-in implementation. Full public API and CI separate; no
+new asymptotic single-product algorithm or independent FLINT comparison.

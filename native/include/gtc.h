@@ -132,6 +132,13 @@ int gtc_product_wide_workspace_create(size_t max_count,size_t max_bits,void** ou
 void gtc_product_wide_workspace_free(void* handle);
 int gtc_product_wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
     size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 grouped workspace execution: same owned handle and
+   limits as normal wide workspace. Groups equal trimmed magnitudes
+   (exact bytes and residual shift), uses exact powers and a bounded
+   weighted tree. All original input factors are validated and charged.
+   Explicit opt-in; sorting overhead may regress unique inputs. */
+int gtc_product_wide_workspace_execute_grouped(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,
