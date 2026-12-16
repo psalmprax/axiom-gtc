@@ -426,3 +426,8 @@ API as default. The baseline excerpt uses the identical framed tree
 as the preceding branch; not a complete checkout or full Python API
 benchmark. No independent FLINT comparison, RSS/energy measurement,
 or new asymptotic algorithm. Local reproduction code accompanies the pilot; full-library regression tests are in tests/test_scalar_multiply.py.
+
+Workspace lifecycle hardening: int64 iterable preparation now occurs outside
+its execution lock and lifetime is rechecked immediately before calling C.
+A user iterator that closes the workspace cannot pass a stale handle; nested
+products during preparation remain independent. Regression tests cover both.

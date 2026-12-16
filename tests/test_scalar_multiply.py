@@ -537,3 +537,20 @@ class ScalarMultiplyTests(unittest.TestCase):
         finally:
             for f,previous in zip(exchange,old):
                 f(previous)
+
+    def test_workspace_iterator_can_close_without_native_use_after_free(self):
+        with self.engine.product_i64_workspace() as ws:
+            def closing():
+                yield 2
+                ws.close()
+                yield 3
+            with self.assertRaisesRegex(ValueError,'closed'):
+                ws.product(closing())
+        # A reentrant product during preparation uses no partially prepared
+        # native scratch. The outer product is independent.
+        with self.engine.product_i64_workspace() as ws:
+            def nested():
+                yield 2
+                self.assertEqual(ws.product([7,9]),63)
+                yield 3
+            self.assertEqual(ws.product(nested()),6)

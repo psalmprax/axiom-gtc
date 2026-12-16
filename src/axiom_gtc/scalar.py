@@ -205,8 +205,13 @@ class IntegerProductWorkspace:
             if not budget(max_bits,self._max_bits):
                 raise ValueError('scalar bit budget must be positive')
             engine=self._engine
-            raw=values if type(values) is bytes else engine.prepare_product_i64(
-                values,max_factors=self._max_factors)
+        # Iteration may execute user code, including close(). Do not hold
+        # the workspace lock during preparation; recheck lifetime afterwards.
+        raw=values if type(values) is bytes else engine.prepare_product_i64(
+            values,max_factors=self._max_factors)
+        with self._lock:
+            if not self._finalizer.alive:
+                raise ValueError('product workspace is closed')
             if len(raw)%8 or len(raw)//8>self._max_factors:
                 raise ValueError('packed product length or factor budget exceeded')
             if len(raw)>engine._max_input_bytes:
