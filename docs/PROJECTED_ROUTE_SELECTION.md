@@ -166,3 +166,22 @@ residual replay cost is constructing and hashing the input identities.
 PYTHONPATH=src python benchmarks/projected_profile_bundle.py --mode calibrate --directory /tmp/gtc-profiles
 PYTHONPATH=src python benchmarks/projected_profile_bundle.py --mode reuse --directory /tmp/gtc-profiles
 ```
+
+## If two fast routes overlap
+
+Without extra arguments, the selector still requires a strict modeled
+winner over every admitted route. Pass `default_route="indexed"` only
+when that is your currently profiled route. If there is no clear winner,
+an alternative can be recommended with reason
+`strict_saving_vs_default` when its highest modeled cost still clears
+the saving margin against the default's lowest. Among such alternatives
+the selector uses the lowest upper cost. It does not claim that choice
+is the fastest. A default rejected by byte screening cannot be used
+as a timing comparison. The API does not switch routes automatically.
+
+## Public sparsity benchmark
+
+The [public Matrix Market result](PROJECTED_MATRIX_MARKET.md) checks
+this strategy against a cached indexed baseline, both AXIOM prepared
+routes, and a native SciPy baseline where checked-sized integers permit
+an exact comparison.

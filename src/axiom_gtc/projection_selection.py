@@ -95,13 +95,17 @@ def _matched_profiles(profiles):
 
 
 def select_projection_route(profiles, *, expected_calls, minimum_saving_bps=0,
-                            max_observed_peak_rss_bytes=None, max_resident_plan_bytes=None):
+                            max_observed_peak_rss_bytes=None, max_resident_plan_bytes=None,
+                            default_route=None):
     """Compare setup + expected_calls * per-call estimates with exact integers.
 
     Ranges may be observed extrema or externally estimated bounds. A route is
     selected on time only if its upper bound is strictly below every competing
     lower bound after reserving the requested saving margin. If ranges overlap,
-    returns no recommendation: the caller keeps its existing path.
+    returns no recommendation: the caller keeps its existing path. An
+    explicit profiled default optionally permits a choice with a strict
+    modeled saving versus that default, even if the faster candidates
+    cannot be separated from each other. This is not a fastest-route claim.
 
     Byte caps admit only measured routes within the stated caps; unknown is
     not zero. A sole admitted route is reported as admission, not a time win.
@@ -115,6 +119,9 @@ def select_projection_route(profiles, *, expected_calls, minimum_saving_bps=0,
     _optional_bytes(max_observed_peak_rss_bytes)
     _optional_bytes(max_resident_plan_bytes)
     rows = _matched_profiles(profiles)
+    if default_route is not None and (type(default_route) is not str
+                                      or not any(r.route == default_route for r in rows)):
+        raise ValueError('default route must be a named profile')
 
     totals, rejected = [], []
     for r in sorted(rows, key=lambda x: x.route):
@@ -137,7 +144,13 @@ def select_projection_route(profiles, *, expected_calls, minimum_saving_bps=0,
     else:
         reason = 'no_separation'
         route, _, upper = min(totals, key=lambda x: x[2])
-        if all(upper*_SCALE < lower*(_SCALE-margin)
-               for competitor, lower, _ in totals if competitor != route):
+        def clears(lower):
+            return upper*_SCALE < lower*(_SCALE-margin)
+
+        if all(clears(lower) for competitor, lower, _ in totals if competitor != route):
             chosen, reason = route, 'strict_modeled_saving'
+        elif default_route is not None and route != default_route and any(
+                competitor == default_route and clears(lower)
+                for competitor, lower, _ in totals):
+            chosen, reason = route, 'strict_saving_vs_default'
     return ProjectionRouteDecision(chosen, reason, tuple(totals), tuple(rejected))

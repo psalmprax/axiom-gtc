@@ -26,6 +26,24 @@ class ProjectionSelectionTests(unittest.TestCase):
         self.assertEqual(select_projection_route(rows, expected_calls=100,
                                                  minimum_saving_bps=6499).route, 'packed')
 
+    def test_optional_default_comparison_does_not_claim_a_fastest_route(self):
+        rows = [profile('indexed', (0,0), (100,110), rss=1000),
+                profile('packed', (0,0), (40,60), rss=1100),
+                profile('other', (0,0), (50,65), rss=1250)]
+        self.assertIsNone(select_projection_route(rows, expected_calls=10).route)
+        result = select_projection_route(rows, expected_calls=10, default_route='indexed',
+                                         minimum_saving_bps=3999)
+        self.assertEqual((result.route,result.reason),('packed','strict_saving_vs_default'))
+        for default,margin in (('indexed',4000),('packed',0),('other',0)):
+            self.assertIsNone(select_projection_route(
+                rows, expected_calls=10,default_route=default,minimum_saving_bps=margin).route)
+        blocked = select_projection_route(rows, expected_calls=10,default_route='indexed',
+                                          max_observed_peak_rss_bytes=1000)
+        self.assertEqual((blocked.route,blocked.reason),('indexed','only_admitted_route'))
+        for invalid in ('unknown',42):
+            with self.assertRaises(ValueError):
+                select_projection_route(rows, expected_calls=10,default_route=invalid)
+
     def test_peak_and_resident_caps_are_not_interchangeable(self):
         rows = [profile('indexed', (1, 1), (10, 10), rss=1000),
                 profile('packed', (100, 100), (1, 1), rss=2000, storage=200)]
