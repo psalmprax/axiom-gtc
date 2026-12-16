@@ -25,9 +25,9 @@ ROUTES = ('indexed', 'packed_python', 'packed_native')
 MARGIN_BPS = 500
 
 
-def fixtures():
-    rng = Random(SEED)
-    for n, demand, support, domain in FAMILIES:
+def fixtures(*, seed=SEED, families=FAMILIES):
+    rng = Random(seed)
+    for n, demand, support, domain in families:
         las, ras = (n, 48), (48, n)
         left = tuple((i, k) for i in range(n) for k in sorted(rng.sample(range(48), support)))
         right = tuple(sorted((k, j) for j in range(n) for k in rng.sample(range(48), support)))

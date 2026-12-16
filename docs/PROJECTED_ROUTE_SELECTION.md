@@ -67,3 +67,36 @@ energy, monetary savings, or new peak-RSS gain was measured by this run.
 PYTHONPATH=src python benchmarks/projected_route_selection.py \
   --native build/native/libaxiom_gtc_native.so
 ```
+
+## Lower-cost calibration experiment
+
+A second frozen synthetic set used different shapes and seed 80341369.
+The lighter procedure uses two trials, three calibration frames and three
+calls per frame, versus five trials, six frames and eight calls. Both
+procedures were compared with the same six held-out coefficient frames
+per pattern. This is a timing study, not a change to the default or to
+the selection rule.
+
+Calibration used **85% less CPU at the median** across nine patterns
+(range 57–91%). The lighter procedure caught five of the seven packed
+wins identified by full calibration. With the indexed fallback, it
+never selected a slower execution route in the 36 measured cells,
+but missed a useful medium-size pattern at 32 and 96 reuses.
+Profiling cost still changed the decision economics: after adding the
+entire light profiling run (including checks), only two of the five
+native recommendations beat indexed execution without profiling.
+
+| Pattern at 96 calls | Indexed CPU ms | Native CPU ms | Light calibration CPU ms | Net CPU reduction |
+| --- | ---: | ---: | ---: | ---: |
+| 56 × 48 × 56, 1600 requests | 187.67 | 29.14 | 105.69 | 28% |
+| 42 × 48 × 42, 1000 requests | 162.28 | 30.54 | 110.65 | 13% |
+
+Observed end-to-end net savings and calibration effectiveness are specific
+to these fixtures and this machine. Reusable scopes on representative
+workloads are still needed before promoting a calibration strategy.
+[Raw calibration and held-out timings](projected-calibration-cost.jsonl).
+
+```bash
+PYTHONPATH=src python benchmarks/projected_calibration_cost.py \
+  --native build/native/libaxiom_gtc_native.so
+```
