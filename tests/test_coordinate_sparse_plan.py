@@ -10,7 +10,7 @@ import unittest
 from axiom_gtc import NativeEngine
 
 from axiom_gtc.coordinate_sparse_plan import (
-    ProjectedContraction, prepare_coordinate_contraction,
+    ProjectedContraction, prepare_coordinate_contraction, prepare_coordinate_selected_values,
 )
 from axiom_gtc.sparse import SparseTensor, contract_sparse
 
@@ -36,6 +36,7 @@ class CoordinateContractionTests(unittest.TestCase):
             coords = tuple(ix for ix in product(*(range(d) for d in full.shape))
                            if rng.randrange(2))
             projected = prepare_coordinate_contraction(a, b, aa, ba, output_coordinates=coords)
+            direct = prepare_coordinate_selected_values(a, b, aa, ba, output_coordinates=iter(coords))
             for _ in range(12):
                 for rational in (False, True):
                     x, y = [tuple(Fraction(v, rng.randint(1, 8)) if rational else v
@@ -46,8 +47,48 @@ class CoordinateContractionTests(unittest.TestCase):
                     expected = dict(reference.entries)
                     self.assertEqual(projected.execute(x, y), ProjectedContraction(
                         full.shape, coords, tuple(expected.get(ix, 0) for ix in coords)))
+                    self.assertEqual(direct.execute(x, y), tuple(expected.get(ix, 0) for ix in coords))
                     self.assertEqual(projected.selected_values_plan().execute(x, y),
                                      tuple(expected.get(ix, 0) for ix in coords))
+
+    def test_direct_scope_outputs_and_caps(self):
+        a = SparseTensor((2, 1), [((0, 0), 1), ((1, 0), 1)])
+        b = SparseTensor((1, 3), [((0, 0), 1), ((0, 1), 1)])
+        def build(coords=((1, 0), (1, 2)), **kw):
+            return prepare_coordinate_selected_values(a, b, (1,), (0,), output_coordinates=coords, **kw)
+        view = build(max_terms=1, max_prepare_work=8, max_plan_bytes=16)
+        self.assertEqual(view.packed_payload_bytes, 16)
+        self.assertEqual(view.execute((object(), 7), (3, object())), (21, 0))
+        self.assertEqual(build((), max_plan_bytes=0).execute((None, None), (None, None)), ())
+        for args, error in (({'max_plan_bytes': 15}, 'packed byte'),
+                            ({'max_terms': 0}, 'term budget'),
+                            ({'max_prepare_work': 7}, 'preparation work')):
+            with self.assertRaisesRegex(ValueError, error):
+                build(**args)
+        for coords in (((1, 0), (1, 0)), ((1, 2), (1, 0)), ((0, 3),), None):
+            with self.assertRaises(ValueError):
+                build(coords)
+        for cap in ('max_plan_outputs', 'max_output_entries'):
+            with self.assertRaises(ValueError):
+                build(**{cap: 1})
+
+    def test_direct_widen_admission_and_record_integrity(self):
+        n = 65_537
+        v = SparseTensor((n,), (((i,), 1) for i in range(n)))
+        def build(cap):
+            return prepare_coordinate_selected_values(v, v, (0,), (0,),
+                        output_coordinates=((),), max_plan_bytes=cap)
+        with self.assertRaisesRegex(ValueError, 'packed byte budget'):
+            build(20*n - 1)
+        plan = build(20*n)
+        self.assertEqual(plan.packed_payload_bytes, 20*n)
+        a = tuple(i%9 - 4 for i in range(n))
+        b = tuple(i%23 - 13 for i in range(n))
+        self.assertEqual(plan.execute(a, b), (sum(x*y for x,y in zip(a,b,strict=True)),))
+        compact = prepare_coordinate_selected_values(v, v, (), (),
+                       output_coordinates=((n-1,n-1),), max_plan_bytes=16)
+        self.assertEqual(compact.packed_payload_bytes, 16)
+        self.assertEqual(compact.execute((None,)*(n-1)+(2,), (None,)*(n-1)+(-3,)), (-6,))
 
     def test_hypersparse_queries_skip_unrequested_products(self):
         n = 100_000

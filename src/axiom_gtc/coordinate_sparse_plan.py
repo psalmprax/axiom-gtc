@@ -112,6 +112,51 @@ class _SelectedValuesPlan:
                     output[slot] = exact(output[slot] + exact(x*y))
         return tuple(output)
 
+class _PackedSelectedBuilder:
+    """Stream local slot indices without retaining a parent term stream."""
+
+    def __init__(self, byte_cap, *, compact=True):
+        self.byte_cap = byte_cap
+        self.compact = compact
+        self.left_map, self.right_map = {}, {}
+        self.left_indices, self.right_indices, self.terms = bytearray(), bytearray(), bytearray()
+
+    def append(self, i, j, slot):
+        left = self.left_map.get(i)
+        right = self.right_map.get(j)
+        new_left, new_right = left is None, right is None
+        if new_left:
+            left = len(self.left_map)
+        if new_right:
+            right = len(self.right_map)
+        narrow = self.compact and max(left, right) < (1 << 16)
+        resize = self.compact and not narrow
+        term_struct = _COMPACT_TERM if narrow else _TERM
+        count = len(self.terms) // (_COMPACT_TERM.size if self.compact else _TERM.size)
+        if ((count+1)*term_struct.size + len(self.left_indices) + len(self.right_indices)
+                + _INDEX.size*(new_left + new_right) > self.byte_cap):
+            raise ValueError('selected-values packed byte budget exceeded')
+        if resize:
+            # Backward expansion preserves all not-yet-read compact records.
+            self.terms.extend(bytes(count*(_TERM.size-_COMPACT_TERM.size)))
+            for k in range(count-1, -1, -1):
+                row = _COMPACT_TERM.unpack_from(self.terms, k*_COMPACT_TERM.size)
+                _TERM.pack_into(self.terms, k*_TERM.size, *row)
+            self.compact = False
+        if new_left:
+            self.left_map[i] = left
+            self.left_indices.extend(_INDEX.pack(i))
+        if new_right:
+            self.right_map[j] = right
+            self.right_indices.extend(_INDEX.pack(j))
+        self.terms.extend(term_struct.pack(left, right, slot))
+
+    def freeze(self, left_count, right_count, output_slots):
+        return _SelectedValuesPlan(left_count, right_count, output_slots,
+                                   bytes(self.left_indices), bytes(self.right_indices),
+                                   bytes(self.terms), self.compact)
+
+
 @dataclass(frozen=True)
 class _CoordinateContractionPlan:
     shape: tuple
@@ -236,6 +281,39 @@ def prepare_coordinate_contraction(
     units, not a byte, bit-work, or wall-time cap. The exact packed payload
     cap does not cover the temporary dictionaries, values or objects.
     """
+    return _prepare_coordinate_contraction(
+        left, right, axes_left, axes_right, output_coordinates=output_coordinates,
+        max_terms=max_terms, max_prepare_work=max_prepare_work, max_plan_outputs=max_plan_outputs,
+        max_output_entries=max_output_entries, max_plan_bytes=max_plan_bytes, selected_only=False)
+
+
+def prepare_coordinate_selected_values(
+    left, right, axes_left, axes_right, *, output_coordinates,
+    max_terms=1_000_000, max_prepare_work=2_000_000, max_plan_outputs=MAX_ENTRIES,
+    max_output_entries=MAX_ENTRIES, max_plan_bytes=MAX_PLAN_BYTES,
+):
+    """Prepare a scoped values-only projection without building a parent plan.
+
+    The caller keeps its sorted, unique output coordinates; execute returns
+    aligned values, including zeros. Only participating input slots are read or
+    checked. This is not a full contraction or whole-input validation.
+    Packed budget covers only remapped records and referenced source indices,
+    with adaptive widening when a local index needs more than 16 bits.
+    Work/count caps match the ordinary projector and are structural; allocation
+    of temporary join/remap dictionaries, resizing and RSS is not byte-capped.
+    """
+    if output_coordinates is None:
+        raise ValueError('selected values require output coordinates')
+    return _prepare_coordinate_contraction(
+        left, right, axes_left, axes_right, output_coordinates=output_coordinates,
+        max_terms=max_terms, max_prepare_work=max_prepare_work, max_plan_outputs=max_plan_outputs,
+        max_output_entries=max_output_entries, max_plan_bytes=max_plan_bytes, selected_only=True)
+
+
+def _prepare_coordinate_contraction(
+    left, right, axes_left, axes_right, *, output_coordinates, max_terms, max_prepare_work,
+    max_plan_outputs, max_output_entries, max_plan_bytes, selected_only,
+):
     aa, ba, fa, fb, shape, term_cap, live_cap = _contract_arguments(
         left, right, axes_left, axes_right, max_terms, max_output_entries)
     work_cap = budget(max_prepare_work)
@@ -250,6 +328,8 @@ def prepare_coordinate_contraction(
     term_bytes = bytearray()
     output_slots = {}
     queries = {}
+    builder = _PackedSelectedBuilder(byte_cap) if selected_only else None
+    selected_slots = selected_terms = 0
 
     def add_slot(key):
         slot = output_slots.get(key)
@@ -274,7 +354,11 @@ def prepare_coordinate_contraction(
                     or (previous is not None and key <= previous)):
                 raise ValueError('projected coordinates must be valid, sorted and unique')
             previous = key
-            slot = add_slot(key)
+            if selected_only:
+                slot = selected_slots
+                selected_slots += 1
+            else:
+                slot = add_slot(key)
             queries.setdefault(key[:len(fa)], {})[key[len(fa):]] = slot
             work += 1
 
@@ -288,6 +372,13 @@ def prepare_coordinate_contraction(
         group[choose(key, fb)] = j
 
     def add_term(i, j, slot):
+        nonlocal selected_terms
+        if builder is not None:
+            if selected_terms >= term_cap:
+                raise ValueError('coordinate plan term budget exceeded')
+            builder.append(i, j, slot)
+            selected_terms += 1
+            return
         if len(term_bytes) // _TERM.size >= term_cap:
             raise ValueError('coordinate plan term budget exceeded')
         if len(key_bytes) + len(term_bytes) + _TERM.size > byte_cap:
@@ -323,6 +414,8 @@ def prepare_coordinate_contraction(
             for suffix, j in group.items():
                 add_term(i, j, add_slot(prefix + suffix))
 
+    if builder is not None:
+        return builder.freeze(len(left.entries), len(right.entries), selected_slots)
     return _CoordinateContractionPlan(shape, len(left.entries), len(right.entries),
                                       len(output_slots), live_cap, projected,
                                       bytes(term_bytes), bytes(key_bytes))

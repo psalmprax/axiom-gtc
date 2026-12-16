@@ -18,7 +18,8 @@ from time import perf_counter_ns
 import tracemalloc
 
 from axiom_gtc import NativeEngine, SparseTensor, contract_sparse
-from axiom_gtc.coordinate_sparse_plan import prepare_coordinate_contraction
+from axiom_gtc.coordinate_sparse_plan import (prepare_coordinate_contraction,
+                                               prepare_coordinate_selected_values)
 from projected_sparse_fixtures import fixtures
 
 REPEATS = 9
@@ -70,12 +71,13 @@ def indexed_pushdown(case):
     return execute, None
 
 
-def prepared(case, selected_only=False, native=None):
+def prepared(case, selected_only=False, native=None, direct=False):
     _, a_shape, b_shape, a_slots, b_slots, request, _ = case
     a, b = tensor(a_shape, a_slots, (1,)*len(a_slots)), tensor(b_shape, b_slots, (1,)*len(b_slots))
-    plan = prepare_coordinate_contraction(a, b, (1,), (0,), output_coordinates=request)
+    plan = (prepare_coordinate_selected_values if direct else prepare_coordinate_contraction)(
+        a, b, (1,), (0,), output_coordinates=request)
     if selected_only:
-        view = plan.selected_values_plan()
+        view = plan if direct else plan.selected_values_plan()
         execute = view.execute if native is None else lambda a, b: view.execute(a, b, native=native)
         return execute, view.packed_payload_bytes
     return lambda left, right: plan.execute(left, right).values, plan.packed_payload_bytes
@@ -84,10 +86,12 @@ def prepared(case, selected_only=False, native=None):
 def builders(native):
     result = {"python_full": lambda case: full_then_select(case, contract_sparse),
               "indexed_pushdown": indexed_pushdown, "prepared": prepared,
-              "prepared_selected": lambda case: prepared(case, True)}
+              "prepared_selected": lambda case: prepared(case, True),
+              "direct_selected": lambda case: prepared(case, True, direct=True)}
     if native is not None:
         if native._projected_terms_i64 is not None:
             result["native_selected"] = lambda case: prepared(case, True, native)
+            result["direct_native"] = lambda case: prepared(case, True, native, direct=True)
         result["native_full"] = lambda case: full_then_select(case, native.contract_sparse)
     return result
 

@@ -49,5 +49,6 @@ __all__ += ['RationalDotCertificate','certify_rational_dot','verify_rational_dot
 from .geometric_layout import LayoutPrice, LayoutComparison, compare_shared_index_layouts
 __all__ += ['LayoutPrice','LayoutComparison','compare_shared_index_layouts']
 
-from .coordinate_sparse_plan import ProjectedContraction, prepare_coordinate_contraction
+from .coordinate_sparse_plan import (ProjectedContraction, prepare_coordinate_contraction,
+                                     prepare_coordinate_selected_values)
 __all__ += ['ProjectedContraction','prepare_coordinate_contraction']
