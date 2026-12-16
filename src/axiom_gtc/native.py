@@ -123,6 +123,11 @@ class NativeEngine:
             self._product_packed.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t, C.c_size_t,
                 C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
             self._product_packed.restype = C.c_int
+        self._mul_integer_sparse = getattr(lib, 'gtc_mul_integer_sparse_limited', None)
+        if self._mul_integer_sparse is not None:
+            self._mul_integer_sparse.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._mul_integer_sparse.restype = C.c_int
         self._dot_binary = getattr(lib, 'gtc_dot_binary', None)
         if self._dot_binary is not None:
             self._dot_binary.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t,
@@ -392,12 +397,17 @@ class NativeEngine:
             raise NativeOutputLimit('native scalar output byte budget exceeded')
         return ab,bb,an,bn
 
-    def multiply_integer(self, a, b, *, max_bits=2**21):
+    def multiply_integer(self, a, b, *, max_bits=2**21, sparse=False):
         """Exact native scalar product, with explicit input/result bit ceiling.
 
-        Does not change the existing tensor/dot coefficient bounds. The
-        optional ABI-10 symbol must be present in the native library.
+        Opt in to a bounded sparse-bit probe for large operands. The
+        ordinary GMP route remains the default; no retry on rejection.
+        Does not change existing tensor/dot coefficient bounds.
         """
+        if type(sparse) is not bool:
+            raise TypeError('sparse must be a bool')
+        if sparse and self._mul_integer_sparse is None:
+            raise NotImplementedError('native library lacks sparse scalar route')
         if self._mul_integer is None:
             raise NotImplementedError('native library does not support scalar multiplication')
         ab,bb,an,bn=self._validate_scalar(a,b,max_bits)
@@ -406,9 +416,10 @@ class NativeEngine:
         cap=min(self._max_output_bytes,1+(min(max_bits,ab+bb)+7)//8) if ab and bb else 1
         out,written=C.create_string_buffer(cap),C.c_size_t()
         pa=pack(a,an)
-        if self._mul_integer_limited is not None:
+        limited=self._mul_integer_sparse if sparse else self._mul_integer_limited
+        if limited is not None:
             pb=pa if a is b else pack(b,bn)
-            self._check(self._mul_integer_limited(pa,an,pb,bn,max_bits,
+            self._check(limited(pa,an,pb,bn,max_bits,
                 self._max_input_bytes,self._max_output_bytes,out,cap,C.byref(written)))
         else:
             pb=pack(b,bn)

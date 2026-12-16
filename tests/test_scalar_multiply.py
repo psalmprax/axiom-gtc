@@ -775,3 +775,50 @@ class ScalarMultiplyTests(unittest.TestCase):
         finally:
             for f,previous in zip(exchange,old):
                 f(previous)
+
+    def test_sparse_scalar_exactness_and_boundaries(self):
+        rng=Random(57381)
+        for width in (63,64,65,511,512,513,4095,4096,4097,16383,16384,
+                      16385,65535,65536,65537,262144):
+            for k in (1,2,4,5,8,9,16,17):
+                x=(1<<(width-1))|sum(1<<p for p in rng.sample(range(width-1),k-1))
+                y=(1<<(width-1))|rng.getrandbits(width-1)
+                for a,b in ((x,y),(-y,x),(x,-x),(x,y>>3),(0,x)):
+                    z=a*b
+                    bits=max(1,a.bit_length(),b.bit_length(),z.bit_length())
+                    self.assertEqual(self.engine.multiply_integer(a,b,max_bits=bits,sparse=True),z)
+                    if bits>1:
+                        with self.assertRaises(ValueError):
+                            self.engine.multiply_integer(a,b,max_bits=bits-1,sparse=True)
+        a=(1<<1048575)|1
+        b=(1<<1048575)|rng.getrandbits(1048575)
+        self.assertEqual(self.engine.multiply_integer(a,b,sparse=True),a*b)
+        with self.assertRaises(TypeError):self.engine.multiply_integer(3,5,sparse=1)
+        with self.assertRaises(NativeInputLimit):
+            NativeEngine(self.lib,max_input_bytes=3).multiply_integer(3,5,sparse=True)
+        with self.assertRaises(NativeOutputLimit):
+            NativeEngine(self.lib,max_output_bytes=1).multiply_integer(3,5,sparse=True)
+        self.engine._mul_integer_sparse=None
+        self.assertEqual(self.engine.multiply_integer(3,5),15)
+        with self.assertRaises(NotImplementedError):
+            self.engine.multiply_integer(3,5,sparse=True)
+
+    def test_sparse_scalar_native_atomic_tls(self):
+        fn=self.engine._mul_integer_sparse
+        exchange=[self.engine._lib.gtc_exchange_input_limit,self.engine._lib.gtc_exchange_output_limit]
+        old=[f(17) for f in exchange]
+        try:
+            a=b'\0\x03';b=b'\0\x03'
+            for x,y,bits,ib,ob,status in ((a,b,3,4,2,1),(a,b,4,3,2,5),
+                  (a,b,4,4,1,4),(b'\1',b,4,4,2,1),(b'\0\0',b,4,4,2,1)):
+                out=C.create_string_buffer(b'\x11'*8,8)
+                written=C.c_size_t(999)
+                self.assertEqual(fn(x,len(x),y,len(y),bits,ib,ob,out,8,C.byref(written)),status)
+                self.assertEqual(written.value,0)
+                self.assertEqual(out.raw,b'\x11'*8)
+                self.assertEqual([f(17) for f in exchange],[17,17])
+            self.assertEqual(self.engine.multiply_integer(3,3,sparse=True),9)
+            self.assertEqual([f(17) for f in exchange],[17,17])
+        finally:
+            for f,previous in zip(exchange,old):
+                f(previous)

@@ -154,6 +154,12 @@ int gtc_product_wide_workspace_execute_adaptive(void* handle,const uint8_t* data
    publication and restored transport limits. */
 int gtc_product_wide_workspace_execute_powers(void* handle,const uint8_t* data,size_t bytes,size_t count,
     size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 scalar sparse probe. Same canonical scalar and
+   resource contract as gtc_mul_integer_limited. For both widths >=4096
+   bits, bounded set-bit scan can select exact shifts/additions; otherwise
+   or if neither operand qualifies, use the existing GMP route. */
+int gtc_mul_integer_sparse_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

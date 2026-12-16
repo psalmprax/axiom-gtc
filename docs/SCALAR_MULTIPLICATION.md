@@ -566,3 +566,48 @@ case to 0.854x. Unique inputs add four bytes per record and may be
 larger than ordinary framing. Large cases have few iterations;
 shared-host variation is significant. No general multiplication
 complexity improvement or claim to outperform GMP itself.
+
+## Sparse binary scalar multiplication (opt-in)
+
+Baseline `3c2947563e6511b912422d2721e40e8c326062ca`.
+
+```python
+result = engine.multiply_integer(a,b,sparse=True)
+```
+
+Unlike product-chain optimizations, this accelerates a single pair of
+large integers with a low Hamming weight (number of set bits). For two
+nonzero magnitudes of at least 4096 bits, the optional route scans up to
+4, 8, or 16 set-bit positions (minimum operand widths 4096, 16384, 65536
+respectively). Scans stop at the first excess set bit. If the first
+operand fails, try the other. When a sparse operand qualifies, compute
+the sum of shifted copies of the other magnitude. Otherwise use ordinary
+GMP multiplication (including equal-magnitude squaring). Small operands
+keep the existing paths. Exact canonical sign handling, input/output
+budgets, product bit admission and atomic publication are unchanged.
+The default scalar route is compiled separately without the probe.
+No retry after error; no floating point or approximate arithmetic.
+
+Local isolated candidate and portable-import builds (portable also
+disables native int128), GCC 14.2 C++17 -O3 -Wall -Wextra -Wpedantic
+-Werror. 9,948 checks per build (19,896 executions; 994 input pairs
+per build, both routes, five admission controls, malformed records).
+Python integer oracle through 1,048,576-bit operands, signs, operand
+order, exact capacity, input/output rejection and output atomicity.
+Full repository CI separate.
+
+[42 paired median cases](scalar-sparse-isolated.csv): four seeded pairs
+per case, equal full operand widths, first operand has exactly k set
+bits (k=0 means random full-width, not zero), second random full-width.
+Seven randomized A/B order rounds, prepacked inputs, ctypes calls and
+output publication (not Python decoding or full public wrapper).
+At 1,048,576 bits, one set bit: 5029.57 vs 54.364 us (92.517x);
+two: 4094.624 vs 80.029 us (51.164x); sixteen: 3480.971 vs
+441.098 us (7.892x). Dense case 3780.963 vs 3893.173 us (0.971x).
+At 65536 bits, four set bits: 126.995 vs 9.104 us (13.95x).
+Some nonqualifying cases regress or show noise, and the largest
+cases have a single call per round. Thresholds are illustrative,
+not calibrated across machines. The benchmark compares the old
+native ABI route, not a bespoke sparse GMP implementation or a
+different multiplication theorem. Retain opt-in; independent holdouts,
+physical resources and full API benchmarks remain open.

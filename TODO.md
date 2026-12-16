@@ -272,3 +272,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Opt-in bounded structure-aware wide workspace dispatch between ordinary and exact grouped modes; native/portable oracle and paired three-arm pilot. Retain explicit modes/default; sampling thresholds need independent holdouts; parallel reusable scratch, compressed exponent transport, sparse polynomial multiplication and physical resource measurement remain open.
 
 - [x] Explicit compressed factor/exponent product transport with expanded factor ceiling, canonical record validation, binary/sign extraction and weighted exact exponentiation; isolated native/portable oracle and paired pilot. Keep explicit; parallel workspace, physical resources and independent full API calibration remain open.
+
+- [x] Opt-in sparse-binary single-product route: bounded set-bit detection, exact shifts/additions, unchanged default dense route, native/portable independent admission and matched ABI pilot. Further sparse/dense crossover calibration, signed-digit representations, sparse polynomial arithmetic and theoretical multiplication research remain open.

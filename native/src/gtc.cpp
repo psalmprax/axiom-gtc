@@ -381,7 +381,8 @@ extern "C" int gtc_dot_compact(const uint8_t* a,size_t an,size_t aw,size_t anz,
 // Independent, opt-in scalar API. Sign byte + minimal LE magnitude (zero
 // is a single zero byte). Caller-provided bit and transport budgets apply.
 // GMP selects its multiplication algorithm; no new asymptotic claim.
-extern "C" int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+template<bool Sparse>
+static int scalar_mul_impl(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
                                 size_t max_bits,uint8_t* out,size_t cap,size_t* written) {
     if(!written) return 1;
     *written=0;
@@ -474,6 +475,40 @@ extern "C" int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_
 #endif
         mpz_class x,y,result;
         import_dot_magnitude(x,a+1,an-1);
+        if constexpr(Sparse) {
+            if(std::min(ab,bb)>=4096) {
+                import_dot_magnitude(y,b+1,bn-1);
+                std::array<mp_bitcnt_t,16> positions{};
+                const size_t limit=std::min(ab,bb)>=65536?16:std::min(ab,bb)>=16384?8:4;
+                auto scan=[&](const mpz_class& v) {
+                    size_t n=0;
+                    mp_bitcnt_t i=mpz_scan1(v.get_mpz_t(),0);
+                    while(i!=std::numeric_limits<mp_bitcnt_t>::max()) {
+                        if(n==limit) return size_t(0);
+                        positions[n++]=i;
+                        i=mpz_scan1(v.get_mpz_t(),i+1);
+                    }
+                    return n;
+                };
+                const mpz_class* dense=&y;
+                size_t n=scan(x);
+                if(!n){n=scan(y);dense=&x;}
+                if(n) {
+                    mpz_mul_2exp(result.get_mpz_t(),dense->get_mpz_t(),positions[0]);
+                    mpz_class tmp;
+                    for(size_t i=1;i<n;++i) {
+                        mpz_mul_2exp(tmp.get_mpz_t(),dense->get_mpz_t(),positions[i]);
+                        mpz_add(result.get_mpz_t(),result.get_mpz_t(),tmp.get_mpz_t());
+                    }
+                } else if(an==bn && std::memcmp(a+1,b+1,an-1)==0)
+                    mpz_mul(result.get_mpz_t(),x.get_mpz_t(),x.get_mpz_t());
+                else mpz_mul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+                require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+                if(a[0]!=b[0]) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+                publish_dot(result,out,cap,written);
+                return;
+            }
+        }
         if(an==bn && std::memcmp(a+1,b+1,an-1)==0)
             mpz_mul(result.get_mpz_t(),x.get_mpz_t(),x.get_mpz_t());
         else {
@@ -484,6 +519,10 @@ extern "C" int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_
         if(a[0]!=b[0]) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
         publish_dot(result,out,cap,written);
     });
+}
+extern "C" int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,uint8_t* out,size_t cap,size_t* written) {
+    return scalar_mul_impl<false>(a,an,b,bn,max_bits,out,cap,written);
 }
 namespace {
 struct PreparedInteger {
@@ -556,6 +595,14 @@ extern "C" int gtc_mul_integer_limited(const uint8_t* a,size_t an,const uint8_t*
     if(!scalar_limits_valid(max_input,max_output)) return 1;
     ScalarTransportScope scope(max_input,max_output);
     return gtc_mul_integer(a,an,b,bn,max_bits,out,cap,written);
+}
+extern "C" int gtc_mul_integer_sparse_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return scalar_mul_impl<true>(a,an,b,bn,max_bits,out,cap,written);
 }
 extern "C" int gtc_integer_prepare_limited(const uint8_t* data,size_t n,size_t max_bits,
     size_t max_input,void** out) {
