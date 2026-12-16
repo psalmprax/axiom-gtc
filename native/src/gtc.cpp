@@ -496,6 +496,18 @@ static int scalar_mul_impl(const uint8_t* a,size_t an,const uint8_t* b,size_t bn
                     auto runs=[&](const mpz_class& v,auto& t,size_t bound) {
                         size_t n=0;
                         mp_bitcnt_t i=mpz_scan1(v.get_mpz_t(),0);
+                        if constexpr(Convolution) {
+                            // NAF: at each effective odd bit, choose -1 when
+                            // the next bit is one, otherwise +1. A carry skips
+                            // the remaining run of ones; +1 skips the zero gap.
+                            while(i!=std::numeric_limits<mp_bitcnt_t>::max()) {
+                                if(n==bound)return size_t(0);
+                                const bool minus=mpz_tstbit(v.get_mpz_t(),i+1)!=0;
+                                t[n++]={i,minus};
+                                i=minus?mpz_scan0(v.get_mpz_t(),i+1):mpz_scan1(v.get_mpz_t(),i+2);
+                            }
+                            return n;
+                        }
                         while(i!=std::numeric_limits<mp_bitcnt_t>::max()) {
                             const mp_bitcnt_t end=mpz_scan0(v.get_mpz_t(),i);
                             if(end-i==1) {
@@ -509,9 +521,13 @@ static int scalar_mul_impl(const uint8_t* a,size_t an,const uint8_t* b,size_t bn
                         }
                         return n;
                     };
+                    size_t n=runs(x,terms,limit);
+                    const mpz_class* dense=&y;
                     if constexpr(Convolution) {
-                        const size_t nx=runs(x,terms,limit),ny=nx?runs(y,other,limit):0;
-                        if(std::min(ab,bb)>=16384 && nx>=4 && ny>=4 && nx*ny<=128) {
+                        const bool consider=std::min(ab,bb)>=16384 && n>=4;
+                        const size_t nx=n;
+                        const size_t ny=n==1?0:runs(y,other,consider||!n?limit:n-1);
+                        if(consider && ny>=4 && nx*ny<=128) {
                             // Accumulate positive and negative binary coefficients
                             // separately. Carry on a duplicate exponent is exact.
                             mpz_class positive,negative;
@@ -534,10 +550,8 @@ static int scalar_mul_impl(const uint8_t* a,size_t an,const uint8_t* b,size_t bn
                             publish_dot(result,out,cap,written);
                             return;
                         }
-                    }
-                    size_t n=runs(x,terms,limit);
-                    const mpz_class* dense=&y;
-                    if(n!=1) {
+                        if(ny && (!n || ny<n)){n=ny;terms=other;dense=&x;}
+                    } else if(n!=1) {
                         const size_t m=runs(y,other,n?n-1:limit);
                         if(m){n=m;terms=other;dense=&x;}
                     }

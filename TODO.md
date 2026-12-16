@@ -278,3 +278,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Opt-in signed binary-run scalar multiplication, bounded exact run detection and cheaper-operand selection, descending Horner shift/add/subtract, isolated native/portable oracle and paired three-arm benchmark. General signed-digit minimization, independently calibrated thresholds, full API/resource comparisons and theoretical multiplication research remain open.
 
 - [x] Opt-in bounded signed sparse-by-sparse direct convolution, exact carry and signed subtraction, native/portable oracle and paired pilot. NAF minimization, cheaper fallback probes, independent crossover calibration and full API benchmarks remain open.
+
+- [x] Bounded NAF term extraction in opt-in convolution route, reuse detected terms across dispatch, no duplicate scans, native/portable oracle and paired pilot. Independent calibration, compressed sparse operands, sparse polynomial work and full API/resource comparisons remain open.

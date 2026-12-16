@@ -900,3 +900,24 @@ class ScalarMultiplyTests(unittest.TestCase):
         self.assertEqual(self.engine.multiply_integer(3,5),15)
         with self.assertRaises(NotImplementedError):
             self.engine.multiply_integer(3,5,convolution=True)
+
+    def test_convolution_naf_carry_across_binary_gaps(self):
+        rng=Random(920184)
+        for width in (4096,16384,65536,262144,1048576):
+            for holes in (1,2,6,7,8,12,15,16,17):
+                x=((1<<width)-1)^sum(1<<p for p in rng.sample(range(1,width-2),holes))
+                y=((1<<width)-1)^sum(1<<p for p in rng.sample(range(1,width-2),holes))
+                dense=(1<<(width-1))|rng.getrandbits(width-1)
+                alternating=((1<<width)-1)^sum(1<<(2*j+1) for j in range(holes))
+                for a,b in ((x,y),(-y,x),(x,-x),(x,dense),(dense,-x),(alternating,y)):
+                    expected=a*b
+                    bits=expected.bit_length()
+                    self.assertEqual(self.engine.multiply_integer(a,b,max_bits=bits,convolution=True),expected)
+                    with self.assertRaises(ValueError):
+                        self.engine.multiply_integer(a,b,max_bits=bits-1,convolution=True)
+        # Exhaustive short patterns lifted above the sparse-dispatch width.
+        y=(1<<16383)|(1<<4096)|3
+        for i in range(1024):
+            x=(1<<16383)|i
+            if not i&1:x=-x
+            self.assertEqual(self.engine.multiply_integer(x,y,convolution=True),x*y)

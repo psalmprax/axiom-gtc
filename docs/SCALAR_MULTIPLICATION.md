@@ -686,3 +686,47 @@ Four runs: 1.688x. All-ones and singleton fallback cases can regress
 due to probing overhead; retain explicit opt-in. Random million-bit
 case near parity (1.030x). Shared host, no independent resource or
 full public API measurements. Not a new general multiplication theorem.
+
+## Bounded non-adjacent signed digits and single-pass dispatch
+
+Baseline `55d9397f4b61e44ae4dcf40383d639ae2bcb3133`.
+The existing convolution=True route now uses non-adjacent form (NAF).
+At the next effective odd bit i, emit -1 when bit i+1 is set,
+otherwise +1. With -1, carry through consecutive ones to the next
+zero bit; with +1, skip the following zero and seek the next one.
+The input magnitude is never modified. The standard NAF recurrence
+is evaluated through GMP bit scans, not bit-by-bit shifts of the
+whole operand. Abort at the existing 4/8/16 term budget. This is
+especially useful when runs are separated by a single missing bit,
+where independent run encoding spends more terms. Each operand
+is scanned at most once; retain the detected terms for convolution
+or Horner fallback. Skip the second scan for a singleton first
+operand, and restrict its term budget when convolution is not
+eligible. Convolution gates and output checks remain unchanged;
+the ordinary, sparse=True and signed_sparse=True routes retain
+their previous arithmetic. No new public flag or ABI change.
+
+Local isolated GCC C++17 -O3 -Wall -Wextra -Wpedantic -Werror
+native and portable-import builds (portable int128 disabled).
+Each passed 7739 preceding regression checks and 2748 targeted
+checks (1024 short patterns lifted above 16384 bits and 350
+structured pairs including missing bits, carry chains, both signs,
+dense counterparts and exact bit ceilings). Total 20974 executions
+across builds, independent Python product oracle and atomic output
+checks. Not distinct tests; full repository CI is separate.
+
+[45 matched median cases](scalar-naf-isolated.csv): previous
+convolution and candidate isolated libraries, four seeded signed
+pairs per case, nine randomized A/B order rounds, separately
+calibrated repetitions (at least three), prepacked ctypes ABI
+including output publication but excluding decoding and full
+wrapper. At 262144 bits, two operands with 12 missing bits:
+1336.186 to 150.529 us (8.877x). At 1048576 bits, 12 missing bits:
+3891.398 to 468.313 us (8.309x); six missing bits: 423.375 to
+66.102 us (6.405x). Six missing bits times dense: 1.803x at 1M.
+Single-set-bit fallback at 1M: 66.769 to 50.864 us (1.313x).
+Random and existing sparse cases mixed; 4096-bit mixed case
+0.783x and 262144-bit eight-set-bit 0.822x. Shared-host noise,
+small slow-arm repetition counts and structured synthetic inputs
+limit generalization. Keep convolution opt-in. No proof of a
+general dense multiplication speedup or sub-n-log-n algorithm.
