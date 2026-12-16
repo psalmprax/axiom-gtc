@@ -72,3 +72,8 @@ __all__ += ['prepare_canonical_coordinate_matmul']
 
 from .unit_support import prepare_unit_support_intersection
 __all__ += ["prepare_unit_support_intersection"]
+
+from .rank2_skeleton import (Rank2SkeletonCertificate, discover_rank2_skeleton,
+                             verify_rank2_skeleton, prepare_rank2_skeleton)
+__all__ += ["Rank2SkeletonCertificate", "discover_rank2_skeleton",
+            "verify_rank2_skeleton", "prepare_rank2_skeleton"]
