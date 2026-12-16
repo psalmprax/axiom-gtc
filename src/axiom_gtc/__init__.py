@@ -86,3 +86,6 @@ __all__ += ['PackedIntegerProduct']
 
 from .scalar import IntegerProductWorkspace
 __all__ += ['IntegerProductWorkspace']
+
+from .scalar import WideIntegerProductWorkspace
+__all__ += ['WideIntegerProductWorkspace']

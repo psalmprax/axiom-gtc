@@ -469,3 +469,71 @@ class ScalarMultiplyTests(unittest.TestCase):
         finally:
             for f,previous in zip(exchange,old):
                 f(previous)
+
+    def test_wide_product_workspace_reuse_and_limits(self):
+        from axiom_gtc import WideIntegerProductWorkspace, PackedIntegerProduct
+        from concurrent.futures import ThreadPoolExecutor
+        from math import prod
+        import copy
+        rng=Random(93811)
+        cases=[[],[0],[1],[-1],[0,-(1<<4000)],[-1]*100000,
+               [1<<10000]*16,[2**4095]*128,[2**1000*3]*128,
+               [rng.getrandbits(256)<<rng.randrange(256) for _ in range(128)]]
+        for n in (7,8,9,16,17,127):
+            cases.append([rng.randrange(-(1<<1024),1<<1024) for _ in range(n)])
+        with self.engine.product_packed_workspace(max_bits=2**24) as ws:
+            self.assertIsInstance(ws,WideIntegerProductWorkspace)
+            for vals in cases:
+                z=prod(vals)
+                bits=max([1,z.bit_length(),*(v.bit_length() for v in vals)])
+                p=self.engine.prepare_product_packed(vals)
+                self.assertEqual(ws.product(p,max_bits=bits),z)
+                if bits>1:
+                    with self.assertRaises(ValueError):ws.product(p,max_bits=bits-1)
+                self.assertEqual(ws.product(self.engine.prepare_product_packed([-3,5])),-15)
+            with self.assertRaises(TypeError):copy.copy(ws)
+            with self.assertRaises(TypeError):ws.product([1,2])
+            for raw in (b'\x00'*5,b'\x01\0\0\0\x01',
+                        b'\x02\0\0\0\0\0',b'\xff'*5):
+                with self.assertRaises(ValueError):
+                    ws.product(PackedIntegerProduct(raw,1))
+            ps=[self.engine.prepare_product_packed(v) for v in cases[:8]]
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                self.assertEqual(list(pool.map(ws.product,ps)),[prod(v) for v in cases[:8]])
+        ws.close()
+        with self.assertRaises(ValueError):ws.product(ps[0])
+        with self.engine.product_packed_workspace(max_bits=8,max_factors=2) as ws:
+            with self.assertRaises(ValueError):ws.product(self.engine.prepare_product_packed([1,2,3]))
+            with self.assertRaises(ValueError):ws.product(ps[0],max_bits=9)
+            with self.assertRaises(ValueError):ws.product(self.engine.prepare_product_packed([0,256]))
+            self.assertEqual(ws.product(self.engine.prepare_product_packed([3,5])),15)
+        with NativeEngine(self.lib,max_input_bytes=11).product_packed_workspace() as ws:
+            with self.assertRaises(NativeInputLimit):
+                ws.product(self.engine.prepare_product_packed([2,3]))
+        with NativeEngine(self.lib,max_output_bytes=1).product_packed_workspace() as ws:
+            with self.assertRaises(NativeOutputLimit):
+                ws.product(self.engine.prepare_product_packed([2,3]))
+            self.assertEqual(ws.product(self.engine.prepare_product_packed([0,3])),0)
+
+    def test_wide_workspace_native_atomic_and_tls(self):
+        raw=self.engine.prepare_product_packed([3,3]).payload
+        exchange=[self.engine._lib.gtc_exchange_input_limit,self.engine._lib.gtc_exchange_output_limit]
+        old=[f(17) for f in exchange]
+        try:
+            with self.engine.product_packed_workspace(max_bits=8,max_factors=2) as ws:
+                for p,n,bits,ib,ob,status in (
+                    (raw,1,8,64,64,1),(raw[:-1],2,8,64,64,1),
+                    (raw,2,9,64,64,1),(raw,2,3,64,64,1),
+                    (raw,2,8,11,64,5),(raw,2,8,64,1,4)):
+                    out=C.create_string_buffer(b'\x11'*8,8)
+                    written=C.c_size_t(999)
+                    self.assertEqual(ws._execute(ws._handle,p,len(p),n,bits,ib,ob,
+                                                 out,8,C.byref(written)),status)
+                    self.assertEqual(written.value,0)
+                    self.assertEqual(out.raw,b'\x11'*8)
+                    self.assertEqual([f(17) for f in exchange],[17,17])
+                self.assertEqual(ws.product(self.engine.prepare_product_packed([3,3])),9)
+                self.assertEqual([f(17) for f in exchange],[17,17])
+        finally:
+            for f,previous in zip(exchange,old):
+                f(previous)

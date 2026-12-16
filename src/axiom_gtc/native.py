@@ -602,6 +602,11 @@ class NativeEngine:
             count+=1
         return PackedIntegerProduct(bytes(data),count)
 
+    def product_packed_workspace(self,*,max_bits=2**21,max_factors=MAX_ENTRIES):
+        """Own reusable single-worker scratch for framed arbitrary-width products."""
+        from .scalar import WideIntegerProductWorkspace
+        return WideIntegerProductWorkspace(self,max_bits=max_bits,max_factors=max_factors)
+
     def product_packed(self,packed,*,max_bits=2**21,max_factors=MAX_ENTRIES,workers=1):
         """Evaluate reusable packed factors; no per-factor ctypes objects.
 

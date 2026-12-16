@@ -384,3 +384,45 @@ so do not attribute all gains to scratch retention alone. Large cases
 have few repetitions. Keep the existing default path unchanged.
 No universal speedup, full-library/RSS/energy evidence or new
 asymptotic multiplication algorithm is claimed.
+
+## Arbitrary-width reusable workspace
+
+Baseline `8cb9e6e08057d2d119da693f8271df58b3aa4901`.
+
+```python
+with engine.product_packed_workspace(max_bits=2**24) as ws:
+    result = ws.product(engine.prepare_product_packed(values))
+```
+
+The optional single-worker ABI parses and validates canonical framed
+records directly, retaining offsets and reusable GMP scratch rather than
+input pointers. It extracts low zero bytes before GMP import, accumulates
+remaining low-bit shifts, omits powers of two from the multiplication tree,
+groups odd machine-word factors when overflow-free, and performs one final
+exact left shift. The depth-bounded count tree uses reusable out-of-place
+merge objects with swaps. It does not cache products. Factor, result, input
+and output ceilings are unchanged. Every factor is validated even after
+zero or a saturated lower bound. Python serializes execute/close and accepts
+only prepared immutable records (no user iteration under the lock).
+No secure erasure, physical allocator quota, or parallel workspace claim.
+
+Local isolated native and portable excerpts compiled with GCC C++17
+-O3 -Wall -Wextra -Wpedantic -Werror. 4,177 checks each, 8,354 total,
+against an independent balanced Python product and the previous packed
+route: 511 sets including 500 seeded random sets, 100000 factors,
+malformed framing, zero, signed values, exact bit limits, invalid creation
+limits, byte limits and atomic failure. Full public-wrapper CI separate.
+
+[Paired pilot](scalar-product-wide-workspace.csv): 14 workloads, four
+different buffers each, seven randomized arm-order rounds, prepacked
+inputs and Python result decoding, isolated shared library. Warm workspace
+vs existing packed single worker vs cold create/execute/free. At 256
+4096-bit powers of two: 3.833 ms vs 0.107 ms (35.859x); at 1024
+1024-bit even-heavy factors: 8.892 vs 1.294 ms (6.871x). Random
+128-bit cases improved 1.111–1.282x; larger random and mixed cases
+regressed to 0.895–0.972x. Results are workload-dependent; large
+cases have one iteration per round. Keep existing weighted/parallel
+API as default. The baseline excerpt uses the identical framed tree
+as the preceding branch; not a complete checkout or full Python API
+benchmark. No independent FLINT comparison, RSS/energy measurement,
+or new asymptotic algorithm. Local reproduction code accompanies the pilot; full-library regression tests are in tests/test_scalar_multiply.py.

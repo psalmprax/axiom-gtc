@@ -943,6 +943,116 @@ extern "C" int gtc_product_i64_workspace_execute(void* handle,const uint8_t* dat
         publish_dot(ws.result,out,cap,written);
     });
 }
+namespace {
+struct WideProductFactor {size_t offset,width; unsigned shift;};
+struct WideProductWorkspace {
+    size_t max_count,max_bits;
+    std::vector<WideProductFactor> factors;
+    mpz_class result,operand;
+    std::array<mpz_class,18> right,merge;
+    WideProductWorkspace(size_t count,size_t limit):max_count(count),max_bits(limit) {}
+};
+void wide_product_range(mpz_class& result,WideProductWorkspace& ws,const uint8_t* data,
+                        size_t first,size_t last,size_t depth) {
+    if(last-first>8) {
+        size_t mid=first+(last-first)/2;
+        auto& right=ws.right[depth];
+        wide_product_range(result,ws,data,first,mid,depth+1);
+        wide_product_range(right,ws,data,mid,last,depth+1);
+        auto& merged=ws.merge[depth];
+        mpz_mul(merged.get_mpz_t(),result.get_mpz_t(),right.get_mpz_t());
+        mpz_swap(result.get_mpz_t(),merged.get_mpz_t());
+        return;
+    }
+    result=1;
+    unsigned long pending=1;
+    for(size_t i=first;i<last;++i) {
+        const auto& f=ws.factors[i];const auto* p=data+f.offset;
+        if(f.width<=sizeof(unsigned long)) {
+            unsigned long word=0,combined;
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+            std::memcpy(&word,p,f.width);
+#else
+            for(size_t j=f.width;j;j--) word=(word<<8)|p[j-1];
+#endif
+            word>>=f.shift;
+            if(__builtin_mul_overflow(pending,word,&combined)) {
+                mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),pending);pending=word;
+            } else pending=combined;
+        } else {
+            import_dot_magnitude(ws.operand,p,f.width);
+            if(f.shift) mpz_fdiv_q_2exp(ws.operand.get_mpz_t(),ws.operand.get_mpz_t(),f.shift);
+            mpz_mul(result.get_mpz_t(),result.get_mpz_t(),ws.operand.get_mpz_t());
+        }
+    }
+    if(pending!=1) mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),pending);
+}
+}
+extern "C" int gtc_product_wide_workspace_create(size_t max_count,size_t max_bits,void** out) {
+    if(!out) return 1;
+    *out=nullptr;
+    return guard([&]{
+        require(max_count<=entries && max_bits && max_bits<=16777216);
+        *out=new WideProductWorkspace(max_count,max_bits);
+    });
+}
+extern "C" void gtc_product_wide_workspace_free(void* handle) {
+    delete static_cast<WideProductWorkspace*>(handle);
+}
+extern "C" int gtc_product_wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(handle && out && count<=entries && (!bytes || data) && max_bits && max_bits<=16777216);
+        auto& ws=*static_cast<WideProductWorkspace*>(handle);
+        require(count<=ws.max_count && max_bits<=ws.max_bits);
+        if(bytes>input_remaining) throw InputBudgetExceeded{};
+        require(count<=bytes/5);
+        size_t offset=0,lower=1,shift=0;
+        bool zero=false,negative=false;
+        ws.factors.clear();
+        for(size_t i=0;i<count;++i) {
+            require(bytes-offset>=4);
+            const auto* p=data+offset;
+            const size_t n=uint32_t(p[0])|(uint32_t(p[1])<<8)|(uint32_t(p[2])<<16)|(uint32_t(p[3])<<24);
+            offset+=4;
+            require(n && n<=bytes-offset && n-1<=(max_bits+7)/8);
+            p=data+offset;const size_t start=offset+1;
+            offset+=n;
+            require(p[0]<=1 && (n==1?p[0]==0:p[n-1]!=0));
+            if(n==1){zero=true;continue;}
+            const size_t top=sizeof(unsigned)*8-__builtin_clz(static_cast<unsigned>(p[n-1]));
+            const size_t width=(n-2)*8+top;
+            require(width<=max_bits);
+            negative^=p[0]!=0;
+            if(lower<=max_bits) lower=(width-1>max_bits-lower)?max_bits+1:lower+width-1;
+            if(zero || lower>max_bits) continue;
+            size_t skip=0;
+            while(p[1+skip]==0) ++skip; // canonical nonzero high byte bounds scan
+            const unsigned trailing=__builtin_ctz(static_cast<unsigned>(p[1+skip]));
+            shift+=8*skip+trailing;
+            const size_t trimmed=n-1-skip;
+            if(trimmed==1 && (p[1+skip]>>trailing)==1) continue;
+            ws.factors.push_back({start+skip,trimmed,trailing});
+        }
+        require(offset==bytes);
+        if(zero) {
+            check_output(0,1);if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0;*written=1;return;
+        }
+        require(lower<=max_bits);
+        const size_t min_output=1+(lower+7)/8;
+        check_output(0,min_output);if(min_output>cap) throw OutputBudgetExceeded{};
+        wide_product_range(ws.result,ws,data,0,ws.factors.size(),0);
+        require(mpz_sizeinbase(ws.result.get_mpz_t(),2)+shift<=max_bits);
+        if(shift) mpz_mul_2exp(ws.result.get_mpz_t(),ws.result.get_mpz_t(),shift);
+        if(negative) mpz_neg(ws.result.get_mpz_t(),ws.result.get_mpz_t());
+        publish_dot(ws.result,out,cap,written);
+    });
+}
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
  size_t k,uint64_t work,char** out) {

@@ -264,3 +264,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Optional contiguous length-framed arbitrary-width packed product, immutable reusable Python payload, worker-aware native validation and scoped byte limits; isolated paired and native/portable correctness pilot. Retain the pointer API for prepacked and low-overhead paths; reusable native scratch/worker pool remain open.
 
 - [x] Opt-in reusable signed-int64 product workspace with depth scratch and output-buffer reuse, exact power-of-two extraction, owned lifecycle and differential native/portable pilot. General arbitrary-width/parallel scratch, physical memory and independent full API calibration remain open.
+
+- [x] Opt-in arbitrary-width framed workspace, low-zero-byte/bit extraction, bounded scratch reuse, exact validation and isolated paired native/portable pilot. Parallel reusable scratch, worker pools, calibrated dispatch and independent full API/resource comparisons remain open.
