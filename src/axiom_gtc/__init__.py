@@ -66,3 +66,6 @@ from .projection_profile_bundle import (
     coordinate_projection_profile_scope, decode_projection_profiles, encode_projection_profiles,
 )
 __all__ += ['coordinate_projection_profile_scope','decode_projection_profiles','encode_projection_profiles']
+
+from .coordinate_sparse_plan import prepare_canonical_coordinate_matmul
+__all__ += ['prepare_canonical_coordinate_matmul']

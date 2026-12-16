@@ -175,6 +175,7 @@ See LIMITATIONS.md and PROGRESS.md. All G1–G6 and P01–P12 goals remain disti
 - [x] G2/N01 opt-in measurement-based reuse selector: compare setup and warm ranges with observed-byte gates; validate against held-out coefficient frames including rational and word overflow.
 - [x] G2/N01 topology-bound reusable profile bundles: prove byte/decision replay in a fresh process, reject stale scope/clock, and account for lookup plus identity cost.
 - [x] G2/N01 public Matrix Market sparsity pilot with an exact-for-fixture SciPy competitor, held-back coefficient frames and opt-in strict improvement versus an explicitly profiled default.
+- [x] G2/N01 opt-in canonical coordinate matmul preparation bypasses coefficient-object construction; preserves exact per-output fold order and measures setup separately from warm execution.
 - [ ] G2/N01 independently validate reused profiles on representative caller patterns and compare memory/energy/persistent-byte trials before any change to defaults. Retain checked and full fallbacks.
 - [ ] G2/S05 extend tested contraction chains without materializing unused intermediates, preserving an executable exactness and allocation contract. A binary projection is not a general fused tensor-network compiler.
 

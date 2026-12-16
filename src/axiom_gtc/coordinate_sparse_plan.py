@@ -6,7 +6,7 @@ are not a deserialization format or promises about interpreter memory/RSS.
 from dataclasses import dataclass
 from struct import Struct
 
-from .bounds import MAX_BITS, MAX_ENTRIES, budget, bounded_items, exact
+from .bounds import MAX_BITS, MAX_DIM, MAX_ENTRIES, budget, bounded_items, exact
 from .sparse import SparseTensor, _contract_arguments
 
 MAX_PLAN_BYTES = 16_000_000
@@ -419,3 +419,78 @@ def _prepare_coordinate_contraction(
     return _CoordinateContractionPlan(shape, len(left.entries), len(right.entries),
                                       len(output_slots), live_cap, projected,
                                       bytes(term_bytes), bytes(key_bytes))
+
+
+def prepare_canonical_coordinate_matmul(
+    left_shape, right_shape, left_coordinates, right_coordinates, *, output_coordinates,
+    max_terms=1_000_000, max_prepare_work=2_000_000, max_plan_outputs=MAX_ENTRIES,
+    max_plan_bytes=MAX_PLAN_BYTES,
+):
+    """Prepare a scoped values-only projection of a matrix product.
+
+    Canonical shapes and coordinate lists must be exact tuples. All indices
+    are zero-based; coordinates are strictly increasing in row-major order.
+    Replacement values are full tuples in the corresponding input order.
+    Only participating values are validated at execution. The caller retains
+    its requested coordinates; this is not full-matrix multiplication.
+    Preparation charges each input/query row and each inspected index in the
+    smaller of its row/column supports. Packed bytes exclude Python/RSS.
+    """
+    for shape in (left_shape,right_shape):
+        if (type(shape) is not tuple or len(shape)!=2
+                or any(type(n) is not int or not 1<=n<=MAX_DIM for n in shape)):
+            raise ValueError('canonical matmul requires bounded matrix shape tuples')
+    if left_shape[1]!=right_shape[0]:
+        raise ValueError('incompatible matrix dimensions')
+    terms_cap=budget(max_terms)
+    work_cap=budget(max_prepare_work)
+    output_cap=budget(max_plan_outputs,MAX_ENTRIES)
+    packed_cap=budget(max_plan_bytes,MAX_PLAN_BYTES)
+    for coordinates,cap in ((left_coordinates,MAX_ENTRIES),(right_coordinates,MAX_ENTRIES),
+                            (output_coordinates,output_cap)):
+        if type(coordinates) is not tuple or len(coordinates)>cap:
+            raise ValueError('canonical matmul requires bounded coordinate tuples')
+    work=len(left_coordinates)+len(right_coordinates)+len(output_coordinates)
+    if work>work_cap:
+        raise ValueError('canonical matmul preparation work exceeded')
+
+    def checked(coordinates,shape):
+        previous=None
+        for key in coordinates:
+            if (type(key) is not tuple or len(key)!=2
+                    or type(key[0]) is not int or type(key[1]) is not int
+                    or not 0<=key[0]<shape[0] or not 0<=key[1]<shape[1]
+                    or (previous is not None and key<=previous)):
+                raise ValueError('canonical matmul coordinates must be sorted, unique and in range')
+            previous=key
+            yield key
+
+    rows,columns={},{}
+    for slot,(i,k) in enumerate(checked(left_coordinates,left_shape)):
+        rows.setdefault(i,{})[k]=slot
+    for slot,(k,j) in enumerate(checked(right_coordinates,right_shape)):
+        columns.setdefault(j,{})[k]=slot
+
+    packed=_PackedSelectedBuilder(packed_cap)
+    empty={}
+    terms=0
+    for slot,(i,j) in enumerate(checked(output_coordinates,(left_shape[0],right_shape[1]))):
+        a,b=rows.get(i,empty),columns.get(j,empty)
+        work+=min(len(a),len(b))
+        if work>work_cap:
+            raise ValueError('canonical matmul preparation work exceeded')
+        # Both maps insert inner k in ascending order, regardless of which
+        # support is smaller. Preserve the checked per-output fold order.
+        left_smaller=len(a)<=len(b)
+        for k,pos in (a if left_smaller else b).items():
+            other=(b if left_smaller else a).get(k)
+            if other is None:
+                continue
+            if terms>=terms_cap:
+                raise ValueError('canonical matmul term budget exceeded')
+            if left_smaller:
+                packed.append(pos,other,slot)
+            else:
+                packed.append(other,pos,slot)
+            terms+=1
+    return packed.freeze(len(left_coordinates),len(right_coordinates),len(output_coordinates))
