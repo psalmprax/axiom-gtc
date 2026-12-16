@@ -662,3 +662,27 @@ prior sparse at 4096-bit single-set-bit. Shared-host timings
 and few slow-arm repetitions limit generalization. Keep explicit
 opt-in; no claim to accelerate arbitrary dense multiplication or
 implement a new sub-n-log-n multiplication theorem.
+
+## Bounded signed sparse-by-sparse convolution
+
+Opt-in `engine.multiply_integer(a,b,convolution=True)`. Baseline
+`0e24e211135c57841baf9a5fc1f8a22941b3df46`.
+For minimum width 16384 bits, both signed-run representations must have
+at least four terms and at most 128 pair products. Multiply signed terms
+by adding their exponents, accumulate positive and negative bitsets
+separately with exact binary carry, subtract once. Reserve up to
+ab+bb+8 bits per accumulator. Otherwise use the existing signed-run
+or GMP route. Default unchanged. No general NAF minimization yet.
+Signed-term count and width limits are heuristic, not universal crossovers.
+Local isolated native/portable builds passed 7739 checks each (15478
+executions, 1547 input pairs per build, five admission controls and
+malformed records). Includes sparse-by-sparse, duplicate exponents,
+both signs and orders, exact Python oracle, atomic rejection.
+[30 paired medians](scalar-convolution-isolated.csv): four seeded pairs,
+nine randomized arm-order rounds, prepacked ctypes ABI including output
+publication, excluding decoding and full wrapper. Eight-set-bit pairs
+at 1048576 bits: 294.431 vs 56.440 us, 5.217x over signed-run route.
+Four runs: 1.688x. All-ones and singleton fallback cases can regress
+due to probing overhead; retain explicit opt-in. Random million-bit
+case near parity (1.030x). Shared host, no independent resource or
+full public API measurements. Not a new general multiplication theorem.

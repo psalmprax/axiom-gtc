@@ -276,3 +276,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Opt-in sparse-binary single-product route: bounded set-bit detection, exact shifts/additions, unchanged default dense route, native/portable independent admission and matched ABI pilot. Further sparse/dense crossover calibration, signed-digit representations, sparse polynomial arithmetic and theoretical multiplication research remain open.
 
 - [x] Opt-in signed binary-run scalar multiplication, bounded exact run detection and cheaper-operand selection, descending Horner shift/add/subtract, isolated native/portable oracle and paired three-arm benchmark. General signed-digit minimization, independently calibrated thresholds, full API/resource comparisons and theoretical multiplication research remain open.
+
+- [x] Opt-in bounded signed sparse-by-sparse direct convolution, exact carry and signed subtraction, native/portable oracle and paired pilot. NAF minimization, cheaper fallback probes, independent crossover calibration and full API benchmarks remain open.

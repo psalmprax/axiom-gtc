@@ -381,7 +381,7 @@ extern "C" int gtc_dot_compact(const uint8_t* a,size_t an,size_t aw,size_t anz,
 // Independent, opt-in scalar API. Sign byte + minimal LE magnitude (zero
 // is a single zero byte). Caller-provided bit and transport budgets apply.
 // GMP selects its multiplication algorithm; no new asymptotic claim.
-template<bool Sparse,bool Signed=false>
+template<bool Sparse,bool Signed=false,bool Convolution=false>
 static int scalar_mul_impl(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
                                 size_t max_bits,uint8_t* out,size_t cap,size_t* written) {
     if(!written) return 1;
@@ -509,6 +509,32 @@ static int scalar_mul_impl(const uint8_t* a,size_t an,const uint8_t* b,size_t bn
                         }
                         return n;
                     };
+                    if constexpr(Convolution) {
+                        const size_t nx=runs(x,terms,limit),ny=nx?runs(y,other,limit):0;
+                        if(std::min(ab,bb)>=16384 && nx>=4 && ny>=4 && nx*ny<=128) {
+                            // Accumulate positive and negative binary coefficients
+                            // separately. Carry on a duplicate exponent is exact.
+                            mpz_class positive,negative;
+                            auto add_bit=[](mpz_class& v,mp_bitcnt_t bit) {
+                                while(mpz_tstbit(v.get_mpz_t(),bit)) {
+                                    mpz_clrbit(v.get_mpz_t(),bit++);
+                                }
+                                mpz_setbit(v.get_mpz_t(),bit);
+                            };
+                            // Reserve once: each signed sum has at most 128 terms.
+                            mpz_realloc2(positive.get_mpz_t(),ab+bb+8);
+                            mpz_realloc2(negative.get_mpz_t(),ab+bb+8);
+                            for(size_t i=0;i<nx;++i) for(size_t j=0;j<ny;++j) {
+                                auto& target=terms[i].subtract!=other[j].subtract?negative:positive;
+                                add_bit(target,terms[i].bit+other[j].bit);
+                            }
+                            mpz_sub(result.get_mpz_t(),positive.get_mpz_t(),negative.get_mpz_t());
+                            require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+                            if(a[0]!=b[0]) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+                            publish_dot(result,out,cap,written);
+                            return;
+                        }
+                    }
                     size_t n=runs(x,terms,limit);
                     const mpz_class* dense=&y;
                     if(n!=1) {
@@ -656,6 +682,14 @@ extern "C" int gtc_mul_integer_signed_sparse_limited(const uint8_t* a,size_t an,
     if(!scalar_limits_valid(max_input,max_output)) return 1;
     ScalarTransportScope scope(max_input,max_output);
     return scalar_mul_impl<true,true>(a,an,b,bn,max_bits,out,cap,written);
+}
+extern "C" int gtc_mul_integer_convolution_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return scalar_mul_impl<true,true,true>(a,an,b,bn,max_bits,out,cap,written);
 }
 extern "C" int gtc_integer_prepare_limited(const uint8_t* data,size_t n,size_t max_bits,
     size_t max_input,void** out) {

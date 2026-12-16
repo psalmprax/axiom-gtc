@@ -875,3 +875,28 @@ class ScalarMultiplyTests(unittest.TestCase):
         finally:
             for f,previous in zip(exchange,old):
                 f(previous)
+
+    def test_sparse_convolution_products(self):
+        rng=Random(71832)
+        for width in (4096,16384,16385,65536,262144,1048576):
+            for k in (2,4,8,16):
+                a=(1<<(width-1))|sum(1<<p for p in rng.sample(range(width-1),k-1))
+                b=(1<<(width-1))|sum(1<<p for p in rng.sample(range(width-1),k-1))
+                for x,y in ((a,b),(a,-a),(-b,a),(a,(1<<width)-1)):
+                    z=x*y
+                    bits=z.bit_length()
+                    self.assertEqual(self.engine.multiply_integer(x,y,max_bits=bits,convolution=True),z)
+                    with self.assertRaises(ValueError):
+                        self.engine.multiply_integer(x,y,max_bits=bits-1,convolution=True)
+        with self.assertRaises(ValueError):
+            self.engine.multiply_integer(3,5,signed_sparse=True,convolution=True)
+        with self.assertRaises(TypeError):
+            self.engine.multiply_integer(3,5,convolution=1)
+        with self.assertRaises(NativeInputLimit):
+            NativeEngine(self.lib,max_input_bytes=3).multiply_integer(3,5,convolution=True)
+        with self.assertRaises(NativeOutputLimit):
+            NativeEngine(self.lib,max_output_bytes=1).multiply_integer(3,5,convolution=True)
+        self.engine._mul_integer_convolution=None
+        self.assertEqual(self.engine.multiply_integer(3,5),15)
+        with self.assertRaises(NotImplementedError):
+            self.engine.multiply_integer(3,5,convolution=True)

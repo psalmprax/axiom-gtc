@@ -133,6 +133,11 @@ class NativeEngine:
             self._mul_integer_signed_sparse.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
                 C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
             self._mul_integer_signed_sparse.restype = C.c_int
+        self._mul_integer_convolution = getattr(lib, 'gtc_mul_integer_convolution_limited', None)
+        if self._mul_integer_convolution is not None:
+            self._mul_integer_convolution.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._mul_integer_convolution.restype = C.c_int
         self._dot_binary = getattr(lib, 'gtc_dot_binary', None)
         if self._dot_binary is not None:
             self._dot_binary.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t,
@@ -402,17 +407,19 @@ class NativeEngine:
             raise NativeOutputLimit('native scalar output byte budget exceeded')
         return ab,bb,an,bn
 
-    def multiply_integer(self, a, b, *, max_bits=2**21, sparse=False, signed_sparse=False):
+    def multiply_integer(self, a, b, *, max_bits=2**21, sparse=False, signed_sparse=False, convolution=False):
         """Exact native scalar product, with explicit input/result bit ceiling.
 
         Opt in to sparse set-bit or signed-run detection for large operands.
         The modes are mutually exclusive. Ordinary GMP remains the default;
         no retry on rejection. Tensor/dot coefficient bounds are unchanged.
         """
-        if type(sparse) is not bool or type(signed_sparse) is not bool:
-            raise TypeError('sparse and signed_sparse must be bools')
-        if sparse and signed_sparse:
+        if any(type(v) is not bool for v in (sparse,signed_sparse,convolution)):
+            raise TypeError('scalar route flags must be bools')
+        if sum((sparse,signed_sparse,convolution))>1:
             raise ValueError('choose one sparse scalar route')
+        if convolution and self._mul_integer_convolution is None:
+            raise NotImplementedError('native library lacks convolution scalar route')
         if signed_sparse and self._mul_integer_signed_sparse is None:
             raise NotImplementedError('native library lacks signed sparse scalar route')
         if sparse and self._mul_integer_sparse is None:
@@ -425,7 +432,8 @@ class NativeEngine:
         cap=min(self._max_output_bytes,1+(min(max_bits,ab+bb)+7)//8) if ab and bb else 1
         out,written=C.create_string_buffer(cap),C.c_size_t()
         pa=pack(a,an)
-        limited=(self._mul_integer_signed_sparse if signed_sparse else
+        limited=(self._mul_integer_convolution if convolution else
+                 self._mul_integer_signed_sparse if signed_sparse else
                  self._mul_integer_sparse if sparse else self._mul_integer_limited)
         if limited is not None:
             pb=pa if a is b else pack(b,bn)
