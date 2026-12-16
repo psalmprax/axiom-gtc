@@ -21,7 +21,8 @@ class ScalarMultiplyTests(unittest.TestCase):
             b = (1 << (width-1)) | rng.getrandbits(width-1)
             for x,y in ((a,b),(-a,b),(a,-b),(-a,-b),(0,b),(a,0),(a,1)):
                 self.assertEqual(self.engine.multiply_integer(x,y),x*y)
-        for a,b in ((1,1),(3,3),(4,7),(15,17),(2**1000,3)):
+        for a,b in ((1,1),(3,3),(4,7),(15,17),(2**1000,3),
+                    (2**64-1,2**64-1),(2**64-1,2**64),(2**63,2**63)):
             self.assertEqual(self.engine.multiply_integer(a,b,max_bits=(a*b).bit_length()),a*b)
             if (a*b).bit_length()>1:
                 with self.assertRaises(ValueError):

@@ -244,3 +244,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [ ] Matched scalar old/new, direct GMP, Python and FLINT benchmarks; isolate validation, conversion and arithmetic; determine crossover thresholds before automatic dispatch or persistent operand reuse.
 - [ ] Independently review sub-n-log-n integer multiplication primary proofs and computational model; prototype only justified finite Fourier/convolution components, certify exactness and compare against GMP. No theoretical speed or implementation claim before evidence.
 - [ ] Resource-contained large scalar worker and physical memory/energy evaluation; do not silently expand tensor or dot limits.
+
+- [x] Scalar unsigned 128-bit word-size route, conditional direct GMP limb export, and isolated exactness/old-new timing pilot; full-repository CI and independent performance validation required.

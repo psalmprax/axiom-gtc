@@ -228,7 +228,14 @@ void publish_dot(const mpz_class& result,uint8_t* out,size_t cap,size_t* written
     check_output(0,size);
     if(size>cap) throw OutputBudgetExceeded{};
     out[0]=result<0 ? 1 : 0;
-    if(size>1) mpz_export(out+1,nullptr,-1,1,0,0,result.get_mpz_t());
+    if(size>1) {
+#if !defined(GTC_PORTABLE_DOT_IMPORT) && defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && \
+    __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ && GMP_NAIL_BITS == 0 && __GNU_MP_VERSION >= 6
+        std::memcpy(out+1,mpz_limbs_read(result.get_mpz_t()),size-1);
+#else
+        mpz_export(out+1,nullptr,-1,1,0,0,result.get_mpz_t());
+#endif
+    }
     *written=size;
 }
 void dot_term(mpz_class& result,const mpz_class& x,const mpz_class& y,bool negative) {
@@ -347,9 +354,11 @@ extern "C" int gtc_dot_compact(const uint8_t* a,size_t an,size_t aw,size_t anz,
         if(an>input_remaining || bn>input_remaining-an) throw InputBudgetExceeded{};
         CompactDotCursor l(a,an,aw,n,anz),r(b,bn,bw,n,bnz);
         mpz_class x,y,result;
-        import_dot_magnitude(x,a,aw);
-        import_dot_magnitude(y,b,bw);
-        if(n!=1) prove_dot_bound(x,y,n);
+        if(n!=1) {
+            import_dot_magnitude(x,a,aw);
+            import_dot_magnitude(y,b,bw);
+            prove_dot_bound(x,y,n);
+        }
         l.advance();
         r.advance();
         while(l.index<n || r.index<n) {
@@ -403,6 +412,27 @@ extern "C" int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_
         const size_t min_output=1+(ab+bb-1+7)/8;
         check_output(0,min_output);
         if(min_output>cap) throw OutputBudgetExceeded{};
+#if defined(__SIZEOF_INT128__)
+        if(ab<=64 && bb<=64) {
+            auto load=[](const uint8_t* p,size_t size) {
+                uint64_t value=0;
+                for(size_t i=size;i>1;--i) value=(value<<8)|p[i-1];
+                return value;
+            };
+            const __uint128_t product=__uint128_t(load(a,an))*load(b,bn);
+            size_t bytes=0,actual_bits=0;
+            for(auto v=product;v;v>>=8) ++bytes;
+            for(auto v=product>>((bytes-1)*8);v;v>>=1) ++actual_bits;
+            actual_bits+=(bytes-1)*8;
+            require(actual_bits<=max_bits);
+            check_output(0,bytes+1);
+            if(bytes+1>cap) throw OutputBudgetExceeded{};
+            out[0]=a[0]!=b[0];
+            auto v=product;
+            for(size_t i=0;i<bytes;++i,v>>=8) out[i+1]=static_cast<uint8_t>(v);
+            *written=bytes+1; return;
+        }
+#endif
         mpz_class x,y,result;
         import_dot_magnitude(x,a+1,an-1);
         import_dot_magnitude(y,b+1,bn-1);
