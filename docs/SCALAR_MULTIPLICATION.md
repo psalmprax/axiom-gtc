@@ -335,3 +335,52 @@ have mixed results: e.g. zero case 0.565x due to parser overhead.
 Expose reusable transport explicitly instead of replacing the pointer
 path. Full public API, independent host and physical resource
 comparisons remain open.
+
+## Reusable packed-word workspace and exact power-of-two extraction
+
+Baseline: `06c0e3a6da879c82cd873e9e7482ca227ed02965`.
+
+```python
+with engine.product_i64_workspace(max_factors=100000, max_bits=2**24) as ws:
+    result1 = ws.product(packed1)
+    result2 = ws.product(packed2)
+```
+
+This opt-in single-worker route retains a word vector, reusable GMP result
+and operand objects, and a bounded pair of scratch objects per tree depth.
+Out-of-place merges followed by swaps reuse limb allocations rather than
+constructing a right operand at every internal node. Each nonzero unsigned
+magnitude is factored as odd_part * 2**trailing_zero_count; accumulate
+the exponents and shift the odd product once. The result is exact, with
+sign tracked independently; the existing lower bound and actual output
+checks are preserved, including all factors after zero and INT64_MIN.
+The Python wrapper retains its output buffer and serializes execute/close.
+Creation bounds factor count and maximum bit width, which may be narrowed
+per execution. There are no retained input pointers or result memoization.
+Logical bounds do not guarantee physical allocator/RSS limits; capacity
+remains until explicit close or finalization and is not securely wiped.
+The raw C ABI requires external synchronization and a valid owned handle.
+Arbitrary-width and parallel workspaces remain future work.
+
+Local isolated GCC 14.2 -O3 native and portable excerpts compiled with
+-Wall -Wextra -Wpedantic -Werror. Each build passed 3,081 independent
+checks (6,162 total): 512 input sets, including 500 random cases, 100000
+unit/power-of-two factors, int64 extrema, exact bounds, output atomicity,
+creation limits and reuse after errors, checked against a balanced Python
+product oracle and old native route. Full public-wrapper CI is separate.
+
+[Matched ABI pilot](scalar-product-workspace-isolated.csv): 16 workloads,
+four distinct seeded input buffers per case, nine randomized arm-order
+rounds, same optimized isolated shared library. Old packed-int64 vs
+retained workspace vs create/execute/free workspace. All arms include
+ctypes calls and Python result decoding, exclude input packing and public
+wrapper policy; the reuse arm is warmed and does not memoize results.
+At 8192 power-of-two factors: 1507.241 vs 64.866 us (23.236x); with
+8192 even-heavy factors: 3630.317 vs 1159.645 us (3.131x).
+Random cases ranged from 0.730x to 1.678x; 8192 three-bit factors
+regressed to 0.746x and zero-heavy to 0.705x. Cold vs warm results
+are mixed; the power-of-two extraction and scratch reuse were combined,
+so do not attribute all gains to scratch retention alone. Large cases
+have few repetitions. Keep the existing default path unchanged.
+No universal speedup, full-library/RSS/energy evidence or new
+asymptotic multiplication algorithm is claimed.

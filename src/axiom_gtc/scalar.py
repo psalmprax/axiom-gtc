@@ -136,3 +136,89 @@ class PackedIntegerProduct:
             raise ValueError('packed product exceeds format byte ceiling')
         if (self.count==0 and self.payload) or self.count>len(self.payload)//5:
             raise ValueError('packed product count or length mismatch')
+
+
+class IntegerProductWorkspace:
+    """Reusable scratch for different packed int64 products, not a result cache.
+
+    Use a context manager or close explicitly. Python serializes execution
+    and close. Scratch retains capacity up to the largest attempted product
+    until close; logical count/bit ceilings are not physical memory quotas.
+    Do not use for secrets requiring memory erasure.
+    """
+
+    def __init__(self,engine,*,max_bits=2**21,max_factors=MAX_ENTRIES):
+        if not budget(max_bits,2**24):
+            raise ValueError('scalar bit budget must be positive')
+        budget(max_factors,MAX_ENTRIES)
+        lib=engine._lib
+        try:
+            create=lib.gtc_product_i64_workspace_create
+            execute=lib.gtc_product_i64_workspace_execute
+            free=lib.gtc_product_i64_workspace_free
+        except AttributeError as exc:
+            raise NotImplementedError('native library lacks packed product workspace') from exc
+        size=C.c_size_t
+        create.argtypes=[size,size,C.POINTER(C.c_void_p)]
+        create.restype=C.c_int
+        execute.argtypes=[C.c_void_p,C.c_char_p,size,size,size,size,size,
+                          C.c_void_p,size,C.POINTER(size)]
+        execute.restype=C.c_int
+        free.argtypes=[C.c_void_p];free.restype=None
+        self._engine=engine;self._execute=execute;self._lock=RLock()
+        self._max_bits=max_bits;self._max_factors=max_factors
+        self._out=None;self._written=size()
+        handle=C.c_void_p()
+        try:
+            engine._check(create(max_factors,max_bits,C.byref(handle)))
+            if not handle.value:
+                raise RuntimeError('invalid product workspace handle')
+            self._handle=handle
+            self._finalizer=finalize(self,free,handle)
+        except BaseException:
+            if handle.value:free(handle)
+            raise
+
+    def close(self):
+        with self._lock:
+            self._finalizer()
+            self._out=None
+
+    def __enter__(self):
+        with self._lock:
+            if not self._finalizer.alive:
+                raise ValueError('product workspace is closed')
+        return self
+
+    def __exit__(self,*exc):
+        self.close()
+
+    def __reduce_ex__(self,protocol):
+        raise TypeError('product workspaces cannot be copied or serialized')
+
+    def product(self,values,*,max_bits=None):
+        with self._lock:
+            if not self._finalizer.alive:
+                raise ValueError('product workspace is closed')
+            if max_bits is None:
+                max_bits=self._max_bits
+            if not budget(max_bits,self._max_bits):
+                raise ValueError('scalar bit budget must be positive')
+            engine=self._engine
+            raw=values if type(values) is bytes else engine.prepare_product_i64(
+                values,max_factors=self._max_factors)
+            if len(raw)%8 or len(raw)//8>self._max_factors:
+                raise ValueError('packed product length or factor budget exceeded')
+            if len(raw)>engine._max_input_bytes:
+                raise NativeInputLimit('native packed product input byte budget exceeded')
+            n=len(raw)//8
+            cap=min(engine._max_output_bytes,1+(min(max_bits,max(1,64*n))+7)//8)
+            if self._out is None or C.sizeof(self._out)<cap:
+                self._out=C.create_string_buffer(cap)
+            engine._check(self._execute(self._handle,raw,len(raw),n,max_bits,
+                engine._max_input_bytes,engine._max_output_bytes,self._out,cap,C.byref(self._written)))
+            if not 1<=self._written.value<=cap:
+                raise RuntimeError('invalid workspace output size')
+            result=C.string_at(self._out,self._written.value)
+            mag=int.from_bytes(result[1:],'little')
+            return -mag if result[0] else mag

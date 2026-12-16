@@ -83,3 +83,6 @@ __all__ += ['PreparedInteger']
 
 from .scalar import PackedIntegerProduct
 __all__ += ['PackedIntegerProduct']
+
+from .scalar import IntegerProductWorkspace
+__all__ += ['IntegerProductWorkspace']

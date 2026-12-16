@@ -111,6 +111,17 @@ int gtc_product_i64_le_limited(const uint8_t* data,size_t bytes,size_t count,
 int gtc_product_packed_limited(const uint8_t* data,size_t bytes,size_t count,
     size_t max_bits,size_t max_input,size_t max_output,size_t workers,
     uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 reusable signed-int64 product scratch. Create sets hard
+   count/bit ceilings, execute can narrow the bit/transport limits. Retains
+   GMP storage but no input pointers; prior contents are not securely wiped.
+   One caller at a time; synchronize execution/free externally. Trusted
+   valid handle only, free exactly once. Same canonical output and exact
+   admission as packed int64 product; written=0 on failure; TLS restored.
+   Logical budgets are not physical allocator/RSS limits. */
+int gtc_product_i64_workspace_create(size_t max_count,size_t max_bits,void** out);
+void gtc_product_i64_workspace_free(void* handle);
+int gtc_product_i64_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

@@ -1,6 +1,7 @@
 #include "gtc.h"
 #include <gmpxx.h>
 #include <algorithm>
+#include <array>
 #include <cstdlib>
 #include <limits>
 #include <map>
@@ -848,6 +849,99 @@ extern "C" int gtc_product_packed_limited(const uint8_t* data,size_t bytes,size_
                                       max_input,max_output,workers,out,cap,written);
     });
     return parsed?parsed:status;
+}
+namespace {
+// A single caller owns this mutable workspace. No retained input pointers.
+struct WordProductWorkspace {
+    size_t max_count,max_bits;
+    std::vector<uint64_t> words;
+    mpz_class result,operand;
+    // Depth is bounded by ceil(log2(100000)), even before leaf grouping.
+    std::array<mpz_class,18> right,merge;
+    WordProductWorkspace(size_t count,size_t bits):max_count(count),max_bits(bits) {}
+};
+void workspace_word_range(mpz_class& result,WordProductWorkspace& ws,size_t first,size_t last,size_t depth) {
+    if(last-first>16) {
+        const size_t mid=first+(last-first)/2;
+        auto& right=ws.right[depth];
+        workspace_word_range(result,ws,first,mid,depth+1);
+        workspace_word_range(right,ws,mid,last,depth+1);
+        auto& merged=ws.merge[depth];
+        mpz_mul(merged.get_mpz_t(),result.get_mpz_t(),right.get_mpz_t());
+        mpz_swap(result.get_mpz_t(),merged.get_mpz_t());
+        return;
+    }
+    result=1;
+    for(size_t i=first;i<last;++i) {
+        if(ws.words[i]<=std::numeric_limits<unsigned long>::max())
+            mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),static_cast<unsigned long>(ws.words[i]));
+        else {
+            mpz_import(ws.operand.get_mpz_t(),1,1,sizeof(uint64_t),0,0,ws.words.data()+i);
+            mpz_mul(result.get_mpz_t(),result.get_mpz_t(),ws.operand.get_mpz_t());
+        }
+    }
+}
+}
+extern "C" int gtc_product_i64_workspace_create(size_t max_count,size_t max_bits,void** out) {
+    if(!out) return 1;
+    *out=nullptr;
+    return guard([&]{
+        require(max_count<=entries && max_bits && max_bits<=16777216);
+        *out=new WordProductWorkspace(max_count,max_bits);
+    });
+}
+extern "C" void gtc_product_i64_workspace_free(void* handle) {
+    delete static_cast<WordProductWorkspace*>(handle);
+}
+extern "C" int gtc_product_i64_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(handle && out && count<=entries && bytes==count*8 && (!count || data) && max_bits && max_bits<=16777216);
+        auto& ws=*static_cast<WordProductWorkspace*>(handle);
+        require(count<=ws.max_count && max_bits<=ws.max_bits);
+        if(bytes>input_remaining) throw InputBudgetExceeded{};
+        size_t lower=1,shift=0;
+        bool zero=false,negative=false;
+        ws.words.clear();
+        ws.words.reserve(count);
+        uint64_t pending=1;
+        for(size_t i=0;i<count;++i) {
+            const uint64_t raw=load_product_word(data+8*i);
+            const bool sign=(raw>>63)!=0;
+            const uint64_t mag=sign?uint64_t(0)-raw:raw;
+            if(!mag) {zero=true;continue;}
+            const size_t width=64-__builtin_clzll(static_cast<unsigned long long>(mag));
+            require(width<=max_bits);
+            negative^=sign;
+            if(lower<=max_bits) lower=(width-1>max_bits-lower)?max_bits+1:lower+width-1;
+            if(zero || mag==1) continue;
+            const unsigned trailing=__builtin_ctzll(static_cast<unsigned long long>(mag));
+            shift+=trailing; // <= 63 * entries
+            const uint64_t odd=mag>>trailing;
+            if(odd==1) continue;
+            uint64_t combined;
+            if(__builtin_mul_overflow(pending,odd,&combined)) {
+                ws.words.push_back(pending); pending=odd;
+            } else pending=combined;
+        }
+        if(zero) {
+            check_output(0,1);if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0;*written=1;return;
+        }
+        require(lower<=max_bits);
+        const size_t min_output=1+(lower+7)/8;
+        check_output(0,min_output);if(min_output>cap) throw OutputBudgetExceeded{};
+        if(pending!=1) ws.words.push_back(pending);
+        workspace_word_range(ws.result,ws,0,ws.words.size(),0);
+        require(mpz_sizeinbase(ws.result.get_mpz_t(),2)+shift<=max_bits);
+        if(shift) mpz_mul_2exp(ws.result.get_mpz_t(),ws.result.get_mpz_t(),shift);
+        if(negative) mpz_neg(ws.result.get_mpz_t(),ws.result.get_mpz_t());
+        publish_dot(ws.result,out,cap,written);
+    });
 }
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,

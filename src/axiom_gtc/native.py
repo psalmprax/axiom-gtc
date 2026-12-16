@@ -542,6 +542,11 @@ class NativeEngine:
             words.byteswap()
         return words.tobytes()
 
+    def product_i64_workspace(self,*,max_bits=2**21,max_factors=MAX_ENTRIES):
+        """Own reusable single-worker native and output scratch for int64 products."""
+        from .scalar import IntegerProductWorkspace
+        return IntegerProductWorkspace(self,max_bits=max_bits,max_factors=max_factors)
+
     def product_i64(self,values,*,max_bits=2**21,max_factors=MAX_ENTRIES):
         """Exact product of int64 factors; bytes are reusable packed LE input.
 
