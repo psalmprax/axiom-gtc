@@ -189,7 +189,8 @@ The broader entries below and above remain open unless their full gate is met.
 - [x] P06/N09 reusable binary exact-integer dot pilot: compare GMP fused integer arithmetic, old rational tensor path and FLINT with packing and reuse measured separately.
 - [x] P06/N09 separate mixed-width/repeated-right experiment documents the fixed-width cost and baseline losses.
 - [x] P06/N09 compact variable-width and sparse-support packing with exact matched one-sided/both-side benchmarks, including indexed Python, FLINT and separate memory probes.
-- [ ] P06/N09 validate a caller-specific route decision on actual data; address mixed-width one-shot packing overhead, compare all routes and measure energy before changing defaults.
+- [x] P06/N09 bounded streaming preparation for full-support compact operands; byte-for-byte old-format replay and measured arithmetic parity.
+- [ ] P06/N09 validate caller-specific route decisions on actual data; mixed-width one-shot compact preparation still trails FLINT. Compare all routes and measure energy before changing defaults.
 - [ ] P06/P08 evaluate rational certificate overhead and a measurable arithmetic selector, without treating CRT work counts as wall time.
 - [ ] R04/R06 map the precise theorem hypotheses to independently checked finite tensor/place/height examples; preserve the distinction between local certificates and asymptotic or adelic conclusions.
 

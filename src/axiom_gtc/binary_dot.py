@@ -1,5 +1,6 @@
 """Bounded reusable binary operands for an explicit native integer dot."""
 from dataclasses import dataclass
+from struct import Struct
 
 from .bounds import MAX_BITS, MAX_ENTRIES, bounded_items, budget
 
@@ -136,13 +137,51 @@ def _pack_compact(count, entries, cap):
                            mag.to_bytes(size,'little')))
     return CompactDotOperand(count,len(records),width,b''.join(chunks))
 
+# Small lengths dominate heterogeneous integer vectors. The wider case
+# still packs a two-byte tag on demand, avoiding a large permanent table.
+_COMPACT_TAG = tuple(tuple((i+sign).to_bytes(2,'little') for i in range(17))
+                     for sign in (0,32768))
+_PACK_COMPACT_TAG = Struct('<H').pack
+
+
+def _pack_full_compact(data, cap):
+    """One bounded output buffer; no retained record tuples for full support."""
+    n=len(data)
+    peak=max(max(data),-min(data))
+    width=(peak.bit_length()+7)//8
+    if width>_MAX_WIDTH:
+        raise ValueError('compact dot coefficient bit budget exceeded')
+    remaining=cap-width-2*n
+    if remaining<n:
+        raise ValueError('compact dot packed byte budget exceeded')
+    out=bytearray(peak.to_bytes(width,'little'))
+    append=out.extend
+    for value in data:
+        mag=abs(value)
+        amount=(mag.bit_length()+7)//8
+        remaining-=amount
+        if remaining<0:
+            raise ValueError('compact dot packed byte budget exceeded')
+        negative=value<0
+        append(_COMPACT_TAG[negative][amount] if amount<=16
+               else _PACK_COMPACT_TAG(amount | (32768 if negative else 0)))
+        append(mag.to_bytes(amount,'little'))
+    return CompactDotOperand(n,n,width,bytes(out))
+
 
 def prepare_compact_dot_operand(values, *, max_packed_bytes=MAX_BINARY_DOT_BYTES):
     """Pack a nonempty integer vector with minimal magnitudes and omitted zeros."""
     cap=budget(max_packed_bytes,MAX_BINARY_DOT_BYTES)
+    if not cap:
+        raise ValueError('compact dot packed byte budget exceeded')
     data=values if type(values) is tuple else bounded_items(values,MAX_ENTRIES)
     if not budget(len(data),MAX_ENTRIES):
         raise ValueError('compact dot operand must be nonempty')
+    # Type-check before testing equality, so arbitrary objects cannot run
+    # their comparison methods during this dispatch.
+    if (type(data[0]) is int and data[0] and all(type(value) is int for value in data)
+            and 0 not in data):
+        return _pack_full_compact(data,cap)
     def entries():
         for i,value in enumerate(data):
             if type(value) is not int:

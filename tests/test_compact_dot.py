@@ -20,6 +20,20 @@ class CompactPreparationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'byte budget'):
             prepare_sparse_dot_operand(4,((1,-1),(3,257)),max_packed_bytes=16)
 
+    def test_full_fast_path_matches_independent_entry_packer_and_caps(self):
+        rng=Random(6012)
+        for widths in ((1,6,16,128,129,257,4096),(31,31),(511,512,1024)):
+            values=tuple((1<<max(0,w-1))*(-1 if rng.randrange(2) else 1) for w in widths)
+            exact=prepare_sparse_dot_operand(len(values),tuple(enumerate(values)))
+            self.assertEqual(prepare_compact_dot_operand(values,max_packed_bytes=exact.packed_payload_bytes),exact)
+            with self.assertRaisesRegex(ValueError,'byte budget'):
+                prepare_compact_dot_operand(values,max_packed_bytes=exact.packed_payload_bytes-1)
+        class MustNotCompare:
+            def __eq__(self, value):
+                raise AssertionError('pack touched user equality')
+        with self.assertRaises(TypeError):
+            prepare_compact_dot_operand((0,MustNotCompare()))
+
     def test_bad_values_and_bounded_sparse_iterable(self):
         for v in (False,0.0,1.0):
             with self.assertRaises(TypeError):
