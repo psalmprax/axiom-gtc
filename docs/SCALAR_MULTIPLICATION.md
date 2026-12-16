@@ -69,3 +69,31 @@ scratch allocation and physical RAM limits remain distinct. The local native
 excerpt passed 684 prepared-scalar cases (including exact results and rejections);
 full Python wrapper/ownership coverage is in CI. No prepared speedup is claimed
 until matched timing includes preparation and repeated execution.
+
+### Rotated Python-to-native ABI pilot
+
+[Benchmark script](../benchmarks/scalar_multiplication.py) and
+[raw median results](scalar-multiplication-rotated.csv). Seven randomized
+route-order trials per width, deterministic signed operands; all initial and
+last timed outputs checked against Python multiplication. Iterations were
+calibrated per route; setup-inclusive prepared timing starts from already
+encoded bytes and includes both handle creations, multiplication and frees.
+Scalar packing-inclusive timing starts from Python integers. All native routes
+include ctypes and Python result decoding but omit the additional NativeEngine
+policy/locking wrapper. Local isolated libraries, same compiler/host as above;
+FLINT was unavailable, so no FLINT results. Full-library reproduction:
+
+```bash
+python benchmarks/scalar_multiplication.py --baseline /path/to/old/libaxiom_gtc_native.so --candidate /path/to/new/libaxiom_gtc_native.so
+```
+
+At 1,048,576 bits, observed medians were 117.58 ms Python, 6.15 ms scalar
+packing-inclusive, and 5.14 ms prepared reuse (setup-inclusive 7.00 ms).
+At 64 bits, Python was 130 ns vs 3,161 ns scalar packing-inclusive.
+At 2,048 bits the old binary dot was 5,692 ns vs 3,904 ns new,
+while the new scalar prepacked route was 3,197 ns. Prepared reuse did not
+consistently beat scalar prepacked (e.g. 512, 16,384, 65,536 bits), and
+occasional setup-inclusive wins over reuse indicate timing noise. Do not
+derive universal thresholds from this run. GMP chooses basecase, Karatsuba,
+Toom and FFT according to its own tuned configuration; no hand-forced
+switch or theoretical-algorithm implementation is claimed.

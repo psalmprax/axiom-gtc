@@ -248,3 +248,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Scalar unsigned 128-bit word-size route, conditional direct GMP limb export, and isolated exactness/old-new timing pilot; full-repository CI and independent performance validation required.
 
 - [x] Opt-in immutable GMP scalar operand handles, deterministic close/concurrency ownership, same bit and logical byte limits, local native differential cases; full exact-head CI required.
+
+- [x] Reproducible rotated scalar ABI pilot across 13 widths with Python oracle, optional FLINT, old/new singleton and preparation-inclusive/reuse comparison. Keep automatic backend dispatch disabled pending full API and independent calibration.

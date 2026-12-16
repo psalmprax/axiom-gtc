@@ -67,14 +67,15 @@ class ScalarMultiplyTests(unittest.TestCase):
         import copy
         rng=Random(71832)
         for width in (1,64,2048,4096,65536,1048576):
-            a=-(1<<(width-1))|0
+            a=-(1<<(width-1))
             b=(1<<(width-1))|rng.getrandbits(width-1)
             with self.engine.prepare_integer(a) as x, self.engine.prepare_integer(b) as y:
                 self.assertEqual(self.engine.multiply_prepared_integer(x,y),a*b)
                 self.assertEqual(x.multiply(x),a*a)
                 self.assertEqual(y.multiply(x),a*b)
                 with self.assertRaises(TypeError):copy.copy(x)
-                with self.assertRaises(ValueError):x.multiply(y,max_bits=max(1,(a*b).bit_length()-1)) if width>1 else x.multiply(y,max_bits=0)
+                with self.assertRaises(ValueError):
+                    x.multiply(y,max_bits=(a*b).bit_length()-1)
             x.close()
             with self.assertRaises(ValueError):x.multiply(y)
         with self.engine.prepare_integer(0) as zero, self.engine.prepare_integer(-3) as neg:
