@@ -212,6 +212,12 @@ void import_dot_magnitude(mpz_class& v,const uint8_t* p,size_t width) {
 #endif
 }
 void prove_dot_bound(const mpz_class& a,const mpz_class& b,size_t n) {
+    // Exact admission is unchanged. The cheap sufficient bound avoids a
+    // redundant big multiplication away from the boundary.
+    if(a==0 || b==0) return;
+    size_t extra=0;
+    for(size_t k=n-1;k;k>>=1) ++extra;
+    if(mpz_sizeinbase(a.get_mpz_t(),2)+mpz_sizeinbase(b.get_mpz_t(),2)+extra<=bits) return;
     mpz_class sum;
     mpz_mul(sum.get_mpz_t(),a.get_mpz_t(),b.get_mpz_t());
     mpz_mul_ui(sum.get_mpz_t(),sum.get_mpz_t(),static_cast<unsigned long>(n));
@@ -291,6 +297,21 @@ extern "C" int gtc_dot_binary(const uint8_t* a,size_t an,size_t aw,
                 aw && aw<=(bits+7)/8 && bw && bw<=(bits+7)/8);
         require(an==aw+n*(aw+1) && bn==bw+n*(bw+1));
         if(an+bn>input_remaining) throw InputBudgetExceeded{};
+        // A singleton's validated maxima are its operands. Multiply once,
+        // then check the exact product bound before publishing anything.
+        if(n==1) {
+            require(a[2*aw]<=1 && b[2*bw]<=1 &&
+                    std::memcmp(a,a+aw,aw)==0 && std::memcmp(b,b+bw,bw)==0);
+            mpz_class x,y,result;
+            import_dot_magnitude(x,a,aw);
+            import_dot_magnitude(y,b,bw);
+            require((x!=0 || a[2*aw]==0) && (y!=0 || b[2*bw]==0));
+            mpz_mul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+            require(mpz_sizeinbase(result.get_mpz_t(),2)<=bits);
+            if(a[2*aw]!=b[2*bw]) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+            publish_dot(result,out,cap,written);
+            return;
+        }
         mpz_class max_a,max_b,x,y,result;
 
         import_dot_magnitude(max_a,a,aw);
@@ -328,7 +349,7 @@ extern "C" int gtc_dot_compact(const uint8_t* a,size_t an,size_t aw,size_t anz,
         mpz_class x,y,result;
         import_dot_magnitude(x,a,aw);
         import_dot_magnitude(y,b,bw);
-        prove_dot_bound(x,y,n);
+        if(n!=1) prove_dot_bound(x,y,n);
         l.advance();
         r.advance();
         while(l.index<n || r.index<n) {
@@ -342,6 +363,52 @@ extern "C" int gtc_dot_compact(const uint8_t* a,size_t an,size_t aw,size_t anz,
                 r.advance();
             }
         }
+        if(n==1) require(mpz_sizeinbase(result.get_mpz_t(),2)<=bits);
+        publish_dot(result,out,cap,written);
+    });
+}
+// Independent, opt-in scalar API. Sign byte + minimal LE magnitude (zero
+// is a single zero byte). Caller-provided bit and transport budgets apply.
+// GMP selects its multiplication algorithm; no new asymptotic claim.
+extern "C" int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+                                size_t max_bits,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    return guard([&]{
+        constexpr size_t ceiling=16777216;
+        require(a && b && out && an && bn && max_bits && max_bits<=ceiling);
+        const size_t max_bytes=(max_bits+7)/8;
+        require(an-1<=max_bytes && bn-1<=max_bytes);
+        if(an>input_remaining || bn>input_remaining-an) throw InputBudgetExceeded{};
+        auto valid=[](const uint8_t* p,size_t size) {
+            return p[0]<=1 && (size==1 ? p[0]==0 : p[size-1]!=0);
+        };
+        require(valid(a,an) && valid(b,bn));
+        auto magnitude_bits=[](const uint8_t* p,size_t size) {
+            if(size==1) return size_t(0);
+            size_t top=0;
+            for(unsigned v=p[size-1];v;v>>=1) ++top;
+            return (size-2)*8+top;
+        };
+        const size_t ab=magnitude_bits(a,an),bb=magnitude_bits(b,bn);
+        require(ab<=max_bits && bb<=max_bits);
+        if(!ab || !bb) {
+            check_output(0,1);
+            if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0; *written=1; return;
+        }
+        // A nonzero product has ab+bb-1 or ab+bb bits. Reject only
+        // definitely excessive sizes before allocating GMP objects.
+        require(ab+bb-1<=max_bits);
+        const size_t min_output=1+(ab+bb-1+7)/8;
+        check_output(0,min_output);
+        if(min_output>cap) throw OutputBudgetExceeded{};
+        mpz_class x,y,result;
+        import_dot_magnitude(x,a+1,an-1);
+        import_dot_magnitude(y,b+1,bn-1);
+        mpz_mul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+        require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+        if(a[0]!=b[0]) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
         publish_dot(result,out,cap,written);
     });
 }

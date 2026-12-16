@@ -238,3 +238,9 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [ ] R08 pinned Lean semantic bridges and independent proof replay.
 - [ ] R09 proof-producing IR, certified lowering and bounded discovery feedback.
 - [ ] R10 independent competitive evaluation and optional downstream interfaces.
+
+## Scalar multiplication follow-up
+- [x] Opt-in bounded scalar GMP API with configurable input/product bit ceiling, canonical binary transport, singleton duplicate-product removal and cheap sufficient multi-term admission check (CI validation required).
+- [ ] Matched scalar old/new, direct GMP, Python and FLINT benchmarks; isolate validation, conversion and arithmetic; determine crossover thresholds before automatic dispatch or persistent operand reuse.
+- [ ] Independently review sub-n-log-n integer multiplication primary proofs and computational model; prototype only justified finite Fourier/convolution components, certify exactness and compare against GMP. No theoretical speed or implementation claim before evidence.
+- [ ] Resource-contained large scalar worker and physical memory/energy evaluation; do not silently expand tensor or dot limits.

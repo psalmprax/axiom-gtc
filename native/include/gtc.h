@@ -54,6 +54,12 @@ int gtc_dot_binary(const uint8_t* a, size_t an, size_t aw,
 int gtc_dot_compact(const uint8_t* a, size_t an, size_t aw, size_t anz,
                     const uint8_t* b, size_t bn, size_t bw, size_t bnz, size_t count,
                     uint64_t work, uint8_t* scratch, size_t capacity, size_t* written);
+/* Optional ABI 10 scalar extension. Canonical sign + minimal LE magnitude;
+   zero is one zero byte. max_bits bounds both inputs and exact product,
+   1..16777216. Nonoverlapping caller buffers; *written=0 on failure.
+   Input/output transport limits apply; not a physical RAM/CPU budget. */
+int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+                    size_t max_bits,uint8_t* out,size_t capacity,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

@@ -1,0 +1,63 @@
+import ctypes as C
+import os
+from random import Random
+import unittest
+
+from axiom_gtc import NativeEngine, prepare_binary_dot_operand, prepare_compact_dot_operand
+from axiom_gtc.native import NativeInputLimit, NativeOutputLimit
+
+
+@unittest.skipUnless(os.environ.get('GTC_NATIVE_LIBRARY'), 'native library not configured')
+class ScalarMultiplyTests(unittest.TestCase):
+    def setUp(self):
+        self.lib = os.environ['GTC_NATIVE_LIBRARY']
+        self.engine = NativeEngine(self.lib)
+
+    def test_exact_signed_products_and_large_widths(self):
+        rng = Random(78341)
+        for width in (1, 31, 64, 128, 256, 511, 1024, 2048, 2049,
+                      4096, 16384, 65536, 1048576):
+            a = (1 << (width-1)) | rng.getrandbits(width-1)
+            b = (1 << (width-1)) | rng.getrandbits(width-1)
+            for x,y in ((a,b),(-a,b),(a,-b),(-a,-b),(0,b),(a,0),(a,1)):
+                self.assertEqual(self.engine.multiply_integer(x,y),x*y)
+        for a,b in ((1,1),(3,3),(4,7),(15,17),(2**1000,3)):
+            self.assertEqual(self.engine.multiply_integer(a,b,max_bits=(a*b).bit_length()),a*b)
+            if (a*b).bit_length()>1:
+                with self.assertRaises(ValueError):
+                    self.engine.multiply_integer(a,b,max_bits=(a*b).bit_length()-1)
+
+    def test_budget_and_types(self):
+        for v in (0,-1,2**24+1):
+            with self.assertRaises(ValueError):
+                self.engine.multiply_integer(1,1,max_bits=v)
+        for v in (True,1.0,'1'):
+            with self.assertRaises(TypeError):
+                self.engine.multiply_integer(v,1)
+        with self.assertRaises(NativeInputLimit):
+            NativeEngine(self.lib,max_input_bytes=3).multiply_integer(2,3)
+        with self.assertRaises(NativeOutputLimit):
+            NativeEngine(self.lib,max_output_bytes=1).multiply_integer(2,3)
+        self.assertEqual(NativeEngine(self.lib,max_output_bytes=1).multiply_integer(0,3),0)
+
+    def test_native_malformed_and_atomic_failure(self):
+        fn=self.engine._mul_integer
+        out=C.create_string_buffer(b'\x11'*8,8)
+        for a,b,bits,cap,expected in (
+                (b'\x02\x01',b'\x00\x01',8,8,1),
+                (b'\x01',b'\x00\x01',8,8,1),
+                (b'\x00\x00',b'\x00\x01',8,8,1),
+                (b'\x00\x03',b'\x00\x03',3,8,1),
+                (b'\x00\x03',b'\x00\x03',8,1,4)):
+            written=C.c_size_t(999)
+            self.assertEqual(fn(a,len(a),b,len(b),bits,out,cap,C.byref(written)),expected)
+            self.assertEqual(written.value,0)
+            self.assertEqual(out.raw,b'\x11'*8)
+
+    def test_singleton_dot_preserves_exact_bound(self):
+        for prepare,fn in ((prepare_binary_dot_operand,self.engine.dot_binary),
+                           (prepare_compact_dot_operand,self.engine.dot_compact)):
+            for a,b in ((0,-7),(-7,0),(-7,-8),(1<<4095,1),((1<<2048)-1,(1<<2048)-1)):
+                self.assertEqual(fn(prepare((a,)),prepare((b,))),a*b)
+            with self.assertRaises(ValueError):
+                fn(prepare((1<<2048,)),prepare((1<<2048,)))
