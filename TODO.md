@@ -185,6 +185,12 @@ See LIMITATIONS.md and PROGRESS.md. All G1–G6 and P01–P12 goals remain disti
 - [ ] Execute directly from the saved factors without rebuilding dense weights. Measure cold load time, setup and conversion, peak RAM, and inference latency against an optimized integer baseline, including break-even reuse.
 - [ ] Evaluate approximate low-rank compression separately, on held-out task accuracy as well as size and latency. Do not treat approximation as the exact path or extrapolate a per-layer entry count to whole-model storage.
 
+### Quantum circuit simulation pilot (P11)
+- [ ] Define a bounded ideal small-circuit reference with complex amplitudes, a declared gate set, qubit ordering, and exact or explicitly bounded numerical semantics for interference, normalization, and measurement probabilities.
+- [ ] Compare dense state vectors, sparse states, and factored tensor-network (matrix product state) representations. Charge conversion and contraction costs, avoid full materialization on the factored path, and fail closed or fall back within a memory budget when intermediate representations grow.
+- [ ] Verify against an independent established simulator on product states, low-entanglement circuits, and high-entanglement controls that stress the compact representation. Measure wall time, peak memory, and maximum qubits simulated at matched accuracy; report exact and approximate runs separately.
+- [ ] Keep the pilot opt-in. Do not equate state-vector sparsity with low entanglement or claim general quantum speedup from benchmark-specific savings.
+
 ## Geometry implementation continuation
 
 See the [source-to-code map and acceptance gates](docs/GEOMETRY_IMPLEMENTATION_GATES.md).
