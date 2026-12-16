@@ -61,3 +61,8 @@ from .binary_dot import (BinaryDotOperand, CompactDotOperand, prepare_binary_dot
                          prepare_compact_dot_operand, prepare_sparse_dot_operand)
 __all__ += ['BinaryDotOperand','CompactDotOperand','prepare_binary_dot_operand',
             'prepare_compact_dot_operand','prepare_sparse_dot_operand']
+
+from .projection_profile_bundle import (
+    coordinate_projection_profile_scope, decode_projection_profiles, encode_projection_profiles,
+)
+__all__ += ['coordinate_projection_profile_scope','decode_projection_profiles','encode_projection_profiles']

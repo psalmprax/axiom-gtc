@@ -100,3 +100,69 @@ workloads are still needed before promoting a calibration strategy.
 PYTHONPATH=src python benchmarks/projected_calibration_cost.py \
   --native build/native/libaxiom_gtc_native.so
 ```
+
+## Reuse measurements in another process
+
+`coordinate_projection_profile_scope` hashes canonical shapes, stored
+coordinates, contracted-axis pairing, and sorted requested outputs. It
+does **not** hash operand coefficients. Supply three lowercase SHA-256
+digests: the route implementations, the measured machine/runtime, and
+the assumptions (coefficient distribution/range, exact result contract,
+resource budgets and profiling policy). Regenerate a profile when any
+of these change. The helper does not attest those digests or detect
+performance drift on an unchanged machine.
+
+```python
+from axiom_gtc import (
+    coordinate_projection_profile_scope, decode_projection_profiles,
+    encode_projection_profiles, select_projection_route,
+)
+
+scope = coordinate_projection_profile_scope(
+    left, right, (1,), (0,), requested,
+    implementation_sha256=build_identity,
+    environment_sha256=machine_and_runtime_identity,
+    assumptions_sha256=arithmetic_and_profiling_policy_identity,
+)
+# Each measured ProjectionRouteProfile for these same conditions uses 'scope'.
+data = encode_projection_profiles(measured)
+# Store data in an application-controlled location and load it as bytes later.
+profiles = decode_projection_profiles(data, expected_scope=scope, expected_clock="cpu")
+result = select_projection_route(profiles, expected_calls=96, minimum_saving_bps=500)
+```
+
+Bundles are deterministic JSON, limited to 16 KiB and at most eight
+routes. Decode fails closed on changed scope/clock, schema or invalid
+intervals. Scope equality is not authentication; do not adopt untrusted
+timings. No ambient file access, hidden profiling, runtime admission
+change or enabled-by-default path. An application can remeasure or
+continue using its current exact path if stored evidence no longer fits.
+
+### Cross-process pilot
+
+Three fresh calibration/replay process pairs used the nine fixed selector
+patterns. All 27 bundles reproduced the stored scope and SHA-256 and
+all 108 choices across the four reuse counts. Bundles were 467–496 bytes.
+Elapsed process CPU measured here includes identity construction and
+selection; fresh also includes calibration and exact calibration checks.
+Replay includes reading and validating the stored file. Initial artifact
+write, process startup, environment fingerprint acquisition, and executing
+the final job are excluded.
+
+| Workload | Fresh CPU ms | Reused CPU ms |
+| --- | ---: | ---: |
+| 60 × 48 × 60, 1100 requests | 98.34 | 2.49 |
+| 28 × 48 × 28, 650 requests | 87.34 | 1.56 |
+| Tiny two-request case | 0.47 | 0.16 |
+
+Replay reduced **profiling-and-selection CPU** by a median **17.5×**
+across these nine cases (range 2.9–98.1×, medians of process timings).
+It does not accelerate the dot/contraction itself or guarantee the
+saved decision is still fastest in a changed workload. The largest
+residual replay cost is constructing and hashing the input identities.
+[Raw paired evidence](projected-profile-bundle.jsonl).
+
+```bash
+PYTHONPATH=src python benchmarks/projected_profile_bundle.py --mode calibrate --directory /tmp/gtc-profiles
+PYTHONPATH=src python benchmarks/projected_profile_bundle.py --mode reuse --directory /tmp/gtc-profiles
+```

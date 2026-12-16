@@ -28,6 +28,19 @@ def _optional_bytes(value):
         budget(value, _MAX_PROFILE_VALUE)
 
 
+def _checked_scope(scope):
+    if (type(scope) is not str or len(scope) != 64
+            or any(c not in hexdigits[:16] for c in scope)):
+        raise ValueError('scope must be a lowercase SHA-256')
+    return scope
+
+
+def _checked_clock(clock):
+    if type(clock) is not str or clock not in ('wall', 'cpu'):
+        raise ValueError('clock must be wall or cpu')
+    return clock
+
+
 @dataclass(frozen=True)
 class ProjectionRouteProfile:
     """Measurements of one route for a specific matching workload and clock.
@@ -49,11 +62,8 @@ class ProjectionRouteProfile:
         if (type(self.route) is not str or not 1 <= len(self.route) <= _MAX_ROUTE_NAME
                 or not self.route.isascii() or not all(c.isalnum() or c in '-_' for c in self.route)):
             raise ValueError('invalid route name')
-        if (type(self.scope) is not str or len(self.scope) != 64
-                or any(c not in hexdigits[:16] for c in self.scope)):
-            raise ValueError('scope must be a lowercase SHA-256')
-        if type(self.clock) is not str or self.clock not in ('wall', 'cpu'):
-            raise ValueError('clock must be wall or cpu')
+        _checked_scope(self.scope)
+        _checked_clock(self.clock)
         _interval(self.setup_ns)
         _interval(self.call_ns)
         _optional_bytes(self.peak_rss_bytes)
@@ -68,6 +78,20 @@ class ProjectionRouteDecision:
     reason: str
     eligible_totals_ns: tuple
     rejected: tuple
+
+
+def _matched_profiles(profiles):
+    rows = bounded_items(profiles, _MAX_ROUTES)
+    if len(rows) < 2:
+        raise ValueError('at least two route profiles are required')
+    if any(type(x) is not ProjectionRouteProfile for x in rows):
+        raise TypeError('expected ProjectionRouteProfile objects')
+    if len({r.route for r in rows}) != len(rows):
+        raise ValueError('duplicate route profile')
+    if len({(r.scope, r.clock) for r in rows}) != 1:
+        raise ValueError('profiles must use a matching workload scope and clock')
+
+    return rows
 
 
 def select_projection_route(profiles, *, expected_calls, minimum_saving_bps=0,
@@ -90,15 +114,7 @@ def select_projection_route(profiles, *, expected_calls, minimum_saving_bps=0,
     margin = budget(minimum_saving_bps, _SCALE-1)
     _optional_bytes(max_observed_peak_rss_bytes)
     _optional_bytes(max_resident_plan_bytes)
-    rows = bounded_items(profiles, _MAX_ROUTES)
-    if len(rows) < 2:
-        raise ValueError('at least two route profiles are required')
-    if any(type(x) is not ProjectionRouteProfile for x in rows):
-        raise TypeError('expected ProjectionRouteProfile objects')
-    if len({r.route for r in rows}) != len(rows):
-        raise ValueError('duplicate route profile')
-    if len({(r.scope, r.clock) for r in rows}) != 1:
-        raise ValueError('profiles must use a matching workload scope and clock')
+    rows = _matched_profiles(profiles)
 
     totals, rejected = [], []
     for r in sorted(rows, key=lambda x: x.route):
