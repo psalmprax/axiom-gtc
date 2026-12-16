@@ -193,6 +193,67 @@ extern "C" int gtc_projected_terms_i64(const uint8_t* p,size_t bytes,int compact
     return compact?projected_terms<true>(p,bytes,a,an,b,bn,out,n)
                   :projected_terms<false>(p,bytes,a,an,b,bn,out,n);
 }
+extern "C" int gtc_dot_binary(const uint8_t* a,size_t an,size_t aw,
+                             const uint8_t* b,size_t bn,size_t bw,size_t n,
+                             uint64_t work,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    return guard([&]{
+        require(a && b && out && n && n<=entries && n<=work && work<=work_limit &&
+                aw && aw<=(bits+7)/8 && bw && bw<=(bits+7)/8);
+        require(an==aw+n*(aw+1) && bn==bw+n*(bw+1));
+        if(an+bn>input_remaining) throw InputBudgetExceeded{};
+        mpz_class max_a,max_b,x,y,result,limit;
+        auto import=[](mpz_class& v,const uint8_t* p,size_t width){
+#if !defined(GTC_PORTABLE_DOT_IMPORT) && defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && \
+    __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ && GMP_NAIL_BITS == 0 && __GNU_MP_VERSION >= 6
+            // GMP limbs and the payload have the same least-significant-first
+            // byte layout. Only the partial high limb needs zero filling.
+            const size_t limb_bytes=sizeof(mp_limb_t);
+            size_t count=(width+limb_bytes-1)/limb_bytes;
+            mp_limb_t* limbs=mpz_limbs_write(v.get_mpz_t(),static_cast<mp_size_t>(count));
+            limbs[count-1]=0;
+            std::memcpy(limbs,p,width);
+            while(count && limbs[count-1]==0) --count;
+            mpz_limbs_finish(v.get_mpz_t(),static_cast<mp_size_t>(count));
+#else
+            const size_t word=width%sizeof(mp_limb_t)==0 ? sizeof(mp_limb_t) : 1;
+            mpz_import(v.get_mpz_t(),width/word,-1,word,-1,0,p);
+#endif
+        };
+        import(max_a,a,aw);
+        import(max_b,b,bw);
+        mpz_mul(limit.get_mpz_t(),max_a.get_mpz_t(),max_b.get_mpz_t());
+        mpz_mul_ui(limit.get_mpz_t(),limit.get_mpz_t(),static_cast<unsigned long>(n));
+        require(mpz_sizeinbase(limit.get_mpz_t(),2)<=bits);
+        const uint8_t* ap=a+aw;
+        const uint8_t* bp=b+bw;
+        const uint8_t* sign_a=ap+n*aw;
+        const uint8_t* sign_b=bp+n*bw;
+        bool maximum_a_seen=false, maximum_b_seen=false;
+        for(size_t i=0;i<n;++i,ap+=aw,bp+=bw) {
+            require(sign_a[i]<=1 && sign_b[i]<=1);
+            import(x,ap,aw);
+            import(y,bp,bw);
+            const int ca=mpz_cmp(x.get_mpz_t(),max_a.get_mpz_t());
+            const int cb=mpz_cmp(y.get_mpz_t(),max_b.get_mpz_t());
+            require(ca<=0 && cb<=0 && (x!=0 || sign_a[i]==0) && (y!=0 || sign_b[i]==0));
+            maximum_a_seen |= ca==0;
+            maximum_b_seen |= cb==0;
+            if(sign_a[i]==sign_b[i])
+                mpz_addmul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+            else
+                mpz_submul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+        }
+        require(maximum_a_seen && maximum_b_seen);
+        const size_t size=1+(result==0?0:(mpz_sizeinbase(result.get_mpz_t(),2)+7)/8);
+        check_output(0,size);
+        if(size>cap) throw OutputBudgetExceeded{};
+        out[0]=result<0 ? 1 : 0;
+        if(size>1) mpz_export(out+1,nullptr,-1,1,0,0,result.get_mpz_t());
+        *written=size;
+    });
+}
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
  size_t k,uint64_t work,char** out) {

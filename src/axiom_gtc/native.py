@@ -9,7 +9,8 @@ import ctypes as C
 from math import isfinite
 from pathlib import Path
 from fractions import Fraction
-from .bounds import bounded_items, budget, exact, MAX_ENTRIES
+from .bounds import bounded_items, budget, exact, MAX_BITS, MAX_ENTRIES
+from .binary_dot import BinaryDotOperand
 from .core import ChainPlan, _integer, _shape
 from .tensor import Tensor
 from .padic import OPERATIONS, _arguments
@@ -88,6 +89,13 @@ class NativeEngine:
                                                   i64s, C.c_size_t, i64s, C.c_size_t,
                                                   i64s, C.c_size_t]
             self._projected_terms_i64.restype = C.c_int
+        self._dot_binary = getattr(lib, 'gtc_dot_binary', None)
+        if self._dot_binary is not None:
+            self._dot_binary.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t,
+                                         C.c_char_p, C.c_size_t, C.c_size_t,
+                                         C.c_size_t, C.c_uint64, C.c_void_p, C.c_size_t,
+                                         C.POINTER(C.c_size_t)]
+            self._dot_binary.restype = C.c_int
         dims = C.POINTER(C.c_size_t)
         values = C.POINTER(C.c_char_p)
         lib.gtc_contract.argtypes = [dims, C.c_size_t, values, C.c_size_t,
@@ -303,6 +311,31 @@ class NativeEngine:
             a,b=s.split('/')
             return Fraction(int(a,16),int(b,16))
         return tuple(map(parse_hex,rows))
+
+    def dot_binary(self, a, b, *, max_multiplications=1_000_000):
+        """Exact opt-in dot for two reusable prepared binary integer operands.
+
+        Tested separately from the original integer_dot route. No automatic
+        dispatch or fallback. Work, packed input, and binary output ceilings
+        apply; the certified coefficient bound is the same as the direct dot.
+        """
+        if self._dot_binary is None:
+            raise NotImplementedError('native library does not support binary dot')
+        if type(a) is not BinaryDotOperand or type(b) is not BinaryDotOperand:
+            raise TypeError('binary dot requires prepared binary operands')
+        work = budget(max_multiplications)
+        if a.count != b.count or a.count > work:
+            raise ValueError('binary dot count or work budget exceeded')
+        if a.packed_payload_bytes + b.packed_payload_bytes > self._max_input_bytes:
+            raise NativeInputLimit('native binary dot input byte budget exceeded')
+        cap = min(self._max_output_bytes, 1+(MAX_BITS+7)//8)
+        out, written = C.create_string_buffer(cap), C.c_size_t()
+        self._call(self._dot_binary, a._payload, a.packed_payload_bytes, a.width,
+                   b._payload, b.packed_payload_bytes, b.width, a.count, work,
+                   out, cap, C.byref(written))
+        raw = C.string_at(out, written.value)
+        mag = int.from_bytes(raw[1:], 'little')
+        return -mag if raw[0] else mag
 
     def dot_i64_batch(self,a,b,width,*,max_multiplications=1_000_000):
         """Zero-copy writable native-endian signed 64-bit input; decimal output.

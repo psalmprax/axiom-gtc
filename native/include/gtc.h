@@ -37,6 +37,15 @@ size_t gtc_exchange_state_limit(size_t limit);
 int gtc_projected_terms_i64(const uint8_t *terms, size_t term_bytes, int compact,
                             const int64_t *a, size_t an, const int64_t *b, size_t bn,
                             int64_t *scratch, size_t outputs);
+/* Optional ABI 10 extension for reusable signed integer dot operands.
+   Each input starts with width bytes of maximum magnitude, then count
+   width-byte magnitudes, all little-endian, followed by count sign bytes (0 or 1).
+   Scratch is a sign byte plus minimal little-endian magnitude (zero has just
+   the sign byte). All buffers must not alias. On failure *written is zero.
+   Limits count products, binary payload bytes, and the proved sum bound. */
+int gtc_dot_binary(const uint8_t* a, size_t an, size_t aw,
+                   const uint8_t* b, size_t bn, size_t bw, size_t count,
+                   uint64_t work, uint8_t* scratch, size_t capacity, size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

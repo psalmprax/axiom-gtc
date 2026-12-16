@@ -186,6 +186,8 @@ The broader entries below and above remain open unless their full gate is met.
 - [x] P06/N09 capacity pilot: cross coefficient width with vector length, compare direct/modular/auto with FLINT and a Python exact oracle, and publish rejections and conversion-inclusive losses.
 - [x] R05 finite layout slice: certify the sum of geometric prices on the same explicit shared-index network across fixed placements; only select when intervals strictly separate.
 - [ ] R05 tighten nonplanar enclosures beyond the current plane/tree/box intersection; integrate the price with typed contraction planning and measure paired conventional-price/Euclidean-price ablations.
+- [x] P06/N09 reusable binary exact-integer dot pilot: compare GMP fused integer arithmetic, old rational tensor path and FLINT with packing and reuse measured separately.
+- [ ] P06/N09 reproduce binary/FLINT crossover on independently sampled, mixed-width and repeated-right-only workloads before any auto-dispatch change. Validate real memory and energy, not just payload bytes.
 - [ ] P06/P08 evaluate rational certificate overhead and a measurable arithmetic selector, without treating CRT work counts as wall time.
 - [ ] R04/R06 map the precise theorem hypotheses to independently checked finite tensor/place/height examples; preserve the distinction between local certificates and asymptotic or adelic conclusions.
 

@@ -56,3 +56,6 @@ __all__ += ['prepare_coordinate_selected_values']
 
 from .projection_selection import ProjectionRouteDecision, ProjectionRouteProfile, select_projection_route
 __all__ += ['ProjectionRouteDecision', 'ProjectionRouteProfile', 'select_projection_route']
+
+from .binary_dot import BinaryDotOperand, prepare_binary_dot_operand
+__all__ += ['BinaryDotOperand', 'prepare_binary_dot_operand']
