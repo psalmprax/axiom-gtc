@@ -90,3 +90,22 @@ class ScalarMultiplyTests(unittest.TestCase):
         small=NativeEngine(self.lib,max_output_bytes=1)
         with small.prepare_integer(2) as x,small.prepare_integer(3) as y:
             with self.assertRaises(NativeOutputLimit):x.multiply(y)
+
+    def test_stack_limb_and_square_boundaries(self):
+        rng=Random(92173)
+        for width in (63,64,65,127,128,129,255,256,257,511,512,513,1024,2048,2049,4096,65536):
+            for _ in range(3):
+                a=(1<<(width-1))|rng.getrandbits(width-1)
+                b=(1<<(width-1))|rng.getrandbits(width-1)
+                for x,y in ((a,b),(-a,b),(a,-a),(a,a),(a,1),(a,-1),(a,0),(a,b>>max(0,width//2))):
+                    z=x*y
+                    limit=max(1,x.bit_length(),y.bit_length(),z.bit_length())
+                    self.assertEqual(self.engine.multiply_integer(x,y,max_bits=limit),z)
+                    if limit>1:
+                        with self.assertRaises(ValueError):
+                            self.engine.multiply_integer(x,y,max_bits=limit-1)
+                    cap=1+(z.bit_length()+7)//8
+                    if cap>1:
+                        constrained=NativeEngine(self.lib,max_output_bytes=cap-1)
+                        with self.assertRaises(NativeOutputLimit):
+                            constrained.multiply_integer(x,y,max_bits=limit)

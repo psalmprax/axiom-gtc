@@ -395,8 +395,7 @@ extern "C" int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_
         require(valid(a,an) && valid(b,bn));
         auto magnitude_bits=[](const uint8_t* p,size_t size) {
             if(size==1) return size_t(0);
-            size_t top=0;
-            for(unsigned v=p[size-1];v;v>>=1) ++top;
+            const size_t top=sizeof(unsigned)*8-__builtin_clz(static_cast<unsigned>(p[size-1]));
             return (size-2)*8+top;
         };
         const size_t ab=magnitude_bits(a,an),bb=magnitude_bits(b,bn);
@@ -416,27 +415,69 @@ extern "C" int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_
         if(ab<=64 && bb<=64) {
             auto load=[](const uint8_t* p,size_t size) {
                 uint64_t value=0;
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+                std::memcpy(&value,p+1,size-1);
+#else
                 for(size_t i=size;i>1;--i) value=(value<<8)|p[i-1];
+#endif
                 return value;
             };
             const __uint128_t product=__uint128_t(load(a,an))*load(b,bn);
-            size_t bytes=0,actual_bits=0;
-            for(auto v=product;v;v>>=8) ++bytes;
-            for(auto v=product>>((bytes-1)*8);v;v>>=1) ++actual_bits;
-            actual_bits+=(bytes-1)*8;
+            const uint64_t high=static_cast<uint64_t>(product>>64),low=static_cast<uint64_t>(product);
+            // Nonzero inputs guarantee that either high or low is nonzero.
+            const size_t actual_bits=high ? 128-__builtin_clzll(high) : 64-__builtin_clzll(low);
+            const size_t bytes=(actual_bits+7)/8;
             require(actual_bits<=max_bits);
             check_output(0,bytes+1);
             if(bytes+1>cap) throw OutputBudgetExceeded{};
             out[0]=a[0]!=b[0];
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+            std::memcpy(out+1,&product,bytes);
+#else
             auto v=product;
             for(size_t i=0;i<bytes;++i,v>>=8) out[i+1]=static_cast<uint8_t>(v);
+#endif
+            *written=bytes+1; return;
+        }
+#endif
+#if !defined(GTC_PORTABLE_DOT_IMPORT) && defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && \
+    __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ && GMP_NAIL_BITS == 0
+        // Fixed-size aligned scratch: canonical, nonzero inputs guarantee
+        // nonzero top limbs. GMP's mpn API selects its tuned algorithms.
+        constexpr size_t stack_limbs=8;
+        constexpr size_t limb_bytes=sizeof(mp_limb_t);
+        const size_t na=(an-1+limb_bytes-1)/limb_bytes;
+        const size_t nb=(bn-1+limb_bytes-1)/limb_bytes;
+        if(na<=stack_limbs && nb<=stack_limbs) {
+            mp_limb_t x[stack_limbs],y[stack_limbs],z[2*stack_limbs];
+            x[na-1]=0; y[nb-1]=0;
+            std::memcpy(x,a+1,an-1); std::memcpy(y,b+1,bn-1);
+            if(na==nb && an==bn && std::memcmp(a+1,b+1,an-1)==0)
+                mpn_sqr(z,x,static_cast<mp_size_t>(na));
+            else if(na>=nb)
+                mpn_mul(z,x,static_cast<mp_size_t>(na),y,static_cast<mp_size_t>(nb));
+            else
+                mpn_mul(z,y,static_cast<mp_size_t>(nb),x,static_cast<mp_size_t>(na));
+            const size_t nz=na+nb-(z[na+nb-1]==0);
+            const size_t top=sizeof(unsigned long long)*8-__builtin_clzll(static_cast<unsigned long long>(z[nz-1]));
+            const size_t actual_bits=(nz-1)*GMP_NUMB_BITS+top;
+            require(actual_bits<=max_bits);
+            const size_t bytes=(actual_bits+7)/8;
+            check_output(0,bytes+1);
+            if(bytes+1>cap) throw OutputBudgetExceeded{};
+            out[0]=a[0]!=b[0];
+            std::memcpy(out+1,z,bytes);
             *written=bytes+1; return;
         }
 #endif
         mpz_class x,y,result;
         import_dot_magnitude(x,a+1,an-1);
-        import_dot_magnitude(y,b+1,bn-1);
-        mpz_mul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+        if(an==bn && std::memcmp(a+1,b+1,an-1)==0)
+            mpz_mul(result.get_mpz_t(),x.get_mpz_t(),x.get_mpz_t());
+        else {
+            import_dot_magnitude(y,b+1,bn-1);
+            mpz_mul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+        }
         require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
         if(a[0]!=b[0]) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
         publish_dot(result,out,cap,written);

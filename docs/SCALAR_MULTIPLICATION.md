@@ -97,3 +97,32 @@ occasional setup-inclusive wins over reuse indicate timing noise. Do not
 derive universal thresholds from this run. GMP chooses basecase, Karatsuba,
 Toom and FFT according to its own tuned configuration; no hand-forced
 switch or theoretical-algorithm implementation is claimed.
+
+## Word and bounded limb acceleration, square specialization
+
+Baseline: `78c702192e27cd1d081bece7a3760d26b95b12bd`. Use bounded
+aligned stack buffers (eight limbs per input) with GMP's tuned mpn_mul
+or mpn_sqr on little-endian no-nail builds. The scalar word-size path
+uses unaligned-safe memcpy and nonzero bit scans. Equal magnitudes
+use GMP squaring even when signs differ. Larger unrelated magnitudes
+retain the prior mpz multiplication. All input, exact product and
+publication bounds are unchanged. The portable import macro disables
+the limb path; the word path retains its endian-aware fallback.
+
+Local isolated source excerpts: 5,776 independent Python-oracle cases
+per baseline, candidate and portable build (17,328 executions), including
+signed squares, unbalanced widths, zero, 1, bit bounds and output
+atomicity, through million-bit operands. The initial wider 32-limb
+candidate was narrowed after noisy medium-width regressions.
+
+[Native A/B harness](../benchmarks/scalar_native_limb_ab.cpp),
+[39 paired median cases](scalar-native-limb-ab.csv): eight seeded
+operands per case, nine randomized A/B order rounds, same shared host,
+prepared binary input, binary output, no Python API overhead.
+64/128/256/512-bit random products improved 2.96/2.18/2.06/1.48x;
+all 13 square medians improved (up to 2.70x). At 1,048,576 bits
+squaring improved 3.63 to 2.47 ms. Unrelated large products did not
+improve consistently (random 1,024 bits 0.89x, 65,536 bits 0.92x);
+some asymmetric medians also regressed. Shared-host noise and few
+large repetitions limit conclusions. Not a new multiplication theorem,
+full API comparison, or claim to beat GMP; full-library CI required.
