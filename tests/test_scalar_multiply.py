@@ -697,3 +697,81 @@ class ScalarMultiplyTests(unittest.TestCase):
         finally:
             for f,previous in zip(exchange,old):
                 f(previous)
+
+    def test_compressed_power_product_exactness_and_limits(self):
+        from math import prod
+        from axiom_gtc import PackedPowerProduct
+        import struct
+        rng=Random(92187)
+        cases=[[],[(0,1)],[(1,100000)],[(-1,99999)],[(3,100000)],
+               [(2,100000)],[(0,1),(2**1024,2)],[(2**4095+1,256)],
+               [(3,2),(-3,3),(12,4)],[(0,1),(3,99999)]]
+        for _ in range(40):
+            cases.append([(rng.randrange(-(1<<128),1<<128),rng.randrange(1,20))
+                          for _ in range(rng.randrange(0,20))])
+        with self.engine.product_packed_workspace(max_bits=2**24) as ws:
+            for pairs in cases:
+                z=prod(pow(v,e) for v,e in pairs)
+                bits=max([1,z.bit_length(),*(v.bit_length() for v,e in pairs)])
+                p=self.engine.prepare_product_powers(iter(pairs))
+                self.assertIsInstance(p,PackedPowerProduct)
+                self.assertEqual(p.count,len(pairs))
+                self.assertEqual(ws.product_powers(p,max_bits=bits),z)
+                if bits>1:
+                    with self.assertRaises(ValueError):
+                        ws.product_powers(p,max_bits=bits-1)
+                self.assertEqual(ws.product_powers(self.engine.prepare_product_powers([(3,3),(-5,1)])),-135)
+                self.assertEqual(ws.product(self.engine.prepare_product_packed([3,5]),adaptive=True),15)
+            self.assertEqual(len(self.engine.prepare_product_powers([(1,100000)]).payload),10)
+            for raw in (struct.pack('<II',1,0)+b'\0',
+                        struct.pack('<II',1,100001)+b'\0',
+                        struct.pack('<II',1,1)+b'\1',
+                        struct.pack('<II',2,1)+b'\0\0',
+                        struct.pack('<II',1,1)+b'\0\0'):
+                with self.assertRaises(ValueError):
+                    ws.product_powers(PackedPowerProduct(raw,1))
+            ws._execute_powers=None
+            with self.assertRaises(NotImplementedError):
+                ws.product_powers(self.engine.prepare_product_powers([(2,1)]))
+        with self.assertRaises(ValueError):ws.product_powers(self.engine.prepare_product_powers([]))
+        for pairs in ([(True,1)],[(2,True)],[(2,1.5)]):
+            with self.assertRaises(TypeError):self.engine.prepare_product_powers(pairs)
+        for pairs in ([(2,0)],[(2,-1)],[(2,100001)],[(0,1),(1,100000)]):
+            with self.assertRaises(ValueError):self.engine.prepare_product_powers(pairs)
+        with self.engine.product_packed_workspace(max_factors=2,max_bits=8) as ws:
+            with self.assertRaises(ValueError):
+                ws.product_powers(self.engine.prepare_product_powers([(0,1),(1,2)]))
+            with self.assertRaises(ValueError):
+                ws.product_powers(self.engine.prepare_product_powers([(0,1),(256,1)]))
+            self.assertEqual(ws.product_powers(self.engine.prepare_product_powers([(3,2)])),9)
+        p=self.engine.prepare_product_powers([(3,2)])
+        with self.assertRaises(NativeInputLimit):
+            NativeEngine(self.lib,max_input_bytes=9).prepare_product_powers([(3,2)])
+        with NativeEngine(self.lib,max_input_bytes=9).product_packed_workspace() as ws:
+            with self.assertRaises(NativeInputLimit):ws.product_powers(p)
+        with NativeEngine(self.lib,max_output_bytes=1).product_packed_workspace() as ws:
+            with self.assertRaises(NativeOutputLimit):ws.product_powers(p)
+            self.assertEqual(ws.product_powers(self.engine.prepare_product_powers([(0,2)])),0)
+
+    def test_power_product_native_atomic_tls(self):
+        p=self.engine.prepare_product_powers([(3,2)])
+        exchange=[self.engine._lib.gtc_exchange_input_limit,self.engine._lib.gtc_exchange_output_limit]
+        old=[f(17) for f in exchange]
+        try:
+            with self.engine.product_packed_workspace(max_bits=8,max_factors=2) as ws:
+                for raw,n,bits,ib,ob,status in (
+                    (p.payload,2,8,64,64,1),(p.payload[:-1],1,8,64,64,1),
+                    (p.payload,1,9,64,64,1),(p.payload,1,3,64,64,1),
+                    (p.payload,1,8,9,64,5),(p.payload,1,8,64,1,4)):
+                    out=C.create_string_buffer(b'\x11'*8,8)
+                    written=C.c_size_t(999)
+                    self.assertEqual(ws._execute_powers(ws._handle,raw,len(raw),n,bits,ib,ob,
+                                                        out,8,C.byref(written)),status)
+                    self.assertEqual(written.value,0)
+                    self.assertEqual(out.raw,b'\x11'*8)
+                    self.assertEqual([f(17) for f in exchange],[17,17])
+                self.assertEqual(ws.product_powers(p),9)
+                self.assertEqual([f(17) for f in exchange],[17,17])
+        finally:
+            for f,previous in zip(exchange,old):
+                f(previous)

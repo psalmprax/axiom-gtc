@@ -229,6 +229,26 @@ class IntegerProductWorkspace:
             return -mag if result[0] else mag
 
 
+@dataclass(frozen=True)
+class PackedPowerProduct:
+    """Immutable compressed factors; count is record count, not expanded count.
+
+    Native execution validates the framing, positive multiplicities and
+    their sum. No trust in metadata for arithmetic admission.
+    """
+    payload: bytes
+    count: int
+
+    def __post_init__(self):
+        budget(self.count,MAX_ENTRIES)
+        if type(self.payload) is not bytes:
+            raise TypeError('power product payload must be immutable bytes')
+        if len(self.payload)>64*1024**2:
+            raise ValueError('power product exceeds format byte ceiling')
+        if (self.count==0 and self.payload) or self.count>len(self.payload)//9:
+            raise ValueError('power product count or length mismatch')
+
+
 class WideIntegerProductWorkspace:
     """Reusable scratch for immutable framed inputs; no result cache.
 
@@ -264,6 +284,11 @@ class WideIntegerProductWorkspace:
             adaptive.argtypes=execute.argtypes
             adaptive.restype=C.c_int
         self._execute_adaptive=adaptive
+        powers=getattr(lib,'gtc_product_wide_workspace_execute_powers',None)
+        if powers is not None:
+            powers.argtypes=execute.argtypes
+            powers.restype=C.c_int
+        self._execute_powers=powers
         free.argtypes=[C.c_void_p];free.restype=None
         self._engine=engine;self._execute=execute;self._lock=RLock()
         self._max_bits=max_bits;self._max_factors=max_factors
@@ -334,6 +359,41 @@ class WideIntegerProductWorkspace:
                 engine._max_input_bytes,engine._max_output_bytes,self._out,cap,C.byref(self._written)))
             if not 1<=self._written.value<=cap:
                 raise RuntimeError('invalid wide workspace output size')
+            result=C.string_at(self._out,self._written.value)
+            mag=int.from_bytes(result[1:],'little')
+            return -mag if result[0] else mag
+
+    def product_powers(self,packed,*,max_bits=None):
+        """Evaluate explicitly compressed powers on this owned workspace.
+
+        The sum of multiplicities is bounded by the workspace factor limit.
+        Native revalidates every record. The output buffer is sized from the
+        requested bit ceiling (not the compressed input size).
+        """
+        with self._lock:
+            if not self._finalizer.alive:
+                raise ValueError('wide product workspace is closed')
+            if type(packed) is not PackedPowerProduct:
+                raise TypeError('require a PackedPowerProduct')
+            if self._execute_powers is None:
+                raise NotImplementedError('native library lacks power product route')
+            if max_bits is None:
+                max_bits=self._max_bits
+            if not budget(max_bits,self._max_bits):
+                raise ValueError('scalar bit budget must be positive')
+            if packed.count>self._max_factors:
+                raise ValueError('product factor budget exceeded')
+            engine=self._engine
+            raw=packed.payload
+            if len(raw)>engine._max_input_bytes:
+                raise NativeInputLimit('native power product input byte budget exceeded')
+            cap=min(engine._max_output_bytes,1+(max_bits+7)//8)
+            if self._out is None or C.sizeof(self._out)<cap:
+                self._out=C.create_string_buffer(cap)
+            engine._check(self._execute_powers(self._handle,raw,len(raw),packed.count,max_bits,
+                engine._max_input_bytes,engine._max_output_bytes,self._out,cap,C.byref(self._written)))
+            if not 1<=self._written.value<=cap:
+                raise RuntimeError('invalid power product output size')
             result=C.string_at(self._out,self._written.value)
             mag=int.from_bytes(result[1:],'little')
             return -mag if result[0] else mag

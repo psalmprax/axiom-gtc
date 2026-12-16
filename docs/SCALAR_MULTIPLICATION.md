@@ -520,3 +520,49 @@ or overpredict grouping; no automatic global default, no guarantee of
 matching the fastest route. Large workloads have only one iteration per
 round. Full checkout CI and independent holdout/resource benchmarks
 remain required.
+
+## Explicit compressed factor/exponent transport
+
+Baseline `f32eb7859e85430e61a8f160bdef2f727afa48c0`.
+
+```python
+packed = engine.prepare_product_powers([(3, 8192), (-5, 2)])
+with engine.product_packed_workspace(max_bits=2**24) as ws:
+    result = ws.product_powers(packed)
+```
+
+Each record encodes a LE32 payload length, LE32 positive multiplicity,
+and a canonical signed magnitude. Sum of multiplicities (not just
+record count) is bounded by the workspace's factor ceiling. Actual
+encoded bytes, including both headers, count against the input budget.
+All bases and multiplicities are validated even after zero. Saturating
+lower bound uses 1+sum(e*(bit_length(abs(base))-1)); powers of two
+and sign parity are handled separately. Native reuses the existing
+weighted grouped tree without sorting or expansion. Duplicate records
+are allowed but not merged. Scratch and output buffers remain owned
+by the single-worker workspace. Python sizes output from the requested
+bit ceiling, so use a tight ceiling when possible. The new route is
+explicit and does not change ordinary/grouped/adaptive defaults.
+No physical allocation or CPU quota claim.
+
+Local isolated source excerpts built with GCC C++17 -O3 -Wall -Wextra
+-Wpedantic -Werror, native and portable import. Each passed 2,540
+exactness/rejection checks (5,080 executions) against independent Python
+pow and balanced product, including 500 seeded random record sets,
+100,000 expanded factors, malformed framing, zero multiplicity, invalid
+sign/magnitude after zero, count/bit/byte limits and reuse after errors.
+Full public-wrapper CI separate.
+
+[12 matched workloads](scalar-product-powers-isolated.csv): prepacked
+expanded grouped route vs explicit compressed powers in the same
+candidate library, four seeded buffers per workload, nine randomized
+arm-order rounds, ctypes plus Python decoding. No input packing or
+full public wrapper in timed region. Unit-only 100,000-factor case:
+600000 to 10 bytes and 662.084 to 2.879 us (229.94x). This is a
+validation/transport result, not a general arithmetic speedup.
+8192 repeated 3-bit factors: 4.654x; 1024 repeated 1024-bit factors:
+1.197x. The repeated 128-bit case regressed to 0.598x, and the 32-record
+case to 0.854x. Unique inputs add four bytes per record and may be
+larger than ordinary framing. Large cases have few iterations;
+shared-host variation is significant. No general multiplication
+complexity improvement or claim to outperform GMP itself.

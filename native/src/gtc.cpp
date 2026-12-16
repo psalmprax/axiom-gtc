@@ -1147,6 +1147,67 @@ extern "C" int gtc_product_wide_workspace_execute_adaptive(void* handle,const ui
     size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
     return wide_workspace_execute<false,true>(handle,data,bytes,count,max_bits,max_input,max_output,out,cap,written);
 }
+// Each record: LE32 scalar payload length, LE32 positive multiplicity,
+// followed by canonical signed-magnitude scalar payload.
+extern "C" int gtc_product_wide_workspace_execute_powers(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(handle && out && count<=entries && (!bytes || data) && max_bits && max_bits<=16777216);
+        auto& ws=*static_cast<WideProductWorkspace*>(handle);
+        require(count<=ws.max_count && max_bits<=ws.max_bits);
+        if(bytes>input_remaining) throw InputBudgetExceeded{};
+        require(count<=bytes/9);
+        size_t offset=0,expanded=0,lower=1,shift=0;
+        bool zero=false,negative=false;
+        ws.factors.clear();ws.weights.clear();ws.weights.push_back(0);
+        auto read32=[](const uint8_t* p) {
+            return uint32_t(p[0])|(uint32_t(p[1])<<8)|(uint32_t(p[2])<<16)|(uint32_t(p[3])<<24);
+        };
+        for(size_t i=0;i<count;++i) {
+            require(bytes-offset>=8);
+            const size_t n=read32(data+offset),rep=read32(data+offset+4);
+            offset+=8;
+            require(rep && rep<=ws.max_count-expanded && n && n<=bytes-offset && n-1<=(max_bits+7)/8);
+            expanded+=rep;
+            const auto* p=data+offset;const size_t start=offset+1;
+            offset+=n;
+            require(p[0]<=1 && (n==1?p[0]==0:p[n-1]!=0));
+            if(n==1){zero=true;continue;}
+            const size_t top=sizeof(unsigned)*8-__builtin_clz(static_cast<unsigned>(p[n-1]));
+            const size_t width=(n-2)*8+top;
+            require(width<=max_bits);
+            negative^=(p[0]!=0 && (rep&1));
+            if(lower<=max_bits) lower=(width-1>(max_bits-lower)/rep)?max_bits+1:lower+(width-1)*rep;
+            if(zero || lower>max_bits) continue;
+            size_t skip=0;
+            while(p[1+skip]==0) ++skip;
+            const unsigned trailing=__builtin_ctz(static_cast<unsigned>(p[1+skip]));
+            shift+=(8*skip+trailing)*rep;
+            const size_t trimmed=n-1-skip;
+            if(trimmed==1 && (p[1+skip]>>trailing)==1) continue;
+            ws.factors.push_back({start+skip,trimmed,trailing,static_cast<unsigned>(rep)});
+            ws.weights.push_back(ws.weights.back()+trimmed*rep);
+        }
+        require(offset==bytes);
+        if(zero) {
+            check_output(0,1);if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0;*written=1;return;
+        }
+        require(lower<=max_bits);
+        const size_t min_output=1+(lower+7)/8;
+        check_output(0,min_output);if(min_output>cap) throw OutputBudgetExceeded{};
+        // Multiplicities are already explicit. No sorting or expansion.
+        wide_product_range<true>(ws.result,ws,data,0,ws.factors.size(),0);
+        require(mpz_sizeinbase(ws.result.get_mpz_t(),2)+shift<=max_bits);
+        if(shift) mpz_mul_2exp(ws.result.get_mpz_t(),ws.result.get_mpz_t(),shift);
+        if(negative) mpz_neg(ws.result.get_mpz_t(),ws.result.get_mpz_t());
+        publish_dot(ws.result,out,cap,written);
+    });
+}
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
  size_t k,uint64_t work,char** out) {

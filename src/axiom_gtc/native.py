@@ -602,6 +602,35 @@ class NativeEngine:
             count+=1
         return PackedIntegerProduct(bytes(data),count)
 
+    def prepare_product_powers(self,pairs,*,max_factors=MAX_ENTRIES):
+        """Prepare (exact integer, positive multiplicity) records without expansion.
+
+        max_factors bounds the sum of multiplicities; input bytes count the
+        actual compressed records, including both four-byte headers.
+        """
+        from .scalar import PackedPowerProduct
+        budget(max_factors,MAX_ENTRIES)
+        data=bytearray()
+        expanded=count=0
+        for value,exponent in pairs:
+            if type(value) is not int:
+                raise TypeError('power product requires exact integer bases')
+            if not budget(exponent,max_factors-expanded):
+                raise ValueError('power product multiplicity must be positive')
+            width=value.bit_length()
+            if width>2**24:
+                raise ValueError('scalar bit budget exceeded')
+            size=1+(width+7)//8
+            if len(data)+8+size>self._max_input_bytes:
+                raise NativeInputLimit('native power product input byte budget exceeded')
+            data.extend(size.to_bytes(4,'little'))
+            data.extend(exponent.to_bytes(4,'little'))
+            data.append(int(value<0))
+            data.extend(abs(value).to_bytes(size-1,'little'))
+            expanded+=exponent
+            count+=1
+        return PackedPowerProduct(bytes(data),count)
+
     def product_packed_workspace(self,*,max_bits=2**21,max_factors=MAX_ENTRIES):
         """Own reusable single-worker scratch for framed arbitrary-width products."""
         from .scalar import WideIntegerProductWorkspace

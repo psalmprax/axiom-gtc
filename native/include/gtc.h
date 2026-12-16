@@ -145,6 +145,15 @@ int gtc_product_wide_workspace_execute_grouped(void* handle,const uint8_t* data,
    workspace; single worker, no automatic fallback after rejection. */
 int gtc_product_wide_workspace_execute_adaptive(void* handle,const uint8_t* data,size_t bytes,size_t count,
     size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 explicit factor/exponent products on a wide workspace.
+   Each record is LE uint32 payload length, LE uint32 positive exponent,
+   then canonical signed-magnitude payload. count counts records, but the
+   sum of exponents must fit the workspace's max_count. All framed bytes
+   are charged; every base is validated even after zero. No expansion or
+   sorting. Same owned handle, single-worker, exact output, no partial
+   publication and restored transport limits. */
+int gtc_product_wide_workspace_execute_powers(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,
