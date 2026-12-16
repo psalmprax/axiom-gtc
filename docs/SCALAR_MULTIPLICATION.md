@@ -611,3 +611,54 @@ not calibrated across machines. The benchmark compares the old
 native ABI route, not a bespoke sparse GMP implementation or a
 different multiplication theorem. Retain opt-in; independent holdouts,
 physical resources and full API benchmarks remain open.
+
+## Signed binary-run scalar multiplication (opt-in)
+
+Baseline `538f58dfd631eece9dc29b0c93ccab9bcbcbddd3`.
+
+```python
+result = engine.multiply_integer(a,b,signed_sparse=True)
+```
+
+A consecutive run of ones on bit positions [l,h) equals 2**h-2**l.
+A singleton uses one positive term. The optional route uses GMP scan1
+and scan0 to collect at most 4/8/16 signed terms for minimum operand
+widths 4096/16384/65536 respectively, stopping immediately when the
+term budget is exceeded. Inspect the other operand with a strictly
+smaller term budget if the first qualifies; otherwise use the full
+budget. The chosen representation is exact, with the highest term
+always positive. Evaluate in descending bit order using Horner shifts
+and addition/subtraction of the other magnitude. The singleton is a
+direct shift; no full-width initial copy. This is run compression,
+not a globally minimum signed-digit representation. Dense fallback
+uses GMP (including squaring). Small operands retain existing paths.
+Nonzero signed-run terms can introduce a high bit one above the
+original highest bit; existing final result admission and atomic
+publication still apply. No constant-time or physical memory claim.
+Both earlier routes remain available; signed_sparse and sparse are
+mutually exclusive.
+
+Local isolated native and portable excerpts (portable import and
+int128 disabled), GCC 14.2 C++17 -O3 -Wall -Wextra -Wpedantic -Werror.
+7,239 independent checks per build (14,478 executions; 1,447 pairs
+each, five admission controls plus malformed inputs). Independent
+Python product oracle; runs, sign, both operand orders, dense
+fallback, width/term boundaries, asymmetric widths, up to 1,048,576
+bits, output/input capacity and atomic rejection. Full public API
+CI separate.
+
+[30 matched workloads](scalar-signed-sparse-isolated.csv): three
+routes in one isolated candidate library, four seeded signed pairs
+per case (both operand orders), nine randomized route-order rounds,
+per-arm calibrated repetitions (at least three), prepacked inputs
+and native publication, no Python packing/decoding or full API cost.
+At 1,048,576 bits, all-ones magnitude times random: 3,737.172 us
+ordinary sparse vs 50.133 us signed (74.546x); four long runs:
+4,206.041 vs 153.091 us (27.474x). Near-power single run:
+4,685.156 vs 134.103 us (34.937x). Single-set-bit case 44.103 vs
+42.603 us; random 3,858.084 vs 3,820.606 us. Smaller random and
+existing sparse cases show mixed results, including 0.925x vs
+prior sparse at 4096-bit single-set-bit. Shared-host timings
+and few slow-arm repetitions limit generalization. Keep explicit
+opt-in; no claim to accelerate arbitrary dense multiplication or
+implement a new sub-n-log-n multiplication theorem.

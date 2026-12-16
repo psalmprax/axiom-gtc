@@ -128,6 +128,11 @@ class NativeEngine:
             self._mul_integer_sparse.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
                 C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
             self._mul_integer_sparse.restype = C.c_int
+        self._mul_integer_signed_sparse = getattr(lib, 'gtc_mul_integer_signed_sparse_limited', None)
+        if self._mul_integer_signed_sparse is not None:
+            self._mul_integer_signed_sparse.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._mul_integer_signed_sparse.restype = C.c_int
         self._dot_binary = getattr(lib, 'gtc_dot_binary', None)
         if self._dot_binary is not None:
             self._dot_binary.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t,
@@ -397,15 +402,19 @@ class NativeEngine:
             raise NativeOutputLimit('native scalar output byte budget exceeded')
         return ab,bb,an,bn
 
-    def multiply_integer(self, a, b, *, max_bits=2**21, sparse=False):
+    def multiply_integer(self, a, b, *, max_bits=2**21, sparse=False, signed_sparse=False):
         """Exact native scalar product, with explicit input/result bit ceiling.
 
-        Opt in to a bounded sparse-bit probe for large operands. The
-        ordinary GMP route remains the default; no retry on rejection.
-        Does not change existing tensor/dot coefficient bounds.
+        Opt in to sparse set-bit or signed-run detection for large operands.
+        The modes are mutually exclusive. Ordinary GMP remains the default;
+        no retry on rejection. Tensor/dot coefficient bounds are unchanged.
         """
-        if type(sparse) is not bool:
-            raise TypeError('sparse must be a bool')
+        if type(sparse) is not bool or type(signed_sparse) is not bool:
+            raise TypeError('sparse and signed_sparse must be bools')
+        if sparse and signed_sparse:
+            raise ValueError('choose one sparse scalar route')
+        if signed_sparse and self._mul_integer_signed_sparse is None:
+            raise NotImplementedError('native library lacks signed sparse scalar route')
         if sparse and self._mul_integer_sparse is None:
             raise NotImplementedError('native library lacks sparse scalar route')
         if self._mul_integer is None:
@@ -416,7 +425,8 @@ class NativeEngine:
         cap=min(self._max_output_bytes,1+(min(max_bits,ab+bb)+7)//8) if ab and bb else 1
         out,written=C.create_string_buffer(cap),C.c_size_t()
         pa=pack(a,an)
-        limited=self._mul_integer_sparse if sparse else self._mul_integer_limited
+        limited=(self._mul_integer_signed_sparse if signed_sparse else
+                 self._mul_integer_sparse if sparse else self._mul_integer_limited)
         if limited is not None:
             pb=pa if a is b else pack(b,bn)
             self._check(limited(pa,an,pb,bn,max_bits,

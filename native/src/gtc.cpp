@@ -381,7 +381,7 @@ extern "C" int gtc_dot_compact(const uint8_t* a,size_t an,size_t aw,size_t anz,
 // Independent, opt-in scalar API. Sign byte + minimal LE magnitude (zero
 // is a single zero byte). Caller-provided bit and transport budgets apply.
 // GMP selects its multiplication algorithm; no new asymptotic claim.
-template<bool Sparse>
+template<bool Sparse,bool Signed=false>
 static int scalar_mul_impl(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
                                 size_t max_bits,uint8_t* out,size_t cap,size_t* written) {
     if(!written) return 1;
@@ -490,6 +490,51 @@ static int scalar_mul_impl(const uint8_t* a,size_t an,const uint8_t* b,size_t bn
                     }
                     return n;
                 };
+                if constexpr(Signed) {
+                    struct Term {mp_bitcnt_t bit;bool subtract;};
+                    std::array<Term,16> terms{},other{};
+                    auto runs=[&](const mpz_class& v,auto& t,size_t bound) {
+                        size_t n=0;
+                        mp_bitcnt_t i=mpz_scan1(v.get_mpz_t(),0);
+                        while(i!=std::numeric_limits<mp_bitcnt_t>::max()) {
+                            const mp_bitcnt_t end=mpz_scan0(v.get_mpz_t(),i);
+                            if(end-i==1) {
+                                if(n==bound)return size_t(0);
+                                t[n++]={i,false};
+                            } else {
+                                if(bound-n<2)return size_t(0);
+                                t[n++]={i,true};t[n++]={end,false};
+                            }
+                            i=mpz_scan1(v.get_mpz_t(),end);
+                        }
+                        return n;
+                    };
+                    size_t n=runs(x,terms,limit);
+                    const mpz_class* dense=&y;
+                    if(n!=1) {
+                        const size_t m=runs(y,other,n?n-1:limit);
+                        if(m){n=m;terms=other;dense=&x;}
+                    }
+                    if(n) {
+                        // Descending signed-digit Horner evaluation. Highest term
+                        // is always positive. Runs may introduce one extra high bit.
+                        if(n==1) mpz_mul_2exp(result.get_mpz_t(),dense->get_mpz_t(),terms[0].bit);
+                        else {
+                            for(size_t j=n-1;j>0;--j) {
+                                mpz_mul_2exp(result.get_mpz_t(),j==n-1?dense->get_mpz_t():result.get_mpz_t(),terms[j].bit-terms[j-1].bit);
+                                if(terms[j-1].subtract)mpz_sub(result.get_mpz_t(),result.get_mpz_t(),dense->get_mpz_t());
+                                else mpz_add(result.get_mpz_t(),result.get_mpz_t(),dense->get_mpz_t());
+                            }
+                            if(terms[0].bit)mpz_mul_2exp(result.get_mpz_t(),result.get_mpz_t(),terms[0].bit);
+                        }
+                    } else if(an==bn && std::memcmp(a+1,b+1,an-1)==0)
+                        mpz_mul(result.get_mpz_t(),x.get_mpz_t(),x.get_mpz_t());
+                    else mpz_mul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+                    require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+                    if(a[0]!=b[0]) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+                    publish_dot(result,out,cap,written);
+                    return;
+                }
                 const mpz_class* dense=&y;
                 size_t n=scan(x);
                 if(!n){n=scan(y);dense=&x;}
@@ -603,6 +648,14 @@ extern "C" int gtc_mul_integer_sparse_limited(const uint8_t* a,size_t an,const u
     if(!scalar_limits_valid(max_input,max_output)) return 1;
     ScalarTransportScope scope(max_input,max_output);
     return scalar_mul_impl<true>(a,an,b,bn,max_bits,out,cap,written);
+}
+extern "C" int gtc_mul_integer_signed_sparse_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return scalar_mul_impl<true,true>(a,an,b,bn,max_bits,out,cap,written);
 }
 extern "C" int gtc_integer_prepare_limited(const uint8_t* data,size_t n,size_t max_bits,
     size_t max_input,void** out) {
