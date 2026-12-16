@@ -46,6 +46,14 @@ int gtc_projected_terms_i64(const uint8_t *terms, size_t term_bytes, int compact
 int gtc_dot_binary(const uint8_t* a, size_t an, size_t aw,
                    const uint8_t* b, size_t bn, size_t bw, size_t count,
                    uint64_t work, uint8_t* scratch, size_t capacity, size_t* written);
+/* Optional compact ABI 10 extension. The width-byte unsigned maximum is
+   followed by nz canonical nonzero records: increasing LE u32 index (omitted
+   when nz==count), LE u16 (negative flag in top bit, byte length in low
+   bits), and minimal LE magnitude. Absent indices are zero. Same proved
+   bound, result/scratch, and pointer contract as gtc_dot_binary. */
+int gtc_dot_compact(const uint8_t* a, size_t an, size_t aw, size_t anz,
+                    const uint8_t* b, size_t bn, size_t bw, size_t bnz, size_t count,
+                    uint64_t work, uint8_t* scratch, size_t capacity, size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

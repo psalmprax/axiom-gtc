@@ -10,7 +10,7 @@ from math import isfinite
 from pathlib import Path
 from fractions import Fraction
 from .bounds import bounded_items, budget, exact, MAX_BITS, MAX_ENTRIES
-from .binary_dot import BinaryDotOperand
+from .binary_dot import BinaryDotOperand, CompactDotOperand
 from .core import ChainPlan, _integer, _shape
 from .tensor import Tensor
 from .padic import OPERATIONS, _arguments
@@ -96,6 +96,12 @@ class NativeEngine:
                                          C.c_size_t, C.c_uint64, C.c_void_p, C.c_size_t,
                                          C.POINTER(C.c_size_t)]
             self._dot_binary.restype = C.c_int
+        self._dot_compact = getattr(lib, 'gtc_dot_compact', None)
+        if self._dot_compact is not None:
+            operand = [C.c_char_p, C.c_size_t, C.c_size_t, C.c_size_t]
+            self._dot_compact.argtypes = operand*2 + [C.c_size_t, C.c_uint64, C.c_void_p,
+                                                    C.c_size_t, C.POINTER(C.c_size_t)]
+            self._dot_compact.restype = C.c_int
         dims = C.POINTER(C.c_size_t)
         values = C.POINTER(C.c_char_p)
         lib.gtc_contract.argtypes = [dims, C.c_size_t, values, C.c_size_t,
@@ -319,10 +325,17 @@ class NativeEngine:
         dispatch or fallback. Work, packed input, and binary output ceilings
         apply; the certified coefficient bound is the same as the direct dot.
         """
-        if self._dot_binary is None:
-            raise NotImplementedError('native library does not support binary dot')
-        if type(a) is not BinaryDotOperand or type(b) is not BinaryDotOperand:
-            raise TypeError('binary dot requires prepared binary operands')
+        return self._run_packed_dot(self._dot_binary, BinaryDotOperand, a, b, max_multiplications)
+
+    def dot_compact(self, a, b, *, max_multiplications=1_000_000):
+        """Exact opt-in dot for two variable-width or sparse prepared operands."""
+        return self._run_packed_dot(self._dot_compact, CompactDotOperand, a, b, max_multiplications)
+
+    def _run_packed_dot(self, fn, operand_type, a, b, max_multiplications):
+        if fn is None:
+            raise NotImplementedError('native library does not support requested packed dot')
+        if type(a) is not operand_type or type(b) is not operand_type:
+            raise TypeError('packed dot requires matching prepared operands')
         work = budget(max_multiplications)
         if a.count != b.count or a.count > work:
             raise ValueError('binary dot count or work budget exceeded')
@@ -330,9 +343,10 @@ class NativeEngine:
             raise NativeInputLimit('native binary dot input byte budget exceeded')
         cap = min(self._max_output_bytes, 1+(MAX_BITS+7)//8)
         out, written = C.create_string_buffer(cap), C.c_size_t()
-        self._call(self._dot_binary, a._payload, a.packed_payload_bytes, a.width,
-                   b._payload, b.packed_payload_bytes, b.width, a.count, work,
-                   out, cap, C.byref(written))
+        def args(v):
+            fields = (v._payload, v.packed_payload_bytes, v.width)
+            return (*fields, v.nonzeros) if operand_type is CompactDotOperand else fields
+        self._call(fn, *args(a), *args(b), a.count, work, out, cap, C.byref(written))
         raw = C.string_at(out, written.value)
         mag = int.from_bytes(raw[1:], 'little')
         return -mag if raw[0] else mag

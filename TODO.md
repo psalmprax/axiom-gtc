@@ -188,7 +188,8 @@ The broader entries below and above remain open unless their full gate is met.
 - [ ] R05 tighten nonplanar enclosures beyond the current plane/tree/box intersection; integrate the price with typed contraction planning and measure paired conventional-price/Euclidean-price ablations.
 - [x] P06/N09 reusable binary exact-integer dot pilot: compare GMP fused integer arithmetic, old rational tensor path and FLINT with packing and reuse measured separately.
 - [x] P06/N09 separate mixed-width/repeated-right experiment documents the fixed-width cost and baseline losses.
-- [ ] P06/N09 test compact variable-width or sparse input layouts on actual caller workloads before any auto-dispatch change. Validate real memory and energy, not just payload bytes.
+- [x] P06/N09 compact variable-width and sparse-support packing with exact matched one-sided/both-side benchmarks, including indexed Python, FLINT and separate memory probes.
+- [ ] P06/N09 validate a caller-specific route decision on actual data; address mixed-width one-shot packing overhead, compare all routes and measure energy before changing defaults.
 - [ ] P06/P08 evaluate rational certificate overhead and a measurable arithmetic selector, without treating CRT work counts as wall time.
 - [ ] R04/R06 map the precise theorem hypotheses to independently checked finite tensor/place/height examples; preserve the distinction between local certificates and asymptotic or adelic conclusions.
 

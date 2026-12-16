@@ -193,18 +193,8 @@ extern "C" int gtc_projected_terms_i64(const uint8_t* p,size_t bytes,int compact
     return compact?projected_terms<true>(p,bytes,a,an,b,bn,out,n)
                   :projected_terms<false>(p,bytes,a,an,b,bn,out,n);
 }
-extern "C" int gtc_dot_binary(const uint8_t* a,size_t an,size_t aw,
-                             const uint8_t* b,size_t bn,size_t bw,size_t n,
-                             uint64_t work,uint8_t* out,size_t cap,size_t* written) {
-    if(!written) return 1;
-    *written=0;
-    return guard([&]{
-        require(a && b && out && n && n<=entries && n<=work && work<=work_limit &&
-                aw && aw<=(bits+7)/8 && bw && bw<=(bits+7)/8);
-        require(an==aw+n*(aw+1) && bn==bw+n*(bw+1));
-        if(an+bn>input_remaining) throw InputBudgetExceeded{};
-        mpz_class max_a,max_b,x,y,result,limit;
-        auto import=[](mpz_class& v,const uint8_t* p,size_t width){
+namespace {
+void import_dot_magnitude(mpz_class& v,const uint8_t* p,size_t width) {
 #if !defined(GTC_PORTABLE_DOT_IMPORT) && defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && \
     __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ && GMP_NAIL_BITS == 0 && __GNU_MP_VERSION >= 6
             // GMP limbs and the payload have the same least-significant-first
@@ -220,12 +210,92 @@ extern "C" int gtc_dot_binary(const uint8_t* a,size_t an,size_t aw,
             const size_t word=width%sizeof(mp_limb_t)==0 ? sizeof(mp_limb_t) : 1;
             mpz_import(v.get_mpz_t(),width/word,-1,word,-1,0,p);
 #endif
-        };
-        import(max_a,a,aw);
-        import(max_b,b,bw);
-        mpz_mul(limit.get_mpz_t(),max_a.get_mpz_t(),max_b.get_mpz_t());
-        mpz_mul_ui(limit.get_mpz_t(),limit.get_mpz_t(),static_cast<unsigned long>(n));
-        require(mpz_sizeinbase(limit.get_mpz_t(),2)<=bits);
+}
+void prove_dot_bound(const mpz_class& a,const mpz_class& b,size_t n) {
+    mpz_class sum;
+    mpz_mul(sum.get_mpz_t(),a.get_mpz_t(),b.get_mpz_t());
+    mpz_mul_ui(sum.get_mpz_t(),sum.get_mpz_t(),static_cast<unsigned long>(n));
+    require(mpz_sizeinbase(sum.get_mpz_t(),2)<=bits);
+}
+void publish_dot(const mpz_class& result,uint8_t* out,size_t cap,size_t* written) {
+    const size_t size=1+(result==0?0:(mpz_sizeinbase(result.get_mpz_t(),2)+7)/8);
+    check_output(0,size);
+    if(size>cap) throw OutputBudgetExceeded{};
+    out[0]=result<0 ? 1 : 0;
+    if(size>1) mpz_export(out+1,nullptr,-1,1,0,0,result.get_mpz_t());
+    *written=size;
+}
+void dot_term(mpz_class& result,const mpz_class& x,const mpz_class& y,bool negative) {
+    if(negative)
+        mpz_submul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+    else
+        mpz_addmul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+}
+
+struct CompactDotCursor {
+    const uint8_t* data;
+    size_t size,width,n,nz,offset,seen=0,index=0,len=0;
+    const uint8_t* value=nullptr;
+    bool negative=false, maximum_seen=false;
+
+    CompactDotCursor(const uint8_t* p,size_t bytes,size_t w,size_t count,size_t nz_count)
+        :data(p),size(bytes),width(w),n(count),nz(nz_count),offset(w) {
+        require(data && width && width<=(bits+7)/8 && size>=width && nz<=n);
+        if(nz==0) {
+            require(width==1 && data[0]==0);
+            maximum_seen=true;
+        } else {
+            require(data[width-1]!=0);
+        }
+    }
+
+    void advance() {
+        if(seen==nz) {
+            require(offset==size && maximum_seen);
+            index=n;
+            return;
+        }
+        const bool dense=nz==n;
+        const size_t header=dense?2:6;
+        require(size-offset>=header);
+        const uint8_t* p=data+offset;
+        const size_t next=dense?seen:projected_index(p,false);
+        require(next<n && (seen==0 || next>index));
+        const uint32_t tag=projected_index(p+header-2,true);
+        len=tag&32767;
+        negative=(tag&32768)!=0;
+        offset+=header;
+        require(len && len<=width && len<=size-offset);
+        value=data+offset;
+        require(value[len-1]!=0);
+        if(len==width) {
+            size_t k=len;
+            // Both are unsigned little-endian magnitudes of equal byte width.
+            while(k && value[k-1]==data[k-1]) --k;
+            if(k) require(value[k-1]<data[k-1]);
+            else maximum_seen=true;
+        }
+        offset+=len;
+        index=next;
+        ++seen;
+    }
+};
+}
+extern "C" int gtc_dot_binary(const uint8_t* a,size_t an,size_t aw,
+                             const uint8_t* b,size_t bn,size_t bw,size_t n,
+                             uint64_t work,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    return guard([&]{
+        require(a && b && out && n && n<=entries && n<=work && work<=work_limit &&
+                aw && aw<=(bits+7)/8 && bw && bw<=(bits+7)/8);
+        require(an==aw+n*(aw+1) && bn==bw+n*(bw+1));
+        if(an+bn>input_remaining) throw InputBudgetExceeded{};
+        mpz_class max_a,max_b,x,y,result;
+
+        import_dot_magnitude(max_a,a,aw);
+        import_dot_magnitude(max_b,b,bw);
+        prove_dot_bound(max_a,max_b,n);
         const uint8_t* ap=a+aw;
         const uint8_t* bp=b+bw;
         const uint8_t* sign_a=ap+n*aw;
@@ -233,25 +303,46 @@ extern "C" int gtc_dot_binary(const uint8_t* a,size_t an,size_t aw,
         bool maximum_a_seen=false, maximum_b_seen=false;
         for(size_t i=0;i<n;++i,ap+=aw,bp+=bw) {
             require(sign_a[i]<=1 && sign_b[i]<=1);
-            import(x,ap,aw);
-            import(y,bp,bw);
+            import_dot_magnitude(x,ap,aw);
+            import_dot_magnitude(y,bp,bw);
             const int ca=mpz_cmp(x.get_mpz_t(),max_a.get_mpz_t());
             const int cb=mpz_cmp(y.get_mpz_t(),max_b.get_mpz_t());
             require(ca<=0 && cb<=0 && (x!=0 || sign_a[i]==0) && (y!=0 || sign_b[i]==0));
             maximum_a_seen |= ca==0;
             maximum_b_seen |= cb==0;
-            if(sign_a[i]==sign_b[i])
-                mpz_addmul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
-            else
-                mpz_submul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+            dot_term(result,x,y,sign_a[i]!=sign_b[i]);
         }
         require(maximum_a_seen && maximum_b_seen);
-        const size_t size=1+(result==0?0:(mpz_sizeinbase(result.get_mpz_t(),2)+7)/8);
-        check_output(0,size);
-        if(size>cap) throw OutputBudgetExceeded{};
-        out[0]=result<0 ? 1 : 0;
-        if(size>1) mpz_export(out+1,nullptr,-1,1,0,0,result.get_mpz_t());
-        *written=size;
+        publish_dot(result,out,cap,written);
+    });
+}
+extern "C" int gtc_dot_compact(const uint8_t* a,size_t an,size_t aw,size_t anz,
+                              const uint8_t* b,size_t bn,size_t bw,size_t bnz,size_t n,
+                              uint64_t work,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    return guard([&]{
+        require(out && n && n<=entries && n<=work && work<=work_limit);
+        if(an>input_remaining || bn>input_remaining-an) throw InputBudgetExceeded{};
+        CompactDotCursor l(a,an,aw,n,anz),r(b,bn,bw,n,bnz);
+        mpz_class x,y,result;
+        import_dot_magnitude(x,a,aw);
+        import_dot_magnitude(y,b,bw);
+        prove_dot_bound(x,y,n);
+        l.advance();
+        r.advance();
+        while(l.index<n || r.index<n) {
+            if(l.index<r.index) l.advance();
+            else if(r.index<l.index) r.advance();
+            else {
+                import_dot_magnitude(x,l.value,l.len);
+                import_dot_magnitude(y,r.value,r.len);
+                dot_term(result,x,y,l.negative!=r.negative);
+                l.advance();
+                r.advance();
+            }
+        }
+        publish_dot(result,out,cap,written);
     });
 }
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
