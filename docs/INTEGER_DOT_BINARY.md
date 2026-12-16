@@ -85,3 +85,32 @@ PYTHONPATH=src python benchmarks/integer_dot_binary.py \
 PYTHONPATH=src python benchmarks/integer_dot_binary.py \
   --memory trace 2048 1024 binary_one_shot
 ```
+
+## One reused vector and width dispersion
+
+A separate synthetic study uses 12 changing left vectors and one retained
+right vector at length 2,048. Timings are for the 12-call batch: both
+methods repack each new left vector, with **right setup excluded on both**.
+Three processes, seven rotating trials; an independent signed integer fold
+checked every result. The balanced family retained a speed and packed-byte
+advantage. For 1% large outliers, the fixed-width binary buffer can be much
+larger than the previously tested decimal token stream. Storage below refers
+to the **right input payload only**, not pointers or resident FLINT memory.
+
+| Inputs | Binary ms | FLINT ms | Binary right kB | Decimal right kB |
+| --- | ---: | ---: | ---: | ---: |
+| Balanced 1,024 bits | 13.59 | 17.36 | 264.32 | 635.68 |
+| Left 31 bits; right 1,900 bits | 5.11 | 3.86 | 489.71 | 1174.54 |
+| Mixed widths; 1% at 1,900 bits | 7.10 | 3.43 | 489.71 | 25.61 |
+| Mostly zeros; 1% at 1,900 bits | 6.27 | 3.21 | 489.71 | 15.52 |
+
+Independent right setup medians ranged from 0.41–0.73 ms for binary and
+0.22–1.29 ms for FLINT; adding right setup does not change any winner.
+This is useful evidence against a blanket switch. A width-aware packed
+route (or a truly sparse dot in the mostly-zero case) should be compared
+against FLINT and Python before changing defaults.
+[Raw reuse study](integer-dot-binary-reuse.jsonl).
+
+```bash
+PYTHONPATH=src python benchmarks/integer_dot_binary_reuse.py
+```
