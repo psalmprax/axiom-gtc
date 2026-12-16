@@ -258,3 +258,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Opt-in bounded fused native scalar product tree, word-sized leaf arithmetic, count-balanced recursion and aggregate exact input/final output validation; independent isolated balanced/sequential/portable checks and local paired performance pilot. Full API/weighted-width/FLINT/physical-resource holdouts remain open.
 
 - [x] Adaptive byte-weighted scalar product trees with identity pruning and checked word grouping; opt-in 1..4-worker execution with bounded fork size and join before publication; local native/portable exactness, mixed-width and parallel pilots. Keep one worker default; full wrapper, physical resources and independent calibrated worker-selection remain open.
+
+- [x] Opt-in fixed-width signed int64 transport, immutable reusable bytes, checked unsigned word grouping and balanced GMP product; local native/portable correctness and paired ABI pilot. General variable-width compact transport, native reusable scratch, persistent worker pool and full API/FLINT/physical resource holdouts remain open.

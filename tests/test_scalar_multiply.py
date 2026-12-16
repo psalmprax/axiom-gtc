@@ -272,3 +272,62 @@ class ScalarMultiplyTests(unittest.TestCase):
             self.assertEqual(fn(raw,sizes,2,8,ib,ob,workers,out,8,C.byref(written)),status)
             self.assertEqual(written.value,0)
             self.assertEqual(out.raw,b'\x11'*8)
+
+    def test_packed_i64_product_and_reuse(self):
+        from array import array
+        from math import prod
+        import struct
+        rng=Random(921487)
+        cases=[[],[0],[-1],[1],[-(1<<63),(1<<63)-1],[0,-(1<<63)],
+               [1]*100000,[-1]*99,[3]*8192,[2,3,-7,11]]
+        for n in (15,16,17,127,128,1024):
+            cases.append([rng.randrange(-(1<<63),1<<63) for _ in range(n)])
+        for values in cases:
+            expected=prod(values)
+            bits=max([1,expected.bit_length(),*(x.bit_length() for x in values)])
+            raw=self.engine.prepare_product_i64(values)
+            self.assertEqual(raw,b''.join(struct.pack('<q',v) for v in values))
+            self.assertEqual(self.engine.product_i64(raw,max_bits=bits),expected)
+            self.assertEqual(self.engine.product_i64(array('q',values),max_bits=bits),expected)
+            self.assertEqual(self.engine.product_i64(iter(values),max_bits=bits),expected)
+            if bits>1:
+                with self.assertRaises(ValueError):
+                    self.engine.product_i64(raw,max_bits=bits-1)
+        for values in ([True],[1.0],[0,'2'],array('I',[1])):
+            with self.assertRaises(TypeError):
+                self.engine.product_i64(values)
+        for values in ([1<<63],[-(1<<63)-1],b'123'):
+            with self.assertRaises(ValueError):
+                self.engine.product_i64(values)
+        with self.assertRaises(ValueError):
+            self.engine.product_i64([1,2],max_factors=1)
+        with self.assertRaises(NativeInputLimit):
+            NativeEngine(self.lib,max_input_bytes=15).product_i64([2,3])
+        with self.assertRaises(NativeInputLimit):
+            NativeEngine(self.lib,max_input_bytes=15).product_i64(struct.pack('<qq',2,3))
+        with self.assertRaises(NativeOutputLimit):
+            NativeEngine(self.lib,max_output_bytes=1).product_i64([2,3])
+        self.assertEqual(NativeEngine(self.lib,max_output_bytes=1).product_i64([2,0]),0)
+        with self.assertRaises(ValueError):
+            self.engine.product_i64([0,-(1<<63)],max_bits=63)
+
+    def test_packed_i64_native_atomic_limits(self):
+        import struct
+        fn=self.engine._product_i64
+        raw=struct.pack('<qq',3,3)
+        exchange=[self.engine._lib.gtc_exchange_input_limit,self.engine._lib.gtc_exchange_output_limit]
+        old=[f(17) for f in exchange]
+        try:
+            for n,length,bits,ib,ob,status in ((1,16,8,16,8,1),(2,15,8,16,8,1),
+                  (2,16,3,16,8,1),(2,16,4,15,8,5),(2,16,4,16,1,4)):
+                out=C.create_string_buffer(b'\x11'*8,8)
+                written=C.c_size_t(999)
+                self.assertEqual(fn(raw,length,n,bits,ib,ob,out,8,C.byref(written)),status)
+                self.assertEqual(written.value,0)
+                self.assertEqual(out.raw,b'\x11'*8)
+                self.assertEqual([f(17) for f in exchange],[17,17])
+            self.assertEqual(self.engine.product_i64(raw),9)
+            self.assertEqual([f(17) for f in exchange],[17,17])
+        finally:
+            for f,previous in zip(exchange,old):
+                f(previous)

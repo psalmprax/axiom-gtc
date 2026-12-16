@@ -4,6 +4,7 @@ Load only a trusted locally built library. Python owns argument lifetimes;
 C++ owns and frees the returned buffer. The reference Tensor is a value object.
 """
 import ast
+import sys
 from array import array
 import ctypes as C
 from math import isfinite
@@ -112,6 +113,11 @@ class NativeEngine:
                 C.c_size_t, C.c_size_t, C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t,
                 C.POINTER(C.c_size_t)]
             self._product_integers_parallel.restype = C.c_int
+        self._product_i64 = getattr(lib, 'gtc_product_i64_le_limited', None)
+        if self._product_i64 is not None:
+            self._product_i64.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._product_i64.restype = C.c_int
         self._dot_binary = getattr(lib, 'gtc_dot_binary', None)
         if self._dot_binary is not None:
             self._dot_binary.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t,
@@ -497,6 +503,67 @@ class NativeEngine:
         raw=C.string_at(out,written.value)
         mag=int.from_bytes(raw[1:],'little')
         return -mag if raw[0] else mag
+
+    def prepare_product_i64(self,values,*,max_factors=MAX_ENTRIES):
+        """Create reusable immutable LE int64 bytes from an array or exact ints.
+
+        The signed fixed-width format charges eight bytes per factor.
+        No native handles or mutable buffers are retained.
+        """
+        budget(max_factors,MAX_ENTRIES)
+        if type(values) is array:
+            if values.typecode!='q' or values.itemsize!=8:
+                raise TypeError('require signed 64-bit array (typecode q)')
+            if len(values)>max_factors:
+                raise ValueError('product factor budget exceeded')
+            if len(values)>self._max_input_bytes//8:
+                raise NativeInputLimit('native packed product input byte budget exceeded')
+            words=values if sys.byteorder=='little' else values[:]
+        else:
+            words=array('q')
+            if words.itemsize!=8:
+                raise RuntimeError('signed 64-bit array unavailable')
+            for i,value in enumerate(values):
+                if i>=max_factors:
+                    raise ValueError('product factor budget exceeded')
+                if i>=self._max_input_bytes//8:
+                    raise NativeInputLimit('native packed product input byte budget exceeded')
+                if type(value) is not int:
+                    raise TypeError('packed product requires exact integers')
+                if not -(1<<63)<=value<(1<<63):
+                    raise ValueError('packed product factor outside signed 64-bit range')
+                words.append(value)
+        if sys.byteorder!='little':
+            words.byteswap()
+        return words.tobytes()
+
+    def product_i64(self,values,*,max_bits=2**21,max_factors=MAX_ENTRIES):
+        """Exact product of int64 factors; bytes are reusable packed LE input.
+
+        Accepts immutable packed bytes, array('q'), or an iterable of exact
+        signed int64 integers. Input budget counts actual fixed-width bytes.
+        This explicit, single-worker route does not change general products.
+        """
+        if self._product_i64 is None:
+            raise NotImplementedError('native library does not support packed int64 products')
+        if not budget(max_bits,2**24):
+            raise ValueError('scalar bit budget must be positive')
+        budget(max_factors,MAX_ENTRIES)
+        raw=values if type(values) is bytes else self.prepare_product_i64(values,max_factors=max_factors)
+        if len(raw)%8 or len(raw)//8>max_factors:
+            raise ValueError('packed product length or factor budget exceeded')
+        if len(raw)>self._max_input_bytes:
+            raise NativeInputLimit('native packed product input byte budget exceeded')
+        n=len(raw)//8
+        cap=min(self._max_output_bytes,1+(min(max_bits,max(1,64*n))+7)//8)
+        out,written=C.create_string_buffer(cap),C.c_size_t()
+        self._check(self._product_i64(raw,len(raw),n,max_bits,self._max_input_bytes,
+            self._max_output_bytes,out,cap,C.byref(written)))
+        if not 1<=written.value<=cap:
+            raise RuntimeError('invalid native packed product output size')
+        result=C.string_at(out,written.value)
+        mag=int.from_bytes(result[1:],'little')
+        return -mag if result[0] else mag
 
     def dot_binary(self, a, b, *, max_multiplications=1_000_000):
         """Exact opt-in dot for two reusable prepared binary integer operands.

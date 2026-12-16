@@ -260,3 +260,47 @@ are local excerpt tests, not full CI. The weighted A/B was measured
 before adding parallel dispatch; the parallel pilot uses the subsequent
 implementation. Full API, independent workload and RSS/energy
 evaluation remain open. No new asymptotic multiplication algorithm.
+
+## Packed signed-64-bit product route
+
+```python
+from array import array
+# The typed-array route creates one immutable, little-endian byte string.
+packed = engine.prepare_product_i64(array('q', values))
+result = engine.product_i64(packed)
+```
+
+The optional ABI consumes exactly eight bytes per signed factor, without
+per-factor pointers or lengths. It handles the full signed int64 range
+including INT64_MIN without signed overflow. All factor widths are
+validated before returning zero; signs are accumulated separately.
+Unsigned magnitudes are combined into checked uint64 words until the
+next multiplication would overflow; a balanced GMP tree combines those
+words, with leaves of up to 16. The output is still arbitrary precision,
+with the existing configurable scalar bit and output ceilings. Input
+budgets charge eight actual bytes per factor, which can be more than
+the variable-width format for small values. The one-worker packed route
+is explicitly selected; general variable-width and parallel paths are
+unchanged. Immutable bytes may be reused without repacking; native
+grouping/scratch is reconstructed per call, not a persistent workspace.
+
+Local isolated native/portable builds: 4,490 Python-oracle and
+rejection checks across 500 seeded input sets, including int64 extrema,
+zero, exact result/factor bounds, truncated or inconsistent lengths,
+input/output budgets and atomic publication. Both excerpts compiled
+with GCC 14.2 -O3 -Wall -Wextra -Wpedantic -Werror.
+
+[Raw paired pilot](scalar-product-i64-isolated.csv): 12 workloads,
+seven randomized route-order rounds, same shared host as prior pilot.
+Baseline packing-inclusive creates one signed magnitude byte string
+per factor and ctypes pointer/length arrays; packed preparation uses
+array('q', values).tobytes() (already valid exact int64 benchmark
+inputs), not the strict generic-iterable public method. Both include
+native calls and Python result decoding; neither includes full public
+wrapper validation. At 8192 three-bit factors, 4.60 ms vs 0.169 ms
+(27.24x), and prepacked 177.07 vs 53.93 us (3.28x). All 12
+packing-inclusive medians improved; prepacked 1024 32-bit factors
+regressed (0.875x), and 1024 63-bit was near parity. Do not treat
+these as universal speedups or a new multiplication theorem.
+Full wrapper/CI and dedicated independent host calibration remain
+required.

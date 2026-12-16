@@ -94,6 +94,15 @@ int gtc_product_integers_limited(const uint8_t* const* data,const size_t* sizes,
 int gtc_product_integers_parallel_limited(const uint8_t* const* data,const size_t* sizes,
     size_t count,size_t max_bits,size_t max_input,size_t max_output,size_t workers,
     uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 packed signed-int64 product. Exactly count*8 bytes
+   of little-endian two's-complement words; count <= 100000. Each factor
+   and final result must fit max_bits. Input budget charges actual 8*count
+   bytes; final result uses canonical sign/magnitude encoding. All words
+   validated even after zero. Empty product is one. Input may be unaligned;
+   output and written must not alias input or each other. Single worker;
+   no partial output, written=0 on failure; scoped TLS restored. */
+int gtc_product_i64_le_limited(const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

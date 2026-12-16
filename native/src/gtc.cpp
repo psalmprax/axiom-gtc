@@ -743,6 +743,80 @@ extern "C" int gtc_product_integers_parallel_limited(const uint8_t* const* data,
     uint8_t* out,size_t cap,size_t* written) {
     return product_integers_impl(data,sizes,count,max_bits,max_input,max_output,workers,out,cap,written);
 }
+namespace {
+// Fixed LE two's-complement input. memcpy is alignment-safe.
+uint64_t load_product_word(const uint8_t* p) {
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    uint64_t word; std::memcpy(&word,p,8); return word;
+#else
+    uint64_t word=0; for(size_t j=8;j;j--) word=(word<<8)|p[j-1]; return word;
+#endif
+}
+void product_word_range(mpz_class& result,const uint64_t* words,size_t first,size_t last) {
+    if(last-first>16) {
+        const size_t mid=first+(last-first)/2;
+        mpz_class right;
+        product_word_range(result,words,first,mid);
+        product_word_range(right,words,mid,last);
+        mpz_mul(result.get_mpz_t(),result.get_mpz_t(),right.get_mpz_t());
+        return;
+    }
+    result=1;
+    for(size_t i=first;i<last;++i) {
+        if(words[i]<=std::numeric_limits<unsigned long>::max())
+            mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),static_cast<unsigned long>(words[i]));
+        else {
+            mpz_class operand;
+            mpz_import(operand.get_mpz_t(),1,1,sizeof(uint64_t),0,0,words+i);
+            mpz_mul(result.get_mpz_t(),result.get_mpz_t(),operand.get_mpz_t());
+        }
+    }
+}
+}
+extern "C" int gtc_product_i64_le_limited(const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(out && count<=entries && bytes==count*8 && (!count || data) && max_bits && max_bits<=16777216);
+        if(bytes>input_remaining) throw InputBudgetExceeded{};
+        size_t lower=1;
+        bool zero=false,negative=false;
+        std::vector<uint64_t> words;
+        words.reserve(count);
+        uint64_t pending=1;
+        for(size_t i=0;i<count;++i) {
+            const uint64_t raw=load_product_word(data+8*i);
+            const bool sign=(raw>>63)!=0;
+            const uint64_t mag=sign?uint64_t(0)-raw:raw;
+            if(!mag) {zero=true;continue;}
+            const size_t width=64-__builtin_clzll(static_cast<unsigned long long>(mag));
+            require(width<=max_bits);
+            negative^=sign;
+            if(lower<=max_bits) lower=(width-1>max_bits-lower)?max_bits+1:lower+width-1;
+            if(zero || mag==1) continue;
+            uint64_t combined;
+            if(__builtin_mul_overflow(pending,mag,&combined)) {
+                words.push_back(pending); pending=mag;
+            } else pending=combined;
+        }
+        if(zero) {
+            check_output(0,1);if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0;*written=1;return;
+        }
+        require(lower<=max_bits);
+        const size_t min_output=1+(lower+7)/8;
+        check_output(0,min_output);if(min_output>cap) throw OutputBudgetExceeded{};
+        if(pending!=1) words.push_back(pending);
+        mpz_class result;
+        product_word_range(result,words.data(),0,words.size());
+        require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+        if(negative) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+        publish_dot(result,out,cap,written);
+    });
+}
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
  size_t k,uint64_t work,char** out) {
