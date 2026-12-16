@@ -11,6 +11,7 @@
 #include <vector>
 #include <type_traits>
 #include <memory>
+#include <future>
 #include <utility>
 namespace {
 constexpr size_t entries=100000, rank_limit=16, bits=4096, token_limit=2500;
@@ -604,16 +605,75 @@ void scalar_product_range(mpz_class& result,const uint8_t* const* data,
     }
 }
 }
-extern "C" int gtc_product_integers_limited(const uint8_t* const* data,const size_t* sizes,
-    size_t count,size_t max_bits,size_t max_input,size_t max_output,
+namespace {
+struct ProductFactor {const uint8_t* p; size_t width;};
+// Weight by encoded magnitude size, retaining a count split when comparable.
+void weighted_product_range(mpz_class& result,const ProductFactor* data,
+                            const size_t* prefix,size_t first,size_t last,size_t workers) {
+    if(last-first>8) {
+        size_t mid=first+(last-first)/2;
+        const size_t total=prefix[last]-prefix[first];
+        const size_t left=prefix[mid]-prefix[first];
+        if(left<total/4 || total-left<total/4) {
+            const size_t target=prefix[first]+total/2;
+            auto it=std::lower_bound(prefix+first+1,prefix+last,target);
+            mid=static_cast<size_t>(it-prefix);
+            if(mid==last) --mid;
+            else if(mid>first+1 && target-prefix[mid-1]<prefix[mid]-target) --mid;
+        }
+        mpz_class right;
+        const size_t a_bytes=prefix[mid]-prefix[first],b_bytes=prefix[last]-prefix[mid];
+        if(workers>1 && std::min(a_bytes,b_bytes)>=16384) {
+            const size_t lw=workers/2,rw=workers-lw;
+            // Each subtree owns its GMP objects and only reads the inputs.
+            // The future joins even during unwinding of a failed left branch.
+            auto job=std::async(std::launch::async,[&]{
+                weighted_product_range(right,data,prefix,mid,last,rw);
+            });
+            weighted_product_range(result,data,prefix,first,mid,lw);
+            job.get();
+        } else {
+            weighted_product_range(result,data,prefix,first,mid,a_bytes>=b_bytes?workers:1);
+            weighted_product_range(right,data,prefix,mid,last,a_bytes>=b_bytes?1:workers);
+        }
+        mpz_mul(result.get_mpz_t(),result.get_mpz_t(),right.get_mpz_t());
+        return;
+    }
+    mpz_class operand;
+    unsigned long pending=1;
+    result=1;
+    for(size_t i=first;i<last;++i) {
+        const auto* p=data[i].p; const size_t width=data[i].width;
+        if(width<=sizeof(unsigned long)) {
+            unsigned long word=0,combined;
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+            std::memcpy(&word,p+1,width);
+#else
+            for(size_t j=width;j;j--) word=(word<<8)|p[j];
+#endif
+            if(__builtin_mul_overflow(pending,word,&combined)) {
+                mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),pending);
+                pending=word;
+            } else pending=combined;
+        } else {
+            import_dot_magnitude(operand,p+1,width);
+            mpz_mul(result.get_mpz_t(),result.get_mpz_t(),operand.get_mpz_t());
+        }
+    }
+    if(pending!=1) mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),pending);
+}
+}
+static int product_integers_impl(const uint8_t* const* data,const size_t* sizes,
+    size_t count,size_t max_bits,size_t max_input,size_t max_output,size_t workers,
     uint8_t* out,size_t cap,size_t* written) {
     if(!written) return 1;
     *written=0;
-    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    if(!scalar_limits_valid(max_input,max_output) || !workers || workers>4) return 1;
     ScalarTransportScope scope(max_input,max_output);
     return guard([&]{
         require(out && count<=entries && (!count || (data && sizes)) && max_bits && max_bits<=16777216);
         size_t remaining=input_remaining, lower=1;
+        size_t units=0, left_bytes=0,right_bytes=0,largest=0;
         bool zero=false,negative=false;
         // Validate every input (even after a zero) before any publication.
         for(size_t i=0;i<count;++i) {
@@ -628,6 +688,11 @@ extern "C" int gtc_product_integers_limited(const uint8_t* const* data,const siz
             const size_t width=(n-2)*8+top;
             require(width<=max_bits);
             negative^=p[0]!=0;
+            if(n==2 && p[1]==1) ++units;
+            else {
+                largest=std::max(largest,n-1);
+                (i<count/2?left_bytes:right_bytes)+=n-1;
+            }
             // Saturate at max_bits+1: no overflow for the 100k-factor cap.
             if(lower<=max_bits) lower=(width-1>max_bits-lower)?max_bits+1:lower+width-1;
         }
@@ -641,11 +706,42 @@ extern "C" int gtc_product_integers_limited(const uint8_t* const* data,const siz
         check_output(0,min_output);
         if(min_output>cap) throw OutputBudgetExceeded{};
         mpz_class result;
-        scalar_product_range(result,data,sizes,0,count);
+        // Avoid planning overhead for small or count-balanced inputs.
+        const size_t total_bytes=left_bytes+right_bytes;
+#ifdef GTC_PRODUCT_SEQUENTIAL
+        constexpr bool force_sequential=true;
+#else
+        constexpr bool force_sequential=false;
+#endif
+        if(force_sequential || count<=8 ||
+           ((workers==1 || total_bytes<32768) && units<count/4 && largest<=total_bytes/4 &&
+            left_bytes>=total_bytes/4 && right_bytes>=total_bytes/4)) {
+            scalar_product_range(result,data,sizes,0,count);
+        } else {
+            std::vector<ProductFactor> factors;
+            std::vector<size_t> prefix;
+            factors.reserve(count); prefix.reserve(count+1); prefix.push_back(0);
+            for(size_t i=0;i<count;++i) {
+                if(sizes[i]==2 && data[i][1]==1) continue;
+                factors.push_back({data[i],sizes[i]-1});
+                prefix.push_back(prefix.back()+sizes[i]-1);
+            }
+            weighted_product_range(result,factors.data(),prefix.data(),0,factors.size(),workers);
+        }
         require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
         if(negative) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
         publish_dot(result,out,cap,written);
     });
+}
+extern "C" int gtc_product_integers_limited(const uint8_t* const* data,const size_t* sizes,
+    size_t count,size_t max_bits,size_t max_input,size_t max_output,
+    uint8_t* out,size_t cap,size_t* written) {
+    return product_integers_impl(data,sizes,count,max_bits,max_input,max_output,1,out,cap,written);
+}
+extern "C" int gtc_product_integers_parallel_limited(const uint8_t* const* data,const size_t* sizes,
+    size_t count,size_t max_bits,size_t max_input,size_t max_output,size_t workers,
+    uint8_t* out,size_t cap,size_t* written) {
+    return product_integers_impl(data,sizes,count,max_bits,max_input,max_output,workers,out,cap,written);
 }
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,

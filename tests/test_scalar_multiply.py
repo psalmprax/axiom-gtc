@@ -221,3 +221,54 @@ class ScalarMultiplyTests(unittest.TestCase):
         finally:
             for f,previous in zip(exchange,old):
                 f(previous)
+
+    def test_weighted_and_parallel_product(self):
+        from math import prod
+        from concurrent.futures import ThreadPoolExecutor
+        rng=Random(73921)
+        cases=[[1]*95+[-1]*3+[3,5],[(1<<64)-1]*17,
+               [3]*2048,[1]*1024+[1<<4096],[-1]*99,
+               [rng.getrandbits(256)|(1<<255) for _ in range(2048)],
+               [rng.getrandbits(32)|(1<<31) for _ in range(1024)]+
+               [rng.getrandbits(1024)|(1<<1023) for _ in range(128)]]
+        for values in cases:
+            expected=prod(values)
+            bits=max([1,expected.bit_length(),*(x.bit_length() for x in values)])
+            for workers in (1,2,3,4):
+                self.assertEqual(self.engine.product_integers(values,max_bits=bits,workers=workers),expected)
+                if bits>1:
+                    with self.assertRaises(ValueError):
+                        self.engine.product_integers(values,max_bits=bits-1,workers=workers)
+        for workers in (0,5,-1):
+            with self.assertRaises(ValueError):
+                self.engine.product_integers([2,3],workers=workers)
+        with self.assertRaises(TypeError):
+            self.engine.product_integers([2,3],workers=True)
+        for workers in (2,4):
+            with self.assertRaises(NativeInputLimit):
+                NativeEngine(self.lib,max_input_bytes=3).product_integers([2,3],workers=workers)
+            with self.assertRaises(NativeOutputLimit):
+                NativeEngine(self.lib,max_output_bytes=1).product_integers([2,3],workers=workers)
+            with self.assertRaises(TypeError):
+                self.engine.product_integers([0,True],workers=workers)
+        # Two caller threads, independent results and limit scopes.
+        values=cases[-2]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            jobs=[pool.submit(self.engine.product_integers,values,workers=2) for _ in range(2)]
+            for job in jobs:
+                self.assertEqual(job.result(),prod(values))
+        self.engine._product_integers_parallel=None
+        self.assertEqual(self.engine.product_integers([2,3]),6)
+        with self.assertRaises(NotImplementedError):
+            self.engine.product_integers([2,3],workers=2)
+
+    def test_parallel_native_invalid_workers_atomic(self):
+        fn=self.engine._product_integers_parallel
+        raw=(C.c_char_p*2)(b'\x00\x03',b'\x00\x03')
+        sizes=(C.c_size_t*2)(2,2)
+        for workers,ib,ob,status in ((0,8,8,1),(5,8,8,1),(2,3,8,5),(2,8,1,4)):
+            out=C.create_string_buffer(b'\x11'*8,8)
+            written=C.c_size_t(999)
+            self.assertEqual(fn(raw,sizes,2,8,ib,ob,workers,out,8,C.byref(written)),status)
+            self.assertEqual(written.value,0)
+            self.assertEqual(out.raw,b'\x11'*8)

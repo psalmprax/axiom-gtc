@@ -106,6 +106,12 @@ class NativeEngine:
                 C.c_size_t, C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t,
                 C.POINTER(C.c_size_t)]
             self._product_integers.restype = C.c_int
+        self._product_integers_parallel = getattr(lib, 'gtc_product_integers_parallel_limited', None)
+        if self._product_integers_parallel is not None:
+            self._product_integers_parallel.argtypes = [C.POINTER(C.c_char_p), C.POINTER(C.c_size_t),
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t,
+                C.POINTER(C.c_size_t)]
+            self._product_integers_parallel.restype = C.c_int
         self._dot_binary = getattr(lib, 'gtc_dot_binary', None)
         if self._dot_binary is not None:
             self._dot_binary.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t,
@@ -429,8 +435,11 @@ class NativeEngine:
             raise NativeOutputLimit('native scalar output byte budget exceeded')
         return result
 
-    def product_integers(self,values,*,max_bits=2**21,max_factors=MAX_ENTRIES):
-        """Exact bounded product in one native call, using a balanced tree.
+    def product_integers(self,values,*,max_bits=2**21,max_factors=MAX_ENTRIES,workers=1):
+        """Exact bounded product using an adaptive product tree.
+
+        Optional workers (1..4, including caller) cap per-call concurrency.
+        The default remains single-threaded; small subtrees do not fork.
 
         Empty input returns one. All factors, including those after zero,
         are checked. Logical byte budgets charge encoded input and final
@@ -441,6 +450,10 @@ class NativeEngine:
         if not budget(max_bits,2**24):
             raise ValueError('scalar bit budget must be positive')
         budget(max_factors,MAX_ENTRIES)
+        if not budget(workers,4):
+            raise ValueError('product worker budget must be positive')
+        if workers!=1 and self._product_integers_parallel is None:
+            raise NotImplementedError('native library does not support parallel product trees')
         factors=bounded_items(values,max_factors)
         sizes=[]
         remaining=self._max_input_bytes
@@ -473,8 +486,12 @@ class NativeEngine:
         data=(C.c_char_p*n)(*packed)
         lengths=(C.c_size_t*n)(*sizes)
         out,written=C.create_string_buffer(cap),C.c_size_t()
-        self._check(self._product_integers(data,lengths,n,max_bits,self._max_input_bytes,
-            self._max_output_bytes,out,cap,C.byref(written)))
+        if workers==1:
+            self._check(self._product_integers(data,lengths,n,max_bits,self._max_input_bytes,
+                self._max_output_bytes,out,cap,C.byref(written)))
+        else:
+            self._check(self._product_integers_parallel(data,lengths,n,max_bits,self._max_input_bytes,
+                self._max_output_bytes,workers,out,cap,C.byref(written)))
         if not 1<=written.value<=cap:
             raise RuntimeError('invalid native product output size')
         raw=C.string_at(out,written.value)

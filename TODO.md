@@ -256,3 +256,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Scalar transport-limit ABI wrappers, scoped restoration, old-library fallback without planner round trips, explicit caller-selected Python/native crossover; isolated wrapper A/B and exactness checks. Full API holdouts and FLINT crossover calibration remain open.
 
 - [x] Opt-in bounded fused native scalar product tree, word-sized leaf arithmetic, count-balanced recursion and aggregate exact input/final output validation; independent isolated balanced/sequential/portable checks and local paired performance pilot. Full API/weighted-width/FLINT/physical-resource holdouts remain open.
+
+- [x] Adaptive byte-weighted scalar product trees with identity pruning and checked word grouping; opt-in 1..4-worker execution with bounded fork size and join before publication; local native/portable exactness, mixed-width and parallel pilots. Keep one worker default; full wrapper, physical resources and independent calibrated worker-selection remain open.

@@ -88,6 +88,12 @@ int gtc_mul_prepared_integer_limited(const void* a,const void* b,size_t max_bits
 int gtc_product_integers_limited(const uint8_t* const* data,const size_t* sizes,
     size_t count,size_t max_bits,size_t max_input,size_t max_output,
     uint8_t* out,size_t capacity,size_t* written);
+/* Same product contract, opt-in 1..4 total workers per call (including
+   caller). Read-only buffers remain valid until all workers join.
+   This is not a process-wide thread or physical memory quota. */
+int gtc_product_integers_parallel_limited(const uint8_t* const* data,const size_t* sizes,
+    size_t count,size_t max_bits,size_t max_input,size_t max_output,size_t workers,
+    uint8_t* out,size_t capacity,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

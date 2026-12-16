@@ -205,3 +205,58 @@ medians were also slightly lower. No automatic dispatch or claim to
 outperform direct GMP or the theoretical sub-n-log-n algorithm.
 Full checkout/CI, independent holdouts, mixed-width and physical
 resource measurement remain required.
+
+## Adaptive weighted trees and opt-in bounded parallelism
+
+Baseline: `599057cf4ade85747d95e27822db323952072112`.
+The original count-balanced route is retained for small and approximately
+balanced inputs. Validation gathers magnitude bytes per half, the largest
+magnitude, and unit count. Weighted planning is selected if a quarter of
+the factors are units, a magnitude exceeds a quarter of total nonunit
+bytes, or one half has less than a quarter of those bytes. The weighted
+tree drops magnitude-one factors after sign validation, uses prefix byte
+weights to move markedly uneven splits toward half the weight, and packs
+multiple machine-word factors into a single word when overflow-free.
+This is a heuristic, not an optimal scheduling theorem.
+
+```python
+result = engine.product_integers(values, max_bits=2**23, workers=4)
+```
+
+The optional ABI symbol admits 1..4 workers per call, including caller.
+Parallel weighted splitting is considered for total nonunit magnitudes
+of at least 32768 bytes, forks only when both subtrees have at least
+16384 bytes, and partitions the available worker budget. Subtrees own
+their GMP objects and read immutable inputs; all tasks join before
+result publication. Default remains one worker. Concurrent calls can
+collectively exceed four threads, and byte budgets do not limit physical
+GMP scratch, thread stacks, or CPU time. No changes to existing scalar
+or dot contracts. The diagnostic sequential macro still forces the
+original sequential computation.
+
+Local same-host isolated source A/B: GCC 14.2, GMP, AMD EPYC 9V74,
+container quota of four CPU equivalents. The single-worker trial
+compared original count tree to adaptive weighted tree, 24 seeded
+workloads, seven randomized arm-order rounds, prepacked inputs and
+Python result decoding, Python math.prod oracle. The pilot showed
+improvements across all six clustered and single-heavy cases,
+up to 2.245x; uniform cases ranged from 0.951x to 1.092x (noise
+and validation overhead remain). Unit-heavy gains were 1.186–1.811x.
+[Raw paired medians](scalar-product-weighted.csv).
+
+Separate parallel pilot on the new implementation: eight workloads,
+seven randomized route-order rounds, prepacked inputs with Python
+result decoding, independent balanced Python product oracle. Four
+workers improved the four approximately four-million-bit cases by
+1.408–1.783x; two workers beat four for the million-bit uniform case.
+The single-heavy case regressed with either parallel setting. Large
+cases have only one iteration per round. Do not select worker count
+automatically from these diagnostics. [Raw parallel medians](scalar-product-parallel.csv).
+
+Final native and portable excerpts plus baseline passed 5877 regression
+and admission checks; the parallel pilot passed 96 additional checks
+including worker limits and exact results across 1..4 workers. These
+are local excerpt tests, not full CI. The weighted A/B was measured
+before adding parallel dispatch; the parallel pilot uses the subsequent
+implementation. Full API, independent workload and RSS/energy
+evaluation remain open. No new asymptotic multiplication algorithm.
