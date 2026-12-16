@@ -118,6 +118,11 @@ class NativeEngine:
             self._product_i64.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t, C.c_size_t,
                 C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
             self._product_i64.restype = C.c_int
+        self._product_packed = getattr(lib, 'gtc_product_packed_limited', None)
+        if self._product_packed is not None:
+            self._product_packed.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._product_packed.restype = C.c_int
         self._dot_binary = getattr(lib, 'gtc_dot_binary', None)
         if self._dot_binary is not None:
             self._dot_binary.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t,
@@ -559,6 +564,63 @@ class NativeEngine:
         out,written=C.create_string_buffer(cap),C.c_size_t()
         self._check(self._product_i64(raw,len(raw),n,max_bits,self._max_input_bytes,
             self._max_output_bytes,out,cap,C.byref(written)))
+        if not 1<=written.value<=cap:
+            raise RuntimeError('invalid native packed product output size')
+        result=C.string_at(out,written.value)
+        mag=int.from_bytes(result[1:],'little')
+        return -mag if result[0] else mag
+
+    def prepare_product_packed(self,values,*,max_factors=MAX_ENTRIES):
+        """Prepare immutable contiguous arbitrary-width factor records.
+
+        Counts length headers toward input bytes; factor widths are bounded
+        by the scalar ceiling. Actual execution may impose smaller limits.
+        """
+        from .scalar import PackedIntegerProduct
+        budget(max_factors,MAX_ENTRIES)
+        data=bytearray()
+        count=0
+        for value in values:
+            if count>=max_factors:
+                raise ValueError('product factor budget exceeded')
+            if type(value) is not int:
+                raise TypeError('packed product requires exact integers')
+            width=value.bit_length()
+            if width>2**24:
+                raise ValueError('scalar bit budget exceeded')
+            size=1+(width+7)//8
+            if len(data)+4+size>self._max_input_bytes:
+                raise NativeInputLimit('native packed product input byte budget exceeded')
+            data.extend(size.to_bytes(4,'little'))
+            data.append(int(value<0))
+            data.extend(abs(value).to_bytes(size-1,'little'))
+            count+=1
+        return PackedIntegerProduct(bytes(data),count)
+
+    def product_packed(self,packed,*,max_bits=2**21,max_factors=MAX_ENTRIES,workers=1):
+        """Evaluate reusable packed factors; no per-factor ctypes objects.
+
+        The format charges all record headers against input bytes. Native
+        validates the framing, signs, values and exact result on every call.
+        """
+        from .scalar import PackedIntegerProduct
+        if self._product_packed is None:
+            raise NotImplementedError('native library does not support framed products')
+        if type(packed) is not PackedIntegerProduct:
+            raise TypeError('require a PackedIntegerProduct')
+        if not budget(max_bits,2**24) or not budget(workers,4):
+            raise ValueError('scalar bit and worker budgets must be positive')
+        if packed.count>budget(max_factors,MAX_ENTRIES):
+            raise ValueError('product factor budget exceeded')
+        raw=packed.payload
+        if len(raw)>self._max_input_bytes:
+            raise NativeInputLimit('native packed product input byte budget exceeded')
+        # All framing and sign bytes are excluded from this upper bound.
+        upper=max(1,8*(len(raw)-5*packed.count))
+        cap=min(self._max_output_bytes,1+(min(max_bits,upper)+7)//8)
+        out,written=C.create_string_buffer(cap),C.c_size_t()
+        self._check(self._product_packed(raw,len(raw),packed.count,max_bits,
+            self._max_input_bytes,self._max_output_bytes,workers,out,cap,C.byref(written)))
         if not 1<=written.value<=cap:
             raise RuntimeError('invalid native packed product output size')
         result=C.string_at(out,written.value)

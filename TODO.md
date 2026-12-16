@@ -260,3 +260,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Adaptive byte-weighted scalar product trees with identity pruning and checked word grouping; opt-in 1..4-worker execution with bounded fork size and join before publication; local native/portable exactness, mixed-width and parallel pilots. Keep one worker default; full wrapper, physical resources and independent calibrated worker-selection remain open.
 
 - [x] Opt-in fixed-width signed int64 transport, immutable reusable bytes, checked unsigned word grouping and balanced GMP product; local native/portable correctness and paired ABI pilot. General variable-width compact transport, native reusable scratch, persistent worker pool and full API/FLINT/physical resource holdouts remain open.
+
+- [x] Optional contiguous length-framed arbitrary-width packed product, immutable reusable Python payload, worker-aware native validation and scoped byte limits; isolated paired and native/portable correctness pilot. Retain the pointer API for prepacked and low-overhead paths; reusable native scratch/worker pool remain open.

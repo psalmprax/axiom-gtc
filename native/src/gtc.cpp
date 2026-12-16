@@ -817,6 +817,38 @@ extern "C" int gtc_product_i64_le_limited(const uint8_t* data,size_t bytes,size_
         publish_dot(result,out,cap,written);
     });
 }
+// Contiguous length-prefixed canonical scalar records. The header bytes
+// count against the transport budget; the existing tree validates values.
+extern "C" int gtc_product_packed_limited(const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,size_t workers,
+    uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output) || !workers || workers>4 ||
+       !out || count>entries || (bytes && !data) || !max_bits || max_bits>16777216) return 1;
+    if(bytes>max_input) return 5;
+    if(count>bytes/5) return 1;
+    int status=0;
+    const int parsed=guard([&]{
+        std::vector<const uint8_t*> factors;
+        std::vector<size_t> sizes;
+        factors.reserve(count); sizes.reserve(count);
+        size_t offset=0;
+        for(size_t i=0;i<count;++i) {
+            require(bytes-offset>=4);
+            const auto* p=data+offset;
+            const size_t n=uint32_t(p[0])|(uint32_t(p[1])<<8)|(uint32_t(p[2])<<16)|(uint32_t(p[3])<<24);
+            offset+=4;
+            require(n && n<=bytes-offset && n-1<=(max_bits+7)/8);
+            factors.push_back(data+offset); sizes.push_back(n);
+            offset+=n;
+        }
+        require(offset==bytes);
+        status=product_integers_impl(factors.data(),sizes.data(),count,max_bits,
+                                      max_input,max_output,workers,out,cap,written);
+    });
+    return parsed?parsed:status;
+}
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
  size_t k,uint64_t work,char** out) {

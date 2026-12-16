@@ -304,3 +304,34 @@ regressed (0.875x), and 1024 63-bit was near parity. Do not treat
 these as universal speedups or a new multiplication theorem.
 Full wrapper/CI and dedicated independent host calibration remain
 required.
+
+## Framed arbitrary-width packed products
+
+```python
+packed = engine.prepare_product_packed(values)
+result = engine.product_packed(packed, workers=4)
+```
+
+This optional transport uses one immutable buffer of LE uint32 length
+headers followed by canonical signed-magnitude records. Native validates
+all framing, exact factor widths, signs and final product every call,
+then uses the existing weighted/parallel product engine. Count, length,
+worker, input and output limits are checked. Actual framed bytes
+(including four-byte record headers) count against input limits, unlike
+the pointer API which counts scalar payload only. No native handle or
+scratch is retained, no automatic dispatch, no partial output. The
+parser reconstructs temporary native pointer/length arrays; repeated
+identical products should normally be cached by the caller if needed.
+
+A separate local isolated pilot passed 5,366 Python-oracle and
+rejection checks across 300 seeded input sets and native/portable
+builds. [Nine paired median workloads](scalar-product-framed-isolated.csv),
+seven randomized arm-order rounds, same shared host. Packing-inclusive
+uses length-prefixed records built via join, not the strict public
+prepare method. At 128 factors of 128 bits, 96.34 vs 62.62 us (1.54x);
+unit-heavy 8192 factors, 4.87 vs 2.95 ms (1.65x). The 1024x1024-bit
+packing-inclusive case was near parity (0.982x). Prepacked cases
+have mixed results: e.g. zero case 0.565x due to parser overhead.
+Expose reusable transport explicitly instead of replacing the pointer
+path. Full public API, independent host and physical resource
+comparisons remain open.

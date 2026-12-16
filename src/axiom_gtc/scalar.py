@@ -1,9 +1,10 @@
 """Immutable native GMP handles for opt-in repeated integer multiplication."""
 import ctypes as C
+from dataclasses import dataclass
 from threading import RLock
 from weakref import finalize
 
-from .bounds import budget
+from .bounds import budget, MAX_ENTRIES
 from .native import NativeInputLimit, NativeOutputLimit
 
 
@@ -119,3 +120,19 @@ class PreparedInteger:
             raw=C.string_at(out,written.value)
             mag=int.from_bytes(raw[1:],'little')
             return -mag if raw[0] else mag
+
+
+@dataclass(frozen=True)
+class PackedIntegerProduct:
+    """Immutable length-framed scalar records; native revalidates every call."""
+    payload: bytes
+    count: int
+
+    def __post_init__(self):
+        budget(self.count,MAX_ENTRIES)
+        if type(self.payload) is not bytes:
+            raise TypeError('packed product payload must be immutable bytes')
+        if len(self.payload)>64*1024**2:
+            raise ValueError('packed product exceeds format byte ceiling')
+        if (self.count==0 and self.payload) or self.count>len(self.payload)//5:
+            raise ValueError('packed product count or length mismatch')

@@ -331,3 +331,68 @@ class ScalarMultiplyTests(unittest.TestCase):
         finally:
             for f,previous in zip(exchange,old):
                 f(previous)
+
+    def test_packed_arbitrary_width_reuse_and_limits(self):
+        from axiom_gtc import PackedIntegerProduct
+        from math import prod
+        rng=Random(741924)
+        cases=[[],[0],[-1],[1],[2,3,-4],[0,1<<4096],[-1]*128,
+               [rng.getrandbits(256)|(1<<255) for _ in range(1024)]]
+        for n in (7,8,9,64,127):
+            cases.append([rng.randrange(-(1<<1024),1<<1024) for _ in range(n)])
+        for values in cases:
+            expected=prod(values)
+            bits=max([1,expected.bit_length(),*(x.bit_length() for x in values)])
+            prepared=self.engine.prepare_product_packed(iter(values))
+            self.assertIsInstance(prepared,PackedIntegerProduct)
+            for workers in (1,2,4):
+                self.assertEqual(self.engine.product_packed(prepared,max_bits=bits,workers=workers),expected)
+            if bits>1:
+                with self.assertRaises(ValueError):
+                    self.engine.product_packed(prepared,max_bits=bits-1)
+        for v in ([True],[0,'2'],[1.0]):
+            with self.assertRaises(TypeError):
+                self.engine.prepare_product_packed(v)
+        with self.assertRaises(ValueError):
+            self.engine.prepare_product_packed([1,2],max_factors=1)
+        with self.assertRaises(ValueError):
+            self.engine.product_packed(self.engine.prepare_product_packed([1,2]),max_factors=1)
+        with self.assertRaises(ValueError):
+            self.engine.product_packed(self.engine.prepare_product_packed([2]),workers=5)
+        with self.assertRaises(NativeInputLimit):
+            NativeEngine(self.lib,max_input_bytes=11).prepare_product_packed([2,3])
+        raw=self.engine.prepare_product_packed([2,3])
+        with self.assertRaises(NativeInputLimit):
+            NativeEngine(self.lib,max_input_bytes=11).product_packed(raw)
+        with self.assertRaises(NativeOutputLimit):
+            NativeEngine(self.lib,max_output_bytes=1).product_packed(raw)
+        self.assertEqual(NativeEngine(self.lib,max_output_bytes=1).product_packed(
+            self.engine.prepare_product_packed([0,5])),0)
+        for raw in (b'\x00\x00\x00\x00\x00',b'\x02\x00\x00\x00\x00',
+                    b'\x01\x00\x00\x00\x01',b'\x01\x00\x00\x00\x00\x00',
+                    b'\x02\x00\x00\x00\x00\x00'):
+            with self.assertRaises(ValueError):
+                self.engine.product_packed(PackedIntegerProduct(raw,1))
+
+    def test_framed_product_native_atomic_limits(self):
+        fn=self.engine._product_packed
+        raw=self.engine.prepare_product_packed([3,3]).payload
+        exchange=[self.engine._lib.gtc_exchange_input_limit,self.engine._lib.gtc_exchange_output_limit]
+        old=[f(17) for f in exchange]
+        try:
+            for p,n,bits,ib,ob,workers,status in (
+                (raw,1,8,64,64,1,1),(raw[:-1],2,8,64,64,1,1),
+                (raw,2,3,64,64,1,1),(raw,2,8,11,64,1,5),
+                (raw,2,8,64,1,2,4),(raw,2,8,64,64,5,1),
+                (b'\x01\x00\x00\x00\x00\x01\x00\x00\x00\x01',2,8,64,64,1,1)):
+                out=C.create_string_buffer(b'\x11'*8,8)
+                written=C.c_size_t(999)
+                self.assertEqual(fn(p,len(p),n,bits,ib,ob,workers,out,8,C.byref(written)),status)
+                self.assertEqual(written.value,0)
+                self.assertEqual(out.raw,b'\x11'*8)
+                self.assertEqual([f(17) for f in exchange],[17,17])
+            self.assertEqual(self.engine.product_packed(self.engine.prepare_product_packed([3,3])),9)
+            self.assertEqual([f(17) for f in exchange],[17,17])
+        finally:
+            for f,previous in zip(exchange,old):
+                f(previous)

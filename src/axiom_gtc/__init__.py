@@ -80,3 +80,6 @@ __all__ += ["Rank2SkeletonCertificate", "discover_rank2_skeleton",
 
 from .scalar import PreparedInteger
 __all__ += ['PreparedInteger']
+
+from .scalar import PackedIntegerProduct
+__all__ += ['PackedIntegerProduct']

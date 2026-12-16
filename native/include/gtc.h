@@ -103,6 +103,14 @@ int gtc_product_integers_parallel_limited(const uint8_t* const* data,const size_
    no partial output, written=0 on failure; scoped TLS restored. */
 int gtc_product_i64_le_limited(const uint8_t* data,size_t bytes,size_t count,
     size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 packed arbitrary-width product. Exactly count records:
+   LE uint32 payload length (>=1), then canonical signed scalar payload.
+   All framing bytes count toward the input budget. No trailing bytes.
+   Values and worker limit checked as in parallel product; output disjoint.
+   No partial publication, written=0 on failure; TLS restored. */
+int gtc_product_packed_limited(const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,size_t workers,
+    uint8_t* out,size_t capacity,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,
