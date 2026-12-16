@@ -163,3 +163,61 @@ class ScalarMultiplyTests(unittest.TestCase):
             self.engine.multiply_integer_adaptive(1,1,python_max_bits=-1)
         with self.assertRaises(TypeError):
             self.engine.multiply_integer_adaptive(True,1,python_max_bits=1024)
+
+    def test_native_product_tree_exactness_and_limits(self):
+        from math import prod
+        rng=Random(38491)
+        cases=[[],[1],[-1],[0],[2,-3,7],[1<<4000,0,1<<4000],
+               [1]*100000,[3]*1024]
+        for n in (7,8,9,16,17,64,127,128):
+            for width in (1,32,64,65,256,1024):
+                cases.append([rng.randrange(-(1<<width),1<<width) for _ in range(n)])
+        for values in cases:
+            expected=prod(values)
+            bits=max([1,expected.bit_length(),*(x.bit_length() for x in values)])
+            self.assertEqual(self.engine.product_integers(iter(values),max_bits=bits),expected)
+            if bits>1:
+                with self.assertRaises(ValueError):
+                    self.engine.product_integers(values,max_bits=bits-1)
+            if values:
+                with self.assertRaises(ValueError):
+                    self.engine.product_integers(values,max_factors=len(values)-1)
+        for values in ([0,True],[0,2.0],[0,'3']):
+            with self.assertRaises(TypeError):
+                self.engine.product_integers(values)
+        with self.assertRaises(NativeInputLimit):
+            NativeEngine(self.lib,max_input_bytes=3).product_integers([2,3])
+        with self.assertRaises(NativeOutputLimit):
+            NativeEngine(self.lib,max_output_bytes=1).product_integers([])
+        self.assertEqual(NativeEngine(self.lib,max_output_bytes=1).product_integers([5,0]),0)
+        with self.assertRaises(ValueError):
+            self.engine.product_integers([0,1<<80],max_bits=80)
+
+    def test_native_product_malformed_atomic_and_tls(self):
+        lib=self.engine._lib
+        fn=self.engine._product_integers
+        exchange=[lib.gtc_exchange_input_limit,lib.gtc_exchange_output_limit]
+        old=[f(17) for f in exchange]
+        try:
+            for values,bits,ib,ob,status in (
+                ([b'\x00',b'\x01'],8,8,8,1),
+                ([b'\x00',b'\x02\x01'],8,8,8,1),
+                ([b'\x00',b'\x00\x00'],8,8,8,1),
+                ([b'\x00',b'\x00\x80'],7,8,8,1),
+                ([b'\x00\x03',b'\x00\x03'],3,8,8,1),
+                ([b'\x00\x03',b'\x00\x03'],4,3,8,5),
+                ([b'\x00\x03',b'\x00\x03'],4,8,1,4)):
+                n=len(values)
+                out=C.create_string_buffer(b'\x11'*8,8)
+                written=C.c_size_t(999)
+                actual=fn((C.c_char_p*n)(*values),(C.c_size_t*n)(*map(len,values)),
+                          n,bits,ib,ob,out,8,C.byref(written))
+                self.assertEqual(actual,status)
+                self.assertEqual(written.value,0)
+                self.assertEqual(out.raw,b'\x11'*8)
+                self.assertEqual([f(17) for f in exchange],[17,17])
+            self.assertEqual(self.engine.product_integers([2,3,4]),24)
+            self.assertEqual([f(17) for f in exchange],[17,17])
+        finally:
+            for f,previous in zip(exchange,old):
+                f(previous)

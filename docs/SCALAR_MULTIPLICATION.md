@@ -163,3 +163,45 @@ Large products remained dominated by GMP, with noisy mixed results.
 These are isolated wrapper measurements, not full checkout or
 portable crossover evidence. Repeat the public API benchmark with
 both complete checkouts before adopting a default threshold.
+
+## Fused multi-factor product tree
+
+```python
+result = engine.product_integers(values, max_bits=2**21)
+```
+
+One native call, each nonzero factor imported at most once, no intermediate
+Python conversion. Recursively split by factor count with sequential leaves
+of at most eight factors. Machine-word leaves use GMP's mpz_mul_ui; signs
+are accumulated separately. Empty product is 1, zero short-circuits only
+after validating *all* factors. The API admits at most 100,000 factors and
+checks each input and exact final result against max_bits, independently
+of logical binary input/output byte limits. The lower bound
+1+sum(bit_length(abs(x))-1) for nonzero factors is saturated and checked
+before multiplication. A possible over-limit product may use up to
+count-1 extra bits before exact rejection. No physical RAM claim; no
+partial output on failure. Skewed factor widths may warrant weighted
+planning; this tree is balanced by count, not claimed optimal.
+
+Local isolated source pilot: 5,877 total Python-oracle and rejection
+checks across balanced, sequential-control and portable-import builds.
+Same shared host and compiler as previous local pilot. Twelve workloads,
+five randomized route-order trials, seeded signed operands, checked
+every initial and final timed result against math.prod. The old native
+fold repeatedly called the limited scalar ABI, packed its intermediate
+and decoded the result on each iteration. Tree packing-inclusive builds
+the signed bytes and ctypes pointer/size arrays but excludes NativeEngine's
+additional policy checks; prepacked excludes these input conversions.
+All routes include result decoding; math.prod is unbounded raw Python.
+The sequential control is the same product API with
+-DGTC_PRODUCT_SEQUENTIAL (diagnostic only). 
+[Measured results](scalar-product-tree-isolated.csv).
+For 8192 32-bit factors: 335.46 ms old fold, 7.86 ms tree including
+packing, 1.75 ms prepacked tree vs 15.03 ms prepacked sequential.
+For 1024 1024-bit factors: 224.72 ms old fold, 8.67 ms packing-inclusive
+tree, 8.19 ms prepacked tree vs 108.15 ms sequential. The two 16-factor
+small-width cases favor raw math.prod; their prepacked sequential native
+medians were also slightly lower. No automatic dispatch or claim to
+outperform direct GMP or the theoretical sub-n-log-n algorithm.
+Full checkout/CI, independent holdouts, mixed-width and physical
+resource measurement remain required.

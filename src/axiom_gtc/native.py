@@ -100,6 +100,12 @@ class NativeEngine:
             self._mul_integer_limited.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
                 C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
             self._mul_integer_limited.restype = C.c_int
+        self._product_integers = getattr(lib, 'gtc_product_integers_limited', None)
+        if self._product_integers is not None:
+            self._product_integers.argtypes = [C.POINTER(C.c_char_p), C.POINTER(C.c_size_t),
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t,
+                C.POINTER(C.c_size_t)]
+            self._product_integers.restype = C.c_int
         self._dot_binary = getattr(lib, 'gtc_dot_binary', None)
         if self._dot_binary is not None:
             self._dot_binary.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t,
@@ -422,6 +428,58 @@ class NativeEngine:
         if 1+(bits+7)//8>self._max_output_bytes:
             raise NativeOutputLimit('native scalar output byte budget exceeded')
         return result
+
+    def product_integers(self,values,*,max_bits=2**21,max_factors=MAX_ENTRIES):
+        """Exact bounded product in one native call, using a balanced tree.
+
+        Empty input returns one. All factors, including those after zero,
+        are checked. Logical byte budgets charge encoded input and final
+        output only, not the native tree's physical scratch allocation.
+        """
+        if self._product_integers is None:
+            raise NotImplementedError('native library does not support product trees')
+        if not budget(max_bits,2**24):
+            raise ValueError('scalar bit budget must be positive')
+        budget(max_factors,MAX_ENTRIES)
+        factors=bounded_items(values,max_factors)
+        sizes=[]
+        remaining=self._max_input_bytes
+        lower,upper=1,0
+        zero=False
+        for value in factors:
+            if type(value) is not int:
+                raise TypeError('scalar product requires exact integers')
+            width=value.bit_length()
+            if width>max_bits:
+                raise ValueError('scalar bit budget exceeded')
+            size=1+(width+7)//8
+            if size>remaining:
+                raise NativeInputLimit('native product input byte budget exceeded')
+            remaining-=size
+            sizes.append(size)
+            if width:
+                lower+=width-1
+                upper+=width
+            else:
+                zero=True
+        if not zero and lower>max_bits:
+            raise ValueError('scalar bit budget exceeded')
+        minimum=1 if zero else 1+(lower+7)//8
+        if minimum>self._max_output_bytes:
+            raise NativeOutputLimit('native product output byte budget exceeded')
+        cap=1 if zero else min(self._max_output_bytes,1+(min(max_bits,max(1,upper))+7)//8)
+        packed=[bytes((v<0,))+abs(v).to_bytes(s-1,'little') for v,s in zip(factors,sizes)]
+        n=len(factors)
+        data=(C.c_char_p*n)(*packed)
+        lengths=(C.c_size_t*n)(*sizes)
+        out,written=C.create_string_buffer(cap),C.c_size_t()
+        self._check(self._product_integers(data,lengths,n,max_bits,self._max_input_bytes,
+            self._max_output_bytes,out,cap,C.byref(written)))
+        if not 1<=written.value<=cap:
+            raise RuntimeError('invalid native product output size')
+        raw=C.string_at(out,written.value)
+        mag=int.from_bytes(raw[1:],'little')
+        return -mag if raw[0] else mag
 
     def dot_binary(self, a, b, *, max_multiplications=1_000_000):
         """Exact opt-in dot for two reusable prepared binary integer operands.

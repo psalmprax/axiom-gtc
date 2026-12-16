@@ -571,6 +571,82 @@ extern "C" int gtc_mul_prepared_integer_limited(const void* a,const void* b,size
     ScalarTransportScope scope(max_input,max_output);
     return gtc_mul_prepared_integer(a,b,max_bits,out,cap,written);
 }
+namespace {
+// Product of nonzero canonical magnitudes, balanced by input count.
+void scalar_product_range(mpz_class& result,const uint8_t* const* data,
+                          const size_t* sizes,size_t first,size_t last) {
+#ifndef GTC_PRODUCT_SEQUENTIAL
+    if(last-first>8) {
+        const size_t mid=first+(last-first)/2;
+        mpz_class right;
+        scalar_product_range(result,data,sizes,first,mid);
+        scalar_product_range(right,data,sizes,mid,last);
+        mpz_mul(result.get_mpz_t(),result.get_mpz_t(),right.get_mpz_t());
+        return;
+    }
+#endif
+    mpz_class operand;
+    result=1;
+    for(size_t i=first;i<last;++i) {
+        const auto* p=data[i];const size_t width=sizes[i]-1;
+        if(width<=sizeof(unsigned long)) {
+            unsigned long word=0;
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+            std::memcpy(&word,p+1,width);
+#else
+            for(size_t j=width;j;j--) word=(word<<8)|p[j];
+#endif
+            if(word!=1) mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),word);
+        } else {
+            import_dot_magnitude(operand,p+1,width);
+            mpz_mul(result.get_mpz_t(),result.get_mpz_t(),operand.get_mpz_t());
+        }
+    }
+}
+}
+extern "C" int gtc_product_integers_limited(const uint8_t* const* data,const size_t* sizes,
+    size_t count,size_t max_bits,size_t max_input,size_t max_output,
+    uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(out && count<=entries && (!count || (data && sizes)) && max_bits && max_bits<=16777216);
+        size_t remaining=input_remaining, lower=1;
+        bool zero=false,negative=false;
+        // Validate every input (even after a zero) before any publication.
+        for(size_t i=0;i<count;++i) {
+            const size_t n=sizes[i];const auto* p=data[i];
+            require(p && n && n-1<=(max_bits+7)/8);
+            if(n>remaining) throw InputBudgetExceeded{};
+            remaining-=n;
+            require(p[0]<=1 && (n==1 ? p[0]==0 : p[n-1]!=0));
+            if(n==1){zero=true;continue;}
+            size_t top=0;
+            for(unsigned v=p[n-1];v;v>>=1) ++top;
+            const size_t width=(n-2)*8+top;
+            require(width<=max_bits);
+            negative^=p[0]!=0;
+            // Saturate at max_bits+1: no overflow for the 100k-factor cap.
+            if(lower<=max_bits) lower=(width-1>max_bits-lower)?max_bits+1:lower+width-1;
+        }
+        if(zero) {
+            check_output(0,1);
+            if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0;*written=1;return;
+        }
+        require(lower<=max_bits);
+        const size_t min_output=1+(lower+7)/8;
+        check_output(0,min_output);
+        if(min_output>cap) throw OutputBudgetExceeded{};
+        mpz_class result;
+        scalar_product_range(result,data,sizes,0,count);
+        require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+        if(negative) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+        publish_dot(result,out,cap,written);
+    });
+}
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
  size_t k,uint64_t work,char** out) {
