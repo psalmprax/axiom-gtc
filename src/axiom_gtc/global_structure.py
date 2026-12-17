@@ -241,11 +241,65 @@ def discover_global_dictionary(w):
     p=GlobalRowDictionary(w.shape,_immutable(np.stack(rows)),_immutable(np.array(index,dtype=np.uint16)))
     return p if p.bytes<w.nbytes and verify_dictionary(p,w) else None
 
+@dataclass(frozen=True)
+class GlobalScaledDictionary:
+    shape:tuple
+    rows:np.ndarray
+    index:np.ndarray
+    scale:np.ndarray
+    @property
+    def bytes(self):return 32+self.rows.nbytes+self.index.nbytes+self.scale.nbytes
+    @property
+    def operation_estimate(self):return 2*self.rows.size+2*self.shape[0]
+    def apply(self,x):
+        if not _scaled_dictionary_safe(self) or type(x) is not np.ndarray or x.dtype!=np.int16 or x.ndim!=2 or x.shape[1]!=self.shape[1] or not 1<=len(x)<=256:raise ValueError('scaled dictionary input')
+        z=x.astype(np.int64)@self.rows.astype(np.int64).T
+        return z[:,self.index]*self.scale.astype(np.int64)
+
+def _scaled_dictionary_safe(p):
+    if type(p) is not GlobalScaledDictionary or type(p.shape) is not tuple or len(p.shape)!=2:return False
+    o,n=p.shape
+    if type(o) is not int or type(n) is not int or not 1<=o<=4096 or not 1<=n<=4096 or o*n>1048576:return False
+    r,i,s=p.rows,p.index,p.scale
+    return (type(r) is np.ndarray and r.dtype in (np.int8,np.int16) and r.ndim==2 and r.shape[1]==n and 1<=len(r)<=o
+            and np.all(r>=-128) and np.all(r<=128)
+            and type(i) is np.ndarray and i.dtype==np.uint16 and i.shape==(o,) and int(i.max())<len(r)
+            and type(s) is np.ndarray and s.dtype==np.int16 and s.shape==(o,) and np.all(s>=-128) and np.all(s<=128))
+
+def verify_scaled_dictionary(p,w):
+    if not _domain(w) or not _scaled_dictionary_safe(p) or p.shape!=w.shape:return False
+    for i in range(0,len(w),128):
+        r=p.rows[p.index[i:i+128]].astype(np.int32)*p.scale[i:i+128,None].astype(np.int32)
+        if not np.array_equal(r,w[i:i+128]):return False
+    return True
+
+def discover_scaled_dictionary(w):
+    """Canonical primitive rows, including sign, integer multiples and zeros.
+    INT16 temporaries avoid overflow at the signed INT8 minimum (-128).
+    """
+    if not _domain(w):raise ValueError('global discovery budget')
+    mapping={};rows=[];index=[];scales=[]
+    for row in w:
+        r=row.astype(np.int16);d=int(np.gcd.reduce(np.abs(r)))
+        if d:
+            k=int(np.flatnonzero(r)[0])
+            if r[k]<0:d=-d
+            r=r//d
+        key=r.tobytes()
+        if key not in mapping:
+            mapping[key]=len(rows);rows.append(r)
+        index.append(mapping[key]);scales.append(d)
+    r=np.stack(rows)
+    if np.all(r>=-128) and np.all(r<=127):r=r.astype(np.int8)
+    p=GlobalScaledDictionary(w.shape,_immutable(r),_immutable(np.array(index,dtype=np.uint16)),_immutable(np.array(scales,dtype=np.int16)))
+    return p if p.bytes<w.nbytes and verify_scaled_dictionary(p,w) else None
+
 def discover_global(w,*,tile=64,max_rank=8):
     """Select the smallest verified global candidate; tile fallback otherwise.
     Storage selection is not a measured execution-time decision."""
     if type(tile) is not int or tile not in (32,64,128):raise ValueError('tile')
     p=discover_global_rank(w,max_rank=max_rank);q=discover_global_convolution(w);k=discover_global_kronecker(w)
     r=discover_global_dictionary(w)
-    candidates=[z for z in (p,q,k,r) if z is not None]
+    s=discover_scaled_dictionary(w)
+    candidates=[z for z in (p,q,k,r,s) if z is not None]
     return min(candidates,key=lambda z:z.bytes) if candidates else discover_tiled(w,tile=tile)

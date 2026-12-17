@@ -52,3 +52,18 @@ class GlobalStructureTests(unittest.TestCase):
         x=rng.integers(-32768,32768,(7,256),dtype=np.int16)
         np.testing.assert_array_equal(p.apply(x),x.astype(np.int64)@w.astype(np.int64).T)
         w[100,200]^=1;self.assertFalse(verify_dictionary(p,w))
+
+    def test_scaled_dictionary_exact_and_signed_extremes(self):
+        from axiom_gtc.global_structure import discover_scaled_dictionary,verify_scaled_dictionary
+        rng=np.random.default_rng(42)
+        basis=rng.integers(-4,5,(19,256),dtype=np.int16)
+        basis[:,0]=1
+        ids=np.arange(513)%19;scales=rng.integers(-31,32,513,dtype=np.int16)
+        w=(basis[ids]*scales[:,None]).astype(np.int8)
+        w[0]=0;w[1]=0;w[1,0]=-128;w[1,1]=1
+        p=discover_scaled_dictionary(w);self.assertIsNotNone(p)
+        self.assertTrue(verify_scaled_dictionary(p,w));self.assertLess(p.bytes,w.nbytes//8)
+        self.assertFalse(p.rows.flags.writeable)
+        x=rng.integers(-32768,32768,(7,256),dtype=np.int16)
+        np.testing.assert_array_equal(p.apply(x),x.astype(np.int64)@w.astype(np.int64).T)
+        w[100,200]^=1;self.assertFalse(verify_scaled_dictionary(p,w))

@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import statistics,time
 import numpy as np
-from .global_structure import (_domain,_immutable,discover_global_rank,discover_global_convolution,discover_global_kronecker,discover_global_dictionary,discover_tiled)
+from .global_structure import (_domain,_immutable,discover_global_rank,discover_global_convolution,discover_global_kronecker,discover_global_dictionary,discover_scaled_dictionary,discover_tiled)
 @dataclass(frozen=True)
 class DenseRoute:
     weight:np.ndarray
@@ -35,7 +35,7 @@ def select_global(w,calibration,holdout,*,max_bytes=None,rounds=3,include_tiles=
     if type(max_bytes) is not int or max_bytes<1:raise ValueError('storage cap')
     dense=DenseRoute(_immutable(w))
     routes=[('dense',dense)]
-    for name,fn in (('rank',discover_global_rank),('convolution',discover_global_convolution),('kronecker',discover_global_kronecker),('dictionary',discover_global_dictionary)):
+    for name,fn in (('rank',discover_global_rank),('convolution',discover_global_convolution),('kronecker',discover_global_kronecker),('dictionary',discover_global_dictionary),('scaled_dictionary',discover_scaled_dictionary)):
         p=fn(w)
         if p is not None:routes.append((name,p))
     if include_tiles:routes.append(('tiled',discover_tiled(w)))
