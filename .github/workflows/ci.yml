@@ -232,7 +232,7 @@ jobs:
           python benchmarks/pretrained_decode.py --model ${{ matrix.model }} --library build/native/libaxiom_gtc_native.so --extended --layers 8 | tee build/mixed/extended-decode.jsonl
           python -m pip install accelerate==1.10.1
           python benchmarks/pretrained_bundle.py --model ${{ matrix.model }} --arm prepare --path build/pretrained-bundle --library build/native/libaxiom_gtc_native.so | tee build/mixed/bundle-prepare.jsonl
-          for arm in dense packed tiled prefill; do
+          for arm in dense packed tiled prefill int8; do
             python benchmarks/hybrid_resource_probe.py --output "build/mixed/bundle-$arm.jsonl" -- python benchmarks/pretrained_bundle.py --model ${{ matrix.model }} --arm "$arm" --path build/pretrained-bundle --library build/native/libaxiom_gtc_native.so | tee "build/mixed/bundle-$arm-resource.jsonl"
             cat "build/mixed/bundle-$arm.jsonl"
           done

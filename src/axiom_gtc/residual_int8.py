@@ -1,0 +1,57 @@
+"""Opt-in residual-corrected INT8 activation execution.
+
+Two signed INT8 activation terms share one integer GEMM. Admission bounds
+real-arithmetic residual relative to reconstructed weights, not the original
+model; FP rounding is not formally certified. Unsupported routes fall back.
+"""
+import math
+from .packed_prefill import PackedPrefill
+
+def _signed_rows(bits,v,n):
+    import torch
+    if bits==8:return v
+    if bits!=4:raise ValueError('quantized row bits')
+    a=torch.stack((v&15,v>>4),dim=-1).reshape(len(v),-1)[:,:n]
+    return (a^8).to(torch.int8).sub_(8).contiguous()
+
+class ResidualInt8:
+    def __init__(self,plan,library,*,activation_atol=.02,min_rows=4,workspace=None):
+        import torch
+        if not math.isfinite(activation_atol) or activation_atol<0 or type(min_rows) is not int or not 1<=min_rows<=64:raise ValueError('INT8 activation policy')
+        self.plan=plan;self.atol=activation_atol;self.min_rows=min_rows
+        self.fallback=PackedPrefill(plan,library,workspace=workspace)
+        self._l1=0.
+        for bits,ids,v,s in plan.parts:
+            if bits==32:continue
+            q=_signed_rows(bits,v,plan.n)
+            l1=q.to(torch.int16).abs().sum(1).double()*s.double()
+            self._l1=max(self._l1,float(l1.max()))
+    def apply_with_report(self,x):
+        import torch
+        p=self.plan
+        def fallback(reason,bound=None):
+            return self.fallback.apply(x),{'route':'packed_fp32_activation','reason':reason,'real_residual_bound':bound}
+        if (not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.float32 or x.ndim!=2 or x.requires_grad or x.shape[1]!=p.n or not self.min_rows<=x.shape[0]<=1024 or p.n>65536 or x.shape[0]*p.n*p.o>200000000 or p._dense is not None or p._precision!='highest' or torch.get_float32_matmul_precision()!=p._precision or torch.is_autocast_enabled('cpu') or not torch.isfinite(x).all().item() or not hasattr(torch,'_int_mm')):
+            return fallback('input_or_backend')
+        if not math.isfinite(self._l1):return fallback('nonfinite_weight_bound')
+        if x.abs().max().item()>1e20:return fallback('activation_range')
+        def quant(t):
+            s=(t.abs().amax(1,keepdim=True)/127).clamp_min(1e-30)
+            q=(t/s).round().clamp(-127,127).to(torch.int8)
+            return q,s
+        q0,s0=quant(x);q1,s1=quant(x-q0.float()*s0)
+        error=float((x.double()-q0.double()*s0.double()-q1.double()*s1.double()).abs().max())
+        bound=error*self._l1
+        if not math.isfinite(bound) or bound>self.atol:return fallback('residual_budget',bound)
+        q=torch.cat((q0,q1),dim=0).contiguous();y=torch.empty((x.shape[0],p.o),dtype=torch.float32)
+        try:
+            for bits,ids,v,s in p.parts:
+                if bits==32:y[:,ids]=x@v.T;continue
+                w=_signed_rows(bits,v,p.n)
+                a,b=torch._int_mm(q,w.T).float().chunk(2,dim=0)
+                y[:,ids]=(a*s0+b*s1)*s[None,:]
+        except (RuntimeError,NotImplementedError,AttributeError):
+            return fallback('integer_backend_rejected',bound)
+        if not torch.isfinite(y).all().item():return fallback('nonfinite_output',bound)
+        return y,{'route':'residual_int8','reason':None,'real_residual_bound':bound}
+    def apply(self,x):return self.apply_with_report(x)[0]

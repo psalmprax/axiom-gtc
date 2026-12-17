@@ -20,7 +20,7 @@ def main():
     from transformers import AutoModelForCausalLM,AutoTokenizer,AutoConfig
     from huggingface_hub import snapshot_download
     from safetensors.torch import save_file,load_file
-    p=argparse.ArgumentParser();p.add_argument('--model',choices=MODELS,required=True);p.add_argument('--arm',choices=('prepare','dense','packed','tiled','prefill'),required=True);p.add_argument('--path',required=True);p.add_argument('--library',required=True);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--model',choices=MODELS,required=True);p.add_argument('--arm',choices=('prepare','dense','packed','tiled','prefill','int8'),required=True);p.add_argument('--path',required=True);p.add_argument('--library',required=True);args=p.parse_args()
     name,rev=MODELS[args.model];root=Path(args.path)
     # Packed restore is offline and does not request the source weight files.
     torch.set_num_threads(1);torch.set_float32_matmul_precision('highest')
@@ -68,7 +68,7 @@ def main():
         def factory():
             with init_empty_weights(include_buffers=False):
                 return AutoModelForCausalLM.from_config(config,trust_remote_code=False,torch_dtype=torch.float32)
-        model=load_bundle(factory,root/'bundle',args.library,max_rows=32,kernel=args.arm if args.arm in ('tiled','prefill') else 'batch')
+        model=load_bundle(factory,root/'bundle',args.library,max_rows=32,kernel=args.arm if args.arm in ('tiled','prefill','int8') else 'batch')
         model.tie_weights()
     load_ms=(time.perf_counter_ns()-t)/1e6;after=rss();fixture=load_file(str(root/'fixture.safetensors'))
     ts=[];correct=total=0;nll=0.;max_error=0.
@@ -91,5 +91,5 @@ def main():
                 logit=z.logits[:,-1];dc+=int((logit.argmax(-1)==y[:,j].argmax(-1)).sum());dn+=1
                 dnll+=float(torch.nn.functional.cross_entropy(logit,x[:,j+1]))
     if not decode:raise RuntimeError('empty cached evaluation')
-    print(json.dumps(dict(median_decode_ms=statistics.median(decode)/1e6,decode_samples=len(decode),decode_top1_agreement=dc/dn,decode_nll=dnll/dn,arm=args.arm,model=name,revision=rev,load_ms=load_ms,rss_before_kib=start,rss_after_load_kib=after,rss_after_inference_kib=rss(),median_prefill_ms=statistics.median(ts)/1e6,top1_agreement=correct/total,perplexity=math.exp(min(nll/total,700)),evaluated_tokens=total,max_logit_error=max_error,bundle_bytes=sum(f.stat().st_size for f in (root/'bundle').glob('*')) if args.arm in ('packed','tiled','prefill') else None)),flush=True)
+    print(json.dumps(dict(median_decode_ms=statistics.median(decode)/1e6,decode_samples=len(decode),decode_top1_agreement=dc/dn,decode_nll=dnll/dn,arm=args.arm,model=name,revision=rev,load_ms=load_ms,rss_before_kib=start,rss_after_load_kib=after,rss_after_inference_kib=rss(),median_prefill_ms=statistics.median(ts)/1e6,top1_agreement=correct/total,perplexity=math.exp(min(nll/total,700)),evaluated_tokens=total,max_logit_error=max_error,bundle_bytes=sum(f.stat().st_size for f in (root/'bundle').glob('*')) if args.arm in ('packed','tiled','prefill','int8') else None)),flush=True)
 if __name__=='__main__':main()
