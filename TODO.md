@@ -306,3 +306,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Affine-lattice Kronecker support normalization (common monomial offsets and per-axis gcd strides), optional existing native scalar backend, 640 local oracle comparisons. Native adapter pilot measured 8 matched cases; full wrapper integration CI separate. Small compact input normalization overhead and independent FLINT polynomial comparison remain open.
 
 - [x] Finite shared-pencil precomputed coordinates and parity-aggregated free routes (32 to 28 pair calls); stronger factored direct baseline (16 calls), 2148 exact local comparisons. Geometry remains slower than factored direct; general recursive construction and proof verification remain open.
+
+- [x] Tested and rejected a reduced-lane sparse scheduling heuristic; negative paired results documented, no production change. Persistent scheduling calibration remains open.

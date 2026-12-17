@@ -1046,3 +1046,19 @@ Three-variable 512 terms, 32-bit coefficients, stride 100:
 the compact 3D Python case regressed to 0.771x. Shared-host pilot,
 not independent FLINT polynomial comparison or full public native
 API benchmark.
+
+### Rejected reduced-lane scheduling experiment
+
+The candidate changed only sparse_convolve's worker selection from
+`workers=pairs<16384?1:std::min(workers,a.size());` to
+`workers=pairs<16384?1:std::min({workers,a.size(),pairs/8192});`.
+On isolated strict C++17 builds, prepacked native polynomial mode,
+four requested workers, 13 randomized paired rounds of five calls
+per arm, six support sizes and two exponent distributions, both
+routes matched the independent dictionary oracle.
+[12 matched cases](sparse-lane-threshold-isolated.csv): 128-term
+clustered 0.813x, 144-term random 0.821x, 160-term clustered 0.886x.
+At 192 and 256 terms both policies select four workers; differences
+there are measurement variation, not scheduler gains. The proposal
+is rejected: existing persistent lane policy retained. More
+representative holdouts and scheduling calibration remain open.
