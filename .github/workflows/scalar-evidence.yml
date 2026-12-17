@@ -1,11 +1,5 @@
 name: Scalar comparison evidence
 on:
-  push:
-    branches: ['feature/**']
-    paths:
-      - 'benchmarks/compare_scalar_backends.py'
-      - 'benchmarks/direct_scalar.cpp'
-      - '.github/workflows/scalar-evidence.yml'
   workflow_dispatch:
 permissions:
   contents: read

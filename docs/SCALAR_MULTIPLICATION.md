@@ -980,3 +980,5 @@ measurements. The separate scalar-evidence workflow builds the
 full checkout with both GMP and FLINT and uploads JSONL records.
 Independent dedicated-host validation, allocation profiling, and
 prepared-native comparisons remain open; shared CI timing is a pilot.
+
+The evidence job is also wired directly into the existing reference/native CI workflow so every exact head has an automated public API comparison; the standalone workflow remains available for manual dispatch.
