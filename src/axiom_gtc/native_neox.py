@@ -39,7 +39,7 @@ class NativeNeoX:
                 if hasattr(mod,'table'):
                     q,s=mod.table.q,mod.table.s
                     if tuple(q.shape)!=shape:raise ValueError('packed vocabulary shape')
-                    for i in range(0,len(q),1024):upload(8,np.arange(i,min(i+1024,len(q))),q[i:i+1024],s[i:i+1024])
+                    for i in range(0,len(q),1024):upload(16 if q.dtype==torch.int16 else 8,np.arange(i,min(i+1024,len(q))),q[i:i+1024],s[i:i+1024])
                 else:
                     for op in mod.ops:
                         p=op.plan

@@ -10,7 +10,7 @@ from .model_bundle import _layer
 
 MAX_SHARDS=4096
 MAX_BYTES=8_000_000_000
-def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03,compress_vocab=False):
+def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03,compress_vocab=False,vocab_bits=8):
     import torch
     from safetensors.torch import save_file
     from .mixed_precision import MixedLinear
@@ -34,7 +34,7 @@ def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03,compress_vocab=Fa
     omitted={x['name']+'.weight' for x in manifest};vocab=None
     if compress_vocab:
         from .packed_vocab import export_vocab
-        vocab=export_vocab(model,root)
+        vocab=export_vocab(model,root,bits=vocab_bits)
         names={vocab['embedding']+'.weight',vocab['head']+'.weight'}
         if names&omitted:raise ValueError('vocab overlap')
         omitted|=names

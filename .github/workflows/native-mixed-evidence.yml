@@ -21,12 +21,17 @@ jobs:
             revision: 2a259cdd96a4beb1cdf467512e3904197345f6a9
             cap: 3000000000
             label: pythia-28b
+          - model: EleutherAI/pythia-2.8b
+            revision: 2a259cdd96a4beb1cdf467512e3904197345f6a9
+            cap: 3000000000
+            label: pythia-28b-quality
     env:
       PYTHONPATH: src
       HF_HUB_DISABLE_TELEMETRY: '1'
       MODEL_ID: ${{ matrix.model }}
       MODEL_REVISION: ${{ matrix.revision }}
       PARAMETER_CAP: ${{ matrix.cap }}
+      LABEL: ${{ matrix.label }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -42,8 +47,10 @@ jobs:
       - run: |
           set -o pipefail
           mkdir -p build/native-mixed-results
+          policy=()
+          if [ "$LABEL" = pythia-28b-quality ]; then policy=(--vocab-bits 16 --body-atol .005 --body-rtol .005); fi
           for arm in prepare dense packed int8; do
-            python benchmarks/billion_sharded.py --model-id "$MODEL_ID" --revision "$MODEL_REVISION" --parameter-cap "$PARAMETER_CAP" --joint-vocab --arm "$arm" --path build/native-model --library build/native/libaxiom_gtc_native.so | tee "build/native-mixed-results/$arm.jsonl"
+            python benchmarks/billion_sharded.py --model-id "$MODEL_ID" --revision "$MODEL_REVISION" --parameter-cap "$PARAMETER_CAP" --joint-vocab "${policy[@]}" --arm "$arm" --path build/native-model --library build/native/libaxiom_gtc_native.so | tee "build/native-mixed-results/$arm.jsonl"
           done
           python benchmarks/native_mixed_bundle.py --path build/native-model --library build/native/libaxiom_gtc_native.so --rounds 2 | tee build/native-mixed-results/native.jsonl
           python benchmarks/compare_model_receipts.py --path build/native-model --receipts build/native-mixed-results | tee build/native-mixed-results/pareto.jsonl

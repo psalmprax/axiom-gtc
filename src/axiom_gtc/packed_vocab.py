@@ -1,28 +1,29 @@
-"""CPU rowwise INT8 vocabulary tables; no permanent dense reconstruction."""
+"""CPU rowwise INT8/INT16 vocabulary tables; no permanent dense reconstruction."""
 import torch
 from torch import nn
 from torch.nn import functional as F
 class VocabTable(nn.Module):
     def __init__(self,q,s):
         super().__init__()
-        if q.device.type!='cpu' or q.dtype!=torch.int8 or q.ndim!=2 or not 1<=q.shape[0]<=262144 or not 1<=q.shape[1]<=8192 or s.device.type!='cpu' or s.dtype!=torch.float32 or s.shape!=(len(q),) or not torch.isfinite(s).all().item() or (s<=0).any().item():raise ValueError('vocabulary payload')
+        if q.device.type!='cpu' or q.dtype not in (torch.int8,torch.int16) or q.ndim!=2 or not 1<=q.shape[0]<=262144 or not 1<=q.shape[1]<=8192 or s.device.type!='cpu' or s.dtype!=torch.float32 or s.shape!=(len(q),) or not torch.isfinite(s).all().item() or (s<=0).any().item():raise ValueError('vocabulary payload')
         self.register_buffer('q',q);self.register_buffer('s',s)
     @property
-    def logical_bytes(self):return self.q.numel()+4*self.s.numel()
+    def logical_bytes(self):return self.q.numel()*self.q.element_size()+4*self.s.numel()
     @classmethod
-    def quantize(cls,w,chunk=1024):
-        if w.device.type!='cpu' or w.dtype!=torch.float32 or w.ndim!=2 or not 1<=w.shape[0]<=262144 or not 1<=w.shape[1]<=8192 or type(chunk) is not int or not 1<=chunk<=4096:raise ValueError('vocabulary weight')
-        q=torch.empty(w.shape,dtype=torch.int8);s=torch.empty(len(w),dtype=torch.float32);err=0.
+    def quantize(cls,w,chunk=1024,*,bits=8):
+        if w.device.type!='cpu' or w.dtype!=torch.float32 or w.ndim!=2 or not 1<=w.shape[0]<=262144 or not 1<=w.shape[1]<=8192 or type(chunk) is not int or not 1<=chunk<=4096 or bits not in (8,16):raise ValueError('vocabulary weight')
+        dtype=torch.int8 if bits==8 else torch.int16;limit=2**(bits-1)-1
+        q=torch.empty(w.shape,dtype=dtype);s=torch.empty(len(w),dtype=torch.float32);err=0.
         for i in range(0,len(w),chunk):
             z=w[i:i+chunk].detach()
             if not torch.isfinite(z).all().item():raise ValueError('nonfinite vocabulary')
-            sc=(z.abs().amax(1)/127).clamp_min(torch.finfo(torch.float32).tiny)
-            v=(z/sc[:,None]).round().clamp(-127,127).to(torch.int8)
+            sc=(z.abs().amax(1)/limit).clamp_min(torch.finfo(torch.float32).tiny)
+            v=(z/sc[:,None]).round().clamp(-limit,limit).to(dtype)
             # Try an exactly representable binary scale. Select per row by
             # actual max reconstruction error, never worse than absmax.
             # This preserves integer-lattice tables that absmax would perturb.
             binary=torch.exp2(torch.ceil(torch.log2(sc))).clamp_min(torch.finfo(torch.float32).tiny)
-            vb=(z/binary[:,None]).round().clamp(-127,127).to(torch.int8)
+            vb=(z/binary[:,None]).round().clamp(-limit,limit).to(dtype)
             e0=(z-v.float()*sc[:,None]).abs().amax(1)
             e1=(z-vb.float()*binary[:,None]).abs().amax(1)
             use=torch.isfinite(binary)&torch.isfinite(e1)&(e1<=e0)
@@ -45,7 +46,7 @@ class PackedEmbedding(nn.Module):
 class PackedHead(nn.Module):
     def __init__(self,t,library=None,workspace=None):
         super().__init__();self.table=t;self.out_features,self.in_features=t.q.shape;self._ops=[];self.route_counts={}
-        if library is not None:
+        if library is not None and t.q.dtype==torch.int8:
             from .mixed_precision import MixedLinear
             from .residual_int8 import ResidualInt8
             # Views of existing INT8 vocabulary, no duplicated weights.
@@ -70,7 +71,7 @@ class PackedHead(nn.Module):
                 y[start:start+len(z),col:col+p.plan.o]=part;col+=p.plan.o
         return y.reshape(*x.shape[:-1],self.out_features)
 
-def export_vocab(model,root):
+def export_vocab(model,root,*,bits=8):
     from safetensors.torch import save_file
     e=model.get_input_embeddings();h=model.get_output_embeddings()
     if type(e) is not nn.Embedding or type(h) is not nn.Linear or h.bias is not None or e.max_norm is not None or e.weight.shape!=h.weight.shape:raise ValueError('unsupported embedding/head architecture')
@@ -79,7 +80,7 @@ def export_vocab(model,root):
     tables={};errors={}
     for name,w in [('embedding',e.weight),('head',h.weight)]:
         if name=='head' and tied:continue
-        t,err=VocabTable.quantize(w);tables[name+'_q']=t.q;tables[name+'_s']=t.s;errors[name]=err
+        t,err=VocabTable.quantize(w,bits=bits);tables[name+'_q']=t.q;tables[name+'_s']=t.s;errors[name]=err
     save_file(tables,str(root/'vocab.safetensors'))
     return {'embedding':en,'head':hn,'tied':tied,'shape':list(e.weight.shape),'logical_bytes':sum(t.numel()*t.element_size() for t in tables.values()),'max_weight_error':errors}
 

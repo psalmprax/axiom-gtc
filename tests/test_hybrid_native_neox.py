@@ -57,3 +57,27 @@ class NativeNeoXTests(unittest.TestCase):
             ref=restore_sharded(factory,root,lib,kernel='prefill')
             with torch.no_grad():y=ref(torch.from_numpy(ids)[None],use_cache=False).logits[0].numpy()
             np.testing.assert_allclose(op.run(ids),y,atol=5e-5,rtol=5e-5)
+
+    def test_int16_vocabulary_and_mixed_native(self):
+        import tempfile
+        from axiom_gtc.packed_vocab import VocabTable
+        from axiom_gtc.native_neox import NativeNeoX
+        from axiom_gtc.sharded_bundle import export_sharded,restore_sharded
+        from accelerate import init_empty_weights
+        torch.manual_seed(29);c=GPTNeoXConfig(vocab_size=97,hidden_size=32,num_hidden_layers=2,num_attention_heads=4,intermediate_size=64,max_position_embeddings=32,rotary_pct=.5,hidden_act='gelu')
+        m=GPTNeoXForCausalLM(c).eval().requires_grad_(False)
+        w=m.get_input_embeddings().weight.detach()
+        a,e8=VocabTable.quantize(w,bits=8);b,e16=VocabTable.quantize(w,bits=16)
+        self.assertLess(e16,e8);self.assertEqual(b.q.dtype,torch.int16);self.assertEqual(b.logical_bytes,w.numel()*2+len(w)*4)
+        layers={n:z for n,z in m.named_modules() if type(z) is torch.nn.Linear and z is not m.get_output_embeddings()}
+        cal={n:(torch.randn(5,z.in_features),torch.randn(6,z.in_features)) for n,z in layers.items()}
+        lib=os.environ['GTC_NATIVE_LIBRARY'];ids=np.arange(19,dtype=np.int64)
+        with tempfile.TemporaryDirectory() as d:
+            root=d+'/bundle';export_sharded(m,cal,root,atol=.005,rtol=.005,compress_vocab=True,vocab_bits=16)
+            op=NativeNeoX.from_bundle(c,root,lib,capacity=32);self.addCleanup(op.close)
+            def factory():
+                with init_empty_weights(include_buffers=False):return GPTNeoXForCausalLM(c)
+            # Compare native FP32-activation execution to the same packed weights.
+            ref=restore_sharded(factory,root,lib,kernel='prefill')
+            with torch.no_grad():y=ref(torch.from_numpy(ids)[None],use_cache=False).logits[0].numpy()
+            np.testing.assert_allclose(op.run(ids),y,atol=5e-5,rtol=5e-5)

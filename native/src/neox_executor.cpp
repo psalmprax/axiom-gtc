@@ -111,7 +111,7 @@ struct Matrix{
  }
  bool ready()const{return bits!=0&&(bits!=1||filled==o);}
  void lookup(S row,float*out)const{
-  if(bits==1){const S j=offset[row];for(S i=0;i<n;++i){out[i]=kind[row]==32?f[j*n+i]:(kind[row]==4?float(nibble(q4[j*((n+1)/2)+i/2],i)):float(q[j*n+i]))*s[row];}return;}
+  if(bits==1){const S j=offset[row];for(S i=0;i<n;++i){out[i]=kind[row]==32?f[j*n+i]:(kind[row]==4?float(nibble(q4[j*((n+1)/2)+i/2],i)):kind[row]==16?float(q16[j*n+i]):float(q[j*n+i]))*s[row];}return;}
   for(S i=0;i<n;++i)out[i]=bits==32?f[row*n+i]:(bits==8?float(q[row*n+i]):float(q16[row*n+i]))*s[row];
  }
  size_t bytes()const{return sizeof(float)*(f.size()+s.size()+b.size())+q.size()+sizeof(int16_t)*q16.size()+q4.size()+kind.size()+sizeof(S)*offset.size();}
@@ -144,6 +144,7 @@ struct Engine{
   if(a.bits==1){const S k=a.offset[j];switch(a.kind[j]){
    case 32:return fd(a.f.data()+k*a.n,in,a.n);
    case 4:return q4d(a.q4.data()+k*((a.n+1)/2),in,a.n)*a.s[j];
+   case 16:return q16d(a.q16.data()+k*a.n,in,a.n)*a.s[j];
    default:return qd(a.q.data()+k*a.n,in,a.n)*a.s[j];
   }}
   return a.bits==32?fd(a.f.data()+j*a.n,in,a.n):(a.bits==8?qd(a.q.data()+j*a.n,in,a.n):q16d(a.q16.data()+j*a.n,in,a.n))*a.s[j];
@@ -201,6 +202,7 @@ struct Engine{
     if(avx&&a.bits==1&&a.kind[j]!=32){
      const S k=a.offset[j];
      if(a.kind[j]==4)tile4(a.q4.data()+k*((a.n+1)/2),in+r0*a.n,a.n,count,tmp);
+     else if(a.kind[j]==16)tile_quant(a.q16.data()+k*a.n,in+r0*a.n,a.n,count,tmp);
      else tile_quant(a.q.data()+k*a.n,in+r0*a.n,a.n,count,tmp);
      for(S t=0;t<count;++t)tmp[t]*=a.s[j];
     }else if(avx&&(a.bits==8||a.bits==16)){
@@ -284,19 +286,20 @@ extern "C" int gtc_neox_packed_begin(void*h,S slot,const float*b,S bn){
  try{Matrix a;a.o=o;a.n=n;a.bits=1;a.kind.resize(o);a.offset.resize(o);a.s.resize(o,1.f);if(b)a.b.assign(b,b+o);e.matrices[slot]=std::move(a);return 0;}catch(...){return 2;}
 }
 extern "C" int gtc_neox_packed_rows(void*h,S slot,const int64_t*ids,S count,const void*w,S wn,const float*s,S sn,int bits){
- if(!h||!ids||!w||!count||(bits!=4&&bits!=8&&bits!=32))return 1;
+ if(!h||!ids||!w||!count||(bits!=4&&bits!=8&&bits!=16&&bits!=32))return 1;
  auto&e=*static_cast<Engine*>(h);if(e.pos||slot>=e.matrices.size())return 1;
  auto&a=e.matrices[slot];if(a.bits!=1||count>a.o-a.filled)return 1;
  const S stride=bits==4?(a.n+1)/2:a.n;
  if(wn!=count*stride||(bits==32?(s||sn||!finite(static_cast<const float*>(w),wn)):(!s||sn!=count||!finite(s,sn))))return 1;
  for(S i=0;i<count;++i){
   if(ids[i]<0||S(ids[i])>=a.o||a.kind[S(ids[i])]||(i&&ids[i]<=ids[i-1]))return 1;
-  if(bits!=32&&(s[i]<=0||s[i]>std::numeric_limits<float>::max()/128.f))return 1;
+  if(bits!=32&&(s[i]<=0||s[i]>std::numeric_limits<float>::max()/(bits==16?32768.f:128.f)))return 1;
  }
  try{
-  const S base=bits==4?a.q4.size()/stride:bits==8?a.q.size()/stride:a.f.size()/stride;
+  const S base=bits==4?a.q4.size()/stride:bits==8?a.q.size()/stride:bits==16?a.q16.size()/stride:a.f.size()/stride;
   if(bits==4){const auto*p=static_cast<const uint8_t*>(w);a.q4.insert(a.q4.end(),p,p+wn);}
   else if(bits==8){const auto*p=static_cast<const int8_t*>(w);a.q.insert(a.q.end(),p,p+wn);}
+  else if(bits==16){const auto*p=static_cast<const int16_t*>(w);a.q16.insert(a.q16.end(),p,p+wn);}
   else{const auto*p=static_cast<const float*>(w);a.f.insert(a.f.end(),p,p+wn);}
   for(S i=0;i<count;++i){const S j=S(ids[i]);a.kind[j]=uint8_t(bits);a.offset[j]=base+i;if(bits!=32)a.s[j]=s[i];}
   a.filled+=count;return 0;
