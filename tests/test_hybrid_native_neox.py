@@ -184,3 +184,20 @@ class NativeNeoXTests(unittest.TestCase):
         with torch.no_grad():ref=m(torch.from_numpy(ids)[None],use_cache=False).logits[0].numpy()
         np.testing.assert_allclose(z,ref,atol=5e-5,rtol=5e-5)
         np.testing.assert_array_equal(a.run(np.array([1],np.int64)),b.run(np.array([1],np.int64)))
+
+    def test_prefill_64_boundary(self):
+        from axiom_gtc.native_neox import NativeNeoX
+        torch.manual_seed(65)
+        c=GPTNeoXConfig(vocab_size=97,hidden_size=32,num_hidden_layers=2,num_attention_heads=4,intermediate_size=64,max_position_embeddings=128,rotary_pct=.5,hidden_act='gelu')
+        m=GPTNeoXForCausalLM(c).eval().requires_grad_(False)
+        ids=np.arange(97,dtype=np.int64)%97;lib=os.environ['GTC_NATIVE_LIBRARY']
+        a=NativeNeoX(m,lib,bits=16,capacity=128);self.addCleanup(a.close)
+        b=NativeNeoX(m,lib,bits=16,capacity=128);self.addCleanup(b.close)
+        y=a.run(ids)
+        z=np.concatenate((b.run(ids[:64]),b.run(ids[64:])))
+        np.testing.assert_array_equal(y,z)
+        b.reset()
+        np.testing.assert_allclose(b.run_range(ids,60,8),y[60:68],atol=5e-5,rtol=5e-5)
+        np.testing.assert_allclose(a.run(np.array([1],np.int64)),b.run(np.array([1],np.int64)),atol=5e-5,rtol=5e-5)
+        b.reset();b.enable_residual(.002,prefill=True)
+        np.testing.assert_allclose(b.run(ids),y,atol=5e-5,rtol=5e-5)

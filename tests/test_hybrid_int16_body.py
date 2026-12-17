@@ -23,7 +23,10 @@ class Int16BodyTests(unittest.TestCase):
         with self.assertRaises(ValueError):MixedLinear(w,a,b,precision_ladder=(16,8,32))
     @unittest.skipUnless(os.environ.get('GTC_NATIVE_LIBRARY'),'native optional')
     def test_native_int16_body(self):
-        from transformers import GPTNeoXConfig,GPTNeoXForCausalLM
+        try:
+            from transformers import GPTNeoXConfig,GPTNeoXForCausalLM
+            import accelerate
+        except ImportError:self.skipTest('transformers and accelerate optional')
         from axiom_gtc.sharded_bundle import export_sharded
         from axiom_gtc.native_neox import NativeNeoX
         torch.manual_seed(55);c=GPTNeoXConfig(vocab_size=97,hidden_size=32,num_hidden_layers=1,num_attention_heads=4,intermediate_size=64,max_position_embeddings=32,rotary_pct=.5,hidden_act='gelu')

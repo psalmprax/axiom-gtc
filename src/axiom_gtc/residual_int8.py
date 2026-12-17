@@ -53,6 +53,7 @@ class ResidualInt8:
             return self.fallback.apply(x),{'route':'packed_fp32_activation','reason':reason,'real_residual_bound':bound}
         if (not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.float32 or x.ndim!=2 or x.requires_grad or x.shape[1]!=p.n or not self.min_rows<=x.shape[0]<=1024 or p.n>65536 or x.shape[0]*p.n*p.o>200000000 or p._dense is not None or p._precision!='highest' or torch.get_float32_matmul_precision()!=p._precision or torch.is_autocast_enabled('cpu') or (self.backend=='torch' and not hasattr(torch,'_int_mm'))):
             return fallback('input_or_backend')
+        if not any(bits in (4,8) for bits,_,_,_ in p.parts):return fallback('no_int8_or_int4_rows')
         if self.backend=='amx' and not self._amx():return fallback('amx_unavailable')
         if not math.isfinite(self._l1):return fallback('nonfinite_weight_bound')
         if prepared is None:prepared=prepare_residual(x)
