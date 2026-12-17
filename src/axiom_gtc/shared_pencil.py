@@ -102,3 +102,73 @@ def reference_pencil(rows,weights):
     _check(rows,weights)
     multipliers=[sum(c*(-1 if (((i>>j)&(i>>(D+j))&1)^((i>>3)&(i>>(D+3))&1)) else 1) for j,c in enumerate(weights))%P for i in range(N)]
     return [_walsh([x*y%P for x,y in zip(_walsh(row),multipliers)],True) for row in rows]
+
+
+# Immutable coordinate plans for this fixed finite pencil.
+_PAIR_BLOCKS=tuple(tuple((i,i|(1<<j),i|(1<<(D+j)),i|(1<<j)|(1<<(D+j)))
+                    for i in range(N) if not i&((1<<j)|(1<<(D+j)))) for j in range(D))
+_EXCHANGE_MAPS=tuple(tuple(i^((((i>>j)^(i>>3))&1)<<j)^((((i>>j)^(i>>3))&1)<<3)
+                           ^((((i>>(D+j))^(i>>(D+3)))&1)<<(D+j))
+                           ^((((i>>(D+j))^(i>>(D+3)))&1)<<(D+3)) for i in range(N)) for j in range(3))
+
+def _pair_planned(row,j):
+    out=[0]*N
+    for a,b,c,d in _PAIR_BLOCKS[j]:
+        u,v,w,z=row[a],row[b],row[c],row[d]
+        out[a]=(u+v+w-z)*INV2%P
+        out[b]=(u+v-w+z)*INV2%P
+        out[c]=(u-v+w+z)*INV2%P
+        out[d]=(-u+v+w+z)*INV2%P
+    return out
+
+def _exchange_planned(row,j):return [row[i] for i in _EXCHANGE_MAPS[j]]
+
+def shared_pencil_optimized(rows,weights):
+    """Same geometric rectangle identity; aggregate free directions first."""
+    _check(rows,weights)
+    active=[(j,c) for j,c in enumerate(weights) if c]
+    out=[[0]*N for _ in LABELS];calls=0
+    if not active:return out,{'routed_pair_calls':0,'direct_pair_calls':0,'shared_free_endpoint_calls':0}
+    for side,w in CHARGED:
+        scale=_weight(w)
+        for j,c in active:
+            source=[0]*N
+            for i in side:
+                row=_exchange_planned(rows[i],j) if PARITY[i] else rows[i]
+                source=[(x+y)%P for x,y in zip(source,row)]
+            result=_pair_planned(_pair_planned(source,j),3);calls+=2
+            for i in side:
+                row=_exchange_planned(result,j) if PARITY[i] else result
+                out[i]=[(x+scale*c*y)%P for x,y in zip(out[i],row)]
+    # All free source labels of a given parity have identical routing
+    # to every destination of the other parity, with weight -1/2.
+    # Sum first, perform one auxiliary transform per direction.
+    for parity in (0,1):
+        source=[sum(rows[i][k] for i in range(4) if PARITY[i]==parity)%P for k in range(N)]
+        pre=_pair_planned(source,3);routed=[0]*N
+        for j,c in active:
+            row=_exchange_planned(pre,j)
+            routed=[(x-INV2*c*y)%P for x,y in zip(routed,row)]
+        result=_pair_planned(routed,3);calls+=2
+        for i in range(4):
+            if PARITY[i]!=parity:out[i]=[(x+y)%P for x,y in zip(out[i],result)]
+    return out,{'routed_pair_calls':calls,'direct_pair_calls':8*len(active),'shared_free_endpoint_calls':4}
+
+def factored_pencil(rows,weights):
+    """Stronger direct baseline: factor common auxiliary transform K_3.
+
+    K_3 commutes with every K_j and linearity gives
+    sum_j c_j K_3 K_j = K_3 (sum_j c_j K_j).
+    This finite simplification is not the general geometric construction.
+    """
+    _check(rows,weights)
+    active=[(j,c) for j,c in enumerate(weights) if c]
+    if not active:return [[0]*N for _ in LABELS],{'pair_calls':0}
+    out=[]
+    for row in rows:
+        total=[0]*N
+        for j,c in active:
+            y=_pair_planned(row,j)
+            total=[(x+c*v)%P for x,v in zip(total,y)]
+        out.append(_pair_planned(total,3))
+    return out,{'pair_calls':4*(len(active)+1)}

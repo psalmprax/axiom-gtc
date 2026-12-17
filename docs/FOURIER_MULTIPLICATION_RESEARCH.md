@@ -146,3 +146,34 @@ general construction requires larger q,L,m, multiple digit columns,
 matrix row weights and the recursive predictor/repair program;
 the fixed-tape address interchange and uniform bit-cost proof are
 still unimplemented. This is not a proof of the complete theorem.
+
+## Finite coordinate plans and stronger direct comparator
+
+Baseline 3b605df08136483422968008bec8aeb160458fb2.
+Precompute the small coordinate exchange and pair-kernel block maps.
+For the free rectangles of the four-label binary pencil, all sources
+of a fixed parity have the same weight and destination class. By
+linearity, sum those two source rows before their auxiliary transform,
+share weighted coordinate exchanges, and transform once for the
+destination class. This halves the free endpoint calls from eight
+to four, reducing the three-active-query geometric schedule from 32
+to 28 pair transforms. Zero weights are skipped.
+
+A stronger direct comparator factors the common auxiliary transform:
+K3 commutes with every Kj, so sum(cj K3 Kj) = K3 sum(cj Kj).
+This needs 4*(active_queries+1) pair calls when any weight is nonzero,
+or 16 calls for three. It is an elementary finite simplification,
+not the general paper's geometric algorithm.
+
+2148 local exact comparisons (1024 basis inputs and 50 seeded random
+weighted batches for each of the two new routes) against the full
+independent Walsh spectral reference. [Four matched medians](shared-pencil-plans-isolated.csv),
+11 randomized arm-order rounds, same finite input, full Python
+function including validation, reusable plans precomputed at import.
+Two active queries: original 4835.596 us, optimized geometry
+2001.855 us (2.416x), factored direct 676.238 us (7.151x).
+The second three-query case: 6761.417 vs 2849.445 vs 859.809 us.
+Despite improvement, the geometric route still loses to the stronger
+direct baseline. Retain all three routes as research comparators.
+No general recursive Fourier, tape complexity or sub-n-log-n
+multiplication completion claim.
