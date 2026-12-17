@@ -1,0 +1,65 @@
+"""Persistent native GPT-NeoX inference, default RoPE and exact GELU subset.
+
+The source model is used only during construction. Uniform rowwise INT8 is
+opt-in; this is not the mixed-precision sharded checkpoint format.
+"""
+import ctypes as C
+from threading import RLock
+import numpy as np
+class NativeNeoX:
+    def __init__(self,model,library,*,bits=32,capacity=128):
+        import torch
+        from transformers import GPTNeoXForCausalLM
+        if type(model) is not GPTNeoXForCausalLM or model.training or any(t.requires_grad or t.device.type!='cpu' or t.dtype!=torch.float32 for t in model.parameters()) or bits not in (8,32):raise ValueError('frozen CPU GPTNeoX FP32 source required')
+        c=model.config;self.v=c.vocab_size;self.d=c.hidden_size;self.depth=c.num_hidden_layers;self.cap=capacity;self.position=0;self.bits=bits
+        if c.hidden_act!='gelu' or getattr(c,'rope_scaling',None) is not None or type(capacity) is not int or not 1<=capacity<=min(c.max_position_embeddings,4096):raise ValueError('unsupported NeoX config')
+        rot=int(c.hidden_size//c.num_attention_heads*c.rotary_pct)
+        theta=float(getattr(c,'rope_theta',c.rotary_emb_base));tied=model.gpt_neox.embed_in.weight is model.embed_out.weight
+        self._lib=C.CDLL(str(library));self._lock=RLock();self._handle=None
+        lib=self._lib
+        lib.gtc_neox_create.argtypes=[C.c_size_t]*7+[C.c_float]*2+[C.c_int]*2;lib.gtc_neox_create.restype=C.c_void_p
+        lib.gtc_neox_destroy.argtypes=[C.c_void_p];lib.gtc_neox_destroy.restype=None
+        lib.gtc_neox_matrix.argtypes=[C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_int];lib.gtc_neox_matrix.restype=C.c_int
+        lib.gtc_neox_norm.argtypes=[C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t];lib.gtc_neox_norm.restype=C.c_int
+        lib.gtc_neox_weight_bytes.argtypes=[C.c_void_p];lib.gtc_neox_weight_bytes.restype=C.c_size_t
+        lib.gtc_neox_reset.argtypes=[C.c_void_p];lib.gtc_neox_reset.restype=C.c_int
+        lib.gtc_neox_run.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_int];lib.gtc_neox_run.restype=C.c_int
+        self._handle=lib.gtc_neox_create(self.v,self.d,c.num_attention_heads,self.depth,c.intermediate_size,rot,capacity,c.layer_norm_eps,theta,int(c.use_parallel_residual),int(tied))
+        if not self._handle:raise ValueError('NeoX native budget')
+        def matrix(slot,mod,shape):
+            if tuple(mod.weight.shape)!=shape:raise ValueError('matrix shape')
+            w=mod.weight.detach().contiguous().numpy();bias=getattr(mod,'bias',None);b=None if bias is None else bias.detach().contiguous().numpy()
+            if b is not None and b.shape!=(shape[0],):raise ValueError('bias shape')
+            if lib.gtc_neox_matrix(self._handle,slot,w.ctypes.data,w.size,None if b is None else b.ctypes.data,0 if b is None else b.size,bits):raise ValueError('native matrix rejected')
+        def norm(layer,*mods):
+            if any(m.eps!=c.layer_norm_eps or tuple(m.weight.shape)!=(self.d,) or tuple(m.bias.shape)!=(self.d,) for m in mods):raise ValueError('normalization shape')
+            w=np.concatenate([t.detach().contiguous().numpy() for m in mods for t in (m.weight,m.bias)])
+            if lib.gtc_neox_norm(self._handle,layer,w.ctypes.data,w.size):raise ValueError('native norm rejected')
+        try:
+            matrix(0,model.gpt_neox.embed_in,(self.v,self.d))
+            if not tied:matrix(1,model.embed_out,(self.v,self.d))
+            for i,b in enumerate(model.gpt_neox.layers):
+                j=2+4*i
+                matrix(j,b.attention.query_key_value,(3*self.d,self.d));matrix(j+1,b.attention.dense,(self.d,self.d))
+                matrix(j+2,b.mlp.dense_h_to_4h,(c.intermediate_size,self.d));matrix(j+3,b.mlp.dense_4h_to_h,(self.d,c.intermediate_size))
+                norm(i,b.input_layernorm,b.post_attention_layernorm)
+            norm(self.depth,model.gpt_neox.final_layer_norm)
+            self.weight_bytes=int(lib.gtc_neox_weight_bytes(self._handle));self.cache_bytes=2*self.depth*self.cap*self.d*4
+        except BaseException:self.close();raise
+    def reset(self):
+        with self._lock:
+            if not self._handle:raise ValueError('closed')
+            self._lib.gtc_neox_reset(self._handle);self.position=0
+    def run(self,ids,*,last_only=False,out=None):
+        if type(ids) is not np.ndarray or ids.dtype!=np.int64 or ids.ndim!=1 or not len(ids) or type(last_only) is not bool:raise ValueError('token contract')
+        with self._lock:
+            if not self._handle or len(ids)>self.cap-self.position or (1 if last_only else len(ids))*self.v>20000000:raise ValueError('capacity')
+            a=np.ascontiguousarray(ids);shape=(1 if last_only else len(a),self.v);y=np.empty(shape,np.float32) if out is None else out
+            if type(y) is not np.ndarray or y.dtype!=np.float32 or y.shape!=shape or not y.flags.c_contiguous or not y.flags.aligned or not y.flags.writeable or not a.flags.aligned or np.shares_memory(a,y):raise ValueError('output buffer')
+            if self._lib.gtc_neox_run(self._handle,a.ctypes.data,len(a),y.ctypes.data,y.size,int(last_only)):raise ValueError('native execution rejected')
+            self.position+=len(a);return y
+    def close(self):
+        with self._lock:
+            if self._handle:self._lib.gtc_neox_destroy(self._handle);self._handle=None
+    def __del__(self):
+        if getattr(self,'_handle',None):self.close()
