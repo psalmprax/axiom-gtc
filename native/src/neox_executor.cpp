@@ -16,7 +16,7 @@ using S=std::size_t;
 float dot_f(const float*a,const float*b,S n){
  float s=0;for(S i=0;i<n;++i)s+=a[i]*b[i];return s;
 }
-float dot_q(const int8_t*a,const float*b,S n){
+template<class T> float dot_q(const T*a,const float*b,S n){
  float s=0;for(S i=0;i<n;++i)s+=float(a[i])*b[i];return s;
 }
 #ifdef GTC_NEOX_AVX
@@ -26,49 +26,65 @@ float dot_f_avx(const float*a,const float*b,S n){
  for(;i+16<=n;i+=16){x=_mm256_fmadd_ps(_mm256_loadu_ps(a+i),_mm256_loadu_ps(b+i),x);y=_mm256_fmadd_ps(_mm256_loadu_ps(a+i+8),_mm256_loadu_ps(b+i+8),y);}
  alignas(32) float z[8];_mm256_store_ps(z,_mm256_add_ps(x,y));float s=0;for(float v:z)s+=v;for(;i<n;++i)s+=a[i]*b[i];return s;
 }
-__attribute__((target("avx2,fma")))
-float dot_q_avx(const int8_t*a,const float*b,S n){
+template<class T> __attribute__((target("avx2,fma")))
+__m256 load_quant(const T*a){
+ if constexpr(sizeof(T)==1){uint64_t raw;std::memcpy(&raw,a,8);return _mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_cvtsi64_si128(static_cast<int64_t>(raw))));}
+ else return _mm256_cvtepi32_ps(_mm256_cvtepi16_epi32(_mm_loadu_si128(reinterpret_cast<const __m128i*>(a))));
+}
+template<class T> __attribute__((target("avx2,fma")))
+float dot_q_avx(const T*a,const float*b,S n){
  __m256 x=_mm256_setzero_ps();S i=0;
- for(;i+8<=n;i+=8){
-  uint64_t raw;std::memcpy(&raw,a+i,8);
-  const auto q=_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_cvtsi64_si128(static_cast<int64_t>(raw))));
-  x=_mm256_fmadd_ps(q,_mm256_loadu_ps(b+i),x);
- }
+ for(;i+8<=n;i+=8)x=_mm256_fmadd_ps(load_quant(a+i),_mm256_loadu_ps(b+i),x);
  alignas(32) float z[8];_mm256_store_ps(z,x);float s=0;for(float v:z)s+=v;for(;i<n;++i)s+=float(a[i])*b[i];return s;
+}
+template<class T> __attribute__((target("avx2,fma")))
+void tile_quant(const T*w,const float*x,S n,S rows,float*out){
+ __m256 acc[4];for(S r=0;r<rows;++r)acc[r]=_mm256_setzero_ps();
+ S i=0;for(;i+8<=n;i+=8){const auto q=load_quant(w+i);
+  for(S r=0;r<rows;++r)acc[r]=_mm256_fmadd_ps(q,_mm256_loadu_ps(x+r*n+i),acc[r]);
+ }
+ for(S r=0;r<rows;++r){
+  alignas(32) float z[8];_mm256_store_ps(z,acc[r]);float s=0;for(float v:z)s+=v;
+  for(S j=i;j<n;++j)s+=float(w[j])*x[r*n+j];out[r]=s;
+ }
 }
 #endif
 struct Matrix{
- S o=0,n=0;int bits=0;std::vector<float> f,s,b;std::vector<int8_t> q;
+ S o=0,n=0;int bits=0;std::vector<float> f,s,b;std::vector<int8_t> q;std::vector<int16_t> q16;
  bool init(const float*w,const float*bias,S out,S in,int precision){
   o=out;n=in;bits=precision;if(bias)b.assign(bias,bias+o);
   if(bits==32)f.assign(w,w+o*n);
   else{
-   q.resize(o*n);s.resize(o);
+   if(bits==8)q.resize(o*n);else q16.resize(o*n);s.resize(o);
+   const float limit=bits==8?127.f:32767.f;
    for(S j=0;j<o;++j){
     float a=0;for(S i=0;i<n;++i)a=std::max(a,std::abs(w[j*n+i]));
-    s[j]=std::max(a/127.f,1e-30f);
-    for(S i=0;i<n;++i)q[j*n+i]=static_cast<int8_t>(std::max(-127.f,std::min(127.f,std::round(w[j*n+i]/s[j]))));
+    s[j]=std::max(a/limit,1e-30f);
+    for(S i=0;i<n;++i){const float z=std::max(-limit,std::min(limit,std::round(w[j*n+i]/s[j])));
+     if(bits==8)q[j*n+i]=static_cast<int8_t>(z);else q16[j*n+i]=static_cast<int16_t>(z);}
    }
   }
   return true;
  }
  void lookup(S row,float*out)const{
-  for(S i=0;i<n;++i)out[i]=bits==32?f[row*n+i]:float(q[row*n+i])*s[row];
+  for(S i=0;i<n;++i)out[i]=bits==32?f[row*n+i]:(bits==8?float(q[row*n+i]):float(q16[row*n+i]))*s[row];
  }
- size_t bytes()const{return sizeof(float)*(f.size()+s.size()+b.size())+q.size();}
+ size_t bytes()const{return sizeof(float)*(f.size()+s.size()+b.size())+q.size()+sizeof(int16_t)*q16.size();}
 };
 struct Engine{
- S v,d,h,l,m,rot,cap,hd,pos=0;float eps;bool parallel,tied;
+ S v,d,h,l,m,rot,cap,hd,pos=0,block_rows;float eps;bool parallel,tied;
  std::vector<Matrix> matrices;std::vector<std::vector<float>> norms;
  std::vector<float> keys,values,cosine,sine,x,u,qkv,query,att,attout,hidden,mlp,score,output;
+ std::vector<float> bx,bu,bqkv,batt,battout,bhidden,bmlp;
  using FD=float(*)(const float*,const float*,S);using QD=float(*)(const int8_t*,const float*,S);
- FD fd=dot_f;QD qd=dot_q;
+ FD fd=dot_f;QD qd=dot_q<int8_t>;
+ using Q16D=float(*)(const int16_t*,const float*,S);Q16D q16d=dot_q<int16_t>;bool avx=false;
  Engine(S V,S D,S H,S L,S M,S R,S C,float E,float theta,bool P,bool T):
- v(V),d(D),h(H),l(L),m(M),rot(R),cap(C),hd(D/H),eps(E),parallel(P),tied(T),
+ v(V),d(D),h(H),l(L),m(M),rot(R),cap(C),hd(D/H),block_rows(std::min(S(32),C)),eps(E),parallel(P),tied(T),
  matrices(2+4*L),norms(L+1),keys(L*C*D),values(L*C*D),cosine(C*(R/2)),sine(C*(R/2)),
- x(D),u(D),qkv(3*D),query(D),att(D),attout(D),hidden(M),mlp(D),score(C),output(V){
+ x(D),u(D),qkv(3*D),query(D),att(D),attout(D),hidden(M),mlp(D),score(C),output(V),bx(block_rows*D),bu(block_rows*D),bqkv(block_rows*3*D),batt(block_rows*D),battout(block_rows*D),bhidden(block_rows*M),bmlp(block_rows*D){
 #ifdef GTC_NEOX_AVX
- if(__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma")){fd=dot_f_avx;qd=dot_q_avx;}
+ if(__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma")){fd=dot_f_avx;qd=dot_q_avx<int8_t>;q16d=dot_q_avx<int16_t>;avx=true;}
 #endif
  for(S j=0;j<rot/2;++j){const float freq=static_cast<float>(std::pow(double(theta),-2.*double(j)/double(rot)));
   for(S p=0;p<cap;++p){const float t=float(p)*freq;cosine[p*(rot/2)+j]=std::cos(t);sine[p*(rot/2)+j]=std::sin(t);}
@@ -79,7 +95,7 @@ struct Engine{
   return std::all_of(norms.begin(),norms.end(),[](const auto& a){return !a.empty();});
  }
  void mat(const Matrix&a,const float*in,float*out)const{
-  for(S j=0;j<a.o;++j){const float z=a.bits==32?fd(a.f.data()+j*a.n,in,a.n):qd(a.q.data()+j*a.n,in,a.n)*a.s[j];out[j]=z+(a.b.empty()?0.f:a.b[j]);}
+  for(S j=0;j<a.o;++j){const float z=a.bits==32?fd(a.f.data()+j*a.n,in,a.n):(a.bits==8?qd(a.q.data()+j*a.n,in,a.n):q16d(a.q16.data()+j*a.n,in,a.n))*a.s[j];out[j]=z+(a.b.empty()?0.f:a.b[j]);}
  }
  void norm(const float*g,const float*b,const float*in,float*out)const{
   double mean=0,var=0;for(S i=0;i<d;++i)mean+=in[i];mean/=double(d);
@@ -87,8 +103,8 @@ struct Engine{
   const double inv=1/std::sqrt(var/double(d)+double(eps));
   for(S i=0;i<d;++i)out[i]=float((double(in[i])-mean)*inv)*g[i]+b[i];
  }
- void rope(float*a)const{
-  for(S j=0;j<rot/2;++j){const float c=cosine[pos*(rot/2)+j],s=sine[pos*(rot/2)+j],x0=a[j],x1=a[j+rot/2];a[j]=x0*c-x1*s;a[j+rot/2]=x1*c+x0*s;}
+ void rope(float*a,S at)const{
+  for(S j=0;j<rot/2;++j){const float c=cosine[at*(rot/2)+j],s=sine[at*(rot/2)+j],x0=a[j],x1=a[j+rot/2];a[j]=x0*c-x1*s;a[j+rot/2]=x1*c+x0*s;}
  }
  bool token(S id,bool emit){
   matrices[0].lookup(id,x.data());const float scale=1/std::sqrt(float(hd));
@@ -98,7 +114,7 @@ struct Engine{
    float*kc=keys.data()+layer*cap*d;float*vc=values.data()+layer*cap*d;
    for(S j=0;j<h;++j){
     float*q0=qkv.data()+j*3*hd;float*k0=q0+hd;float*v0=k0+hd;
-    rope(q0);rope(k0);
+    rope(q0,pos);rope(k0,pos);
     std::copy(q0,q0+hd,query.data()+j*hd);
     std::copy(k0,k0+hd,kc+pos*d+j*hd);std::copy(v0,v0+hd,vc+pos*d+j*hd);
    }
@@ -121,6 +137,67 @@ struct Engine{
    if(!std::all_of(output.begin(),output.end(),[](float z){return std::isfinite(z);}))return false;}
   ++pos;return true;
  }
+ 
+ void mat_batch(const Matrix&a,const float*in,float*out,S rows)const{
+  for(S j=0;j<a.o;++j){
+   const float bias=a.b.empty()?0.f:a.b[j];
+   for(S r0=0;r0<rows;r0+=4){
+    const S count=std::min(S(4),rows-r0);float tmp[4];
+#ifdef GTC_NEOX_AVX
+    if(avx&&a.bits!=32){
+     if(a.bits==8)tile_quant(a.q.data()+j*a.n,in+r0*a.n,a.n,count,tmp);
+     else tile_quant(a.q16.data()+j*a.n,in+r0*a.n,a.n,count,tmp);
+     for(S t=0;t<count;++t)tmp[t]*=a.s[j];
+    }else
+#endif
+    for(S t=0;t<count;++t){
+     const float*x0=in+(r0+t)*a.n;
+     tmp[t]=a.bits==32?fd(a.f.data()+j*a.n,x0,a.n):(a.bits==8?qd(a.q.data()+j*a.n,x0,a.n):q16d(a.q16.data()+j*a.n,x0,a.n))*a.s[j];
+    }
+    for(S t=0;t<count;++t)out[(r0+t)*a.o+j]=tmp[t]+bias;
+   }
+  }
+ }
+ bool batch(const int64_t*ids,S rows,float*out,bool all,bool emit_last){
+  for(S row=0;row<rows;++row)matrices[0].lookup(S(ids[row]),bx.data()+row*d);
+  const float scale=1/std::sqrt(float(hd));
+  for(S layer=0;layer<l;++layer){
+   const auto&n=norms[layer];const S slot=2+layer*4;
+   for(S row=0;row<rows;++row)norm(n.data(),n.data()+d,bx.data()+row*d,bu.data()+row*d);
+   mat_batch(matrices[slot],bu.data(),bqkv.data(),rows);
+   float*kc=keys.data()+layer*cap*d;float*vc=values.data()+layer*cap*d;
+   for(S row=0;row<rows;++row)for(S j=0;j<h;++j){
+    float*q0=bqkv.data()+row*3*d+j*3*hd;float*k0=q0+hd;float*v0=k0+hd;
+    rope(q0,pos+row);rope(k0,pos+row);
+    std::copy(k0,k0+hd,kc+(pos+row)*d+j*hd);std::copy(v0,v0+hd,vc+(pos+row)*d+j*hd);
+   }
+   for(S row=0;row<rows;++row)for(S j=0;j<h;++j){
+    const S end=pos+row;const float*q0=bqkv.data()+row*3*d+j*3*hd;float mx=-std::numeric_limits<float>::infinity();
+    for(S t=0;t<=end;++t){score[t]=fd(q0,kc+t*d+j*hd,hd)*scale;mx=std::max(mx,score[t]);}
+    double den=0;for(S t=0;t<=end;++t){score[t]=std::exp(score[t]-mx);den+=score[t];}
+    float*z=batt.data()+row*d+j*hd;std::fill(z,z+hd,0.f);
+    for(S t=0;t<=end;++t){const float p=float(score[t]/den);for(S i=0;i<hd;++i)z[i]+=p*vc[t*d+j*hd+i];}
+   }
+   mat_batch(matrices[slot+1],batt.data(),battout.data(),rows);
+   if(!parallel){for(S i=0;i<rows*d;++i)bx[i]+=battout[i];}
+   for(S row=0;row<rows;++row)norm(n.data()+2*d,n.data()+3*d,bx.data()+row*d,bu.data()+row*d);
+   mat_batch(matrices[slot+2],bu.data(),bhidden.data(),rows);
+   for(S i=0;i<rows*m;++i){float&a=bhidden[i];a=.5f*a*(1+std::erf(a*.7071067811865475f));}
+   mat_batch(matrices[slot+3],bhidden.data(),bmlp.data(),rows);
+   for(S i=0;i<rows*d;++i)bx[i]+=parallel?battout[i]+bmlp[i]:bmlp[i];
+  }
+  if(!std::all_of(bx.begin(),bx.begin()+rows*d,[](float a){return std::isfinite(a);}))return false;
+  const auto&n=norms[l];const Matrix&head=matrices[tied?0:1];
+  if(all){
+   for(S row=0;row<rows;++row)norm(n.data(),n.data()+d,bx.data()+row*d,bu.data()+row*d);
+   mat_batch(head,bu.data(),out,rows);
+   if(!std::all_of(out,out+rows*v,[](float a){return std::isfinite(a);}))return false;
+  }else if(emit_last){
+   norm(n.data(),n.data()+d,bx.data()+(rows-1)*d,u.data());mat(head,u.data(),out);
+   if(!std::all_of(out,out+v,[](float a){return std::isfinite(a);}))return false;
+  }
+  pos+=rows;return true;
+ }
 };
 bool finite(const float*p,S n){return p&&std::all_of(p,p+n,[](float a){return std::isfinite(a);});}
 }
@@ -131,7 +208,7 @@ extern "C" void* gtc_neox_create(S v,S d,S h,S l,S m,S rot,S cap,float eps,float
 }
 extern "C" void gtc_neox_destroy(void*h){delete static_cast<Engine*>(h);}
 extern "C" int gtc_neox_matrix(void*h,S slot,const float*w,S wn,const float*b,S bn,int bits){
- if(!h||(bits!=8&&bits!=32))return 1;
+ if(!h||(bits!=8&&bits!=16&&bits!=32))return 1;
  auto&e=*static_cast<Engine*>(h);if(e.pos||slot>=e.matrices.size()||e.matrices[slot].bits||(slot==1&&e.tied))return 1;
  S o=e.v,n=e.d;
  if(slot>=2){switch((slot-2)%4){case 0:o=3*e.d;break;case 1:o=e.d;break;case 2:o=e.m;break;default:o=e.d;n=e.m;break;}}
@@ -157,6 +234,13 @@ extern "C" int gtc_neox_run(void*h,const int64_t*ids,S count,float*out,S out_n,i
  if(!e.ready()||count>e.cap-e.pos||out_n!=(last?e.v:count*e.v)||out_n>20000000)return 1;
  for(S i=0;i<count;++i)if(ids[i]<0||S(ids[i])>=e.v)return 1;
  const S before=e.pos;
- for(S i=0;i<count;++i){if(!e.token(S(ids[i]),!last||i+1==count)){e.pos=before;return 2;}if(!last||i+1==count)std::copy(e.output.begin(),e.output.end(),out+(last?0:i*e.v));}
+ for(S i=0;i<count;){
+  const S rows=std::min(e.block_rows,count-i);
+  if(rows>=4){if(!e.batch(ids+i,rows,out+(last?0:i*e.v),!last,i+rows==count)){e.pos=before;return 2;}i+=rows;}
+  else{const bool emit=!last||i+1==count;if(!e.token(S(ids[i]),emit)){e.pos=before;return 2;}
+   if(emit)std::copy(e.output.begin(),e.output.end(),out+(last?0:i*e.v));
+   ++i;
+  }
+ }
  return 0;
 }

@@ -12,7 +12,7 @@ def main():
     tok=AutoTokenizer.from_pretrained(root,local_files_only=True,trust_remote_code=False)
     x=tok(EVAL[0],return_tensors='pt',truncation=True,max_length=24).input_ids[0];ids=x.numpy();n=len(ids)
     if n<12:raise ValueError('prompt too short')
-    lib=os.environ['GTC_NATIVE_LIBRARY'];arms={'native_fp32':NativeNeoX(m,lib,capacity=32),'native_int8':NativeNeoX(m,lib,bits=8,capacity=32)}
+    lib=os.environ['GTC_NATIVE_LIBRARY'];arms={'native_fp32':NativeNeoX(m,lib,capacity=32),'native_int8':NativeNeoX(m,lib,bits=8,capacity=32),'native_int16':NativeNeoX(m,lib,bits=16,capacity=32),'native_mixed_vocab16':NativeNeoX(m,lib,bits=8,vocab_bits=16,capacity=32)}
     with torch.inference_mode():
         ref=m(x[None],use_cache=False).logits[0].numpy()
         results={}

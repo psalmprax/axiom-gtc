@@ -7,11 +7,11 @@ import ctypes as C
 from threading import RLock
 import numpy as np
 class NativeNeoX:
-    def __init__(self,model,library,*,bits=32,capacity=128):
+    def __init__(self,model,library,*,bits=32,vocab_bits=None,capacity=128):
         import torch
         from transformers import GPTNeoXForCausalLM
-        if type(model) is not GPTNeoXForCausalLM or model.training or any(t.requires_grad or t.device.type!='cpu' or t.dtype!=torch.float32 for t in model.parameters()) or bits not in (8,32):raise ValueError('frozen CPU GPTNeoX FP32 source required')
-        c=model.config;self.v=c.vocab_size;self.d=c.hidden_size;self.depth=c.num_hidden_layers;self.cap=capacity;self.position=0;self.bits=bits
+        if type(model) is not GPTNeoXForCausalLM or model.training or any(t.requires_grad or t.device.type!='cpu' or t.dtype!=torch.float32 for t in model.parameters()) or bits not in (8,16,32) or vocab_bits not in (None,8,16,32):raise ValueError('frozen CPU GPTNeoX FP32 source required')
+        c=model.config;self.v=c.vocab_size;self.d=c.hidden_size;self.depth=c.num_hidden_layers;self.cap=capacity;self.position=0;self.bits=bits;self.vocab_bits=bits if vocab_bits is None else vocab_bits
         if c.hidden_act!='gelu' or getattr(c,'rope_scaling',None) is not None or type(capacity) is not int or not 1<=capacity<=min(c.max_position_embeddings,4096):raise ValueError('unsupported NeoX config')
         rot=int(c.hidden_size//c.num_attention_heads*c.rotary_pct)
         theta=float(getattr(c,'rope_theta',c.rotary_emb_base));tied=model.gpt_neox.embed_in.weight is model.embed_out.weight
@@ -30,7 +30,7 @@ class NativeNeoX:
             if tuple(mod.weight.shape)!=shape:raise ValueError('matrix shape')
             w=mod.weight.detach().contiguous().numpy();bias=getattr(mod,'bias',None);b=None if bias is None else bias.detach().contiguous().numpy()
             if b is not None and b.shape!=(shape[0],):raise ValueError('bias shape')
-            if lib.gtc_neox_matrix(self._handle,slot,w.ctypes.data,w.size,None if b is None else b.ctypes.data,0 if b is None else b.size,bits):raise ValueError('native matrix rejected')
+            if lib.gtc_neox_matrix(self._handle,slot,w.ctypes.data,w.size,None if b is None else b.ctypes.data,0 if b is None else b.size,self.vocab_bits if slot<2 else bits):raise ValueError('native matrix rejected')
         def norm(layer,*mods):
             if any(m.eps!=c.layer_norm_eps or tuple(m.weight.shape)!=(self.d,) or tuple(m.bias.shape)!=(self.d,) for m in mods):raise ValueError('normalization shape')
             w=np.concatenate([t.detach().contiguous().numpy() for m in mods for t in (m.weight,m.bias)])
