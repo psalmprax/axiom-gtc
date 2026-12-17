@@ -238,6 +238,10 @@ jobs:
             python benchmarks/hybrid_resource_probe.py --output "build/mixed/bundle-$arm.jsonl" -- python benchmarks/pretrained_bundle.py --model ${{ matrix.model }} --arm "$arm" --path build/pretrained-bundle --library build/native/libaxiom_gtc_native.so | tee "build/mixed/bundle-$arm-resource.jsonl"
             cat "build/mixed/bundle-$arm.jsonl"
           done
+          python -m pip install pyarrow==21.0.0
+          for arm in dense packed; do
+            python benchmarks/standard_corpus.py --path build/pretrained-bundle --library build/native/libaxiom_gtc_native.so --arm "$arm" --max-tokens 512 | tee "build/mixed/wikitext-$arm.jsonl"
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: pretrained-mixed-${{ matrix.model }}

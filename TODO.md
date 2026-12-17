@@ -423,3 +423,6 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 
 - [x] First full Pythia-1B transformer-body sharded restoration passed on 27911ea (64 linears, 256 shards, 79.59% parameter coverage, 24 distinct positions; remaining state dense; slower than FP32).
 - [x] Add independently checked rational-function cancellation with original pole guards and sharded residual INT8 comparison (new-head evidence pending).
+
+## H41–H57
+See [H41–H57 evidence ledger](docs/h41-h57.md). Bounded prototypes are not phase completion. Remaining: full native transformer scheduling, AMX, broader exact/approximate graph certificates and discovery, standardized full-corpus and quality gates, dedicated llama.cpp comparison, >2B execution, dedicated GPU/energy measurements.

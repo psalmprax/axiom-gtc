@@ -3,7 +3,7 @@
 All supported non-output linear modules are exported in bounded row shards.
 Embeddings, output head, normalization and unadmitted rows remain dense.
 """
-import argparse,json,math,resource,statistics,time
+import argparse,json,math,resource,statistics,time,re
 from pathlib import Path
 import torch
 from billion_model import MODEL,REVISION
@@ -15,17 +15,18 @@ def main():
     from transformers import AutoModelForCausalLM,AutoTokenizer,AutoConfig
     from huggingface_hub import snapshot_download
     from safetensors.torch import save_file,load_file
-    p=argparse.ArgumentParser();p.add_argument('--arm',choices=('prepare','dense','packed','int8'),required=True);p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--threads',type=int,default=2);p.add_argument('--joint-vocab',action='store_true');args=p.parse_args()
-    if not 1<=args.threads<=8:raise ValueError('thread budget')
+    p=argparse.ArgumentParser();p.add_argument('--arm',choices=('prepare','dense','packed','int8'),required=True);p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--threads',type=int,default=2);p.add_argument('--joint-vocab',action='store_true');p.add_argument('--model-id',default=MODEL);p.add_argument('--revision',default=REVISION);p.add_argument('--parameter-cap',type=int,default=2_000_000_000);args=p.parse_args()
+    if not 1<=args.threads<=8 or not re.fullmatch(r'[0-9a-f]{40}',args.revision) or not 1_000_000_000<=args.parameter_cap<=8_000_000_000:raise ValueError('benchmark budget or unpinned revision')
     torch.set_num_threads(args.threads);torch.set_float32_matmul_precision('highest');root=Path(args.path)
     if args.arm=='prepare':
         root.mkdir(parents=True,exist_ok=True)
-        path=snapshot_download(MODEL,revision=REVISION,allow_patterns=['*.json','*.safetensors','*.txt','*.model'])
+        path=snapshot_download(args.model_id,revision=args.revision,allow_patterns=['*.json','*.safetensors','*.txt','*.model'])
         tok=AutoTokenizer.from_pretrained(path,local_files_only=True,trust_remote_code=False)
         model=AutoModelForCausalLM.from_pretrained(path,local_files_only=True,trust_remote_code=False,use_safetensors=True,torch_dtype=torch.float32).eval().requires_grad_(False)
         model.config.save_pretrained(root/'config')
         params=sum(p.numel() for p in model.parameters())
-        (root/'source.json').write_text(json.dumps(dict(path=path,revision=REVISION,parameters=params)),encoding='utf-8')
+        if params>args.parameter_cap:raise ValueError('model parameter cap')
+        (root/'source.json').write_text(json.dumps(dict(path=path,model=args.model_id,revision=args.revision,parameters=params)),encoding='utf-8')
         def tokens(texts,limit):return [tok(t,return_tensors='pt',truncation=True,max_length=limit).input_ids for t in texts]
         train=tokens(TRAIN[:1],16);admission=tokens(ADMISSION[:1],16);ev=tokens(EVAL,24)
         if any(x.numel()<17 for x in ev):raise ValueError('evaluation prompt too short')
@@ -45,8 +46,9 @@ def main():
         a,b=capture(train),capture(admission)
         info=export_sharded(model,{n:(a[n],b[n]) for n in selected},root/'bundle',compress_vocab=args.joint_vocab)
         save_file({f'x{i}':x for i,x in enumerate(ev)},str(root/'fixture.safetensors'))
-        print(json.dumps(dict(arm='prepare',model=MODEL,revision=REVISION,parameters=params,selected_parameter_fraction=info['selected_dense_bytes']/4/params,**info)),flush=True);return
+        print(json.dumps(dict(arm='prepare',model=args.model_id,revision=args.revision,parameters=params,selected_parameter_fraction=info['selected_dense_bytes']/4/params,**info)),flush=True);return
     source=json.loads((root/'source.json').read_text());t=time.perf_counter_ns()
+    if source.get('model',MODEL)!=args.model_id or source['revision']!=args.revision or source['parameters']>args.parameter_cap:raise ValueError('source revision or parameter mismatch')
     if args.arm=='dense':
         model=AutoModelForCausalLM.from_pretrained(source['path'],local_files_only=True,trust_remote_code=False,use_safetensors=True,torch_dtype=torch.float32).eval().requires_grad_(False)
     else:
@@ -68,5 +70,5 @@ def main():
     routes={}
     for mod in model.modules():
         for k,v in getattr(mod,'route_counts',{}).items():routes[k]=routes.get(k,0)+v
-    print(json.dumps(dict(activation_routes=routes,arm=args.arm,model=MODEL,revision=REVISION,parameters=source['parameters'],load_ms=load_ms,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,distinct_positions=targets.numel(),metrics=metrics,bundle_bytes=sum(f.stat().st_size for f in (root/'bundle').glob('*')) if args.arm in ('packed','int8') else None)),flush=True)
+    print(json.dumps(dict(activation_routes=routes,arm=args.arm,model=args.model_id,revision=args.revision,parameters=source['parameters'],load_ms=load_ms,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,distinct_positions=targets.numel(),metrics=metrics,bundle_bytes=sum(f.stat().st_size for f in (root/'bundle').glob('*')) if args.arm in ('packed','int8') else None)),flush=True)
 if __name__=='__main__':main()
