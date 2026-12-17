@@ -426,3 +426,9 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 
 ## H41–H57
 See [H41–H57 evidence ledger](docs/h41-h57.md). Bounded prototypes are not phase completion. Remaining: full native transformer scheduling, AMX, broader exact/approximate graph certificates and discovery, standardized full-corpus and quality gates, dedicated llama.cpp comparison, >2B execution, dedicated GPU/energy measurements.
+
+## Native transformer continuation
+- [x] Persistent native latent-model prefill and KV decode baseline; tests/benchmark pending.
+- [x] Attention, normalization and GELU real-arithmetic bounds; sequential nonlinear shared dictionary.
+- [x] Full WikiText-2 workflow, real byte-language-model training and pinned Pythia-2.8B pilot.
+- [ ] Native pretrained transformer architecture, fully batched optimized prefill, certified IEEE roundoff, broader accuracy and repeatable dedicated-host speed comparison, actual AMX execution on capable hardware. No claim of completion until evidence.
