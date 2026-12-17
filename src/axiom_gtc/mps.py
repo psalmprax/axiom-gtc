@@ -46,3 +46,24 @@ class MatrixProductState:
         t=self._cores[0]
         for c in self._cores[1:]:t=np.tensordot(t,c,axes=(-1,0))
         return t.reshape(-1)
+
+    def expectation_product(self,operators):
+        """Contract local observables without dense state materialization."""
+        if type(operators) is not dict or any(type(i) is not int or not 0<=i<self.n or not isinstance(g,np.ndarray) or g.shape!=(2,2) or not np.isfinite(g).all() for i,g in operators.items()):raise ValueError('observable domain')
+        env=np.ones((1,1),np.complex128)
+        for i,c in enumerate(self._cores):
+            g=operators.get(i,np.eye(2))
+            env=np.einsum('ab,asr,ts,btu->ru',env,c,g,c.conj(),optimize=True)
+        return complex(env[0,0])
+
+    def distant_two(self,i,j,g):
+        """Route arbitrary two-site gates with nearest-neighbor swaps.
+        The accumulated truncation estimate includes routing swaps.
+        """
+        if type(i) is not int or type(j) is not int or not 0<=i<j<self.n or self.steps+2*(j-i-1)+1>self.max_steps:raise ValueError('routing budget')
+        if not isinstance(g,np.ndarray) or g.shape!=(4,4) or not np.isfinite(g).all() or not np.allclose(g.conj().T@g,np.eye(4),rtol=1e-12,atol=1e-12):raise ValueError('unitary gate')
+        swap=np.array([[1,0,0,0],[0,0,1,0],[0,1,0,0],[0,0,0,1]],np.complex128)
+        for k in range(j-1,i,-1):self.two(k,swap)
+        self.two(i,g)
+        for k in range(i+1,j):self.two(k,swap)
+        return self
