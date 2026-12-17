@@ -8,7 +8,7 @@ on:
         default: false
   push:
     branches: ['feature/native-transformer-continuation']
-    paths: ['src/axiom_gtc/native_neox.py','native/src/neox_executor.cpp','benchmarks/native_mixed_bundle.py','benchmarks/compare_model_receipts.py','benchmarks/standard_corpus.py','.github/workflows/native-mixed-evidence.yml']
+    paths: ['src/axiom_gtc/native_neox.py','native/src/neox_executor.cpp','benchmarks/native_mixed_bundle.py','benchmarks/compare_model_receipts.py','benchmarks/standard_corpus.py','benchmarks/onnx_native_model.py','.github/workflows/native-mixed-evidence.yml']
 permissions:
   contents: read
 jobs:
@@ -85,6 +85,10 @@ jobs:
             python benchmarks/standard_corpus.py --sharded --path build/native-model --library build/native/libaxiom_gtc_native.so --arm "$arm" --threads 2 --max-tokens "$tokens" --window 64 --stride 32 | tee "build/native-mixed-results/corpus-$arm.jsonl"
           done
           python benchmarks/compare_native_corpus.py build/native-mixed-results | tee build/native-mixed-results/corpus-comparison.jsonl
+          if [ "$LABEL" = pythia-70m ]; then
+            python -m pip install onnx==1.19.1 onnxruntime==1.23.2
+            python benchmarks/onnx_native_model.py --path build/native-model --library build/native/libaxiom_gtc_native.so | tee build/native-mixed-results/onnx-model.jsonl
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

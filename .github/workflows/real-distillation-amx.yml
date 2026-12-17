@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['feature/native-transformer-continuation']
-    paths: ['benchmarks/real_corpus_distillation.py', '.github/workflows/real-distillation-amx.yml']
+    paths: ['benchmarks/real_corpus_distillation.py','benchmarks/adaptive_real_training.py', '.github/workflows/real-distillation-amx.yml']
 permissions:
   contents: read
 jobs:
@@ -24,6 +24,7 @@ jobs:
           set -o pipefail
           mkdir -p build/distillation
           PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/real_corpus_distillation.py | tee build/distillation/metrics.jsonl
+          PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/adaptive_real_training.py | tee build/distillation/adaptive.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
