@@ -321,23 +321,31 @@ struct Engine{
  }
  bool set_residual(double tol,bool prefill){
   if(!std::isfinite(tol)||tol<0||tol>0.1||pos||!ready()||(prefill&&tol>0&&blas_prefill))return false;
-  residual_atol=tol;residual_prefill=prefill;residual_rows=fallback_rows=0;
+  // Stage all allocations and metadata before publishing the new policy.
+  // A failed allocation leaves the previously usable engine unchanged.
   const bool eligible=std::any_of(matrices.begin(),matrices.end(),[](const Matrix&a){return !a.q.empty()||!a.q4.empty();});
-  if(tol&&avx&&eligible){const S maxn=std::max(d,m);prepared.q0.reserve(maxn);prepared.q1.reserve(maxn);if(prefill){batch_prepared.resize(block_rows);for(auto&p:batch_prepared){p.q0.reserve(maxn);p.q1.reserve(maxn);}}}
-  if(!prefill||!tol||!eligible||!avx)std::vector<ResidualInput>().swap(batch_prepared);
-  if(!tol||!eligible||!avx){std::vector<int8_t>().swap(prepared.q0);std::vector<int8_t>().swap(prepared.q1);}
-  for(auto&a:matrices){
-   a.l1.clear();a.shift_sums.clear();if(!tol||!avx||!a.ready()||a.bits==32||a.bits==16||(a.bits==1&&a.q.empty()&&a.q4.empty())){std::vector<double>().swap(a.l1);std::vector<int32_t>().swap(a.shift_sums);continue;}
-   a.l1.resize(a.o);if(vnni)a.shift_sums.resize(a.o);
-   for(S j=0;j<a.o;++j){
-    const int bits=a.bits==1?a.kind[j]:a.bits;const S k=a.bits==1?a.offset[j]:j;
-    if(bits!=4&&bits!=8)continue;
-    int64_t s0=0;int32_t shift_sum=0;
-    for(S i=0;i<a.n;++i){const int v0=bits==4?nibble(a.q4[k*((a.n+1)/2)+i/2],i):int(a.q[k*a.n+i]);s0+=std::abs(v0);if(i<a.n/32*32)shift_sum+=128*v0;}
-    if(vnni)a.shift_sums[j]=shift_sum;
-    a.l1[j]=std::nextafter(double(s0)*double(a.s[j]),std::numeric_limits<double>::infinity());
+  ResidualInput next;std::vector<ResidualInput> next_batch;
+  std::vector<std::vector<double>> bounds(matrices.size());
+  std::vector<std::vector<int32_t>> shifts(matrices.size());
+  if(tol&&avx&&eligible){
+   const S maxn=std::max(d,m);next.q0.reserve(maxn);next.q1.reserve(maxn);
+   if(prefill){next_batch.resize(block_rows);for(auto&p:next_batch){p.q0.reserve(maxn);p.q1.reserve(maxn);}}
+   for(S index=0;index<matrices.size();++index){
+    const auto&a=matrices[index];if(a.q.empty()&&a.q4.empty())continue;
+    auto&b=bounds[index];auto&ss=shifts[index];b.resize(a.o);if(vnni)ss.resize(a.o);
+    for(S j=0;j<a.o;++j){
+     const int bits=a.bits==1?a.kind[j]:a.bits;const S k=a.bits==1?a.offset[j]:j;
+     if(bits!=4&&bits!=8)continue;
+     int64_t s0=0;int32_t shift_sum=0;
+     for(S i=0;i<a.n;++i){const int v0=bits==4?nibble(a.q4[k*((a.n+1)/2)+i/2],i):int(a.q[k*a.n+i]);s0+=std::abs(v0);if(i<a.n/32*32)shift_sum+=128*v0;}
+     if(vnni)ss[j]=shift_sum;
+     b[j]=std::nextafter(double(s0)*double(a.s[j]),std::numeric_limits<double>::infinity());
+    }
    }
   }
+  for(S index=0;index<matrices.size();++index){matrices[index].l1.swap(bounds[index]);matrices[index].shift_sums.swap(shifts[index]);}
+  prepared=std::move(next);batch_prepared.swap(next_batch);
+  residual_atol=tol;residual_prefill=prefill&&tol>0&&avx&&eligible;residual_rows=fallback_rows=0;
   return true;
  }
  void mat(const Matrix&a,const float*in,float*out){
@@ -391,6 +399,10 @@ struct Engine{
     rope(q0,pos);rope(k0,pos);
     std::copy(q0,q0+hd,query.data()+j*hd);
     std::copy(k0,k0+hd,kc+pos*d+j*hd);std::copy(v0,v0+hd,vc+pos*d+j*hd);
+   }
+   if(prune_final&&!emit&&layer+1==l){
+    if(!std::all_of(qkv.begin(),qkv.end(),[](float z){return std::isfinite(z);}))return false;
+    ++pruned_final_rows;continue;
    }
    for(S j=0;j<h;++j){
     float mx=-std::numeric_limits<float>::infinity();
@@ -710,21 +722,25 @@ int run_range(void*h,const int64_t*ids,S count,float*out,S out_n,S first,S emit_
  if(!e.ready()||count>e.cap-e.pos||emit_count>20000000/e.v||out_n!=emit_count*e.v)return 1;
  for(S i=0;i<count;++i)if(ids[i]<0||S(ids[i])>=e.v)return 1;
  const S before=e.pos,end=first+emit_count;S written=0;
+ const uint64_t prior_residual=e.residual_rows,prior_fallback=e.fallback_rows,prior_pruned=e.pruned_final_rows;
+ const auto rollback=[&](){e.pos=before;e.residual_rows=prior_residual;e.fallback_rows=prior_fallback;e.pruned_final_rows=prior_pruned;return 2;};
+ try{
  for(S i=0;i<count;){
   const S rows=std::min(e.block_rows,count-i);
   if(rows>=4){
    const S lo=std::max(i,first),hi=std::min(i+rows,end),take=hi>lo?hi-lo:0;
-   if(!e.batch(ids+i,rows,out+written*e.v,take?lo-i:0,take,single)){e.pos=before;return 2;}
+   if(!e.batch(ids+i,rows,out+written*e.v,take?lo-i:0,take,single)){return rollback();}
    written+=take;i+=rows;
   }else{
    const bool emit=i>=first&&i<end;
-   if(!e.token(S(ids[i]),emit)){e.pos=before;return 2;}
+   if(!e.token(S(ids[i]),emit)){return rollback();}
    if(emit){std::copy(e.output.begin(),e.output.end(),out+written*e.v);++written;}
    ++i;
   }
  }
- if(written!=emit_count){e.pos=before;return 2;}
+ if(written!=emit_count){return rollback();}
  return 0;
+ }catch(...){return rollback();}
 }
 }
 extern "C" int gtc_neox_run(void*h,const int64_t*ids,S count,float*out,S out_n,int last){
