@@ -412,6 +412,11 @@ class NativeEngine:
             raise NativeOutputLimit('native scalar output byte budget exceeded')
         return ab,bb,an,bn
 
+    def sparse_arithmetic_workspace(self):
+        """Own reusable compressed integer and sparse polynomial scratch."""
+        from .sparse_arithmetic import SparseArithmeticWorkspace
+        return SparseArithmeticWorkspace(self)
+
     def prepare_signed_terms(self,terms,*,negative=False):
         """Encode known non-adjacent signed digits without constructing an integer.
 

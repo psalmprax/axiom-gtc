@@ -284,6 +284,11 @@ class WideIntegerProductWorkspace:
             adaptive.argtypes=execute.argtypes
             adaptive.restype=C.c_int
         self._execute_adaptive=adaptive
+        parallel=getattr(lib,'gtc_product_wide_workspace_execute_parallel',None)
+        if parallel is not None:
+            parallel.argtypes=execute.argtypes[:7]+[size]+execute.argtypes[7:]
+            parallel.restype=C.c_int
+        self._execute_parallel=parallel
         powers=getattr(lib,'gtc_product_wide_workspace_execute_powers',None)
         if powers is not None:
             powers.argtypes=execute.argtypes
@@ -321,7 +326,7 @@ class WideIntegerProductWorkspace:
     def __reduce_ex__(self,protocol):
         raise TypeError('product workspaces cannot be copied or serialized')
 
-    def product(self,packed,*,max_bits=None,group_repeated=False,adaptive=False):
+    def product(self,packed,*,max_bits=None,group_repeated=False,adaptive=False,workers=1):
         """Select ordinary, explicitly grouped, or adaptive exact products.
 
         Adaptive sampling selects grouping only when repetition is likely.
@@ -332,6 +337,12 @@ class WideIntegerProductWorkspace:
             raise TypeError('group_repeated and adaptive must be bools')
         if group_repeated and adaptive:
             raise ValueError('choose explicit grouping or adaptive selection, not both')
+        if not budget(workers,4):
+            raise ValueError('worker count must be positive')
+        if workers!=1 and (not adaptive or group_repeated):
+            raise ValueError('parallel workspace requires adaptive=True')
+        if workers!=1 and self._execute_parallel is None:
+            raise NotImplementedError('native library lacks parallel workspace')
         with self._lock:
             if not self._finalizer.alive:
                 raise ValueError('wide product workspace is closed')
@@ -355,8 +366,12 @@ class WideIntegerProductWorkspace:
                      self._execute_grouped if group_repeated else self._execute)
             if execute is None:
                 raise NotImplementedError('native library lacks requested product route')
-            engine._check(execute(self._handle,raw,len(raw),packed.count,max_bits,
-                engine._max_input_bytes,engine._max_output_bytes,self._out,cap,C.byref(self._written)))
+            args=(self._handle,raw,len(raw),packed.count,max_bits,
+                  engine._max_input_bytes,engine._max_output_bytes)
+            if workers!=1:
+                engine._check(self._execute_parallel(*args,workers,self._out,cap,C.byref(self._written)))
+            else:
+                engine._check(execute(*args,self._out,cap,C.byref(self._written)))
             if not 1<=self._written.value<=cap:
                 raise RuntimeError('invalid wide workspace output size')
             result=C.string_at(self._out,self._written.value)

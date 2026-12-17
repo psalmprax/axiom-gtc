@@ -182,6 +182,30 @@ int gtc_mul_integer_convolution_limited(const uint8_t* a,size_t an,const uint8_t
    failure, written=0, scoped limits restored. No physical RAM quota. */
 int gtc_mul_signed_packed_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
     size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 adaptive wide product with reusable per-worker GMP scratch.
+   Workers 1..4. Single owner, serialize calls/free, same limits as adaptive
+   execution. Threads are joined before output; no persistent thread pool. */
+int gtc_product_wide_workspace_execute_parallel(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,size_t workers,uint8_t* out,size_t cap,size_t* written);
+/* Optional ABI 10 sparse workspace: one owner, serialize execution/free.
+   Mode 0: global sign + <=256 canonical NAF records (LE32 exponent,
+   sign byte), compressed output in same format; maximum 65536 pairs.
+   Mode 1: sorted distinct LE32 degree + signed LE16 coefficient, <=256
+   records, degree <=2^24, nonzero coefficients; output sorted LE32
+   degree + signed LE64 coefficient (may contain 65536 records).
+   max_bits bounds integer mode, not polynomial coefficient/degree.
+   Chain uses LE32 length before each NAF operand, <=100000 factors,
+   <=1000000 cumulative pairs, <=256 terms per intermediate. Zero is
+   one zero byte, empty chain is one. Actual input/output bytes charged.
+   Workers 1..4, atomic publication, written=0 on failure; no dense
+   materialization in integer mode, no secure erasure or RAM quota.
+   Input/output/written disjoint; valid owned handles only. */
+int gtc_sparse_arithmetic_create(void** out);
+void gtc_sparse_arithmetic_free(void* handle);
+int gtc_sparse_arithmetic_execute(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t mode,size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written);
+int gtc_sparse_arithmetic_chain(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

@@ -1151,17 +1151,20 @@ extern "C" int gtc_product_i64_workspace_execute(void* handle,const uint8_t* dat
 }
 namespace {
 struct WideProductFactor {size_t offset,width; unsigned shift,repetitions;};
-struct WideProductWorkspace {
-    size_t max_count,max_bits;
-    std::vector<WideProductFactor> factors;
-    std::vector<size_t> weights;
+struct WideProductScratch {
     mpz_class result,operand;
     // At most 16 weighted splits, then at most 17 count splits.
     std::array<mpz_class,34> right,merge;
+};
+struct WideProductWorkspace:WideProductScratch {
+    size_t max_count,max_bits;
+    std::vector<WideProductFactor> factors;
+    std::vector<size_t> weights;
+    std::array<std::unique_ptr<WideProductScratch>,3> lanes;
     WideProductWorkspace(size_t count,size_t limit):max_count(count),max_bits(limit) {}
 };
 template<bool Grouped>
-void wide_product_range(mpz_class& result,WideProductWorkspace& ws,const uint8_t* data,
+void wide_product_range(mpz_class& result,WideProductWorkspace& ws,WideProductScratch& scratch,const uint8_t* data,
                         size_t first,size_t last,size_t depth) {
     if(last-first>(Grouped?1U:8U)) {
         size_t mid=first+(last-first)/2;
@@ -1174,10 +1177,10 @@ void wide_product_range(mpz_class& result,WideProductWorkspace& ws,const uint8_t
                 else if(mid>first+1 && target-ws.weights[mid-1]<ws.weights[mid]-target) --mid;
             }
         }
-        auto& right=ws.right[depth];
-        wide_product_range<Grouped>(result,ws,data,first,mid,depth+1);
-        wide_product_range<Grouped>(right,ws,data,mid,last,depth+1);
-        auto& merged=ws.merge[depth];
+        auto& right=scratch.right[depth];
+        wide_product_range<Grouped>(result,ws,scratch,data,first,mid,depth+1);
+        wide_product_range<Grouped>(right,ws,scratch,data,mid,last,depth+1);
+        auto& merged=scratch.merge[depth];
         mpz_mul(merged.get_mpz_t(),result.get_mpz_t(),right.get_mpz_t());
         mpz_swap(result.get_mpz_t(),merged.get_mpz_t());
         return;
@@ -1205,12 +1208,44 @@ void wide_product_range(mpz_class& result,WideProductWorkspace& ws,const uint8_t
                 mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),pending);pending=word;
             } else pending=combined;
         } else {
-            import_dot_magnitude(ws.operand,p,f.width);
-            if(f.shift) mpz_fdiv_q_2exp(ws.operand.get_mpz_t(),ws.operand.get_mpz_t(),f.shift);
-            mpz_mul(result.get_mpz_t(),result.get_mpz_t(),ws.operand.get_mpz_t());
+            import_dot_magnitude(scratch.operand,p,f.width);
+            if(f.shift) mpz_fdiv_q_2exp(scratch.operand.get_mpz_t(),scratch.operand.get_mpz_t(),f.shift);
+            mpz_mul(result.get_mpz_t(),result.get_mpz_t(),scratch.operand.get_mpz_t());
         }
     }
     if(pending!=1) mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),pending);
+}
+template<bool Grouped>
+void wide_product_dispatch(WideProductWorkspace& ws,const uint8_t* data,size_t workers) {
+    const size_t n=ws.factors.size();
+    if(workers==1 || n<32){wide_product_range<Grouped>(ws.result,ws,ws,data,0,n,0);return;}
+    if constexpr(!Grouped){
+        ws.weights.clear();ws.weights.push_back(0);
+        for(const auto& f:ws.factors)ws.weights.push_back(ws.weights.back()+f.width);
+    }
+    const size_t total=ws.weights.back();
+    if(total<65536){wide_product_range<Grouped>(ws.result,ws,ws,data,0,n,0);return;}
+    std::array<size_t,5> ends{};ends[workers]=n;
+    for(size_t j=1;j<workers;++j){
+        const size_t target=total*j/workers;
+        auto it=std::lower_bound(ws.weights.begin()+ends[j-1]+1,ws.weights.begin()+n-(workers-j)+1,target);
+        ends[j]=std::min(n-(workers-j),static_cast<size_t>(it-ws.weights.begin()));
+    }
+    // Avoid spawning when one heavily skewed factor dominates a partition.
+    for(size_t j=0;j<workers;++j)if(ws.weights[ends[j+1]]-ws.weights[ends[j]]<16384){
+        wide_product_range<Grouped>(ws.result,ws,ws,data,0,n,0);return;
+    }
+    for(size_t j=1;j<workers;++j)if(!ws.lanes[j-1])ws.lanes[j-1]=std::make_unique<WideProductScratch>();
+    std::array<std::future<void>,3> jobs;
+    for(size_t j=1;j<workers;++j)jobs[j-1]=std::async(std::launch::async,[&,j]{
+        auto& lane=*ws.lanes[j-1];wide_product_range<Grouped>(lane.result,ws,lane,data,ends[j],ends[j+1],0);
+    });
+    wide_product_range<Grouped>(ws.result,ws,ws,data,0,ends[1],0);
+    for(size_t j=1;j<workers;++j)jobs[j-1].get();
+    // Pairwise merge (4 workers) to avoid a serial unbalanced fold.
+    if(workers==4){auto& a=ws.lanes[1]->result;auto& b=ws.lanes[2]->result;mpz_mul(a.get_mpz_t(),a.get_mpz_t(),b.get_mpz_t());}
+    mpz_mul(ws.result.get_mpz_t(),ws.result.get_mpz_t(),ws.lanes[0]->result.get_mpz_t());
+    if(workers>=3)mpz_mul(ws.result.get_mpz_t(),ws.result.get_mpz_t(),ws.lanes[1]->result.get_mpz_t());
 }
 }
 extern "C" int gtc_product_wide_workspace_create(size_t max_count,size_t max_bits,void** out) {
@@ -1226,10 +1261,10 @@ extern "C" void gtc_product_wide_workspace_free(void* handle) {
 }
 template<bool Grouped,bool Adaptive=false>
 static int wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
-    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written,size_t workers=1) {
     if(!written) return 1;
     *written=0;
-    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    if(!scalar_limits_valid(max_input,max_output)||!workers||workers>4) return 1;
     ScalarTransportScope scope(max_input,max_output);
     return guard([&]{
         require(handle && out && count<=entries && (!bytes || data) && max_bits && max_bits<=16777216);
@@ -1333,8 +1368,8 @@ static int wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,
             ws.factors.resize(unique);
             ws.weights.clear();ws.weights.push_back(0);
             for(const auto& f:ws.factors) ws.weights.push_back(ws.weights.back()+f.width*f.repetitions);
-            wide_product_range<true>(ws.result,ws,data,0,ws.factors.size(),0);
-        } else wide_product_range<false>(ws.result,ws,data,0,ws.factors.size(),0);
+            wide_product_dispatch<true>(ws,data,workers);
+        } else wide_product_dispatch<false>(ws,data,workers);
         require(mpz_sizeinbase(ws.result.get_mpz_t(),2)+shift<=max_bits);
         if(shift) mpz_mul_2exp(ws.result.get_mpz_t(),ws.result.get_mpz_t(),shift);
         if(negative) mpz_neg(ws.result.get_mpz_t(),ws.result.get_mpz_t());
@@ -1407,7 +1442,7 @@ extern "C" int gtc_product_wide_workspace_execute_powers(void* handle,const uint
         const size_t min_output=1+(lower+7)/8;
         check_output(0,min_output);if(min_output>cap) throw OutputBudgetExceeded{};
         // Multiplicities are already explicit. No sorting or expansion.
-        wide_product_range<true>(ws.result,ws,data,0,ws.factors.size(),0);
+        wide_product_dispatch<true>(ws,data,1);
         require(mpz_sizeinbase(ws.result.get_mpz_t(),2)+shift<=max_bits);
         if(shift) mpz_mul_2exp(ws.result.get_mpz_t(),ws.result.get_mpz_t(),shift);
         if(negative) mpz_neg(ws.result.get_mpz_t(),ws.result.get_mpz_t());
@@ -3249,4 +3284,167 @@ extern "C" int gtc_csr_chain_projected_execute(const void* handle,
     const int64_t* vectors,size_t vector_count,size_t input_length,
     uint64_t work,int64_t* out,size_t output_length){
     return chain_execute_batch_impl(handle,vectors,vector_count,input_length,work,out,output_length,true);
+}
+
+extern "C" int gtc_product_wide_workspace_execute_parallel(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,size_t workers,uint8_t* out,size_t cap,size_t* written) {
+    return wide_workspace_execute<false,true>(handle,data,bytes,count,max_bits,max_input,max_output,out,cap,written,workers);
+}
+namespace {
+struct SparseEvent { uint32_t bit; int64_t coefficient; };
+using SparseEvents=std::vector<SparseEvent>;
+struct SparseArithmeticScratch {
+    std::array<SparseEvents,4> lanes;
+    SparseEvents merged,x,y,result;
+};
+constexpr size_t sparse_terms=256,sparse_pairs=65536;
+uint32_t sparse_read32(const uint8_t* p) {
+    return uint32_t(p[0])|(uint32_t(p[1])<<8)|(uint32_t(p[2])<<16)|(uint32_t(p[3])<<24);
+}
+void sparse_write(uint8_t* p,uint64_t v,size_t n) {
+    for(size_t i=0;i<n;++i){p[i]=static_cast<uint8_t>(v);v>>=8;}
+}
+size_t sparse_width(const SparseEvents& v) {
+    if(v.empty())return 0;
+    return size_t(v.back().bit)+1-(v.size()>1 && v[v.size()-2].coefficient<0);
+}
+bool sparse_decode(const uint8_t* p,size_t bytes,size_t max_bits,SparseEvents& v) {
+    require(p && bytes>=1 && (bytes-1)%5==0 && (bytes-1)/5<=sparse_terms && p[0]<=1);
+    v.clear();
+    for(size_t i=1;i<bytes;i+=5) {
+        uint32_t bit=sparse_read32(p+i);
+        require(bit<=max_bits && p[i+4]<=1 && (v.empty() || bit>=v.back().bit+2));
+        v.push_back({bit,p[i+4]?-1:1});
+    }
+    require(v.empty()?!p[0]:v.back().coefficient==1);
+    require(sparse_width(v)<=max_bits);
+    return p[0]!=0;
+}
+void sparse_poly_decode(const uint8_t* p,size_t bytes,SparseEvents& v) {
+    require(bytes%6==0 && bytes/6<=sparse_terms && (!bytes || p));
+    v.clear();
+    for(size_t i=0;i<bytes;i+=6) {
+        uint32_t degree=sparse_read32(p+i);
+        int64_t c=uint32_t(p[i+4])|(uint32_t(p[i+5])<<8);
+        if(c>=32768)c-=65536;
+        require(degree<=16777216 && c && (v.empty()||degree>v.back().bit));
+        v.push_back({degree,c});
+    }
+}
+void sparse_convolve(SparseArithmeticScratch& ws,const SparseEvents& a,const SparseEvents& b,size_t workers) {
+    const size_t pairs=a.size()*b.size();require(pairs<=sparse_pairs);
+    ws.merged.clear();
+    if(!pairs)return;
+    workers=pairs<16384?1:std::min(workers,a.size());
+    auto fill=[&](size_t lane){
+        auto& v=ws.lanes[lane];v.clear();
+        const size_t first=a.size()*lane/workers,last=a.size()*(lane+1)/workers;
+        v.reserve((last-first)*b.size());
+        for(size_t i=first;i<last;++i)for(const auto& y:b)
+            v.push_back({a[i].bit+y.bit,a[i].coefficient*y.coefficient});
+        std::sort(v.begin(),v.end(),[](const SparseEvent& x,const SparseEvent& y){return x.bit<y.bit;});
+        size_t used=0;
+        for(auto e:v){if(used && v[used-1].bit==e.bit)v[used-1].coefficient+=e.coefficient;else v[used++]=e;}
+        v.resize(used);
+    };
+    std::array<std::future<void>,3> jobs;
+    for(size_t j=1;j<workers;++j)jobs[j-1]=std::async(std::launch::async,[&,j]{fill(j);});
+    fill(0);
+    for(size_t j=1;j<workers;++j)jobs[j-1].get();
+    if(workers==1){ws.merged.swap(ws.lanes[0]);return;}
+    std::array<size_t,4> idx{};
+    ws.merged.reserve(pairs);
+    while(true){
+        uint32_t next=UINT32_MAX;
+        for(size_t j=0;j<workers;++j)if(idx[j]<ws.lanes[j].size())next=std::min(next,ws.lanes[j][idx[j]].bit);
+        if(next==UINT32_MAX)break;
+        int64_t c=0;
+        for(size_t j=0;j<workers;++j)if(idx[j]<ws.lanes[j].size() && ws.lanes[j][idx[j]].bit==next)c+=ws.lanes[j][idx[j]++].coefficient;
+        if(c)ws.merged.push_back({next,c});
+    }
+}
+void sparse_normalize(SparseArithmeticScratch& ws,size_t max_bits) {
+    const auto& v=ws.merged;auto& out=ws.result;out.clear();
+    size_t i=0;uint32_t bit=0;int64_t carry=0;
+    while(i<v.size() || carry) {
+        if(!carry && i<v.size())bit=v[i].bit;
+        int64_t c=carry;
+        if(i<v.size() && v[i].bit==bit)c+=v[i++].coefficient;
+        int64_t digit=0;
+        if(c%2){
+            // Look at the next coefficient modulo two: choose +/-1 so the
+            // effective next bit is even. Negative carry is also exact.
+            const int64_t next=i<v.size() && v[i].bit==bit+1?v[i].coefficient:0;
+            digit=((uint64_t(c)+2*uint64_t(next))&3)==1?1:-1;
+            require(out.size()<sparse_terms && bit<=max_bits);
+            out.push_back({bit,digit});
+        }
+        carry=(c-digit)/2;++bit;
+    }
+    require(out.empty()||out.back().coefficient==1);
+    require(sparse_width(out)<=max_bits);
+}
+void sparse_multiply(SparseArithmeticScratch& ws,size_t max_bits,size_t workers) {
+    if(ws.x.empty()||ws.y.empty()){ws.result.clear();return;}
+    require(sparse_width(ws.x)+sparse_width(ws.y)-1<=max_bits);
+    sparse_convolve(ws,ws.x,ws.y,workers);sparse_normalize(ws,max_bits);
+}
+void sparse_publish(const SparseEvents& v,bool sign,uint8_t* out,size_t cap,size_t* written) {
+    const size_t n=1+5*v.size();check_output(0,n);if(n>cap)throw OutputBudgetExceeded{};
+    out[0]=!v.empty()&&sign;
+    for(size_t i=0;i<v.size();++i){sparse_write(out+1+5*i,v[i].bit,4);out[5+5*i]=v[i].coefficient<0;}
+    *written=n;
+}
+}
+extern "C" int gtc_sparse_arithmetic_create(void** out) {
+    if(!out)return 1;
+    *out=nullptr;return guard([&]{*out=new SparseArithmeticScratch;});
+}
+extern "C" void gtc_sparse_arithmetic_free(void* handle){delete static_cast<SparseArithmeticScratch*>(handle);}
+extern "C" int gtc_sparse_arithmetic_execute(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t mode,size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written)return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output))return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(handle && out && mode<=1 && max_bits && max_bits<=16777216 && workers && workers<=4);
+        if(an>input_remaining||bn>input_remaining-an)throw InputBudgetExceeded{};
+        auto& ws=*static_cast<SparseArithmeticScratch*>(handle);
+        if(mode==0){
+            const bool x=sparse_decode(a,an,max_bits,ws.x),y=sparse_decode(b,bn,max_bits,ws.y);
+            sparse_multiply(ws,max_bits,workers);sparse_publish(ws.result,x!=y,out,cap,written);
+        }else{
+            sparse_poly_decode(a,an,ws.x);sparse_poly_decode(b,bn,ws.y);
+            sparse_convolve(ws,ws.x,ws.y,workers);
+            size_t n=0;for(auto e:ws.merged)n+=e.coefficient!=0;
+            check_output(0,n*12);if(n*12>cap)throw OutputBudgetExceeded{};
+            size_t i=0;for(auto e:ws.merged)if(e.coefficient){sparse_write(out+i,e.bit,4);sparse_write(out+i+4,uint64_t(e.coefficient),8);i+=12;}
+            *written=i;
+        }
+    });
+}
+extern "C" int gtc_sparse_arithmetic_chain(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written)return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output))return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(handle&&out&&count<=entries&&(!bytes||data)&&max_bits&&max_bits<=16777216&&workers&&workers<=4);
+        if(bytes>input_remaining)throw InputBudgetExceeded{};
+        auto& ws=*static_cast<SparseArithmeticScratch*>(handle);
+        // Validate the entire input before execution, including factors after zero.
+        size_t offset=0;bool sign=false,zero=false;
+        auto next=[&](){require(bytes-offset>=4);size_t n=sparse_read32(data+offset);offset+=4;require(n<=bytes-offset);const auto* p=data+offset;offset+=n;return std::pair<const uint8_t*,size_t>{p,n};};
+        for(size_t i=0;i<count;++i){auto f=next();sign^=sparse_decode(f.first,f.second,max_bits,ws.y);zero|=ws.y.empty();}
+        require(offset==bytes);
+        ws.x.clear();ws.x.push_back({0,1});
+        if(zero)ws.x.clear();
+        else{
+            offset=0;size_t work=0;
+            for(size_t i=0;i<count;++i){auto f=next();sparse_decode(f.first,f.second,max_bits,ws.y);const size_t pairs=ws.x.size()*ws.y.size();require(pairs<=1000000-work);work+=pairs;sparse_multiply(ws,max_bits,workers);ws.x.swap(ws.result);}
+        }
+        sparse_publish(ws.x,sign,out,cap,written);
+    });
 }

@@ -1,0 +1,69 @@
+import os,unittest,random,math,struct,copy
+from axiom_gtc import NativeEngine,NativeInputLimit,NativeOutputLimit,signed_to_int
+
+@unittest.skipUnless(os.environ.get('GTC_NATIVE_LIBRARY'),'native library not configured')
+class SparseArithmeticTests(unittest.TestCase):
+    def setUp(self):
+        self.lib=os.environ['GTC_NATIVE_LIBRARY'];self.engine=NativeEngine(self.lib)
+
+    def test_compressed_integer_and_chain(self):
+        r=random.Random(58231)
+        with self.engine.sparse_arithmetic_workspace() as ws:
+            for width in (64,4096,1048576):
+                for k in (1,2,4,8,16):
+                    def operand():
+                        positions=sorted(r.sample(range(width-k),k-1))
+                        return ws.prepare_signed([(p+i,r.choice((-1,1))) for i,p in enumerate(positions)]+[(width-1,1)])
+                    a,b=operand(),operand();z=signed_to_int(a)*signed_to_int(b)
+                    for workers in (1,4):
+                        p=ws.multiply_signed(a,b,max_bits=z.bit_length(),workers=workers)
+                        self.assertEqual(signed_to_int(p),z)
+                    with self.assertRaises(ValueError):ws.multiply_signed(a,b,max_bits=z.bit_length()-1)
+            a=ws.prepare_signed([(0,1),(1000000,1)],negative=True)
+            result=ws.product_signed([a]*8,max_bits=2**24)
+            self.assertEqual(signed_to_int(result),signed_to_int(a)**8)
+            self.assertEqual(signed_to_int(ws.product_signed([])),1)
+            self.assertEqual(ws.product_signed([a,b'\0']),b'\0')
+            with self.assertRaises(ValueError):ws.product_signed([b'\0',b'\1'])
+            with self.assertRaises(TypeError):copy.copy(ws)
+            for raw in (b'\1',b'\2',b'\0'+struct.pack('<IB',1,1)):
+                with self.assertRaises(ValueError):ws.multiply_signed(raw,b'\0')
+            a=ws.prepare_signed([(2*i,1) for i in range(256)])
+            b=ws.prepare_signed([(1024*i,1) for i in range(256)])
+            with self.assertRaises(ValueError):ws.multiply_signed(a,b,workers=4)
+        with self.assertRaises(ValueError):ws.multiply_signed(b'\0',b'\0')
+
+    def test_poly_parallel_and_limits(self):
+        r=random.Random(8921)
+        with self.engine.sparse_arithmetic_workspace() as ws:
+            for n in (0,1,16,128,256):
+                a=[(i,r.choice((-32768,-1,1,32767))) for i in sorted(r.sample(range(10000),n))]
+                b=[(i,r.choice((-32768,-1,1,32767))) for i in sorted(r.sample(range(10000),n))]
+                expected={}
+                for i,x in a:
+                    for j,y in b:expected[i+j]=expected.get(i+j,0)+x*y
+                expected=tuple(sorted((i,x) for i,x in expected.items() if x))
+                p,q=ws.prepare_polynomial(a),ws.prepare_polynomial(b)
+                for workers in (1,2,4):self.assertEqual(ws.multiply_polynomial(p,q,workers=workers),expected)
+            with self.assertRaises(ValueError):ws.prepare_polynomial([(1,32768)])
+            with self.assertRaises(ValueError):ws.prepare_polynomial([(1,1),(1,2)])
+        with NativeEngine(self.lib,max_input_bytes=11).sparse_arithmetic_workspace() as ws:
+            a=ws.prepare_signed([(0,1)])
+            with self.assertRaises(NativeInputLimit):ws.multiply_signed(a,a)
+        with NativeEngine(self.lib,max_output_bytes=1).sparse_arithmetic_workspace() as ws:
+            a=ws.prepare_signed([(0,1)])
+            with self.assertRaises(NativeOutputLimit):ws.multiply_signed(a,a)
+            self.assertEqual(ws.multiply_signed(a,b'\0'),b'\0')
+
+    def test_wide_parallel_workspace(self):
+        r=random.Random(1123)
+        vals=[(1<<1023)|r.getrandbits(1023) for _ in range(1024)]
+        packed=self.engine.prepare_product_packed(vals)
+        expected=math.prod(vals)
+        with self.engine.product_packed_workspace(max_bits=2**24) as ws:
+            for workers in (1,2,3,4):
+                self.assertEqual(ws.product(packed,adaptive=True,workers=workers),expected)
+            with self.assertRaises(ValueError):ws.product(packed,adaptive=True,workers=5)
+            with self.assertRaises(ValueError):ws.product(packed,workers=2)
+            with self.assertRaises(ValueError):ws.product(packed,max_bits=expected.bit_length()-1,adaptive=True,workers=4)
+            self.assertEqual(ws.product(self.engine.prepare_product_packed([3,5]),adaptive=True,workers=4),15)

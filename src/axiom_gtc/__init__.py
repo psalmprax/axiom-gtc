@@ -92,3 +92,6 @@ __all__ += ['WideIntegerProductWorkspace']
 
 from .scalar import PackedPowerProduct
 __all__ += ['PackedPowerProduct']
+
+from .sparse_arithmetic import SparseArithmeticWorkspace, signed_to_int
+__all__ += ['SparseArithmeticWorkspace','signed_to_int']

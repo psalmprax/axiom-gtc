@@ -781,3 +781,65 @@ sparse input and permits 256 pairs. Shared-host measurements and small
 slow-arm repetitions limit generalization. No new asymptotic dense
 integer multiplication theorem. Native compressed output and full
 public API/resource comparisons remain open.
+
+## Integrated sparse arithmetic and parallel workspaces
+
+Baseline b477940462aecd75b47ac76ab5230abb8cc95001.
+
+```python
+from axiom_gtc import signed_to_int
+with engine.sparse_arithmetic_workspace() as ws:
+    a = ws.prepare_signed([(0, 1), (1000000, 1)])
+    compressed = ws.product_signed([a] * 8, max_bits=2**24)
+    exact = signed_to_int(compressed)  # optional, explicit dense conversion
+    p = ws.prepare_polynomial([(0, 3), (1000000, -2)])
+    q = ws.prepare_polynomial([(2, 5), (9, 7)])
+    coefficients = ws.multiply_polynomial(p, q, workers=4)
+with engine.product_packed_workspace(max_bits=2**24) as ws:
+    exact = ws.product(packed, adaptive=True, workers=4)
+```
+
+Sparse integer convolution sorts exponent/coefficient events, reduces
+duplicate positions, then normalizes to canonical NAF using local parity
+and signed carry. Zero gaps are skipped rather than materialized. Output
+and intermediates remain compressed, at most 256 terms each, encoded in
+the same sign+five-byte record format (the previous dense-output API
+still accepts only 16 input terms). Up to 65536 pairs per product and
+1000000 cumulative pairs per chain, 100000 factors, 2**24 bits per
+operand/intermediate/result. If any limit fails, reject atomically;
+no automatic expansion. Empty product is one, zero validates all
+factors first. Polynomial mode accepts sorted distinct degrees up to
+2**24, at most 256 nonzero signed int16 coefficients, and returns
+sorted degree/int64 pairs with zero coefficients omitted. The largest
+sum of 65536 int16 products fits int64. Output degrees may reach 2**25.
+It is an exact bounded univariate kernel, not arbitrary coefficient
+size or sparse polynomial chain closure.
+
+Reusable event buffers; optional workers 1..4 with per-lane sorting,
+reduction and k-way merge (16384-pair threshold). Wide GMP workspace
+adaptive route supports reusable lazy worker scratch, weighted partitions,
+minimum 65536 total encoded odd bytes and 16384 per partition, join
+before merge/publication. No persistent thread pool; Python serializes
+calls and close. Logical bounds not RSS quotas, no secure erasure.
+Existing defaults and opt-in modes unchanged.
+
+Isolated GCC C++17 -O3 -Wall -Wextra -Wpedantic -Werror native and
+portable-import builds passed 5838 sparse and 111 wide checks per
+build (11898 total executions). Independent Python integer/NAF and
+polynomial oracles, exhaustive -32..32 products, random signed inputs,
+chain validation, term-cap rejection, byte/bit admission and worker
+equivalence. Full repository CI separate.
+
+[23 matched cases](scalar-sparse-result-isolated.csv): previous
+compressed-input/dense-output scalar ABI vs new compressed-output
+ABI, warmed owned scratch, prepacked inputs, output publication only,
+no Python decode. Four-million-bit four-term case 103.553 vs 1.816 us
+(57.011x), output 1048577 vs 81 bytes. Million-bit four-term 16.135x.
+Small 4096-bit 16-term case 0.690x with output slightly larger.
+Output representations differ: no assertion of equal-cost dense
+materialization. Polynomial 256x256 four-worker vs one 1.506x;
+64x64 below threshold near parity. [Wide matched cases](scalar-wide-parallel-isolated.csv)
+1 vs 2 vs 4 workers, seven randomized single-call rounds:
+4096x1024-bit 45.738 vs 27.324 ms (1.674x); grouped repeated
+single-base workloads near parity. Shared-host timings, no full API
+or independent memory/energy benchmark. Keep explicit worker selection.
