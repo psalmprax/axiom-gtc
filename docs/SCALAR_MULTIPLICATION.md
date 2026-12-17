@@ -1121,3 +1121,5 @@ not full public policy wrapper. Clustered held-out gains 1.486, 2.167,
 2.215x; spread retained one lane. Not universal or independent host
 calibration, no new default worker policy. Wide GMP calibration remains
 open. Do not reuse profiles across different host conditions blindly.
+
+Dedicated hardware validation protocol: [DEDICATED_HARDWARE_VALIDATION.md](DEDICATED_HARDWARE_VALIDATION.md). Neural arithmetic pilot and remaining acceptance gates: [NEURAL_ARITHMETIC_RESEARCH.md](NEURAL_ARITHMETIC_RESEARCH.md).

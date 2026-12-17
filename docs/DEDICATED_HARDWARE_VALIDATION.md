@@ -1,0 +1,34 @@
+# Dedicated hardware validation protocol
+
+CI already has a full public API GMP/FLINT comparison with CPU time
+and process peak RSS; a shared runner is not dedicated hardware.
+The current execution environment has not provided a readable
+hardware energy counter. No energy figures are inferred from time.
+
+On a dedicated Linux machine, install the compiler, CMake, GMP and
+FLINT development libraries and use a clean checkout of the desired
+commit. Set CPU affinity/governor externally if permitted; keep
+identical settings and no competing workloads for every backend.
+Run:
+
+```bash
+bash benchmarks/dedicated_scalar.sh build/dedicated-evidence
+# If an accessible RAPL domain counter and its wrap range are present:
+bash benchmarks/dedicated_scalar.sh build/dedicated-evidence /sys/class/powercap/intel-rapl:0/energy_uj
+```
+
+The script records revision and dirty status, host CPU/affinity,
+toolchain, governors and available library versions, full scalar
+JSONL and local sparse-worker calibration. It does not change host
+privileges or settings. The energy path is only an example and
+must exist/read correctly on the actual host. Missing energy stays
+null. Energy is whole-domain rather than process-attributed; a
+single-wrap assumption applies. For independent validation repeat
+on at least two controlled hosts, run multiple sessions, record
+thermal/frequency state, include idle counter and sufficiently long
+rounds, confidence intervals, peak RSS and allocation-level
+profiling, and preserve raw records. Current script supplies a
+reproducible starting harness, not all of those measurements.
+Prepared-operand GMP/FLINT and polynomial comparisons are separate
+fairness requirements. Hardware validation remains OPEN until
+real dedicated-host records are reviewed.

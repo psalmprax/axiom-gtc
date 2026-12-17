@@ -319,3 +319,6 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 
 - [x] Optional host-calibrated sparse worker profiles for 128/192/256 equal term counts; synthetic training and independent holdout medians, fallback one worker. Wide GMP and other workload calibration remain open.
 - [x] Generalized finite binary count-prediction/Hermite repair for up to seven queries and bounded matrix-root pencil L^b=pI, 304 exact comparisons. General shared-query recursion and tape proof remain open.
+
+- [x] Initial optional NumPy sparse-tap exact int64 convolution prototype; 100 local oracle checks and six matched synthetic CPU cases against NumPy, SciPy direct/rounded FFT and PyTorch float64. Full trained-model, optimized quantized/GPU, TensorFlow, attention and training evaluations remain open; see docs/NEURAL_ARITHMETIC_RESEARCH.md.
+- [x] Dedicated Linux validation script and protocol for host provenance, GMP/FLINT public API, peak RSS/CPU, optional hardware energy and worker calibration. [ ] Actual independent dedicated-host measurements and energy evidence; unavailable here.
