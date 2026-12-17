@@ -1,0 +1,18 @@
+"""Verify matched model receipts and select quality-constrained Pareto routes."""
+import argparse,json,hashlib
+from pathlib import Path
+from axiom_gtc.model_resource import ModelReceipt,select_model
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--path',required=True);p.add_argument('--receipts',required=True);p.add_argument('--max-nll-delta',type=float,default=.02);p.add_argument('--min-top1',type=float,default=.95);p.add_argument('--max-peak-gib',type=float,default=64);a=p.parse_args()
+    root=Path(a.path);out=Path(a.receipts);src=json.loads((root/'source.json').read_text())
+    fixture=hashlib.sha256((root/'fixture.safetensors').read_bytes()).hexdigest()
+    base=json.loads((out/'dense.jsonl').read_text());nll=base['metrics']['nll'];records=[]
+    ident=(src['model'],src['revision'],src['parameters'],base['distinct_positions'],fixture)
+    for name in ('dense','packed','int8','native'):
+        r=json.loads((out/(name+'.jsonl')).read_text())
+        if (r['model'],r['revision'],r['parameters'],r['distinct_positions'],fixture)!=ident:raise ValueError('receipt identity mismatch')
+        m=r if name=='native' else r['metrics']
+        records.append(ModelReceipt(name,ident,m['median_prefill_ms'],m['median_decode_ms'],int(r['peak_rss_kib'])*1024,m['nll']-nll,1. if name=='dense' else m['top1_agreement']))
+    f,r=select_model(tuple(records),max_nll_delta=a.max_nll_delta,min_top1=a.min_top1,max_peak_bytes=int(a.max_peak_gib*2**30))
+    print(json.dumps(dict(kind='matched_model_pareto',frontier=[x.name for x in f],**r,fixture_sha256=fixture,quality_scope='fixed teacher-forced fixture, not full corpus')),flush=True)
+if __name__=='__main__':main()

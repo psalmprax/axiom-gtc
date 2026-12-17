@@ -40,6 +40,7 @@ jobs:
             python benchmarks/billion_sharded.py --model-id "$MODEL_ID" --revision "$MODEL_REVISION" --parameter-cap 8000000000 --joint-vocab --arm "$arm" --path build/large-model --library build/native/libaxiom_gtc_native.so | tee "build/large-evidence/$arm.jsonl"
           done
           python benchmarks/native_mixed_bundle.py --path build/large-model --library build/native/libaxiom_gtc_native.so | tee build/large-evidence/native.jsonl
+          python benchmarks/compare_model_receipts.py --path build/large-model --receipts build/large-evidence | tee build/large-evidence/pareto.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
