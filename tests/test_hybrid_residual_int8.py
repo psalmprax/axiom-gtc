@@ -15,6 +15,15 @@ class ResidualTests(unittest.TestCase):
             x=torch.randn(r,n);y,info=op.apply_with_report(x)
             self.assertEqual(info['route'],'residual_int8')
             torch.testing.assert_close(y,p.apply(x),rtol=0,atol=info['real_residual_bound']+2e-5)
+        # Adversarial signed-byte and odd-width cases check the widened AVX2 path.
+        for n in (15,16,17,31,129):
+            w=torch.randint(-7,8,(64,n)).float()/32;w[32:]=torch.randint(-127,128,(32,n)).float()/512
+            a,b=torch.randn(8,n),torch.randn(9,n);p=MixedLinear(w,a,b,atol=.001,rtol=.001)
+            native=ResidualInt8(p,lib,activation_atol=.02,min_rows=1)
+            for r in (1,3,4,5,16):
+                x=torch.randn(r,n);y,info=native.apply_with_report(x)
+                self.assertEqual(info['route'],'residual_int8')
+                torch.testing.assert_close(y,p.apply(x),rtol=0,atol=info['real_residual_bound']+2e-5)
         strict=ResidualInt8(p,lib,activation_atol=0.,min_rows=1)
         x=torch.randn(8,n);y,info=strict.apply_with_report(x)
         self.assertEqual(info['reason'],'residual_budget')

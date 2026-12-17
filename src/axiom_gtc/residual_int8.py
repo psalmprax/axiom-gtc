@@ -5,6 +5,7 @@ real-arithmetic residual relative to reconstructed weights, not the original
 model; FP rounding is not formally certified. Unsupported routes fall back.
 """
 import math
+import ctypes as C
 from .packed_prefill import PackedPrefill
 
 def _signed_rows(bits,v,n):
@@ -27,10 +28,13 @@ def prepare_residual(x):
     return torch.cat((q0,q1),dim=0).contiguous(),s0,s1,error
 
 class ResidualInt8:
-    def __init__(self,plan,library,*,activation_atol=.02,min_rows=4,workspace=None):
+    def __init__(self,plan,library,*,activation_atol=.02,min_rows=4,workspace=None,backend='native'):
         import torch
         if not math.isfinite(activation_atol) or activation_atol<0 or type(min_rows) is not int or not 1<=min_rows<=64:raise ValueError('INT8 activation policy')
-        self.plan=plan;self.atol=activation_atol;self.min_rows=min_rows
+        if backend not in ('native','torch'):raise ValueError('integer backend')
+        self.plan=plan;self.atol=activation_atol;self.min_rows=min_rows;self.backend=backend
+        self._lib=C.CDLL(str(library));self._dot=self._lib.gtc_residual_int8_f32
+        self._dot.argtypes=[C.c_void_p]*7+[C.c_size_t]*11+[C.c_int];self._dot.restype=C.c_int
         self.fallback=PackedPrefill(plan,library,workspace=workspace)
         self._l1=0.
         for bits,ids,v,s in plan.parts:
@@ -44,7 +48,7 @@ class ResidualInt8:
         p=self.plan
         def fallback(reason,bound=None):
             return self.fallback.apply(x),{'route':'packed_fp32_activation','reason':reason,'real_residual_bound':bound}
-        if (not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.float32 or x.ndim!=2 or x.requires_grad or x.shape[1]!=p.n or not self.min_rows<=x.shape[0]<=1024 or p.n>65536 or x.shape[0]*p.n*p.o>200000000 or p._dense is not None or p._precision!='highest' or torch.get_float32_matmul_precision()!=p._precision or torch.is_autocast_enabled('cpu') or not hasattr(torch,'_int_mm')):
+        if (not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.float32 or x.ndim!=2 or x.requires_grad or x.shape[1]!=p.n or not self.min_rows<=x.shape[0]<=1024 or p.n>65536 or x.shape[0]*p.n*p.o>200000000 or p._dense is not None or p._precision!='highest' or torch.get_float32_matmul_precision()!=p._precision or torch.is_autocast_enabled('cpu') or (self.backend=='torch' and not hasattr(torch,'_int_mm'))):
             return fallback('input_or_backend')
         if not math.isfinite(self._l1):return fallback('nonfinite_weight_bound')
         if prepared is None:prepared=prepare_residual(x)
@@ -56,11 +60,16 @@ class ResidualInt8:
         try:
             for bits,ids,v,s in p.parts:
                 if bits==32:y[:,ids]=x@v.T;continue
-                w=_signed_rows(bits,v,p.n)
-                a,b=torch._int_mm(q,w.T).float().chunk(2,dim=0)
-                y[:,ids]=(a*s0+b*s1)*s[None,:]
+                if self.backend=='torch':
+                    w=_signed_rows(bits,v,p.n)
+                    a,b=torch._int_mm(q,w.T.contiguous()).float().chunk(2,dim=0)
+                    y[:,ids]=(a*s0+b*s1)*s[None,:]
+                else:
+                    k=len(ids);stride=(p.n+1)//2 if bits==4 else p.n
+                    if bits not in (4,8) or ids.device.type!='cpu' or ids.dtype!=torch.int64 or ids.shape!=(k,) or not ids.is_contiguous() or v.device.type!='cpu' or v.dtype!=(torch.uint8 if bits==4 else torch.int8) or v.shape!=(k,stride) or not v.is_contiguous() or s.device.type!='cpu' or s.dtype!=torch.float32 or s.shape!=(k,) or not s.is_contiguous():raise ValueError('packed metadata')
+                    if self._dot(q.data_ptr(),s0.data_ptr(),s1.data_ptr(),v.data_ptr(),s.data_ptr(),ids.data_ptr(),y.data_ptr(),x.shape[0],p.n,k,p.o,q.numel(),s0.numel(),s1.numel(),v.numel(),s.numel(),ids.numel(),y.numel(),bits):return fallback('native_integer_rejected',bound)
         except (RuntimeError,NotImplementedError,AttributeError):
             return fallback('integer_backend_rejected',bound)
         if not torch.isfinite(y).all().item():return fallback('nonfinite_output',bound)
-        return y,{'route':'residual_int8','reason':None,'real_residual_bound':bound}
+        return y,{'route':'residual_int8','reason':None,'real_residual_bound':bound,'backend':self.backend}
     def apply(self,x):return self.apply_with_report(x)[0]
