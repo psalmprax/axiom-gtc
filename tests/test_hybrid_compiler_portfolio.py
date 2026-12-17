@@ -22,3 +22,14 @@ class CompilerTests(unittest.TestCase):
         x=np.arange(64,dtype=np.int64).reshape(4,16)
         p,r=superoptimise(w,x,x+1,x+2,pair_budgets=(0,16),backends=('gcc',),repeats=5)
         self.assertTrue(r['test_exact']);np.testing.assert_array_equal(p.apply(x),x@w.astype(np.int64).T)
+
+    def test_version_timeout_retry(self):
+        import subprocess
+        from unittest.mock import patch
+        from axiom_gtc.compiler_portfolio import _version
+        _version.cache_clear()
+        with patch('axiom_gtc.compiler_portfolio.subprocess.run',side_effect=[subprocess.TimeoutExpired('compiler',30),subprocess.CompletedProcess([],0,b'compiler 1.0',b'')]) as run:
+            self.assertEqual(_version('/test/compiler'),'compiler 1.0')
+            self.assertEqual(_version('/test/compiler'),'compiler 1.0')
+            self.assertEqual(run.call_count,2)
+        _version.cache_clear()

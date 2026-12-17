@@ -101,6 +101,14 @@ def mlir_tools():
 def available_backends():
     return tuple(k for k,v in BACKENDS.items() if shutil.which(v) and (k!='mlir' or mlir_tools()))
 
+@lru_cache(maxsize=16)
+def _version(exe):
+    # Hosted runners occasionally stall during process startup. Retry only
+    # a timeout, not a bad exit or compiler error; never bypass verification.
+    for timeout in (30,60):
+        try:return subprocess.run([exe,'--version'],check=True,capture_output=True,timeout=timeout).stdout.decode(errors='replace').strip()
+        except subprocess.TimeoutExpired:
+            if timeout==60:raise
 @lru_cache(maxsize=32)
 def _build(backend,source,exe,version,machine,tuned,mlir=()):
     tmp=tempfile.TemporaryDirectory(prefix='gtc-compiler-');p=Path(tmp.name)
@@ -123,8 +131,8 @@ class NativeCandidate:
         exe=shutil.which(BACKENDS[backend])
         mlir=mlir_tools() if backend=='mlir' else ()
         if not exe or backend=='mlir' and not mlir:raise RuntimeError('compiler unavailable: '+backend)
-        self.version=subprocess.run([exe,'--version'],check=True,capture_output=True,timeout=10).stdout.decode(errors='replace').strip()
-        if mlir:self.version+='\n'+'\n'.join(subprocess.run([t,'--version'],check=True,capture_output=True,timeout=10).stdout.decode(errors='replace').strip() for t in mlir)
+        self.version=_version(exe)
+        if mlir:self.version+='\n'+'\n'.join(_version(t) for t in mlir)
         source=self.ir.rust() if backend=='rust' else self.ir.llvm() if backend=='llvm' else self.ir.mlir_aot() if backend=='mlir' else emit_source(w,cert)[0]
         self.cache_key=hashlib.sha256(json.dumps([backend,self.ir.digest,exe,self.version,platform.machine(),host_tuned,source,mlir]).encode()).hexdigest()
         self._tmp,self._lib,self.binary_bytes=_build(backend,source,exe,self.version,platform.machine(),host_tuned,mlir)
