@@ -58,3 +58,67 @@ extern "C" int gtc_mixed_batch_f32(const float* x,const uint8_t* w,const float* 
  for(size_t j=0;j<o;++j)for(size_t r=0;r<rows;++r)y[r*o+j]=dot(x+r*n,w+j*stride,scales[j],n,bits);
  return 0;
 }
+
+namespace {
+#ifdef GTC_X86_SIMD
+__attribute__((target("avx2,fma")))
+void tiled4(const float*x,const uint8_t*w,float s,size_t n,size_t rows,float*out){
+ __m256 accum[4]={_mm256_setzero_ps(),_mm256_setzero_ps(),_mm256_setzero_ps(),_mm256_setzero_ps()};
+ // This helper is for INT4 only; INT8 has a separate path below.
+ size_t i=0;const __m256 scale=_mm256_set1_ps(s);
+ for(;i+8<=n;i+=8){
+  uint32_t raw;std::memcpy(&raw,w+i/2,4);auto q=_mm_cvtsi32_si128(static_cast<int32_t>(raw));
+  const auto mask=_mm_set1_epi8(15),sign=_mm_set1_epi8(8);
+  q=_mm_unpacklo_epi8(_mm_and_si128(q,mask),_mm_and_si128(_mm_srli_epi16(q,4),mask));
+  q=_mm_sub_epi8(_mm_xor_si128(q,sign),sign);
+  const auto weights=_mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(q)),scale);
+  for(size_t r=0;r<rows;++r)accum[r]=_mm256_fmadd_ps(_mm256_loadu_ps(x+r*n+i),weights,accum[r]);
+ }
+ for(size_t r=0;r<rows;++r){
+  alignas(32) float lanes[8];_mm256_store_ps(lanes,accum[r]);float v=0;for(float z:lanes)v+=z;
+  for(size_t t=i;t<n;++t)v+=x[r*n+t]*(float(decode4(w[t/2],t))*s);
+  out[r]=v;
+ }
+}
+__attribute__((target("avx2,fma")))
+void tiled8(const float*x,const uint8_t*w,float s,size_t n,size_t rows,float*out){
+ __m256 accum[4]={_mm256_setzero_ps(),_mm256_setzero_ps(),_mm256_setzero_ps(),_mm256_setzero_ps()};
+ size_t i=0;const __m256 scale=_mm256_set1_ps(s);
+ for(;i+8<=n;i+=8){
+  uint64_t raw;std::memcpy(&raw,w+i,8);const auto q=_mm_cvtsi64_si128(static_cast<int64_t>(raw));
+  const auto weights=_mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(q)),scale);
+  for(size_t r=0;r<rows;++r)accum[r]=_mm256_fmadd_ps(_mm256_loadu_ps(x+r*n+i),weights,accum[r]);
+ }
+ for(size_t r=0;r<rows;++r){
+  alignas(32) float lanes[8];_mm256_store_ps(lanes,accum[r]);float v=0;for(float z:lanes)v+=z;
+  for(size_t t=i;t<n;++t)v+=x[r*n+t]*(float(int(w[t])-((w[t]&128)?256:0))*s);
+  out[r]=v;
+ }
+}
+#endif
+}
+extern "C" int gtc_mixed_tiled_f32(const float*x,const uint8_t*w,const float*s,const int64_t*ids,const float*bias,float*y,size_t rows,size_t n,size_t k,size_t o,size_t xn,size_t wn,size_t sn,size_t idn,size_t bn,size_t yn,int bits,int relu){
+ if(!x||!w||!s||!ids||!y||!rows||!n||!k||!o||k>o||n>4000000/o||(bits!=4&&bits!=8)||(relu!=0&&relu!=1)||rows>200000000/(n*o))return 1;
+ const size_t stride=bits==4?(n+1)/2:n;
+ if(xn!=rows*n||wn!=k*stride||sn!=k||idn!=k||yn!=rows*o||(bias?bn!=o:bn!=0))return 1;
+ for(size_t j=0;j<k;++j)if(ids[j]<0||size_t(ids[j])>=o||(j&&ids[j]<=ids[j-1])||!std::isfinite(s[j])||s[j]<=0)return 1;
+ bool use_simd=false;
+#ifdef GTC_X86_SIMD
+ use_simd=__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma");
+#endif
+ for(size_t j=0;j<k;++j){
+  const size_t col=size_t(ids[j]);const float b=bias?bias[col]:0;
+  for(size_t r=0;r<rows;r+=4){
+   const size_t count=rows-r<4?rows-r:4;float v[4];
+#ifdef GTC_X86_SIMD
+   if(use_simd){if(count==1)v[0]=simd(x+r*n,w+j*stride,s[j],n,bits);else if(bits==4)tiled4(x+r*n,w+j*stride,s[j],n,count,v);else tiled8(x+r*n,w+j*stride,s[j],n,count,v);}
+   else
+#else
+   (void)use_simd;
+#endif
+   for(size_t t=0;t<count;++t)v[t]=scalar(x+(r+t)*n,w+j*stride,s[j],n,bits);
+   for(size_t t=0;t<count;++t){float z=v[t]+b;y[(r+t)*o+col]=relu&&z<0?0:z;}
+  }
+ }
+ return 0;
+}
