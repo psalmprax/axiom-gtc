@@ -458,3 +458,9 @@ Validated previous exact-head PR/push 32/32. All fixed-rank pretrained initializ
 
 ### Corrective continuation after d12f81e
 Prior core PR and push 32/32 passed, but held-out 70M quality policy failed competitive prompt gates. Added opt-in INT16 body ladder and high-quality 70M tier, 64-token native prefill blocks, exact global row dictionaries, composed quantization/roundoff envelopes, and covariance-aware pretrained factor search. Remaining: actual new exact-head tests, held-out model quality and speed, expanded proof of native nonlinear/compiled execution, larger-scale pretrained training, general structure search and hardware evidence. No unmeasured speed/quality result claimed.
+
+### Follow-up after 82cea9c
+- [x] Record repeated 12-window INT16 quality-admitted decode results and limits in [current checkpoint](docs/CURRENT_STATE_2026-12-17.md).
+- [x] Implement own-precision cached ONNX comparison and longer contexts, native vector-capacity receipt, multi-frequency bounded rotary oracle, lower-rank search across candidate bases, disjoint activation-row holdout checks, final-layer selected-logit dependency pruning and equivalent explicit baseline.
+- [ ] Exact-head integration/parity and new matched latency/quality evidence; verify 2.8B jobs and download-retry resilience. No promotion on predecessor CI.
+- [ ] Repeatable quality-constrained prefill gains, materially greater pretrained compression, general mathematical discovery/proof, full training, production hardening and hardware evidence remain open as scoped in the checkpoint.

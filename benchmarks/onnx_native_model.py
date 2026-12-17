@@ -30,9 +30,14 @@ class FixedNeoX(nn.Module):
             q,k,v=[qkv[:,:,:,j,:].transpose(1,2) for j in range(3)]
             q,k=self.rope(q),self.rope(k);new.append(torch.stack((k[0],v[0])))
             if self.past:k=torch.cat((cache[i,0][None],k),dim=2);v=torch.cat((cache[i,1][None],v),dim=2)
+            # Apply the same dependency reduction to the explicit baseline
+            # when only the last logit is requested. K/V remain complete.
+            prune=self.last_only and i+1==len(self.m.gpt_neox.layers)
+            mask=self.mask[-1:] if prune else self.mask
+            if prune:q=q[:,:,-1:];x=x[:,-1:]
             score=(q@k.transpose(-1,-2))*(self.d**-.5)
-            p=score.masked_fill(self.mask,float('-inf')).softmax(-1)
-            att=b.attention.dense((p@v).transpose(1,2).reshape(1,self.length,-1))
+            p=score.masked_fill(mask,float('-inf')).softmax(-1)
+            att=b.attention.dense((p@v).transpose(1,2).reshape(1,1 if prune else self.length,-1))
             if self.m.config.use_parallel_residual:x=x+att+b.mlp(b.post_attention_layernorm(x))
             else:x=x+att;x=x+b.mlp(b.post_attention_layernorm(x))
         if self.last_only:x=x[:,-1:]
@@ -139,7 +144,7 @@ def main():
                 med={k:statistics.median(v) for k,v in times.items()}
                 p95={k:sorted(v)[math.ceil(.95*len(v))-1] for k,v in times.items()}
                 selection=select_competitive(med,errors)
-                print(json.dumps(dict(kind='onnx_native_model',model=src['model'],revision=src['revision'],length=length,past=past,last_only=last_only,threads=2,native_threads=native.threads,median_ns=med,p95_ns=p95,samples_per_route={k:len(v) for k,v in times.items()},errors=errors,quality_selection=selection,prompt_offsets=offsets,prompt_sha256=prompt_hash,dataset_revision=REV,dataset_sha256=SHA,onnx_bytes=path.stat().st_size,onnx_int8_bytes=qpath.stat().st_size,native_logical_bytes={name:op.weight_bytes for name,op in engines.items()},native_pruned_final_rows={name:op.pruned_final_rows for name,op in engines.items()},native_buffer_capacity_bytes={name:op.buffer_capacity_bytes() for name,op in engines.items()},native_blas_workspace_bytes={name:op.blas_workspace_bytes for name,op in engines.items()},native_execution_stats={name:op.residual_stats() for name,op in engines.items()},cache_policy='each ONNX precision generates its own prefix cache; external input/new cache output; native persistent own cache; setup excluded',torch=torch.__version__,onnxruntime=ort.__version__)),flush=True)
+                print(json.dumps(dict(kind='onnx_native_model',model=src['model'],revision=src['revision'],length=length,past=past,last_only=last_only,threads=2,native_threads=native.threads,median_ns=med,p95_ns=p95,samples_per_route={k:len(v) for k,v in times.items()},errors=errors,quality_selection=selection,prompt_offsets=offsets,prompt_sha256=prompt_hash,dataset_revision=REV,dataset_sha256=SHA,onnx_bytes=path.stat().st_size,onnx_int8_bytes=qpath.stat().st_size,native_logical_bytes={name:op.weight_bytes for name,op in engines.items()},native_pruned_final_rows={name:op.pruned_final_rows for name,op in engines.items()},native_buffer_capacity_bytes={name:op.buffer_capacity_bytes() for name,op in engines.items()},native_blas_workspace_bytes={name:op.blas_workspace_bytes for name,op in engines.items()},native_execution_stats={name:op.residual_stats() for name,op in engines.items()},last_only_baseline_prunes_final_layer=True,cache_policy='each ONNX precision generates its own prefix cache; external input/new cache output; native persistent own cache; setup excluded',torch=torch.__version__,onnxruntime=ort.__version__)),flush=True)
                 del fp,q,prefix_fp,prefix_q
     finally:
         for op in engines.values():op.close()

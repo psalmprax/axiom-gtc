@@ -90,3 +90,43 @@ For the independent pretrained comparison, use the native-mixed-evidence workflo
 
 ### CI dependency follow-up
 Intermediate push run [50176152289](https://github.com/psalmprax/axiom-gtc/actions/runs/50176152289), job 154736684247, failed the pretrained hybrid smoke on an HTTP 429 from Hugging Face when resolving the pinned SmolLM2-135M revision. This was not a demonstrated arithmetic or kernel regression. Bounded retry for transient HTTP responses (429, 500, 502, 503, 504), preserving exact revision/filter arguments and caller checksum checks, was added after the documented implementation snapshot. Respect Retry-After up to 60s; propagate nontransient/exhausted failures. No skipped-download pass. Fresh exact-head CI remains necessary.
+
+## Continuation update: expanded 12-window evidence and implementation corrections
+
+The validated reference point remains `2489f82` (32/32 core plus Pythia-1B smoke). Latest previously documented implementation `82cea9c851366c927eaae84c13296cf76ef37841`: core PR and push still queued when inspected; native mixed evidence 3/6 completed, the three 2.8B jobs pending; training CPU completed, AMX skipped. Do not equate older completed CI with this head.
+
+### Repeated Pythia-70M INT16 benchmarks (12 windows)
+
+The prior three-window result is superseded for coverage by two completed 12-window measurements, not averaged together. The same 95% aggregate/worst-prompt agreement and .02 NLL gates apply. 96 short prefill positions, 768 full prefill positions, 12 last-logit positions, 12 cached decode positions. Same-run medians in milliseconds:
+
+| Workload | 9f864b8 ONNX FP32 | 9f864b8 best native | 82cea9c ONNX FP32 | 82cea9c best native |
+|---|---:|---:|---:|---:|
+| 8 token full | 12.205 | 15.309 | 7.673 | 9.655 |
+| 64 token full | 64.483 | 61.396 | 29.854 | 29.597 |
+| 64 token last | 34.586 | 34.005 | 14.679 | 24.026 |
+| Cached decode (8 past) | 7.791 | 4.016 | 5.910 | 2.524 |
+
+Sources: [run 50176152259 job 154736683937](https://github.com/psalmprax/axiom-gtc/actions/runs/50176152259/job/154736683937) and [run 50177405650 job 154741051622](https://github.com/psalmprax/axiom-gtc/actions/runs/50177405650/job/154741051622). The second job recorded 100% agreement in every native INT16 workload. Decode acceleration vs ONNX FP32 repeats at 1.94x and 2.34x. ONNX INT8 failed the quality gate. In the first run native 64-full was slightly slower than explicit PyTorch (61.396 vs 61.226 ms), in the second native BLAS512 won 64-full by a narrow margin. Last-logit prefill victory did not repeat. Do not infer robust prefill superiority, general accuracy, or significance from small differences or repeated measurements on shared runners. Earlier cached comparisons supplied a dense-reference cache to ONNX INT8; native used its own cache. The new benchmark fixes this distinction; those new results are not available yet.
+
+### Wider covariance experiment
+
+[Run 50176413509](https://github.com/psalmprax/axiom-gtc/actions/runs/50176413509), commit 3e74a97: six of 24 targeted projections admitted in all-block experiment, fixed 75,210,752 B, adaptive 74,440,704 B vs 75,497,472 B dense targeted weights. 2,048 independent targets, fixed test NLL 5.150385, adaptive 5.126472; test accuracy 21.63% vs 21.53%. Dense-reference validation admitted both. The single-projection experiment rejected all candidates; three-block experiment admitted one without subsequent rank reduction. No overall model compression or full pretrained training speed claim.
+
+### New implementation snapshot (before this documentation/baseline update)
+
+| Commit | Implementation | Acceptance boundary |
+|---|---|---|
+| [c4da2c2](https://github.com/psalmprax/axiom-gtc/commit/c4da2c27eda038cf69e99209250d7fab726d7cd0) | Precision-specific ONNX prefix cache, 8/48/128-token cached tests, 128-token last-logit prefill, p95 and native vector-capacity receipt | Model comparison and native integration pending; setup excluded; capacity not process RSS |
+| [073250b](https://github.com/psalmprax/axiom-gtc/commit/073250b01aa93bdd28a343a6e6fb3a71d202e052) | Multi-frequency rotary intervals, smallest admitted pretrained rank across bases, exact-row holdout overlap rejection | Isolated rotary math checks passed (160 frequency/angle cases, 320 sine/cosine comparisons against 100-digit numerical reference); actual native multi-frequency cached-output tests pending |
+| [ab0f34c](https://github.com/psalmprax/axiom-gtc/commit/ab0f34c05a580a79fd0372167967c3039eb46b9a) | Opt-in final-layer post-QKV pruning for selected logits, full cache retained, residual scratch release | New parity tests for INT16/FP32, both residual modes, multi-block ranges and continuation; performance pending |
+
+This documentation/baseline update also gives the explicit ONNX/PyTorch last-logit baseline the same final-layer dependency reduction; comparison must not credit the native implementation for an optimization withheld from the baseline. Prefix graph retains complete cache. New workload uses distinct per-precision prefix graphs, not older dense-cache results. New 128-token last-logit candidate and native capacity receipts include explicit buffer categories but exclude allocator, object, external BLAS and process-level overhead.
+
+### Revised next acceptance gates
+
+1. Confirm exact-head core PR/push and all required model evidence, including download-retry handling. A queued job or skipped AMX run is not a pass. Do not merge on a previous checkpoint.
+2. Benchmark pruned native versus equally pruned explicit baselines, full and last-logit outputs and varied cache depths. Verify numerical parity and report latency median/tail and own-prefix cache policy.
+3. Improve pretrained compression without weakening dense validation or using test data for rank selection. Wide covariance and smallest-rank search are implemented; measured savings still modest. Full-model training remains open.
+4. Broaden bounded mathematical discovery and certified execution; exact-row disjointness is not a statistical guarantee of independent samples, and interval certification remains tiny fixed sequences, not instruction-level proof.
+5. Native capacity receipt improves memory visibility; physical peak allocation, allocator/GMP and external BLAS overhead, packaging, security isolation, license, sanitizer/fuzz breadth and external review remain open.
+6. Hardware blockers unchanged: suitable GPU, AMX permission/hardware, near-7B execution, dedicated energy and independent hardware measurements. No unsupported performance or theorem claim.
