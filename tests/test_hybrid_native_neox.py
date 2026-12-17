@@ -231,3 +231,25 @@ class NativeNeoXTests(unittest.TestCase):
         self.assertEqual(r['total'],sum(v for k,v in r.items() if k!='total'))
         before=op.weight_bytes;op.enable_residual(.02)
         self.assertEqual(op.weight_bytes,before)
+
+    def test_final_layer_pruning_preserves_cache(self):
+        from axiom_gtc.native_neox import NativeNeoX
+        torch.manual_seed(73)
+        lib=os.environ['GTC_NATIVE_LIBRARY'];ids=np.arange(97,dtype=np.int64)%97
+        for parallel in (True,False):
+            c=GPTNeoXConfig(vocab_size=97,hidden_size=32,num_hidden_layers=2,num_attention_heads=4,intermediate_size=64,max_position_embeddings=128,rotary_pct=.5,hidden_act='gelu',use_parallel_residual=parallel)
+            m=GPTNeoXForCausalLM(c).eval().requires_grad_(False)
+            for bits in (16,32):
+                a=NativeNeoX(m,lib,bits=bits,capacity=128);b=NativeNeoX(m,lib,bits=bits,capacity=128)
+                try:
+                    b.enable_final_layer_pruning()
+                    for first,count in ((0,97),(96,1),(60,8),(2,5)):
+                        a.reset();b.reset()
+                        before=b.pruned_final_rows
+                        np.testing.assert_allclose(a.run_range(ids,first,count),b.run_range(ids,first,count),atol=5e-5,rtol=5e-5)
+                        self.assertEqual(b.pruned_final_rows-before,len(ids)-count)
+                        np.testing.assert_allclose(a.run(np.array([2],np.int64)),b.run(np.array([2],np.int64)),atol=5e-5,rtol=5e-5)
+                        with self.assertRaises(ValueError):b.enable_final_layer_pruning(False)
+                    a.reset();b.reset()
+                    np.testing.assert_allclose(a.run(ids,last_only=True),b.run(ids,last_only=True),atol=5e-5,rtol=5e-5)
+                finally:a.close();b.close()

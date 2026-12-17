@@ -124,6 +124,18 @@ class NativeNeoX:
             if self._lib.gtc_neox_residual(self._handle,float(atol),int(prefill)):raise ValueError('residual policy')
             self._lib.gtc_neox_residual_stats.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t];self._lib.gtc_neox_residual_stats.restype=C.c_int
             self.weight_bytes=int(self._lib.gtc_neox_weight_bytes(self._handle))
+    def enable_final_layer_pruning(self,enabled=True):
+        """Skip unobserved final-layer post-QKV computation; preserve all KV."""
+        with self._lock:
+            if not self._handle or self.position or type(enabled) is not bool:raise ValueError('configure at reset')
+            fn=self._lib.gtc_neox_prune_final;fn.argtypes=[C.c_void_p,C.c_int];fn.restype=C.c_int
+            if fn(self._handle,int(enabled)):raise ValueError('pruning policy')
+    @property
+    def pruned_final_rows(self):
+        with self._lock:
+            if not self._handle:raise ValueError('closed')
+            fn=self._lib.gtc_neox_pruned_final_rows;fn.argtypes=[C.c_void_p];fn.restype=C.c_uint64
+            return int(fn(self._handle))
     def buffer_capacity_bytes(self):
         """Owned vector backing capacities, excluding object/allocator/BLAS overhead."""
         with self._lock:

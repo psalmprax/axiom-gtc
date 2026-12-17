@@ -290,7 +290,7 @@ struct Engine{
  std::vector<float> bx,bu,bqkv,batt,battout,bhidden,bmlp,batch_scores;
  using FD=float(*)(const float*,const float*,S);using QD=float(*)(const int8_t*,const float*,S);
  FD fd=dot_f;QD qd=dot_q<int8_t>;
- using Q16D=float(*)(const int16_t*,const float*,S);Q16D q16d=dot_q<int16_t>;bool avx=false;bool vnni=false;double residual_atol=0;uint64_t residual_rows=0,fallback_rows=0;ResidualInput prepared;std::vector<ResidualInput> batch_prepared;bool residual_prefill=false;bool blas_prefill=false;S blas_rows=128;std::vector<float> blas_workspace;
+ using Q16D=float(*)(const int16_t*,const float*,S);Q16D q16d=dot_q<int16_t>;bool avx=false;bool vnni=false;double residual_atol=0;uint64_t residual_rows=0,fallback_rows=0;ResidualInput prepared;std::vector<ResidualInput> batch_prepared;bool residual_prefill=false;bool blas_prefill=false;bool prune_final=false;uint64_t pruned_final_rows=0;S blas_rows=128;std::vector<float> blas_workspace;
  using Q4D=float(*)(const uint8_t*,const float*,S);Q4D q4d=dot4;
  Engine(S V,S D,S H,S L,S M,S R,S C,float E,float theta,bool P,bool T):
  v(V),d(D),h(H),l(L),m(M),rot(R),cap(C),hd(D/H),block_rows(std::min(S(64),C)),eps(E),parallel(P),tied(T),
@@ -322,8 +322,10 @@ struct Engine{
  bool set_residual(double tol,bool prefill){
   if(!std::isfinite(tol)||tol<0||tol>0.1||pos||!ready()||(prefill&&tol>0&&blas_prefill))return false;
   residual_atol=tol;residual_prefill=prefill;residual_rows=fallback_rows=0;
-  if(tol&&avx){const S maxn=std::max(d,m);prepared.q0.reserve(maxn);prepared.q1.reserve(maxn);if(prefill){batch_prepared.resize(block_rows);for(auto&p:batch_prepared){p.q0.reserve(maxn);p.q1.reserve(maxn);}}}
-  if(!prefill)batch_prepared.clear();
+  const bool eligible=std::any_of(matrices.begin(),matrices.end(),[](const Matrix&a){return !a.q.empty()||!a.q4.empty();});
+  if(tol&&avx&&eligible){const S maxn=std::max(d,m);prepared.q0.reserve(maxn);prepared.q1.reserve(maxn);if(prefill){batch_prepared.resize(block_rows);for(auto&p:batch_prepared){p.q0.reserve(maxn);p.q1.reserve(maxn);}}}
+  if(!prefill||!tol||!eligible||!avx)std::vector<ResidualInput>().swap(batch_prepared);
+  if(!tol||!eligible||!avx){std::vector<int8_t>().swap(prepared.q0);std::vector<int8_t>().swap(prepared.q1);}
   for(auto&a:matrices){
    a.l1.clear();a.shift_sums.clear();if(!tol||!avx||!a.ready()||a.bits==32||a.bits==16||(a.bits==1&&a.q.empty()&&a.q4.empty())){std::vector<double>().swap(a.l1);std::vector<int32_t>().swap(a.shift_sums);continue;}
    a.l1.resize(a.o);if(vnni)a.shift_sums.resize(a.o);
@@ -539,11 +541,20 @@ struct Engine{
     rope(q0,pos+row);rope(k0,pos+row);
     std::copy(k0,k0+hd,kc+(pos+row)*d+j*hd);std::copy(v0,v0+hd,vc+(pos+row)*d+j*hd);
    }
+   // The final layer's K/V is required for every row, but only emitted
+   // positions need its post-QKV computation. Earlier layers remain full.
+   const bool prune=prune_final&&layer+1==l&&emit_count<rows;
+   const S first=prune?emit_begin:0,active=prune?emit_count:rows;
+   if(prune){
+    if(!std::all_of(bqkv.begin(),bqkv.begin()+rows*3*d,[](float a){return std::isfinite(a);}))return false;
+    pruned_final_rows+=rows-active;
+    if(!active)continue;
+   }
 #ifdef GTC_NEOX_OPENMP
-#pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && rows*d*(pos+rows)>=262144)
+#pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && active*d*(pos+rows)>=262144)
 #endif
-   for(S work=0;work<rows*h;++work){
-    const S row=work/h,j=work%h;
+   for(S work=0;work<active*h;++work){
+    const S local=work/h,row=first+local,j=work%h;
     S worker=0;
 #ifdef GTC_NEOX_OPENMP
     worker=S(omp_get_thread_num());
@@ -552,16 +563,18 @@ struct Engine{
     const S end=pos+row;const float*q0=bqkv.data()+row*3*d+j*3*hd;float mx=-std::numeric_limits<float>::infinity();
     for(S t=0;t<=end;++t){scratch[t]=fd(q0,kc+t*d+j*hd,hd)*scale;mx=std::max(mx,scratch[t]);}
     double den=0;for(S t=0;t<=end;++t){scratch[t]=std::exp(scratch[t]-mx);den+=scratch[t];}
-    float*z=batt.data()+row*d+j*hd;std::fill(z,z+hd,0.f);
+    float*z=batt.data()+local*d+j*hd;std::fill(z,z+hd,0.f);
     for(S t=0;t<=end;++t){const float p=float(scratch[t]/den);for(S i=0;i<hd;++i)z[i]+=p*vc[t*d+j*hd+i];}
    }
-   mat_batch(matrices[slot+1],batt.data(),battout.data(),rows);
-   if(!parallel){for(S i=0;i<rows*d;++i)bx[i]+=battout[i];}
-   for(S row=0;row<rows;++row)norm(n.data()+2*d,n.data()+3*d,bx.data()+row*d,bu.data()+row*d);
-   mat_batch(matrices[slot+2],bu.data(),bhidden.data(),rows);
-   for(S i=0;i<rows*m;++i){float&a=bhidden[i];a=.5f*a*(1+std::erf(a*.7071067811865475f));}
-   mat_batch(matrices[slot+3],bhidden.data(),bmlp.data(),rows);
-   for(S i=0;i<rows*d;++i)bx[i]+=parallel?battout[i]+bmlp[i]:bmlp[i];
+
+   mat_batch(matrices[slot+1],batt.data(),battout.data(),active);
+   float*selected=bx.data()+first*d;
+   if(!parallel){for(S i=0;i<active*d;++i)selected[i]+=battout[i];}
+   for(S row=0;row<active;++row)norm(n.data()+2*d,n.data()+3*d,selected+row*d,bu.data()+row*d);
+   mat_batch(matrices[slot+2],bu.data(),bhidden.data(),active);
+   for(S i=0;i<active*m;++i){float&a=bhidden[i];a=.5f*a*(1+std::erf(a*.7071067811865475f));}
+   mat_batch(matrices[slot+3],bhidden.data(),bmlp.data(),active);
+   for(S i=0;i<active*d;++i)selected[i]+=parallel?battout[i]+bmlp[i]:bmlp[i];
   }
   if(!std::all_of(bx.begin(),bx.begin()+rows*d,[](float a){return std::isfinite(a);}))return false;
   const auto&n=norms[l];const Matrix&head=matrices[tied?0:1];
@@ -672,6 +685,14 @@ extern "C" int gtc_neox_blas_config(void*h,int enabled,S tile){
 }
 extern "C" S gtc_neox_blas_workspace_bytes(void*h){
  return h?static_cast<Engine*>(h)->blas_workspace.size()*sizeof(float):0;
+}
+extern "C" int gtc_neox_prune_final(void*h,int enabled){
+ if(!h||(enabled!=0&&enabled!=1))return 1;
+ auto&e=*static_cast<Engine*>(h);if(e.pos||!e.ready())return 1;
+ e.prune_final=enabled!=0;e.pruned_final_rows=0;return 0;
+}
+extern "C" uint64_t gtc_neox_pruned_final_rows(void*h){
+ return h?static_cast<Engine*>(h)->pruned_final_rows:0;
 }
 extern "C" int gtc_neox_residual(void*h,double atol,int prefill){
  if(!h||(prefill!=0&&prefill!=1))return 1;
