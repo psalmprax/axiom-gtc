@@ -48,11 +48,11 @@ def main():
     m=AutoModelForCausalLM.from_pretrained(src['path'],local_files_only=True,use_safetensors=True,trust_remote_code=False,torch_dtype=torch.float32).eval().requires_grad_(False)
     if src['parameters']>100000000:raise ValueError('ONNX export budget')
     engines={'native_mixed':NativeNeoX.from_bundle(m.config,root/'bundle',a.library,capacity=64,threads=2)}
-    for name in ('native_residual','native_integer_prefill','native_blas'):
+    for name in ('native_residual','native_integer_prefill','native_blas','native_blas512'):
         op=NativeNeoX.from_bundle(m.config,root/'bundle',a.library,capacity=64,threads=2)
-        if name=='native_blas':
+        if name.startswith('native_blas'):
             if not op.blas_available:op.close();continue
-            op.enable_blas_prefill()
+            op.enable_blas_prefill(tile_rows=512 if name=='native_blas512' else 128)
         op.enable_residual(.02,prefill=name=='native_integer_prefill')
         engines[name]=op
     native=engines['native_mixed']
@@ -66,7 +66,7 @@ def main():
     tok=AutoTokenizer.from_pretrained(src['path'],local_files_only=True,trust_remote_code=False)
     ids_all=tok('\n\n'.join(pq.read_table(corpus,columns=['text']).column('text').to_pylist()),return_tensors='pt',add_special_tokens=False,verbose=False).input_ids
     # Distinct contiguous held-out windows outside the default corpus prefix.
-    offsets=(8192,16384,32768)
+    offsets=tuple(8192+4096*i for i in range(12))
     prompts=tuple(ids_all[:,k:k+65].contiguous() for k in offsets)
     if any(x.shape!=(1,65) for x in prompts):raise ValueError('prompt coverage')
     prompt_hash=hashlib.sha256(b''.join(x.numpy().tobytes() for x in prompts)).hexdigest()
@@ -120,7 +120,7 @@ def main():
                 errors={k:dict(max_abs=r['max_abs'],mse=r['squared']/r['elements'],top1_agreement=r['correct']/r['positions'],minimum_prompt_agreement=min(r['prompt_agreement']),nll_delta=(r['nll_sum']-reference_nll)/r['positions'],positions=r['positions']) for k,r in stats.items()}
                 med={k:statistics.median(v) for k,v in times.items()}
                 selection=select_competitive(med,errors)
-                print(json.dumps(dict(kind='onnx_native_model',model=src['model'],revision=src['revision'],length=length,past=past,last_only=last_only,threads=2,native_threads=native.threads,median_ns=med,errors=errors,quality_selection=selection,prompt_offsets=offsets,prompt_sha256=prompt_hash,dataset_revision=REV,dataset_sha256=SHA,onnx_bytes=path.stat().st_size,onnx_int8_bytes=qpath.stat().st_size,native_logical_bytes={name:op.weight_bytes for name,op in engines.items()},native_execution_stats={name:op.residual_stats() for name,op in engines.items()},cache_policy='external ONNX dense cache input/new cache output; native persistent own cache; setup excluded',torch=torch.__version__,onnxruntime=ort.__version__)),flush=True)
+                print(json.dumps(dict(kind='onnx_native_model',model=src['model'],revision=src['revision'],length=length,past=past,last_only=last_only,threads=2,native_threads=native.threads,median_ns=med,errors=errors,quality_selection=selection,prompt_offsets=offsets,prompt_sha256=prompt_hash,dataset_revision=REV,dataset_sha256=SHA,onnx_bytes=path.stat().st_size,onnx_int8_bytes=qpath.stat().st_size,native_logical_bytes={name:op.weight_bytes for name,op in engines.items()},native_blas_workspace_bytes={name:op.blas_workspace_bytes for name,op in engines.items()},native_execution_stats={name:op.residual_stats() for name,op in engines.items()},cache_policy='external ONNX dense cache input/new cache output; native persistent own cache; setup excluded',torch=torch.__version__,onnxruntime=ort.__version__)),flush=True)
                 del fp,q
     finally:
         for op in engines.values():op.close()

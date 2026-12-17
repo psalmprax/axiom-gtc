@@ -289,7 +289,7 @@ struct Engine{
  std::vector<float> bx,bu,bqkv,batt,battout,bhidden,bmlp,batch_scores;
  using FD=float(*)(const float*,const float*,S);using QD=float(*)(const int8_t*,const float*,S);
  FD fd=dot_f;QD qd=dot_q<int8_t>;
- using Q16D=float(*)(const int16_t*,const float*,S);Q16D q16d=dot_q<int16_t>;bool avx=false;bool vnni=false;double residual_atol=0;uint64_t residual_rows=0,fallback_rows=0;ResidualInput prepared;std::vector<ResidualInput> batch_prepared;bool residual_prefill=false;bool blas_prefill=false;std::vector<float> blas_workspace;
+ using Q16D=float(*)(const int16_t*,const float*,S);Q16D q16d=dot_q<int16_t>;bool avx=false;bool vnni=false;double residual_atol=0;uint64_t residual_rows=0,fallback_rows=0;ResidualInput prepared;std::vector<ResidualInput> batch_prepared;bool residual_prefill=false;bool blas_prefill=false;S blas_rows=128;std::vector<float> blas_workspace;
  using Q4D=float(*)(const uint8_t*,const float*,S);Q4D q4d=dot4;
  Engine(S V,S D,S H,S L,S M,S R,S C,float E,float theta,bool P,bool T):
  v(V),d(D),h(H),l(L),m(M),rot(R),cap(C),hd(D/H),block_rows(std::min(S(64),C)),eps(E),parallel(P),tied(T),
@@ -409,16 +409,17 @@ struct Engine{
   ++pos;return true;
  }
  
- bool set_blas(bool enabled){
-  if(pos||!ready()||(enabled&&residual_prefill))return false;
+ bool set_blas(bool enabled,S tile=128){
+  if(pos||!ready()||(enabled&&residual_prefill)||tile<32||tile>1024||tile*std::max(d,m)>2097152)return false;
 #ifdef GTC_NEOX_BLAS
   if(enabled){
    if(openblas_get_num_threads()!=threads)return false;
-   blas_workspace.resize(128*std::max(d,m));blas_prefill=true;
-  }else{blas_prefill=false;std::vector<float>().swap(blas_workspace);}
+   // Allocate before changing the active policy; replacement is bounded.
+   std::vector<float> scratch(tile*std::max(d,m));blas_workspace.swap(scratch);blas_rows=tile;blas_prefill=true;
+  }else{blas_prefill=false;blas_rows=128;std::vector<float>().swap(blas_workspace);}
   return true;
 #else
-  return !enabled;
+  (void)tile;return !enabled;
 #endif
  }
  void mat_batch(const Matrix&a,const float*in,float*out,S rows){
@@ -429,8 +430,11 @@ struct Engine{
     if(!a.b.empty())for(S r=0;r<rows;++r)for(S k=0;k<a.o;++k)out[r*a.o+k]+=a.b[k];
     return;
    }
-   for(S j=0;j<a.o;j+=128){
-    const S count=std::min(S(128),a.o-j);
+   for(S j=0;j<a.o;j+=blas_rows){
+    const S count=std::min(blas_rows,a.o-j);
+#ifdef GTC_NEOX_OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && count*a.n>=262144)
+#endif
     for(S k=0;k<count;++k)a.lookup_fast(j+k,blas_workspace.data()+k*a.n,avx);
     cblas_sgemm(CblasRowMajor,CblasNoTrans,CblasTrans,int(rows),int(count),int(a.n),1.f,in,int(a.n),blas_workspace.data(),int(a.n),0.f,out+j,int(a.o));
     if(!a.b.empty())for(S r=0;r<rows;++r)for(S k=0;k<count;++k)out[r*a.o+j+k]+=a.b[j+k];
@@ -650,6 +654,13 @@ extern "C" int gtc_neox_blas_available(void*h){
 extern "C" int gtc_neox_blas_prefill(void*h,int enabled){
  if(!h||(enabled!=0&&enabled!=1))return 1;
  try{return static_cast<Engine*>(h)->set_blas(enabled!=0)?0:1;}catch(...){return 2;}
+}
+extern "C" int gtc_neox_blas_config(void*h,int enabled,S tile){
+ if(!h||(enabled!=0&&enabled!=1))return 1;
+ try{return static_cast<Engine*>(h)->set_blas(enabled!=0,tile)?0:1;}catch(...){return 2;}
+}
+extern "C" S gtc_neox_blas_workspace_bytes(void*h){
+ return h?static_cast<Engine*>(h)->blas_workspace.size()*sizeof(float):0;
 }
 extern "C" int gtc_neox_residual(void*h,double atol,int prefill){
  if(!h||(prefill!=0&&prefill!=1))return 1;
