@@ -293,3 +293,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Borrow-aware explicit dense decode and matched optimized prior power/convolution chain baseline; 131143 local decode checks. Full API/independent host comparison remains open.
 
 - [x] Opt-in tagged hybrid sparse/dense integer output (4096 NAF terms, 1M pairs per product, balanced bounded chains) and lazy persistent worker lanes in sparse and wide workspaces. Existing strict 256-term API unchanged. Local hybrid/legacy native+portable regression; independent full API/resource comparisons pending.
+
+- [x] Exact arbitrary-precision multivariate integer polynomial values and multiplication (up to 16 variables, explicit configurable logical limits); adaptive balanced Kronecker packing or dictionary sparse convolution; output supports repeated products. 600 local oracle/control checks and full Python method pilot. Rational/other rings, native arbitrary-coefficient acceleration and independent calibration remain open.

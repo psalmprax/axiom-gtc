@@ -905,3 +905,41 @@ portable builds passed 1506 hybrid + 5838 prior sparse checks each
 (14688 total executions), including >256 terms, cap/density fallback,
 mixed/dense inputs, malformed records, atomic rejection and worker
 equivalence. Full repository CI separate.
+
+## Arbitrary-precision multivariate polynomial arithmetic
+
+```python
+from axiom_gtc import SparsePolynomial
+p = SparsePolynomial.from_terms(2, [((0,0), 2**1000), ((1000000,2), -7)])
+q = SparsePolynomial.from_terms(2, [((0,0), 1), ((3,5), 2**2048)])
+result = p.multiply(q)
+```
+
+Immutable sorted exponent tuples over Z, up to 16 variables; no int16
+or int64 coefficient restriction. Explicit per-coefficient ceiling up
+to 2**24 bits, exponent ceiling 2**31-1 per axis, 100000 terms, total
+input coefficient widths <=2**27 bits, and bounded sparse pair/bit
+work. Outputs are values in the same representation, usable as inputs.
+Compact support may use mixed-radix Kronecker substitution: each axis
+radix exceeds the largest summed exponent, preventing degree aliasing;
+signed coefficients are packed into byte-aligned balanced integer
+slots larger than twice the worst-case coefficient magnitude, multiplied
+with Python's exact integer backend and recovered with signed carry.
+No modular aliasing or floating-point error. Packed bit budget up to
+2**24; otherwise sparse dictionary multiplication with 1M pair and
+2**29 logical bit-work ceilings. Auto uses packing for >=256 pairs
+when support fits and slots <= twice pair count. This is a conservative
+heuristic, not a universal crossover. Explicit strategies available.
+The old bounded native int16 polynomial workspace remains available.
+
+600 local successful checks across 1..4 variables, 1..4096-bit
+coefficients, independent dictionary oracle, cancellation/zero and
+invalid inputs. Eight full Python method medians, seven rotated calls
+per arm on preconstructed values, including validation, encoding,
+arithmetic and result construction, [raw CSV](polynomial-packed-isolated.csv).
+128 terms, 32-bit coefficients (univariate): 8502.565 vs 440.601 us
+(19.298x); 512 terms, 32-bit coefficients (three variables):
+159904.138 vs 9094.409 us (17.583x). Comparison is to this module's
+dictionary path, not FLINT's polynomial implementation. All eight
+compact-support pilot cases improved; huge sparse degrees take the
+dictionary route. No physical quota or arbitrary ring claim.
