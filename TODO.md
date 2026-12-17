@@ -355,3 +355,10 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [ ] H8/H9 device-native hybrid CUDA, transfer-aware dispatch, distributed backend integration and actual GPU/multi-host evidence.
 - [ ] H10/H11 pretrained model holdouts, optimized framework baselines, independent dedicated-host runtime memory, energy and performance measurements.
 - [x] Isolated native/portable hybrid tests (five methods per build, 96 calibrated plan/third-input cases total), five matched integer and two frozen-model synthetic benchmark cases; CI Torch evidence job added. Negative controls and cold preparation costs retained.
+
+### Extended hybrid integration (H1–H11)
+- [x] Bounded rank <=16 exact rational integer factor discovery with modular pivot proposals and full reconstruction certificate, FP64 exact-integer execution within absolute-sum bounds. Multi-shape no-timing heuristic and explicit backend selection, optional factor candidate in held-out calibration. Noncompressible and slower controls recorded. General tensor ranks/irrational factorization remain open.
+- [x] Direct validated CPU Torch tensor pointers to packed/expanded native execution; unified linear/convolution/attention interface; first-order native convolution autograd bridge including bias gradient. Frozen trusted FX graph rewrite for Linear in branched graphs. No complete graph compiler or universal latency policy.
+- [x] Two local Gloo processes verified weighted gradient reduction, collective rejection and one centralized-equivalent training update. Multi-host/NCCL scaling outstanding.
+- [ ] CUDA device-pointer/stream adapter and optional tests implemented; CUDA compiler/device absent locally, physical GPU execution and optimization outstanding.
+- [ ] Actual pretrained and dedicated hardware gates remain open; public checkpoint smoke and resource evidence separate from general model, training and dedicated-energy validation.

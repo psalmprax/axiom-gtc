@@ -68,8 +68,22 @@ class _Route:
             y = _torch_mm(x, self.wt).long()
             if zero: y -= zero*self.sums
         else:
-            # Contiguous CPU tensors share storage with NumPy; native allocates output.
-            y = torch.from_numpy(self.native.apply(x.numpy(), zero_point=zero))
+            # Direct CPU tensor buffers; native validates dimensions before writes.
+            from .neural_parity import Packed4
+            p=self.native
+            n,o=(p.n,p.o) if type(p) is Packed4 else (p._in,p._out)
+            if not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.int8 or x.ndim!=2 or x.shape[1]!=n or not x.is_contiguous() or not x.shape[0] or max(x.numel(),x.shape[0]*o)>10000000 or x.shape[0]*n*o>200000000 or type(zero) is not int or not -128<=zero<=127:raise ValueError('invalid native projection input')
+            if type(p) is Packed4:
+                y=torch.empty((x.shape[0],p.o),dtype=torch.int64,device='cpu')
+                with p.lock:
+                    if not p.final.alive:raise ValueError('closed plan')
+                    status=p.run(p.h,x.data_ptr(),y.data_ptr(),x.shape[0],x.numel(),y.numel(),zero)
+            else:
+                y=torch.empty((x.shape[0],p._out),dtype=torch.int64,device='cpu')
+                with p._lock:
+                    if not p._finalizer.alive:raise ValueError('closed plan')
+                    status=p._execute(p._h,x.data_ptr(),y.data_ptr(),x.shape[0],x.numel(),y.numel(),zero)
+            if status:raise ValueError('native projection rejected')
         if self.gather is not None:
             y=y.contiguous();out=torch.empty((x.shape[0],self.ids.numel()),dtype=torch.int64,device='cpu')
             if self.gather(y.data_ptr(),self.ids.data_ptr(),None if self.signs is None else self.signs.data_ptr(),out.data_ptr(),x.shape[0],y.shape[1],out.shape[1],y.numel(),out.numel()):raise ValueError('native signed gather rejected')
@@ -113,7 +127,7 @@ class HybridInt4:
     def __reduce_ex__(self, protocol): raise TypeError('native plan cannot be copied')
 
 
-def calibrate_hybrid_int4(weights, training, holdout, *, library=None, zero_point=0, rounds=5, objective='latency'):
+def calibrate_hybrid_int4(weights, training, holdout, *, library=None, zero_point=0, rounds=5, objective='latency', include_factor=False):
     """Compare dense and certified signed-row Torch/native plans.
 
     Use a separate exact int64 NumPy oracle on both samples. Preparation is
@@ -124,7 +138,7 @@ def calibrate_hybrid_int4(weights, training, holdout, *, library=None, zero_poin
     import torch
     if not isinstance(weights, torch.Tensor) or weights.device.type != 'cpu' or weights.dtype != torch.int8 or weights.ndim != 2 or not weights.numel() or weights.numel()>10000000 or weights.shape[1]>65536 or weights.min().item() < -8 or weights.max().item()>7:
         raise ValueError('require bounded CPU signed INT4 values in int8 storage')
-    if type(zero_point) is not int or not -128<=zero_point<=127 or type(rounds) is not int or not 3<=rounds<=9 or objective not in ('latency','storage'):
+    if type(zero_point) is not int or not -128<=zero_point<=127 or type(rounds) is not int or not 3<=rounds<=9 or objective not in ('latency','storage') or type(include_factor) is not bool:
         raise ValueError('invalid calibration settings')
     o,n = weights.shape
     a,b = (_inputs(t,n,o) for t in (training,holdout))
@@ -141,6 +155,19 @@ def calibrate_hybrid_int4(weights, training, holdout, *, library=None, zero_poin
                 if blocks*chunks*64<=10000000: kinds.append('expanded')
             for kind in kinds:
                 t=time.perf_counter_ns();r=_Route(kind,v,library,i,s);routes.append(r);setup[r.name]=time.perf_counter_ns()-t
+        if include_factor and max(w.shape)<=4096 and w.size<=4000000:
+            from .hybrid_factor import FactorProjection
+            t=time.perf_counter_ns()
+            try:f=FactorProjection(torch.from_numpy(w))
+            except ValueError:pass
+            else:
+                if f.storage_bytes<routes[0].bytes:
+                    class FactorRoute:
+                        name='factor'
+                        def __init__(self,plan):self.plan=plan;self.bytes=plan.storage_bytes
+                        def apply(self,x,zero):return self.plan.apply(x,zero_point=zero)
+                        def close(self):self.plan=None
+                    routes.append(FactorRoute(f));setup['factor']=time.perf_counter_ns()-t
         rng=random.Random(631)
         def measure(x):
             ref=(x.numpy().astype(np.int64)-zero_point) @ w.astype(np.int64).T

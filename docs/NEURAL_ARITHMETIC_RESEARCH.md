@@ -400,3 +400,50 @@ to 40960 B, compile 15.405 ms; random no-sharing control
 model, physical peak memory, GPU, training speed or energy evidence.
 Calibration can choose suboptimal routes due to timing variation;
 do not generalize to other host or workload shapes.
+
+## Extended hybrid rank discovery and deployment
+
+Baseline ab40aaf full CI passed. discover_integer_factors proposes
+pivot rows/columns over the prime field 65521, inverts the small
+pivot matrix over rationals, and checks C B = denominator W over
+int64 on every entry. Rank <=16, <=4M INT4 elements, each axis
+<=4096, coefficient/denominator bound 32768. Failure to find a
+candidate is not a rank proof. FP64 factor execution bounds every
+integer sum below 2^53 and divides by the certified denominator
+before int64 publication; exact output under IEEE FP64 arithmetic.
+No arbitrary floating or tensor factorization claim.
+ReusableProjection supports varying leading batch shapes, explicit
+Torch/packed/expanded/factor routes and an auto storage/work-count
+heuristic without timing or calibration samples. It can select a
+slower route; use opt-in include_factor=True in latency calibration
+when measured selection is needed. Native direct CPU tensor buffers
+remove NumPy conversion and output wrapping, retain shape/type/size
+and lifetime checks. Frozen FX tracing rewrites repeated Linear
+rows in trusted frozen eval modules with other operators left in
+Torch; no data-dependent control-flow tracing or general compiler.
+HybridOperators unifies linear/CNN/attention; explicit native CPU
+FP64 convolution autograd with bias gradient computed by Torch.
+GPU adapter passes Torch device pointers and current CUDA stream to
+the existing native packed kernel, synchronizes before return; setup
+copies weights through CPU. No GPU toolchain/device locally.
+Distributed weighted_gradient_mean uses initialized Gloo CPU or NCCL
+device group, fixed metadata preflight and sample-weighted reduction.
+Two local Gloo ranks passed shape rejection and one real model
+update matching centralized gradient/update with unequal counts;
+no NCCL/multi-host performance evidence.
+
+[Local factor pilot](hybrid-extended-isolated.jsonl): 13 randomized
+rounds, same exact integer output; Torch 2.10.0+cpu, NumPy 2.3.5,
+single thread, isolated prior native libraries. 32x512x1024 with
+rank 8: Torch 155.199 us, factor 107.418 us (1.44x), logical
+payload 532480 -> 98304 B. 128-row factor 517.714 vs Torch
+460.720 us, random control 69.593 vs 59.127 us. One-row factor
+20.480 us vs Torch 27.360 us but expanded native 14.672 us.
+Setup 10–47 ms, not directly matched to earlier calibration
+cost; no guarantee of reduced latency. Prior division candidate
+slower on larger batches; reduce common denominator and divide
+in FP64 before conversion. Local normal and portable isolated
+runs: eight test methods passed in each, one CUDA skip each;
+new optional factor-calibration coverage runs in CI. Native
+conv bridge used separately compiled existing convolution source.
+No dedicated host/energy or pretrained model result at this point.
