@@ -53,3 +53,14 @@ class pilot (isolated native ABI with dense decode): 1024 random
 and repeated 1024-factor classes retained one. Count/byte bucket
 does not characterize all distributions; retain profile only for
 the workload family and host used to calibrate it.
+
+Hybrid resource measurement:
+  PYTHONPATH=src GTC_NATIVE_LIBRARY=/path/to/libaxiom_gtc_native.so python benchmarks/hybrid_resource_probe.py --output hybrid.jsonl -- python benchmarks/hybrid_extended.py
+Add --energy-path /path/to/energy_uj before --output only when the
+counter and its max_energy_range_uj are readable; missing energy
+is null, not inferred. Run one fresh process per workload when
+comparing resources, use controlled hosts, repeat idle/load, and
+ensure at most one counter wrap. Child peak RSS includes libraries,
+initialization and all operators in that command. The new public
+pretrained smoke CI is a shared-host functional comparison, not
+dedicated memory or energy evidence.

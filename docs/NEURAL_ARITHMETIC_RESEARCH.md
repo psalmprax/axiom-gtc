@@ -447,3 +447,23 @@ runs: eight test methods passed in each, one CUDA skip each;
 new optional factor-calibration coverage runs in CI. Native
 conv bridge used separately compiled existing convolution source.
 No dedicated host/energy or pretrained model result at this point.
+
+### Pretrained model and resource validation gate
+
+benchmarks/pretrained_hybrid.py accepts a local safe checkpoint or
+explicit --download-public for SmolLM2-135M, revision
+4e53f736cbb20a9a0f56b4c4bf378d9f306ff915 (public safetensors,
+no remote code). A dedicated CI job attempts a 32-token four-linear
+partial-projection smoke. Original FP32 vs identical dynamic INT8
+activation/INT4-value Torch and calibrated hybrid paths, same model
+and input, seven randomized warmed full model calls. Require exact
+matched quantized logits, record NLL, perplexity, top1 agreement,
+error, logical projection payload, route, calibration and peak RSS.
+Generated fixed smoke text is not an independent pretrained held-out
+corpus. The model's other layers remain FP32; no full quantization
+or general pretrained/LLM superiority claim. Local HF DNS and
+transformers dependency unavailable, so no local real model result.
+Report CI success only after actual run evidence. Resource probe
+records child peak RSS/CPU/wall time including startup and setup,
+optional whole-domain energy with single-wrap assumption; no
+attribution to individual route and no dedicated-host claim.

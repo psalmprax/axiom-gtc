@@ -362,3 +362,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Two local Gloo processes verified weighted gradient reduction, collective rejection and one centralized-equivalent training update. Multi-host/NCCL scaling outstanding.
 - [ ] CUDA device-pointer/stream adapter and optional tests implemented; CUDA compiler/device absent locally, physical GPU execution and optimization outstanding.
 - [ ] Actual pretrained and dedicated hardware gates remain open; public checkpoint smoke and resource evidence separate from general model, training and dedicated-energy validation.
+
+- [x] Add pinned SmolLM2-135M partial pretrained three-arm smoke harness and isolated child process CPU/RSS/optional domain energy recorder; dedicated CI job. [ ] Review actual checkpoint evidence; full quantization, large models, task holdouts, generation throughput, GPU and dedicated energy remain open.
