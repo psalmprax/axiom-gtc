@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <limits>
 #include <cstring>
+#include <utility>
 #if (defined(__GNUC__) || defined(__clang__)) && defined(__x86_64__)
 #include <immintrin.h>
 #define GTC_NEOX_AVX 1
@@ -45,7 +46,8 @@ void tile_quant(const T*w,const float*x,S n,S rows,float*out){
  }
  for(S r=0;r<rows;++r){
   alignas(32) float z[8];_mm256_store_ps(z,acc[r]);float s=0;for(float v:z)s+=v;
-  for(S j=i;j<n;++j)s+=float(w[j])*x[r*n+j];out[r]=s;
+  for(S j=i;j<n;++j){s+=float(w[j])*x[r*n+j];}
+  out[r]=s;
  }
 }
 #endif
@@ -55,7 +57,8 @@ struct Matrix{
   o=out;n=in;bits=precision;if(bias)b.assign(bias,bias+o);
   if(bits==32)f.assign(w,w+o*n);
   else{
-   if(bits==8)q.resize(o*n);else q16.resize(o*n);s.resize(o);
+   if(bits==8){q.resize(o*n);}else{q16.resize(o*n);}
+   s.resize(o);
    const float limit=bits==8?127.f:32767.f;
    for(S j=0;j<o;++j){
     float a=0;for(S i=0;i<n;++i)a=std::max(a,std::abs(w[j*n+i]));
