@@ -152,3 +152,22 @@ class NativeNeoXTests(unittest.TestCase):
         np.testing.assert_allclose(a.run(ids[:16]),b.run(ids[:16]),atol=5e-5,rtol=5e-5)
         for i in range(16,19):np.testing.assert_allclose(a.run(ids[i:i+1]),b.run(ids[i:i+1]),atol=5e-5,rtol=5e-5)
         b.reset();b.enable_blas_prefill(False);a.reset();np.testing.assert_array_equal(a.run(ids),b.run(ids))
+
+    def test_selected_logits_and_cache(self):
+        from axiom_gtc.native_neox import NativeNeoX
+        torch.manual_seed(55);c=GPTNeoXConfig(vocab_size=97,hidden_size=32,num_hidden_layers=2,num_attention_heads=4,intermediate_size=64,max_position_embeddings=64,rotary_pct=.5,hidden_act='gelu')
+        m=GPTNeoXForCausalLM(c).eval().requires_grad_(False)
+        lib=os.environ['GTC_NATIVE_LIBRARY'];a=NativeNeoX(m,lib,bits=8,capacity=64);self.addCleanup(a.close)
+        b=NativeNeoX(m,lib,bits=8,capacity=64);self.addCleanup(b.close)
+        ids=np.arange(43,dtype=np.int64)%97
+        for first,count in ((0,1),(3,7),(30,5),(39,3),(0,43)):
+            a.reset();b.reset()
+            z=a.run(ids);out=np.empty((count,97),np.float32)
+            self.assertIs(b.run_range(ids,first,count,out=out),out)
+            np.testing.assert_allclose(out,z[first:first+count],atol=5e-5,rtol=5e-5)
+            self.assertEqual(b.position,len(ids))
+            np.testing.assert_allclose(a.run(np.array([1],np.int64)),b.run(np.array([1],np.int64)),atol=5e-5,rtol=5e-5)
+        b.reset()
+        for first,count in ((-1,1),(0,0),(42,2)):
+            with self.assertRaises(ValueError):b.run_range(ids,first,count)
+            self.assertEqual(b.position,0)

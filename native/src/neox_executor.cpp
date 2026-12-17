@@ -459,7 +459,7 @@ struct Engine{
    }
   }
  }
- bool batch(const int64_t*ids,S rows,float*out,bool all,bool emit_last){
+ bool batch(const int64_t*ids,S rows,float*out,S emit_begin,S emit_count,bool single){
   for(S row=0;row<rows;++row)matrices[0].lookup(S(ids[row]),bx.data()+row*d);
   const float scale=1/std::sqrt(float(hd));
   for(S layer=0;layer<l;++layer){
@@ -489,13 +489,14 @@ struct Engine{
   }
   if(!std::all_of(bx.begin(),bx.begin()+rows*d,[](float a){return std::isfinite(a);}))return false;
   const auto&n=norms[l];const Matrix&head=matrices[tied?0:1];
-  if(all){
-   for(S row=0;row<rows;++row)norm(n.data(),n.data()+d,bx.data()+row*d,bu.data()+row*d);
-   mat_batch(head,bu.data(),out,rows);
-   if(!std::all_of(out,out+rows*v,[](float a){return std::isfinite(a);}))return false;
-  }else if(emit_last){
-   norm(n.data(),n.data()+d,bx.data()+(rows-1)*d,u.data());mat(head,u.data(),out);
-   if(!std::all_of(out,out+v,[](float a){return std::isfinite(a);}))return false;
+  if(emit_count){
+   if(single){
+    norm(n.data(),n.data()+d,bx.data()+emit_begin*d,u.data());mat(head,u.data(),out);
+   }else{
+    for(S row=0;row<emit_count;++row)norm(n.data(),n.data()+d,bx.data()+(emit_begin+row)*d,bu.data()+row*d);
+    mat_batch(head,bu.data(),out,emit_count);
+   }
+   if(!std::all_of(out,out+emit_count*v,[](float a){return std::isfinite(a);}))return false;
   }
   pos+=rows;return true;
  }
@@ -588,21 +589,36 @@ extern "C" int gtc_neox_residual_stats(void*h,uint64_t*out,S n){
  auto&e=*static_cast<Engine*>(h);out[0]=e.vnni?2:(e.avx?1:0);out[1]=e.residual_rows;out[2]=e.fallback_rows;return 0;
 }
 extern "C" int gtc_neox_reset(void*h){if(!h)return 1;static_cast<Engine*>(h)->pos=0;return 0;}
-extern "C" int gtc_neox_run(void*h,const int64_t*ids,S count,float*out,S out_n,int last){
- if(!h||!ids||!out||!count||(last!=0&&last!=1))return 1;
+namespace {
+int run_range(void*h,const int64_t*ids,S count,float*out,S out_n,S first,S emit_count,bool single){
+ if(!h||!ids||!out||!count||first>=count||!emit_count||emit_count>count-first)return 1;
  auto&e=*static_cast<Engine*>(h);
- if(!e.ready()||count>e.cap-e.pos||out_n!=(last?e.v:count*e.v)||out_n>20000000)return 1;
+ if(!e.ready()||count>e.cap-e.pos||emit_count>20000000/e.v||out_n!=emit_count*e.v)return 1;
  for(S i=0;i<count;++i)if(ids[i]<0||S(ids[i])>=e.v)return 1;
- const S before=e.pos;
+ const S before=e.pos,end=first+emit_count;S written=0;
  for(S i=0;i<count;){
   const S rows=std::min(e.block_rows,count-i);
-  if(rows>=4){if(!e.batch(ids+i,rows,out+(last?0:i*e.v),!last,i+rows==count)){e.pos=before;return 2;}i+=rows;}
-  else{const bool emit=!last||i+1==count;if(!e.token(S(ids[i]),emit)){e.pos=before;return 2;}
-   if(emit)std::copy(e.output.begin(),e.output.end(),out+(last?0:i*e.v));
+  if(rows>=4){
+   const S lo=std::max(i,first),hi=std::min(i+rows,end),take=hi>lo?hi-lo:0;
+   if(!e.batch(ids+i,rows,out+written*e.v,take?lo-i:0,take,single)){e.pos=before;return 2;}
+   written+=take;i+=rows;
+  }else{
+   const bool emit=i>=first&&i<end;
+   if(!e.token(S(ids[i]),emit)){e.pos=before;return 2;}
+   if(emit){std::copy(e.output.begin(),e.output.end(),out+written*e.v);++written;}
    ++i;
   }
  }
+ if(written!=emit_count){e.pos=before;return 2;}
  return 0;
+}
+}
+extern "C" int gtc_neox_run(void*h,const int64_t*ids,S count,float*out,S out_n,int last){
+ if(!count||(last!=0&&last!=1))return 1;
+ return run_range(h,ids,count,out,out_n,last?count-1:0,last?1:count,last!=0);
+}
+extern "C" int gtc_neox_run_range(void*h,const int64_t*ids,S count,float*out,S out_n,S first,S emit_count){
+ return run_range(h,ids,count,out,out_n,first,emit_count,false);
 }
 
 extern "C" int gtc_neox_test_integer_tile(const int8_t*x0,const int8_t*x1,const uint8_t*w,S n,S rows,int bits,int32_t*z0,int32_t*z1,int isa){

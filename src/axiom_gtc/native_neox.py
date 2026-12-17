@@ -134,6 +134,17 @@ class NativeNeoX:
             if type(y) is not np.ndarray or y.dtype!=np.float32 or y.shape!=shape or not y.flags.c_contiguous or not y.flags.aligned or not y.flags.writeable or not a.flags.aligned or np.shares_memory(a,y):raise ValueError('output buffer')
             if self._lib.gtc_neox_run(self._handle,a.ctypes.data,len(a),y.ctypes.data,y.size,int(last_only)):raise ValueError('native execution rejected')
             self.position+=len(a);return y
+    def run_range(self,ids,first,count,*,out=None):
+        """Advance all tokens, materializing only the requested contiguous logits."""
+        if type(ids) is not np.ndarray or ids.dtype!=np.int64 or ids.ndim!=1 or type(first) is not int or type(count) is not int or not 0<=first<len(ids) or not 1<=count<=len(ids)-first:raise ValueError('logit range')
+        with self._lock:
+            if not self._handle or len(ids)>self.cap-self.position or count*self.v>20000000:raise ValueError('capacity')
+            a=np.ascontiguousarray(ids);shape=(count,self.v);y=np.empty(shape,np.float32) if out is None else out
+            if type(y) is not np.ndarray or y.dtype!=np.float32 or y.shape!=shape or not y.flags.c_contiguous or not y.flags.aligned or not y.flags.writeable or not a.flags.aligned or np.shares_memory(a,y):raise ValueError('output buffer')
+            fn=self._lib.gtc_neox_run_range
+            fn.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_size_t,C.c_size_t];fn.restype=C.c_int
+            if fn(self._handle,a.ctypes.data,len(a),y.ctypes.data,y.size,first,count):raise ValueError('native range rejected')
+            self.position+=len(a);return y
     def close(self):
         with self._lock:
             if self._handle:self._lib.gtc_neox_destroy(self._handle);self._handle=None
