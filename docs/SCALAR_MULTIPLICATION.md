@@ -959,3 +959,24 @@ does not spawn workers in either arm, so differences there are noise.
 The last two wide rows are 1024 factors of 4096 bits; the first two
 wide rows are 1024 factors of 1024 bits. Pool is a lifecycle feature,
 not proof of general speedup. Worker selection remains opt-in.
+
+## Full public API evidence harness
+
+`benchmarks/direct_scalar.cpp` uses independent GMP mpz multiplication,
+and optional FLINT fmpz multiplication (GMP import and FLINT conversion
+included). `benchmarks/compare_scalar_backends.py` compares Python,
+these adapters, the actual NativeEngine ordinary method and its
+convolution mode, with the same signed integer operands and exact
+dense Python integer output. Encode/import/execute/export/decode
+are included; no claimed comparison to prepared-only GMP.
+Fresh child per backend and case, randomized backend order,
+seven median rounds with calibrated repetitions and exact oracle.
+Reports wall and process CPU time, Linux process peak RSS before
+and after timing (including inputs, imports and oracle), and
+optional readable RAPL whole-domain energy counter. Energy is
+not attributable to the process alone, can be unavailable, and
+assumes at most one counter wrap per round. Never estimate missing
+measurements. The separate scalar-evidence workflow builds the
+full checkout with both GMP and FLINT and uploads JSONL records.
+Independent dedicated-host validation, allocation profiling, and
+prepared-native comparisons remain open; shared CI timing is a pilot.
