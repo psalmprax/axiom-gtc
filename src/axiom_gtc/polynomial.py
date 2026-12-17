@@ -1,6 +1,7 @@
 """Bounded exact multivariate polynomials with adaptive Kronecker packing."""
 from dataclasses import dataclass
 from itertools import islice
+from math import gcd
 
 TERM_CAP=100000
 DEGREE_CAP=2**31-1
@@ -52,7 +53,8 @@ class SparsePolynomial:
         return cls(variables,tuple(sorted(items)))
 
     def multiply(self,other,*,strategy='auto',max_terms=TERM_CAP,
-                 max_pairs=PAIR_CAP,max_coefficient_bits=COEFF_CAP,max_packed_bits=PACKED_CAP):
+                 max_pairs=PAIR_CAP,max_coefficient_bits=COEFF_CAP,max_packed_bits=PACKED_CAP,
+                 native_engine=None):
         """Exact product; packed path avoids enumerating all monomial pairs.
 
         max_pairs and SPARSE_BIT_WORK limit dictionary work; the packed
@@ -61,14 +63,28 @@ class SparsePolynomial:
         """
         if type(other) is not SparsePolynomial or self.variables!=other.variables:raise ValueError('polynomial ring mismatch')
         if type(strategy) is not str or strategy not in ('auto','sparse','packed'):raise ValueError('invalid polynomial strategy')
+        if native_engine is not None:
+            from .native import NativeEngine
+            if type(native_engine) is not NativeEngine:raise TypeError('require a NativeEngine')
         _limit(max_terms,TERM_CAP);_limit(max_pairs,PAIR_CAP);_limit(max_coefficient_bits,COEFF_CAP);_limit(max_packed_bits,PACKED_CAP)
         a,b=self.terms,other.terms;n=self.variables
         aw=max((c.bit_length() for _,c in a),default=0);bw=max((c.bit_length() for _,c in b),default=0)
         if max(aw,bw)>max_coefficient_bits:raise ValueError('input coefficient bit limit')
         if not a or not b:return SparsePolynomial(n,())
         da=[max(e[i] for e,_ in a) for i in range(n)];db=[max(e[i] for e,_ in b) for i in range(n)]
-        radices=[x+y+1 for x,y in zip(da,db)]
-        if any(r-1>DEGREE_CAP for r in radices):raise ValueError('result exponent limit')
+        if any(x+y>DEGREE_CAP for x,y in zip(da,db)):raise ValueError('result exponent limit')
+        # Factor common monomial offsets and per-axis lattice strides.
+        # Every support sum lies on the same resulting affine lattice.
+        oa=[min(e[i] for e,_ in a) for i in range(n)]
+        ob=[min(e[i] for e,_ in b) for i in range(n)]
+        steps=[]
+        for i in range(n):
+            g=0
+            for e,_ in a:g=gcd(g,e[i]-oa[i])
+            for e,_ in b:g=gcd(g,e[i]-ob[i])
+            steps.append(g or 1)
+        offsets=[x+y for x,y in zip(oa,ob)]
+        radices=[(x+y-o)//g+1 for x,y,o,g in zip(da,db,offsets,steps)]
         # Each convolution coefficient sums <= min(len(a),len(b)) products.
         # The balanced radix is strictly larger than twice that bound.
         slot=(aw+bw+min(len(a),len(b)).bit_length()+2+7)//8
@@ -78,14 +94,17 @@ class SparsePolynomial:
         eligible=slots*slot*8<=max_packed_bits
         if strategy=='packed' and not eligible:raise ValueError('packed polynomial bit budget')
         if eligible and (strategy=='packed' or (strategy=='auto' and pairs>=256 and slots<=2*pairs)):
-            def encode(terms):
-                indexed=[(sum(e*s for e,s in zip(powers,strides)),c) for powers,c in terms]
+            def encode(terms,origin):
+                indexed=[(sum((e-o)//g*s for e,o,g,s in zip(powers,origin,steps,strides)),c) for powers,c in terms]
                 size=(max(i for i,_ in indexed)+1)*slot
                 positive=bytearray(size);negative=bytearray(size)
                 for i,c in indexed:
                     (negative if c<0 else positive)[i*slot:(i+1)*slot]=abs(c).to_bytes(slot,'little')
                 return int.from_bytes(positive,'little')-int.from_bytes(negative,'little')
-            z=encode(a)*encode(b);sign=-1 if z<0 else 1
+            x,y=encode(a,oa),encode(b,ob)
+            z=(native_engine.multiply_integer(x,y,max_bits=slots*slot*8)
+               if native_engine is not None else x*y)
+            sign=-1 if z<0 else 1
             raw=abs(z).to_bytes(slots*slot,'little');base=1<<(8*slot);half=base>>1;carry=0;out=[]
             for i in range(slots):
                 c=int.from_bytes(raw[i*slot:(i+1)*slot],'little')+carry
@@ -94,7 +113,8 @@ class SparsePolynomial:
                 if c:
                     if len(out)==max_terms or c.bit_length()>max_coefficient_bits:raise ValueError('result polynomial budget')
                     exponents=[];j=i
-                    for radix in radices:j,e=divmod(j,radix);exponents.append(e)
+                    for radix,g,o in zip(radices,steps,offsets):
+                        j,e=divmod(j,radix);exponents.append(o+g*e)
                     out.append((tuple(exponents),sign*c))
             if carry:raise ArithmeticError('packed coefficient carry overflow')
             return SparsePolynomial(n,tuple(sorted(out)))

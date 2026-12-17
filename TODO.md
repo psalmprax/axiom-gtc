@@ -302,3 +302,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Reproducible fresh-process public scalar API and independent GMP/FLINT adapter comparison, CPU/RSS and optional readable RAPL domain energy. Dedicated GitHub Actions evidence workflow. Actual run evidence, independent dedicated-host reproducibility and per-process attributable energy remain separate requirements.
 
 - [x] Opt-in dense-to-sparse bounded recompression and mixed signed-Horner hybrid multiplication; 15048 isolated native/portable exactness and prior regression checks. Dense probe overhead, sparse work calibration and retained output buffer memory remain open.
+
+- [x] Affine-lattice Kronecker support normalization (common monomial offsets and per-axis gcd strides), optional existing native scalar backend, 640 local oracle comparisons. Native adapter pilot measured 8 matched cases; full wrapper integration CI separate. Small compact input normalization overhead and independent FLINT polynomial comparison remain open.

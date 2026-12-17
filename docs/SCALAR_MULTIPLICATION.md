@@ -1015,3 +1015,34 @@ Mixed signed-run/dense case 115.892x with equal dense output.
 Random million-bit case 0.972x; small and unit cases regress.
 These are structure-specific improvements, not a dense multiplication
 theorem or a full public API/physical memory benchmark.
+
+## Affine support compression and optional native polynomial multiplication
+
+For each axis subtract each input's minimum exponent, then divide both
+translated supports by the gcd of their exponent differences. The
+result lies on the same affine lattice: recover original exponents
+by multiplying by the common stride and adding the summed origins.
+Original maximum summed exponent is checked before normalization.
+Mixed-radix encoding and signed coefficient admission remain exact.
+This often makes huge-degree structured sparse polynomials packable
+without allocating enormous arrays. Pass a NativeEngine instance as
+native_engine=engine to use its existing exact scalar multiply for
+the packed integer; default remains Python. Backend resource errors
+propagate, without retry. Sparse dictionary route ignores the backend.
+No unrestricted native polynomial coefficient engine claim.
+
+640 independent checks (1..4 variables, 1..4096-bit coefficients,
+offsets, common strides, signed coefficients, all strategies) using
+the previous dictionary oracle. The native arm used an isolated
+scalar ABI adapter with encode/decode; the actual NativeEngine
+integration is tested separately in repository CI.
+[Eight matched cases](polynomial-lattice-isolated.csv): seven rotated
+full polynomial method calls per arm. Univariate 512 terms,
+1024-bit coefficients: old 82097.447 us, normalized Python
+86098.812 us, normalized native adapter 8771.985 us (9.359x).
+Three-variable 512 terms, 32-bit coefficients, stride 100:
+221961.969 to 13164.566 us (16.861x Python) or 11868.744 us
+(18.701x native adapter). Compact small input overhead is visible;
+the compact 3D Python case regressed to 0.771x. Shared-host pilot,
+not independent FLINT polynomial comparison or full public native
+API benchmark.
