@@ -86,3 +86,13 @@ jobs:
         with:
           name: neural-framework-evidence
           path: build/neural-framework-evidence.jsonl
+
+  native-mpi-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y cmake g++ libopenmpi-dev openmpi-bin
+      - run: cmake -S native/accelerators -B build/accelerators -DGTC_MPI=ON -DCMAKE_BUILD_TYPE=Release && cmake --build build/accelerators --parallel 2
+      - run: ctest --test-dir build/accelerators --output-on-failure

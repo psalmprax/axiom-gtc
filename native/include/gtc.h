@@ -277,6 +277,11 @@ int gtc_packed4_run(const void*h,const int8_t*x,int64_t*y,size_t rows,size_t xn,
 int gtc_packed4_requant(const void*h,const int8_t*x,const int32_t*bias,int8_t*y,size_t rows,size_t xn,size_t yn,size_t bn,int zero,int output_zero,unsigned shift,int relu);
 int gtc_attention64(const double*q,const double*k,const double*v,double*y,size_t b,size_t m,size_t n,size_t d,size_t e,int causal);
 int gtc_attention64_backward(const double*q,const double*k,const double*v,const double*dy,double*dq,double*dk,double*dv,size_t b,size_t m,size_t n,size_t d,size_t e,int causal);
+/* FP64 1D/2D/3D convolution forward or first-order backward.
+   NCDHW, grouped O(C/groups)KDHW; zero padding; contiguous disjoint
+   arrays. Leading singleton axes for 1D/2D. In forward dy/dx/dw
+   unused; in backward y unused. Explicit logical work limits. */
+int gtc_conv64(const double*x,const double*w,const double*dy,double*y,double*dx,double*dw,const size_t*shape,const size_t*kernel,const size_t*stride,const size_t*pad,const size_t*dilation,size_t batch,size_t ci,size_t co,size_t groups,size_t xn,size_t wn,size_t yn,int backward);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

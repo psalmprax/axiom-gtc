@@ -274,3 +274,47 @@ for linear/attention, 13 for requantization, single requested Torch
 thread. Local isolated libraries, not whole repository CI or
 dedicated-host results. No native CUDA, general graph lowering,
 distributed training or pretrained model completion in this commit.
+
+## Deployment parity extension
+
+Native ConvTrainingCPU implements bounded grouped FP64 1D/2D/3D
+convolution, first-order input and independent weight gradients,
+stride/padding/dilation. 180 local comparisons with Torch autograd
+(60 forward +120 gradients) passed on isolated strict C++17 build.
+No bias, general optimizer, native autograd graph or throughput claim.
+calibrate_int4 prepares identical packed/expanded weights, verifies
+two distinct matched inputs, takes randomized medians, retains
+only the chosen plan. Packed chosen for a >=10% gain in both
+samples or explicit memory preference; default expanded otherwise.
+No general backend/device selector, or automatic fallback on error.
+
+Optional accelerator project native/accelerators adds a native
+MPI_COMM_WORLD weighted gradient reduction (local gradients are sums,
+global sample count normalization), collective shape preflight and
+two-rank test. MPI initialization and failure policy external; not a
+distributed optimizer, NCCL or multi-host scaling result. CI builds
+and exercises MPI separately. CUDA packed INT4 projection is a
+simple native device-buffer kernel with explicit stream and length
+checks, scalar dot per output, not tensor-core optimized. Optional
+CMake CUDA build and one smoke test; no CUDA compiler or device was
+available locally. Neither CUDA compile nor runtime correctness
+or speed is asserted without external results.
+
+On a CUDA host:
+  cmake -S native/accelerators -B build/cuda -DGTC_CUDA=ON
+  cmake --build build/cuda
+  ctest --test-dir build/cuda --output-on-failure
+On an MPI host use -DGTC_MPI=ON instead. All ranks must invoke
+collectives in matching order. Do not mix host and device pointers.
+
+The local-only pretrained_transformer.py harness loads a safe local
+checkpoint without remote code or download, preserves the output
+embedding and all ineligible layers, and replaces eligible CPU FP32
+linear layers with dynamic INT8 activations and packed INT4 weights.
+Reports same-token NLL, perplexity, top1 agreement, logits error,
+timing, replaced/skipped projections and process peak RSS. No actual
+checkpoint available on this host; no pretrained result. It is an
+experimental partial-model inference path, not a fully quantized
+Transformer backend, generation/serving benchmark or task evaluation.
+Dedicated host and energy gate remains open; use existing dedicated
+validation protocol, never infer energy from latency.
