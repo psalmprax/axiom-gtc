@@ -152,6 +152,7 @@ jobs:
       - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_smoke.py
       - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_h25.py
       - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_structured.py
+      - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_factor.py
       - name: Structured training and fresh-process checkpoint evidence
         env:
           GTC_NATIVE_LIBRARY: ${{ github.workspace }}/build/native/libaxiom_gtc_native.so

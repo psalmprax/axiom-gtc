@@ -14,7 +14,7 @@ class NativeNeoXTests(unittest.TestCase):
             m=GPTNeoXForCausalLM(c).eval().requires_grad_(False)
             x=np.arange(41,dtype=np.int64)%97
             with torch.no_grad():ref=m(torch.from_numpy(x)[None],use_cache=False).logits[0].numpy()
-            op=NativeNeoX(m,os.environ['GTC_NATIVE_LIBRARY'],capacity=64);q=NativeNeoX(m,os.environ['GTC_NATIVE_LIBRARY'],bits=8,capacity=32)
+            op=NativeNeoX(m,os.environ['GTC_NATIVE_LIBRARY'],capacity=64);q=NativeNeoX(m,os.environ['GTC_NATIVE_LIBRARY'],bits=8,capacity=64)
             try:
                 np.testing.assert_allclose(op.run(x),ref,atol=5e-5,rtol=5e-5)
                 op.reset();z=np.concatenate([op.run(x[:8]),*[op.run(x[i:i+1]) for i in range(8,41)]])
