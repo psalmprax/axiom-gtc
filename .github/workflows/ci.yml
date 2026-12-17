@@ -119,6 +119,15 @@ jobs:
       - run: PYTHONPATH=src python benchmarks/h41_h57_evidence.py
       - run: GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" PYTHONPATH=src python benchmarks/native_latent_evidence.py
       - run: rustup toolchain install 1.85.1 --profile minimal
+      - name: Install matching MLIR tools if distributed on runner
+        run: |
+          for version in 22 21 20 19 18; do
+            if apt-cache show "mlir-$version-tools" >/dev/null 2>&1; then
+              bash benchmarks/install_ci_deps.sh "mlir-$version-tools"
+              break
+            fi
+          done
+          command -v mlir-opt || command -v mlir-opt-22 || command -v mlir-opt-21 || command -v mlir-opt-20 || command -v mlir-opt-19 || command -v mlir-opt-18 || echo "MLIR unavailable on runner"
       - run: RUSTUP_TOOLCHAIN=1.85.1 PYTHONPATH=src python -m unittest discover -s tests -p test_hybrid_compiler_portfolio.py -v
       - run: RUSTUP_TOOLCHAIN=1.85.1 PYTHONPATH=src python benchmarks/compiler_portfolio_evidence.py
       - run: rustc +1.85.1 --edition=2021 --crate-type=cdylib -C opt-level=3 -C target-cpu=native -C panic=abort rust/src/latent_executor.rs -o build/native/libgtc_rust_latent.so
