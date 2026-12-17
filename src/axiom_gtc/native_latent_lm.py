@@ -28,6 +28,10 @@ class NativeLatentLM:
         self._lib.gtc_latent_run.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_int];self._lib.gtc_latent_run.restype=C.c_int
         self._handle=self._lib.gtc_latent_create(w.ctypes.data,w.size,self.v,self.d,self.depth,self.r,self.m,self.cap)
         if not self._handle:raise ValueError('native model rejected')
+        self.source_weight_bytes=self.weight_bytes
+        if hasattr(self._lib,'gtc_latent_weight_bytes'):
+            self._lib.gtc_latent_weight_bytes.argtypes=[C.c_void_p];self._lib.gtc_latent_weight_bytes.restype=C.c_size_t
+            self.weight_bytes=int(self._lib.gtc_latent_weight_bytes(self._handle))
     def reset(self):
         with self._lock:
             if not self._handle:raise ValueError('closed native model')

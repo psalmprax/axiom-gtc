@@ -40,7 +40,7 @@ def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03,compress_vocab=Fa
         omitted|=names
     state={k:v.detach().contiguous().clone() for k,v in model.state_dict().items() if k not in omitted}
     dense_bytes=sum(v.numel()*v.element_size() for v in state.values())
-    if not state or dense_bytes>2_000_000_000 or dense_bytes+stored+(0 if vocab is None else vocab['logical_bytes'])>MAX_BYTES:raise ValueError('remaining state budget')
+    if dense_bytes>2_000_000_000 or dense_bytes+stored+(0 if vocab is None else vocab['logical_bytes'])>MAX_BYTES:raise ValueError('remaining state budget')
     save_file(state,str(root/'state.safetensors'))
     (root/'manifest.json').write_text(json.dumps({'version':2,'linears':manifest,**({'vocab':vocab} if vocab is not None else {})}),encoding='utf-8')
     return dict(linears=len(manifest),shards=index,selected_dense_bytes=original,selected_payload_bytes=stored,remaining_state_bytes=dense_bytes,packed_rows=sum(x['packed_rows'] for x in manifest),vocab=vocab)

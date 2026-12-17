@@ -90,7 +90,7 @@ struct Engine{
  void rope(float*a)const{
   for(S j=0;j<rot/2;++j){const float c=cosine[pos*(rot/2)+j],s=sine[pos*(rot/2)+j],x0=a[j],x1=a[j+rot/2];a[j]=x0*c-x1*s;a[j+rot/2]=x1*c+x0*s;}
  }
- bool token(S id){
+ bool token(S id,bool emit){
   matrices[0].lookup(id,x.data());const float scale=1/std::sqrt(float(hd));
   for(S layer=0;layer<l;++layer){
    const auto&n=norms[layer];const S slot=2+layer*4;
@@ -116,8 +116,9 @@ struct Engine{
    mat(matrices[slot+3],hidden.data(),mlp.data());
    for(S i=0;i<d;++i)x[i]+=parallel?attout[i]+mlp[i]:mlp[i];
   }
-  const auto&n=norms[l];norm(n.data(),n.data()+d,x.data(),u.data());mat(matrices[tied?0:1],u.data(),output.data());
-  if(!std::all_of(output.begin(),output.end(),[](float z){return std::isfinite(z);}))return false;
+  if(!std::all_of(x.begin(),x.end(),[](float z){return std::isfinite(z);}))return false;
+  if(emit){const auto&n=norms[l];norm(n.data(),n.data()+d,x.data(),u.data());mat(matrices[tied?0:1],u.data(),output.data());
+   if(!std::all_of(output.begin(),output.end(),[](float z){return std::isfinite(z);}))return false;}
   ++pos;return true;
  }
 };
@@ -156,6 +157,6 @@ extern "C" int gtc_neox_run(void*h,const int64_t*ids,S count,float*out,S out_n,i
  if(!e.ready()||count>e.cap-e.pos||out_n!=(last?e.v:count*e.v)||out_n>20000000)return 1;
  for(S i=0;i<count;++i)if(ids[i]<0||S(ids[i])>=e.v)return 1;
  const S before=e.pos;
- for(S i=0;i<count;++i){if(!e.token(S(ids[i]))){e.pos=before;return 2;}if(!last||i+1==count)std::copy(e.output.begin(),e.output.end(),out+(last?0:i*e.v));}
+ for(S i=0;i<count;++i){if(!e.token(S(ids[i]),!last||i+1==count)){e.pos=before;return 2;}if(!last||i+1==count)std::copy(e.output.begin(),e.output.end(),out+(last?0:i*e.v));}
  return 0;
 }

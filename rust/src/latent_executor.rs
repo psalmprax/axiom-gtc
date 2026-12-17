@@ -34,7 +34,7 @@ impl Engine {
  fn new(w:&[f32],v:usize,d:usize,l:usize,r:usize,m:usize,cap:usize)->Self{
   Self{v,d,l,r,m,cap,pos:0,weights:w.to_vec(),keys:vec![0.;l*cap*r],values:vec![0.;l*cap*r],x:vec![0.;d],u:vec![0.;d],q:vec![0.;d],ql:vec![0.;r],k:vec![0.;r],val:vec![0.;r],z:vec![0.;r],t:vec![0.;d],h:vec![0.;4*d],a:vec![0.;m],score:vec![0.;cap],out:vec![0.;v]}
  }
- fn token(&mut self,id:usize)->bool{
+ fn token(&mut self,id:usize,emit:bool)->bool{
   let(d,r,m)=(self.d,self.r,self.m);let w=&self.weights;let pos=self.pos;
   for i in 0..d{self.x[i]=w[id*d+i]+w[self.v*d+pos*d+i];}
   let mut off=(self.v+self.cap)*d;
@@ -67,9 +67,12 @@ impl Engine {
    let p=take(w,&mut off,d*m);let b=take(w,&mut off,d);linear(p,&self.a,&mut self.u,Some(b));
    for i in 0..d{self.x[i]+=self.u[i];}
   }
-  norm(take(w,&mut off,d),take(w,&mut off,d),&self.x,&mut self.u);
-  linear(&w[..self.v*d],&self.u,&mut self.out,None);
-  if !self.out.iter().all(|v|v.is_finite()){return false;}
+  if !self.x.iter().all(|v|v.is_finite()){return false;}
+  if emit{
+   norm(take(w,&mut off,d),take(w,&mut off,d),&self.x,&mut self.u);
+   linear(&w[..self.v*d],&self.u,&mut self.out,None);
+   if !self.out.iter().all(|v|v.is_finite()){return false;}
+  }
   self.pos+=1;true
  }
 }
@@ -83,6 +86,7 @@ impl Engine {
  Box::into_raw(Box::new(Engine::new(w,v,d,l,r,m,cap))).cast()
 }
 #[no_mangle] pub unsafe extern "C" fn gtc_latent_destroy(h:*mut c_void){if !h.is_null(){drop(Box::from_raw(h.cast::<Engine>()));}}
+#[no_mangle] pub unsafe extern "C" fn gtc_latent_weight_bytes(h:*mut c_void)->usize{if h.is_null(){0}else{(*h.cast::<Engine>()).weights.len()*4}}
 #[no_mangle] pub unsafe extern "C" fn gtc_latent_reset(h:*mut c_void)->i32{if h.is_null(){return 1;}(*h.cast::<Engine>()).pos=0;0}
 #[no_mangle] pub unsafe extern "C" fn gtc_latent_run(h:*mut c_void,ids:*const i64,count:usize,out:*mut f32,out_n:usize,last:i32)->i32{
  if h.is_null()||ids.is_null()||out.is_null()||!ids.is_aligned()||!out.is_aligned()||count==0||!(0..=1).contains(&last){return 1;}
@@ -92,7 +96,7 @@ impl Engine {
  if ids.iter().any(|&i|i<0||i as usize>=e.v){return 1;}
  let y=slice::from_raw_parts_mut(out,out_n);let before=e.pos;
  for (i,&id) in ids.iter().enumerate(){
-  if !e.token(id as usize){e.pos=before;return 2;}
+  if !e.token(id as usize,last==0||i+1==count){e.pos=before;return 2;}
   if last==0||i+1==count{let s=if last==1{0}else{i*e.v};y[s..s+e.v].copy_from_slice(&e.out);}
  }
  0
