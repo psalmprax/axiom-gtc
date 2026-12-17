@@ -237,6 +237,15 @@ int gtc_sparse_arithmetic_owned(void* handle,const uint8_t* a,size_t an,const ui
 int gtc_polynomial_exact_owned(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
     size_t dim,size_t max_terms,size_t max_pairs,size_t max_bits,size_t max_input,size_t max_output,uint8_t** out,size_t* written);
 void gtc_arithmetic_buffer_free(void* out);
+/* Optional CPU neural integer primitives. All arrays contiguous,
+   lengths in elements; disjoint input/output storage. Three spatial
+   axes, leading singleton axes for 1D/2D; N,C,D,H,W and O,C/groups,KD,KH,KW.
+   Symmetric signed int8 weights, activation zero point, int64 output.
+   Padding is activation zero point. Work/shape admission before writes.
+   Packed INT4 linear uses low nibble first, zero unused high nibble.
+   No bias/scale, no GPU or gradient ABI. */
+int gtc_neural_conv_i8(const int8_t* x,const int8_t* w,int64_t* y,const size_t* shape,const size_t* kernel,const size_t* stride,const size_t* pad,const size_t* dilation,size_t batch,size_t ci,size_t co,size_t groups,size_t xn,size_t wn,size_t yn,int zero);
+int gtc_neural_linear_i4(const int8_t* x,const uint8_t* w,int64_t* y,size_t rows,size_t in,size_t out,size_t xn,size_t wn,size_t yn,int zero);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

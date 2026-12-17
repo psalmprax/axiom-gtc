@@ -46,3 +46,42 @@ CNN layer or end-to-end inference measurements.
    energy with dedicated hardware; matched dtype and output semantics,
    optimized baselines and warm/cold timing. Training/backpropagation
    is a separate workstream; no claim of faster learning.
+
+## Native CPU neural pilot (2026-12-17)
+
+Native optional C ABI supports exact int8 cross-correlation in one, two
+or three spatial dimensions (NCHW-style, groups, stride, symmetric
+padding, dilation; padding denotes activation zero point), sparse
+nonzero tap loops with clipped ranges, int64 outputs. Linear INT4
+uses signed packed nibbles, one decoded weight row per output neuron,
+int32 raw dot and int64 zero-point correction. INT8 linear uses
+singleton spatial convolution. Logical 10M element and 200M
+multiply-add limits; native C ABI expects disjoint buffers.
+No native GPU, biases/scales or gradients in the C kernels.
+
+Local strict C++17 isolated source build, NumPy/Torch single-thread
+pilot: 120 randomized CNN cases, 80 packed INT4 cases, 24 attention
+output/gradient checks, one trained model exact quantized comparison
+(225 checks). Torch query-blocked attention is a separate differentiable
+floating-point experiment; it does not accelerate the optimized SDPA
+baseline and does not guarantee training memory savings since autograd
+may retain all block intermediates. Torch CUDA unavailable locally.
+
+The trained model is a 64-64-10 MLP on sklearn's digits dataset,
+stratified 1347/450 train/test, seed 631, 40 epochs Adam. Float correct
+437/450; quantized INT8 activations and INT4 weights correct 434/450,
+442/450 prediction agreement. Native quantized outputs exactly match
+NumPy integer reference with identical activation scales and biases.
+Float32 weights 18944 B, zlib lossless 17707 B, INT4 weights 2368 B
+(lossless relative to quantized values only); bias 296 B plus two
+8-byte scales. No checkpoint format or model-size claim including
+runtime overhead. Native full quantized batch 387.523 us vs NumPy
+1694.115 us, not comparison to optimized quantized inference libraries.
+Sparse native CNN timings vs Torch float64 including conversions:
+1D 253.965 vs 666.456 us; 2D 147.688 vs 323.638; 3D 133.598 vs 345.561.
+Dense controls: 3198.650 vs 652.885; 2323.656 vs 421.714;
+2156.219 vs 382.486 us. Nine rotated medians, one sample per case.
+Attention 1024 tokens 10352.588 vs 3426.697 us optimized SDPA.
+Do not enable these experimental paths as general defaults.
+No TensorFlow/GPU or real pretrained transformer result; no energy
+counter. Full model throughput on controlled hardware remains open.

@@ -322,3 +322,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 
 - [x] Initial optional NumPy sparse-tap exact int64 convolution prototype; 100 local oracle checks and six matched synthetic CPU cases against NumPy, SciPy direct/rounded FFT and PyTorch float64. Full trained-model, optimized quantized/GPU, TensorFlow, attention and training evaluations remain open; see docs/NEURAL_ARITHMETIC_RESEARCH.md.
 - [x] Dedicated Linux validation script and protocol for host provenance, GMP/FLINT public API, peak RSS/CPU, optional hardware energy and worker calibration. [ ] Actual independent dedicated-host measurements and energy evidence; unavailable here.
+
+- [x] Native CPU grouped INT8 1D/2D/3D cross-correlation with stride/padding/dilation, packed INT4 weight linear and INT8 linear; bounded integer accumulators. Optional Torch query-blocked attention with reference gradients. Trained small digits MLP experiment with held-out float vs quantized accuracy; native dense controls lose. Native CUDA, optimized quantized baselines, pretrained transformer/CNN models, TensorFlow evidence, native backward and large model validation remain open.
