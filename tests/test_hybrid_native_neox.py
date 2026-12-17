@@ -171,3 +171,16 @@ class NativeNeoXTests(unittest.TestCase):
         for first,count in ((-1,1),(0,0),(42,2)):
             with self.assertRaises(ValueError):b.run_range(ids,first,count)
             self.assertEqual(b.position,0)
+
+    def test_float_tile_parallel_attention(self):
+        from axiom_gtc.native_neox import NativeNeoX
+        torch.manual_seed(77)
+        c=GPTNeoXConfig(vocab_size=97,hidden_size=128,num_hidden_layers=1,num_attention_heads=4,intermediate_size=256,max_position_embeddings=128,rotary_pct=.5,hidden_act='gelu')
+        m=GPTNeoXForCausalLM(c).eval().requires_grad_(False)
+        ids=np.arange(97,dtype=np.int64)%97;lib=os.environ['GTC_NATIVE_LIBRARY']
+        a=NativeNeoX(m,lib,bits=32,capacity=128,threads=1);self.addCleanup(a.close)
+        b=NativeNeoX(m,lib,bits=32,capacity=128,threads=2);self.addCleanup(b.close)
+        y=a.run(ids);z=b.run(ids);np.testing.assert_array_equal(y,z)
+        with torch.no_grad():ref=m(torch.from_numpy(ids)[None],use_cache=False).logits[0].numpy()
+        np.testing.assert_allclose(z,ref,atol=5e-5,rtol=5e-5)
+        np.testing.assert_array_equal(a.run(np.array([1],np.int64)),b.run(np.array([1],np.int64)))

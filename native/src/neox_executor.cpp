@@ -8,6 +8,9 @@
 #include <limits>
 #include <cstring>
 #include <utility>
+#ifdef GTC_NEOX_OPENMP
+#include <omp.h>
+#endif
 #ifdef GTC_NEOX_BLAS
 #include <cblas.h>
 #endif
@@ -29,6 +32,23 @@ float dot_f_avx(const float*a,const float*b,S n){
  __m256 x=_mm256_setzero_ps(),y=x;S i=0;
  for(;i+16<=n;i+=16){x=_mm256_fmadd_ps(_mm256_loadu_ps(a+i),_mm256_loadu_ps(b+i),x);y=_mm256_fmadd_ps(_mm256_loadu_ps(a+i+8),_mm256_loadu_ps(b+i+8),y);}
  alignas(32) float z[8];_mm256_store_ps(z,_mm256_add_ps(x,y));float s=0;for(float v:z)s+=v;for(;i<n;++i)s+=a[i]*b[i];return s;
+}
+// Match dot_f_avx's two accumulators and reduction order, sharing weights.
+__attribute__((target("avx2,fma")))
+void tile_float(const float*w,const float*x,S n,S rows,float*out){
+ __m256 a[4],b[4];for(S r=0;r<rows;++r){a[r]=_mm256_setzero_ps();b[r]=a[r];}
+ S i=0;
+ for(;i+16<=n;i+=16){
+  const auto w0=_mm256_loadu_ps(w+i),w1=_mm256_loadu_ps(w+i+8);
+  for(S r=0;r<rows;++r){
+   a[r]=_mm256_fmadd_ps(w0,_mm256_loadu_ps(x+r*n+i),a[r]);
+   b[r]=_mm256_fmadd_ps(w1,_mm256_loadu_ps(x+r*n+i+8),b[r]);
+  }
+ }
+ for(S r=0;r<rows;++r){
+  alignas(32) float z[8];_mm256_store_ps(z,_mm256_add_ps(a[r],b[r]));float s=0;for(float v:z)s+=v;
+  for(S j=i;j<n;++j)s+=w[j]*x[r*n+j];out[r]=s;
+ }
 }
 template<class T> __attribute__((target("avx2,fma")))
 __m256 load_quant(const T*a){
@@ -265,7 +285,7 @@ struct Engine{
  S v,d,h,l,m,rot,cap,hd,pos=0,block_rows;int threads=1;float eps;bool parallel,tied;
  std::vector<Matrix> matrices;std::vector<std::vector<float>> norms;
  std::vector<float> keys,values,cosine,sine,x,u,qkv,query,att,attout,hidden,mlp,score,output;
- std::vector<float> bx,bu,bqkv,batt,battout,bhidden,bmlp;
+ std::vector<float> bx,bu,bqkv,batt,battout,bhidden,bmlp,batch_scores;
  using FD=float(*)(const float*,const float*,S);using QD=float(*)(const int8_t*,const float*,S);
  FD fd=dot_f;QD qd=dot_q<int8_t>;
  using Q16D=float(*)(const int16_t*,const float*,S);Q16D q16d=dot_q<int16_t>;bool avx=false;bool vnni=false;double residual_atol=0;uint64_t residual_rows=0,fallback_rows=0;ResidualInput prepared;std::vector<ResidualInput> batch_prepared;bool residual_prefill=false;bool blas_prefill=false;std::vector<float> blas_workspace;
@@ -273,7 +293,7 @@ struct Engine{
  Engine(S V,S D,S H,S L,S M,S R,S C,float E,float theta,bool P,bool T):
  v(V),d(D),h(H),l(L),m(M),rot(R),cap(C),hd(D/H),block_rows(std::min(S(32),C)),eps(E),parallel(P),tied(T),
  matrices(2+4*L),norms(L+1),keys(L*C*D),values(L*C*D),cosine(C*(R/2)),sine(C*(R/2)),
- x(D),u(D),qkv(3*D),query(D),att(D),attout(D),hidden(M),mlp(D),score(C),output(V),bx(block_rows*D),bu(block_rows*D),bqkv(block_rows*3*D),batt(block_rows*D),battout(block_rows*D),bhidden(block_rows*M),bmlp(block_rows*D){
+ x(D),u(D),qkv(3*D),query(D),att(D),attout(D),hidden(M),mlp(D),score(C),output(V),bx(block_rows*D),bu(block_rows*D),bqkv(block_rows*3*D),batt(block_rows*D),battout(block_rows*D),bhidden(block_rows*M),bmlp(block_rows*D),batch_scores(8*C){
 #ifdef GTC_NEOX_AVX
  if(__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma")){fd=dot_f_avx;qd=dot_q_avx<int8_t>;q16d=dot_q_avx<int16_t>;q4d=dot4_avx;avx=true;}
 #endif
@@ -432,6 +452,13 @@ struct Engine{
     for(S r0=0;r0<rows;r0+=4){
      const S count=std::min(S(4),rows-r0);bool ok[4]={};float tmp[4]={};
 #ifdef GTC_NEOX_AVX
+     if(bits==32||bits==16){
+      const S k=a.bits==1?a.offset[j]:j;
+      if(bits==32)tile_float(a.f.data()+k*a.n,in+r0*a.n,a.n,count,tmp);
+      else{tile_quant(a.q16.data()+k*a.n,in+r0*a.n,a.n,count,tmp);for(S t=0;t<count;++t)tmp[t]*=a.s[j];}
+      for(S t=0;t<count;++t)out[(r0+t)*a.o+j]=tmp[t]+bias;
+      continue;
+     }
      if(bits==4||bits==8){
       const S k=a.bits==1?a.offset[j]:j;const uint8_t*w=bits==4?a.q4.data()+k*((a.n+1)/2):reinterpret_cast<const uint8_t*>(a.q.data()+k*a.n);
       const int8_t*pa[4];const int8_t*pb[4];S idx[4],n0=0;
@@ -471,7 +498,9 @@ struct Engine{
    for(S r0=0;r0<rows;r0+=4){
     const S count=std::min(S(4),rows-r0);float tmp[4];
 #ifdef GTC_NEOX_AVX
-    if(avx&&a.bits==1&&a.kind[j]!=32){
+    if(avx&&(a.bits==32||(a.bits==1&&a.kind[j]==32))){
+     const S k=a.bits==1?a.offset[j]:j;tile_float(a.f.data()+k*a.n,in+r0*a.n,a.n,count,tmp);
+    }else if(avx&&a.bits==1&&a.kind[j]!=32){
      const S k=a.offset[j];
      if(a.kind[j]==4)tile4(a.q4.data()+k*((a.n+1)/2),in+r0*a.n,a.n,count,tmp);
      else if(a.kind[j]==16)tile_quant(a.q16.data()+k*a.n,in+r0*a.n,a.n,count,tmp);
@@ -504,12 +533,21 @@ struct Engine{
     rope(q0,pos+row);rope(k0,pos+row);
     std::copy(k0,k0+hd,kc+(pos+row)*d+j*hd);std::copy(v0,v0+hd,vc+(pos+row)*d+j*hd);
    }
-   for(S row=0;row<rows;++row)for(S j=0;j<h;++j){
+#ifdef GTC_NEOX_OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && rows*d*(pos+rows)>=262144)
+#endif
+   for(S work=0;work<rows*h;++work){
+    const S row=work/h,j=work%h;
+    S worker=0;
+#ifdef GTC_NEOX_OPENMP
+    worker=S(omp_get_thread_num());
+#endif
+    float*scratch=batch_scores.data()+worker*cap;
     const S end=pos+row;const float*q0=bqkv.data()+row*3*d+j*3*hd;float mx=-std::numeric_limits<float>::infinity();
-    for(S t=0;t<=end;++t){score[t]=fd(q0,kc+t*d+j*hd,hd)*scale;mx=std::max(mx,score[t]);}
-    double den=0;for(S t=0;t<=end;++t){score[t]=std::exp(score[t]-mx);den+=score[t];}
+    for(S t=0;t<=end;++t){scratch[t]=fd(q0,kc+t*d+j*hd,hd)*scale;mx=std::max(mx,scratch[t]);}
+    double den=0;for(S t=0;t<=end;++t){scratch[t]=std::exp(scratch[t]-mx);den+=scratch[t];}
     float*z=batt.data()+row*d+j*hd;std::fill(z,z+hd,0.f);
-    for(S t=0;t<=end;++t){const float p=float(score[t]/den);for(S i=0;i<hd;++i)z[i]+=p*vc[t*d+j*hd+i];}
+    for(S t=0;t<=end;++t){const float p=float(scratch[t]/den);for(S i=0;i<hd;++i)z[i]+=p*vc[t*d+j*hd+i];}
    }
    mat_batch(matrices[slot+1],batt.data(),battout.data(),rows);
    if(!parallel){for(S i=0;i<rows*d;++i)bx[i]+=battout[i];}
