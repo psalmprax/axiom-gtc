@@ -399,3 +399,15 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [ ] General TT/Tucker/butterfly/circuit discovery and independent scalable certificates.
 - [ ] Calibrated automatic batch dispatch, arbitrary graph fusion, native persistent KV handles and architecture-specific full pretrained compressed loading.
 - [ ] Actual GPU execution, standardized large-model evaluation, end-to-end training and multi-host throughput, dedicated energy and memory evidence.
+
+
+## H26–H40 next-generation programme (2026-12-17)
+
+- [x] Bounded certified shared-subexpression linear circuits, composed integer chains, exact Tucker and permuted TT portfolio, signed Hadamard butterfly (source/test gates).
+- [x] Discrete global precision selection, calibrated mixed-plan candidates, exact factored activation algebra (bounded, local proxy only).
+- [x] Tiled direct-scatter native CPU kernel with fused bias/ReLU, restricted frozen FX fusion, independent measured route selection and full eligible-projection restore benchmark integration.
+- [x] Trainable latent-KV attention and low-rank residual block, exact sparse Clifford-subset simulator and bounded complex MPS (source/test gates).
+- [x] Paired CPU evidence harness and pinned Pythia-1B selected-projection benchmark job (new-head validation pending).
+- [ ] General nonlinear arithmetic-circuit synthesis, general composable proofs, scalable mixed tensor decomposition and arbitrary graph compiler.
+- [ ] Global propagated error guarantees, full compressed activation nonlinearities, large-scale compressed-domain training and architecture quality evaluation.
+- [ ] Native GPU fused execution and dedicated hardware benchmarking, external serving-engine comparisons, multi-host and energy validation.
