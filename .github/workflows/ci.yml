@@ -113,6 +113,20 @@ jobs:
       - run: python -m pip install safetensors==0.6.2 packaging==25.0
       - run: GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" PYTHONPATH=src python -m unittest discover -s tests -p 'test_hybrid*.py' -v
       - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_next_math.py' -v
+      - name: H26-H40 paired CPU and architecture evidence
+        env:
+          GTC_NATIVE_LIBRARY: ${{ github.workspace }}/build/native/libaxiom_gtc_native.so
+          PYTHONPATH: src
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          set -o pipefail
+          python benchmarks/next_generation.py | tee build/h26-h40-evidence.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h26-h40-evidence
+          path: build/h26-h40-evidence.jsonl
       - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_smoke.py
       - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_h25.py
       - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_structured.py
@@ -215,8 +229,9 @@ jobs:
           python benchmarks/pretrained_decode.py --model ${{ matrix.model }} --library build/native/libaxiom_gtc_native.so --extended --layers 8 | tee build/mixed/extended-decode.jsonl
           python -m pip install accelerate==1.10.1
           python benchmarks/pretrained_bundle.py --model ${{ matrix.model }} --arm prepare --path build/pretrained-bundle --library build/native/libaxiom_gtc_native.so | tee build/mixed/bundle-prepare.jsonl
-          for arm in dense packed; do
+          for arm in dense packed tiled; do
             python benchmarks/hybrid_resource_probe.py --output "build/mixed/bundle-$arm.jsonl" -- python benchmarks/pretrained_bundle.py --model ${{ matrix.model }} --arm "$arm" --path build/pretrained-bundle --library build/native/libaxiom_gtc_native.so | tee "build/mixed/bundle-$arm-resource.jsonl"
+            cat "build/mixed/bundle-$arm.jsonl"
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
