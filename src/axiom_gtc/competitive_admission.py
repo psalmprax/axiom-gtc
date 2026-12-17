@@ -25,3 +25,34 @@ def confirm_competitive(calibration_latency,calibration_errors,holdout_latency,h
     b=select_competitive(holdout_latency,holdout_errors,min_top1=min_top1,max_nll_delta=max_nll_delta)
     chosen=a['selected'];ok=chosen is not None and chosen in b['admitted']
     return dict(calibration_selected=chosen,confirmed_route=chosen if ok else None,holdout_admitted=b['admitted'],holdout_rejected=b['rejected'],calibration_positions=a['positions'],holdout_positions=b['positions'],holdout_median_ns=holdout_latency.get(chosen),scope='fixed calibration choice independently checked on disjoint holdout; no reselection')
+
+
+def compare_confirmed_latency(confirmation,holdout_samples,*,baseline='onnx_fp32'):
+    """Report held-out performance of the fixed, quality-confirmed choice.
+
+    Samples are per-prompt sequences of timings in the same prompt order.
+    No holdout winner selection, and no faster-than-baseline claim based
+    solely on a successful numerical-quality confirmation.
+    """
+    import statistics
+    if type(confirmation) is not dict or type(holdout_samples) is not dict or baseline not in holdout_samples:raise ValueError('latency evidence domain')
+    def checked(samples):
+        if not isinstance(samples,(tuple,list)) or not samples:raise ValueError('prompt latency sample')
+        if any(not isinstance(row,(tuple,list)) or not row for row in samples):raise ValueError('prompt latency sample')
+        if any(type(t) not in (int,float) or not math.isfinite(t) or t<=0 for row in samples for t in row):raise ValueError('invalid latency')
+        return samples
+    ref=checked(holdout_samples[baseline]);shape=tuple(map(len,ref))
+    if len(ref)<2:raise ValueError('multiple holdout prompts required')
+    for samples in holdout_samples.values():
+        if tuple(map(len,checked(samples)))!=shape:raise ValueError('unmatched latency coverage')
+    chosen=confirmation['confirmed_route']
+    result=dict(baseline=baseline,route=chosen,holdout_prompts=len(ref),samples_per_route=sum(shape),quality_confirmed=chosen is not None,baseline_quality_admitted=baseline in confirmation['holdout_admitted'],median_speedup=None,p95_speedup=None,prompt_wins=None,median_and_tail_faster=False)
+    if chosen is None:return result
+    if chosen!=confirmation['calibration_selected'] or chosen not in confirmation['holdout_admitted'] or chosen not in holdout_samples:raise ValueError('unconfirmed latency route')
+    src=holdout_samples[chosen]
+    def metrics(samples):
+        flat=sorted(t for row in samples for t in row)
+        return statistics.median(flat),flat[math.ceil(.95*len(flat))-1]
+    a,b=metrics(ref);c,d=metrics(src)
+    result.update(median_speedup=a/c,p95_speedup=b/d,prompt_wins=sum(statistics.median(x)<statistics.median(y) for x,y in zip(src,ref)),median_and_tail_faster=chosen!=baseline and baseline in confirmation['holdout_admitted'] and c<a and d<b)
+    return result

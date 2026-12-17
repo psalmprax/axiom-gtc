@@ -192,3 +192,7 @@ All 12 exact execution comparisons and 3 changed-coefficient rejection cases pas
 | External blockers | Experimental GPU/AMX/large-model/energy harnesses exist | Suitable hardware, permissions, near-7B execution, dedicated energy and independent review remain required |
 
 The new engineering work addresses concrete implementation and validation gaps without weakening existing numerical thresholds. It does not claim all open research or hardware problems have been solved. Keep draft PR and stage unchanged until exact-head validation; do not treat additional untested features as a substitute for regression evidence.
+
+## Subsequent continuation (2026-12-18)
+
+See [local integrated validation, newer historical model evidence, measured proportional-discovery acceleration and independent latency receipts](VALIDATION_2026-12-18.md). The previous local clone blocker is resolved; exact-head remote CI and heavyweight dependencies/hardware remain separate acceptance gates.

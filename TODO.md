@@ -473,3 +473,13 @@ Prior core PR and push 32/32 passed, but held-out 70M quality policy failed comp
 - [x] Add fail-closed bounded NeoX output receipts with independent replay and separate within-run competitive selection/confirmation windows.
 - [ ] Run exact-head native/sanitizer, model, training and matched benchmark evidence; fix confirmed regressions; no promotion until validation.
 - [ ] Materially improve all-workload prefill and pretrained compression with quality admission, expand finite proof/discovery domains, full-model training, physical memory accounting, deployment hardening and hardware measurements. See checkpoint for limits and acceptance criteria.
+
+### 2026-12-18 validation follow-up
+
+- [x] Recover exact repository checkout and run available integrated Linux CPU native and Python validation.
+- [x] Reduce proportional dictionary discovery overhead and preserve exact representation on the benchmark comparison.
+- [x] Report held-out median/tail performance separately from quality confirmation, without holdout reselection.
+- [ ] Execute fresh exact-head CI and actual pretrained held-out performance benchmark; close regressions before promotion.
+- [ ] Complete leak, packaging/CMake, optional framework, GPU/AMX and independent near-7B/energy validation on suitable environments.
+
+Evidence and scope: [2026-12-18 validation checkpoint](docs/VALIDATION_2026-12-18.md).

@@ -67,7 +67,7 @@ def main():
     from axiom_gtc.download_retry import retry_download
     import pyarrow.parquet as pq
     from standard_corpus import DATASET,REV,FILE,SHA
-    from axiom_gtc.competitive_admission import select_competitive,confirm_competitive
+    from axiom_gtc.competitive_admission import select_competitive,confirm_competitive,compare_confirmed_latency
     corpus=Path(retry_download(hf_hub_download,DATASET,FILE,repo_type='dataset',revision=REV))
     if hashlib.sha256(corpus.read_bytes()).hexdigest()!=SHA:raise ValueError('dataset digest')
     tok=AutoTokenizer.from_pretrained(src['path'],local_files_only=True,trust_remote_code=False)
@@ -116,7 +116,7 @@ def main():
                 def new_stats():return {k:dict(max_abs=0.,squared=0.,elements=0,correct=0,positions=0,nll_sum=0.,prompt_agreement=[]) for k in routes}
                 stats=new_stats()
                 times={k:[] for k in routes};reference_nll=0.
-                partition_stats=[new_stats(),new_stats()];partition_times=[{k:[] for k in routes} for _ in range(2)];partition_ref=[0.,0.]
+                partition_stats=[new_stats(),new_stats()];partition_times=[{k:[] for k in routes} for _ in range(2)];partition_ref=[0.,0.];holdout_samples={k:[] for k in routes}
                 for prompt_index,x in enumerate(prompts):
                     partition=int(prompt_index>=len(prompts)//2)
                     ids=x[:,past:past+length].contiguous()
@@ -141,10 +141,13 @@ def main():
                             if k in engines:native_prepare(k)
                             fn()
                     keys=list(routes)
+                    prompt_times={k:[] for k in routes}
                     for j in range(5):
                         for k in keys[j%len(keys):]+keys[:j%len(keys)]:
                             if k in engines:native_prepare(k)
-                            t=time.perf_counter_ns();routes[k]();elapsed=time.perf_counter_ns()-t;times[k].append(elapsed);partition_times[partition][k].append(elapsed)
+                            t=time.perf_counter_ns();routes[k]();elapsed=time.perf_counter_ns()-t;times[k].append(elapsed);partition_times[partition][k].append(elapsed);prompt_times[k].append(elapsed)
+                    if partition:
+                        for k in routes:holdout_samples[k].append(prompt_times[k])
                 def aggregate(s,ref_nll):return {k:dict(max_abs=r['max_abs'],mse=r['squared']/r['elements'],top1_agreement=r['correct']/r['positions'],minimum_prompt_agreement=min(r['prompt_agreement']),nll_delta=(r['nll_sum']-ref_nll)/r['positions'],positions=r['positions']) for k,r in s.items()}
                 errors=aggregate(stats,reference_nll)
                 part_errors=[aggregate(s,n) for s,n in zip(partition_stats,partition_ref)]
@@ -153,7 +156,7 @@ def main():
                 med={k:statistics.median(v) for k,v in times.items()}
                 p95={k:sorted(v)[math.ceil(.95*len(v))-1] for k,v in times.items()}
                 selection=select_competitive(med,errors)
-                print(json.dumps(dict(kind='onnx_native_model',model=src['model'],revision=src['revision'],length=length,past=past,last_only=last_only,threads=2,native_threads=native.threads,median_ns=med,p95_ns=p95,samples_per_route={k:len(v) for k,v in times.items()},errors=errors,quality_selection=selection,independent_selection=confirmed,calibration_median_ns=part_med[0],holdout_median_ns=part_med[1],calibration_errors=part_errors[0],holdout_errors=part_errors[1],calibration_offsets=offsets[:len(offsets)//2],holdout_offsets=offsets[len(offsets)//2:],prompt_offsets=offsets,prompt_sha256=prompt_hash,dataset_revision=REV,dataset_sha256=SHA,onnx_bytes=path.stat().st_size,onnx_int8_bytes=qpath.stat().st_size,native_logical_bytes={name:op.weight_bytes for name,op in engines.items()},native_pruned_final_rows={name:op.pruned_final_rows for name,op in engines.items()},native_buffer_capacity_bytes={name:op.buffer_capacity_bytes() for name,op in engines.items()},native_blas_workspace_bytes={name:op.blas_workspace_bytes for name,op in engines.items()},native_execution_stats={name:op.residual_stats() for name,op in engines.items()},last_only_baseline_prunes_final_layer=True,cache_policy='each ONNX precision generates its own prefix cache; external input/new cache output; native persistent own cache; setup excluded',torch=torch.__version__,onnxruntime=ort.__version__)),flush=True)
+                print(json.dumps(dict(kind='onnx_native_model',model=src['model'],revision=src['revision'],length=length,past=past,last_only=last_only,threads=2,native_threads=native.threads,median_ns=med,p95_ns=p95,samples_per_route={k:len(v) for k,v in times.items()},errors=errors,quality_selection=selection,quality_selection_scope='descriptive pooled comparison only; not deployment selection',independent_selection=confirmed,independent_latency=compare_confirmed_latency(confirmed,holdout_samples),calibration_median_ns=part_med[0],holdout_median_ns=part_med[1],calibration_errors=part_errors[0],holdout_errors=part_errors[1],calibration_offsets=offsets[:len(offsets)//2],holdout_offsets=offsets[len(offsets)//2:],prompt_offsets=offsets,prompt_sha256=prompt_hash,dataset_revision=REV,dataset_sha256=SHA,onnx_bytes=path.stat().st_size,onnx_int8_bytes=qpath.stat().st_size,native_logical_bytes={name:op.weight_bytes for name,op in engines.items()},native_pruned_final_rows={name:op.pruned_final_rows for name,op in engines.items()},native_buffer_capacity_bytes={name:op.buffer_capacity_bytes() for name,op in engines.items()},native_blas_workspace_bytes={name:op.blas_workspace_bytes for name,op in engines.items()},native_execution_stats={name:op.residual_stats() for name,op in engines.items()},last_only_baseline_prunes_final_layer=True,cache_policy='each ONNX precision generates its own prefix cache; external input/new cache output; native persistent own cache; setup excluded',torch=torch.__version__,onnxruntime=ort.__version__)),flush=True)
                 del fp,q,prefix_fp,prefix_q
     finally:
         for op in engines.values():op.close()

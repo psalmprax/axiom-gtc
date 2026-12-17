@@ -22,3 +22,15 @@ class CompetitiveAdmissionTests(unittest.TestCase):
         self.assertEqual(q['calibration_selected'],'native');self.assertIsNone(q['confirmed_route'])
         hold['native']=r(1,.01)
         self.assertEqual(confirm_competitive(times,cal,times,hold)['confirmed_route'],'native')
+
+    def test_confirmed_latency_requires_actual_tail_and_median_improvement(self):
+        from axiom_gtc.competitive_admission import compare_confirmed_latency
+        q=dict(calibration_selected='native',confirmed_route='native',holdout_admitted=['native','onnx_fp32'])
+        baseline=[[10,10,10],[10,10,10]]
+        r=compare_confirmed_latency(q,{'native':[[4,4,50],[4,4,4]],'onnx_fp32':baseline})
+        self.assertEqual(r['median_speedup'],2.5);self.assertEqual(r['p95_speedup'],.2)
+        self.assertFalse(r['median_and_tail_faster']);self.assertEqual(r['prompt_wins'],2)
+        self.assertTrue(compare_confirmed_latency(q,{'native':[[4]*3,[5]*3],'onnx_fp32':baseline})['median_and_tail_faster'])
+        self.assertFalse(compare_confirmed_latency(dict(q,confirmed_route=None),{'native':baseline,'onnx_fp32':baseline})['median_and_tail_faster'])
+        with self.assertRaises(ValueError):compare_confirmed_latency(q,{'native':[[4],[5]],'onnx_fp32':baseline})
+        with self.assertRaises(ValueError):compare_confirmed_latency(dict(q,calibration_selected='other'),{'native':baseline,'onnx_fp32':baseline})

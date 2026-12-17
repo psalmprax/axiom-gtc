@@ -67,3 +67,17 @@ class GlobalStructureTests(unittest.TestCase):
         x=rng.integers(-32768,32768,(7,256),dtype=np.int16)
         np.testing.assert_array_equal(p.apply(x),x.astype(np.int64)@w.astype(np.int64).T)
         w[100,200]^=1;self.assertFalse(verify_scaled_dictionary(p,w))
+
+    def test_scaled_dictionary_block_boundaries_and_noncontiguous_input(self):
+        from axiom_gtc.global_structure import discover_scaled_dictionary,verify_scaled_dictionary
+        rng=np.random.default_rng(42)
+        w=np.zeros((257,258),dtype=np.int8)[:,::2]
+        for j in range(len(w)):
+            if j%4==0:w[j,1:3]=[-128,1]
+            elif j%4==1:w[j,1:3]=[126,-63]
+            elif j%4==2:w[j,1:3]=[-2,1]
+        p=discover_scaled_dictionary(w)
+        self.assertTrue(verify_scaled_dictionary(p,w));self.assertEqual(len(p.rows),3)
+        self.assertEqual(p.scale[1],63);self.assertEqual(p.scale[2],-1);self.assertEqual(p.scale[3],0)
+        x=rng.integers(-32768,32768,(4,w.shape[1]),dtype=np.int16)
+        np.testing.assert_array_equal(p.apply(x),x.astype(np.int64)@w.astype(np.int64).T)

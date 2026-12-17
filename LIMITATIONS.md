@@ -78,3 +78,7 @@ R01–R10 research: finite coefficient checking and bounded non-neural dictionar
 ## Continuation clarification (2026-12-18)
 
 The active engineering register is [the current checkpoint](docs/CURRENT_STATE_2026-12-17.md#continuation-checkpoint--2026-12-18). The latest implementation adds native policy transactions and rollback, scalar pruning, proportional-row discovery, independent pretrained validation audit and strict bounded NeoX output certificates. Local synthetic arithmetic checks do not replace exact-head CI. Universal mathematical discovery, instruction-level proof of arbitrary compiled transformers, full-model training, physical allocator and external library memory accounting, broader sanitizer/fuzz coverage and hardware-specific evidence are still open. Earlier quality-admitted decode results are workload-specific and do not establish blanket ONNX superiority.
+
+### 2026-12-18 follow-up
+
+Local Git checkout and available core CPU execution are restored; see [validation checkpoint](docs/VALIDATION_2026-12-18.md) for precise coverage. CMake, OpenBLAS, optional Python model dependencies, leak detection under container tracing and full cross-platform CI remain unvalidated locally. Held-out speed receipts now distinguish quality confirmation from observed median and tail speed, but new real-model timings are outstanding. The 2.8B quality policy's completed subset corpus was slower than dense despite faster fixture decode/prefill and lower RSS; other compression policies failed corpus quality. This remains a core optimization problem.

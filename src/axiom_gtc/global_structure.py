@@ -278,17 +278,20 @@ def discover_scaled_dictionary(w):
     INT16 temporaries avoid overflow at the signed INT8 minimum (-128).
     """
     if not _domain(w):raise ValueError('global discovery budget')
+    # Normalize in bounded vectorized blocks, preserving first-occurrence
+    # dictionary order. The zero row has scale zero but divisor one.
     mapping={};rows=[];index=[];scales=[]
-    for row in w:
-        r=row.astype(np.int16);d=int(np.gcd.reduce(np.abs(r)))
-        if d:
-            k=int(np.flatnonzero(r)[0])
-            if r[k]<0:d=-d
-            r=r//d
-        key=r.tobytes()
-        if key not in mapping:
-            mapping[key]=len(rows);rows.append(r)
-        index.append(mapping[key]);scales.append(d)
+    for start in range(0,len(w),128):
+        block=w[start:start+128].astype(np.int16)
+        d=np.gcd.reduce(np.abs(block),axis=1)
+        first=np.argmax(block!=0,axis=1)
+        d=np.where(block[np.arange(len(block)),first]<0,-d,d)
+        for row,scale in zip(block,d):
+            if scale:row=row//scale
+            key=row.tobytes()
+            if key not in mapping:
+                mapping[key]=len(rows);rows.append(row.copy())
+            index.append(mapping[key]);scales.append(scale)
     r=np.stack(rows)
     if np.all(r>=-128) and np.all(r<=127):r=r.astype(np.int8)
     p=GlobalScaledDictionary(w.shape,_immutable(r),_immutable(np.array(index,dtype=np.uint16)),_immutable(np.array(scales,dtype=np.int16)))
