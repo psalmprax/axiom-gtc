@@ -100,10 +100,57 @@ def discover_global_rank(w,*,max_rank=8):
     if p.bytes>=w.nbytes or not verify_global(p,w):return None
     return p
 
+@dataclass(frozen=True)
+class GlobalConvolution:
+    shape:tuple
+    kind:str
+    kernel:np.ndarray
+    @property
+    def bytes(self):return 32+self.kernel.nbytes
+    @property
+    def operation_estimate(self):
+        # A proxy for transform work, not a measured runtime ranking.
+        o,n=self.shape;t=1<<(n+len(self.kernel)-2).bit_length()
+        return 12*t*t.bit_length()+o
+    def apply(self,x):
+        if not _convolution_safe(self) or type(x) is not np.ndarray or x.dtype!=np.int16 or x.ndim!=2 or x.shape[1]!=self.shape[1] or not 1<=len(x)<=256:raise ValueError('global convolution input')
+        from .integer_convolution import toeplitz,circulant
+        z=x.astype(np.int64);k=self.kernel.astype(np.int64)
+        return toeplitz(z,k,self.shape[0]) if self.kind=='toeplitz' else circulant(z,k)
+
+def _convolution_safe(p):
+    if type(p) is not GlobalConvolution or type(p.shape) is not tuple or len(p.shape)!=2:return False
+    o,n=p.shape
+    if type(o) is not int or type(n) is not int or not 1<=o<=4096 or not 1<=n<=4096 or o*n>1048576:return False
+    k=p.kernel
+    if type(k) is not np.ndarray or k.dtype!=np.int8 or k.ndim!=1:return False
+    return (p.kind=='toeplitz' and len(k)==o+n-1) or (p.kind=='circulant' and o==n==len(k))
+
+def verify_convolution(p,w):
+    if not _domain(w) or not _convolution_safe(p) or p.shape!=w.shape:return False
+    o,n=p.shape;j=np.arange(n)
+    for i in range(0,o,128):
+        offsets=np.arange(i,min(i+128,o))[:,None]-j
+        z=p.kernel[offsets+n-1] if p.kind=='toeplitz' else p.kernel[offsets%n]
+        if not np.array_equal(w[i:i+len(z)],z):return False
+    return True
+
+def discover_global_convolution(w):
+    if not _domain(w):raise ValueError('global discovery budget')
+    o,n=w.shape
+    routes=[]
+    if o==n:
+        routes.append(GlobalConvolution(w.shape,'circulant',_immutable(w[:,0])))
+    k=np.concatenate((w[0,1:][::-1],w[:,0]))
+    routes.append(GlobalConvolution(w.shape,'toeplitz',_immutable(k)))
+    for p in sorted(routes,key=lambda q:q.bytes):
+        if p.bytes<w.nbytes and verify_convolution(p,w):return p
+    return None
+
 def discover_global(w,*,tile=64,max_rank=8):
-    """Prefer a certified full-matrix factor when it reduces storage.
-    Otherwise search heterogeneous local structures. This is a bounded
-    heuristic portfolio, not a proof of minimum possible storage."""
+    """Select the smallest verified global candidate; tile fallback otherwise.
+    Storage selection is not a measured execution-time decision."""
     if type(tile) is not int or tile not in (32,64,128):raise ValueError('tile')
-    p=discover_global_rank(w,max_rank=max_rank)
-    return p if p is not None else discover_tiled(w,tile=tile)
+    p=discover_global_rank(w,max_rank=max_rank);q=discover_global_convolution(w)
+    candidates=[z for z in (p,q) if z is not None]
+    return min(candidates,key=lambda z:z.bytes) if candidates else discover_tiled(w,tile=tile)

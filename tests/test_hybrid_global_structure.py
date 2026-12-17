@@ -20,3 +20,16 @@ class GlobalStructureTests(unittest.TestCase):
         self.assertIsNotNone(p);self.assertTrue(verify_global(p,w))
         x=rng.integers(-32768,32768,(4,257),dtype=np.int16)
         np.testing.assert_array_equal(p.apply(x),x.astype(np.int64)@w.astype(np.int64).T)
+
+    def test_global_convolution_patterns(self):
+        from axiom_gtc.global_structure import discover_global_convolution,verify_convolution
+        rng=np.random.default_rng(42)
+        for o,n,circular in ((513,1023,False),(1024,1024,True)):
+            k=rng.integers(-128,128,n if circular else n+o-1,dtype=np.int8)
+            i,j=np.indices((o,n));w=k[(i-j)%n if circular else i-j+n-1]
+            p=discover_global_convolution(w);self.assertIsNotNone(p)
+            self.assertTrue(verify_convolution(p,w))
+            self.assertLess(p.bytes,w.nbytes//100)
+            for x in (rng.integers(-8,9,(3,n),dtype=np.int16),rng.integers(-32768,32768,(3,n),dtype=np.int16)):
+                np.testing.assert_array_equal(p.apply(x),x.astype(np.int64)@w.astype(np.int64).T)
+            w[50,71]^=1;self.assertFalse(verify_convolution(p,w))
