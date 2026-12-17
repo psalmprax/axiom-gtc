@@ -4,6 +4,9 @@ Only fixed templates and verified integer node indices enter generated source.
 Compilation uses a local trusted C++ compiler, no shell or downloaded code.
 """
 import ctypes as C
+import hashlib
+import platform
+from functools import lru_cache
 import shutil
 import subprocess
 import tempfile
@@ -31,26 +34,38 @@ def emit_source(w,cert):
     lines+=['}return 0;}']
     return '\n'.join(lines)+'\n',limit
 
+@lru_cache(maxsize=32)
+def _compile_cached(source,exe,compiler_id,machine,flags):
+    # Process-private cache: never load pre-existing user-writable binaries.
+    tmp=tempfile.TemporaryDirectory(prefix='gtc-aot-')
+    path=Path(tmp.name);src=path/'circuit.cpp';lib=path/'circuit.so';src.write_text(source)
+    try:
+        subprocess.run([exe,'-std=c++17','-O3','-fPIC','-shared',*flags,str(src),'-o',str(lib)],check=True,timeout=60,capture_output=True)
+        return tmp,C.CDLL(str(lib)),lib.stat().st_size
+    except BaseException:
+        tmp.cleanup();raise
+
 class CompiledLinearCircuit:
-    def __init__(self,w,certificate,*,compiler='c++'):
+    def __init__(self,w,certificate,*,compiler='c++',host_tuned=False):
         self.n=certificate.n;self.o=len(certificate.outputs);self.nodes=len(certificate.nodes)
         source,self.input_limit=emit_source(w,certificate)
         exe=shutil.which(compiler)
         if exe is None:raise RuntimeError('trusted local C++ compiler required')
-        self._tmp=tempfile.TemporaryDirectory(prefix='gtc-aot-')
-        path=Path(self._tmp.name);src=path/'circuit.cpp';lib=path/'circuit.so';src.write_text(source)
-        try:
-            subprocess.run([exe,'-std=c++17','-O3','-fPIC','-shared',str(src),'-o',str(lib)],check=True,timeout=60,capture_output=True)
-            self.binary_bytes=lib.stat().st_size;self._lib=C.CDLL(str(lib));self._fn=self._lib.gtc_aot
-            self._fn.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t];self._fn.restype=C.c_int
-        except BaseException:
-            self._tmp.cleanup();raise
+        if type(host_tuned) is not bool:raise ValueError('host tuning flag')
+        compiler_id=subprocess.run([exe,'--version'],capture_output=True,check=True,timeout=10).stdout
+        flags=('-march=native',) if host_tuned else ()
+        self.cache_key=hashlib.sha256(source.encode()+compiler_id+str((platform.machine(),flags)).encode()).hexdigest()
+        self._tmp,self._lib,self.binary_bytes=_compile_cached(source,exe,compiler_id,platform.machine(),flags)
+        self._fn=self._lib.gtc_aot;self._fn.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t];self._fn.restype=C.c_int
     def apply(self,x):
         import numpy as np
         if type(x) is not np.ndarray or x.dtype!=np.int64 or x.ndim!=2 or x.shape[1]!=self.n or not 1<=len(x)<=4096 or len(x)*(self.n+self.o+self.nodes)>20000000:raise ValueError('compiled circuit input')
         x=np.ascontiguousarray(x);y=np.empty((len(x),self.o),np.int64)
+        if self._fn is None:raise ValueError('closed compiled circuit')
         rc=self._fn(x.ctypes.data,y.ctypes.data,len(x))
         if rc==2:raise OverflowError('input exceeds proved intermediate bound')
         if rc:raise ValueError('compiled circuit rejected')
         return y
-    def close(self):self._tmp.cleanup()
+    def close(self):
+        # Shared compiled objects stay alive until cache eviction or process exit.
+        self._tmp=None;self._lib=None;self._fn=None

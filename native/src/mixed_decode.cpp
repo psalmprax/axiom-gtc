@@ -173,7 +173,47 @@ void residual_tile(const int8_t*q,const uint8_t*w,size_t n,size_t rows,size_t r,
   out0[t]=z0;out1[t]=z1;
  }
 }
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 11 || defined(__clang__) && __clang_major__ >= 14
+#define GTC_VNNI 1
+__attribute__((target("avx512vnni,avx512vl,avx512bw,avx2")))
+void residual_vnni(const int8_t*q,const uint8_t*w,size_t n,size_t rows,size_t r,size_t count,int bits,int32_t*out0,int32_t*out1){
+ __m256i a[4],b[4];for(size_t t=0;t<count;++t){a[t]=_mm256_setzero_si256();b[t]=a[t];}
+ __m256i correction=_mm256_setzero_si256();const auto shift=_mm256_set1_epi8(static_cast<char>(128));size_t i=0;
+ for(;i+32<=n;i+=32){
+  __m256i ww;
+  if(bits==4){
+   const auto packed=_mm_loadu_si128(reinterpret_cast<const __m128i*>(w+i/2));
+   const auto mask=_mm_set1_epi8(15),sign=_mm_set1_epi8(8);
+   const auto lo=_mm_and_si128(packed,mask),hi=_mm_and_si128(_mm_srli_epi16(packed,4),mask);
+   const auto a0=_mm_sub_epi8(_mm_xor_si128(_mm_unpacklo_epi8(lo,hi),sign),sign);
+   const auto a1=_mm_sub_epi8(_mm_xor_si128(_mm_unpackhi_epi8(lo,hi),sign),sign);
+   ww=_mm256_set_m128i(a1,a0);
+  }else ww=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(w+i));
+  correction=_mm256_dpbusd_epi32(correction,shift,ww);
+  for(size_t t=0;t<count;++t){
+   auto x0=_mm256_xor_si256(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(q+(r+t)*n+i)),shift);
+   auto x1=_mm256_xor_si256(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(q+(rows+r+t)*n+i)),shift);
+   a[t]=_mm256_dpbusd_epi32(a[t],x0,ww);b[t]=_mm256_dpbusd_epi32(b[t],x1,ww);
+  }
+ }
+ for(size_t t=0;t<count;++t){
+  alignas(32) int32_t aa[8],bb[8];_mm256_store_si256(reinterpret_cast<__m256i*>(aa),_mm256_sub_epi32(a[t],correction));_mm256_store_si256(reinterpret_cast<__m256i*>(bb),_mm256_sub_epi32(b[t],correction));
+  int32_t z0=0,z1=0;for(size_t j=0;j<8;++j){z0+=aa[j];z1+=bb[j];}
+  for(size_t j=i;j<n;++j){const int v=bits==4?decode4(w[j/2],j):int(w[j])-((w[j]&128)?256:0);z0+=int32_t(q[(r+t)*n+j])*v;z1+=int32_t(q[(rows+r+t)*n+j])*v;}
+  out0[t]=z0;out1[t]=z1;
+ }
+}
 #endif
+#endif
+}
+extern "C" int gtc_integer_dispatch(){
+#ifdef GTC_VNNI
+ if(__builtin_cpu_supports("avx512vnni")&&__builtin_cpu_supports("avx512vl")&&__builtin_cpu_supports("avx512bw")&&__builtin_cpu_supports("avx2"))return 2;
+#endif
+#ifdef GTC_X86_SIMD
+ if(__builtin_cpu_supports("avx2"))return 1;
+#endif
+ return 0;
 }
 extern "C" int gtc_residual_int8_f32(const int8_t*q,const float*s0,const float*s1,const uint8_t*w,const float*scales,const int64_t*ids,float*y,size_t rows,size_t n,size_t k,size_t o,size_t qn,size_t s0n,size_t s1n,size_t wn,size_t sn,size_t idn,size_t yn,int bits){
  if(!q||!s0||!s1||!w||!scales||!ids||!y||!rows||!n||!k||!o||n>65536||k>o||n>4000000/o||(bits!=4&&bits!=8)||rows>200000000/(n*o))return 1;
@@ -187,6 +227,7 @@ extern "C" int gtc_residual_int8_f32(const int8_t*q,const float*s0,const float*s
 #else
  (void)use_simd;
 #endif
+ const int dispatch=gtc_integer_dispatch();(void)dispatch;
  // Signed int8 products use widened int16 multiply and int32 pair sums:
  // no saturated unsigned-byte dot product. Worst sum <=65536*128*128.
  for(size_t j=0;j<k;++j){
@@ -194,6 +235,10 @@ extern "C" int gtc_residual_int8_f32(const int8_t*q,const float*s0,const float*s
   for(size_t r=0;r<rows;r+=4){
    const size_t count=rows-r<4?rows-r:4;int32_t a[4],b[4];
 #ifdef GTC_X86_SIMD
+#ifdef GTC_VNNI
+   if(dispatch==2)residual_vnni(q,weight,n,rows,r,count,bits,a,b);
+   else
+#endif
    if(use_simd)residual_tile(q,weight,n,rows,r,count,bits,a,b);
    else
 #endif

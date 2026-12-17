@@ -3,6 +3,18 @@ try:import torch
 except ImportError:torch=None
 @unittest.skipIf(torch is None or not os.environ.get('GTC_NATIVE_LIBRARY'),'native torch optional')
 class VocabularyTests(unittest.TestCase):
+    def test_vocabulary_scale_selection(self):
+        from axiom_gtc.packed_vocab import VocabTable
+        torch.manual_seed(77)
+        w=torch.randint(-97,98,(64,31)).float()/128
+        tab,err=VocabTable.quantize(w,chunk=7)
+        self.assertEqual(err,0.)
+        torch.testing.assert_close(tab.lookup(torch.arange(64)),w,rtol=0,atol=0)
+        z=torch.randn(64,31);tab,err=VocabTable.quantize(z,chunk=13)
+        sc=z.abs().amax(1)/127
+        old=(z-(z/sc[:,None]).round().clamp(-127,127)*sc[:,None]).abs().amax(1)
+        actual=(z-tab.lookup(torch.arange(64))).abs().amax(1)
+        self.assertTrue((actual<=old).all().item())
     def test_joint(self):
         from axiom_gtc.sharded_bundle import export_sharded,restore_sharded
         class M(torch.nn.Module):

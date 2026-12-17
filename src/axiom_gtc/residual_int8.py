@@ -34,6 +34,8 @@ class ResidualInt8:
         if backend not in ('native','torch'):raise ValueError('integer backend')
         self.plan=plan;self.atol=activation_atol;self.min_rows=min_rows;self.backend=backend
         self._lib=C.CDLL(str(library));self._dot=self._lib.gtc_residual_int8_f32
+        self._dispatch=self._lib.gtc_integer_dispatch;self._dispatch.argtypes=[];self._dispatch.restype=C.c_int
+        self.native_isa={0:'scalar',1:'avx2',2:'avx512vnni'}[self._dispatch()]
         self._dot.argtypes=[C.c_void_p]*7+[C.c_size_t]*11+[C.c_int];self._dot.restype=C.c_int
         self.fallback=PackedPrefill(plan,library,workspace=workspace)
         self._l1=0.
@@ -71,5 +73,5 @@ class ResidualInt8:
         except (RuntimeError,NotImplementedError,AttributeError):
             return fallback('integer_backend_rejected',bound)
         if not torch.isfinite(y).all().item():return fallback('nonfinite_output',bound)
-        return y,{'route':'residual_int8','reason':None,'real_residual_bound':bound,'backend':self.backend}
+        return y,{'route':'residual_int8','reason':None,'real_residual_bound':bound,'backend':self.backend,'isa':self.native_isa if self.backend=='native' else None}
     def apply(self,x):return self.apply_with_report(x)[0]

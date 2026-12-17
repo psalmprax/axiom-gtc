@@ -18,7 +18,16 @@ class VocabTable(nn.Module):
             if not torch.isfinite(z).all().item():raise ValueError('nonfinite vocabulary')
             sc=(z.abs().amax(1)/127).clamp_min(torch.finfo(torch.float32).tiny)
             v=(z/sc[:,None]).round().clamp(-127,127).to(torch.int8)
-            q[i:i+len(z)]=v;s[i:i+len(z)]=sc;err=max(err,float((z-v.float()*sc[:,None]).abs().max()))
+            # Try an exactly representable binary scale. Select per row by
+            # actual max reconstruction error, never worse than absmax.
+            # This preserves integer-lattice tables that absmax would perturb.
+            binary=torch.exp2(torch.ceil(torch.log2(sc))).clamp_min(torch.finfo(torch.float32).tiny)
+            vb=(z/binary[:,None]).round().clamp(-127,127).to(torch.int8)
+            e0=(z-v.float()*sc[:,None]).abs().amax(1)
+            e1=(z-vb.float()*binary[:,None]).abs().amax(1)
+            use=torch.isfinite(binary)&torch.isfinite(e1)&(e1<=e0)
+            v=torch.where(use[:,None],vb,v);sc=torch.where(use,binary,sc)
+            q[i:i+len(z)]=v;s[i:i+len(z)]=sc;err=max(err,float(torch.where(use,e1,e0).max()))
         return cls(q,s),err
     def lookup(self,ids):
         if ids.device.type!='cpu' or ids.dtype not in (torch.int32,torch.int64) or ids.numel()>1000000 or ids.numel()*self.q.shape[1]>20000000:raise ValueError('embedding domain')
