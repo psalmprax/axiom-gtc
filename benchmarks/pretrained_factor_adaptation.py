@@ -7,6 +7,7 @@ pretrained training. All candidate selection uses validation, never test.
 import argparse,copy,hashlib,json,math,statistics,time
 import torch
 from axiom_gtc.latent_transformer import LowRankLinear
+from axiom_gtc.factor_initialization import candidate_ranks,factor_basis,factor_from_basis
 from adaptive_real_training import compress_factor
 from standard_corpus import DATASET,REV
 from pretrained_mixed import MODELS
@@ -55,26 +56,37 @@ def main():
     def install(modules):
         if len(modules)!=len(targets):raise ValueError('projection count')
         for z,(_,parent,key,_) in zip(modules,targets):setattr(parent,key,z)
-    def factorize(orig,rank):
-        u,s,v=torch.linalg.svd(orig.weight.detach(),full_matrices=False)
-        z=LowRankLinear(orig.in_features,orig.out_features,rank,bias=orig.bias is not None)
+    # Training-only calibration, disjoint from validation and test.
+    # Record feature RMS, not full activation tensors.
+    stats=[torch.zeros(o.in_features,dtype=torch.float64) for _,_,_,o in targets];counts=[0]*len(targets);hooks=[]
+    def hook(j):
+        def collect(_mod,args):
+            z=args[0].detach().reshape(-1,args[0].shape[-1]).double()
+            stats[j].add_(z.square().sum(0));counts[j]+=len(z)
+        return collect
+    for j,(_,_,_,o) in enumerate(targets):hooks.append(o.register_forward_pre_hook(hook(j)))
+    try:
         with torch.no_grad():
-            z.up.weight.copy_(u[:,:rank]*s[:rank].sqrt());z.down.weight.copy_(s[:rank,None].sqrt()*v[:rank])
-            if orig.bias is not None:z.up.bias.copy_(orig.bias)
-        if z.up.bias is not None:z.up.bias.requires_grad_(False)
-        return z
-    ranks=tuple(min(128,o.in_features,o.out_features) for _,_,_,o in targets)
-    # Search from the original dense model, rather than assuming that
-    # a jointly truncated initial backbone is acceptable.
+            for ix in starts[:4]:m(batch('train',ix)[:,:-1],use_cache=False)
+    finally:
+        for h in hooks:h.remove()
+    rms=[(s/c).sqrt().float() for s,c in zip(stats,counts)]
     first=[o for _,_,_,o in targets];initial=[];init_start=time.perf_counter_ns()
-    for j,k in enumerate(ranks):
-        o=targets[j][3];z=factorize(o,k);trial=first.copy();trial[j]=z;install(trial)
-        vals=[score('validation',r) for r in ev.split(16)]
-        delta=[v['nll']-b['nll'] for v,b in zip(vals,dense_val)]
-        ok=max(delta)<=.02
-        initial.append(dict(projection=targets[j][0],rank=k,dense_validation_delta=delta,admitted=ok))
-        if ok:first=trial
-        install(first)
+    for j,(_,_,_,o) in enumerate(targets):
+        ranks=candidate_ranks(o.in_features,o.out_features);admitted=False
+        for method in ('activation_rms','unweighted'):
+            basis=factor_basis(o.weight.detach(),rms[j] if method=='activation_rms' else None)
+            for k in ranks:
+                z=factor_from_basis(o,k,basis);trial=first.copy();trial[j]=z;install(trial)
+                vals=[score('validation',r) for r in ev.split(16)]
+                delta=[v['nll']-b['nll'] for v,b in zip(vals,dense_val)]
+                ok=max(delta)<=.02
+                initial.append(dict(projection=targets[j][0],rank=k,method=method,dense_validation_delta=delta,admitted=ok,weight_fraction=k*(o.in_features+o.out_features)/o.weight.numel()))
+                if ok:first=trial;admitted=True;break
+                # Smaller ranks are not assumed impossible, but search is bounded.
+            install(first)
+            if admitted:break
+        del basis
     init_ns=time.perf_counter_ns()-init_start
     active=tuple(j for j,z in enumerate(first) if isinstance(z,LowRankLinear))
     first=tuple(first)
@@ -97,7 +109,7 @@ def main():
     # reference AND original dense backbone, never a drifting local baseline.
     selected=list(copy.deepcopy(first));candidates=[];t=time.perf_counter_ns()
     for j in active:
-        k0=ranks[j]
+        k0=first[j].down.out_features
         for k in sorted(set(max(1,k0*i//4) for i in (1,2,3))):
             if k>=k0:continue
             z=compress_factor(first[j],k)
