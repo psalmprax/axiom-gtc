@@ -8,10 +8,10 @@ def main():
     fixture=hashlib.sha256((root/'fixture.safetensors').read_bytes()).hexdigest()
     base=json.loads((out/'dense.jsonl').read_text());nll=base['metrics']['nll'];records=[]
     ident=(src['model'],src['revision'],src['parameters'],base['distinct_positions'],fixture)
-    for name in ('dense','packed','int8','native'):
+    for name in ('dense','packed','int8','native')+ (('native-residual',) if (out/'native-residual.jsonl').is_file() else ()):
         r=json.loads((out/(name+'.jsonl')).read_text())
         if (r['model'],r['revision'],r['parameters'],r['distinct_positions'],r['fixture_sha256'])!=ident:raise ValueError('receipt identity mismatch')
-        m=r if name=='native' else r['metrics']
+        m=r if name.startswith('native') else r['metrics']
         records.append(ModelReceipt(name,ident,m['median_prefill_ms'],m['median_decode_ms'],int(r['peak_rss_kib'])*1024,m['nll']-nll,1. if name=='dense' else m['top1_agreement']))
     f,r=select_model(tuple(records),max_nll_delta=a.max_nll_delta,min_top1=a.min_top1,max_peak_bytes=int(a.max_peak_gib*2**30))
     print(json.dumps(dict(kind='matched_model_pareto',frontier=[x.name for x in f],**r,fixture_sha256=fixture,quality_scope='fixed teacher-forced fixture, not full corpus')),flush=True)

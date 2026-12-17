@@ -92,6 +92,24 @@ class NativeNeoX:
         model=restore_sharded(factory,path,library,kernel='prefill',_native_stream=True)
         if not hasattr(model.gpt_neox.embed_in,'table'):model.tie_weights()
         return cls(model,library,capacity=capacity,threads=threads,_packed=True)
+    def enable_residual(self,atol=.02):
+        """Opt-in VNNI residual activation approximation for single-token projections.
+        Each quantized row is admitted by a real residual bound; no full-model
+        floating-point or quality certificate is implied.
+        """
+        with self._lock:
+            if not self._handle or self.position:raise ValueError('configure at reset')
+            self._lib.gtc_neox_residual.argtypes=[C.c_void_p,C.c_double];self._lib.gtc_neox_residual.restype=C.c_int
+            if self._lib.gtc_neox_residual(self._handle,float(atol)):raise ValueError('residual policy')
+            self._lib.gtc_neox_residual_stats.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t];self._lib.gtc_neox_residual_stats.restype=C.c_int
+            self.weight_bytes=int(self._lib.gtc_neox_weight_bytes(self._handle))
+    def residual_stats(self):
+        with self._lock:
+            if not self._handle:raise ValueError('closed')
+            self._lib.gtc_neox_residual_stats.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t];self._lib.gtc_neox_residual_stats.restype=C.c_int
+            z=(C.c_uint64*3)()
+            if self._lib.gtc_neox_residual_stats(self._handle,z,3):raise ValueError('residual stats')
+            return dict(vnni_available=bool(z[0]),integer_rows=int(z[1]),fallback_rows=int(z[2]))
     def reset(self):
         with self._lock:
             if not self._handle:raise ValueError('closed')

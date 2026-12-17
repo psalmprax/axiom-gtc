@@ -93,3 +93,17 @@ class NativeNeoXTests(unittest.TestCase):
         self.assertIn(b.threads,(1,2))
         np.testing.assert_array_equal(a.run(ids[:8]),b.run(ids[:8]))
         for i in range(8,13):np.testing.assert_array_equal(a.run(ids[i:i+1]),b.run(ids[i:i+1]))
+
+    def test_native_residual_opt_in(self):
+        from axiom_gtc.native_neox import NativeNeoX
+        torch.manual_seed(41);c=GPTNeoXConfig(vocab_size=97,hidden_size=32,num_hidden_layers=2,num_attention_heads=4,intermediate_size=64,max_position_embeddings=32,rotary_pct=.5,hidden_act='gelu')
+        m=GPTNeoXForCausalLM(c).eval().requires_grad_(False)
+        lib=os.environ['GTC_NATIVE_LIBRARY'];a=NativeNeoX(m,lib,bits=8,capacity=32);self.addCleanup(a.close)
+        b=NativeNeoX(m,lib,bits=8,capacity=32);self.addCleanup(b.close);b.enable_residual(.001)
+        ids=np.arange(15,dtype=np.int64)
+        np.testing.assert_array_equal(a.run(ids[:8]),b.run(ids[:8]))
+        for i in range(8,15):np.testing.assert_allclose(a.run(ids[i:i+1]),b.run(ids[i:i+1]),atol=.005,rtol=.005)
+        s=b.residual_stats()
+        if s['vnni_available']:self.assertGreater(s['integer_rows'],0)
+        else:self.assertEqual(s['integer_rows'],0)
+        b.reset();b.enable_residual(0);a.reset();np.testing.assert_array_equal(a.run(ids),b.run(ids))

@@ -65,6 +65,7 @@ jobs:
           if ! python benchmarks/billion_sharded.py --model-id "$MODEL_ID" --revision "$MODEL_REVISION" --parameter-cap "$PARAMETER_CAP" --joint-vocab "${policy[@]}" --arm prepare --path build/native-model --library build/native/libaxiom_gtc_native.so 2>&1 | tee build/native-mixed-results/prepare.jsonl; then
             if [[ "$LABEL" = pythia-28b-quality || "$LABEL" = pythia-28b-vocab16 ]] && grep -Eq '^ValueError: (bundle payload budget|remaining state budget)
           python benchmarks/native_mixed_bundle.py --path build/native-model --library build/native/libaxiom_gtc_native.so --rounds 2 | tee build/native-mixed-results/native.jsonl
+          python benchmarks/native_mixed_bundle.py --path build/native-model --library build/native/libaxiom_gtc_native.so --rounds 2 --residual-atol .02 | tee build/native-mixed-results/native-residual.jsonl
           python benchmarks/compare_model_receipts.py --path build/native-model --receipts build/native-mixed-results | tee build/native-mixed-results/pareto.jsonl
           tokens=2048
           if [ "$LABEL" = pythia-70m ]; then
