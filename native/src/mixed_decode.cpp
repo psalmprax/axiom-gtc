@@ -44,3 +44,17 @@ extern "C" int gtc_mixed_decode_f32(const float* x,const uint8_t* w,const float*
  for(size_t j=0;j<o;++j)y[j]=dot(x,w+j*stride,scales[j],n,bits);
  return 0;
 }
+
+extern "C" int gtc_mixed_batch_f32(const float* x,const uint8_t* w,const float* scales,float* y,size_t rows,size_t n,size_t o,size_t xn,size_t wn,size_t sn,size_t yn,int bits){
+ if(!x||!w||!scales||!y||!rows||!n||!o||n>4000000/o||(bits!=4&&bits!=8)||rows>200000000/(n*o))return 1;
+ size_t stride=bits==4?(n+1)/2:n;
+ if(xn!=rows*n||wn!=o*stride||sn!=o||yn!=rows*o)return 1;
+ for(size_t j=0;j<o;++j)if(!std::isfinite(scales[j])||scales[j]<=0)return 1;
+ auto dot=scalar;
+#ifdef GTC_X86_SIMD
+ if(__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma"))dot=simd;
+#endif
+ // Output-major loop keeps each packed row hot across activation rows.
+ for(size_t j=0;j<o;++j)for(size_t r=0;r<rows;++r)y[r*o+j]=dot(x+r*n,w+j*stride,scales[j],n,bits);
+ return 0;
+}
