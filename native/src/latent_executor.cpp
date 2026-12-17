@@ -6,16 +6,41 @@
 #include <algorithm>
 #include <memory>
 #include <limits>
+#if (defined(__GNUC__) || defined(__clang__)) && defined(__x86_64__)
+#include <immintrin.h>
+#define GTC_LATENT_SIMD 1
+#endif
 namespace {
 using S=std::size_t;
+float scalar_dot(const float*w,const float*x,S n){
+ float a=0,b=0,c=0,d=0;S i=0;
+ for(;i+4<=n;i+=4){a+=w[i]*x[i];b+=w[i+1]*x[i+1];c+=w[i+2]*x[i+2];d+=w[i+3]*x[i+3];}
+ float z=(a+b)+(c+d);for(;i<n;++i)z+=w[i]*x[i];return z;
+}
+#ifdef GTC_LATENT_SIMD
+__attribute__((target("avx2,fma")))
+float avx_dot(const float*w,const float*x,S n){
+ __m256 a=_mm256_setzero_ps(),b=a;S i=0;
+ for(;i+16<=n;i+=16){a=_mm256_fmadd_ps(_mm256_loadu_ps(w+i),_mm256_loadu_ps(x+i),a);b=_mm256_fmadd_ps(_mm256_loadu_ps(w+i+8),_mm256_loadu_ps(x+i+8),b);}
+ alignas(32) float s[8];_mm256_store_ps(s,_mm256_add_ps(a,b));float z=0;for(float v:s)z+=v;for(;i<n;++i)z+=w[i]*x[i];return z;
+}
+#endif
+using Dot=float(*)(const float*,const float*,S);
+Dot dispatch(){
+#ifdef GTC_LATENT_SIMD
+ if(__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma"))return avx_dot;
+#endif
+ return scalar_dot;
+}
 struct Engine {
  S v,d,l,r,m,cap,pos=0,layer_size;
+ Dot dot=dispatch();
  std::vector<float> weights,keys,values,x,u,q,ql,k,val,z,t,h,a,score,output;
  Engine(S V,S D,S L,S R,S M,S C,const float*w,S n):v(V),d(D),l(L),r(R),m(M),cap(C),
  layer_size(4*D+2*D*D+4*D*R+10*D*M+5*D),
  weights(w,w+n),keys(L*C*R),values(L*C*R),x(D),u(D),q(D),ql(R),k(R),val(R),z(R),t(D),h(4*D),a(M),score(C),output(V){}
- static void linear(const float*w,const float*x,float*y,S o,S n,const float*b=nullptr){
-  for(S j=0;j<o;++j){float z=0;for(S i=0;i<n;++i)z+=w[j*n+i]*x[i];y[j]=z+(b?b[j]:0);}
+ void linear(const float*w,const float*x,float*y,S o,S n,const float*b=nullptr){
+  for(S j=0;j<o;++j){float z=dot(w+j*n,x,n);y[j]=z+(b?b[j]:0);}
  }
  void norm(const float*g,const float*b,const float*in,float*out)const{
   double mean=0,var=0;for(S i=0;i<d;++i)mean+=in[i];mean/=double(d);
@@ -37,7 +62,7 @@ struct Engine {
    float*kc=keys.data()+layer*cap*r;float*vc=values.data()+layer*cap*r;
    std::copy(k.begin(),k.end(),kc+pos*r);std::copy(val.begin(),val.end(),vc+pos*r);
    float mx=-std::numeric_limits<float>::infinity();
-   for(S j=0;j<=pos;++j){float sum=0;for(S i=0;i<r;++i)sum+=ql[i]*kc[j*r+i];score[j]=sum/std::sqrt(float(d));mx=std::max(mx,score[j]);}
+   for(S j=0;j<=pos;++j){float sum=dot(ql.data(),kc+j*r,r);score[j]=sum/std::sqrt(float(d));mx=std::max(mx,score[j]);}
    double den=0;for(S j=0;j<=pos;++j){score[j]=std::exp(score[j]-mx);den+=score[j];}
    std::fill(z.begin(),z.end(),0);for(S j=0;j<=pos;++j)for(S i=0;i<r;++i)z[i]+=float(score[j]/den)*vc[j*r+i];
    linear(w,z.data(),t.data(),d,r);w+=d*r;linear(w,t.data(),u.data(),d,d);w+=d*d;

@@ -32,11 +32,15 @@ class NativeLatentLM:
         with self._lock:
             if not self._handle:raise ValueError('closed native model')
             self._lib.gtc_latent_reset(self._handle);self.position=0
-    def run(self,ids,*,last_only=False):
+    def run(self,ids,*,last_only=False,out=None):
         if type(ids) is not np.ndarray or ids.dtype!=np.int64 or ids.ndim!=1 or not len(ids) or type(last_only) is not bool:raise ValueError('native token contract')
         with self._lock:
             if not self._handle or len(ids)>self.cap-self.position or (1 if last_only else len(ids))*self.v>20000000:raise ValueError('native capacity')
-            a=np.ascontiguousarray(ids);y=np.empty((1 if last_only else len(a),self.v),np.float32)
+            a=np.ascontiguousarray(ids)
+            shape=(1 if last_only else len(a),self.v)
+            y=np.empty(shape,np.float32) if out is None else out
+            if type(y) is not np.ndarray or y.dtype!=np.float32 or y.shape!=shape or not y.flags.c_contiguous or not y.flags.aligned or not y.flags.writeable or np.shares_memory(a,y):raise ValueError('native output buffer')
+            if not a.flags.aligned:raise ValueError('unaligned input')
             rc=self._lib.gtc_latent_run(self._handle,a.ctypes.data,len(a),y.ctypes.data,y.size,int(last_only))
             if rc:raise ValueError('native execution rejected')
             self.position+=len(a);return y

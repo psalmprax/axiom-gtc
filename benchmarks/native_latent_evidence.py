@@ -41,4 +41,9 @@ def main():
                 for name,fn,df in ([('native',native_full,native_decode),('torch',torch_full,torch_decode)] if i%2==0 else [('torch',torch_full,torch_decode),('native',native_full,native_decode)]):
                     t=time.perf_counter_ns();fn();times[name].append(time.perf_counter_ns()-t);dec[name].extend(t for t,_ in df())
         print(json.dumps(dict(kind='native_latent_lm',width=d,rank=r,weight_bytes=op.weight_bytes,cache_bytes=op.cache_bytes,max_abs_error=float(np.max(np.abs(y-z))),prefill_median_ns={k:statistics.median(v) for k,v in times.items()},decode_median_ns={k:statistics.median(v) for k,v in dec.items()},prefill_tokens=64,decode_samples_per_arm=224)),flush=True);op.close()
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    if os.environ.get('GTC_RUST_LATENT_LIBRARY'):
+        os.environ['GTC_NATIVE_LIBRARY']=os.environ['GTC_RUST_LATENT_LIBRARY']
+        print(json.dumps({'backend':'rust'}),flush=True)
+        main()
