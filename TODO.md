@@ -345,3 +345,13 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [ ] Local-only pretrained transformer inference harness with eligible INT4 native projections, matched held-out text NLL/perplexity, timing, payload and RSS. Actual large checkpoint, task evaluation, controlled-device/energy evidence remain outstanding.
 
 - [x] Restricted 8/16-row VNNI packed tiles for feature widths <=1024, 52 row-tail oracle checks plus 554 repeated portable/native regression checks. Wider tile candidate regressed at 4096 features and expanded-plan changes were mixed; both rejected. Native MPI two-rank smoke passed in CI run 50026064189, but no full distributed training or scaling claim.
+
+## Hybrid execution roadmap
+- [x] H1/H3 bounded CPU Torch-tensor INT4 projection interface and shape-specific native/PyTorch selection (dense and signed-row routes, latency/storage objectives).
+- [x] H2/H6 first native attention autograd bridge, CPU contiguous tensor/NumPy shared input and native output interoperability, fused signed gather.
+- [x] H4/H5 finite frozen Sequential graph rewrite and exact sign-equivalent INT4 row certificate; no independent trainable parameter tying.
+- [x] H7 first-order native attention Q/K/V gradients inside Torch autograd; default SDPA retained. Existing tied gradient bridge unchanged.
+- [ ] General operator registry, FX/graph compiler, arbitrary exact factorization discovery, adaptive multi-shape profiles, full training and distributed model integration.
+- [ ] H8/H9 device-native hybrid CUDA, transfer-aware dispatch, distributed backend integration and actual GPU/multi-host evidence.
+- [ ] H10/H11 pretrained model holdouts, optimized framework baselines, independent dedicated-host runtime memory, energy and performance measurements.
+- [x] Isolated native/portable hybrid tests (five methods per build, 96 calibrated plan/third-input cases total), five matched integer and two frozen-model synthetic benchmark cases; CI Torch evidence job added. Negative controls and cold preparation costs retained.

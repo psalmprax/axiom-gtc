@@ -282,6 +282,11 @@ int gtc_attention64_backward(const double*q,const double*k,const double*v,const 
    arrays. Leading singleton axes for 1D/2D. In forward dy/dx/dw
    unused; in backward y unused. Explicit logical work limits. */
 int gtc_conv64(const double*x,const double*w,const double*dy,double*y,double*dx,double*dw,const size_t*shape,const size_t*kernel,const size_t*stride,const size_t*pad,const size_t*dilation,size_t batch,size_t ci,size_t co,size_t groups,size_t xn,size_t wn,size_t yn,int backward);
+/* Exact signed row expansion, contiguous disjoint buffers. ids/signs
+   have out entries; signs null means all positive. Reject invalid
+   indices, signs or possible INT64_MIN negation before any writes.
+   xn=rows*unique, yn=rows*out, each <=10M elements. */
+int gtc_neural_signed_gather_i64(const int64_t* x,const int64_t* ids,const int64_t* signs,int64_t* y,size_t rows,size_t unique,size_t out,size_t xn,size_t yn);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

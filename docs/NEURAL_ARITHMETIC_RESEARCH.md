@@ -339,3 +339,64 @@ Native MPI two-rank build and smoke passed in CI run
 collective shape rejection. This is a local two-process collective
 test, not multi-host distributed training or scaling evidence.
 CUDA compile/device validation remains unavailable.
+
+## Hybrid Torch/native foundation
+
+Baseline 2983d84 (full CI green). The optional hybrid_neural module
+calibrates CPU signed INT4 value matrices (int8 input storage) using
+prepared Torch _int_mm (public int32 matrix multiplication fallback
+when symbol absent), native packed and expanded plans, and the same
+routes on exact sign-equivalent row representatives. Weight snapshot
+is copied; signed reconstruction checked independently; -8 rows are
+never negated during discovery, so 8 is not introduced. A new native
+fused signed gather reads/writes contiguous CPU tensors directly,
+validates indices/signs and possible INT64_MIN negation before output;
+Torch gather is available without the native library. Each candidate
+is checked against NumPy int64 arithmetic on distinct train and
+holdout inputs, warmed rotated medians; latency selection requires
+>=10% improvement on both, otherwise Torch retained. Storage objective
+chooses smallest logical plan payload. Only selected route retained;
+no online benchmarking, no silent fallback on execution rejection.
+Fixed batch size and Torch thread count; recalibrate on change.
+Up to 10M elements, 200M dense terms, width <=65536. Native library
+optional, no Torch import at module import time. CPU contiguous
+Tensor/NumPy storage sharing; noncontiguous inputs can copy.
+Private _int_mm is version-specific; runtime unsupported errors
+propagate. No GPU integer dispatch claim.
+
+compile_frozen_sequential copies explicitly frozen eval Linear/ReLU/
+GELU/Identity models, replaces repeated rows only if unique weight
+plus index payload is smaller, preserves individual bias and input
+gradients; ordinary floating rounding differences. No graph tracing,
+arbitrary module hooks, serializable custom graph artifact or exact
+general low-rank discovery claim. Training independent rows must not
+be silently tied. hybrid_attention defaults to fused Torch SDPA and
+offers explicit native CPU FP64 first-order autograd bridge (aligned
+causal/noncausal only, no arbitrary masks or higher derivatives).
+
+[Raw final pilot](hybrid-neural-isolated.jsonl): Torch 2.10.0+cpu,
+NumPy 2.3.5, one requested CPU thread; strict C++17 isolated source
+builds normal and GTC_NEURAL_PORTABLE. Five unit test methods per
+build passed, including 48 calibrated cases each (96 total), native
+and Torch-only branches, third distinct input, extreme zero points,
+shape/closed-plan checks, frozen graph outputs and input gradients,
+attention outputs/QKV gradients, atomic invalid gather. Benchmark
+five integer shapes on third unseen inputs, 11 rotated rounds
+each; preparation/calibration excluded from hot calls but recorded.
+1x4096x1024: Torch 609.479 us, hybrid packed 145.725 us (4.18x),
+native expanded 130.973 us (faster than selected route); cold
+calibration 393.59 ms. 128x512x1024 with 16 signed representatives:
+Torch 513.448 us, ordinary native packed 714.340 us, expanded
+589.460 us, hybrid 142.740 us (3.60x vs Torch); payload 532480
+to 24640 B including maps and correction sums. Smaller 8-row
+case 66.368 to 51.166 us. Dense 64x256x512 and 450x64x64
+selected Torch but incur wrapper overhead, 63.974 to 72.317 us
+and 22.423 to 26.069 us. Signed gather prototype before native
+fusion lost on the repeated cases; retain negative controls.
+Frozen synthetic FP32 512->1024->32 with 16 unique first-layer
+rows: 2013.242 to 302.747 us, first weight+map payload 2097152
+to 40960 B, compile 15.405 ms; random no-sharing control
+1793.688 to 1801.159 us. These are synthetic inputs, not pretrained
+model, physical peak memory, GPU, training speed or energy evidence.
+Calibration can choose suboptimal routes due to timing variation;
+do not generalize to other host or workload shapes.
