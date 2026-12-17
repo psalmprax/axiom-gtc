@@ -122,3 +122,19 @@ extern "C" int gtc_mixed_tiled_f32(const float*x,const uint8_t*w,const float*s,c
  }
  return 0;
 }
+
+extern "C" int gtc_unpack_scaled_f32(const uint8_t*w,const float*s,float*y,size_t n,size_t o,size_t wn,size_t sn,size_t yn,int bits){
+ if(!w||!s||!y||!n||!o||n>4000000/o||(bits!=4&&bits!=8))return 1;
+ const size_t stride=bits==4?(n+1)/2:n;
+ if(wn!=o*stride||sn!=o||yn!=o*n)return 1;
+ for(size_t j=0;j<o;++j)if(!std::isfinite(s[j])||s[j]<=0||s[j]>3.402823466e38f/128)return 1;
+ for(size_t j=0;j<o;++j){
+  const uint8_t*row=w+j*stride;float*out=y+j*n;const float scale=s[j];size_t i=0;
+#ifdef GTC_X86_SIMD
+  // Scalar body below is also auto-vectorizable by the compiler.
+#endif
+  if(bits==4){for(;i+1<n;i+=2){const auto b=row[i/2];out[i]=float(decode4(b,0))*scale;out[i+1]=float(decode4(b,1))*scale;}if(i<n)out[i]=float(decode4(row[i/2],0))*scale;}
+  else{for(;i<n;++i)out[i]=float(int(row[i])-((row[i]&128)?256:0))*scale;}
+ }
+ return 0;
+}

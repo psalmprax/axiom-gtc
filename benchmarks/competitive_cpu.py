@@ -13,13 +13,14 @@ import onnxruntime as ort
 from onnxruntime.quantization import quantize_dynamic,QuantType
 from axiom_gtc.mixed_precision import MixedLinear
 from axiom_gtc.packed_tiled import PackedTiled
+from axiom_gtc.packed_prefill import PackedPrefill
 
 def main():
     torch.set_num_threads(1);torch.set_float32_matmul_precision('highest');torch.manual_seed(2026)
     lib=os.environ['GTC_NATIVE_LIBRARY']
     for n,o in ((256,256),(768,768),(1024,1024)):
         w=torch.randn(o,n)*.05
-        a,b=torch.randn(8,n),torch.randn(9,n);plan=MixedLinear(w,a,b,atol=.03,rtol=.03);packed=PackedTiled(plan,lib)
+        a,b=torch.randn(8,n),torch.randn(9,n);plan=MixedLinear(w,a,b,atol=.03,rtol=.03);packed=PackedTiled(plan,lib);prefill=PackedPrefill(plan,lib)
         mod=torch.nn.Sequential(torch.nn.Linear(n,o,bias=False)).eval().requires_grad_(False);mod[0].weight.copy_(w)
         qmod=None
         if 'x86' in torch.backends.quantized.supported_engines or 'fbgemm' in torch.backends.quantized.supported_engines:
@@ -34,7 +35,7 @@ def main():
             fp=ort.InferenceSession(str(dense),sess_options=so,providers=['CPUExecutionProvider']);q=ort.InferenceSession(str(qfile),sess_options=so,providers=['CPUExecutionProvider'])
             for r in (1,4,16,32):
                 x=torch.randn(r,n);xn=x.numpy();reference=x@w.T
-                routes={'torch_fp32':lambda:mod(x),'onnx_fp32':lambda:fp.run(None,{'x':xn})[0],'onnx_dynamic_int8':lambda:q.run(None,{'x':xn})[0],'axiom_tiled':lambda:packed.apply(x)}
+                routes={'torch_fp32':lambda:mod(x),'onnx_fp32':lambda:fp.run(None,{'x':xn})[0],'onnx_dynamic_int8':lambda:q.run(None,{'x':xn})[0],'axiom_tiled':lambda:packed.apply(x),'axiom_prefill':lambda:prefill.apply(x)}
                 if qmod is not None:routes['torch_dynamic_int8']=lambda:qmod(x)
                 errors={};times={k:[] for k in routes}
                 for k,fn in routes.items():

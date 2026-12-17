@@ -56,9 +56,11 @@ class PolynomialCircuit:
         for op,a,b in self.nodes:z.append(a if op=='const' else z[a]+z[b] if op=='add' else z[a]*z[b])
         return tuple(z[i] for i in self.outputs)
 
-def synthesize_polynomials(n,polynomials):
+def synthesize_polynomials(n,polynomials,*,max_orders=12):
+    from itertools import permutations,islice
+    if type(max_orders) is not int or not 1<=max_orders<=32:raise ValueError('ordering budget')
     source=_source(n,polynomials)
-    def build(horner):
+    def build(order):
         nodes=[];intern={}
         def emit(op,a,b):
             if op!='const' and a>b:a,b=b,a
@@ -88,19 +90,19 @@ def synthesize_polynomials(n,polynomials):
                     if k:z=mul(z,power(i,k))
                 ans=add(ans,z)
             return ans
-        def nested(p,i):
+        def nested(p,depth):
             if not p:return const(0)
-            if i==n:return const(next(iter(p.values())))
-            groups={}
+            if depth==n:return const(next(iter(p.values())))
+            i=order[depth];groups={}
             for e,c in p.items():
                 k=e[i];d=e[:i]+(0,)+e[i+1:];groups.setdefault(k,{})[d]=c
-            last=max(groups);z=nested(groups[last],i+1)
+            last=max(groups);z=nested(groups[last],depth+1)
             for k in sorted(groups,reverse=True)[1:]:
-                z=add(mul(z,power(i,last-k)),nested(groups[k],i+1));last=k
+                z=add(mul(z,power(i,last-k)),nested(groups[k],depth+1));last=k
             return mul(z,power(i,last)) if last else z
-        outs=tuple(nested(p,0) if horner else direct(p) for p in source)
+        outs=tuple(nested(p,0) if order is not None else direct(p) for p in source)
         return PolynomialCircuit(n,tuple(nodes),outs)
-    routes=[build(False),build(True)]
+    routes=[build(None)]+[build(order) for order in islice(permutations(range(n)),max_orders)]
     valid=[c for c in routes if c.verify(polynomials)]
     if not valid:raise ValueError('no certified polynomial route')
     return min(valid,key=lambda c:(c.operations,len(c.nodes)))
