@@ -337,3 +337,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [ ] Dense projection and CNN holdouts across shapes/threads/devices, compare PyTorch INT8, optimized oneDNN/FBGEMM and quantized kernels, improve tiled kernels without expanded weight memory penalty; automatic measured dispatch.
 - [ ] General causal/unique-key attention matching or exceeding fused SDPA; native CNN/attention backward, arbitrary dense training and optimized compiler/operator coverage.
 - [ ] Native GPU kernels and actual GPU benchmarks, pretrained model evaluation (accuracy, throughput, full storage and runtime memory), dedicated hardware and attributable energy. No completion claim without evidence.
+
+- [x] Nibble-packed native runtime INT4 weights with on-the-fly VNNI unpack and portable fallback; native FP64 unique-key and aligned causal attention forward/backward using linear row scratch; bounded static INT4 graph with bias/ReLU/ties-to-even requantization and tiled intermediates. 554 isolated oracle checks. Packed throughput and attention SDPA parity remain mixed/negative; general graph compiler, arbitrary training and accelerator coverage remain open.

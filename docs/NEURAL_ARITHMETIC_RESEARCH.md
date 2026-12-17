@@ -229,3 +229,48 @@ native 1.15x vs Torch INT8 comparator; original FP32 Torch 132.135 us
 (faster, different precision and accuracy). Preparation excluded.
 Do not claim universal PyTorch superiority, trained transformer
 speedup, native GPU, or physical runtime model memory reduction.
+
+## Runtime packed INT4, native attention and static quantized graph
+
+Baseline 90d5aca (seven CI jobs passed). New neural_parity.cpp
+and neural_parity.py implement separate optional routes. Packed4
+retains nibbles in 16-output/4-input tiles plus int32 correction
+sums, rather than storing expanded int8 weights. VNNI widens only
+the tile in registers; portable scalar path. Padding overhead
+for narrow shapes, logical weight payload only (not RSS).
+For 4096x1024 weights: 2101248 vs 4198400 bytes including sums.
+The packed plan is usually slower than the expanded native plan.
+Single-token prepared INT4 140.658 us vs expanded 118.054 us and
+Torch prepared signed INT8 265.663 us (1.89x vs Torch).
+Four larger batch controls lose to Torch. No universal speed claim.
+
+Native FP64 attention supports unique keys, full noncausal rectangular
+attention and aligned causal m=n. Stable max-subtracted softmax,
+one score row (backward two rows), no full score matrix. AVX2/FMA
+dot when available, scalar fallback. First-order native Q/K/V
+gradients via recomputed probabilities. No arbitrary masks,
+dropout, KV-cache offsets, higher derivatives or general native
+training. Finite inputs checked; extreme FP overflow may still
+propagate as in ordinary floating-point kernels. Local comparison
+to Torch SDPA: 512 tokens, two heads, 32 features, native 8632.432
+vs 3289.075 us noncausal; 4540.842 vs 3446.587 us causal. Small
+32-token causal near parity. No SDPA superiority or physical
+memory reduction claim.
+
+CompiledInt4Graph is a bounded static sequential operator plan,
+not a general graph compiler. Integer bias, ReLU, ties-to-even
+power-of-two requantization and saturation inside one native call
+per layer, no full int64 intermediate, at most 32 rows and 1M
+scratch accumulators. Caller supplies fixed activation zero points
+and shifts; no general affine scale or training. Graph validates
+shape and zero-point edges. Single-token requantization 142.931
+to 125.084 us, larger batches slower, explicit opt-in.
+
+554 local oracle executions (240 packed, 192 attention output/
+gradient, 122 requantization/graph) across strict native and
+GTC_NEURAL_PORTABLE builds. Raw [pilot](neural-parity-pilot.jsonl)
+uses prepared operands, same dense output, 11 rotated median rounds
+for linear/attention, 13 for requantization, single requested Torch
+thread. Local isolated libraries, not whole repository CI or
+dedicated-host results. No native CUDA, general graph lowering,
+distributed training or pretrained model completion in this commit.
