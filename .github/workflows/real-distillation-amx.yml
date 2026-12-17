@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['feature/native-transformer-continuation']
-    paths: ['benchmarks/real_corpus_distillation.py','benchmarks/adaptive_real_training.py', '.github/workflows/real-distillation-amx.yml']
+    paths: ['benchmarks/real_corpus_distillation.py','benchmarks/adaptive_real_training.py','benchmarks/pretrained_factor_adaptation.py', '.github/workflows/real-distillation-amx.yml']
 permissions:
   contents: read
 jobs:
@@ -19,12 +19,13 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy==2.2.6
       - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m pip install huggingface_hub==0.36.2 pyarrow==21.0.0
+      - run: python -m pip install huggingface_hub==0.36.2 pyarrow==21.0.0 transformers==4.57.1 safetensors==0.6.2
       - run: |
           set -o pipefail
           mkdir -p build/distillation
           PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/real_corpus_distillation.py | tee build/distillation/metrics.jsonl
           PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/adaptive_real_training.py | tee build/distillation/adaptive.jsonl
+          PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/pretrained_factor_adaptation.py | tee build/distillation/pretrained-adaptive.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
