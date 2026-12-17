@@ -96,7 +96,7 @@ def restore_sharded(factory,path,library,*,kernel='prefill'):
     vocab_keys=set()
     if 'vocab' in data:
         from .packed_vocab import restore_vocab
-        vocab_keys=restore_vocab(model,root,data['vocab'])
+        vocab_keys=restore_vocab(model,root,data['vocab'],library=library if kernel=='int8' else None,workspace=workspace)
     state=load_file(str(root/'state.safetensors'),device='cpu');expected=model.state_dict()
     for key in vocab_keys:state[key]=expected[key]
     if set(state)!=set(expected) or any(t.shape!=expected[k].shape or t.dtype!=expected[k].dtype for k,t in state.items()):raise ValueError('state contract')

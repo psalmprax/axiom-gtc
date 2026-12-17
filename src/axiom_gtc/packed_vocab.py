@@ -43,8 +43,32 @@ class PackedEmbedding(nn.Module):
     def __init__(self,t):super().__init__();self.table=t;self.num_embeddings,self.embedding_dim=t.q.shape
     def forward(self,x):return self.table.lookup(x)
 class PackedHead(nn.Module):
-    def __init__(self,t):super().__init__();self.table=t;self.out_features,self.in_features=t.q.shape
-    def forward(self,x):return self.table.project(x)
+    def __init__(self,t,library=None,workspace=None):
+        super().__init__();self.table=t;self.out_features,self.in_features=t.q.shape;self._ops=[];self.route_counts={}
+        if library is not None:
+            from .mixed_precision import MixedLinear
+            from .residual_int8 import ResidualInt8
+            # Views of existing INT8 vocabulary, no duplicated weights.
+            chunk=min(1024,2000000//self.in_features)
+            for i in range(0,self.out_features,chunk):
+                q=t.q[i:i+chunk];s=t.s[i:i+chunk];p=MixedLinear.__new__(MixedLinear)
+                p.n=self.in_features;p.o=len(q);p._dense=None;p._precision='highest';p.counts={8:p.o}
+                ids=torch.arange(p.o);p.parts=[(8,ids,q,s)];p.storage_bytes=q.numel()+s.numel()*4+ids.numel()*8
+                self._ops.append(ResidualInt8(p,library,min_rows=1,workspace=workspace))
+    def forward(self,x):
+        if not self._ops:return self.table.project(x)
+        from .residual_int8 import prepare_residual
+        if not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.float32 or not x.ndim or x.shape[-1]!=self.in_features or x.requires_grad or x.numel()//self.in_features*self.out_features>20000000:raise ValueError('head domain')
+        xx=x.reshape(-1,self.in_features)
+        if not len(xx) or torch.get_float32_matmul_precision()!='highest' or torch.is_autocast_enabled('cpu'):return self.table.project(x)
+        maxrows=min(1024,200000000//(self.in_features*max(p.plan.o for p in self._ops)))
+        y=torch.empty((len(xx),self.out_features),dtype=torch.float32)
+        for start in range(0,len(xx),maxrows):
+            z=xx[start:start+maxrows];prepared=prepare_residual(z);col=0
+            for p in self._ops:
+                part,info=p._run(z,prepared);key=info['route'];self.route_counts[key]=self.route_counts.get(key,0)+1
+                y[start:start+len(z),col:col+p.plan.o]=part;col+=p.plan.o
+        return y.reshape(*x.shape[:-1],self.out_features)
 
 def export_vocab(model,root):
     from safetensors.torch import save_file
@@ -59,7 +83,7 @@ def export_vocab(model,root):
     save_file(tables,str(root/'vocab.safetensors'))
     return {'embedding':en,'head':hn,'tied':tied,'shape':list(e.weight.shape),'logical_bytes':sum(t.numel()*t.element_size() for t in tables.values()),'max_weight_error':errors}
 
-def restore_vocab(model,root,info):
+def restore_vocab(model,root,info,*,library=None,workspace=None):
     from safetensors.torch import load_file
     if type(info) is not dict or set(info)!={'embedding','head','tied','shape','logical_bytes','max_weight_error'} or type(info['tied']) is not bool or not all(type(info[k]) is str and info[k] for k in ('embedding','head')) or info['embedding']==info['head']:raise ValueError('vocab manifest')
     e=model.get_submodule(info['embedding']);h=model.get_submodule(info['head'])
@@ -70,6 +94,6 @@ def restore_vocab(model,root,info):
     if set(d)!=keys or sum(t.numel()*t.element_size() for t in d.values())!=info['logical_bytes']:raise ValueError('vocab payload contract')
     a=VocabTable(d['embedding_q'],d['embedding_s']);b=a if info['tied'] else VocabTable(d['head_q'],d['head_s'])
     if list(a.q.shape)!=info['shape'] or list(b.q.shape)!=info['shape']:raise ValueError('vocab dimensions')
-    for name,mod in ((info['embedding'],PackedEmbedding(a)),(info['head'],PackedHead(b))):
+    for name,mod in ((info['embedding'],PackedEmbedding(a)),(info['head'],PackedHead(b,library,workspace))):
         parent,_,key=name.rpartition('.');setattr(model.get_submodule(parent),key,mod)
     return {k for k in model.state_dict() if k.startswith(info['embedding']+'.table.') or k.startswith(info['head']+'.table.')}

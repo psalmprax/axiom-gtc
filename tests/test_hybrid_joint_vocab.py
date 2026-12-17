@@ -29,3 +29,6 @@ class VocabularyTests(unittest.TestCase):
             root=d+'/bundle';info=export_sharded(m,{'l':(a,b)},root,atol=.001,rtol=.001,compress_vocab=True)
             z=restore_sharded(lambda:M('meta'),root,os.environ['GTC_NATIVE_LIBRARY']);self.assertTrue(info['vocab']['tied']);self.assertIs(z.e.table,z.h.table)
             torch.testing.assert_close(z(x),m(x),atol=.001,rtol=.001);self.assertLess(info['vocab']['logical_bytes'],m.e.weight.numel()*4)
+            q=restore_sharded(lambda:M('meta'),root,os.environ['GTC_NATIVE_LIBRARY'],kernel='int8');torch.testing.assert_close(q(x),z(x),atol=.05,rtol=.01)
+            self.assertTrue(q.h.route_counts);self.assertIs(q.e.table,q.h.table)
+            self.assertEqual(q.h._ops[0].plan.parts[0][2].data_ptr(),q.h.table.q.data_ptr())
