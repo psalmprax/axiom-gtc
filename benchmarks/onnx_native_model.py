@@ -4,15 +4,15 @@ Explicit eager causal graph, independently checked against the original HF
 model before export. Fixed-shape prefill and one cached decode position.
 Separate cache ownership is reported; no peak process memory comparison.
 """
-import argparse,json,statistics,tempfile,time
+import argparse,json,statistics,tempfile,time,hashlib,math
 from pathlib import Path
 import numpy as np
 import torch
 from torch import nn
 from torch.nn import functional as F
 class FixedNeoX(nn.Module):
-    def __init__(self,m,length,past):
-        super().__init__();self.m=m;self.length=length;self.past=past
+    def __init__(self,m,length,past,last_only=False):
+        super().__init__();self.m=m;self.length=length;self.past=past;self.last_only=last_only
         c=m.config;self.h=c.num_attention_heads;self.d=c.hidden_size//self.h;self.rot=int(self.d*c.rotary_pct)
         inv=1/(float(c.rotary_emb_base)**(torch.arange(0,self.rot,2,dtype=torch.float32)/self.rot))
         theta=torch.arange(past,past+length,dtype=torch.float32)[:,None]*inv[None,:]
@@ -35,6 +35,7 @@ class FixedNeoX(nn.Module):
             att=b.attention.dense((p@v).transpose(1,2).reshape(1,self.length,-1))
             if self.m.config.use_parallel_residual:x=x+att+b.mlp(b.post_attention_layernorm(x))
             else:x=x+att;x=x+b.mlp(b.post_attention_layernorm(x))
+        if self.last_only:x=x[:,-1:]
         return self.m.embed_out(self.m.gpt_neox.final_layer_norm(x)),torch.stack(new)
 def main():
     import onnx,onnxruntime as ort
@@ -55,43 +56,72 @@ def main():
         op.enable_residual(.02,prefill=name=='native_integer_prefill')
         engines[name]=op
     native=engines['native_mixed']
-    x=load_file(str(root/'fixture.safetensors'))['x0'];x=torch.cat((x,x,x,x),1)[:,:64].contiguous()
+    from transformers import AutoTokenizer
+    from huggingface_hub import hf_hub_download
+    import pyarrow.parquet as pq
+    from standard_corpus import DATASET,REV,FILE,SHA
+    from axiom_gtc.competitive_admission import select_competitive
+    corpus=Path(hf_hub_download(DATASET,FILE,repo_type='dataset',revision=REV))
+    if hashlib.sha256(corpus.read_bytes()).hexdigest()!=SHA:raise ValueError('dataset digest')
+    tok=AutoTokenizer.from_pretrained(src['path'],local_files_only=True,trust_remote_code=False)
+    ids_all=tok('\n\n'.join(pq.read_table(corpus,columns=['text']).column('text').to_pylist()),return_tensors='pt',add_special_tokens=False,verbose=False).input_ids
+    # Distinct contiguous held-out windows outside the default corpus prefix.
+    offsets=(8192,16384,32768)
+    prompts=tuple(ids_all[:,k:k+65].contiguous() for k in offsets)
+    if any(x.shape!=(1,65) for x in prompts):raise ValueError('prompt coverage')
+    prompt_hash=hashlib.sha256(b''.join(x.numpy().tobytes() for x in prompts)).hexdigest()
     empty=torch.empty(0)
-    with torch.inference_mode(),tempfile.TemporaryDirectory() as tmp:
-        _,cache=FixedNeoX(m,8,0)(x[:,:8],empty)
-        for length,past in ((8,0),(64,0),(1,8)):
-            model=FixedNeoX(m,length,past).eval();ids=x[:,past:past+length].contiguous();c=cache if past else empty
-            ref=m(x[:,:past+length],use_cache=False).logits[:,-length:]
-            z,_=model(ids,c);torch.testing.assert_close(z,ref,atol=.003,rtol=.0003)
-            path=Path(tmp)/'model.onnx';qpath=Path(tmp)/'quant.onnx'
-            torch.onnx.export(model,(ids,c),str(path),input_names=['ids','cache'],output_names=['logits','new_cache'],opset_version=17,dynamo=False,do_constant_folding=True)
-            onnx.checker.check_model(str(path))
-            quantize_dynamic(str(path),str(qpath),per_channel=True,weight_type=QuantType.QInt8,op_types_to_quantize=['MatMul'],extra_options={'MatMulConstBOnly':True})
-            so=ort.SessionOptions();so.intra_op_num_threads=2;so.inter_op_num_threads=1
-            fp=ort.InferenceSession(str(path),sess_options=so,providers=['CPUExecutionProvider']);q=ort.InferenceSession(str(qpath),sess_options=so,providers=['CPUExecutionProvider'])
-            def feed(session):return {i.name:ids.numpy() if i.name=='ids' else c.numpy() for i in session.get_inputs()}
-            f0,f1=feed(fp),feed(q)
-            def native_prepare(name):
-                op=engines[name];op.reset()
-                if past:op.run(x[0,:past].contiguous().numpy(),last_only=True)
-            routes={'torch_explicit':lambda:model(ids,c)[0],'onnx_fp32':lambda:fp.run(None,f0)[0],'onnx_dynamic_int8':lambda:q.run(None,f1)[0]}
-            routes.update({name:(lambda op=op:op.run(ids[0].numpy())) for name,op in engines.items()})
-            stats={};times={k:[] for k in routes}
-            for k,fn in routes.items():
-                if k in engines:native_prepare(k)
-                y=torch.as_tensor(fn()).reshape_as(ref);diff=y-ref
-                if k=='onnx_fp32':torch.testing.assert_close(y,ref,atol=.004,rtol=.0004)
-                if not torch.isfinite(y).all():raise RuntimeError('nonfinite baseline')
-                stats[k]=dict(max_abs=float(diff.abs().max()),mse=float(diff.square().mean()),top1_agreement=float((y.argmax(-1)==ref.argmax(-1)).float().mean()))
-                for _ in range(3):
-                    if k in engines:native_prepare(k)
-                    fn()
-            keys=list(routes)
-            for i in range(15):
-                for k in keys[i%len(keys):]+keys[:i%len(keys)]:
-                    if k in engines:native_prepare(k)
-                    t=time.perf_counter_ns();routes[k]();times[k].append(time.perf_counter_ns()-t)
-            print(json.dumps(dict(kind='onnx_native_model',model=src['model'],revision=src['revision'],length=length,past=past,threads=2,native_threads=native.threads,median_ns={k:statistics.median(v) for k,v in times.items()},errors=stats,onnx_bytes=path.stat().st_size,onnx_int8_bytes=qpath.stat().st_size,native_logical_bytes={name:op.weight_bytes for name,op in engines.items()},native_execution_stats={name:op.residual_stats() for name,op in engines.items()},cache_policy='external ONNX cache input/new cache output; native persistent cache; setup excluded',torch=torch.__version__,onnxruntime=ort.__version__)),flush=True)
-            del fp,q
-    for op in engines.values():op.close()
+    try:
+        with torch.inference_mode(),tempfile.TemporaryDirectory() as tmp:
+            for length,past,last_only in ((8,0,False),(64,0,False),(64,0,True),(1,8,False)):
+                model=FixedNeoX(m,length,past,last_only).eval()
+                x=prompts[0];ids=x[:,past:past+length].contiguous()
+                c=FixedNeoX(m,8,0)(x[:,:8],empty)[1] if past else empty
+                path=Path(tmp)/'model.onnx';qpath=Path(tmp)/'quant.onnx'
+                torch.onnx.export(model,(ids,c),str(path),input_names=['ids','cache'],output_names=['logits','new_cache'],opset_version=17,dynamo=False,do_constant_folding=True)
+                onnx.checker.check_model(str(path))
+                quantize_dynamic(str(path),str(qpath),per_channel=True,weight_type=QuantType.QInt8,op_types_to_quantize=['MatMul'],extra_options={'MatMulConstBOnly':True})
+                so=ort.SessionOptions();so.intra_op_num_threads=2;so.inter_op_num_threads=1
+                so.add_session_config_entry('session.intra_op.allow_spinning','0');so.add_session_config_entry('session.inter_op.allow_spinning','0')
+                fp=ort.InferenceSession(str(path),sess_options=so,providers=['CPUExecutionProvider']);q=ort.InferenceSession(str(qpath),sess_options=so,providers=['CPUExecutionProvider'])
+                def feed(session):return {j.name:ids.numpy() if j.name=='ids' else c.numpy() for j in session.get_inputs()}
+                def native_prepare(name):
+                    op=engines[name];op.reset()
+                    if past:op.run(x[0,:past].contiguous().numpy(),last_only=True)
+                routes={'torch_explicit':lambda:model(ids,c)[0],'onnx_fp32':lambda:fp.run(None,f0)[0],'onnx_dynamic_int8':lambda:q.run(None,f1)[0]}
+                routes.update({name:(lambda op=op:op.run(ids[0].numpy(),last_only=last_only)) for name,op in engines.items()})
+                stats={k:dict(max_abs=0.,squared=0.,elements=0,correct=0,positions=0,nll_sum=0.,prompt_agreement=[]) for k in routes}
+                times={k:[] for k in routes};reference_nll=0.
+                for x in prompts:
+                    ids=x[:,past:past+length].contiguous()
+                    c=FixedNeoX(m,8,0)(x[:,:8],empty)[1] if past else empty
+                    ref=m(x[:,:past+length],use_cache=False).logits[:,-length:]
+                    target=x[:,past+1:past+length+1]
+                    if last_only:ref=ref[:,-1:];target=target[:,-1:]
+                    z,_=model(ids,c);torch.testing.assert_close(z,ref,atol=.003,rtol=.0003)
+                    f0,f1=feed(fp),feed(q)
+                    def nll(y):return float(F.cross_entropy(y.reshape(-1,y.shape[-1]),target.reshape(-1),reduction='sum'))
+                    reference_nll+=nll(ref)
+                    for k,fn in routes.items():
+                        if k in engines:native_prepare(k)
+                        y=torch.as_tensor(fn()).reshape_as(ref);diff=y-ref
+                        if k=='onnx_fp32':torch.testing.assert_close(y,ref,atol=.004,rtol=.0004)
+                        if not torch.isfinite(y).all():raise RuntimeError('nonfinite baseline')
+                        r=stats[k];correct=int((y.argmax(-1)==ref.argmax(-1)).sum());positions=target.numel()
+                        r['max_abs']=max(r['max_abs'],float(diff.abs().max()));r['squared']+=float(diff.double().square().sum());r['elements']+=diff.numel();r['correct']+=correct;r['positions']+=positions;r['nll_sum']+=nll(y);r['prompt_agreement'].append(correct/positions)
+                        for _ in range(2):
+                            if k in engines:native_prepare(k)
+                            fn()
+                    keys=list(routes)
+                    for j in range(5):
+                        for k in keys[j%len(keys):]+keys[:j%len(keys)]:
+                            if k in engines:native_prepare(k)
+                            t=time.perf_counter_ns();routes[k]();times[k].append(time.perf_counter_ns()-t)
+                errors={k:dict(max_abs=r['max_abs'],mse=r['squared']/r['elements'],top1_agreement=r['correct']/r['positions'],minimum_prompt_agreement=min(r['prompt_agreement']),nll_delta=(r['nll_sum']-reference_nll)/r['positions'],positions=r['positions']) for k,r in stats.items()}
+                med={k:statistics.median(v) for k,v in times.items()}
+                selection=select_competitive(med,errors)
+                print(json.dumps(dict(kind='onnx_native_model',model=src['model'],revision=src['revision'],length=length,past=past,last_only=last_only,threads=2,native_threads=native.threads,median_ns=med,errors=errors,quality_selection=selection,prompt_offsets=offsets,prompt_sha256=prompt_hash,dataset_revision=REV,dataset_sha256=SHA,onnx_bytes=path.stat().st_size,onnx_int8_bytes=qpath.stat().st_size,native_logical_bytes={name:op.weight_bytes for name,op in engines.items()},native_execution_stats={name:op.residual_stats() for name,op in engines.items()},cache_policy='external ONNX dense cache input/new cache output; native persistent own cache; setup excluded',torch=torch.__version__,onnxruntime=ort.__version__)),flush=True)
+                del fp,q
+    finally:
+        for op in engines.values():op.close()
 if __name__=='__main__':main()

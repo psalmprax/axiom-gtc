@@ -450,3 +450,6 @@ Added selected-logit projection with unchanged KV coverage, joint fixture/corpus
 
 ### Latest optimisation batch
 Cached VNNI correction, vectorized BLAS tile unpack, global convolution discovery and bounded NTT kernel cache/one-prime execution, dense-first factor admission with all-block experiment, and independent integer dot domain proof are implemented. Prior 70M quality policy passes measured corpus gate and has higher fixture agreement than ONNX INT8 but remains slower; do not promote new routes before benchmark admission. Latest CI and experiments remain required. Full compiled-runtime proof, broader structures, full-model training and hardware-specific results remain open.
+
+### Corrective continuation after 4794b07
+Validated previous exact-head PR/push 32/32. All fixed-rank pretrained initialization experiments rejected by quality gate. Added activation-RMS weighted storage-aware rank ladder, native FP32 fallback tiles and head-parallel prefill, global Kronecker discovery, conditional native FP32 reduction envelopes and actual dot oracle, held-out quality-constrained ONNX comparison with matched last-logit prefill. Current head validation and measured performance/training acceptance remain open. No unrestricted universal structure search, complete compiled transformer proof, full-model training or hardware measurement claimed.
