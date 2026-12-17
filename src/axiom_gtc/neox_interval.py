@@ -1,6 +1,6 @@
 """Bounded exact-real GPT-NeoX interval oracle, independent of native code.
 
-Only rotary dimension 2 (unit frequency), fixed short sequence, tiny frozen
+Even rotary dimensions 2..8, fixed short sequence, tiny frozen
 FP32 model. Recorded-output bounds do not prove compiler or future runs.
 """
 from fractions import Fraction as F
@@ -8,23 +8,47 @@ from math import factorial
 from functools import lru_cache
 from .interval_transformer import Interval,outward,isum,gelu,softmax,layernorm
 
-@lru_cache(maxsize=4)
-def unit_rope(t):
-    if type(t) is not int or not 0<=t<=3:raise ValueError('rotary position domain')
-    x=F(t);n=24
+def _trig_at(x):
+    n=24
     c=sum(((-1)**k*x**(2*k)/factorial(2*k) for k in range(n+1)),F(0))
     s=sum(((-1)**k*x**(2*k+1)/factorial(2*k+1) for k in range(n+1)),F(0))
     # Taylor remainder: derivatives of sin/cos are bounded by one.
     rc=x**(2*n+2)/factorial(2*n+2);rs=x**(2*n+3)/factorial(2*n+3)
-    return outward(c-rc,c+rc),outward(s-rs,s+rs)
+    return c,rc,s,rs
+
+@lru_cache(maxsize=128)
+def rotary_frequency(theta,rot,j):
+    """Enclose theta^(-2*j/rot) by exact rational power comparisons."""
+    if type(theta) is not F or not 1<=theta<=10**8 or type(rot) is not int or rot not in (2,4,6,8) or type(j) is not int or not 0<=j<rot//2:raise ValueError('rotary frequency domain')
+    if not j:return Interval.point(1)
+    # Grid bisection: y^rot * theta^(2*j) <= 1 iff y <= target.
+    grid=1<<64;lo,hi=0,grid;power=theta**(2*j)
+    while hi-lo>1:
+        m=(lo+hi)//2
+        if F(m,grid)**rot*power<=1:lo=m
+        else:hi=m
+    return Interval(F(lo,grid),F(hi,grid))
+
+@lru_cache(maxsize=512)
+def rotary_interval(t,theta,rot,j):
+    if type(t) is not int or not 0<=t<=3:raise ValueError('rotary position domain')
+    freq=rotary_frequency(theta,rot,j)
+    l,u=t*freq.lo,t*freq.hi;mid=(l+u)/2;radius=(u-l)/2
+    c,rc,s,rs=_trig_at(mid)
+    # Both functions are 1-Lipschitz. Add the argument enclosure
+    # to the exact Taylor remainder, not a floating-point estimate.
+    return outward(c-rc-radius,c+rc+radius),outward(s-rs-radius,s+rs+radius)
+
+def unit_rope(t):return rotary_interval(t,F(1),2,0)
 
 def certify_neox_sequence(model,ids):
     import torch
     from transformers import GPTNeoXForCausalLM
     if type(model) is not GPTNeoXForCausalLM or model.training or any(p.requires_grad or p.dtype!=torch.float32 or p.device.type!='cpu' or not torch.isfinite(p).all().item() for p in model.parameters()):raise ValueError('frozen CPU FP32 NeoX')
     c=model.config;d=c.hidden_size;h=c.num_attention_heads;vocab=c.vocab_size
-    if not 4<=d<=8 or not 1<=h<=d or d%h or int(d//h*c.rotary_pct)!=2 or c.hidden_act!='gelu' or getattr(c,'rope_scaling',None) is not None or not 1<=c.num_hidden_layers<=2 or not d<=c.intermediate_size<=16 or not 2<=vocab<=32 or type(ids) is not tuple or not 1<=len(ids)<=min(4,c.max_position_embeddings) or any(type(i) is not int or not 0<=i<vocab for i in ids):raise ValueError('bounded NeoX domain')
-    hd=d//h;scale=Interval.point(1)/Interval.point(hd).sqrt()
+    if not 4<=d<=8 or not 1<=h<=d or d%h or int(d//h*c.rotary_pct) not in (2,4,6,8) or c.hidden_act!='gelu' or getattr(c,'rope_scaling',None) is not None or not 1<=c.num_hidden_layers<=2 or not d<=c.intermediate_size<=16 or not 2<=vocab<=32 or type(ids) is not tuple or not 1<=len(ids)<=min(4,c.max_position_embeddings) or any(type(i) is not int or not 0<=i<vocab for i in ids):raise ValueError('bounded NeoX domain')
+    hd=d//h;rot=int(hd*c.rotary_pct);theta=F(float(c.rotary_emb_base));scale=Interval.point(1)/Interval.point(hd).sqrt()
+    if rot>hd or not 1<=theta<=10**8:raise ValueError('rotary configuration')
     def rational(t):return tuple(F(float(z)) for z in t.detach().tolist())
     def vec(t):return tuple(Interval.point(z) for z in rational(t))
     def linear(rows,mod):
@@ -38,8 +62,11 @@ def certify_neox_sequence(model,ids):
         return tuple(layernorm(x,g,b,eps) for x in rows)
     def plus(x,y):return tuple(tuple(a+b for a,b in zip(p,q)) for p,q in zip(x,y))
     def rope(x,t):
-        a,b=unit_rope(t)
-        return (x[0]*a-x[1]*b,x[1]*a+x[0]*b)+x[2:]
+        left=[];right=[];half=rot//2
+        for j in range(half):
+            a,b=rotary_interval(t,theta,rot,j)
+            left.append(x[j]*a-x[j+half]*b);right.append(x[j+half]*a+x[j]*b)
+        return tuple(left+right)+x[rot:]
     x=tuple(vec(model.gpt_neox.embed_in.weight[i]) for i in ids)
     for block in model.gpt_neox.layers:
         qkv=linear(norm(x,block.input_layernorm),block.attention.query_key_value)
@@ -68,4 +95,4 @@ def certify_neox_sequence(model,ids):
 def check_neox_output(model,ids,output,*,budget=F(1,10000)):
     from .native_receipt import check_output
     intervals=certify_neox_sequence(model,ids)
-    return dict(**check_output(intervals,output,budget),scope='observed bounded NeoX output versus exact-real rational interval, rotary dimension 2 only')
+    return dict(**check_output(intervals,output,budget),scope='observed bounded NeoX output versus exact-real rational interval, rotary dimensions 2..8')

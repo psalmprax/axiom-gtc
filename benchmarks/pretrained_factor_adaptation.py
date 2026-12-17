@@ -78,19 +78,19 @@ def main():
     rms=[(s/c).sqrt().float() for s,c in zip(stats,counts)]
     first=[o for _,_,_,o in targets];initial=[];init_start=time.perf_counter_ns()
     for j,(_,_,_,o) in enumerate(targets):
-        ranks=candidate_ranks(o.in_features,o.out_features);admitted=False
+        ranks=candidate_ranks(o.in_features,o.out_features);best_rank=min(o.in_features,o.out_features)+1
         for method in ('activation_rms','covariance','unweighted') if grams[j] is not None else ('activation_rms','sampled_covariance','unweighted'):
             basis=covariance_basis(o.weight.detach(),grams[j]/counts[j]) if method=='covariance' else sampled_covariance_basis(o.weight.detach(),torch.cat(samples[j])) if method=='sampled_covariance' else factor_basis(o.weight.detach(),rms[j] if method=='activation_rms' else None)
-            for k in ranks:
+            for k in sorted(ranks):
+                if k>=best_rank:continue
                 z=factor_from_basis(o,k,basis);trial=first.copy();trial[j]=z;install(trial)
                 vals=[score('validation',r) for r in ev.split(16)]
                 delta=[v['nll']-b['nll'] for v,b in zip(vals,dense_val)]
                 ok=max(delta)<=.02
                 initial.append(dict(projection=targets[j][0],rank=k,method=method,dense_validation_delta=delta,admitted=ok,weight_fraction=k*(o.in_features+o.out_features)/o.weight.numel()))
-                if ok:first=trial;admitted=True;break
-                # Smaller ranks are not assumed impossible, but search is bounded.
+                if ok:first=trial;best_rank=k;break
             install(first)
-            if admitted:break
+            if ranks and best_rank==min(ranks):break
         del basis
     init_ns=time.perf_counter_ns()-init_start
     active=tuple(j for j,z in enumerate(first) if isinstance(z,LowRankLinear))

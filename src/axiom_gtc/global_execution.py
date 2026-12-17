@@ -8,7 +8,9 @@ class DenseRoute:
     weight:np.ndarray
     @property
     def bytes(self):return self.weight.nbytes
-    def apply(self,x):return x.astype(np.int64)@self.weight.astype(np.int64).T
+    def apply(self,x):
+        if type(x) is not np.ndarray or x.dtype!=np.int16 or x.ndim!=2 or x.shape[1]!=self.weight.shape[1] or not 1<=len(x)<=256:raise ValueError('dense route input')
+        return x.astype(np.int64)@self.weight.astype(np.int64).T
 @dataclass(frozen=True)
 class GlobalSelection:
     name:str
@@ -26,7 +28,9 @@ def select_global(w,calibration,holdout,*,max_bytes=None,rounds=3,include_tiles=
     if not _domain(w) or type(rounds) is not int or not 2<=rounds<=9 or type(include_tiles) is not bool:raise ValueError('selection domain')
     for x in (calibration,holdout):
         if type(x) is not np.ndarray or x.dtype!=np.int16 or x.ndim!=2 or x.shape[1]!=w.shape[1] or not 1<=len(x)<=32:raise ValueError('selection sample')
-    if np.array_equal(calibration,holdout):raise ValueError('independent holdout required')
+    # Distinct array objects alone are insufficient; reject overlapping
+    # activation rows, including reordered/subset duplicates.
+    if set(row.tobytes() for row in calibration)&set(row.tobytes() for row in holdout):raise ValueError('independent holdout rows required')
     if max_bytes is None:max_bytes=w.nbytes
     if type(max_bytes) is not int or max_bytes<1:raise ValueError('storage cap')
     dense=DenseRoute(_immutable(w))

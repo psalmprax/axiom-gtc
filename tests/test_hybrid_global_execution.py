@@ -10,4 +10,6 @@ class GlobalExecutionTests(unittest.TestCase):
         np.testing.assert_array_equal(p.apply(b),b.astype(np.int64)@w.astype(np.int64).T)
         self.assertGreater(p.holdout_ns,0)
         with self.assertRaises(ValueError):select_global(w,a,a)
+        with self.assertRaises(ValueError):select_global(w,a,a[::-1].copy())
+        with self.assertRaises(ValueError):select_global(w,a,b[:1]*0+a[:1])
         with self.assertRaises(ValueError):select_global(w,a,b,max_bytes=1)

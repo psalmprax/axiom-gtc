@@ -15,6 +15,21 @@ class RotaryIntervalTests(unittest.TestCase):
             self.assertLessEqual(abs(float(s.lo)-math.sin(t)),1e-15)
             self.assertLess(c.hi-c.lo,F(1,2**60))
         with self.assertRaises(ValueError):unit_rope(4)
+    def test_fractional_rotary_frequencies(self):
+        from axiom_gtc.neox_interval import rotary_frequency,rotary_interval
+        import math
+        theta=F(10000)
+        for rot in (2,4,6,8):
+            for j in range(rot//2):
+                f=rotary_frequency(theta,rot,j)
+                self.assertLessEqual(f.lo**rot*theta**(2*j),1)
+                self.assertGreaterEqual(f.hi**rot*theta**(2*j),1)
+                for pos in range(4):
+                    c,s=rotary_interval(pos,theta,rot,j)
+                    ref=pos*10000**(-2*j/rot)
+                    self.assertLess(abs(float(c.lo)-math.cos(ref)),1e-14)
+                    self.assertLess(abs(float(s.lo)-math.sin(ref)),1e-14)
+                    self.assertLess(c.hi-c.lo,F(1,2**60))
 @unittest.skipIf(torch is None or not os.environ.get('GTC_NATIVE_LIBRARY'),'native transformers required')
 class NeoXIntervalTests(unittest.TestCase):
     def test_recorded_native_output(self):
@@ -31,3 +46,15 @@ class NeoXIntervalTests(unittest.TestCase):
             self.assertTrue(r['admitted']);self.assertLess(r['error_upper_bound'],F(1,10000))
             y[0,0]+=1
             self.assertFalse(check_neox_output(m,ids,y)['admitted'])
+
+    def test_multifrequency_native_cached_output(self):
+        from axiom_gtc.neox_interval import check_neox_output
+        from axiom_gtc.native_neox import NativeNeoX
+        torch.manual_seed(7)
+        for rotary in (.5,1.):
+            c=GPTNeoXConfig(vocab_size=16,hidden_size=8,num_hidden_layers=1,num_attention_heads=1,intermediate_size=16,max_position_embeddings=8,rotary_pct=rotary,hidden_act='gelu')
+            m=GPTNeoXForCausalLM(c).eval().requires_grad_(False);ids=(1,3,7,9)
+            op=NativeNeoX(m,os.environ['GTC_NATIVE_LIBRARY'],capacity=8,bits=32)
+            try:y=np.concatenate([op.run(np.array([k],np.int64)) for k in ids])
+            finally:op.close()
+            self.assertTrue(check_neox_output(m,ids,y)['admitted'])
