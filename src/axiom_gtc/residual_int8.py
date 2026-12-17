@@ -41,7 +41,7 @@ class ResidualInt8:
         self.fallback=PackedPrefill(plan,library,workspace=workspace)
         self._l1=0.
         for bits,ids,v,s in plan.parts:
-            if bits==32:continue
+            if bits in (16,32):continue
             q=_signed_rows(bits,v,plan.n)
             l1=q.to(torch.int16).abs().sum(1).double()*s.double()
             self._l1=max(self._l1,float(l1.max()))
@@ -64,6 +64,10 @@ class ResidualInt8:
         try:
             for bits,ids,v,s in p.parts:
                 if bits==32:y[:,ids]=x@v.T;continue
+                if bits==16:
+                    for i in range(0,len(ids),max(1,524288//p.n)):
+                        j=min(len(ids),i+max(1,524288//p.n));y[:,ids[i:j]]=x@(v[i:j].float()*s[i:j,None]).T
+                    continue
                 if self.backend=='torch':
                     w=_signed_rows(bits,v,p.n)
                     a,b=torch._int_mm(q,w.T.contiguous()).float().chunk(2,dim=0)

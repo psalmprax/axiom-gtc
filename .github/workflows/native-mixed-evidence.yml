@@ -27,6 +27,10 @@ jobs:
             revision: a39f36b100fe8a5377810d56c3f4789b9c53ac42
             cap: 1000000000
             label: pythia-70m-quality
+          - model: EleutherAI/pythia-70m
+            revision: a39f36b100fe8a5377810d56c3f4789b9c53ac42
+            cap: 1000000000
+            label: pythia-70m-int16
           - model: EleutherAI/pythia-2.8b
             revision: 2a259cdd96a4beb1cdf467512e3904197345f6a9
             cap: 3000000000
@@ -66,6 +70,7 @@ jobs:
           policy=()
           if [[ "$LABEL" = pythia-28b-quality || "$LABEL" = pythia-70m-quality ]]; then policy=(--vocab-bits 16 --body-atol .02 --body-rtol .02); fi
           if [ "$LABEL" = pythia-28b-vocab16 ]; then policy=(--vocab-bits 16); fi
+          if [ "$LABEL" = pythia-70m-int16 ]; then policy=(--vocab-bits 16 --body-precision int16 --body-atol .002 --body-rtol .002); fi
           # A rejected precision policy is evidence; unrelated errors still fail.
           if ! python benchmarks/billion_sharded.py --model-id "$MODEL_ID" --revision "$MODEL_REVISION" --parameter-cap "$PARAMETER_CAP" --joint-vocab "${policy[@]}" --arm prepare --path build/native-model --library build/native/libaxiom_gtc_native.so 2>&1 | tee build/native-mixed-results/prepare.jsonl; then
             if [[ "$LABEL" = pythia-28b-quality || "$LABEL" = pythia-28b-vocab16 ]] && grep -Eq '^ValueError: (bundle payload budget|remaining state budget)$' build/native-mixed-results/prepare.jsonl; then
@@ -83,7 +88,7 @@ jobs:
           python benchmarks/native_mixed_bundle.py --path build/native-model --library build/native/libaxiom_gtc_native.so --rounds 2 --residual-atol .02 --blas-prefill | tee build/native-mixed-results/native-blas.jsonl
           python benchmarks/compare_model_receipts.py --path build/native-model --receipts build/native-mixed-results | tee build/native-mixed-results/pareto.jsonl
           tokens=2048
-          if [[ "$LABEL" = pythia-70m || "$LABEL" = pythia-70m-quality ]]; then
+          if [[ "$LABEL" = pythia-70m || "$LABEL" = pythia-70m-quality || "$LABEL" = pythia-70m-int16 ]]; then
             tokens=4096
             if [ "$FULL_SMALL_CORPUS" = true ]; then tokens=0; fi
           fi
@@ -92,7 +97,7 @@ jobs:
           done
           python benchmarks/compare_native_corpus.py build/native-mixed-results | tee build/native-mixed-results/corpus-comparison.jsonl
           python benchmarks/compare_model_receipts.py --path build/native-model --receipts build/native-mixed-results --require-corpus | tee build/native-mixed-results/joint-admission.jsonl
-          if [[ "$LABEL" = pythia-70m || "$LABEL" = pythia-70m-quality ]]; then
+          if [[ "$LABEL" = pythia-70m || "$LABEL" = pythia-70m-quality || "$LABEL" = pythia-70m-int16 ]]; then
             python -m pip install onnx==1.19.1 onnxruntime==1.23.2
             python benchmarks/onnx_native_model.py --path build/native-model --library build/native/libaxiom_gtc_native.so | tee build/native-mixed-results/onnx-model.jsonl
           fi

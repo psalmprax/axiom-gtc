@@ -37,11 +37,13 @@ class PackedPrefill:
             scratch=self._workspace.acquire(self.tile_rows,p.n)
             for bits,ids,v,s in p.parts:
                 if bits==32:y[:,ids]=x@v.T;continue
-                if bits not in (4,8):raise ValueError('packed bits')
+                if bits not in (4,8,16):raise ValueError('packed bits')
                 k=len(ids);stride=(p.n+1)//2 if bits==4 else p.n
-                if v.device.type!='cpu' or v.dtype!=(torch.uint8 if bits==4 else torch.int8) or v.shape!=(k,stride) or not v.is_contiguous() or s.device.type!='cpu' or s.dtype!=torch.float32 or s.shape!=(k,) or not s.is_contiguous():raise ValueError('packed storage')
+                if v.device.type!='cpu' or v.dtype!=(torch.uint8 if bits==4 else torch.int16 if bits==16 else torch.int8) or v.shape!=(k,stride) or not v.is_contiguous() or s.device.type!='cpu' or s.dtype!=torch.float32 or s.shape!=(k,) or not s.is_contiguous():raise ValueError('packed storage')
                 for i in range(0,k,self.tile_rows):
                     j=min(i+self.tile_rows,k);w=v[i:j];sc=s[i:j];z=scratch[:j-i]
-                    if self._fn(w.data_ptr(),sc.data_ptr(),z.data_ptr(),p.n,j-i,w.numel(),sc.numel(),z.numel(),bits):raise ValueError('native unpack rejected')
+                    if bits==16:
+                        z.copy_(w);z.mul_(sc[:,None])
+                    elif self._fn(w.data_ptr(),sc.data_ptr(),z.data_ptr(),p.n,j-i,w.numel(),sc.numel(),z.numel(),bits):raise ValueError('native unpack rejected')
                     y[:,ids[i:j]]=x@z.T
         return y

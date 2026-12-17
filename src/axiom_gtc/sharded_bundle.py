@@ -10,7 +10,7 @@ from .model_bundle import _layer
 
 MAX_SHARDS=4096
 MAX_BYTES=8_000_000_000
-def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03,compress_vocab=False,vocab_bits=8):
+def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03,compress_vocab=False,vocab_bits=8,precision_ladder=(4,8,32)):
     import torch
     from safetensors.torch import save_file
     from .mixed_precision import MixedLinear
@@ -25,7 +25,7 @@ def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03,compress_vocab=Fa
         start=index;payload=0;packed_rows=0
         for w in l.weight.split(chunk):
             if index>=MAX_SHARDS:raise ValueError('shard count')
-            p=MixedLinear(w.detach(),a,b,atol=atol,rtol=rtol)
+            p=MixedLinear(w.detach(),a,b,atol=atol,rtol=rtol,precision_ladder=precision_ladder)
             file=root/f'part-{index}.safetensors';save_plan(p,file)
             payload+=p.storage_bytes;packed_rows+=p.counts.get(4,0)+p.counts.get(8,0);index+=1
         original+=l.weight.numel()*4;stored+=payload
