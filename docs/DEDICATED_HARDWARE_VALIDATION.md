@@ -64,3 +64,5 @@ ensure at most one counter wrap. Child peak RSS includes libraries,
 initialization and all operators in that command. The new public
 pretrained smoke CI is a shared-host functional comparison, not
 dedicated memory or energy evidence.
+
+Retrieved shared-host pretrained CI resource record: [pretrained-resource-ci.jsonl](pretrained-resource-ci.jsonl), 1,242,948 KiB peak child RSS, 9.011885 CPU seconds, energy null. These include startup and model loading; no separate per-backend or dedicated-hardware claims.

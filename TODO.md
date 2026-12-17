@@ -366,3 +366,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Add pinned SmolLM2-135M partial pretrained three-arm smoke harness and isolated child process CPU/RSS/optional domain energy recorder; dedicated CI job. [ ] Review actual checkpoint evidence; full quantization, large models, task holdouts, generation throughput, GPU and dedicated energy remain open.
 
 - [x] Register optional Torch library native attention forward/backward operators with fake shape functions and first-order autograd; eager/fullgraph capture validated on local native and portable CPU builds. Direct-pointer dispatch paired benchmark passed eight cases; broader operator registry, Inductor lowering/fusion and universal speed parity remain open.
+
+- [x] Actual pinned SmolLM2-135M four-projection/32-token CPU smoke retrieved from CI run 50034653343, artifact 17106117353. Identical matched quantized logits, all four routes selected Torch, no extra hybrid weight reduction, 0.31% slower than matched Torch. Quantization quality regressed on the single sequence. Full-model/large-checkpoint/task/generation and dedicated GPU/energy gates remain open.

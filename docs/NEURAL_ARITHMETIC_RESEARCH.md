@@ -488,3 +488,25 @@ Packed 1x64x10 24.687 -> 15.773 us (1.565x); expanded
 medians improved, but still include Python validation and dispatch.
 No universal latency claim. Reproduce with direct_dispatch.py and
 the trusted ab40aaf hybrid_neural.py source.
+
+### Retrieved pretrained checkpoint evidence
+
+All ten CI jobs passed on 95425c2cb8aedb6594ba545ba74fee1f3a24e77f
+(run [50034653343](https://github.com/psalmprax/axiom-gtc/actions/runs/50034653343)).
+The actual [artifact](https://github.com/psalmprax/axiom-gtc/actions/runs/50034653343/artifacts/17106117353)
+was downloaded and both JSONL records inspected. Preserved:
+[model evidence](pretrained-hybrid-ci.jsonl),
+[resource evidence](pretrained-resource-ci.jsonl).
+134515008 parameters, 32 tokens, first-layer Q/K/V/O projections,
+all other layers unchanged. FP32 148.097606 ms, matched quantized
+Torch 145.106919 ms, hybrid 145.556190 ms (0.31% slower).
+All four hybrid choices were Torch, no further runtime weight
+payload compression. Identical quantized logits between routes;
+FP32 NLL 3.00106049, quantized 3.12061357; perplexity 20.10685
+vs 22.66028, top1 agreement 24/31, max logit error 14.22127.
+Total selected-layer calibration 178.114176 ms. This is a genuine
+pretrained partial-projection smoke, a negative latency/compression
+control, not a held-out corpus or full-model quantization benchmark.
+Do not conflate weight payload with total memory. Peak child RSS
+1242948 KiB includes checkpoint load and all three arms; CPU
+9.011885 s, wall 11.352352342 s. Energy null, shared Azure runner.
