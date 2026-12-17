@@ -1,7 +1,7 @@
 """Adapt a real pretrained Pythia MLP projection under held-out corpus gates.
 
-Frozen pretrained backbone; only factors of the last MLP input projection
-are trainable. This is partial parameter-efficient adaptation, not full
+Frozen pretrained backbone; train factors of selected MLP projections
+across a bounded suffix of transformer blocks. This is partial parameter-efficient adaptation, not full
 pretrained training. All candidate selection uses validation, never test.
 """
 import argparse,copy,hashlib,json,math,statistics,time
@@ -15,8 +15,8 @@ def main():
     from huggingface_hub import snapshot_download,hf_hub_download
     from pathlib import Path
     import pyarrow.parquet as pq
-    p=argparse.ArgumentParser();p.add_argument('--steps',type=int,default=64);p.add_argument('--threads',type=int,default=2);a=p.parse_args()
-    if not 32<=a.steps<=256 or not 1<=a.threads<=8:raise ValueError('training budget')
+    p=argparse.ArgumentParser();p.add_argument('--steps',type=int,default=64);p.add_argument('--threads',type=int,default=2);p.add_argument('--layers',type=int,default=1);p.add_argument('--projections',choices=('input','both'),default='input');a=p.parse_args()
+    if not 32<=a.steps<=256 or not 1<=a.threads<=8 or not 1<=a.layers<=6 or a.layers*(2 if a.projections=='both' else 1)>6:raise ValueError('training budget')
     torch.set_num_threads(a.threads);torch.set_float32_matmul_precision('highest');torch.manual_seed(2026)
     name,revision=MODELS['pythia'];root=snapshot_download(name,revision=revision,allow_patterns=['*.json','*.safetensors','*.txt'])
     tok=AutoTokenizer.from_pretrained(root,local_files_only=True,trust_remote_code=False)
@@ -40,9 +40,18 @@ def main():
                 loss+=float(torch.nn.functional.cross_entropy(z.reshape(-1,z.shape[-1]),y.reshape(-1),reduction='sum'))
                 correct+=int((z.argmax(-1)==y).sum())
         return dict(nll=loss/total,accuracy=correct/total,targets=total)
-    layer=m.gpt_neox.layers[-1].mlp;orig=layer.dense_h_to_4h
-    dense=score('test',tv);original_bytes=orig.weight.numel()*4
-    def factorize(rank):
+    if a.layers>len(m.gpt_neox.layers):raise ValueError('layer budget')
+    targets=[]
+    for i in range(len(m.gpt_neox.layers)-a.layers,len(m.gpt_neox.layers)):
+        parent=m.gpt_neox.layers[i].mlp
+        for key in ('dense_h_to_4h','dense_4h_to_h') if a.projections=='both' else ('dense_h_to_4h',):
+            targets.append((f'{i}.{key}',parent,key,getattr(parent,key)))
+    dense=score('test',tv);dense_val=[score('validation',r) for r in ev.split(16)]
+    original_bytes=sum(o.weight.numel()*4 for _,_,_,o in targets)
+    def install(modules):
+        if len(modules)!=len(targets):raise ValueError('projection count')
+        for z,(_,parent,key,_) in zip(modules,targets):setattr(parent,key,z)
+    def factorize(orig,rank):
         u,s,v=torch.linalg.svd(orig.weight.detach(),full_matrices=False)
         z=LowRankLinear(orig.in_features,orig.out_features,rank,bias=orig.bias is not None)
         with torch.no_grad():
@@ -50,12 +59,10 @@ def main():
             if orig.bias is not None:z.up.bias.copy_(orig.bias)
         if z.up.bias is not None:z.up.bias.requires_grad_(False)
         return z
-    # Start with a relatively conservative rank; evaluate smaller ranks after
-    # identical first-half factor adaptation.
-    rank=min(128,orig.in_features,orig.out_features);layer.dense_h_to_4h=factorize(rank)
-    def train(module,rows):
-        layer.dense_h_to_4h=module
-        params=[p for p in module.parameters() if p.requires_grad]
+    ranks=tuple(min(128,o.in_features,o.out_features) for _,_,_,o in targets)
+    first=tuple(factorize(o,k) for k,(_,_,_,o) in zip(ranks,targets))
+    def train(modules,rows):
+        install(modules);params=[p for z in modules for p in z.parameters() if p.requires_grad]
         opt=torch.optim.AdamW(params,lr=2e-4);lat=[]
         for ids in rows:
             x=batch('train',ids);t=time.perf_counter_ns()
@@ -64,19 +71,29 @@ def main():
             opt.zero_grad(set_to_none=True);loss.backward();torch.nn.utils.clip_grad_norm_(params,1.);opt.step()
             lat.append(time.perf_counter_ns()-t)
         return sum(lat),statistics.median(lat[2:])
-    cut=a.steps//2;first=layer.dense_h_to_4h;t0,med0=train(first,starts[:cut])
+    cut=a.steps//2;t0,med0=train(first,starts[:cut])
     reference=[score('validation',r) for r in ev.split(16)]
-    chosen=None;candidates=[];t=time.perf_counter_ns()
-    for k in (rank//4,rank//2,3*rank//4):
-        z=compress_factor(first,k)
-        if z.up.bias is not None:z.up.bias.requires_grad_(False)
-        layer.dense_h_to_4h=z
-        delta=[score('validation',r)['nll']-b['nll'] for r,b in zip(ev.split(16),reference)]
-        ok=max(delta)<=.02;candidates.append(dict(rank=k,validation_delta=delta,admitted=ok))
-        if ok:chosen=z;break
+    # Greedy coordinate search. The gate is relative to the common fixed
+    # reference AND original dense backbone, never a drifting local baseline.
+    selected=list(copy.deepcopy(first));candidates=[];t=time.perf_counter_ns()
+    for j,k0 in enumerate(ranks):
+        for k in sorted(set(max(1,k0*i//4) for i in (1,2,3))):
+            if k>=k0:continue
+            z=compress_factor(first[j],k)
+            if z.up.bias is not None:z.up.bias.requires_grad_(False)
+            trial=selected.copy();trial[j]=z;install(trial)
+            values=[score('validation',r) for r in ev.split(16)]
+            delta=[r['nll']-b['nll'] for r,b in zip(values,reference)]
+            dense_delta=[r['nll']-b['nll'] for r,b in zip(values,dense_val)]
+            ok=max(delta)<=.02 and max(dense_delta)<=.02
+            candidates.append(dict(projection=targets[j][0],rank=k,validation_delta=delta,dense_validation_delta=dense_delta,admitted=ok))
+            if ok:selected=trial;break
+        install(selected)
     search=time.perf_counter_ns()-t
-    fixed=copy.deepcopy(first);adaptive=copy.deepcopy(first) if chosen is None else chosen
-    for route,z in (('fixed',fixed),('adaptive',adaptive)):
-        total,med=train(z,starts[cut:]);result=score('test',tv)
-        print(json.dumps(dict(kind='pretrained_factor_adaptation',model=name,revision=revision,dataset=DATASET,dataset_revision=REV,digests=digests,route=route,layer='last MLP input projection',rank=z.down.out_features,trainable_parameters=sum(p.numel() for p in m.parameters() if p.requires_grad),projection_weight_bytes=(z.down.weight.numel()+z.up.weight.numel())*4,dense_projection_weight_bytes=original_bytes,training_tokens=a.steps*2*seq,median_first_step_ns=med0,median_second_step_ns=med,training_ns=t0+total,search_ns=search if route=='adaptive' else 0,dense_test=dense,test=result,rank_candidates=candidates,optimizer_reset_both_arms=True)),flush=True)
+    fixed=copy.deepcopy(first)
+    for route,z in (('fixed',fixed),('adaptive',tuple(selected))):
+        total,med=train(z,starts[cut:])
+        valid=[score('validation',r) for r in ev.split(16)];dense_delta=[r['nll']-b['nll'] for r,b in zip(valid,dense_val)]
+        result=score('test',tv)
+        print(json.dumps(dict(kind='pretrained_factor_adaptation',model=name,revision=revision,dataset=DATASET,dataset_revision=REV,digests=digests,route=route,projections=[q[0] for q in targets],ranks=[q.down.out_features for q in z],trainable_parameters=sum(p.numel() for p in m.parameters() if p.requires_grad),projection_weight_bytes=sum((q.down.weight.numel()+q.up.weight.numel())*4 for q in z),dense_projection_weight_bytes=original_bytes,training_tokens=a.steps*2*seq,median_first_step_ns=med0,median_second_step_ns=med,training_ns=t0+total,search_ns=search if route=='adaptive' else 0,dense_test=dense,test=result,rank_candidates=candidates,dense_validation_delta=dense_delta,validation_admitted=max(dense_delta)<=.02,optimizer_reset_both_arms=True)),flush=True)
 if __name__=='__main__':main()

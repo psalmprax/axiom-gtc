@@ -9,7 +9,7 @@ permissions:
 jobs:
   distillation:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -26,6 +26,7 @@ jobs:
           PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/real_corpus_distillation.py | tee build/distillation/metrics.jsonl
           PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/adaptive_real_training.py | tee build/distillation/adaptive.jsonl
           PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/pretrained_factor_adaptation.py | tee build/distillation/pretrained-adaptive.jsonl
+          PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/pretrained_factor_adaptation.py --layers 3 --projections both | tee build/distillation/pretrained-multilayer.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
