@@ -220,6 +220,12 @@ class SparseArithmeticWorkspace:
             if len(raw)%12:raise RuntimeError('invalid polynomial output')
             return tuple(struct.iter_unpack('<Iq',raw))
 
+    def multiply_polynomial_calibrated(self,a,b,profile):
+        """Use an explicitly calibrated local worker profile; no online timing."""
+        from .worker_calibration import SparseWorkerProfile
+        if type(profile) is not SparseWorkerProfile:raise TypeError('require SparseWorkerProfile')
+        return self.multiply_polynomial(a,b,workers=profile.choose(a,b))
+
     def prepare_hybrid_signed(self,terms,*,negative=False):
         """Prepare up to 4096 nonadjacent signed terms with a format tag."""
         raw=b'\0'+self._prepare_signed(terms,negative,HYBRID_TERM_CAP)

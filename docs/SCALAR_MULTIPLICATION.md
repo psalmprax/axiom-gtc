@@ -1092,3 +1092,32 @@ owned success and null-on-rejection, zero, dense/sparse outputs, exact
 limits, 1..16-variable polynomials and 8..4096-bit coefficients,
 input/output, term and pair limits, malformed framing. Full public
 wrapper CI separate. Dedicated-hardware resource measurements remain open.
+
+### Output allocation and native polynomial pilot
+
+[12 paired local cases](owned-native-polynomial-isolated.csv), seven
+randomized arm-order rounds. Hybrid compares fresh caller buffer per call
+against exact native allocation (both copy returned bytes, prepacked
+inputs). Four-million-bit power-of-two product: 71.669 vs 60.723 us
+(1.18x), requested output storage 1000002 vs 7 bytes. A warmed reused
+caller buffer can avoid the allocation cost; this is not that comparison
+or a peak RSS claim. Random million-bit case 0.956x. The native sparse
+polynomial arm includes framing and Python decode, compared to direct
+Python dictionary convolution on preconstructed dicts. Four-variable
+128-term 4096-bit coefficient case 199165.560 vs 93276.021 us (2.135x);
+small coefficient cases 0.513--0.943x. No forced native default.
+
+### Optional host-specific scheduling calibration
+
+`calibrate_sparse_workers(ws,rounds=7)` returns a validated immutable
+profile and raw median evidence. `ws.multiply_polynomial_calibrated(a,b,profile)`
+selects a lane count without online timing. Six synthetic classes,
+equal-size 128/192/256-term int16 polynomials, clustered/spread supports;
+separate seeded training and holdout inputs. Accept training winner
+only if both medians improve on one lane by >=10%; unknown classes use
+one. [Local isolated ABI pilot](sparse-worker-calibration-isolated.csv)
+includes decode, seven randomized rounds and cross-worker equality,
+not full public policy wrapper. Clustered held-out gains 1.486, 2.167,
+2.215x; spread retained one lane. Not universal or independent host
+calibration, no new default worker policy. Wide GMP calibration remains
+open. Do not reuse profiles across different host conditions blindly.

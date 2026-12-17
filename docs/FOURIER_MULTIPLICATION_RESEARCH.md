@@ -177,3 +177,28 @@ Despite improvement, the geometric route still loses to the stronger
 direct baseline. Retain all three routes as research comparators.
 No general recursive Fourier, tape complexity or sub-n-log-n
 multiplication completion claim.
+
+## Generalized finite count predictor and matrix-root pencil
+
+Source pinned repair.tex (d8a83e9, blob 36bee65f). The new
+fourier_general.py evaluates the finite binary count predictor using
+the truncated Newton/binomial expansion on an ordinary-coordinate
+XOR query pencil. It generalizes Vandermonde check recovery, Hermite
+lift and g(P)X-PZ+FZ to m=2..7 with at most 16 exceptional rows per
+frequency. Tested windows m=3 [1,2], m=5 [1,4], m=7 [2,5],
+m=3 [0,3]. Respective check counts 2,2,16,0; conversion counts
+8,8,64,0. Small windows do NOT satisfy the theorem's asymptotic
+exception fraction; the finite-field Newton divisions do not implement
+the integral ring generalization.
+
+The separate matrix-root module constructs the paper's twisted shifts
+S_i, Z on b**h independent rows and applies L=sum Z-prefix times S_i
+exactly b times. b=2,4, h<=3, binary XOR query forms with arbitrary
+field coefficients, m<=5. Independent spectral reference computes
+sum of products of affine eigenvalues rowwise. 304 total exact local
+comparisons (128 repair basis +12 repair random, 144 matrix basis
++20 matrix random). This verifies finite source lemmas, not the general
+matrix-root expansion or recursive geometric scheduling. The predictor,
+matrix-root and shared-pencil modules have not yet been composed into
+the complete recursive Fourier algorithm; fixed-tape bit-cost proof
+and general sub-n-log-n multiplication remain open.

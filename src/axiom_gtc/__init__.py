@@ -98,3 +98,6 @@ __all__ += ['SparseArithmeticWorkspace','signed_to_int','hybrid_to_int']
 
 from .polynomial import SparsePolynomial
 __all__ += ['SparsePolynomial']
+
+from .worker_calibration import SparseWorkerProfile, calibrate_sparse_workers
+__all__ += ['SparseWorkerProfile','calibrate_sparse_workers']

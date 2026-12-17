@@ -316,3 +316,6 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [ ] Discover exact weight structure in real trained models, with lossless compression, representation cost and preprocessing included. Evaluate approximate alternatives separately with accuracy tolerances.
 - [ ] Measure inference latency/throughput, model bytes, peak memory, energy, accuracy and training/backpropagation separately; independent held-out workloads and device-specific baselines. No neural-network superiority claim before matched evidence.
 - [x] Exact-size native-owned hybrid output and arbitrary-precision native multivariate sparse convolution, existing packed route retained. 2698 local native/portable checks. Public wrapper CI and matched performance evidence separate.
+
+- [x] Optional host-calibrated sparse worker profiles for 128/192/256 equal term counts; synthetic training and independent holdout medians, fallback one worker. Wide GMP and other workload calibration remain open.
+- [x] Generalized finite binary count-prediction/Hermite repair for up to seven queries and bounded matrix-root pencil L^b=pI, 304 exact comparisons. General shared-query recursion and tape proof remain open.
