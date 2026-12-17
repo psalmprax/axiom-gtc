@@ -41,3 +41,11 @@ class NeuralParityTests(unittest.TestCase):
             for x,y in zip(a.backward(q,k,v,dy,causal=causal),(ds@k,ds.swapaxes(-1,-2)@q,p.swapaxes(-1,-2)@dy)):np.testing.assert_allclose(x,y,rtol=1e-11,atol=1e-11)
         q[0,0,0,0]=np.inf
         with self.assertRaises(ValueError):a.forward(q,k,v)
+
+    def test_packed_batch_tile_boundaries(self):
+        r=np.random.default_rng(7631);lib=os.environ['GTC_NATIVE_LIBRARY']
+        for rows in (1,3,4,7,8,15,16,17,31,32,33,64,127):
+            for n in (1,7,65,257):
+                x=r.integers(-128,128,(rows,n),dtype=np.int8);w=r.integers(-8,8,(33,n),dtype=np.int8)
+                with Packed4(lib,pack_int4(w),n) as p:
+                    np.testing.assert_array_equal(p.apply(x,zero_point=127),(x.astype(np.int64)-127)@w.astype(np.int64).T)

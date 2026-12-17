@@ -318,3 +318,24 @@ experimental partial-model inference path, not a fully quantized
 Transformer backend, generation/serving benchmark or task evaluation.
 Dedicated host and energy gate remains open; use existing dedicated
 validation protocol, never infer energy from latency.
+
+### Narrower dense batch refinement and MPI evidence
+
+[Matched batch timings](neural-dense-batch-pilot.jsonl): 13 randomized
+rounds, five arms, same prepared operands and exact output. Extend
+packed VNNI to 8/16 input rows per weight tile when n<=1024.
+64x1024x1024: packed 916.794 to 647.606 us (1.416x), Torch
+529.021 us. 64x256x512: 126.837 to 85.907 us (1.476x).
+The unrestricted candidate regressed at n=4096, so larger widths
+retain the four-row tile. Expanded plan changes mixed; not adopted.
+Same-policy differences are noise. Requantization loop now indexes
+bias by output column directly, no runtime modulo. 52 new row-tail
+checks and 554 repeated prior native/portable checks passed.
+General dense performance parity still not established.
+
+Native MPI two-rank build and smoke passed in CI run
+[50026064189](https://github.com/psalmprax/axiom-gtc/actions/runs/50026064189)
+(job 154211477778), including sample-weighted reduction and
+collective shape rejection. This is a local two-process collective
+test, not multi-host distributed training or scaling evidence.
+CUDA compile/device validation remains unavailable.

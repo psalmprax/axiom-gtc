@@ -25,7 +25,7 @@ template<size_t R> __attribute__((target("avx512f,avx512bw,avx512vnni,avx512dq")
  const auto corr=_mm512_mullo_epi32(_mm512_loadu_si512(p.s.data()+b*16),_mm512_set1_epi32(128+zero));const size_t count=std::min(size_t(16),p.o-b*16);
  for(size_t a=0;a<R;++a){auto z=_mm512_sub_epi32(acc[a],corr);auto*dst=y+(r+a)*p.o+b*16;if(count==16){_mm512_storeu_si512(dst,_mm512_maskz_cvtepi32_epi64(255,_mm512_castsi512_si256(z)));_mm512_storeu_si512(dst+8,_mm512_maskz_cvtepi32_epi64(255,_mm512_extracti64x4_epi64(z,1)));}else{alignas(64) int32_t t[16];_mm512_store_si512(t,z);for(size_t j=0;j<count;++j)dst[j]=t[j];}}
 }
-__attribute__((target("avx512f,avx512bw,avx512vnni,avx512dq"))) void packed_vnni(const Packed&p,const int8_t*x,int64_t*y,size_t rows,int zero){for(size_t b=0;b<p.b;++b){size_t r=0;for(;r+4<=rows;r+=4)packed_tile<4>(p,x,y,b,r,zero);for(;r<rows;++r)packed_tile<1>(p,x,y,b,r,zero);}}
+__attribute__((target("avx512f,avx512bw,avx512vnni,avx512dq"))) void packed_vnni(const Packed&p,const int8_t*x,int64_t*y,size_t rows,int zero){for(size_t b=0;b<p.b;++b){size_t r=0;if(p.n<=1024){for(;r+16<=rows;r+=16)packed_tile<16>(p,x,y,b,r,zero);for(;r+8<=rows;r+=8)packed_tile<8>(p,x,y,b,r,zero);}for(;r+4<=rows;r+=4)packed_tile<4>(p,x,y,b,r,zero);for(;r<rows;++r)packed_tile<1>(p,x,y,b,r,zero);}}
 #endif
 bool shape(size_t b,size_t m,size_t n,size_t d,size_t v,bool causal){return b&&m&&n&&d&&v&&b<=10000000/m&&b*m<=10000000/d&&b<=10000000/n&&b*n<=10000000/d&&b*n<=10000000/v&&b*m<=10000000/v&&b*m<=100000000/n&&b*m*n<=100000000/std::max(d,v)&&(!causal||m==n);}
 double dot_scalar(const double*a,const double*b,size_t n){double z=0;for(size_t i=0;i<n;++i)z+=a[i]*b[i];return z;}
@@ -57,5 +57,5 @@ extern "C" int gtc_packed4_requant(const void*h,const int8_t*x,const int32_t*bia
  if(!h||!x||!bias||!y||!rows||zero< -128||zero>127||output_zero< -128||output_zero>127||shift>31||(relu!=0&&relu!=1))return 1;
  const auto&p=*static_cast<const Packed*>(h);if(rows>10000000/p.n||rows>10000000/p.o||rows*p.o>200000000/p.n||xn!=rows*p.n||yn!=rows*p.o||bn!=p.o)return 1;
  try{const size_t tile=std::min({rows,size_t(32),size_t(1000000)/p.o});std::vector<int64_t>t(tile*p.o);const int64_t div=int64_t(1)<<shift;
- for(size_t r=0;r<rows;r+=tile){size_t m=std::min(tile,rows-r);if(gtc_packed4_run(h,x+r*p.n,t.data(),m,m*p.n,m*p.o,zero))return 1;for(size_t i=0;i<m*p.o;++i){int64_t a=t[i]+bias[i%p.o];if(relu&&a<0)a=0;int64_t mag=a<0?-a:a,q=mag>>shift,rem=mag&(div-1);if(2*rem>div||(2*rem==div&&(q&1)))++q;if(a<0)q=-q;y[r*p.o+i]=static_cast<int8_t>(std::clamp(q+output_zero,int64_t(-128),int64_t(127)));}}return 0;}catch(...){return 2;}
+ for(size_t r=0;r<rows;r+=tile){size_t m=std::min(tile,rows-r);if(gtc_packed4_run(h,x+r*p.n,t.data(),m,m*p.n,m*p.o,zero))return 1;for(size_t rr=0;rr<m;++rr)for(size_t j=0;j<p.o;++j){const size_t i=rr*p.o+j;int64_t a=t[i]+bias[j];if(relu&&a<0)a=0;int64_t mag=a<0?-a:a,q=mag>>shift,rem=mag&(div-1);if(2*rem>div||(2*rem==div&&(q&1)))++q;if(a<0)q=-q;y[r*p.o+i]=static_cast<int8_t>(std::clamp(q+output_zero,int64_t(-128),int64_t(127)));}}return 0;}catch(...){return 2;}
 }
