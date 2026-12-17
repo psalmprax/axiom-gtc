@@ -119,3 +119,31 @@ class SparseArithmeticTests(unittest.TestCase):
         with NativeEngine(self.lib,max_output_bytes=1).sparse_arithmetic_workspace() as ws:
             with self.assertRaises(NativeOutputLimit):ws.multiply_hybrid(b'\0\0',b'\0\0')
             with self.assertRaises(NativeOutputLimit):ws.product_hybrid([])
+
+    def test_hybrid_recompression_and_mixed_horner(self):
+        from axiom_gtc import hybrid_to_int
+        r=__import__('random').Random(92187)
+        with self.engine.sparse_arithmetic_workspace() as ws:
+            for width in (64,4096,65536,262144,1048576):
+                a=(1<<width)-1
+                b=(1<<(width-1))|r.getrandbits(width-1)
+                for x,y in ((a,-b),(a,a),(1<<(width-1),1<<(width-1)),
+                            (-(1<<(width-1))-1,-1),(b,b)):
+                    p,q=map(ws.prepare_hybrid_integer,(x,y))
+                    bits=(x*y).bit_length()
+                    result=ws.multiply_hybrid(p,q,max_bits=bits,recompress=True)
+                    self.assertEqual(hybrid_to_int(result),x*y)
+                    self.assertEqual(hybrid_to_int(ws.multiply_hybrid(q,p,max_bits=bits,recompress=True)),x*y)
+                    with self.assertRaises(ValueError):
+                        ws.multiply_hybrid(p,q,max_bits=bits-1,recompress=True)
+                    if width>=64 and x==y==1<<(width-1):self.assertEqual(result[0],0)
+            p=ws.prepare_hybrid_integer((1<<65536)+1)
+            q=ws.prepare_hybrid_signed([(0,-1),(65536,1)])
+            result=ws.product_hybrid([p,q,p,q],recompress=True)
+            self.assertEqual(hybrid_to_int(result),((1<<131072)-1)**2)
+            with self.assertRaises(TypeError):ws.multiply_hybrid(p,q,recompress=1)
+            with self.assertRaises(ValueError):ws.multiply_hybrid(b'\0\0',b'\1\1',recompress=True)
+        with NativeEngine(self.lib,max_output_bytes=7).sparse_arithmetic_workspace() as ws:
+            p=ws.prepare_hybrid_integer(1<<65536)
+            self.assertEqual(len(ws.multiply_hybrid(p,p,recompress=True)),7)
+            with self.assertRaises(NativeOutputLimit):ws.multiply_hybrid(p,p)

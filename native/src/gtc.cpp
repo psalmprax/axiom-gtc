@@ -3516,6 +3516,30 @@ void hybrid_materialize(mpz_class& v,const uint8_t* p,size_t n,const SparseEvent
     for(auto e:terms)mpz_setbit(e.coefficient<0?neg.get_mpz_t():v.get_mpz_t(),e.bit);
     if(neg!=0)mpz_sub(v.get_mpz_t(),v.get_mpz_t(),neg.get_mpz_t());
 }
+// Bounded probe: collect NAF directly from an already imported magnitude.
+// Stop when the candidate cannot beat the dense byte size or 64 terms.
+bool hybrid_probe(const mpz_class& v,size_t width,SparseEvents& terms) {
+    terms.clear();
+    const size_t limit=std::min(size_t(64),(width+7)/40);
+    if(!limit)return false;
+    mp_bitcnt_t bit=mpz_scan1(v.get_mpz_t(),0);
+    while(bit!=std::numeric_limits<mp_bitcnt_t>::max()) {
+        if(terms.size()==limit){terms.clear();return false;}
+        const bool minus=mpz_tstbit(v.get_mpz_t(),bit+1)!=0;
+        terms.push_back({static_cast<uint32_t>(bit),minus?-1:1});
+        bit=minus?mpz_scan0(v.get_mpz_t(),bit+1):mpz_scan1(v.get_mpz_t(),bit+2);
+    }
+    return true;
+}
+void hybrid_horner(mpz_class& z,const mpz_class& v,const SparseEvents& terms) {
+    z=v;
+    for(size_t j=terms.size()-1;j>0;--j) {
+        mpz_mul_2exp(z.get_mpz_t(),z.get_mpz_t(),terms[j].bit-terms[j-1].bit);
+        if(terms[j-1].coefficient<0)mpz_sub(z.get_mpz_t(),z.get_mpz_t(),v.get_mpz_t());
+        else mpz_add(z.get_mpz_t(),z.get_mpz_t(),v.get_mpz_t());
+    }
+    if(terms[0].bit)mpz_mul_2exp(z.get_mpz_t(),z.get_mpz_t(),terms[0].bit);
+}
 void hybrid_publish_dense(mpz_class& z,bool sign,uint8_t* out,size_t cap,size_t* written) {
     const size_t n=2+(z==0?0:(mpz_sizeinbase(z.get_mpz_t(),2)+7)/8);
     check_output(0,n);if(n>cap)throw OutputBudgetExceeded{};
@@ -3523,7 +3547,8 @@ void hybrid_publish_dense(mpz_class& z,bool sign,uint8_t* out,size_t cap,size_t*
     size_t used=0;publish_dot(z,out+1,cap-1,&used);out[0]=1;*written=used+1;
 }
 }
-extern "C" int gtc_sparse_arithmetic_hybrid(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+template<bool Recompress>
+static int sparse_arithmetic_hybrid_impl(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
     size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
     if(!written)return 1;
     *written=0;
@@ -3533,10 +3558,16 @@ extern "C" int gtc_sparse_arithmetic_hybrid(void* handle,const uint8_t* a,size_t
         require(handle&&out&&max_bits&&max_bits<=16777216&&workers&&workers<=4);
         if(an>input_remaining||bn>input_remaining-an)throw InputBudgetExceeded{};
         auto& ws=*static_cast<SparseArithmeticScratch*>(handle);
-        const auto x=hybrid_decode(a,an,max_bits,ws.x),y=hybrid_decode(b,bn,max_bits,ws.y);
+        auto x=hybrid_decode(a,an,max_bits,ws.x),y=hybrid_decode(b,bn,max_bits,ws.y);
         const bool sign=x.negative!=y.negative;
         if(!x.width||!y.width){check_output(0,2);if(cap<2)throw OutputBudgetExceeded{};out[0]=out[1]=0;*written=2;return;}
         require(x.width+y.width-1<=max_bits);
+        mpz_class u,v,z;
+        const bool imported_x=Recompress&&x.dense,imported_y=Recompress&&y.dense;
+        if constexpr(Recompress){
+            if(imported_x){hybrid_materialize(u,a,an,ws.x,x);if(hybrid_probe(u,x.width,ws.x))x.dense=false;}
+            if(imported_y){hybrid_materialize(v,b,bn,ws.y,y);if(hybrid_probe(v,y.width,ws.y))y.dense=false;}
+        }
         if(!x.dense&&!y.dense&&ws.x.size()*ws.y.size()<=hybrid_pairs){
             sparse_convolve(ws,ws.x,ws.y,workers,hybrid_pairs);
             if(sparse_normalize(ws,max_bits,hybrid_terms)){
@@ -3546,8 +3577,39 @@ extern "C" int gtc_sparse_arithmetic_hybrid(void* handle,const uint8_t* a,size_t
         }
         // Only representation/work crossover selects dense; invalid input,
         // bit or transport failures never silently retry.
-        mpz_class u,v,z;hybrid_materialize(u,a,an,ws.x,x);hybrid_materialize(v,b,bn,ws.y,y);
-        mpz_mul(z.get_mpz_t(),u.get_mpz_t(),v.get_mpz_t());require(mpz_sizeinbase(z.get_mpz_t(),2)<=max_bits);
+        if constexpr(Recompress){
+            const bool hx=!x.dense && ws.x.size()<=16 && (ws.x.size()==1 || std::min(x.width,y.width)>=16384);
+            const bool hy=!y.dense && ws.y.size()<=16 && (ws.y.size()==1 || std::min(x.width,y.width)>=16384);
+            if(hx && (!hy || ws.x.size()<=ws.y.size())){
+                if(!imported_y)hybrid_materialize(v,b,bn,ws.y,y);
+                hybrid_horner(z,v,ws.x);
+            }else if(hy){
+                if(!imported_x)hybrid_materialize(u,a,an,ws.x,x);
+                hybrid_horner(z,u,ws.y);
+            }else{
+                if(!imported_x)hybrid_materialize(u,a,an,ws.x,x);
+                if(!imported_y)hybrid_materialize(v,b,bn,ws.y,y);
+                mpz_mul(z.get_mpz_t(),u.get_mpz_t(),v.get_mpz_t());
+            }
+            const size_t width=mpz_sizeinbase(z.get_mpz_t(),2);require(width<=max_bits);
+            if(hybrid_probe(z,width,ws.result)){
+                const size_t n=2+5*ws.result.size();check_output(0,n);if(n>cap)throw OutputBudgetExceeded{};
+                size_t used=0;sparse_publish(ws.result,sign,out+1,cap-1,&used);out[0]=0;*written=used+1;return;
+            }
+        }else{
+            hybrid_materialize(u,a,an,ws.x,x);hybrid_materialize(v,b,bn,ws.y,y);
+            mpz_mul(z.get_mpz_t(),u.get_mpz_t(),v.get_mpz_t());require(mpz_sizeinbase(z.get_mpz_t(),2)<=max_bits);
+        }
         hybrid_publish_dense(z,sign,out,cap,written);
     });
+}
+
+extern "C" int gtc_sparse_arithmetic_hybrid(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    return sparse_arithmetic_hybrid_impl<false>(handle,a,an,b,bn,max_bits,workers,max_input,max_output,out,cap,written);
+}
+
+extern "C" int gtc_sparse_arithmetic_recompress(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    return sparse_arithmetic_hybrid_impl<true>(handle,a,an,b,bn,max_bits,workers,max_input,max_output,out,cap,written);
 }

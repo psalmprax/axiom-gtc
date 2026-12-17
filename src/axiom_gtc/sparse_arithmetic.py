@@ -99,6 +99,11 @@ class SparseArithmeticWorkspace:
             hybrid.argtypes=[V,P,S,P,S,S,S,S,S,V,S,C.POINTER(S)]
             hybrid.restype=C.c_int
         self._hybrid=hybrid
+        recompress=getattr(lib,'gtc_sparse_arithmetic_recompress',None)
+        if recompress is not None:
+            recompress.argtypes=[V,P,S,P,S,S,S,S,S,V,S,C.POINTER(S)]
+            recompress.restype=C.c_int
+        self._recompress=recompress
         self._engine=engine;self._execute=execute;self._chain=chain
         self._lock=RLock();self._out=None;self._written=S()
         h=V()
@@ -220,9 +225,11 @@ class SparseArithmeticWorkspace:
         self._check_bytes(2+(width+7)//8)
         return bytes((1,value<0))+abs(value).to_bytes((width+7)//8,'little')
 
-    def multiply_hybrid(self,a,b,*,max_bits=2**21,workers=1):
-        """Return tagged NAF or dense output; never retry a rejected input."""
-        if self._hybrid is None:raise NotImplementedError('native hybrid multiplication unavailable')
+    def multiply_hybrid(self,a,b,*,max_bits=2**21,workers=1,recompress=False):
+        """Return tagged NAF or dense output; optional bounded re-sparsification."""
+        if type(recompress) is not bool:raise TypeError('recompress must be a bool')
+        fn=self._recompress if recompress else self._hybrid
+        if fn is None:raise NotImplementedError('requested native hybrid multiplication unavailable')
         if not budget(max_bits,BIT_CAP) or not budget(workers,4):raise ValueError('positive bit/worker budget required')
         if type(a) is not bytes or type(b) is not bytes:raise TypeError('require immutable hybrid bytes')
         self._check_bytes(len(a)+len(b))
@@ -233,16 +240,17 @@ class SparseArithmeticWorkspace:
         cap=2+(min(max_bits,aw+bw)+7)//8 if aw and bw else 2
         with self._lock:
             self._alive()
-            return self._run(self._hybrid,(a,len(a),b,len(b),max_bits,workers),cap)
+            return self._run(fn,(a,len(a),b,len(b),max_bits,workers),cap)
 
-    def product_hybrid(self,operands,*,max_bits=2**21,workers=1):
+    def product_hybrid(self,operands,*,max_bits=2**21,workers=1,recompress=False):
         """Balanced hybrid chain, <=1024 factors; all inputs validated before zero.
 
         Aggregate encoded input bytes and each intermediate's transport
         must fit engine limits. Each intermediate obeys max_bits.
         Sparse pair work across the chain is capped at ten million.
         """
-        if self._hybrid is None:raise NotImplementedError('native hybrid multiplication unavailable')
+        if type(recompress) is not bool:raise TypeError('recompress must be a bool')
+        if (self._recompress if recompress else self._hybrid) is None:raise NotImplementedError('requested native hybrid multiplication unavailable')
         if not budget(max_bits,BIT_CAP) or not budget(workers,4):raise ValueError('positive bit/worker budget required')
         items=[];total=0;zero=False
         for raw in operands:
@@ -263,11 +271,13 @@ class SparseArithmeticWorkspace:
                 nxt=[]
                 for i in range(0,len(items)-1,2):
                     a,b=items[i:i+2]
-                    if not a[0] and not b[0]:
-                        pairs=((len(a)-2)//5)*((len(b)-2)//5)
+                    if recompress or (not a[0] and not b[0]):
+                        # Dense probes admit at most 64 terms. Charge a conservative
+                        # upper bound even when the probe fails or GMP is selected.
+                        pairs=(64 if a[0] else (len(a)-2)//5)*(64 if b[0] else (len(b)-2)//5)
                         if pairs<=1000000:work+=pairs
                         if work>10000000:raise ValueError('hybrid chain sparse pair budget exceeded')
-                    nxt.append(self.multiply_hybrid(a,b,max_bits=max_bits,workers=workers))
+                    nxt.append(self.multiply_hybrid(a,b,max_bits=max_bits,workers=workers,recompress=recompress))
                 if len(items)%2:nxt.append(items[-1])
                 items=nxt
             if len(items[0])>self._engine._max_output_bytes:raise NativeOutputLimit('hybrid output byte budget exceeded')

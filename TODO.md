@@ -300,3 +300,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Persistent lanes lifecycle/exception drain pilot (508 checks), retained-thread and post-close observation, matched old/new isolated parallel timings. Larger wide cases regress on this host; no universal speedup; explicit worker choice retained.
 
 - [x] Reproducible fresh-process public scalar API and independent GMP/FLINT adapter comparison, CPU/RSS and optional readable RAPL domain energy. Dedicated GitHub Actions evidence workflow. Actual run evidence, independent dedicated-host reproducibility and per-process attributable energy remain separate requirements.
+
+- [x] Opt-in dense-to-sparse bounded recompression and mixed signed-Horner hybrid multiplication; 15048 isolated native/portable exactness and prior regression checks. Dense probe overhead, sparse work calibration and retained output buffer memory remain open.

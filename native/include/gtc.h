@@ -216,6 +216,11 @@ int gtc_sparse_arithmetic_chain(void* handle,const uint8_t* data,size_t bytes,si
    Serialize calls/free. Input/output/written disjoint. */
 int gtc_sparse_arithmetic_hybrid(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
     size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written);
+/* Optional ABI 10 recompressing hybrid product. Same tagged format and
+   limits as hybrid; bounded 64-term NAF probes on dense operands/results,
+   sparse Horner for qualifying mixed inputs, no retry after rejection. */
+int gtc_sparse_arithmetic_recompress(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

@@ -982,3 +982,36 @@ Independent dedicated-host validation, allocation profiling, and
 prepared-native comparisons remain open; shared CI timing is a pilot.
 
 The evidence job is also wired directly into the existing reference/native CI workflow so every exact head has an automated public API comparison; the standalone workflow remains available for manual dispatch.
+
+## Hybrid recompression and mixed signed arithmetic
+
+Baseline 3b605df08136483422968008bec8aeb160458fb2.
+`multiply_hybrid(...,recompress=True)` and
+`product_hybrid(...,recompress=True)` select the new optional ABI.
+Import dense magnitudes once and use a bounded NAF probe (64 terms
+maximum and only when encoding is no larger than dense). Both qualifying
+operands use the sparse convolution path; one qualifying short operand
+can use signed Horner with the other magnitude, otherwise GMP. A bounded
+probe on a dense product can recover a reusable compressed result.
+All original admission and publication rules hold; no retry after
+rejection. Hybrid chains conservatively charge up to 64 terms per dense
+operand for this route, even when probes fail. The old default remains.
+The Python output buffer still reserves the dense upper bound, limited
+by the configured output budget; reduced returned bytes do not imply
+a corresponding peak-RSS reduction.
+
+Native and portable isolated builds compiled with strict GCC C++17
+flags. Each passed 1686 new checks and 5838 existing sparse regression
+checks (15048 executions). Exact Python oracle, signed dense/sparse
+inputs, both orders, mixed Horner, width and byte limits, atomic
+rejection and malformed zero counterpart. [21 paired cases](scalar-hybrid-recompress-isolated.csv):
+prepacked inputs, preallocated output, seven randomized arm-order
+rounds, native ABI publication, no Python decode, same candidate
+library with old and new symbols. One seeded pair per case.
+Million-bit dense-encoded eight-term inputs: 3732.044 to 19.716 us
+(189.286x), output 262146 to 322 bytes. Two single-bit inputs:
+3369.416 to 16.771 us (200.903x), output 262146 to 7 bytes.
+Mixed signed-run/dense case 115.892x with equal dense output.
+Random million-bit case 0.972x; small and unit cases regress.
+These are structure-specific improvements, not a dense multiplication
+theorem or a full public API/physical memory benchmark.
