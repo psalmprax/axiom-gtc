@@ -124,6 +124,7 @@ jobs:
         run: |
           set -o pipefail
           python benchmarks/next_generation.py | tee build/h26-h40-evidence.jsonl
+          python benchmarks/latent_training.py | tee -a build/h26-h40-evidence.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: h26-h40-evidence
