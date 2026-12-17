@@ -83,3 +83,39 @@ class SparseArithmeticTests(unittest.TestCase):
                 self.assertEqual(signed_to_int(canonical(n)),n)
         for bad in (b'\1',b'\2',b'\0'+struct.pack('<IB',0,1)):
             with self.assertRaises(ValueError):signed_to_int(bad)
+
+    def test_hybrid_extended_output_and_dense_fallback(self):
+        from axiom_gtc import hybrid_to_int
+        with self.engine.sparse_arithmetic_workspace() as ws:
+            a=ws.prepare_hybrid_signed([(i*1000,1) for i in range(32)])
+            b=ws.prepare_hybrid_signed([(i*32000,1) for i in range(32)],negative=True)
+            z=hybrid_to_int(a)*hybrid_to_int(b)
+            result=ws.multiply_hybrid(a,b,workers=4,max_bits=z.bit_length())
+            self.assertEqual(result[0],0);self.assertEqual(len(result),5122)
+            self.assertEqual(hybrid_to_int(result),z)
+            with self.assertRaises(ValueError):ws.multiply_hybrid(a,b,max_bits=z.bit_length()-1)
+            a=ws.prepare_hybrid_signed([(2*i,1) for i in range(65)])
+            b=ws.prepare_hybrid_signed([(130*i,1) for i in range(65)])
+            result=ws.multiply_hybrid(a,b)
+            self.assertEqual(result[0],1)
+            self.assertEqual(hybrid_to_int(result),hybrid_to_int(a)*hybrid_to_int(b))
+            factors=[a,b,ws.prepare_hybrid_integer(-9)]
+            self.assertEqual(hybrid_to_int(ws.product_hybrid(factors,workers=4)),
+                             math.prod(map(hybrid_to_int,factors)))
+            self.assertEqual(hybrid_to_int(ws.product_hybrid([])),1)
+            self.assertEqual(ws.product_hybrid([a,b'\0\0']),b'\0\0')
+            with self.assertRaises(ValueError):ws.product_hybrid([b'\0\0',b'\1\1'])
+            with self.assertRaises(ValueError):ws.product_hybrid([a]*1025)
+            with self.assertRaises(ValueError):ws.multiply_hybrid(b'\0\0',b'\1\0\0')
+            # Persistent lanes survive alternating worker counts and repeated calls.
+            a=ws.prepare_hybrid_signed([(i*2048,1) for i in range(256)])
+            b=ws.prepare_hybrid_signed([(i*2048+2,1) for i in range(256)])
+            expected=hybrid_to_int(a)*hybrid_to_int(b)
+            for workers in (4,1,2,4,3,1):
+                self.assertEqual(hybrid_to_int(ws.multiply_hybrid(a,b,workers=workers)),expected)
+        with self.assertRaises(ValueError):ws.multiply_hybrid(a,b)
+        with NativeEngine(self.lib,max_input_bytes=5).sparse_arithmetic_workspace() as ws:
+            with self.assertRaises(NativeInputLimit):ws.multiply_hybrid(b'\1\0\1',b'\1\0\1')
+        with NativeEngine(self.lib,max_output_bytes=1).sparse_arithmetic_workspace() as ws:
+            with self.assertRaises(NativeOutputLimit):ws.multiply_hybrid(b'\0\0',b'\0\0')
+            with self.assertRaises(NativeOutputLimit):ws.product_hybrid([])

@@ -4,16 +4,18 @@ import struct
 from threading import RLock
 from weakref import finalize
 from .bounds import budget, MAX_ENTRIES
-from .native import NativeInputLimit
+from .native import NativeInputLimit, NativeOutputLimit
 
 TERM_CAP=256
 BIT_CAP=2**24
+HYBRID_TERM_CAP=4096
+HYBRID_CHAIN_CAP=1024
 
-def signed_to_int(raw):
-    """Explicit dense materialization of a canonical compressed result."""
+def _signed_fields(raw,term_cap):
+    """Validate canonical NAF without dense materialization."""
     if type(raw) is not bytes:
         raise TypeError('require immutable signed bytes')
-    if not 1<=len(raw)<=1+5*TERM_CAP or (len(raw)-1)%5 or raw[0]>1:
+    if not 1<=len(raw)<=1+5*term_cap or (len(raw)-1)%5 or raw[0]>1:
         raise ValueError('invalid signed representation')
     terms=list(struct.iter_unpack('<IB',raw[1:]))
     if (not terms and raw[0]) or (terms and terms[-1][1]) or any(
@@ -23,6 +25,14 @@ def signed_to_int(raw):
     width=terms[-1][0]+1-(len(terms)>1 and terms[-2][1]==1) if terms else 0
     if width>BIT_CAP:
         raise ValueError('signed bit ceiling exceeded')
+    return terms,width
+
+def signed_to_int(raw):
+    """Explicit dense materialization of a canonical compressed result."""
+    return _signed_to_int(raw,TERM_CAP)
+
+def _signed_to_int(raw,term_cap):
+    terms,width=_signed_fields(raw,term_cap)
     if not terms:return 0
     # Propagate binary borrow across each gap by writing a run of ones.
     # This avoids repeated full-width Python shifts and subtractions.
@@ -42,6 +52,25 @@ def signed_to_int(raw):
     if borrow:raise ArithmeticError('invalid signed borrow')
     z=int.from_bytes(buf,'little')
     return -z if raw[0] else z
+
+def _hybrid_width(raw):
+    if type(raw) is not bytes:
+        raise TypeError('require immutable hybrid bytes')
+    if len(raw)<2 or raw[0]>1:
+        raise ValueError('invalid hybrid tag')
+    if raw[0]==0:return _signed_fields(raw[1:],HYBRID_TERM_CAP)[1]
+    if raw[1]>1 or (len(raw)==2 and raw[1]) or (len(raw)>2 and not raw[-1]):
+        raise ValueError('invalid dense magnitude')
+    width=0 if len(raw)==2 else 8*(len(raw)-3)+raw[-1].bit_length()
+    if width>BIT_CAP:raise ValueError('hybrid bit ceiling exceeded')
+    return width
+
+def hybrid_to_int(raw):
+    """Explicit materialization of a tagged exact hybrid result."""
+    _hybrid_width(raw)
+    if not raw[0]:return _signed_to_int(raw[1:],HYBRID_TERM_CAP)
+    z=int.from_bytes(raw[2:],'little')
+    return -z if raw[1] else z
 
 class SparseArithmeticWorkspace:
     """Reusable scratch; serialize native execution and close, not user iterators.
@@ -65,6 +94,11 @@ class SparseArithmeticWorkspace:
         free.argtypes=[V];free.restype=None
         execute.argtypes=[V,P,S,P,S,S,S,S,S,S,V,S,C.POINTER(S)];execute.restype=C.c_int
         chain.argtypes=[V,P,S,S,S,S,S,S,V,S,C.POINTER(S)];chain.restype=C.c_int
+        hybrid=getattr(lib,'gtc_sparse_arithmetic_hybrid',None)
+        if hybrid is not None:
+            hybrid.argtypes=[V,P,S,P,S,S,S,S,S,V,S,C.POINTER(S)]
+            hybrid.restype=C.c_int
+        self._hybrid=hybrid
         self._engine=engine;self._execute=execute;self._chain=chain
         self._lock=RLock();self._out=None;self._written=S()
         h=V()
@@ -99,10 +133,13 @@ class SparseArithmeticWorkspace:
             raise NativeInputLimit('sparse input byte budget exceeded')
 
     def prepare_signed(self,terms,*,negative=False):
+        return self._prepare_signed(terms,negative,TERM_CAP)
+
+    def _prepare_signed(self,terms,negative,term_cap):
         if type(negative) is not bool:raise TypeError('negative must be a bool')
         data=bytearray([negative]);previous=-2;last=1
         for i,(p,d) in enumerate(terms):
-            if i>=TERM_CAP:raise ValueError('signed term ceiling exceeded')
+            if i>=term_cap:raise ValueError('signed term ceiling exceeded')
             budget(p,BIT_CAP)
             if type(d) is not int:raise TypeError('digit must be an exact integer')
             if d not in (-1,1) or p<previous+2:raise ValueError('invalid nonadjacent signed digit')
@@ -169,3 +206,69 @@ class SparseArithmeticWorkspace:
             raw=self._run(self._execute,(a,len(a),b,len(b),1,BIT_CAP,workers),12*(len(a)//6)*(len(b)//6))
             if len(raw)%12:raise RuntimeError('invalid polynomial output')
             return tuple(struct.iter_unpack('<Iq',raw))
+
+    def prepare_hybrid_signed(self,terms,*,negative=False):
+        """Prepare up to 4096 nonadjacent signed terms with a format tag."""
+        raw=b'\0'+self._prepare_signed(terms,negative,HYBRID_TERM_CAP)
+        _hybrid_width(raw);self._check_bytes(len(raw))
+        return raw
+
+    def prepare_hybrid_integer(self,value):
+        if type(value) is not int:raise TypeError('exact integer required')
+        width=value.bit_length()
+        if width>BIT_CAP:raise ValueError('hybrid bit ceiling exceeded')
+        self._check_bytes(2+(width+7)//8)
+        return bytes((1,value<0))+abs(value).to_bytes((width+7)//8,'little')
+
+    def multiply_hybrid(self,a,b,*,max_bits=2**21,workers=1):
+        """Return tagged NAF or dense output; never retry a rejected input."""
+        if self._hybrid is None:raise NotImplementedError('native hybrid multiplication unavailable')
+        if not budget(max_bits,BIT_CAP) or not budget(workers,4):raise ValueError('positive bit/worker budget required')
+        if type(a) is not bytes or type(b) is not bytes:raise TypeError('require immutable hybrid bytes')
+        self._check_bytes(len(a)+len(b))
+        aw,bw=_hybrid_width(a),_hybrid_width(b)
+        if max(aw,bw)>max_bits:raise ValueError('hybrid operand bit ceiling exceeded')
+        # Native chooses NAF only if no larger than dense; no large
+        # output buffer for zero or small products.
+        cap=2+(min(max_bits,aw+bw)+7)//8 if aw and bw else 2
+        with self._lock:
+            self._alive()
+            return self._run(self._hybrid,(a,len(a),b,len(b),max_bits,workers),cap)
+
+    def product_hybrid(self,operands,*,max_bits=2**21,workers=1):
+        """Balanced hybrid chain, <=1024 factors; all inputs validated before zero.
+
+        Aggregate encoded input bytes and each intermediate's transport
+        must fit engine limits. Each intermediate obeys max_bits.
+        Sparse pair work across the chain is capped at ten million.
+        """
+        if self._hybrid is None:raise NotImplementedError('native hybrid multiplication unavailable')
+        if not budget(max_bits,BIT_CAP) or not budget(workers,4):raise ValueError('positive bit/worker budget required')
+        items=[];total=0;zero=False
+        for raw in operands:
+            if len(items)>=HYBRID_CHAIN_CAP:raise ValueError('hybrid chain factor ceiling exceeded')
+            if type(raw) is not bytes:raise TypeError('require immutable hybrid bytes')
+            total+=len(raw);self._check_bytes(total)
+            width=_hybrid_width(raw)
+            if width>max_bits:raise ValueError('hybrid operand bit ceiling exceeded')
+            zero|=not width;items.append(raw)
+        with self._lock:
+            self._alive()
+            if zero or not items:
+                result=b'\0\0' if zero else b'\1\0\1'
+                if len(result)>self._engine._max_output_bytes:raise NativeOutputLimit('hybrid output byte budget exceeded')
+                return result
+            work=0
+            while len(items)>1:
+                nxt=[]
+                for i in range(0,len(items)-1,2):
+                    a,b=items[i:i+2]
+                    if not a[0] and not b[0]:
+                        pairs=((len(a)-2)//5)*((len(b)-2)//5)
+                        if pairs<=1000000:work+=pairs
+                        if work>10000000:raise ValueError('hybrid chain sparse pair budget exceeded')
+                    nxt.append(self.multiply_hybrid(a,b,max_bits=max_bits,workers=workers))
+                if len(items)%2:nxt.append(items[-1])
+                items=nxt
+            if len(items[0])>self._engine._max_output_bytes:raise NativeOutputLimit('hybrid output byte budget exceeded')
+            return items[0]

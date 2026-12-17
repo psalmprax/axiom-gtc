@@ -291,3 +291,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 
 - [x] Source-pinned finite binary predictor/Hermite repair and geometric rectangle coefficient certificates from family 379; 568 local basis/random/identity checks. Full shared-query pencil, recursive geometry and sub-n-log-n tape algorithm remain open.
 - [x] Borrow-aware explicit dense decode and matched optimized prior power/convolution chain baseline; 131143 local decode checks. Full API/independent host comparison remains open.
+
+- [x] Opt-in tagged hybrid sparse/dense integer output (4096 NAF terms, 1M pairs per product, balanced bounded chains) and lazy persistent worker lanes in sparse and wide workspaces. Existing strict 256-term API unchanged. Local hybrid/legacy native+portable regression; independent full API/resource comparisons pending.

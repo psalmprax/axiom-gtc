@@ -877,3 +877,31 @@ admission and avoids repeated large Python shifts. Local exhaustive
 -65536..65536 plus 70 random structured controls through 2**24 bits:
 131143 successful independent decode checks. Performance is not a
 universal claim; prior dense routes may win on other workloads.
+
+## Hybrid exact integers and persistent worker lanes
+
+Baseline b969e97a19157b0ed07123b98c08afd47a3a5fb0. The optional tagged
+hybrid API (prepare_hybrid_signed, prepare_hybrid_integer, multiply_hybrid,
+product_hybrid, hybrid_to_int) accepts NAF up to 4096 terms or canonical
+dense signed magnitude. Native uses sparse convolution up to 1M pairs;
+if the normalized result exceeds the term cap, is larger than dense, or
+an input is dense, use exact GMP. No malformed input, bit or transport
+rejection is retried. Output has a format tag and may be reused directly.
+Balanced Python chain up to 1024 factors, 10M cumulative sparse pairs,
+all original factors validated before zero; aggregate original bytes and
+each intermediate transport must fit configured limits. No unbounded
+arithmetic or implicit dense conversion on the older strict API.
+Dense outputs remain dense in subsequent operations; automatic re-sparsification
+is not implemented. Physical allocation quotas are not implied.
+
+Wide adaptive and sparse workspaces now own lazy persistent worker lanes.
+Threads start before tasks are published; all active lanes finish before
+return, including exceptional paths. Worker count 1..4 including caller;
+up to three previously started idle threads remain until close/free.
+No process-global pool. Serialize execution and destruction; do not fork
+a process with live threaded workspaces. Existing one-shot product tree
+still uses its original worker strategy. Local isolated C++17 native and
+portable builds passed 1506 hybrid + 5838 prior sparse checks each
+(14688 total executions), including >256 terms, cap/density fallback,
+mixed/dense inputs, malformed records, atomic rejection and worker
+equivalence. Full repository CI separate.

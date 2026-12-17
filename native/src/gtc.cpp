@@ -13,6 +13,10 @@
 #include <type_traits>
 #include <memory>
 #include <future>
+#include <condition_variable>
+#include <mutex>
+#include <thread>
+#include <exception>
 #include <utility>
 namespace {
 constexpr size_t entries=100000, rank_limit=16, bits=4096, token_limit=2500;
@@ -1150,6 +1154,54 @@ extern "C" int gtc_product_i64_workspace_execute(void* handle,const uint8_t* dat
     });
 }
 namespace {
+// A workspace owns these lanes; callers serialize run and destruction.
+// A run always drains every lane before returning or rethrowing.
+class PersistentLanes {
+    std::mutex mutex_;
+    std::condition_variable ready_,done_;
+    std::array<std::thread,3> threads_;
+    std::array<bool,3> queued_{};
+    std::array<std::exception_ptr,4> errors_{};
+    std::function<void(size_t)> job_;
+    size_t pending_=0;
+    bool stop_=false;
+    void worker(size_t i) {
+        std::unique_lock<std::mutex> lock(mutex_);
+        for(;;) {
+            ready_.wait(lock,[&]{return stop_||queued_[i];});
+            if(stop_)return;
+            queued_[i]=false;
+            lock.unlock();
+            try{job_(i+1);}catch(...){errors_[i+1]=std::current_exception();}
+            lock.lock();
+            if(--pending_==0)done_.notify_one();
+        }
+    }
+public:
+    ~PersistentLanes() {
+        {std::lock_guard<std::mutex> lock(mutex_);stop_=true;}
+        ready_.notify_all();
+        for(auto& t:threads_)if(t.joinable())t.join();
+    }
+    template<class F> void run(size_t n,F&& f) {
+        if(n==1){f(0);return;}
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            // Start idle threads before publishing borrowed references.
+            // If construction fails, no task has been dispatched.
+            for(size_t i=0;i<n-1;++i)if(!threads_[i].joinable())threads_[i]=std::thread([this,i]{worker(i);});
+            job_=std::forward<F>(f);
+            errors_.fill(nullptr);pending_=n-1;
+            for(size_t i=0;i<n-1;++i)queued_[i]=true;
+        }
+        ready_.notify_all();
+        try{job_(0);}catch(...){errors_[0]=std::current_exception();}
+        std::unique_lock<std::mutex> lock(mutex_);
+        done_.wait(lock,[&]{return pending_==0;});
+        job_=nullptr;
+        for(size_t i=0;i<n;++i)if(errors_[i])std::rethrow_exception(errors_[i]);
+    }
+};
 struct WideProductFactor {size_t offset,width; unsigned shift,repetitions;};
 struct WideProductScratch {
     mpz_class result,operand;
@@ -1161,6 +1213,7 @@ struct WideProductWorkspace:WideProductScratch {
     std::vector<WideProductFactor> factors;
     std::vector<size_t> weights;
     std::array<std::unique_ptr<WideProductScratch>,3> lanes;
+    PersistentLanes pool;
     WideProductWorkspace(size_t count,size_t limit):max_count(count),max_bits(limit) {}
 };
 template<bool Grouped>
@@ -1236,12 +1289,10 @@ void wide_product_dispatch(WideProductWorkspace& ws,const uint8_t* data,size_t w
         wide_product_range<Grouped>(ws.result,ws,ws,data,0,n,0);return;
     }
     for(size_t j=1;j<workers;++j)if(!ws.lanes[j-1])ws.lanes[j-1]=std::make_unique<WideProductScratch>();
-    std::array<std::future<void>,3> jobs;
-    for(size_t j=1;j<workers;++j)jobs[j-1]=std::async(std::launch::async,[&,j]{
-        auto& lane=*ws.lanes[j-1];wide_product_range<Grouped>(lane.result,ws,lane,data,ends[j],ends[j+1],0);
+    ws.pool.run(workers,[&](size_t j){
+        auto& lane=j?*ws.lanes[j-1]:static_cast<WideProductScratch&>(ws);
+        wide_product_range<Grouped>(lane.result,ws,lane,data,ends[j],ends[j+1],0);
     });
-    wide_product_range<Grouped>(ws.result,ws,ws,data,0,ends[1],0);
-    for(size_t j=1;j<workers;++j)jobs[j-1].get();
     // Pairwise merge (4 workers) to avoid a serial unbalanced fold.
     if(workers==4){auto& a=ws.lanes[1]->result;auto& b=ws.lanes[2]->result;mpz_mul(a.get_mpz_t(),a.get_mpz_t(),b.get_mpz_t());}
     mpz_mul(ws.result.get_mpz_t(),ws.result.get_mpz_t(),ws.lanes[0]->result.get_mpz_t());
@@ -3296,6 +3347,7 @@ using SparseEvents=std::vector<SparseEvent>;
 struct SparseArithmeticScratch {
     std::array<SparseEvents,4> lanes;
     SparseEvents merged,x,y,result;
+    PersistentLanes pool;
 };
 constexpr size_t sparse_terms=256,sparse_pairs=65536;
 uint32_t sparse_read32(const uint8_t* p) {
@@ -3308,8 +3360,8 @@ size_t sparse_width(const SparseEvents& v) {
     if(v.empty())return 0;
     return size_t(v.back().bit)+1-(v.size()>1 && v[v.size()-2].coefficient<0);
 }
-bool sparse_decode(const uint8_t* p,size_t bytes,size_t max_bits,SparseEvents& v) {
-    require(p && bytes>=1 && (bytes-1)%5==0 && (bytes-1)/5<=sparse_terms && p[0]<=1);
+bool sparse_decode(const uint8_t* p,size_t bytes,size_t max_bits,SparseEvents& v,size_t term_cap=sparse_terms) {
+    require(p && bytes>=1 && (bytes-1)%5==0 && (bytes-1)/5<=term_cap && p[0]<=1);
     v.clear();
     for(size_t i=1;i<bytes;i+=5) {
         uint32_t bit=sparse_read32(p+i);
@@ -3331,8 +3383,8 @@ void sparse_poly_decode(const uint8_t* p,size_t bytes,SparseEvents& v) {
         v.push_back({degree,c});
     }
 }
-void sparse_convolve(SparseArithmeticScratch& ws,const SparseEvents& a,const SparseEvents& b,size_t workers) {
-    const size_t pairs=a.size()*b.size();require(pairs<=sparse_pairs);
+void sparse_convolve(SparseArithmeticScratch& ws,const SparseEvents& a,const SparseEvents& b,size_t workers,size_t pair_cap=sparse_pairs) {
+    const size_t pairs=a.size()*b.size();require(pairs<=pair_cap);
     ws.merged.clear();
     if(!pairs)return;
     workers=pairs<16384?1:std::min(workers,a.size());
@@ -3347,10 +3399,7 @@ void sparse_convolve(SparseArithmeticScratch& ws,const SparseEvents& a,const Spa
         for(auto e:v){if(used && v[used-1].bit==e.bit)v[used-1].coefficient+=e.coefficient;else v[used++]=e;}
         v.resize(used);
     };
-    std::array<std::future<void>,3> jobs;
-    for(size_t j=1;j<workers;++j)jobs[j-1]=std::async(std::launch::async,[&,j]{fill(j);});
-    fill(0);
-    for(size_t j=1;j<workers;++j)jobs[j-1].get();
+    ws.pool.run(workers,fill);
     if(workers==1){ws.merged.swap(ws.lanes[0]);return;}
     std::array<size_t,4> idx{};
     ws.merged.reserve(pairs);
@@ -3363,7 +3412,7 @@ void sparse_convolve(SparseArithmeticScratch& ws,const SparseEvents& a,const Spa
         if(c)ws.merged.push_back({next,c});
     }
 }
-void sparse_normalize(SparseArithmeticScratch& ws,size_t max_bits) {
+bool sparse_normalize(SparseArithmeticScratch& ws,size_t max_bits,size_t term_cap=sparse_terms) {
     const auto& v=ws.merged;auto& out=ws.result;out.clear();
     size_t i=0;uint32_t bit=0;int64_t carry=0;
     while(i<v.size() || carry) {
@@ -3376,18 +3425,19 @@ void sparse_normalize(SparseArithmeticScratch& ws,size_t max_bits) {
             // effective next bit is even. Negative carry is also exact.
             const int64_t next=i<v.size() && v[i].bit==bit+1?v[i].coefficient:0;
             digit=((uint64_t(c)+2*uint64_t(next))&3)==1?1:-1;
-            require(out.size()<sparse_terms && bit<=max_bits);
+            if(out.size()==term_cap)return false;
+            require(bit<=max_bits);
             out.push_back({bit,digit});
         }
         carry=(c-digit)/2;++bit;
     }
     require(out.empty()||out.back().coefficient==1);
-    require(sparse_width(out)<=max_bits);
+    require(sparse_width(out)<=max_bits);return true;
 }
 void sparse_multiply(SparseArithmeticScratch& ws,size_t max_bits,size_t workers) {
     if(ws.x.empty()||ws.y.empty()){ws.result.clear();return;}
     require(sparse_width(ws.x)+sparse_width(ws.y)-1<=max_bits);
-    sparse_convolve(ws,ws.x,ws.y,workers);sparse_normalize(ws,max_bits);
+    sparse_convolve(ws,ws.x,ws.y,workers);require(sparse_normalize(ws,max_bits));
 }
 void sparse_publish(const SparseEvents& v,bool sign,uint8_t* out,size_t cap,size_t* written) {
     const size_t n=1+5*v.size();check_output(0,n);if(n>cap)throw OutputBudgetExceeded{};
@@ -3446,5 +3496,58 @@ extern "C" int gtc_sparse_arithmetic_chain(void* handle,const uint8_t* data,size
             for(size_t i=0;i<count;++i){auto f=next();sparse_decode(f.first,f.second,max_bits,ws.y);const size_t pairs=ws.x.size()*ws.y.size();require(pairs<=1000000-work);work+=pairs;sparse_multiply(ws,max_bits,workers);ws.x.swap(ws.result);}
         }
         sparse_publish(ws.x,sign,out,cap,written);
+    });
+}
+
+namespace {
+constexpr size_t hybrid_terms=4096,hybrid_pairs=1000000;
+struct HybridOperand {bool dense,negative;size_t width;};
+HybridOperand hybrid_decode(const uint8_t* p,size_t n,size_t max_bits,SparseEvents& terms) {
+    require(p && n>=2 && p[0]<=1);
+    if(p[0]==0){const bool sign=sparse_decode(p+1,n-1,max_bits,terms,hybrid_terms);return {false,sign,sparse_width(terms)};}
+    terms.clear();require(p[1]<=1 && (n==2?!p[1]:p[n-1]!=0));
+    require(n-2<=(max_bits+7)/8);
+    size_t width=n==2?0:(n-3)*8+sizeof(unsigned)*8-__builtin_clz(static_cast<unsigned>(p[n-1]));
+    require(width<=max_bits);return {true,p[1]!=0,width};
+}
+void hybrid_materialize(mpz_class& v,const uint8_t* p,size_t n,const SparseEvents& terms,HybridOperand a) {
+    if(a.dense){v=0;if(n>2)import_dot_magnitude(v,p+2,n-2);return;}
+    mpz_class neg;v=0;
+    for(auto e:terms)mpz_setbit(e.coefficient<0?neg.get_mpz_t():v.get_mpz_t(),e.bit);
+    if(neg!=0)mpz_sub(v.get_mpz_t(),v.get_mpz_t(),neg.get_mpz_t());
+}
+void hybrid_publish_dense(mpz_class& z,bool sign,uint8_t* out,size_t cap,size_t* written) {
+    const size_t n=2+(z==0?0:(mpz_sizeinbase(z.get_mpz_t(),2)+7)/8);
+    check_output(0,n);if(n>cap)throw OutputBudgetExceeded{};
+    if(sign && z!=0)mpz_neg(z.get_mpz_t(),z.get_mpz_t());
+    size_t used=0;publish_dot(z,out+1,cap-1,&used);out[0]=1;*written=used+1;
+}
+}
+extern "C" int gtc_sparse_arithmetic_hybrid(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written)return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output))return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(handle&&out&&max_bits&&max_bits<=16777216&&workers&&workers<=4);
+        if(an>input_remaining||bn>input_remaining-an)throw InputBudgetExceeded{};
+        auto& ws=*static_cast<SparseArithmeticScratch*>(handle);
+        const auto x=hybrid_decode(a,an,max_bits,ws.x),y=hybrid_decode(b,bn,max_bits,ws.y);
+        const bool sign=x.negative!=y.negative;
+        if(!x.width||!y.width){check_output(0,2);if(cap<2)throw OutputBudgetExceeded{};out[0]=out[1]=0;*written=2;return;}
+        require(x.width+y.width-1<=max_bits);
+        if(!x.dense&&!y.dense&&ws.x.size()*ws.y.size()<=hybrid_pairs){
+            sparse_convolve(ws,ws.x,ws.y,workers,hybrid_pairs);
+            if(sparse_normalize(ws,max_bits,hybrid_terms)){
+                const size_t n=2+5*ws.result.size(),dense=2+(sparse_width(ws.result)+7)/8;
+                if(n<=dense){check_output(0,n);if(n>cap)throw OutputBudgetExceeded{};size_t used=0;sparse_publish(ws.result,sign,out+1,cap-1,&used);out[0]=0;*written=used+1;return;}
+            }
+        }
+        // Only representation/work crossover selects dense; invalid input,
+        // bit or transport failures never silently retry.
+        mpz_class u,v,z;hybrid_materialize(u,a,an,ws.x,x);hybrid_materialize(v,b,bn,ws.y,y);
+        mpz_mul(z.get_mpz_t(),u.get_mpz_t(),v.get_mpz_t());require(mpz_sizeinbase(z.get_mpz_t(),2)<=max_bits);
+        hybrid_publish_dense(z,sign,out,cap,written);
     });
 }

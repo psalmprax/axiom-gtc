@@ -184,7 +184,7 @@ int gtc_mul_signed_packed_limited(const uint8_t* a,size_t an,const uint8_t* b,si
     size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
 /* Optional ABI 10 adaptive wide product with reusable per-worker GMP scratch.
    Workers 1..4. Single owner, serialize calls/free, same limits as adaptive
-   execution. Threads are joined before output; no persistent thread pool. */
+   execution. Jobs finish before output; worker threads are retained until free. */
 int gtc_product_wide_workspace_execute_parallel(void* handle,const uint8_t* data,size_t bytes,size_t count,
     size_t max_bits,size_t max_input,size_t max_output,size_t workers,uint8_t* out,size_t cap,size_t* written);
 /* Optional ABI 10 sparse workspace: one owner, serialize execution/free.
@@ -205,6 +205,16 @@ void gtc_sparse_arithmetic_free(void* handle);
 int gtc_sparse_arithmetic_execute(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
     size_t mode,size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written);
 int gtc_sparse_arithmetic_chain(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written);
+/* Optional ABI 10 hybrid exact integer multiplication. A tag byte 0
+   precedes canonical NAF with <=4096 terms, tag 1 precedes canonical
+   dense signed magnitude. Both formats reusable as input. Select sparse
+   convolution for <=1000000 pairs, otherwise GMP; dense also selected if
+   NAF result exceeds 4096 terms or is larger than dense. Widths <=2^24
+   bits, actual encoded byte budgets, atomic failure. Workspace workers
+   are retained idle until destruction; do not fork an active workspace.
+   Serialize calls/free. Input/output/written disjoint. */
+int gtc_sparse_arithmetic_hybrid(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
     size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
