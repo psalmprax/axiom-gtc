@@ -288,3 +288,6 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 
 - [x] Finite exact radix-two/grid NTT and base-256 integer multiplication experiment; 344 direct-DFT/Python-oracle checks, negative timing result documented, separate research module. Primary model boundary and proof-to-implementation gates recorded in docs/FOURIER_MULTIPLICATION_RESEARCH.md.
 - [ ] Actual geometric coded Fourier motifs, proof-scope replay, tape-model implementation and independent asymptotic audit; no general sub-n-log-n multiplier implemented. Native dense performance comparison and calibration remain open.
+
+- [x] Source-pinned finite binary predictor/Hermite repair and geometric rectangle coefficient certificates from family 379; 568 local basis/random/identity checks. Full shared-query pencil, recursive geometry and sub-n-log-n tape algorithm remain open.
+- [x] Borrow-aware explicit dense decode and matched optimized prior power/convolution chain baseline; 131143 local decode checks. Full API/independent host comparison remains open.

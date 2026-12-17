@@ -858,3 +858,22 @@ specialized dense exponentiation route. Explicit dense conversion not
 timed. Full public API and independent calibration remain open.
 
 Fourier research is tracked in [FOURIER_MULTIPLICATION_RESEARCH.md](FOURIER_MULTIPLICATION_RESEARCH.md).
+
+### Stronger optimized baselines and dense conversion
+
+[Six-arm comparison](scalar-chain-optimized-baselines.csv) includes the old
+compressed-exponent GMP power route and old signed convolution chain with
+dense intermediates, both returning Python integers. New compressed chain
+alone returns bytes; the other new arms include dense decoding. Seven
+randomized median rounds, prepacked inputs, Python oracle outside timing,
+not full public policy wrappers. At eight factors, shift=1000000:
+previous power 17.424 ms; previous convolution chain 2.152 ms; new
+compressed 3.615 us (595x vs prior convolution, different output);
+compressed plus borrow-aware dense decode 802.463 us (2.681x vs prior
+convolution, equal dense result). The earlier Horner decoder took
+3.717 ms; it has been replaced by a single bytearray filled using the
+binary borrow recurrence, then one int.from_bytes. This preserves exact
+admission and avoids repeated large Python shifts. Local exhaustive
+-65536..65536 plus 70 random structured controls through 2**24 bits:
+131143 successful independent decode checks. Performance is not a
+universal claim; prior dense routes may win on other workloads.

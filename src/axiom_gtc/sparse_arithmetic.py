@@ -23,10 +23,24 @@ def signed_to_int(raw):
     width=terms[-1][0]+1-(len(terms)>1 and terms[-2][1]==1) if terms else 0
     if width>BIT_CAP:
         raise ValueError('signed bit ceiling exceeded')
-    z=0;previous=terms[-1][0] if terms else 0
-    for p,s in reversed(terms):
-        z=(z<<(previous-p))+(-1 if s else 1);previous=p
-    z <<= previous
+    if not terms:return 0
+    # Propagate binary borrow across each gap by writing a run of ones.
+    # This avoids repeated full-width Python shifts and subtractions.
+    buf=bytearray((width+7)//8)
+    borrow=0;previous=0
+    for bit,sg in terms:
+        if borrow and previous<bit:
+            lo,hi=previous//8,bit//8
+            if lo==hi:buf[lo]|=(1<<(bit%8))-(1<<(previous%8))
+            else:
+                buf[lo]|=255^((1<<(previous%8))-1)
+                if hi>lo+1:buf[lo+1:hi]=b'\xff'*(hi-lo-1)
+                if bit%8:buf[hi]|=(1<<(bit%8))-1
+        c=(-1 if sg else 1)+borrow
+        if c&1:buf[bit//8]|=1<<(bit%8)
+        borrow=c//2;previous=bit+1
+    if borrow:raise ArithmeticError('invalid signed borrow')
+    z=int.from_bytes(buf,'little')
     return -z if raw[0] else z
 
 class SparseArithmeticWorkspace:

@@ -67,3 +67,19 @@ class SparseArithmeticTests(unittest.TestCase):
             with self.assertRaises(ValueError):ws.product(packed,workers=2)
             with self.assertRaises(ValueError):ws.product(packed,max_bits=expected.bit_length()-1,adaptive=True,workers=4)
             self.assertEqual(ws.product(self.engine.prepare_product_packed([3,5]),adaptive=True,workers=4),15)
+
+    def test_explicit_decode_borrow(self):
+        def canonical(n):
+            negative=n<0;n=abs(n);i=0;data=bytearray([negative])
+            while n:
+                low=(n&-n).bit_length()-1;n>>=low;i+=low
+                d=2-(n&3);data.extend(struct.pack('<IB',i,d<0));n=(n-d)>>1;i+=1
+            return bytes(data)
+        for n in range(-4096,4097):
+            self.assertEqual(signed_to_int(canonical(n)),n)
+        for bit in (7,8,9,63,64,65,1000000,2**24):
+            for sign in (-1,1):
+                n=sign*((1<<bit)-1)
+                self.assertEqual(signed_to_int(canonical(n)),n)
+        for bad in (b'\1',b'\2',b'\0'+struct.pack('<IB',0,1)):
+            with self.assertRaises(ValueError):signed_to_int(bad)

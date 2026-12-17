@@ -81,3 +81,38 @@ default scalar backend. The test/benchmark source is reproducible.
 
 This is a research baseline and acceptance plan, not completion of the
 last two theoretical roadmap items.
+
+## Source-pinned finite motifs (additional research evidence)
+
+Source snapshot [openai/math d8a83e9](https://github.com/openai/math/commit/d8a83e95f2784780115951f4e26343f0de305676),
+December 14 release merge. Source sections fetched at that revision:
+[repair.tex](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/repair.tex)
+(blob 36bee65ff0264aba1c2204892a88462dc311ceaf) and
+[kernel.tex](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/kernel.tex)
+(blob beb61a0fc290887a2cf525744eba24639407a4d0).
+
+`fourier_motifs.py` reproduces the binary three-query count predictor with
+window [1,2] and the Hermite repair identity in the odd field F_998244353.
+Three queries XOR individual address bits; their product XORs all three.
+Eight independently populated rows use all eight shifts. At each
+frequency exactly two exceptional rows occur. Two Vandermonde checks
+recover their errors; four forward and four inverse length-eight Walsh
+transforms on check rows, a Hermite lift and four predictor applications
+produce the exact output. All 64 basis inputs and 500 seeded random
+batches matched direct XOR reference. This verifies the finite identity
+but NOT the asymptotic exceptional-row fraction (here 2/8), shared-pencil
+routing savings, recursive algorithm or a CPU speedup.
+
+The second motif constructs the binary label rectangle identity from the
+kernel section: match-subset terms reconstruct p(distance), and free
+rectangles cancel the remaining odd-distance entries. Over Q with exact
+rational weights, all four lengths 2..5 passed complete identity-matrix
+and orthogonality checks (4,8,16,32 labels; charged/free rectangle counts
+4/8, 7/32, 32/128, 51/512). It verifies the finite routing coefficient
+certificate, NOT the endpoint transform sharing or the full geometric
+Fourier complexity result. 568 total local finite motif checks.
+
+The full source-derived recursive construction, fixed-tape bit-cost
+implementation and proof replay remain open. Next gate: build the actual
+shared-query pencil using the quotient Gram coordinates, verify the
+endpoint maps and compare charged/free call counts and data movement.
