@@ -464,3 +464,12 @@ Prior core PR and push 32/32 passed, but held-out 70M quality policy failed comp
 - [x] Implement own-precision cached ONNX comparison and longer contexts, native vector-capacity receipt, multi-frequency bounded rotary oracle, lower-rank search across candidate bases, disjoint activation-row holdout checks, final-layer selected-logit dependency pruning and equivalent explicit baseline.
 - [ ] Exact-head integration/parity and new matched latency/quality evidence; verify 2.8B jobs and download-retry resilience. No promotion on predecessor CI.
 - [ ] Repeatable quality-constrained prefill gains, materially greater pretrained compression, general mathematical discovery/proof, full training, production hardening and hardware evidence remain open as scoped in the checkpoint.
+
+### 2026-12-18 continuation
+- [x] Record consolidated previous metric register and exact validation status in [current checkpoint](docs/CURRENT_STATE_2026-12-17.md#continuation-checkpoint--2026-12-18).
+- [x] Harden residual-policy transactions and native failure rollback; complete scalar-tail pruning and add native C++ release/ASan/UBSan contract tests.
+- [x] Extend exact global dictionary discovery to proportional rows; isolated arithmetic reproduction 12/12 comparisons and 3/3 corruption checks.
+- [x] Separate final pretrained validation audit from rank-search windows; report whole-model parameter bytes and reject nonfinite gradients.
+- [x] Add fail-closed bounded NeoX output receipts with independent replay and separate within-run competitive selection/confirmation windows.
+- [ ] Run exact-head native/sanitizer, model, training and matched benchmark evidence; fix confirmed regressions; no promotion until validation.
+- [ ] Materially improve all-workload prefill and pretrained compression with quality admission, expand finite proof/discovery domains, full-model training, physical memory accounting, deployment hardening and hardware measurements. See checkpoint for limits and acceptance criteria.

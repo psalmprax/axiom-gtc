@@ -130,3 +130,65 @@ This documentation/baseline update also gives the explicit ONNX/PyTorch last-log
 4. Broaden bounded mathematical discovery and certified execution; exact-row disjointness is not a statistical guarantee of independent samples, and interval certification remains tiny fixed sequences, not instruction-level proof.
 5. Native capacity receipt improves memory visibility; physical peak allocation, allocator/GMP and external BLAS overhead, packaging, security isolation, license, sanitizer/fuzz breadth and external review remain open.
 6. Hardware blockers unchanged: suitable GPU, AMX permission/hardware, near-7B execution, dedicated energy and independent hardware measurements. No unsupported performance or theorem claim.
+
+## Continuation checkpoint — 2026-12-18
+
+### Exact repository status at recording
+
+- Integration branch remains `stage` at `0ffd4e77e49aaa9b533540b1da79912a41839828`; draft PR #2 continues on `feature/native-transformer-continuation`.
+- Last fully validated core checkpoint: `2489f82` (16/16 PR, 16/16 push, 1/1 Pythia-1B corpus smoke).
+- `82cea9c`: [push core](https://github.com/psalmprax/axiom-gtc/actions/runs/50177405631) 15/16 successful, one incomplete; PR core queued. [Native model evidence](https://github.com/psalmprax/axiom-gtc/actions/runs/50177405650) 3/6 complete; three 2.8B jobs outstanding. [Training](https://github.com/psalmprax/axiom-gtc/actions/runs/50177405671) CPU completed, AMX skipped. Skipped hardware is not validation.
+- `4561fc1`: [PR core](https://github.com/psalmprax/axiom-gtc/actions/runs/50180101434), [push core](https://github.com/psalmprax/axiom-gtc/actions/runs/50180094891) and [new cache benchmark](https://github.com/psalmprax/axiom-gtc/actions/runs/50180094867) queued when inspected.
+- Current implementation snapshot before this documentation commit: `4b6b0c1325d06de43384d434e48f9de1cc1f3b4b`; [PR core](https://github.com/psalmprax/axiom-gtc/actions/runs/50183747916), [push core](https://github.com/psalmprax/axiom-gtc/actions/runs/50183738096) and [native evidence](https://github.com/psalmprax/axiom-gtc/actions/runs/50183738093) queued. Do not equate older CI or isolated tests with a successful exact-head build.
+
+### Consolidated metric register (previous verified measurements; no new full-model speed claim)
+
+| Metric | Value | Scope |
+|---|---:|---|
+| Pythia-2.8B best tested decode acceleration | 5.76x | Matched PyTorch FP32 fixture; 95.83% top1 |
+| Pythia-2.8B quality-admitted peak RSS reduction | 72.24% | Prior measured fixture |
+| Pythia-2.8B aggressive peak RSS reduction | 80.27% | Failed 95% top1 gate; not the admitted policy |
+| Pythia-70M INT16 decode acceleration | 2.43x, 1.94x, 2.34x | Prior 3-/12-/12-window ONNX FP32 comparisons, not pooled |
+| Pythia-70M INT16 top1 | 100% | Latest completed 12-window comparison: 96/768/12/12 positions by workload |
+| Pythia-70M INT16 prefix corpus NLL delta | -0.00002986549 | 4095 targets; not an unrestricted accuracy guarantee |
+| Pythia-1B peak RSS reduction | 77.5% | Earlier matched fixture, 100% top1 |
+| Full WikiText-2 prior packed perplexity degradation | +0.66% / +1.24% | Pythia-70M / SmolLM2-135M; 593706 total targets across tokenizers |
+| Exact structured logical storage reduction | Up to 99.90% | Exactly structured synthetic matrices; no process RSS implication |
+| Exact arithmetic compiled speed vs NumPy | 4.26x | Earlier bounded circuit fixture |
+| Custom latent parameter reduction | 68.77% | Separate custom model, not pretrained compression |
+| Pretrained adaptive targeted weight savings | 1.40% | Six admitted of 24 candidate projections; not whole-model savings |
+
+Own-precision prefix-cache and equally pruned baseline results remain pending. Earlier decode numbers use the previous cache benchmark policy; do not claim new optimized-baseline superiority from them. Prefill remains inconsistent, particularly 8-token and last-logit workloads.
+
+### New work in this batch
+
+| Commit | Implementation | Evidence status |
+|---|---|---|
+| [944540c](https://github.com/psalmprax/axiom-gtc/commit/944540c312e1d0356910a2e358b3e6f11bbb18a7) | Transactional residual policy, execution ABI rollback, scalar-tail pruning, dependency-free native contract test added to release and ASan/UBSan CTest | Integrated build and sanitizer run pending |
+| [2856ece](https://github.com/psalmprax/axiom-gtc/commit/2856ece28a3c84683e151c8c53c9df9a22d29f37) | Exact proportional-row dictionary, independent final pretrained validation audit, whole-model parameter-byte accounting, nonfinite gradient rejection | Isolated dictionary arithmetic reproduction passed; model/CI evidence pending |
+| [4b6b0c1](https://github.com/psalmprax/axiom-gtc/commit/4b6b0c1325d06de43384d434e48f9de1cc1f3b4b) | Strict bounded GPT-NeoX FP32/INT16 recorded-output receipts, immutable output, replay and corruption rejection, disjoint calibration/holdout runtime confirmation | New native and model tests pending |
+
+The proportional dictionary computes one dot product per primitive row and applies an integer multiplier to each output. Isolated reproduction of the new code with its bounded domain helpers, deterministic random seed 42, four random INT16 activation batches of seven rows per matrix:
+
+| Shape | Dense INT8 bytes | Dictionary bytes | Unique primitive rows | Reduction |
+|---|---:|---:|---:|---:|
+| 513 x 256 | 131328 | 12836 | 21 | 90.2260% |
+| 1024 x 1024 | 1048576 | 73760 | 34 | 92.9657% |
+| 256 x 4096 | 1048576 | 115744 | 14 | 88.9618% |
+
+All 12 exact execution comparisons and 3 changed-coefficient rejection cases passed. Fixture includes zero row and signed INT8 minimum. These are isolated synthetic arithmetic checks, not full repository tests, not pretrained compression or measured runtime acceleration. Local full-repository clone was attempted but failed DNS resolution of github.com; authenticated connector writes succeeded. No unexecuted C++ test is reported as passed.
+
+### Updated limitation and acceptance register
+
+| Area | Work completed | Remaining requirement |
+|---|---|---|
+| Native prefill and decode | Earlier selected-logit/pruned execution plus scalar-tail completion and fair benchmark | Actual exact-head parity, quality and latency, including 8/48/128-token cache workloads and matched baseline. No repeatable all-workload prefill superiority yet |
+| Runtime selection | Six calibration windows and six disjoint within-run confirmation windows; never choose a new winner based on confirmation failure | Execute current benchmark and report confirmation outcomes; prior windows were used in historical development, not new independent external evaluation |
+| Native robustness | Transactional residual setup, rollback of position/counters, scratch release and C++ sanitizer-covered contract test | Execute sanitizer tests; broader fuzzing, allocation-failure tests, cross-platform packaging and physical allocator/RSS measurement |
+| Global mathematical discovery | Primitive proportional dictionary complements existing verified exact portfolios | Integrated tests, measured selection and wider structure/graph search; universal discovery not established |
+| Mathematical certification | Bounded strict GPT-NeoX FP32/INT16 receipt and independent replay | Actual native replay tests, broader model/input domains and instruction-level/whole-runtime proof; binary hash is provenance only |
+| Pretrained adaptive training | Separate 1024-target validation audit not used in search or training, whole-model byte receipt and finite gradient guard | Actual audit acceptance and substantially greater compression; unrestricted full-model training remains open |
+| Exact-head CI | Previous fully validated reference, fresh workflows queued | Pass current PR/push core and relevant model/training/benchmark jobs; resolve actual failures before merge |
+| External blockers | Experimental GPU/AMX/large-model/energy harnesses exist | Suitable hardware, permissions, near-7B execution, dedicated energy and independent review remain required |
+
+The new engineering work addresses concrete implementation and validation gaps without weakening existing numerical thresholds. It does not claim all open research or hardware problems have been solved. Keep draft PR and stage unchanged until exact-head validation; do not treat additional untested features as a substitute for regression evidence.
