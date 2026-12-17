@@ -115,6 +115,31 @@ jobs:
       - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_smoke.py
       - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_h25.py
       - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_structured.py
+      - name: Structured training and fresh-process checkpoint evidence
+        env:
+          GTC_NATIVE_LIBRARY: ${{ github.workspace }}/build/native/libaxiom_gtc_native.so
+          PYTHONPATH: src
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -o pipefail
+          mkdir -p build/coordinated
+          python benchmarks/structured_training_h21.py | tee build/coordinated/training.jsonl
+          python benchmarks/model_bundle_resource.py --arm prepare --path build/bundle
+          energy=""
+          for path in /sys/class/powercap/*/energy_uj; do
+            if test -r "$path" && test -r "$(dirname "$path")/max_energy_range_uj"; then
+              energy="$path"
+              break
+            fi
+          done
+          for arm in dense packed; do
+            python benchmarks/hybrid_resource_probe.py --energy-path "$energy" --output "build/coordinated/$arm.jsonl" -- python benchmarks/model_bundle_resource.py --arm "$arm" --path build/bundle | tee "build/coordinated/$arm-resource.jsonl"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: coordinated-h12-h25
+          path: build/coordinated/
+
       - run: GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" PYTHONPATH=src python benchmarks/h25_pilot.py
       - run: GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" PYTHONPATH=src python benchmarks/hybrid_extended.py
       - name: Matched hybrid evidence
@@ -186,6 +211,7 @@ jobs:
           python benchmarks/pretrained_mixed.py --model ${{ matrix.model }} | tee build/mixed/compare.jsonl
           bash benchmarks/mixed_resource.sh ${{ matrix.model }} build/mixed
           python benchmarks/pretrained_decode.py --model ${{ matrix.model }} --library build/native/libaxiom_gtc_native.so | tee build/mixed/cached-decode.jsonl
+          python benchmarks/pretrained_decode.py --model ${{ matrix.model }} --library build/native/libaxiom_gtc_native.so --extended --layers 8 | tee build/mixed/extended-decode.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: pretrained-mixed-${{ matrix.model }}

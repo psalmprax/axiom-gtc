@@ -9,6 +9,20 @@ import torch
 from pretrained_mixed import MODELS,TRAIN,ADMISSION,EVAL,MixedModule
 from axiom_gtc.mixed_precision import MixedLinear
 from axiom_gtc.mixed_decode import NativeMixedDecode
+from axiom_gtc.packed_batch import PackedBatch
+
+EXTENDED=(
+    "A railway engineer examines the timetable and checks that trains have enough time to stop at each station along the route.",
+    "The orchestra rehearses the final movement several times before the conductor asks the musicians to change the tempo slightly.",
+    "During a long winter, the community stores food and repairs buildings while preparing for the warmer days of spring.",
+    "An accountant compares the monthly invoices with the bank statements and writes a report about the differences in the records.",
+    "A software developer checks a small program against several examples before asking colleagues to review the design and test results.",
+    "The museum displays objects from different periods and explains how everyday materials changed as new manufacturing methods developed.",
+    "Scientists collect water samples from different locations and carefully label each container before returning to the laboratory for analysis.",
+    "A gardener observes the leaves and roots of several plants to understand how light and temperature affect their growth over time.",
+    "The city council discusses improvements to public transportation and invites residents to describe their experiences with the existing bus routes.",
+)
+
 
 def measure(model,seqs,steps,rounds):
     samples=[];outputs=None;prefill=[]
@@ -43,6 +57,7 @@ def main():
     p.add_argument('--model',choices=MODELS,required=True)
     p.add_argument('--library',required=True)
     p.add_argument('--local')
+    p.add_argument('--extended',action='store_true')
     p.add_argument('--layers',type=int,default=4)
     p.add_argument('--steps',type=int,default=8)
     p.add_argument('--rounds',type=int,default=3)
@@ -58,8 +73,8 @@ def main():
     model=AutoModelForCausalLM.from_pretrained(path,local_files_only=True,trust_remote_code=False,use_safetensors=True,torch_dtype=torch.float32).eval().requires_grad_(False)
     def tokens(texts):
         return [tok(t,return_tensors='pt',truncation=True,max_length=32).input_ids for t in texts]
-    train,admission,ev=map(tokens,(TRAIN,ADMISSION,EVAL))
-    if any(x.numel()<8+args.steps for x in ev):raise ValueError('evaluation prompt too short for decode')
+    train,admission,ev=map(tokens,(TRAIN,ADMISSION,EVAL+EXTENDED if args.extended else EVAL))
+    if any(x.numel()<8+args.steps+int(args.extended) for x in ev):raise ValueError('evaluation prompt too short for decode')
     selected=[]
     for n,l in model.named_modules():
         if len(selected)==args.layers:break
@@ -85,20 +100,25 @@ def main():
     for n,parent,key,l in selected:
         plan=MixedLinear(l.weight.detach(),a[n],b[n],atol=.03,rtol=.03)
         plans[n]=(MixedModule(l,plan),MixedModule(l,NativeMixedDecode(plan,args.library)))
+        if args.extended:plans[n]+=(MixedModule(l,PackedBatch(plan,args.library,max_rows=32)),)
         records.append(dict(name=n,shape=list(l.weight.shape),counts=plan.counts,fp32_bytes=l.weight.numel()*4,compressed_bytes=plan.storage_bytes))
     if not any(r['counts'].get(4,0) or r['counts'].get(8,0) for r in records):
         raise RuntimeError('no packed rows admitted')
     del a,b
     metrics={};logits={}
-    for arm in ('fp32','expanded','packed'):
+    arms=('fp32','expanded','packed','batched') if args.extended else ('fp32','expanded','packed')
+    for arm in arms:
         for n,parent,key,l in selected:
-            setattr(parent,key,l if arm=='fp32' else plans[n][0 if arm=='expanded' else 1])
+            setattr(parent,key,l if arm=='fp32' else plans[n][arms.index(arm)-1])
         metrics[arm],logits[arm]=measure(model,ev,args.steps,args.rounds)
-    for arm in ('expanded','packed'):
+    for arm in arms[1:]:
         for base in ('fp32','expanded'):
             a,b=logits[arm],logits[base]
             metrics[arm][base+'_max_logit_error']=float((a-b).abs().max())
             metrics[arm][base+'_top1_agreement']=float((a.argmax(-1)==b.argmax(-1)).float().mean())
+    if args.extended:
+        targets=torch.cat([x[0,9:9+args.steps] for x in ev])
+        for arm in arms:metrics[arm]['teacher_forced_nll']=float(torch.nn.functional.cross_entropy(logits[arm],targets))
     print(json.dumps(dict(model=name,revision=rev if not args.local else None,torch=torch.__version__,layers=records,
         metrics=metrics,steps=args.steps,prompts=len(ev),rounds=args.rounds,teacher_forced=True,partial_quantization=True,
         expanded_to_packed_decode_speedup=metrics['expanded']['median_decode_ms']/metrics['packed']['median_decode_ms'],

@@ -388,3 +388,14 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] H24 actual two-architecture pretrained partial-weight mixed-precision smoke on run 50041524369, artifacts 17108488309 (Pythia) and 17107789699 (SmolLM2). 59/58 next-token positions, separate calibration/admission/eval sequences. Mixed precision agreement 100%/98.28% vs uniform INT4 91.53%/91.38%; selected-layer payload reduction 74.58%/80.32%, both slower than FP32. Full-model/large benchmark, standardized independent corpus and generation still open.
 - [x] H25 retrieve actual per-arm fresh-process peak RSS/CPU/wall evidence. No meaningful peak RSS reduction for partial-model changes, all energy counters null. Dedicated host and independent sessions remain open.
 - [x] Preserve original scalar CUDA build; optional GTC_CUDA_TENSOR adds separate Ampere+ library. Hardware execution unverified.
+
+
+## Coordinated H12–H25 implementation follow-through (2026-12-17)
+
+- [x] Add bounded recursive rank-one certificate search/replay and cross-layer exact row dictionary (source and tests; new-head CI required).
+- [x] Add opt-in packed batch ABI, reusable scratch, restricted packed FX lowering, safe plan and meta-skeleton model bundle restoration (source and tests; new-head CI required).
+- [x] Add preallocated adaptive CPU KV cache and exact common-support collective (source and tests; new-head CI required).
+- [x] Add matched structured training pilot, extended two-model evaluation, isolated checkpoint resource probe and GPU validation script (evidence pending).
+- [ ] General TT/Tucker/butterfly/circuit discovery and independent scalable certificates.
+- [ ] Calibrated automatic batch dispatch, arbitrary graph fusion, native persistent KV handles and architecture-specific full pretrained compressed loading.
+- [ ] Actual GPU execution, standardized large-model evaluation, end-to-end training and multi-host throughput, dedicated energy and memory evidence.
