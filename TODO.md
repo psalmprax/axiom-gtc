@@ -432,3 +432,6 @@ See [H41–H57 evidence ledger](docs/h41-h57.md). Bounded prototypes are not pha
 - [x] Attention, normalization and GELU real-arithmetic bounds; sequential nonlinear shared dictionary.
 - [x] Full WikiText-2 workflow, real byte-language-model training and pinned Pythia-2.8B pilot.
 - [ ] Native pretrained transformer architecture, fully batched optimized prefill, certified IEEE roundoff, broader accuracy and repeatable dedicated-host speed comparison, actual AMX execution on capable hardware. No claim of completion until evidence.
+
+## H58–H67 implementation ledger
+See docs/h58-h67.md. Compiler SSA GCC/Clang/Rust/LLVM benchmark verified; Rust/C++ native latent parity verified. MLIR lowering, bounded superoptimisation, native pretrained GPT-NeoX, factor-preserving attention/normalization, measured kernel dispatch and fused batched native prefill are implemented and pending exact-head validation. Remaining: full pretrained mixed INT4/INT8 native restoration and batched execution, global IEEE/transcendental model proof, reliable accuracy-constrained superiority against ONNX and PyTorch, broader admitted cross-layer dictionaries, actual AMX/GPU/energy evidence on compatible dedicated hardware. Full WikiText-2 small-model evaluation and 2.8B sharded evaluation completed in run 50071469911; larger corpus evaluation remains outstanding.
