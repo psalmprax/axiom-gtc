@@ -26,3 +26,24 @@ class NativeNeoXTests(unittest.TestCase):
                     r.reset();z=r.run(x,last_only=True);r.reset();np.testing.assert_allclose(z,r.run(x)[-1:],atol=1e-5,rtol=1e-5)
                 finally:r.close()
             finally:op.close();q.close()
+
+    def test_packed_bundle(self):
+        import tempfile
+        from axiom_gtc.native_neox import NativeNeoX
+        from axiom_gtc.sharded_bundle import export_sharded,restore_sharded
+        from accelerate import init_empty_weights
+        torch.manual_seed(19);c=GPTNeoXConfig(vocab_size=97,hidden_size=32,num_hidden_layers=2,num_attention_heads=4,intermediate_size=64,max_position_embeddings=32,rotary_pct=.5,hidden_act='gelu')
+        m=GPTNeoXForCausalLM(c).eval().requires_grad_(False)
+        old=torch.get_float32_matmul_precision();torch.set_float32_matmul_precision('highest');self.addCleanup(torch.set_float32_matmul_precision,old)
+        layers={n:z for n,z in m.named_modules() if type(z) is torch.nn.Linear and z is not m.get_output_embeddings()}
+        for z in layers.values():z.weight.copy_(torch.randint(-7,8,z.weight.shape).float()/128)
+        cal={n:(torch.randn(5,z.in_features),torch.randn(6,z.in_features)) for n,z in layers.items()}
+        lib=os.environ['GTC_NATIVE_LIBRARY'];ids=np.arange(19,dtype=np.int64)
+        with tempfile.TemporaryDirectory() as d:
+            root=d+'/bundle';export_sharded(m,cal,root,atol=.001,rtol=.001,compress_vocab=True)
+            op=NativeNeoX.from_bundle(c,root,lib,capacity=32);self.addCleanup(op.close)
+            def factory():
+                with init_empty_weights(include_buffers=False):return GPTNeoXForCausalLM(c)
+            ref=restore_sharded(factory,root,lib,kernel='prefill')
+            with torch.no_grad():y=ref(torch.from_numpy(ids)[None],use_cache=False).logits[0].numpy()
+            np.testing.assert_allclose(op.run(ids),y,atol=5e-5,rtol=5e-5)

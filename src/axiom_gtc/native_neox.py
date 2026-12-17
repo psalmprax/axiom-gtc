@@ -7,19 +7,21 @@ import ctypes as C
 from threading import RLock
 import numpy as np
 class NativeNeoX:
-    def __init__(self,model,library,*,bits=32,vocab_bits=None,capacity=128):
+    def __init__(self,model,library,*,bits=32,vocab_bits=None,capacity=128,_packed=False):
         import torch
         from transformers import GPTNeoXForCausalLM
         if type(model) is not GPTNeoXForCausalLM or model.training or any(t.requires_grad or t.device.type!='cpu' or t.dtype!=torch.float32 for t in model.parameters()) or bits not in (8,16,32) or vocab_bits not in (None,8,16,32):raise ValueError('frozen CPU GPTNeoX FP32 source required')
         c=model.config;self.v=c.vocab_size;self.d=c.hidden_size;self.depth=c.num_hidden_layers;self.cap=capacity;self.position=0;self.bits=bits;self.vocab_bits=bits if vocab_bits is None else vocab_bits
         if c.hidden_act!='gelu' or getattr(c,'rope_scaling',None) is not None or type(capacity) is not int or not 1<=capacity<=min(c.max_position_embeddings,4096):raise ValueError('unsupported NeoX config')
         rot=int(c.hidden_size//c.num_attention_heads*c.rotary_pct)
-        theta=float(getattr(c,'rope_theta',c.rotary_emb_base));tied=model.gpt_neox.embed_in.weight is model.embed_out.weight
+        theta=float(getattr(c,'rope_theta',c.rotary_emb_base));tied=(model.gpt_neox.embed_in.table is model.embed_out.table if hasattr(model.gpt_neox.embed_in,'table') else model.gpt_neox.embed_in.weight is model.embed_out.weight)
         self._lib=C.CDLL(str(library));self._lock=RLock();self._handle=None
         lib=self._lib
         lib.gtc_neox_create.argtypes=[C.c_size_t]*7+[C.c_float]*2+[C.c_int]*2;lib.gtc_neox_create.restype=C.c_void_p
         lib.gtc_neox_destroy.argtypes=[C.c_void_p];lib.gtc_neox_destroy.restype=None
         lib.gtc_neox_matrix.argtypes=[C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_int];lib.gtc_neox_matrix.restype=C.c_int
+        lib.gtc_neox_packed_begin.argtypes=[C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t];lib.gtc_neox_packed_begin.restype=C.c_int
+        lib.gtc_neox_packed_rows.argtypes=[C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_int];lib.gtc_neox_packed_rows.restype=C.c_int
         lib.gtc_neox_norm.argtypes=[C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t];lib.gtc_neox_norm.restype=C.c_int
         lib.gtc_neox_weight_bytes.argtypes=[C.c_void_p];lib.gtc_neox_weight_bytes.restype=C.c_size_t
         lib.gtc_neox_reset.argtypes=[C.c_void_p];lib.gtc_neox_reset.restype=C.c_int
@@ -27,6 +29,28 @@ class NativeNeoX:
         self._handle=lib.gtc_neox_create(self.v,self.d,c.num_attention_heads,self.depth,c.intermediate_size,rot,capacity,c.layer_norm_eps,theta,int(c.use_parallel_residual),int(tied))
         if not self._handle:raise ValueError('NeoX native budget')
         def matrix(slot,mod,shape):
+            if _packed and (hasattr(mod,'ops') or hasattr(mod,'table')):
+                bias=getattr(mod,'bias',None);b=None if bias is None else bias.detach().contiguous().numpy()
+                if lib.gtc_neox_packed_begin(self._handle,slot,None if b is None else b.ctypes.data,0 if b is None else b.size):raise ValueError('packed matrix begin')
+                offset=0
+                def upload(bits,ids,w,s):
+                    ids=np.ascontiguousarray(ids,dtype=np.int64);w=w.detach().contiguous().numpy();s=None if s is None else s.detach().contiguous().numpy()
+                    if lib.gtc_neox_packed_rows(self._handle,slot,ids.ctypes.data,len(ids),w.ctypes.data,w.size,None if s is None else s.ctypes.data,0 if s is None else s.size,bits):raise ValueError('packed rows rejected')
+                if hasattr(mod,'table'):
+                    q,s=mod.table.q,mod.table.s
+                    if tuple(q.shape)!=shape:raise ValueError('packed vocabulary shape')
+                    for i in range(0,len(q),1024):upload(8,np.arange(i,min(i+1024,len(q))),q[i:i+1024],s[i:i+1024])
+                else:
+                    for op in mod.ops:
+                        p=op.plan
+                        if p.n!=shape[1]:raise ValueError('packed input shape')
+                        if p._dense is not None:upload(32,np.arange(offset,offset+p.o),p._dense,None)
+                        else:
+                            for bits,ids,w,s in p.parts:
+                                ids=ids.numpy();order=np.argsort(ids);upload(bits,ids[order]+offset,w[order],None if s is None else s[order])
+                        offset+=p.o
+                    if offset!=shape[0]:raise ValueError('packed output shape')
+                return
             if tuple(mod.weight.shape)!=shape:raise ValueError('matrix shape')
             w=mod.weight.detach().contiguous().numpy();bias=getattr(mod,'bias',None);b=None if bias is None else bias.detach().contiguous().numpy()
             if b is not None and b.shape!=(shape[0],):raise ValueError('bias shape')
@@ -46,6 +70,20 @@ class NativeNeoX:
             norm(self.depth,model.gpt_neox.final_layer_norm)
             self.weight_bytes=int(lib.gtc_neox_weight_bytes(self._handle));self.cache_bytes=2*self.depth*self.cap*self.d*4
         except BaseException:self.close();raise
+    @classmethod
+    def from_bundle(cls,config,path,library,*,capacity=128):
+        """Restore validated sharded payloads, then copy packed rows to native.
+        During conversion two packed copies coexist; no dense transformer body.
+        """
+        from accelerate import init_empty_weights
+        from transformers import GPTNeoXForCausalLM
+        from .sharded_bundle import restore_sharded
+        def factory():
+            with init_empty_weights(include_buffers=False):
+                return GPTNeoXForCausalLM(config)
+        model=restore_sharded(factory,path,library,kernel='prefill')
+        if not hasattr(model.gpt_neox.embed_in,'table'):model.tie_weights()
+        return cls(model,library,capacity=capacity,_packed=True)
     def reset(self):
         with self._lock:
             if not self._handle:raise ValueError('closed')

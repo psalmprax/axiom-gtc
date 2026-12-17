@@ -51,8 +51,27 @@ void tile_quant(const T*w,const float*x,S n,S rows,float*out){
  }
 }
 #endif
+int nibble(uint8_t a,S i){const int v=(a>>((i&1)*4))&15;return v<8?v:v-16;}
+float dot4(const uint8_t*w,const float*x,S n){float z=0;for(S i=0;i<n;++i)z+=float(nibble(w[i/2],i))*x[i];return z;}
+#ifdef GTC_NEOX_AVX
+__attribute__((target("avx2,fma")))
+float dot4_avx(const uint8_t*w,const float*x,S n){
+ __m256 a=_mm256_setzero_ps();S i=0;
+ for(;i+8<=n;i+=8){
+  uint32_t v;std::memcpy(&v,w+i/2,4);
+  const auto p=_mm_cvtsi32_si128(static_cast<int>(v));
+  const auto mask=_mm_set1_epi8(15),sign=_mm_set1_epi8(8);
+  const auto lo=_mm_and_si128(p,mask),hi=_mm_and_si128(_mm_srli_epi16(p,4),mask);
+  const auto s=_mm_sub_epi8(_mm_xor_si128(_mm_unpacklo_epi8(lo,hi),sign),sign);
+  a=_mm256_fmadd_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(s)),_mm256_loadu_ps(x+i),a);
+ }
+ alignas(32) float z[8];_mm256_store_ps(z,a);float sum=0;for(float v:z)sum+=v;
+ for(;i<n;++i){sum+=float(nibble(w[i/2],i))*x[i];}return sum;
+}
+#endif
 struct Matrix{
  S o=0,n=0;int bits=0;std::vector<float> f,s,b;std::vector<int8_t> q;std::vector<int16_t> q16;
+ std::vector<uint8_t> q4,kind;std::vector<S> offset;S filled=0;
  bool init(const float*w,const float*bias,S out,S in,int precision){
   o=out;n=in;bits=precision;if(bias)b.assign(bias,bias+o);
   if(bits==32)f.assign(w,w+o*n);
@@ -69,10 +88,12 @@ struct Matrix{
   }
   return true;
  }
+ bool ready()const{return bits!=0&&(bits!=1||filled==o);}
  void lookup(S row,float*out)const{
+  if(bits==1){const S j=offset[row];for(S i=0;i<n;++i){out[i]=kind[row]==32?f[j*n+i]:(kind[row]==4?float(nibble(q4[j*((n+1)/2)+i/2],i)):float(q[j*n+i]))*s[row];}return;}
   for(S i=0;i<n;++i)out[i]=bits==32?f[row*n+i]:(bits==8?float(q[row*n+i]):float(q16[row*n+i]))*s[row];
  }
- size_t bytes()const{return sizeof(float)*(f.size()+s.size()+b.size())+q.size()+sizeof(int16_t)*q16.size();}
+ size_t bytes()const{return sizeof(float)*(f.size()+s.size()+b.size())+q.size()+sizeof(int16_t)*q16.size()+q4.size()+kind.size()+sizeof(S)*offset.size();}
 };
 struct Engine{
  S v,d,h,l,m,rot,cap,hd,pos=0,block_rows;float eps;bool parallel,tied;
@@ -82,23 +103,32 @@ struct Engine{
  using FD=float(*)(const float*,const float*,S);using QD=float(*)(const int8_t*,const float*,S);
  FD fd=dot_f;QD qd=dot_q<int8_t>;
  using Q16D=float(*)(const int16_t*,const float*,S);Q16D q16d=dot_q<int16_t>;bool avx=false;
+ using Q4D=float(*)(const uint8_t*,const float*,S);Q4D q4d=dot4;
  Engine(S V,S D,S H,S L,S M,S R,S C,float E,float theta,bool P,bool T):
  v(V),d(D),h(H),l(L),m(M),rot(R),cap(C),hd(D/H),block_rows(std::min(S(32),C)),eps(E),parallel(P),tied(T),
  matrices(2+4*L),norms(L+1),keys(L*C*D),values(L*C*D),cosine(C*(R/2)),sine(C*(R/2)),
  x(D),u(D),qkv(3*D),query(D),att(D),attout(D),hidden(M),mlp(D),score(C),output(V),bx(block_rows*D),bu(block_rows*D),bqkv(block_rows*3*D),batt(block_rows*D),battout(block_rows*D),bhidden(block_rows*M),bmlp(block_rows*D){
 #ifdef GTC_NEOX_AVX
- if(__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma")){fd=dot_f_avx;qd=dot_q_avx<int8_t>;q16d=dot_q_avx<int16_t>;avx=true;}
+ if(__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma")){fd=dot_f_avx;qd=dot_q_avx<int8_t>;q16d=dot_q_avx<int16_t>;q4d=dot4_avx;avx=true;}
 #endif
  for(S j=0;j<rot/2;++j){const float freq=static_cast<float>(std::pow(double(theta),-2.*double(j)/double(rot)));
   for(S p=0;p<cap;++p){const float t=float(p)*freq;cosine[p*(rot/2)+j]=std::cos(t);sine[p*(rot/2)+j]=std::sin(t);}
  }
  }
  bool ready()const{
-  for(S j=0;j<matrices.size();++j){if(j==1&&tied)continue;if(!matrices[j].bits)return false;}
+  for(S j=0;j<matrices.size();++j){if(j==1&&tied)continue;if(!matrices[j].ready())return false;}
   return std::all_of(norms.begin(),norms.end(),[](const auto& a){return !a.empty();});
  }
+ float rowdot(const Matrix&a,S j,const float*in)const{
+  if(a.bits==1){const S k=a.offset[j];switch(a.kind[j]){
+   case 32:return fd(a.f.data()+k*a.n,in,a.n);
+   case 4:return q4d(a.q4.data()+k*((a.n+1)/2),in,a.n)*a.s[j];
+   default:return qd(a.q.data()+k*a.n,in,a.n)*a.s[j];
+  }}
+  return a.bits==32?fd(a.f.data()+j*a.n,in,a.n):(a.bits==8?qd(a.q.data()+j*a.n,in,a.n):q16d(a.q16.data()+j*a.n,in,a.n))*a.s[j];
+ }
  void mat(const Matrix&a,const float*in,float*out)const{
-  for(S j=0;j<a.o;++j){const float z=a.bits==32?fd(a.f.data()+j*a.n,in,a.n):(a.bits==8?qd(a.q.data()+j*a.n,in,a.n):q16d(a.q16.data()+j*a.n,in,a.n))*a.s[j];out[j]=z+(a.b.empty()?0.f:a.b[j]);}
+  for(S j=0;j<a.o;++j){const float z=rowdot(a,j,in);out[j]=z+(a.b.empty()?0.f:a.b[j]);}
  }
  void norm(const float*g,const float*b,const float*in,float*out)const{
   double mean=0,var=0;for(S i=0;i<d;++i)mean+=in[i];mean/=double(d);
@@ -147,7 +177,7 @@ struct Engine{
    for(S r0=0;r0<rows;r0+=4){
     const S count=std::min(S(4),rows-r0);float tmp[4];
 #ifdef GTC_NEOX_AVX
-    if(avx&&a.bits!=32){
+    if(avx&&(a.bits==8||a.bits==16)){
      if(a.bits==8)tile_quant(a.q.data()+j*a.n,in+r0*a.n,a.n,count,tmp);
      else tile_quant(a.q16.data()+j*a.n,in+r0*a.n,a.n,count,tmp);
      for(S t=0;t<count;++t)tmp[t]*=a.s[j];
@@ -155,7 +185,7 @@ struct Engine{
 #endif
     for(S t=0;t<count;++t){
      const float*x0=in+(r0+t)*a.n;
-     tmp[t]=a.bits==32?fd(a.f.data()+j*a.n,x0,a.n):(a.bits==8?qd(a.q.data()+j*a.n,x0,a.n):q16d(a.q16.data()+j*a.n,x0,a.n))*a.s[j];
+     tmp[t]=rowdot(a,j,x0);
     }
     for(S t=0;t<count;++t)out[(r0+t)*a.o+j]=tmp[t]+bias;
    }
@@ -205,8 +235,8 @@ struct Engine{
 bool finite(const float*p,S n){return p&&std::all_of(p,p+n,[](float a){return std::isfinite(a);});}
 }
 extern "C" void* gtc_neox_create(S v,S d,S h,S l,S m,S rot,S cap,float eps,float theta,int parallel,int tied){
- if(v<2||v>65536||d<4||d>1024||!h||h>d||d%h||!l||l>24||m<d||m>4096||rot<2||rot>d/h||rot%2||!cap||cap>4096||!std::isfinite(eps)||eps<=0||!std::isfinite(theta)||theta<=1||(parallel!=0&&parallel!=1)||(tied!=0&&tied!=1))return nullptr;
- if(l*cap*d>15000000||(2-S(tied))*v*d+l*(4*d*d+2*d*m)>160000000)return nullptr;
+ if(v<2||v>65536||d<4||d>4096||!h||h>d||d%h||!l||l>40||m<d||m>16384||rot<2||rot>d/h||rot%2||!cap||cap>4096||!std::isfinite(eps)||eps<=0||!std::isfinite(theta)||theta<=1||(parallel!=0&&parallel!=1)||(tied!=0&&tied!=1))return nullptr;
+ if(l*cap*d>15000000||(2-S(tied))*v*d+l*(4*d*d+2*d*m)>8000000000ULL)return nullptr;
  try{return new Engine(v,d,h,l,m,rot,cap,eps,theta,parallel!=0,tied!=0);}catch(...){return nullptr;}
 }
 extern "C" void gtc_neox_destroy(void*h){delete static_cast<Engine*>(h);}
@@ -217,6 +247,34 @@ extern "C" int gtc_neox_matrix(void*h,S slot,const float*w,S wn,const float*b,S 
  if(slot>=2){switch((slot-2)%4){case 0:o=3*e.d;break;case 1:o=e.d;break;case 2:o=e.m;break;default:o=e.d;n=e.m;break;}}
  if(wn!=o*n||!finite(w,wn)||(b?(bn!=o||slot<2||!finite(b,bn)):bn!=0))return 1;
  try{Matrix a;a.init(w,b,o,n,bits);e.matrices[slot]=std::move(a);return 0;}catch(...){return 2;}
+}
+extern "C" int gtc_neox_packed_begin(void*h,S slot,const float*b,S bn){
+ if(!h)return 1;
+ auto&e=*static_cast<Engine*>(h);
+ if(e.pos||slot>=e.matrices.size()||e.matrices[slot].bits||(slot==1&&e.tied))return 1;
+ S o=e.v,n=e.d;
+ if(slot>=2){switch((slot-2)%4){case 0:o=3*e.d;break;case 1:o=e.d;break;case 2:o=e.m;break;default:o=e.d;n=e.m;break;}}
+ if(b?(bn!=o||slot<2||!finite(b,bn)):bn!=0)return 1;
+ try{Matrix a;a.o=o;a.n=n;a.bits=1;a.kind.resize(o);a.offset.resize(o);a.s.resize(o,1.f);if(b)a.b.assign(b,b+o);e.matrices[slot]=std::move(a);return 0;}catch(...){return 2;}
+}
+extern "C" int gtc_neox_packed_rows(void*h,S slot,const int64_t*ids,S count,const void*w,S wn,const float*s,S sn,int bits){
+ if(!h||!ids||!w||!count||(bits!=4&&bits!=8&&bits!=32))return 1;
+ auto&e=*static_cast<Engine*>(h);if(e.pos||slot>=e.matrices.size())return 1;
+ auto&a=e.matrices[slot];if(a.bits!=1||count>a.o-a.filled)return 1;
+ const S stride=bits==4?(a.n+1)/2:a.n;
+ if(wn!=count*stride||(bits==32?(s||sn||!finite(static_cast<const float*>(w),wn)):(!s||sn!=count||!finite(s,sn))))return 1;
+ for(S i=0;i<count;++i){
+  if(ids[i]<0||S(ids[i])>=a.o||a.kind[S(ids[i])]||(i&&ids[i]<=ids[i-1]))return 1;
+  if(bits!=32&&(s[i]<=0||s[i]>std::numeric_limits<float>::max()/128.f))return 1;
+ }
+ try{
+  const S base=bits==4?a.q4.size()/stride:bits==8?a.q.size()/stride:a.f.size()/stride;
+  if(bits==4){const auto*p=static_cast<const uint8_t*>(w);a.q4.insert(a.q4.end(),p,p+wn);}
+  else if(bits==8){const auto*p=static_cast<const int8_t*>(w);a.q.insert(a.q.end(),p,p+wn);}
+  else{const auto*p=static_cast<const float*>(w);a.f.insert(a.f.end(),p,p+wn);}
+  for(S i=0;i<count;++i){const S j=S(ids[i]);a.kind[j]=uint8_t(bits);a.offset[j]=base+i;if(bits!=32)a.s[j]=s[i];}
+  a.filled+=count;return 0;
+ }catch(...){return 2;}
 }
 extern "C" int gtc_neox_norm(void*h,S layer,const float*x,S count){
  if(!h)return 1;
