@@ -29,3 +29,28 @@ extern "C" int gtc_causal_group64(const double*q,const double*k,const double*v,d
   }*unique=counts.size();std::copy(result.begin(),result.end(),y);return 0;
  }catch(...){return 2;}
 }
+
+extern "C" int gtc_kv_group_step64(const double*q,const double*k,const double*v,double*keys,double*sums,double*counts,double*scores,double*y,size_t d,size_t e,size_t capacity,size_t used,size_t index){
+ if(!q||!k||!v||!keys||!sums||!counts||!scores||!y||!d||!e||!capacity||capacity>16384||d>4096||e>4096||capacity>10000000/(d+e)||used>capacity||index>used||(index==used&&used==capacity))return 1;
+ const bool fresh=index==used;const size_t u=used+(fresh?1:0);
+ for(size_t t=0;t<d;++t)if(!std::isfinite(q[t])||!std::isfinite(k[t])||(!fresh&&k[t]!=keys[index*d+t]))return 1;
+ for(size_t t=0;t<e;++t)if(!std::isfinite(v[t])||!std::isfinite((fresh?0:sums[index*e+t])+v[t]))return 1;
+ double hi=-INFINITY;const double scale=1/std::sqrt(double(d));
+ for(size_t a=0;a<u;++a){
+  if(a<used&&(!std::isfinite(counts[a])||counts[a]<1||counts[a]>double(capacity)))return 1;
+  const double* key=(fresh&&a==index)?k:keys+a*d;double z=0;
+  for(size_t t=0;t<d;++t)z+=q[t]*key[t];
+  scores[a]=z*scale;if(!std::isfinite(scores[a]))return 1;hi=std::max(hi,scores[a]);
+ }
+ std::fill(y,y+e,0);double denom=0;
+ for(size_t a=0;a<u;++a){
+  const double p=std::exp(scores[a]-hi);const double count=(fresh&&a==index?0:counts[a])+(a==index?1:0);
+  denom+=p*count;
+  for(size_t t=0;t<e;++t){double s=(fresh&&a==index?0:sums[a*e+t])+(a==index?v[t]:0);y[t]+=p*s;}
+ }
+ for(size_t t=0;t<e;++t){y[t]/=denom;if(!std::isfinite(y[t]))return 1;}
+ // Commit cache only after all numerical checks pass.
+ if(fresh){std::copy(k,k+d,keys+index*d);std::copy(v,v+e,sums+index*e);counts[index]=1;}
+ else{for(size_t t=0;t<e;++t)sums[index*e+t]+=v[t];counts[index]+=1;}
+ return 0;
+}

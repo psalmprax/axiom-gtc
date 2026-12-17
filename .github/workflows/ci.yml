@@ -212,6 +212,11 @@ jobs:
           bash benchmarks/mixed_resource.sh ${{ matrix.model }} build/mixed
           python benchmarks/pretrained_decode.py --model ${{ matrix.model }} --library build/native/libaxiom_gtc_native.so | tee build/mixed/cached-decode.jsonl
           python benchmarks/pretrained_decode.py --model ${{ matrix.model }} --library build/native/libaxiom_gtc_native.so --extended --layers 8 | tee build/mixed/extended-decode.jsonl
+          python -m pip install accelerate==1.10.1
+          python benchmarks/pretrained_bundle.py --model ${{ matrix.model }} --arm prepare --path build/pretrained-bundle --library build/native/libaxiom_gtc_native.so | tee build/mixed/bundle-prepare.jsonl
+          for arm in dense packed; do
+            python benchmarks/hybrid_resource_probe.py --output "build/mixed/bundle-$arm.jsonl" -- python benchmarks/pretrained_bundle.py --model ${{ matrix.model }} --arm "$arm" --path build/pretrained-bundle --library build/native/libaxiom_gtc_native.so | tee "build/mixed/bundle-$arm-resource.jsonl"
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: pretrained-mixed-${{ matrix.model }}
