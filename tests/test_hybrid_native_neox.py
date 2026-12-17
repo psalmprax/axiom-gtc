@@ -140,3 +140,15 @@ class NativeNeoXTests(unittest.TestCase):
                         self.assertEqual(rc,0)
                         np.testing.assert_array_equal(x,a[:rows].astype(np.int64)@w.astype(np.int64))
                         np.testing.assert_array_equal(y,b[:rows].astype(np.int64)@w.astype(np.int64))
+
+    def test_bounded_blas_prefill(self):
+        from axiom_gtc.native_neox import NativeNeoX
+        torch.manual_seed(81);c=GPTNeoXConfig(vocab_size=1025,hidden_size=256,num_hidden_layers=1,num_attention_heads=4,intermediate_size=1024,max_position_embeddings=32,rotary_pct=.5,hidden_act='gelu')
+        m=GPTNeoXForCausalLM(c).eval().requires_grad_(False);lib=os.environ['GTC_NATIVE_LIBRARY']
+        a=NativeNeoX(m,lib,bits=8,capacity=32,threads=2);self.addCleanup(a.close)
+        b=NativeNeoX(m,lib,bits=8,capacity=32,threads=2);self.addCleanup(b.close)
+        if not b.blas_available:self.skipTest('optional matched-thread OpenBLAS unavailable')
+        b.enable_blas_prefill();ids=np.arange(19,dtype=np.int64)
+        np.testing.assert_allclose(a.run(ids[:16]),b.run(ids[:16]),atol=5e-5,rtol=5e-5)
+        for i in range(16,19):np.testing.assert_allclose(a.run(ids[i:i+1]),b.run(ids[i:i+1]),atol=5e-5,rtol=5e-5)
+        b.reset();b.enable_blas_prefill(False);a.reset();np.testing.assert_array_equal(a.run(ids),b.run(ids))

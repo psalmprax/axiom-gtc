@@ -35,7 +35,7 @@ def main():
     import pyarrow.parquet as pq
     from axiom_gtc.model_bundle import load_bundle
     from axiom_gtc.sharded_bundle import restore_sharded
-    p=argparse.ArgumentParser();p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--arm',choices=('dense','packed','int8','native','native-residual-prefill'),required=True);p.add_argument('--sharded',action='store_true');p.add_argument('--max-tokens',type=int,default=512);p.add_argument('--window',type=int,default=64);p.add_argument('--stride',type=int,default=32);p.add_argument('--threads',type=int,default=1);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--arm',choices=('dense','packed','int8','native','native-residual-prefill','native-blas'),required=True);p.add_argument('--sharded',action='store_true');p.add_argument('--max-tokens',type=int,default=512);p.add_argument('--window',type=int,default=64);p.add_argument('--stride',type=int,default=32);p.add_argument('--threads',type=int,default=1);a=p.parse_args()
     if a.arm.startswith('native') and not a.sharded:raise ValueError('native corpus requires sharded bundle')
     if not 0<=a.max_tokens<=1000000 or a.max_tokens==1 or not 1<=a.threads<=8:raise ValueError('corpus budget')
     torch.set_num_threads(a.threads);torch.set_float32_matmul_precision('highest')
@@ -60,6 +60,7 @@ def main():
             from axiom_gtc.native_neox import NativeNeoX
             from types import SimpleNamespace
             native=NativeNeoX.from_bundle(config,root/'bundle',a.library,capacity=a.window,threads=a.threads)
+            if a.arm=='native-blas':native.enable_blas_prefill()
             if a.arm=='native-residual-prefill':native.enable_residual(.02,prefill=True)
             def model(input_ids,use_cache=False):
                 if use_cache:raise ValueError('corpus windows are independent')

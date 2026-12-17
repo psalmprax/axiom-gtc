@@ -92,6 +92,18 @@ class NativeNeoX:
         model=restore_sharded(factory,path,library,kernel='prefill',_native_stream=True)
         if not hasattr(model.gpt_neox.embed_in,'table'):model.tie_weights()
         return cls(model,library,capacity=capacity,threads=threads,_packed=True)
+    @property
+    def blas_available(self):
+        with self._lock:
+            if not self._handle:raise ValueError('closed')
+            self._lib.gtc_neox_blas_available.argtypes=[C.c_void_p];self._lib.gtc_neox_blas_available.restype=C.c_int
+            return bool(self._lib.gtc_neox_blas_available(self._handle))
+    def enable_blas_prefill(self,enabled=True):
+        """Bounded tile dequantization plus OpenBLAS; never whole-model expansion."""
+        with self._lock:
+            if not self._handle or self.position or type(enabled) is not bool:raise ValueError('configure at reset')
+            self._lib.gtc_neox_blas_prefill.argtypes=[C.c_void_p,C.c_int];self._lib.gtc_neox_blas_prefill.restype=C.c_int
+            if self._lib.gtc_neox_blas_prefill(self._handle,int(enabled)):raise ValueError('BLAS unavailable or incompatible thread/prefill policy')
     def enable_residual(self,atol=.02,*,prefill=False):
         """Opt-in AVX2/VNNI residual activation approximation for decoding and optional prefill.
         Each quantized row is admitted by a real residual bound; no full-model

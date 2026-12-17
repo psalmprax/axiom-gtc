@@ -3,7 +3,7 @@ import json,sys,math
 from pathlib import Path
 def main():
     root=Path(sys.argv[1])
-    rows={a:json.loads((root/f'corpus-{a}.jsonl').read_text()) for a in ('dense','packed','native')+ (('native-residual-prefill',) if (root/'corpus-native-residual-prefill.jsonl').is_file() else ())}
+    rows={a:json.loads((root/f'corpus-{a}.jsonl').read_text()) for a in ('dense','packed','native')+tuple(a for a in ('native-residual-prefill','native-blas') if (root/('corpus-'+a+'.jsonl')).is_file())}
     keys=('dataset','dataset_revision','dataset_sha256','split','token_ids_sha256','model_revision','corpus_tokens','evaluated_tokens','window','stride','full_test_split')
     base=rows['dense']
     if any(any(r[k]!=base[k] for k in keys) or r['arm']!=a or not math.isfinite(r['nll']) or r['evaluated_tokens']<1 for a,r in rows.items()):raise ValueError('incompatible corpus evidence')
