@@ -202,3 +202,21 @@ matrix-root expansion or recursive geometric scheduling. The predictor,
 matrix-root and shared-pencil modules have not yet been composed into
 the complete recursive Fourier algorithm; fixed-tape bit-cost proof
 and general sub-n-log-n multiplication remain open.
+
+## Composed finite geometry and spectral repair
+
+fourier_composed.py combines existing source-derived components on
+16 independent rows of 256 field entries. Each shift beta has two
+rows, L(a,b)=(b,P_beta a) gives L^2=P_beta I. Its linear operator
+is evaluated through the finite optimized geometric shared-pencil,
+using row-scaled single-query transfers. The common spectral
+coordinates are Walsh, query eigenvalues come from the distinguished
+and auxiliary bit-pair products. Four exceptional rows per frequency
+are corrected by four Vandermonde checks and the Hermite lift.
+16 selected basis inputs (one per row) and six seeded random batches
+matched an independent full spectral product reference. This is not
+exhaustive basis validation. Each execution uses four predictor
+applications, eight matrix-root stages, 16 full row conversions
+and 576 geometric pair-kernel calls. The small construction does
+not save total work; no recursive general geometric execution or
+fixed-tape sub-n-log-n algorithm/proof audit is claimed.

@@ -85,3 +85,39 @@ Attention 1024 tokens 10352.588 vs 3426.697 us optimized SDPA.
 Do not enable these experimental paths as general defaults.
 No TensorFlow/GPU or real pretrained transformer result; no energy
 counter. Full model throughput on controlled hardware remains open.
+
+### Streaming tap refinement and stronger model comparison
+
+The native convolution now validates the nonzero count and work limit
+in a first scan, then streams nonzero weights directly into clipped
+output regions. This removes the per-nonzero Tap vector. Six matched
+old/new isolated cases, 13 randomized paired rounds, exact equality:
+1D dense 2937.958 to 887.270 us (3.31x); 2D sparse 93.929 to 44.666
+us; 3D cases near parity. No allocated tap metadata; not a measured
+peak RSS reduction. [Raw timing](neural-native-streaming-isolated.csv).
+
+[Reproduced final pilot](neural-trained-digits-isolated.jsonl) used
+225 correctness checks, NumPy 2.3.5, sklearn 1.8.0, Torch 2.10.0+cpu.
+Nine rotated full calls including allocation, validation and conversions.
+Sparse CNN: 107.899/78.115/127.438 us vs Torch float64
+652.103/414.602/374.132 us; dense native still slower. Digit model
+accuracy unchanged from preceding pilot. Full quantized inference:
+398.798 us for 450 inputs vs NumPy quantized reference 1669.004 us
+(4.19x), but float32 Torch model 99.116 us (native quantized 4.02x
+slower). Different precision/accuracy, no optimized quantized baseline.
+Weight payload only: INT4 8x smaller than float32, zlib exact float
+weight bytes 1.07x smaller. Float accuracy 97.11%, INT4/INT8 96.44%.
+Batch throughput inferred from timed batch, not online serving.
+Process peak RSS 384984 KiB includes training, PyTorch, NumPy and
+inputs; not attributable to inference. Attention tiled 1024 token
+11728.361 us vs SDPA 3266.922 us; peak tile scores 16x fewer than
+naive dense scores but no proof of memory savings over fused SDPA.
+The C++ neural backend has no backward kernel, native CUDA, SIMD
+specialization or general framework graph integration.
+
+Reproduce with GTC_NATIVE_LIBRARY set, PYTHONPATH=src:
+python benchmarks/neural_trained_digits.py. Optional TensorFlow CPU
+comparison and CUDA Torch attention harness in neural_frameworks.py;
+CI job installs TensorFlow CPU 2.20.0 and verifies six grouped cases.
+CUDA is not available on the local host; optional GPU harness uses
+Torch CUDA, not a native AXIOM-GTC GPU backend. No energy estimate.

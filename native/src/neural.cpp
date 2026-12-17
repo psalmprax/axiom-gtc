@@ -13,14 +13,13 @@ extern "C" int gtc_neural_conv_i8(const int8_t* x,const int8_t* w,int64_t* y,con
     size_t cg=ci/groups,og=co/groups;
     if(batch>10000000/ci||batch*ci>10000000/s||co>10000000/cg||co*cg>10000000/k||batch>10000000/co||batch*co>10000000/o)return 1;
     if(xn!=batch*ci*s||wn!=co*cg*k||yn!=batch*co*o)return 1;
-    struct Tap{size_t c,a,b,d;int v;};
-    try {
-        std::vector<std::vector<Tap>> taps(co);size_t total=0;
-        for(size_t j=0;j<co;++j)for(size_t c=0;c<cg;++c)for(size_t q=0;q<k;++q){int v=w[(j*cg+c)*k+q];if(v){taps[j].push_back({c,q/(kernel[1]*kernel[2]),q/kernel[2]%kernel[1],q%kernel[2],v});++total;}}
-        if(total&&batch*o>200000000/total)return 1;
-        std::fill(y,y+yn,0);
-        for(size_t j=0;j<co;++j)for(const auto& t:taps[j]){
-            const size_t offsets[3]={t.a*dilation[0],t.b*dilation[1],t.d*dilation[2]};
+    size_t total=0;
+    for(size_t i=0;i<wn;++i)total+=w[i]!=0;
+    if(total&&batch*o>200000000/total)return 1;
+    std::fill(y,y+yn,0);
+    for(size_t j=0;j<co;++j)for(size_t channel=0;channel<cg;++channel)for(size_t kidx=0;kidx<k;++kidx){
+        const int weight=w[(j*cg+channel)*k+kidx];if(!weight)continue;
+            const size_t offsets[3]={(kidx/(kernel[1]*kernel[2]))*dilation[0],(kidx/kernel[2]%kernel[1])*dilation[1],(kidx%kernel[2])*dilation[2]};
             size_t lo[3],hi[3];bool empty=false;
             for(size_t q=0;q<3;++q){
                 lo[q]=pad[q]>offsets[q]?(pad[q]-offsets[q]+stride[q]-1)/stride[q]:0;
@@ -28,18 +27,17 @@ extern "C" int gtc_neural_conv_i8(const int8_t* x,const int8_t* w,int64_t* y,con
                 if(lo[q]>=hi[q])empty=true;
             }
             if(empty)continue;
-            size_t c=j/og*cg+t.c;
+            size_t c=j/og*cg+channel;
             for(size_t n=0;n<batch;++n)for(size_t a=lo[0];a<hi[0];++a)for(size_t b=lo[1];b<hi[1];++b){
                 const size_t i0=a*stride[0]+offsets[0]-pad[0],i1=b*stride[1]+offsets[1]-pad[1],i2=lo[2]*stride[2]+offsets[2]-pad[2];
                 const int8_t* src=x+(n*ci+c)*s+(i0*shape[1]+i1)*shape[2]+i2;
                 int64_t* dst=y+(n*co+j)*o+(a*os[1]+b)*os[2]+lo[2];
-                const size_t count=hi[2]-lo[2];const int v=t.v;
+                const size_t count=hi[2]-lo[2];const int v=weight;
                 if(stride[2]==1){for(size_t d=0;d<count;++d)dst[d]+=static_cast<int64_t>(int(src[d])-zero)*v;}
                 else for(size_t d=0;d<count;++d)dst[d]+=static_cast<int64_t>(int(src[d*stride[2]])-zero)*v;
             }
         }
-        return 0;
-    }catch(...){return 2;}
+    return 0;
 }
 extern "C" int gtc_neural_linear_i4(const int8_t* x,const uint8_t* w,int64_t* y,size_t rows,size_t in,size_t out,size_t xn,size_t wn,size_t yn,int zero){
     if(!x||!w||!y||!rows||!in||!out||zero< -128||zero>127||in>1000000||out>1000000||rows>1000000)return 1;

@@ -32,3 +32,24 @@ reproducible starting harness, not all of those measurements.
 Prepared-operand GMP/FLINT and polynomial comparisons are separate
 fairness requirements. Hardware validation remains OPEN until
 real dedicated-host records are reviewed.
+
+Neural dedicated-host pilot: set GTC_NATIVE_LIBRARY to the clean built
+library and PYTHONPATH=src; run benchmarks/neural_trained_digits.py
+with NumPy, sklearn and CPU Torch; run benchmarks/neural_frameworks.py
+with --library and --require-tensorflow. Use --cuda on a compatible
+Torch CUDA host; timings synchronize the GPU and report allocated
+device peak, but no native CUDA kernels are present. On this host
+no CUDA device or readable hardware energy counter was available.
+For meaningful energy comparison, measure dedicated-domain idle and
+load with long repeated runs, same batch and precision, do not
+infer energy from elapsed time. Neural benchmark currently records
+process peak RSS only; dedicated measurement remains uncompleted.
+
+Wide product worker calibration is exposed through
+calibrate_wide_workers(ws,training,holdout). Separate matched samples,
+no online timing; one lane fallback on unknown shapes. Local three
+class pilot (isolated native ABI with dense decode): 1024 random
+1024-bit factors selected four workers, held-out 1.599x; 512 random
+and repeated 1024-factor classes retained one. Count/byte bucket
+does not characterize all distributions; retain profile only for
+the workload family and host used to calibrate it.

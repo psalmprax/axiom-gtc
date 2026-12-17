@@ -1,0 +1,11 @@
+{"initial_checks":224}
+{"conv":1,"density":0.05,"nnz":58,"native_us":107.899,"torch_f64_us":652.103}
+{"conv":1,"density":1.0,"nnz":943,"native_us":1327.85,"torch_f64_us":567.617}
+{"conv":2,"density":0.05,"nnz":40,"native_us":78.115,"torch_f64_us":414.602}
+{"conv":2,"density":1.0,"nnz":751,"native_us":950.062,"torch_f64_us":360.112}
+{"conv":3,"density":0.05,"nnz":39,"native_us":127.438,"torch_f64_us":374.132}
+{"conv":3,"density":1.0,"nnz":802,"native_us":2304.922,"torch_f64_us":468.892}
+{"model":"digits MLP 64-64-10","train":1347,"test":450,"float_correct":437,"quant_correct":434,"quant_prediction_agreement":442,"float_weight_bytes":18944,"lossless_zlib_bytes":17707,"int8_weight_bytes":4736,"int4_weight_bytes":2368,"bias_bytes":296,"scale_bytes":16,"float_torch_batch_us":99.116,"native_batch_us":398.798,"numpy_batch_us":1669.004,"peak_rss_kib":384984}
+{"attention":256,"blocked_us":693.814,"sdpa_us":275.136,"tile_score_entries":32768,"full_score_entries":131072}
+{"attention":1024,"blocked_us":11728.361,"sdpa_us":3266.922,"tile_score_entries":131072,"full_score_entries":2097152}
+{"total_checks":225}

@@ -101,3 +101,6 @@ __all__ += ['SparsePolynomial']
 
 from .worker_calibration import SparseWorkerProfile, calibrate_sparse_workers
 __all__ += ['SparseWorkerProfile','calibrate_sparse_workers']
+
+from .wide_calibration import WideWorkerProfile, calibrate_wide_workers
+__all__ += ['WideWorkerProfile','calibrate_wide_workers']
