@@ -5,7 +5,7 @@ operation estimates are not timings. All routes have int64 execution bounds
 for int16 activations and int8 reference coefficients.
 """
 from dataclasses import dataclass
-from math import gcd,isqrt
+from math import gcd,isqrt,lcm
 import numpy as np
 
 @dataclass(frozen=True)
@@ -54,6 +54,11 @@ def _apply(p,x,convolution='direct'):
     if kind=='kron':
         a,b=d;z=x.reshape(len(x),a.shape[1],b.shape[1])@b.astype(np.int64).T
         return np.einsum('ij,bjk->bik',a.astype(np.int64),z).reshape(len(x),o)
+    if kind=='rational_low_rank':
+        a,b,den=d
+        z=(x@b.astype(np.int64).T)@a.astype(np.int64).T
+        if np.any(z%den):raise ArithmeticError('nonintegral factor result')
+        return z//den
     if kind=='rank1_sparse':
         a,b,rr,cc,v=d;y=(x@b.astype(np.int64))[:,None]*a.astype(np.int64)[None,:]
         for i,j,z in zip(rr,cc,v):y[:,i]+=x[:,j]*int(z)
@@ -74,6 +79,10 @@ def coefficient(p,i,j):
     if k=='hadamard':return int(d[0])*(-1 if (i&j).bit_count()%2 else 1)
     if k=='kron':
         a,b=d;return int(a[i//b.shape[0],j//b.shape[1]])*int(b[i%b.shape[0],j%b.shape[1]])
+    if k=='rational_low_rank':
+        a,b,den=d;z=sum(int(x)*int(y) for x,y in zip(a[i],b[:,j]))
+        if z%den:raise ValueError('nonintegral coefficient')
+        return z//den
     if k=='rank1_sparse':
         a,b,rr,cc,v=d;return int(a[i])*int(b[j])+sum(int(z) for r,c,z in zip(rr,cc,v) if r==i and c==j)
     if k=='split_rows':
@@ -89,6 +98,51 @@ def verify(p,w):
 
 def _sparse(w):
     rr,cc=np.nonzero(w);return rr.astype(np.int16),cc.astype(np.int16),w[rr,cc].copy()
+
+def _rational_rank(w,max_rank=8):
+    """Row echelon discovery over Q with independently checked coefficients.
+    Basis rows are normalized integer vectors with a single common denominator.
+    Both intermediate sums are bounded before admitting int64 execution.
+    """
+    from fractions import Fraction as F
+    o,n=w.shape
+    if min(o,n)<8:return None
+    basis=[];pivots=[];coeff=[]
+    for row in w:
+        z=[F(int(x)) for x in row];c=[]
+        for k,b in zip(pivots,basis):
+            q=z[k];c.append(q)
+            if q:z=[x-q*y for x,y in zip(z,b)]
+        k=next((i for i,x in enumerate(z) if x),None)
+        if k is not None:
+            if len(basis)>=max_rank:return None
+            q=z[k];basis.append([x/q for x in z]);pivots.append(k);c.append(q)
+        coeff.append(c)
+    r=len(basis)
+    # Existing rank-one+sparse route is usually cheaper; avoid redundant search.
+    if r<2:return None
+    den_b=[];bi=[]
+    for b in basis:
+        d=1
+        for v in b:d=lcm(d,v.denominator)
+        if d>2**31:return None
+        den_b.append(d);bi.append([int(v*d) for v in b])
+    ca=[[c[i]/den_b[i] if i<len(c) else F(0) for i in range(r)] for c in coeff]
+    d=1
+    for row in ca:
+        for v in row:
+            d=lcm(d,v.denominator)
+            if d>2**31:return None
+    ai=[[int(v*d) for v in row] for row in ca]
+    def compact(z):
+        m=max(abs(v) for row in z for v in row)
+        if m>2**31-1:return None
+        return np.array(z,dtype=np.int8 if m<=127 else np.int16 if m<=32767 else np.int32)
+    a,b=compact(ai),compact(bi)
+    if a is None or b is None:return None
+    bounds=[32768*sum(abs(int(v)) for v in row) for row in b]
+    if max(bounds)>=2**63 or max(sum(abs(int(v))*s for v,s in zip(row,bounds)) for row in a)>=2**63:return None
+    return Structure('rational_low_rank',w.shape,(a,b,d))
 
 def _local(w):
     o,n=w.shape;shape=w.shape;out=[Structure('dense',shape,(w.copy(),))]
@@ -125,7 +179,21 @@ def _local(w):
         if residual.min()<-128 or residual.max()>127:continue
         rr,cc,v=_sparse(residual.astype(np.int8))
         if a.nbytes+b.nbytes+rr.nbytes+cc.nbytes+v.nbytes<w.nbytes:out.append(Structure('rank1_sparse',shape,(a,b,rr,cc,v)))
+    rank=_rational_rank(w)
+    if rank is not None and rank.bytes<w.nbytes:out.append(rank)
     return out
+
+def operation_estimate(p):
+    """Scalar multiplication/addition proxy, not measured execution cost."""
+    o,n=p.shape;k=p.kind
+    if k=='sparse':return 2*len(p.data[2])
+    if k=='hadamard':return n*(n.bit_length()-1)+n
+    if k=='kron':
+        a,b=p.data;return 2*(a.shape[1]*b.shape[0]*b.shape[1]+a.shape[0]*a.shape[1]*b.shape[0])
+    if k=='rational_low_rank':return 2*p.data[0].shape[1]*(o+n)+o
+    if k=='rank1_sparse':return 2*n+o+2*len(p.data[4])
+    if k in ('split_rows','split_cols'):return sum(operation_estimate(q) for q in p.data)+(o if k=='split_cols' else 0)
+    return 2*o*n
 
 def discover(w,*,depth=2):
     if type(w) is not np.ndarray or w.dtype!=np.int8 or w.ndim!=2 or not 1<=w.size<=16384 or max(w.shape)>256 or type(depth) is not int or not 0<=depth<=3:raise ValueError('structure search budget')

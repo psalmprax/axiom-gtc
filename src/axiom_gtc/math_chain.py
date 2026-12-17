@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from fractions import Fraction as F
 import numpy as np
-from .structure_portfolio import discover,verify
+from .structure_portfolio import discover,verify,operation_estimate
 
 @dataclass(frozen=True)
 class ChainPlan:
@@ -22,7 +22,7 @@ class ChainPlan:
 def compile_chain(weights):
     """Compose only consecutive linear maps, bounded by exact int8 coefficients.
 
-    Dynamic programming minimizes scalar dense multiply count; each candidate
+    Dynamic programming minimizes estimated scalar arithmetic count; each candidate
     is independently verified. Intermediate range for unfused maps is checked.
     """
     if type(weights) is not tuple or not 1<=len(weights)<=8 or any(type(w) is not np.ndarray or w.dtype!=np.int8 or w.ndim!=2 or not 1<=w.size<=16384 or max(w.shape)>128 for w in weights) or any(b.shape[1]!=a.shape[0] for a,b in zip(weights,weights[1:])):raise ValueError('chain domain')
@@ -34,10 +34,10 @@ def compile_chain(weights):
             if np.any(z<-128) or np.any(z>127):continue
             w=np.asarray(z,dtype=np.int8);p=discover(w,depth=1)
             if not verify(p,w):raise AssertionError('structure verification')
-            c=cost+w.size
+            c=cost+operation_estimate(p)
             if j+1 not in states or c<states[j+1][0]:states[j+1]=(c,route+(p,))
     c,p=states[len(weights)]
-    return ChainPlan(p,sum(w.size for w in weights),c,len(weights)-len(p))
+    return ChainPlan(p,2*sum(w.size for w in weights),c,len(weights)-len(p))
 
 @dataclass(frozen=True)
 class PolynomialApprox:

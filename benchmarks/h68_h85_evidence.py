@@ -10,6 +10,7 @@ def main():
       'toeplitz':rng.integers(-4,5,2*n-1,dtype=np.int8)[i-j+n-1],
       'circulant':rng.integers(-4,5,n,dtype=np.int8)[(i-j)%n],
       'kronecker':np.kron(rng.integers(-2,3,(8,8),dtype=np.int8),rng.integers(-2,3,(8,8),dtype=np.int8)),
+      'rank3':(rng.integers(-2,3,(n,3),dtype=np.int16)@rng.integers(-2,3,(3,n),dtype=np.int16)).astype(np.int8),
       'random':rng.integers(-7,8,(n,n),dtype=np.int8)}
     for name,w in weights.items():
         a,b=(rng.integers(-128,128,(32,n),dtype=np.int16) for _ in range(2))
