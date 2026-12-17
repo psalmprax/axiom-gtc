@@ -96,8 +96,8 @@ float dot4_avx(const uint8_t*w,const float*x,S n){
 #if defined(GTC_NEOX_AVX) && ((defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 11) || (defined(__clang__) && __clang_major__ >= 14))
 #define GTC_NEOX_VNNI 1
 __attribute__((target("avx512vnni,avx512vl,avx512bw,avx2")))
-void pair_dot(const int8_t*x0,const int8_t*x1,const uint8_t*w,S n,int bits,int32_t&z0,int32_t&z1){
- __m256i a=_mm256_setzero_si256(),b=a,correction=a;
+void pair_dot(const int8_t*x0,const int8_t*x1,const uint8_t*w,S n,int bits,int32_t&z0,int32_t&z1,int32_t shift_sum){
+ __m256i a=_mm256_setzero_si256(),b=a;
  const auto shift=_mm256_set1_epi8(static_cast<char>(128));S i=0;
  for(;i+32<=n;i+=32){
   __m256i ww;
@@ -107,12 +107,11 @@ void pair_dot(const int8_t*x0,const int8_t*x1,const uint8_t*w,S n,int bits,int32
    const auto lo=_mm_and_si128(p,mask),hi=_mm_and_si128(_mm_srli_epi16(p,4),mask);
    ww=_mm256_set_m128i(_mm_sub_epi8(_mm_xor_si128(_mm_unpackhi_epi8(lo,hi),sign),sign),_mm_sub_epi8(_mm_xor_si128(_mm_unpacklo_epi8(lo,hi),sign),sign));
   }else ww=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(w+i));
-  correction=_mm256_dpbusd_epi32(correction,shift,ww);
   a=_mm256_dpbusd_epi32(a,_mm256_xor_si256(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(x0+i)),shift),ww);
   b=_mm256_dpbusd_epi32(b,_mm256_xor_si256(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(x1+i)),shift),ww);
  }
- alignas(32) int32_t aa[8],bb[8];_mm256_store_si256(reinterpret_cast<__m256i*>(aa),_mm256_sub_epi32(a,correction));_mm256_store_si256(reinterpret_cast<__m256i*>(bb),_mm256_sub_epi32(b,correction));
- z0=z1=0;for(S j=0;j<8;++j){z0+=aa[j];z1+=bb[j];}
+ alignas(32) int32_t aa[8],bb[8];_mm256_store_si256(reinterpret_cast<__m256i*>(aa),a);_mm256_store_si256(reinterpret_cast<__m256i*>(bb),b);
+ z0=z1=-shift_sum;for(S j=0;j<8;++j){z0+=aa[j];z1+=bb[j];}
  for(;i<n;++i){const int v=bits==4?nibble(w[i/2],i):int(w[i])-((w[i]&128)?256:0);z0+=int32_t(x0[i])*v;z1+=int32_t(x1[i])*v;}
 }
 #endif
@@ -163,8 +162,8 @@ void pair_tile_avx2(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,
 #endif
 #ifdef GTC_NEOX_VNNI
 __attribute__((target("avx512vnni,avx512vl,avx512bw,avx2")))
-void pair_tile_vnni(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,S n,int bits,S count,int32_t*z0,int32_t*z1){
- __m256i a[4],b[4],correction=_mm256_setzero_si256();for(S r=0;r<count;++r){a[r]=correction;b[r]=correction;}
+void pair_tile_vnni(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,S n,int bits,S count,int32_t*z0,int32_t*z1,int32_t shift_sum){
+ __m256i a[4],b[4];for(S r=0;r<count;++r){a[r]=_mm256_setzero_si256();b[r]=a[r];}
  const auto shift=_mm256_set1_epi8(static_cast<char>(128));S i=0;
  for(;i+32<=n;i+=32){
   __m256i ww;
@@ -174,15 +173,14 @@ void pair_tile_vnni(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,
    const auto lo=_mm_and_si128(p,mask),hi=_mm_and_si128(_mm_srli_epi16(p,4),mask);
    ww=_mm256_set_m128i(_mm_sub_epi8(_mm_xor_si128(_mm_unpackhi_epi8(lo,hi),sign),sign),_mm_sub_epi8(_mm_xor_si128(_mm_unpacklo_epi8(lo,hi),sign),sign));
   }else ww=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(w+i));
-  correction=_mm256_dpbusd_epi32(correction,shift,ww);
   for(S r=0;r<count;++r){
    a[r]=_mm256_dpbusd_epi32(a[r],_mm256_xor_si256(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(x0[r]+i)),shift),ww);
    b[r]=_mm256_dpbusd_epi32(b[r],_mm256_xor_si256(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(x1[r]+i)),shift),ww);
   }
  }
  for(S r=0;r<count;++r){
-  alignas(32) int32_t aa[8],bb[8];_mm256_store_si256(reinterpret_cast<__m256i*>(aa),_mm256_sub_epi32(a[r],correction));_mm256_store_si256(reinterpret_cast<__m256i*>(bb),_mm256_sub_epi32(b[r],correction));
-  z0[r]=z1[r]=0;for(S j=0;j<8;++j){z0[r]+=aa[j];z1[r]+=bb[j];}
+  alignas(32) int32_t aa[8],bb[8];_mm256_store_si256(reinterpret_cast<__m256i*>(aa),a[r]);_mm256_store_si256(reinterpret_cast<__m256i*>(bb),b[r]);
+  z0[r]=z1[r]=-shift_sum;for(S j=0;j<8;++j){z0[r]+=aa[j];z1[r]+=bb[j];}
  }
  for(;i<n;++i){const int v=bits==4?nibble(w[i/2],i):int(w[i])-((w[i]&128)?256:0);for(S r=0;r<count;++r){z0[r]+=int32_t(x0[r][i])*v;z1[r]+=int32_t(x1[r][i])*v;}}
 }
@@ -208,9 +206,23 @@ struct ResidualInput{
   return std::isfinite(error);
  }
 };
+#ifdef GTC_NEOX_AVX
+template<class T> __attribute__((target("avx2,fma")))
+void unpack_scaled(const T*w,float*out,S n,float scale){
+ const auto s=_mm256_set1_ps(scale);S i=0;
+ for(;i+8<=n;i+=8)_mm256_storeu_ps(out+i,_mm256_mul_ps(load_quant(w+i),s));
+ for(;i<n;++i)out[i]=float(w[i])*scale;
+}
+__attribute__((target("avx2,fma")))
+void unpack4_scaled(const uint8_t*w,float*out,S n,float scale){
+ const auto s=_mm256_set1_ps(scale);S i=0;
+ for(;i+8<=n;i+=8)_mm256_storeu_ps(out+i,_mm256_mul_ps(load4(w+i/2),s));
+ for(;i<n;++i)out[i]=float(nibble(w[i/2],i))*scale;
+}
+#endif
 struct Matrix{
  S o=0,n=0;int bits=0;std::vector<float> f,s,b;std::vector<int8_t> q;std::vector<int16_t> q16;
- std::vector<double> l1;
+ std::vector<double> l1;std::vector<int32_t> shift_sums;
  std::vector<uint8_t> q4,kind;std::vector<S> offset;S filled=0;
  bool init(const float*w,const float*bias,S out,S in,int precision){
   o=out;n=in;bits=precision;if(bias)b.assign(bias,bias+o);
@@ -233,7 +245,21 @@ struct Matrix{
   if(bits==1){const S j=offset[row];for(S i=0;i<n;++i){out[i]=kind[row]==32?f[j*n+i]:(kind[row]==4?float(nibble(q4[j*((n+1)/2)+i/2],i)):kind[row]==16?float(q16[j*n+i]):float(q[j*n+i]))*s[row];}return;}
   for(S i=0;i<n;++i)out[i]=bits==32?f[row*n+i]:(bits==8?float(q[row*n+i]):float(q16[row*n+i]))*s[row];
  }
- size_t bytes()const{return sizeof(float)*(f.size()+s.size()+b.size())+q.size()+sizeof(int16_t)*q16.size()+q4.size()+kind.size()+sizeof(S)*offset.size()+sizeof(double)*l1.size();}
+ void lookup_fast(S row,float*out,bool avx)const{
+#ifdef GTC_NEOX_AVX
+  if(avx){
+   const S j=bits==1?offset[row]:row;const int k=bits==1?kind[row]:bits;
+   if(k==32){std::copy_n(f.data()+j*n,n,out);return;}
+   if(k==4){unpack4_scaled(q4.data()+j*((n+1)/2),out,n,s[row]);return;}
+   if(k==8){unpack_scaled(q.data()+j*n,out,n,s[row]);return;}
+   if(k==16){unpack_scaled(q16.data()+j*n,out,n,s[row]);return;}
+  }
+#else
+  (void)avx;
+#endif
+  lookup(row,out);
+ }
+ size_t bytes()const{return sizeof(float)*(f.size()+s.size()+b.size())+q.size()+sizeof(int16_t)*q16.size()+q4.size()+kind.size()+sizeof(S)*offset.size()+sizeof(double)*l1.size()+sizeof(int32_t)*shift_sums.size();}
 };
 struct Engine{
  S v,d,h,l,m,rot,cap,hd,pos=0,block_rows;int threads=1;float eps;bool parallel,tied;
@@ -277,13 +303,14 @@ struct Engine{
   if(tol&&avx){const S maxn=std::max(d,m);prepared.q0.reserve(maxn);prepared.q1.reserve(maxn);if(prefill){batch_prepared.resize(block_rows);for(auto&p:batch_prepared){p.q0.reserve(maxn);p.q1.reserve(maxn);}}}
   if(!prefill)batch_prepared.clear();
   for(auto&a:matrices){
-   a.l1.clear();if(!tol||!avx||!a.ready()||a.bits==32||a.bits==16)continue;
-   a.l1.resize(a.o);
+   a.l1.clear();a.shift_sums.clear();if(!tol||!avx||!a.ready()||a.bits==32||a.bits==16)continue;
+   a.l1.resize(a.o);if(vnni)a.shift_sums.resize(a.o);
    for(S j=0;j<a.o;++j){
     const int bits=a.bits==1?a.kind[j]:a.bits;const S k=a.bits==1?a.offset[j]:j;
     if(bits!=4&&bits!=8)continue;
-    int64_t s0=0;
-    for(S i=0;i<a.n;++i){const int v0=bits==4?nibble(a.q4[k*((a.n+1)/2)+i/2],i):int(a.q[k*a.n+i]);s0+=std::abs(v0);}
+    int64_t s0=0;int32_t shift_sum=0;
+    for(S i=0;i<a.n;++i){const int v0=bits==4?nibble(a.q4[k*((a.n+1)/2)+i/2],i):int(a.q[k*a.n+i]);s0+=std::abs(v0);if(i<a.n/32*32)shift_sum+=128*v0;}
+    if(vnni)a.shift_sums[j]=shift_sum;
     a.l1[j]=std::nextafter(double(s0)*double(a.s[j]),std::numeric_limits<double>::infinity());
    }
   }
@@ -304,7 +331,7 @@ struct Engine{
      const S k=a.bits==1?a.offset[j]:j;const uint8_t*w=bits==4?a.q4.data()+k*((a.n+1)/2):reinterpret_cast<const uint8_t*>(a.q.data()+k*a.n);
      int32_t q0,q1;
 #ifdef GTC_NEOX_VNNI
-     if(vnni)pair_dot(prepared.q0.data(),prepared.q1.data(),w,a.n,bits,q0,q1);else
+     if(vnni)pair_dot(prepared.q0.data(),prepared.q1.data(),w,a.n,bits,q0,q1,a.shift_sums[j]);else
 #endif
      pair_dot_avx2(prepared.q0.data(),prepared.q1.data(),w,a.n,bits,q0,q1);
      z=float((double(q0)*prepared.s0+double(q1)*prepared.s1)*double(a.s[j]));
@@ -376,9 +403,14 @@ struct Engine{
  void mat_batch(const Matrix&a,const float*in,float*out,S rows){
 #ifdef GTC_NEOX_BLAS
   if(blas_prefill&&rows>=4&&a.o*a.n>=65536){
+   if(a.bits==32){
+    cblas_sgemm(CblasRowMajor,CblasNoTrans,CblasTrans,int(rows),int(a.o),int(a.n),1.f,in,int(a.n),a.f.data(),int(a.n),0.f,out,int(a.o));
+    if(!a.b.empty())for(S r=0;r<rows;++r)for(S k=0;k<a.o;++k)out[r*a.o+k]+=a.b[k];
+    return;
+   }
    for(S j=0;j<a.o;j+=128){
     const S count=std::min(S(128),a.o-j);
-    for(S k=0;k<count;++k)a.lookup(j+k,blas_workspace.data()+k*a.n);
+    for(S k=0;k<count;++k)a.lookup_fast(j+k,blas_workspace.data()+k*a.n,avx);
     cblas_sgemm(CblasRowMajor,CblasNoTrans,CblasTrans,int(rows),int(count),int(a.n),1.f,in,int(a.n),blas_workspace.data(),int(a.n),0.f,out+j,int(a.o));
     if(!a.b.empty())for(S r=0;r<rows;++r)for(S k=0;k<count;++k)out[r*a.o+j+k]+=a.b[j+k];
    }
@@ -410,7 +442,7 @@ struct Engine{
       if(n0){
        int32_t z0[4],z1[4];
 #ifdef GTC_NEOX_VNNI
-       if(vnni)pair_tile_vnni(pa,pb,w,a.n,bits,n0,z0,z1);else
+       if(vnni)pair_tile_vnni(pa,pb,w,a.n,bits,n0,z0,z1,a.shift_sums[j]);else
 #endif
        pair_tile_avx2(pa,pb,w,a.n,bits,n0,z0,z1);
        for(S i=0;i<n0;++i){const S t=idx[i];const auto&p=batch_prepared[r0+t];tmp[t]=float((double(z0[i])*p.s0+double(z1[i])*p.s1)*double(a.s[j]));ok[t]=std::isfinite(tmp[t]);}
@@ -628,7 +660,7 @@ extern "C" int gtc_neox_test_integer_tile(const int8_t*x0,const int8_t*x1,const 
  const int8_t*a[4],*b[4];for(S i=0;i<rows;++i){a[i]=x0+i*n;b[i]=x1+i*n;}
  if(isa==1){pair_tile_avx2(a,b,w,n,bits,rows,z0,z1);return 0;}
 #ifdef GTC_NEOX_VNNI
- if(__builtin_cpu_supports("avx512vnni")&&__builtin_cpu_supports("avx512vl")&&__builtin_cpu_supports("avx512bw")){pair_tile_vnni(a,b,w,n,bits,rows,z0,z1);return 0;}
+ if(__builtin_cpu_supports("avx512vnni")&&__builtin_cpu_supports("avx512vl")&&__builtin_cpu_supports("avx512bw")){int32_t shift_sum=0;for(S i=0;i<n/32*32;++i){const int v=bits==4?nibble(w[i/2],i):int(w[i])-((w[i]&128)?256:0);shift_sum+=128*v;}pair_tile_vnni(a,b,w,n,bits,rows,z0,z1,shift_sum);return 0;}
 #endif
 #endif
  return 3;
