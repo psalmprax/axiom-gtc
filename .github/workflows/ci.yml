@@ -256,6 +256,7 @@ jobs:
           if [ "${{ matrix.model }}" = pythia ]; then
             GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" python -m unittest discover -s tests -p test_hybrid_native_neox.py -v
             GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" python -m unittest discover -s tests -p test_hybrid_int16_body.py -v
+            GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" python -m unittest discover -s tests -p test_hybrid_neox_interval.py -v
             GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" python benchmarks/native_neox_evidence.py | tee build/mixed/native-neox.jsonl
             python benchmarks/pretrained_shared_dictionary.py | tee build/mixed/shared-dictionary.jsonl
           fi
