@@ -93,7 +93,7 @@ class NativeNeoX:
         if not hasattr(model.gpt_neox.embed_in,'table'):model.tie_weights()
         return cls(model,library,capacity=capacity,threads=threads,_packed=True)
     def enable_residual(self,atol=.02):
-        """Opt-in VNNI residual activation approximation for single-token projections.
+        """Opt-in AVX2/VNNI residual activation approximation for single-token projections.
         Each quantized row is admitted by a real residual bound; no full-model
         floating-point or quality certificate is implied.
         """
@@ -109,7 +109,7 @@ class NativeNeoX:
             self._lib.gtc_neox_residual_stats.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t];self._lib.gtc_neox_residual_stats.restype=C.c_int
             z=(C.c_uint64*3)()
             if self._lib.gtc_neox_residual_stats(self._handle,z,3):raise ValueError('residual stats')
-            return dict(vnni_available=bool(z[0]),integer_rows=int(z[1]),fallback_rows=int(z[2]))
+            return dict(vnni_available=z[0]==2,integer_isa={0:'unavailable',1:'avx2',2:'avx512vnni'}[z[0]],integer_rows=int(z[1]),fallback_rows=int(z[2]))
     def reset(self):
         with self._lock:
             if not self._handle:raise ValueError('closed')

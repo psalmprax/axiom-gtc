@@ -16,11 +16,12 @@ class Structure:
     @property
     def bytes(self):
         return 16+sum(a.nbytes if isinstance(a,np.ndarray) else a.bytes if isinstance(a,Structure) else 8 for a in self.data)
-    def apply(self,x):
+    def apply(self,x,*,convolution='direct'):
         if type(x) is not np.ndarray or x.dtype!=np.int16 or x.ndim!=2 or x.shape[1]!=self.shape[1] or not 1<=len(x)<=256:raise ValueError('input contract')
-        return _apply(self,x.astype(np.int64))
+        return _apply(self,x.astype(np.int64),convolution)
 
-def _apply(p,x):
+def _apply(p,x,convolution='direct'):
+    if convolution not in ('direct','ntt'):raise ValueError('convolution policy')
     o,n=p.shape;kind=p.kind;d=p.data
     if kind=='dense':return x@d[0].astype(np.int64).T
     if kind=='sparse':
@@ -28,12 +29,18 @@ def _apply(p,x):
         for i,j,z in zip(rr,cc,v):y[:,i]+=x[:,j]*int(z)
         return y
     if kind=='toeplitz':
+        if convolution=='ntt':
+            from .integer_convolution import toeplitz
+            return toeplitz(x,d[0].astype(np.int64),o)
         a=d[0];y=np.zeros((len(x),o),np.int64)
         for k in range(1-n,o):
             lo=max(0,-k);hi=min(n,o-k)
             y[:,lo+k:hi+k]+=x[:,lo:hi]*int(a[k+n-1])
         return y
     if kind=='circulant':
+        if convolution=='ntt':
+            from .integer_convolution import circulant
+            return circulant(x,d[0].astype(np.int64))
         y=np.zeros_like(x)
         for k,z in enumerate(d[0]):
             if z:y+=np.roll(x,k,axis=1)*int(z)
@@ -51,9 +58,9 @@ def _apply(p,x):
         a,b,rr,cc,v=d;y=(x@b.astype(np.int64))[:,None]*a.astype(np.int64)[None,:]
         for i,j,z in zip(rr,cc,v):y[:,i]+=x[:,j]*int(z)
         return y
-    if kind=='split_rows':return np.concatenate([_apply(a,x) for a in d],axis=1)
+    if kind=='split_rows':return np.concatenate([_apply(a,x,convolution) for a in d],axis=1)
     if kind=='split_cols':
-        a,b=d;k=a.shape[1];return _apply(a,x[:,:k])+_apply(b,x[:,k:])
+        a,b=d;k=a.shape[1];return _apply(a,x[:,:k],convolution)+_apply(b,x[:,k:],convolution)
     raise ValueError('unknown route')
 
 def coefficient(p,i,j):

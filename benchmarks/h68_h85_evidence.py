@@ -18,6 +18,7 @@ def main():
         dense=w.astype(np.int64)
         oracle=lambda x:np.asarray(x.astype(object)@w.astype(object).T,dtype=np.int64)
         routes={'dense':lambda x:x.astype(np.int64)@dense.T,'structure':p.apply}
+        if p.kind in ('toeplitz','circulant'):routes['ntt']=lambda x:p.apply(x,convolution='ntt')
         for fn in routes.values():
             np.testing.assert_array_equal(fn(a),oracle(a))
             for _ in range(3):fn(a)

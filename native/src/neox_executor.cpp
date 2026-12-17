@@ -113,6 +113,26 @@ void pair_dot(const int8_t*x0,const int8_t*x1,const uint8_t*w,S n,int bits,int32
  for(;i<n;++i){const int v=bits==4?nibble(w[i/2],i):int(w[i])-((w[i]&128)?256:0);z0+=int32_t(x0[i])*v;z1+=int32_t(x1[i])*v;}
 }
 #endif
+#ifdef GTC_NEOX_AVX
+__attribute__((target("avx2")))
+void pair_dot_avx2(const int8_t*x0,const int8_t*x1,const uint8_t*w,S n,int bits,int32_t&z0,int32_t&z1){
+ __m256i a=_mm256_setzero_si256(),b=a;S i=0;
+ for(;i+16<=n;i+=16){
+  __m128i ww;
+  if(bits==4){
+   uint64_t raw;std::memcpy(&raw,w+i/2,8);const auto p=_mm_cvtsi64_si128(static_cast<int64_t>(raw));
+   const auto mask=_mm_set1_epi8(15),sign=_mm_set1_epi8(8);
+   ww=_mm_sub_epi8(_mm_xor_si128(_mm_unpacklo_epi8(_mm_and_si128(p,mask),_mm_and_si128(_mm_srli_epi16(p,4),mask)),sign),sign);
+  }else ww=_mm_loadu_si128(reinterpret_cast<const __m128i*>(w+i));
+  const auto q=_mm256_cvtepi8_epi16(ww);
+  a=_mm256_add_epi32(a,_mm256_madd_epi16(q,_mm256_cvtepi8_epi16(_mm_loadu_si128(reinterpret_cast<const __m128i*>(x0+i)))));
+  b=_mm256_add_epi32(b,_mm256_madd_epi16(q,_mm256_cvtepi8_epi16(_mm_loadu_si128(reinterpret_cast<const __m128i*>(x1+i)))));
+ }
+ alignas(32) int32_t aa[8],bb[8];_mm256_store_si256(reinterpret_cast<__m256i*>(aa),a);_mm256_store_si256(reinterpret_cast<__m256i*>(bb),b);
+ z0=z1=0;for(S j=0;j<8;++j){z0+=aa[j];z1+=bb[j];}
+ for(;i<n;++i){const int v=bits==4?nibble(w[i/2],i):int(w[i])-((w[i]&128)?256:0);z0+=int32_t(x0[i])*v;z1+=int32_t(x1[i])*v;}
+}
+#endif
 struct ResidualInput{
  std::vector<int8_t> q0,q1;
  double s0=0,s1=0,error=0;
@@ -201,7 +221,7 @@ struct Engine{
   if(!std::isfinite(tol)||tol<0||tol>0.1||pos||!ready())return false;
   residual_atol=tol;residual_rows=fallback_rows=0;
   for(auto&a:matrices){
-   a.l1.clear();if(!tol||!vnni||!a.ready()||a.bits==32||a.bits==16)continue;
+   a.l1.clear();if(!tol||!avx||!a.ready()||a.bits==32||a.bits==16)continue;
    a.l1.resize(a.o);
    for(S j=0;j<a.o;++j){
     const int bits=a.bits==1?a.kind[j]:a.bits;const S k=a.bits==1?a.offset[j]:j;
@@ -214,19 +234,23 @@ struct Engine{
   return true;
  }
  void mat(const Matrix&a,const float*in,float*out){
-  const bool attempt=vnni&&residual_atol>0&&!a.l1.empty()&&prepared.prepare(in,a.n);
+  const bool attempt=avx&&residual_atol>0&&!a.l1.empty()&&prepared.prepare(in,a.n);
   uint64_t used=0,skipped=0;
 #ifdef GTC_NEOX_OPENMP
 #pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && a.o*a.n>=262144) reduction(+:used,skipped)
 #endif
   for(S j=0;j<a.o;++j){
    float z=0;bool admitted=false;
-#ifdef GTC_NEOX_VNNI
+#ifdef GTC_NEOX_AVX
    const int bits=a.bits==1?a.kind[j]:a.bits;
    if(attempt&&(bits==4||bits==8)){
     if(std::nextafter(prepared.error*a.l1[j],std::numeric_limits<double>::infinity())<=residual_atol){
      const S k=a.bits==1?a.offset[j]:j;const uint8_t*w=bits==4?a.q4.data()+k*((a.n+1)/2):reinterpret_cast<const uint8_t*>(a.q.data()+k*a.n);
-     int32_t q0,q1;pair_dot(prepared.q0.data(),prepared.q1.data(),w,a.n,bits,q0,q1);
+     int32_t q0,q1;
+#ifdef GTC_NEOX_VNNI
+     if(vnni)pair_dot(prepared.q0.data(),prepared.q1.data(),w,a.n,bits,q0,q1);else
+#endif
+     pair_dot_avx2(prepared.q0.data(),prepared.q1.data(),w,a.n,bits,q0,q1);
      z=float((double(q0)*prepared.s0+double(q1)*prepared.s1)*double(a.s[j]));
      admitted=std::isfinite(z);
     }
@@ -424,7 +448,7 @@ extern "C" int gtc_neox_residual(void*h,double atol){
 }
 extern "C" int gtc_neox_residual_stats(void*h,uint64_t*out,S n){
  if(!h||!out||n!=3)return 1;
- auto&e=*static_cast<Engine*>(h);out[0]=e.vnni?1:0;out[1]=e.residual_rows;out[2]=e.fallback_rows;return 0;
+ auto&e=*static_cast<Engine*>(h);out[0]=e.vnni?2:(e.avx?1:0);out[1]=e.residual_rows;out[2]=e.fallback_rows;return 0;
 }
 extern "C" int gtc_neox_reset(void*h){if(!h)return 1;static_cast<Engine*>(h)->pos=0;return 0;}
 extern "C" int gtc_neox_run(void*h,const int64_t*ids,S count,float*out,S out_n,int last){

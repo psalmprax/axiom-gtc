@@ -104,6 +104,6 @@ class NativeNeoXTests(unittest.TestCase):
         np.testing.assert_array_equal(a.run(ids[:8]),b.run(ids[:8]))
         for i in range(8,15):np.testing.assert_allclose(a.run(ids[i:i+1]),b.run(ids[i:i+1]),atol=.005,rtol=.005)
         s=b.residual_stats()
-        if s['vnni_available']:self.assertGreater(s['integer_rows'],0)
+        if s['integer_isa']!='unavailable':self.assertGreater(s['integer_rows'],0)
         else:self.assertEqual(s['integer_rows'],0)
         b.reset();b.enable_residual(0);a.reset();np.testing.assert_array_equal(a.run(ids),b.run(ids))
