@@ -285,3 +285,6 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 
 - [x] Bounded native compressed NAF output and multiplication-only chains (256 terms, 65536 pairs per call, 1000000 chain pairs), no dense materialization, reusable sparse workspace, exact sparse polynomial convolution (int16 inputs/int64 results) and optional 1..4 workers. Independent local native/portable oracle and paired pilot. General unbounded sparse closure, polynomial chains with wide coefficients, production calibration remain open.
 - [x] Adaptive wide GMP workspace with lazy reusable per-worker scratch, byte-weighted partitions and joined worker execution; local native/portable oracle and paired pilot. Persistent pool, independent physical-resource/full API measurements remain open.
+
+- [x] Finite exact radix-two/grid NTT and base-256 integer multiplication experiment; 344 direct-DFT/Python-oracle checks, negative timing result documented, separate research module. Primary model boundary and proof-to-implementation gates recorded in docs/FOURIER_MULTIPLICATION_RESEARCH.md.
+- [ ] Actual geometric coded Fourier motifs, proof-scope replay, tape-model implementation and independent asymptotic audit; no general sub-n-log-n multiplier implemented. Native dense performance comparison and calibration remain open.

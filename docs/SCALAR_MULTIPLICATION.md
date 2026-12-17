@@ -843,3 +843,18 @@ materialization. Polynomial 256x256 four-worker vs one 1.506x;
 4096x1024-bit 45.738 vs 27.324 ms (1.674x); grouped repeated
 single-base workloads near parity. Shared-host timings, no full API
 or independent memory/energy benchmark. Keep explicit worker selection.
+
+### Compressed chain pilot
+
+[Three structured chain cases](scalar-compressed-chain-isolated.csv) for
+(2**shift+1)**factors, repeated old ordinary dense scalar ABI with each
+intermediate copied to bytes vs one compressed native chain call. Both
+include ABI and result copy, prepacked input; seven rotated median rounds,
+Python oracle outside timing. At 8 factors and shift=1000000: 64.692 ms
+vs 3.139 us (20611x), output 1000002 bytes vs 76 bytes. This is a
+representation-preserving structured chain comparison, NOT a general
+integer multiplication speedup or a comparison to the best possible
+specialized dense exponentiation route. Explicit dense conversion not
+timed. Full public API and independent calibration remain open.
+
+Fourier research is tracked in [FOURIER_MULTIPLICATION_RESEARCH.md](FOURIER_MULTIPLICATION_RESEARCH.md).
