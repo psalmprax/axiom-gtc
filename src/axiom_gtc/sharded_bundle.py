@@ -10,7 +10,7 @@ from .model_bundle import _layer
 
 MAX_SHARDS=4096
 MAX_BYTES=8_000_000_000
-def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03):
+def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03,compress_vocab=False):
     import torch
     from safetensors.torch import save_file
     from .mixed_precision import MixedLinear
@@ -31,13 +31,19 @@ def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03):
         original+=l.weight.numel()*4;stored+=payload
         if stored>MAX_BYTES:raise ValueError('bundle payload budget')
         manifest.append(dict(name=name,n=n,o=o,start=start,count=index-start,packed_rows=packed_rows))
-    omitted={x['name']+'.weight' for x in manifest}
+    omitted={x['name']+'.weight' for x in manifest};vocab=None
+    if compress_vocab:
+        from .packed_vocab import export_vocab
+        vocab=export_vocab(model,root)
+        names={vocab['embedding']+'.weight',vocab['head']+'.weight'}
+        if names&omitted:raise ValueError('vocab overlap')
+        omitted|=names
     state={k:v.detach().contiguous().clone() for k,v in model.state_dict().items() if k not in omitted}
     dense_bytes=sum(v.numel()*v.element_size() for v in state.values())
-    if not state or dense_bytes>2_000_000_000 or dense_bytes+stored>MAX_BYTES:raise ValueError('remaining state budget')
+    if not state or dense_bytes>2_000_000_000 or dense_bytes+stored+(0 if vocab is None else vocab['logical_bytes'])>MAX_BYTES:raise ValueError('remaining state budget')
     save_file(state,str(root/'state.safetensors'))
-    (root/'manifest.json').write_text(json.dumps({'version':2,'linears':manifest}),encoding='utf-8')
-    return dict(linears=len(manifest),shards=index,selected_dense_bytes=original,selected_payload_bytes=stored,remaining_state_bytes=dense_bytes,packed_rows=sum(x['packed_rows'] for x in manifest))
+    (root/'manifest.json').write_text(json.dumps({'version':2,'linears':manifest,**({'vocab':vocab} if vocab is not None else {})}),encoding='utf-8')
+    return dict(linears=len(manifest),shards=index,selected_dense_bytes=original,selected_payload_bytes=stored,remaining_state_bytes=dense_bytes,packed_rows=sum(x['packed_rows'] for x in manifest),vocab=vocab)
 
 def restore_sharded(factory,path,library,*,kernel='prefill'):
     import torch
@@ -87,7 +93,12 @@ def restore_sharded(factory,path,library,*,kernel='prefill'):
             ops.append(PackedPrefill(p,library,workspace=workspace) if kernel=='prefill' else PackedTiled(p,library) if kernel=='tiled' else ResidualInt8(p,library,min_rows=1,workspace=workspace))
         if out!=r['o'] or packed!=r['packed_rows']:raise ValueError('shard partition')
         parent,_,key=name.rpartition('.');setattr(model.get_submodule(parent),key,Block(l,ops))
+    vocab_keys=set()
+    if 'vocab' in data:
+        from .packed_vocab import restore_vocab
+        vocab_keys=restore_vocab(model,root,data['vocab'])
     state=load_file(str(root/'state.safetensors'),device='cpu');expected=model.state_dict()
+    for key in vocab_keys:state[key]=expected[key]
     if set(state)!=set(expected) or any(t.shape!=expected[k].shape or t.dtype!=expected[k].dtype for k,t in state.items()):raise ValueError('state contract')
     model.load_state_dict(state,assign=True,strict=True);model.requires_grad_(False)
     if any(t.device.type!='cpu' for t in (*model.parameters(),*model.buffers())):raise ValueError('unrestored parameter or buffer')

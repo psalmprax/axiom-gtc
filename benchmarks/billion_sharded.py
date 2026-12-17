@@ -15,7 +15,7 @@ def main():
     from transformers import AutoModelForCausalLM,AutoTokenizer,AutoConfig
     from huggingface_hub import snapshot_download
     from safetensors.torch import save_file,load_file
-    p=argparse.ArgumentParser();p.add_argument('--arm',choices=('prepare','dense','packed','int8'),required=True);p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--threads',type=int,default=2);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--arm',choices=('prepare','dense','packed','int8'),required=True);p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--threads',type=int,default=2);p.add_argument('--joint-vocab',action='store_true');args=p.parse_args()
     if not 1<=args.threads<=8:raise ValueError('thread budget')
     torch.set_num_threads(args.threads);torch.set_float32_matmul_precision('highest');root=Path(args.path)
     if args.arm=='prepare':
@@ -43,7 +43,7 @@ def main():
                 for h in handles:h.remove()
             return {n:torch.cat(v) for n,v in out.items()}
         a,b=capture(train),capture(admission)
-        info=export_sharded(model,{n:(a[n],b[n]) for n in selected},root/'bundle')
+        info=export_sharded(model,{n:(a[n],b[n]) for n in selected},root/'bundle',compress_vocab=args.joint_vocab)
         save_file({f'x{i}':x for i,x in enumerate(ev)},str(root/'fixture.safetensors'))
         print(json.dumps(dict(arm='prepare',model=MODEL,revision=REVISION,parameters=params,selected_parameter_fraction=info['selected_dense_bytes']/4/params,**info)),flush=True);return
     source=json.loads((root/'source.json').read_text());t=time.perf_counter_ns()
@@ -55,7 +55,8 @@ def main():
         def factory():
             with init_empty_weights(include_buffers=False):
                 return AutoModelForCausalLM.from_config(config,trust_remote_code=False,torch_dtype=torch.float32)
-        model=restore_sharded(factory,root/'bundle',args.library,kernel='int8' if args.arm=='int8' else 'prefill');model.tie_weights()
+        model=restore_sharded(factory,root/'bundle',args.library,kernel='int8' if args.arm=='int8' else 'prefill')
+        if not args.joint_vocab:model.tie_weights()
     load_ms=(time.perf_counter_ns()-t)/1e6
     f=load_file(str(root/'fixture.safetensors'));ev=[f[f'x{i}'] for i in range(len(f))]
     metrics,logits=measure(model,ev,8,2);targets=torch.cat([x[0,9:17] for x in ev])
