@@ -29,19 +29,30 @@ class Bound:
     error:Fraction
     width:int
 
-def certify_graph(input_width,input_radius,input_error,nodes):
+def certify_graph(input_width,input_radius,input_error,nodes,*,dyadic_bits=None):
     if type(input_width) is not int or not 1<=input_width<=128 or type(nodes) is not tuple or len(nodes)>128:raise ValueError('graph domain')
+    if dyadic_bits is not None and (type(dyadic_bits) is not int or not 1<=dyadic_bits<=128):raise ValueError('dyadic rounding policy')
+    def up(v):
+        if dyadic_bits is None:return v
+        s=1<<dyadic_bits
+        return Fraction(-((-v.numerator*s)//v.denominator),s)
     r,e=_q(input_radius),_q(input_error)
     if min(r,e)<0:raise ValueError('negative bound')
     z=[Bound(r,e,input_width)]
     for i,n in enumerate(nodes,1):
         if type(n) is not BoundNode or type(n.a) is not int or not 0<=n.a<i:raise ValueError('graph topology')
         a=z[n.a];m,e=a.magnitude,a.error
-        if n.op=='linear':
-            w,v=_mat(n.reference),_mat(n.approximation)
+        if n.op in ('linear','affine'):
+            if n.op=='affine':
+                if any(type(t) is not tuple or len(t)!=2 for t in (n.reference,n.approximation)):raise ValueError('affine contract')
+                w,b=n.reference;v,bh=n.approximation;w,v=_mat(w),_mat(v)
+                if any(type(t) is not tuple or len(t)!=len(w) for t in (b,bh)):raise ValueError('bias width')
+                b,bh=tuple(map(_q,b)),tuple(map(_q,bh))
+                bm=max(map(abs,b));be=max(abs(x-y) for x,y in zip(b,bh))
+            else:w,v=_mat(n.reference),_mat(n.approximation);bm=be=0
             if len(w)!=len(v) or len(w[0])!=a.width or len(v[0])!=a.width:raise ValueError('linear shape')
             d=tuple(tuple(x-y for x,y in zip(wr,vr)) for wr,vr in zip(w,v))
-            c=Bound(_norm(w)*m,_norm(v)*e+_norm(d)*m,len(w))
+            c=Bound(_norm(w)*m+bm,_norm(v)*e+_norm(d)*m+be,len(w))
         elif n.op=='relu':c=Bound(m,e,a.width)
         elif n.op=='gelu':
             # |GELU(x)| <= |x|; |Phi(x)+x phi(x)| <= 2.
@@ -75,5 +86,6 @@ def certify_graph(input_width,input_radius,input_error,nodes):
             if a.width!=b.width:raise ValueError('binary shape')
             c=Bound(m+b.magnitude,e+b.error,a.width) if n.op=='add' else Bound(m*b.magnitude,m*b.error+b.magnitude*e+e*b.error,a.width)
         else:raise ValueError('unsupported graph operation')
+        c=Bound(up(c.magnitude),up(c.error),c.width)
         _q(c.magnitude);_q(c.error);z.append(c)
     return tuple(z)
