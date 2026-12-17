@@ -14,17 +14,18 @@ from pretrained_mixed import MODELS
 def main():
     from transformers import AutoModelForCausalLM,AutoTokenizer
     from huggingface_hub import snapshot_download,hf_hub_download
+    from axiom_gtc.download_retry import retry_download
     from pathlib import Path
     import pyarrow.parquet as pq
     p=argparse.ArgumentParser();p.add_argument('--steps',type=int,default=64);p.add_argument('--threads',type=int,default=2);p.add_argument('--layers',type=int,default=1);p.add_argument('--projections',choices=('input','both','all'),default='input');a=p.parse_args()
     if not 32<=a.steps<=256 or not 1<=a.threads<=8 or not 1<=a.layers<=6 or a.layers*({'input':1,'both':2,'all':4}[a.projections])>24:raise ValueError('training budget')
     torch.set_num_threads(a.threads);torch.set_float32_matmul_precision('highest');torch.manual_seed(2026)
-    name,revision=MODELS['pythia'];root=snapshot_download(name,revision=revision,allow_patterns=['*.json','*.safetensors','*.txt'])
+    name,revision=MODELS['pythia'];root=retry_download(snapshot_download,name,revision=revision,allow_patterns=['*.json','*.safetensors','*.txt'])
     tok=AutoTokenizer.from_pretrained(root,local_files_only=True,trust_remote_code=False)
     m=AutoModelForCausalLM.from_pretrained(root,local_files_only=True,trust_remote_code=False,use_safetensors=True,torch_dtype=torch.float32).eval().requires_grad_(False)
     data={};digests={}
     for split in ('train','validation','test'):
-        path=Path(hf_hub_download(DATASET,f'wikitext-2-raw-v1/{split}-00000-of-00001.parquet',repo_type='dataset',revision=REV))
+        path=Path(retry_download(hf_hub_download,DATASET,f'wikitext-2-raw-v1/{split}-00000-of-00001.parquet',repo_type='dataset',revision=REV))
         text='\n\n'.join(pq.read_table(path,columns=['text']).column('text').to_pylist())[:150000]
         ids=tok(text,return_tensors='pt',add_special_tokens=False,verbose=False).input_ids[0];data[split]=ids
         digests[split]=dict(file_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),token_sha256=hashlib.sha256(ids.numpy().tobytes()).hexdigest(),tokens=ids.numel())

@@ -58,10 +58,11 @@ def main():
     native=engines['native_mixed']
     from transformers import AutoTokenizer
     from huggingface_hub import hf_hub_download
+    from axiom_gtc.download_retry import retry_download
     import pyarrow.parquet as pq
     from standard_corpus import DATASET,REV,FILE,SHA
     from axiom_gtc.competitive_admission import select_competitive
-    corpus=Path(hf_hub_download(DATASET,FILE,repo_type='dataset',revision=REV))
+    corpus=Path(retry_download(hf_hub_download,DATASET,FILE,repo_type='dataset',revision=REV))
     if hashlib.sha256(corpus.read_bytes()).hexdigest()!=SHA:raise ValueError('dataset digest')
     tok=AutoTokenizer.from_pretrained(src['path'],local_files_only=True,trust_remote_code=False)
     ids_all=tok('\n\n'.join(pq.read_table(corpus,columns=['text']).column('text').to_pylist()),return_tensors='pt',add_special_tokens=False,verbose=False).input_ids

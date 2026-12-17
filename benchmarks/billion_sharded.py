@@ -14,13 +14,14 @@ from axiom_gtc.sharded_bundle import export_sharded,restore_sharded
 def main():
     from transformers import AutoModelForCausalLM,AutoTokenizer,AutoConfig
     from huggingface_hub import snapshot_download
+    from axiom_gtc.download_retry import retry_download
     from safetensors.torch import save_file,load_file
     p=argparse.ArgumentParser();p.add_argument('--arm',choices=('prepare','dense','packed','int8'),required=True);p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--threads',type=int,default=2);p.add_argument('--joint-vocab',action='store_true');p.add_argument('--vocab-bits',type=int,choices=(8,16),default=8);p.add_argument('--body-precision',choices=('standard','mixed16','int16'),default='standard');p.add_argument('--body-atol',type=float,default=.03);p.add_argument('--body-rtol',type=float,default=.03);p.add_argument('--model-id',default=MODEL);p.add_argument('--revision',default=REVISION);p.add_argument('--parameter-cap',type=int,default=2_000_000_000);args=p.parse_args()
     if not all(math.isfinite(z) and 0<=z<=.1 for z in (args.body_atol,args.body_rtol)) or not 1<=args.threads<=8 or not re.fullmatch(r'[0-9a-f]{40}',args.revision) or not 1_000_000_000<=args.parameter_cap<=8_000_000_000:raise ValueError('benchmark budget or unpinned revision')
     torch.set_num_threads(args.threads);torch.set_float32_matmul_precision('highest');root=Path(args.path)
     if args.arm=='prepare':
         root.mkdir(parents=True,exist_ok=True)
-        path=snapshot_download(args.model_id,revision=args.revision,allow_patterns=['*.json','*.safetensors','*.txt','*.model'])
+        path=retry_download(snapshot_download,args.model_id,revision=args.revision,allow_patterns=['*.json','*.safetensors','*.txt','*.model'])
         tok=AutoTokenizer.from_pretrained(path,local_files_only=True,trust_remote_code=False)
         model=AutoModelForCausalLM.from_pretrained(path,local_files_only=True,trust_remote_code=False,use_safetensors=True,torch_dtype=torch.float32).eval().requires_grad_(False)
         model.config.save_pretrained(root/'config')

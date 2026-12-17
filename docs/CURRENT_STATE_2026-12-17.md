@@ -87,3 +87,6 @@ GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" PYTHONPATH=src \
 ```
 
 For the independent pretrained comparison, use the native-mixed-evidence workflow's prepared bundle and pinned model/corpus. The benchmark `benchmarks/onnx_native_model.py` now includes the 512-row candidate and expanded held-out windows. The previous timing values above belong to the three-window checkpoint and should not be pooled with the new workload. For training, use `benchmarks/pretrained_factor_adaptation.py --layers 6 --projections all --steps 32`. Model downloads and actual run time depend on available resources. New results must be tied to the exact implementation SHA and workload.
+
+### CI dependency follow-up
+Intermediate push run [50176152289](https://github.com/psalmprax/axiom-gtc/actions/runs/50176152289), job 154736684247, failed the pretrained hybrid smoke on an HTTP 429 from Hugging Face when resolving the pinned SmolLM2-135M revision. This was not a demonstrated arithmetic or kernel regression. Bounded retry for transient HTTP responses (429, 500, 502, 503, 504), preserving exact revision/filter arguments and caller checksum checks, was added after the documented implementation snapshot. Respect Retry-After up to 60s; propagate nontransient/exhausted failures. No skipped-download pass. Fresh exact-head CI remains necessary.

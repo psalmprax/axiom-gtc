@@ -33,6 +33,7 @@ def main():
     from transformers import AutoModelForCausalLM,AutoTokenizer,AutoConfig
     from accelerate import init_empty_weights
     from huggingface_hub import hf_hub_download
+    from axiom_gtc.download_retry import retry_download
     import pyarrow.parquet as pq
     from axiom_gtc.model_bundle import load_bundle
     from axiom_gtc.sharded_bundle import restore_sharded
@@ -41,7 +42,7 @@ def main():
     if not 0<=a.max_tokens<=1000000 or a.max_tokens==1 or not 1<=a.threads<=8:raise ValueError('corpus budget')
     torch.set_num_threads(a.threads);torch.set_float32_matmul_precision('highest')
     root=Path(a.path);source=json.loads((root/'source.json').read_text())
-    path=hf_hub_download(DATASET,FILE,repo_type='dataset',revision=REV);digest=hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    path=retry_download(hf_hub_download,DATASET,FILE,repo_type='dataset',revision=REV);digest=hashlib.sha256(Path(path).read_bytes()).hexdigest()
     if digest!=SHA:raise RuntimeError('dataset digest mismatch')
     text='\n\n'.join(pq.read_table(path,columns=['text']).column('text').to_pylist())
     tok=AutoTokenizer.from_pretrained(source['path'],local_files_only=True,trust_remote_code=False)
