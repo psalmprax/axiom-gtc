@@ -147,10 +147,65 @@ def discover_global_convolution(w):
         if p.bytes<w.nbytes and verify_convolution(p,w):return p
     return None
 
+@dataclass(frozen=True)
+class GlobalKronecker:
+    shape:tuple
+    left:np.ndarray
+    right:np.ndarray
+    @property
+    def bytes(self):return 32+self.left.nbytes+self.right.nbytes
+    @property
+    def operation_estimate(self):
+        a,b=self.left,self.right
+        return 2*(a.shape[1]*b.shape[0]*b.shape[1]+a.shape[0]*a.shape[1]*b.shape[0])
+    def apply(self,x):
+        if not _kron_safe(self) or type(x) is not np.ndarray or x.dtype!=np.int16 or x.ndim!=2 or x.shape[1]!=self.shape[1] or not 1<=len(x)<=256:raise ValueError('global Kronecker input')
+        a,b=self.left,self.right
+        z=x.astype(np.int64).reshape(len(x),a.shape[1],b.shape[1])@b.astype(np.int64).T
+        return np.einsum('ij,bjk->bik',a.astype(np.int64),z).reshape(len(x),self.shape[0])
+
+def _kron_safe(p):
+    if type(p) is not GlobalKronecker or type(p.shape) is not tuple or len(p.shape)!=2:return False
+    o,n=p.shape
+    if type(o) is not int or type(n) is not int or not 1<=o<=4096 or not 1<=n<=4096 or o*n>1048576:return False
+    a,b=p.left,p.right
+    if any(type(x) is not np.ndarray or x.dtype!=np.int16 or x.ndim!=2 or not x.size or np.any(x<-128) or np.any(x>128) for x in (a,b)):return False
+    return (a.shape[0]*b.shape[0],a.shape[1]*b.shape[1])==(o,n)
+
+def verify_kronecker(p,w):
+    if not _domain(w) or not _kron_safe(p) or p.shape!=w.shape:return False
+    a,b=p.left,p.right;bo,bn=b.shape
+    for i in range(a.shape[0]):
+        for j in range(a.shape[1]):
+            if not np.array_equal(w[i*bo:(i+1)*bo,j*bn:(j+1)*bn],int(a[i,j])*b.astype(np.int32)):return False
+    return True
+
+def discover_global_kronecker(w):
+    if not _domain(w):raise ValueError('global discovery budget')
+    o,n=w.shape;best=None
+    for bo in range(2,min(o,64)+1):
+        if o%bo:continue
+        for bn in range(2,min(n,64)+1):
+            if n%bn or bo==o and bn==n:continue
+            if 32+2*((o//bo)*(n//bn)+bo*bn)>=min(w.nbytes,best.bytes if best is not None else w.nbytes):continue
+            blocks=w.reshape(o//bo,bo,n//bn,bn).transpose(0,2,1,3)
+            nonzero=np.flatnonzero(w)
+            if not len(nonzero):return None
+            i,j=divmod(int(nonzero[0]),n)
+            b=blocks[i//bo,j//bn].astype(np.int16);g=int(np.gcd.reduce(np.abs(b).ravel()))
+            b=b//g
+            u,v=np.argwhere(b!=0)[0];pivot=int(b[u,v])
+            a=blocks[:,:,u,v].astype(np.int16)
+            if np.any(a%pivot):continue
+            a=a//pivot
+            p=GlobalKronecker(w.shape,_immutable(a),_immutable(b))
+            if verify_kronecker(p,w):best=p
+    return best
+
 def discover_global(w,*,tile=64,max_rank=8):
     """Select the smallest verified global candidate; tile fallback otherwise.
     Storage selection is not a measured execution-time decision."""
     if type(tile) is not int or tile not in (32,64,128):raise ValueError('tile')
-    p=discover_global_rank(w,max_rank=max_rank);q=discover_global_convolution(w)
-    candidates=[z for z in (p,q) if z is not None]
+    p=discover_global_rank(w,max_rank=max_rank);q=discover_global_convolution(w);k=discover_global_kronecker(w)
+    candidates=[z for z in (p,q,k) if z is not None]
     return min(candidates,key=lambda z:z.bytes) if candidates else discover_tiled(w,tile=tile)

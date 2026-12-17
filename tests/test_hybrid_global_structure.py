@@ -33,3 +33,13 @@ class GlobalStructureTests(unittest.TestCase):
             for x in (rng.integers(-8,9,(3,n),dtype=np.int16),rng.integers(-32768,32768,(3,n),dtype=np.int16)):
                 np.testing.assert_array_equal(p.apply(x),x.astype(np.int64)@w.astype(np.int64).T)
             w[50,71]^=1;self.assertFalse(verify_convolution(p,w))
+
+    def test_global_kronecker(self):
+        from axiom_gtc.global_structure import discover_global_kronecker,verify_kronecker
+        rng=np.random.default_rng(42)
+        a=rng.integers(-4,5,(16,32),dtype=np.int16);b=rng.integers(-4,5,(32,16),dtype=np.int16)
+        w=np.kron(a,b).astype(np.int8);p=discover_global_kronecker(w)
+        self.assertIsNotNone(p);self.assertTrue(verify_kronecker(p,w));self.assertLess(p.bytes,w.nbytes//50)
+        x=rng.integers(-32768,32768,(4,w.shape[1]),dtype=np.int16)
+        np.testing.assert_array_equal(p.apply(x),x.astype(np.int64)@w.astype(np.int64).T)
+        w[100,200]^=1;self.assertFalse(verify_kronecker(p,w))

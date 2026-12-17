@@ -47,7 +47,8 @@ void tile_float(const float*w,const float*x,S n,S rows,float*out){
  }
  for(S r=0;r<rows;++r){
   alignas(32) float z[8];_mm256_store_ps(z,_mm256_add_ps(a[r],b[r]));float s=0;for(float v:z)s+=v;
-  for(S j=i;j<n;++j)s+=w[j]*x[r*n+j];out[r]=s;
+  for(S j=i;j<n;++j){s+=w[j]*x[r*n+j];}
+  out[r]=s;
  }
 }
 template<class T> __attribute__((target("avx2,fma")))
@@ -700,6 +701,15 @@ extern "C" int gtc_neox_test_integer_tile(const int8_t*x0,const int8_t*x1,const 
 #ifdef GTC_NEOX_VNNI
  if(__builtin_cpu_supports("avx512vnni")&&__builtin_cpu_supports("avx512vl")&&__builtin_cpu_supports("avx512bw")){int32_t shift_sum=0;for(S i=0;i<n/32*32;++i){const int v=bits==4?nibble(w[i/2],i):int(w[i])-((w[i]&128)?256:0);shift_sum+=128*v;}pair_tile_vnni(a,b,w,n,bits,rows,z0,z1,shift_sum);return 0;}
 #endif
+#endif
+ return 3;
+}
+
+extern "C" int gtc_neox_test_float_dot(const float*x,const float*w,S n,float*out,int isa){
+ if(!x||!w||!out||!n||n>16384||(isa!=0&&isa!=1)||!finite(x,n)||!finite(w,n))return 1;
+ if(isa==0){*out=dot_f(w,x,n);return std::isfinite(*out)?0:2;}
+#ifdef GTC_NEOX_AVX
+ if(__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma")){*out=dot_f_avx(w,x,n);return std::isfinite(*out)?0:2;}
 #endif
  return 3;
 }
