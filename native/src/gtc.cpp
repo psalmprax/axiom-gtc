@@ -705,6 +705,64 @@ extern "C" int gtc_mul_integer_convolution_limited(const uint8_t* a,size_t an,co
     ScalarTransportScope scope(max_input,max_output);
     return scalar_mul_impl<true,true,true>(a,an,b,bn,max_bits,out,cap,written);
 }
+namespace {
+struct PackedSignedTerm {mp_bitcnt_t bit;bool subtract;};
+struct PackedSignedMagnitude {
+    std::array<PackedSignedTerm,16> terms{};
+    size_t count=0,width=0;
+    bool negative=false;
+};
+PackedSignedMagnitude decode_signed_magnitude(const uint8_t* p,size_t bytes,size_t max_bits) {
+    require(p && bytes>=1 && bytes<=81 && (bytes-1)%5==0 && p[0]<=1);
+    PackedSignedMagnitude v;
+    v.count=(bytes-1)/5;v.negative=p[0]!=0;
+    if(!v.count){require(!v.negative);return v;}
+    for(size_t i=0;i<v.count;++i) {
+        const auto* t=p+1+5*i;
+        const size_t bit=uint32_t(t[0])|(uint32_t(t[1])<<8)|(uint32_t(t[2])<<16)|(uint32_t(t[3])<<24);
+        require(bit<=max_bits && t[4]<=1 && (!i || bit>=v.terms[i-1].bit+2));
+        v.terms[i]={static_cast<mp_bitcnt_t>(bit),t[4]!=0};
+    }
+    require(!v.terms[v.count-1].subtract);
+    // Non-adjacency ensures the sign of the second highest term determines
+    // whether the magnitude lies above or below the leading power of two.
+    v.width=v.terms[v.count-1].bit+1-(v.count>1 && v.terms[v.count-2].subtract);
+    require(v.width<=max_bits);
+    return v;
+}
+void accumulate_signed_bit(mpz_class& v,mp_bitcnt_t bit) {
+    while(mpz_tstbit(v.get_mpz_t(),bit))mpz_clrbit(v.get_mpz_t(),bit++);
+    mpz_setbit(v.get_mpz_t(),bit);
+}
+}
+extern "C" int gtc_mul_signed_packed_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written)return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output))return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(out && max_bits && max_bits<=16777216);
+        if(an>input_remaining || bn>input_remaining-an)throw InputBudgetExceeded{};
+        const auto x=decode_signed_magnitude(a,an,max_bits),y=decode_signed_magnitude(b,bn,max_bits);
+        if(!x.count || !y.count){check_output(0,1);if(!cap)throw OutputBudgetExceeded{};out[0]=0;*written=1;return;}
+        require(x.width+y.width-1<=max_bits);
+        const size_t min_output=1+(x.width+y.width-1+7)/8;
+        check_output(0,min_output);if(min_output>cap)throw OutputBudgetExceeded{};
+        mpz_class positive,negative;
+        // Accumulators grow only to the highest used bit. Reserve positive
+        // storage once; negative storage is not allocated for positive-only terms.
+        mpz_realloc2(positive.get_mpz_t(),x.width+y.width+9);
+        for(size_t i=0;i<x.count;++i)for(size_t j=0;j<y.count;++j) {
+            auto& target=x.terms[i].subtract!=y.terms[j].subtract?negative:positive;
+            accumulate_signed_bit(target,x.terms[i].bit+y.terms[j].bit);
+        }
+        if(negative!=0)mpz_sub(positive.get_mpz_t(),positive.get_mpz_t(),negative.get_mpz_t());
+        require(mpz_sizeinbase(positive.get_mpz_t(),2)<=max_bits);
+        if(x.negative!=y.negative)mpz_neg(positive.get_mpz_t(),positive.get_mpz_t());
+        publish_dot(positive,out,cap,written);
+    });
+}
 extern "C" int gtc_integer_prepare_limited(const uint8_t* data,size_t n,size_t max_bits,
     size_t max_input,void** out) {
     if(!out) return 1;

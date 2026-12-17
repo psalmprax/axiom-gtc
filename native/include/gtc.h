@@ -172,6 +172,16 @@ int gtc_mul_integer_signed_sparse_limited(const uint8_t* a,size_t an,const uint8
    Same scalar admission contract. */
 int gtc_mul_integer_convolution_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
     size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 compressed non-adjacent signed-digit multiplication.
+   Each input: global sign byte (0/1), then 0..16 records of LE uint32
+   exponent and digit sign byte (0=+1, 1=-1). Strictly increasing,
+   nonadjacent exponents, highest digit positive, zero is one zero byte.
+   Exact factor/result bit limits, actual encoded byte budget, at most
+   256 term pairs; dense canonical signed-magnitude output. Both inputs
+   validated even for zero. Output/written disjoint from inputs; atomic
+   failure, written=0, scoped limits restored. No physical RAM quota. */
+int gtc_mul_signed_packed_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

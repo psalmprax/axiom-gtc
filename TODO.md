@@ -280,3 +280,5 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Opt-in bounded signed sparse-by-sparse direct convolution, exact carry and signed subtraction, native/portable oracle and paired pilot. NAF minimization, cheaper fallback probes, independent crossover calibration and full API benchmarks remain open.
 
 - [x] Bounded NAF term extraction in opt-in convolution route, reuse detected terms across dispatch, no duplicate scans, native/portable oracle and paired pilot. Independent calibration, compressed sparse operands, sparse polynomial work and full API/resource comparisons remain open.
+
+- [x] Explicit compressed NAF operands (up to 16 terms each), exact width admission, direct 256-pair convolution with dense output, isolated native/portable oracle and paired pilot. Compressed native result representation, independent calibration, sparse polynomial work and full API/resource comparisons remain open.

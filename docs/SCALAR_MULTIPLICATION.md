@@ -730,3 +730,54 @@ Random and existing sparse cases mixed; 4096-bit mixed case
 small slow-arm repetition counts and structured synthetic inputs
 limit generalization. Keep convolution opt-in. No proof of a
 general dense multiplication speedup or sub-n-log-n algorithm.
+
+## Compressed signed-digit operands
+
+Baseline `667123c9473e42010f1772606988a23d2537d441`.
+
+```python
+a = engine.prepare_signed_terms([(0, -1), (1048576, 1)])
+b = engine.prepare_signed_terms([(0, 1), (1048574, 1)])
+result = engine.multiply_signed_packed(a, b, max_bits=2**24)
+```
+
+Known NAF structures can be supplied directly rather than expanded and
+rescanned. One global sign byte, followed by at most 16 five-byte
+records (LE32 exponent and digit sign). Strictly increasing nonadjacent
+exponents, highest digit positive, zero is a single zero byte. Each
+operand is at most 81 bytes. Exact operand bit length is determined
+from the highest exponent and sign of the second highest digit:
+nonadjacency ensures lower digits cannot reverse that sign. Both
+operands are validated even after zero. The same 2**24 operand/result
+bit ceiling and scoped actual-byte budgets apply; no physical allocation
+quota is implied. Accumulate at most 256 signed term pairs with exact
+binary carry, subtract once if necessary, and publish canonical dense
+signed magnitude. No dense operand construction, import or sparsity
+scan. This is a separate explicit API, not an automatic conversion
+from arbitrary dense integers. Output is still materialized and decoded.
+
+Isolated GCC C++17 -O3 -Wall -Wextra -Wpedantic -Werror native and
+portable-import builds (portable int128 disabled), each 4300 successful
+checks, 8600 total executions. Per build: 466 seeded pairs with
+seven checks each (including existing convolution differential,
+reversed operands, exact bit/byte limits and atomic failure),
+1024 exhaustive short NAF patterns, 11 malformed inputs and three
+boundary cases including the 2**24-bit maximum. Independent Python
+product oracle. Full repository CI separate.
+
+[25 paired workload medians](scalar-compressed-naf-isolated.csv):
+four seeded signed pairs, seven randomized arm-order rounds,
+separately calibrated repetitions, prepacked ctypes ABI including
+dense output publication, not Python packing/decoding or complete
+API. Width column is highest exponent + 1 (actual bit length can be
+one smaller). At 65536 bits, 16 terms per operand: 109.208 vs 4.810
+us (22.705x); at 1048576 bits, 16 terms: 287.762 vs 31.353 us (9.178x).
+Million-bit single-term inputs: 262146 combined dense bytes vs 12
+compressed bytes, 27.352 vs 8.678 us (3.152x). 4096-bit 16-term
+case regressed to 0.966x; keep explicit rather than replace ordinary
+multiplication. Larger improvements partly reflect bypassing the
+previous 128-pair convolution gate; the new route guarantees known
+sparse input and permits 256 pairs. Shared-host measurements and small
+slow-arm repetitions limit generalization. No new asymptotic dense
+integer multiplication theorem. Native compressed output and full
+public API/resource comparisons remain open.

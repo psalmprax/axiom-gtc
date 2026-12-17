@@ -921,3 +921,68 @@ class ScalarMultiplyTests(unittest.TestCase):
             x=(1<<16383)|i
             if not i&1:x=-x
             self.assertEqual(self.engine.multiply_integer(x,y,convolution=True),x*y)
+
+    def test_packed_signed_products_and_exact_limits(self):
+        rng=Random(70291)
+        for width in (64,4096,65536,262144,1048576):
+            for k in (1,2,4,8,16):
+                def terms():
+                    pos=sorted(rng.sample(range(0,width-2*k+1),k-1))
+                    return [(v+2*i,rng.choice((-1,1))) for i,v in enumerate(pos)]+[(width-1,1)]
+                x,y=terms(),terms()
+                a=-sum(d*(1<<i) for i,d in x)
+                b=sum(d*(1<<i) for i,d in y)
+                p=self.engine.prepare_signed_terms(iter(x),negative=True)
+                q=self.engine.prepare_signed_terms(y)
+                z=a*b
+                bits=z.bit_length()
+                self.assertEqual(len(p),1+5*k)
+                self.assertEqual(self.engine.multiply_signed_packed(p,q,max_bits=bits),z)
+                self.assertEqual(self.engine.multiply_signed_packed(q,p,max_bits=bits),z)
+                with self.assertRaises(ValueError):
+                    self.engine.multiply_signed_packed(p,q,max_bits=bits-1)
+        p=self.engine.prepare_signed_terms([(0,-1),(64,1)],negative=True)
+        q=self.engine.prepare_signed_terms([(0,1)])
+        self.assertEqual(self.engine.multiply_signed_packed(p,q,max_bits=64),-((1<<64)-1))
+        self.assertEqual(self.engine.multiply_signed_packed(b'\0',q,max_bits=1),0)
+        for terms in ([(0,-1)],[(0,1),(1,1)],[(4,1),(2,1)],[(0,0)],
+                      [(2*i,1) for i in range(17)]):
+            with self.assertRaises(ValueError):self.engine.prepare_signed_terms(terms)
+        for terms in ([(True,1)],[(0,True)]):
+            with self.assertRaises(TypeError):self.engine.prepare_signed_terms(terms)
+        with self.assertRaises(ValueError):self.engine.prepare_signed_terms([],negative=True)
+        with self.assertRaises(TypeError):self.engine.prepare_signed_terms([],negative=1)
+        for bad in (b'',b'\1',b'\2',b'\0\0',b'\0\0\0\0\0\1',
+                    b'\0\0\0\0\0\2',b'\0'+b'\0'*85):
+            with self.assertRaises(ValueError):
+                self.engine.multiply_signed_packed(bad,b'\0')
+        with self.assertRaises(TypeError):self.engine.multiply_signed_packed(bytearray(q),q)
+        with self.assertRaises(NativeInputLimit):
+            NativeEngine(self.lib,max_input_bytes=5).prepare_signed_terms([(0,1)])
+        with self.assertRaises(NativeInputLimit):
+            NativeEngine(self.lib,max_input_bytes=11).multiply_signed_packed(q,q)
+        with self.assertRaises(NativeOutputLimit):
+            NativeEngine(self.lib,max_output_bytes=1).multiply_signed_packed(q,q)
+        self.engine._mul_signed_packed=None
+        with self.assertRaises(NotImplementedError):self.engine.multiply_signed_packed(q,q)
+        self.assertEqual(self.engine.multiply_integer(3,5),15)
+
+    def test_packed_signed_native_atomic_tls(self):
+        fn=self.engine._mul_signed_packed
+        p=self.engine.prepare_signed_terms([(0,-1),(4,1)])
+        q=self.engine.prepare_signed_terms([(0,1)])
+        exchange=[self.engine._lib.gtc_exchange_input_limit,self.engine._lib.gtc_exchange_output_limit]
+        old=[f(17) for f in exchange]
+        try:
+            for a,b,bits,ib,ob,status in ((p,q,3,64,64,1),(p,q,4,16,64,5),
+                  (p,q,4,64,1,4),(b'\1',q,4,64,64,1),(b'\0',b'\1',4,64,64,1)):
+                out=C.create_string_buffer(b'\x11'*8,8)
+                written=C.c_size_t(999)
+                self.assertEqual(fn(a,len(a),b,len(b),bits,ib,ob,out,8,C.byref(written)),status)
+                self.assertEqual(written.value,0)
+                self.assertEqual(out.raw,b'\x11'*8)
+                self.assertEqual([f(17) for f in exchange],[17,17])
+            self.assertEqual(self.engine.multiply_signed_packed(p,q,max_bits=4),15)
+            self.assertEqual([f(17) for f in exchange],[17,17])
+        finally:
+            for f,previous in zip(exchange,old):f(previous)

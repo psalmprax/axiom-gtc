@@ -138,6 +138,11 @@ class NativeEngine:
             self._mul_integer_convolution.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
                 C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
             self._mul_integer_convolution.restype = C.c_int
+        self._mul_signed_packed = getattr(lib, 'gtc_mul_signed_packed_limited', None)
+        if self._mul_signed_packed is not None:
+            self._mul_signed_packed.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._mul_signed_packed.restype = C.c_int
         self._dot_binary = getattr(lib, 'gtc_dot_binary', None)
         if self._dot_binary is not None:
             self._dot_binary.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t,
@@ -406,6 +411,71 @@ class NativeEngine:
         if lower>self._max_output_bytes:
             raise NativeOutputLimit('native scalar output byte budget exceeded')
         return ab,bb,an,bn
+
+    def prepare_signed_terms(self,terms,*,negative=False):
+        """Encode known non-adjacent signed digits without constructing an integer.
+
+        Supply at most 16 (exponent, digit) pairs in increasing order,
+        with gaps of at least two, digits +/-1, highest digit +1.
+        The separate global sign applies to the positive magnitude.
+        The empty sequence encodes zero and cannot be negative.
+        """
+        if type(negative) is not bool:
+            raise TypeError('negative must be a bool')
+        data=bytearray([negative])
+        previous=-2
+        last=1
+        for i,(exponent,digit) in enumerate(terms):
+            if i>=16:
+                raise ValueError('signed term budget exceeded')
+            budget(exponent,2**24)
+            if type(digit) is not int:
+                raise TypeError('signed digit must be an exact integer')
+            if digit not in (-1,1) or exponent<previous+2:
+                raise ValueError('require increasing non-adjacent signed digits')
+            if len(data)+5>self._max_input_bytes:
+                raise NativeInputLimit('native signed operand byte budget exceeded')
+            data.extend(exponent.to_bytes(4,'little'))
+            data.append(int(digit<0))
+            previous=exponent
+            last=digit
+        if last<0 or (len(data)==1 and negative):
+            raise ValueError('invalid signed magnitude')
+        if len(data)>self._max_input_bytes:
+            raise NativeInputLimit('native signed operand byte budget exceeded')
+        return bytes(data)
+
+    def multiply_signed_packed(self,a,b,*,max_bits=2**21):
+        """Multiply compressed NAF operands, returning an exact Python integer.
+
+        Native independently validates the format, exact operand widths,
+        input and result limits. The output remains dense signed magnitude.
+        Input budget counts compressed bytes, not hypothetical expansion.
+        """
+        if self._mul_signed_packed is None:
+            raise NotImplementedError('native library lacks packed signed multiplier')
+        if not budget(max_bits,2**24):
+            raise ValueError('scalar bit budget must be positive')
+        for raw in (a,b):
+            if type(raw) is not bytes:
+                raise TypeError('require immutable packed signed bytes')
+            if not 1<=len(raw)<=81 or (len(raw)-1)%5:
+                raise ValueError('invalid signed operand length')
+        if len(a)+len(b)>self._max_input_bytes:
+            raise NativeInputLimit('native signed operand byte budget exceeded')
+        # For valid inputs the last exponent is the largest; malformed input
+        # is rejected by native validation before publishing any result.
+        upper=0 if len(a)==1 or len(b)==1 else (
+            int.from_bytes(a[-5:-1],'little')+int.from_bytes(b[-5:-1],'little')+2)
+        cap=min(self._max_output_bytes,1+(min(max_bits,upper)+7)//8)
+        out,written=C.create_string_buffer(cap),C.c_size_t()
+        self._check(self._mul_signed_packed(a,len(a),b,len(b),max_bits,
+            self._max_input_bytes,self._max_output_bytes,out,cap,C.byref(written)))
+        if not 1<=written.value<=cap:
+            raise RuntimeError('invalid packed signed output size')
+        raw=C.string_at(out,written.value)
+        mag=int.from_bytes(raw[1:],'little')
+        return -mag if raw[0] else mag
 
     def multiply_integer(self, a, b, *, max_bits=2**21, sparse=False, signed_sparse=False, convolution=False):
         """Exact native scalar product, with explicit input/result bit ceiling.
