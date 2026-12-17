@@ -36,7 +36,7 @@ def main():
     import pyarrow.parquet as pq
     from axiom_gtc.model_bundle import load_bundle
     from axiom_gtc.sharded_bundle import restore_sharded
-    p=argparse.ArgumentParser();p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--arm',choices=('dense','packed','int8','native','native-residual-prefill','native-blas'),required=True);p.add_argument('--sharded',action='store_true');p.add_argument('--max-tokens',type=int,default=512);p.add_argument('--window',type=int,default=64);p.add_argument('--stride',type=int,default=32);p.add_argument('--threads',type=int,default=1);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--arm',choices=('dense','packed','int8','native','native-residual','native-residual-prefill','native-blas'),required=True);p.add_argument('--sharded',action='store_true');p.add_argument('--max-tokens',type=int,default=512);p.add_argument('--window',type=int,default=64);p.add_argument('--stride',type=int,default=32);p.add_argument('--threads',type=int,default=1);a=p.parse_args()
     if a.arm.startswith('native') and not a.sharded:raise ValueError('native corpus requires sharded bundle')
     if not 0<=a.max_tokens<=1000000 or a.max_tokens==1 or not 1<=a.threads<=8:raise ValueError('corpus budget')
     torch.set_num_threads(a.threads);torch.set_float32_matmul_precision('highest')
@@ -61,7 +61,8 @@ def main():
             from axiom_gtc.native_neox import NativeNeoX
             from types import SimpleNamespace
             native=NativeNeoX.from_bundle(config,root/'bundle',a.library,capacity=a.window,threads=a.threads)
-            if a.arm=='native-blas':native.enable_blas_prefill()
+            if a.arm=='native-blas':native.enable_blas_prefill();native.enable_residual(.02)
+            if a.arm=='native-residual':native.enable_residual(.02)
             if a.arm=='native-residual-prefill':native.enable_residual(.02,prefill=True)
             def model(input_ids,use_cache=False):
                 if use_cache:raise ValueError('corpus windows are independent')
@@ -70,7 +71,15 @@ def main():
                 return SimpleNamespace(logits=torch.from_numpy(z)[None])
             def selected_logits(input_ids,first,count):
                 native.reset()
-                return torch.from_numpy(native.run_range(input_ids[0].contiguous().numpy(),first,count))[None]
+                tokens=input_ids[0].contiguous().numpy()
+                if a.arm in ('native-residual','native-blas'):
+                    # Match the cache-based decoding policy, including all
+                    # preceding context and exactly the same scored positions.
+                    z=[torch.from_numpy(native.run(tokens[:first+1],last_only=True))]
+                    for j in range(first+1,first+count):
+                        z.append(torch.from_numpy(native.run(tokens[j:j+1],last_only=True)))
+                    return torch.cat(z,dim=0)[None]
+                return torch.from_numpy(native.run_range(tokens,first,count))[None]
         elif a.sharded:
             model=restore_sharded(factory,root/'bundle',a.library,kernel=kernel)
             if 'vocab' not in json.loads((root/'bundle'/'manifest.json').read_text()):model.tie_weights()
@@ -80,5 +89,5 @@ def main():
     finally:
         stats=None if native is None else native.residual_stats()
         if native is not None:native.close()
-    print(json.dumps(dict(dataset=DATASET,dataset_revision=REV,dataset_sha256=digest,split='test',token_ids_sha256=hashlib.sha256(ids.contiguous().numpy().tobytes()).hexdigest(),native_configured_threads=None if native is None else native.threads,native_residual_routes=stats,logit_projection_policy='selected_range' if selected_logits is not None else 'all_logits',tokenizer_model=source['path'],model_revision=source['revision'],arm=a.arm,full_test_split=ids.shape[1]==corpus_tokens,corpus_tokens=corpus_tokens,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,**metrics)),flush=True)
+    print(json.dumps(dict(dataset=DATASET,dataset_revision=REV,dataset_sha256=digest,split='test',token_ids_sha256=hashlib.sha256(ids.contiguous().numpy().tobytes()).hexdigest(),native_configured_threads=None if native is None else native.threads,native_residual_routes=stats,logit_projection_policy=('cached_decode' if a.arm in ('native-residual','native-blas') else 'selected_range') if selected_logits is not None else 'all_logits',source_sha256=hashlib.sha256((root/'source.json').read_bytes()).hexdigest(),tokenizer_model=source['path'],model_revision=source['revision'],arm=a.arm,full_test_split=ids.shape[1]==corpus_tokens,corpus_tokens=corpus_tokens,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,**metrics)),flush=True)
 if __name__=='__main__':main()

@@ -70,5 +70,5 @@ def main():
     routes={}
     for mod in model.modules():
         for k,v in getattr(mod,'route_counts',{}).items():routes[k]=routes.get(k,0)+v
-    print(json.dumps(dict(fixture_sha256=hashlib.sha256((root/'fixture.safetensors').read_bytes()).hexdigest(),activation_routes=routes,arm=args.arm,model=args.model_id,revision=args.revision,parameters=source['parameters'],load_ms=load_ms,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,distinct_positions=targets.numel(),metrics=metrics,bundle_bytes=sum(f.stat().st_size for f in (root/'bundle').glob('*')) if args.arm in ('packed','int8') else None)),flush=True)
+    print(json.dumps(dict(source_sha256=hashlib.sha256((root/'source.json').read_bytes()).hexdigest(),fixture_sha256=hashlib.sha256((root/'fixture.safetensors').read_bytes()).hexdigest(),activation_routes=routes,arm=args.arm,model=args.model_id,revision=args.revision,parameters=source['parameters'],load_ms=load_ms,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,distinct_positions=targets.numel(),metrics=metrics,bundle_bytes=sum(f.stat().st_size for f in (root/'bundle').glob('*')) if args.arm in ('packed','int8') else None)),flush=True)
 if __name__=='__main__':main()

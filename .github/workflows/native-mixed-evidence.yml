@@ -87,10 +87,11 @@ jobs:
             tokens=4096
             if [ "$FULL_SMALL_CORPUS" = true ]; then tokens=0; fi
           fi
-          for arm in dense packed native native-residual-prefill native-blas; do
+          for arm in dense packed int8 native native-residual native-residual-prefill native-blas; do
             python benchmarks/standard_corpus.py --sharded --path build/native-model --library build/native/libaxiom_gtc_native.so --arm "$arm" --threads 2 --max-tokens "$tokens" --window 64 --stride 32 | tee "build/native-mixed-results/corpus-$arm.jsonl"
           done
           python benchmarks/compare_native_corpus.py build/native-mixed-results | tee build/native-mixed-results/corpus-comparison.jsonl
+          python benchmarks/compare_model_receipts.py --path build/native-model --receipts build/native-mixed-results --require-corpus | tee build/native-mixed-results/joint-admission.jsonl
           if [[ "$LABEL" = pythia-70m || "$LABEL" = pythia-70m-quality ]]; then
             python -m pip install onnx==1.19.1 onnxruntime==1.23.2
             python benchmarks/onnx_native_model.py --path build/native-model --library build/native/libaxiom_gtc_native.so | tee build/native-mixed-results/onnx-model.jsonl
