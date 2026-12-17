@@ -23,7 +23,9 @@ def factor_from_basis(orig,rank,basis):
     with torch.no_grad():
         z.up.weight.copy_(u[:,:rank]*s[:rank].sqrt())
         right=s[:rank,None].sqrt()*v[:rank]
-        if scale.ndim==2:right=torch.linalg.solve_triangular(scale.T,right.T,upper=True).T
+        if isinstance(scale,tuple):
+            v0,inv,base=scale;right=right/base+((right@v0.T)*inv)@v0
+        elif scale.ndim==2:right=torch.linalg.solve_triangular(scale.T,right.T,upper=True).T
         else:right=right/scale
         z.down.weight.copy_(right)
         if orig.bias is not None:z.up.bias.copy_(orig.bias)
@@ -46,3 +48,22 @@ def covariance_basis(weight,gram):
         l=torch.linalg.cholesky(g+ridge*torch.eye(n,dtype=torch.float64))
         u,s,v=torch.linalg.svd(weight.double()@l,full_matrices=False)
     return u,s,v,l
+
+def sampled_covariance_basis(weight,activations):
+    """Thin-SVD regularized Gram square root without n-by-n allocation.
+
+    X=U S V^T, G=X^T X/k + ridge I. Apply G^(+/-1/2)
+    as a scalar identity plus a correction in the sampled row space.
+    """
+    if type(weight) is not torch.Tensor or weight.ndim!=2 or weight.dtype!=torch.float32 or weight.device.type!='cpu' or not torch.isfinite(weight).all() or not 1<=weight.shape[1]<=4096 or weight.numel()>8388608:raise ValueError('sampled weight domain')
+    if type(activations) is not torch.Tensor or activations.ndim!=2 or not 2<=len(activations)<=256 or activations.shape[1]!=weight.shape[1] or activations.device.type!='cpu' or not torch.isfinite(activations).all():raise ValueError('sampled activation domain')
+    with torch.no_grad():
+        x=activations.detach().double()
+        _,s,v=torch.linalg.svd(x,full_matrices=False)
+        ridge=max(float(x.square().mean())*.01,1e-8)
+        base=ridge**.5
+        a=(s.square()/len(x)+ridge).sqrt()
+        w=weight.double()
+        transformed=w*base+((w@v.T)*(a-base))@v
+        u,s1,v1=torch.linalg.svd(transformed,full_matrices=False)
+        return u,s1,v1,(v,1/a-1/base,base)

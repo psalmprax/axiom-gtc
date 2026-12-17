@@ -7,7 +7,7 @@ pretrained training. All candidate selection uses validation, never test.
 import argparse,copy,hashlib,json,math,statistics,time
 import torch
 from axiom_gtc.latent_transformer import LowRankLinear
-from axiom_gtc.factor_initialization import candidate_ranks,factor_basis,factor_from_basis,covariance_basis
+from axiom_gtc.factor_initialization import candidate_ranks,factor_basis,factor_from_basis,covariance_basis,sampled_covariance_basis
 from adaptive_real_training import compress_factor
 from standard_corpus import DATASET,REV
 from pretrained_mixed import MODELS
@@ -59,11 +59,13 @@ def main():
     # Training-only calibration, disjoint from validation and test.
     # Record feature RMS, not full activation tensors.
     stats=[torch.zeros(o.in_features,dtype=torch.float64) for _,_,_,o in targets];counts=[0]*len(targets);hooks=[]
+    samples=[[] for _ in targets]
     grams=[torch.zeros((o.in_features,o.in_features),dtype=torch.float64) if o.in_features<=512 else None for _,_,_,o in targets]
     def hook(j):
         def collect(_mod,args):
             z=args[0].detach().reshape(-1,args[0].shape[-1]).double()
             stats[j].add_(z.square().sum(0));counts[j]+=len(z)
+            if grams[j] is None and counts[j]<=256:samples[j].append(z.float())
             if grams[j] is not None:grams[j].add_(z.T@z)
         return collect
     for j,(_,_,_,o) in enumerate(targets):hooks.append(o.register_forward_pre_hook(hook(j)))
@@ -76,8 +78,8 @@ def main():
     first=[o for _,_,_,o in targets];initial=[];init_start=time.perf_counter_ns()
     for j,(_,_,_,o) in enumerate(targets):
         ranks=candidate_ranks(o.in_features,o.out_features);admitted=False
-        for method in ('activation_rms','covariance','unweighted') if grams[j] is not None else ('activation_rms','unweighted'):
-            basis=covariance_basis(o.weight.detach(),grams[j]/counts[j]) if method=='covariance' else factor_basis(o.weight.detach(),rms[j] if method=='activation_rms' else None)
+        for method in ('activation_rms','covariance','unweighted') if grams[j] is not None else ('activation_rms','sampled_covariance','unweighted'):
+            basis=covariance_basis(o.weight.detach(),grams[j]/counts[j]) if method=='covariance' else sampled_covariance_basis(o.weight.detach(),torch.cat(samples[j])) if method=='sampled_covariance' else factor_basis(o.weight.detach(),rms[j] if method=='activation_rms' else None)
             for k in ranks:
                 z=factor_from_basis(o,k,basis);trial=first.copy();trial[j]=z;install(trial)
                 vals=[score('validation',r) for r in ev.split(16)]

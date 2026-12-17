@@ -31,3 +31,16 @@ class FactorInitializationTests(unittest.TestCase):
             e=(z.up.weight@z.down.weight-m.weight).double()
             return float((e@(g+ridge*torch.eye(32,dtype=torch.float64))*e).sum())
         self.assertLessEqual(loss(b),loss(a)+1e-5)
+
+    def test_sampled_covariance_matches_dense_objective(self):
+        from axiom_gtc.factor_initialization import covariance_basis,sampled_covariance_basis,factor_from_basis
+        torch.manual_seed(21);m=torch.nn.Linear(32,64).eval().requires_grad_(False)
+        x=torch.randn(24,5)@torch.randn(5,32)+.01*torch.randn(24,32)
+        g=x.double().T@x.double()/len(x);k=8
+        a=factor_from_basis(m,k,covariance_basis(m.weight.detach(),g))
+        b=factor_from_basis(m,k,sampled_covariance_basis(m.weight.detach(),x))
+        ridge=max(float(g.diagonal().mean())*.01,1e-8)
+        def loss(z):
+            e=(z.up.weight@z.down.weight-m.weight).double()
+            return float((e@(g+ridge*torch.eye(32,dtype=torch.float64))*e).sum())
+        self.assertAlmostEqual(loss(b),loss(a),places=4)
