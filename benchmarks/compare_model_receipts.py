@@ -10,7 +10,7 @@ def main():
     ident=(src['model'],src['revision'],src['parameters'],base['distinct_positions'],fixture)
     for name in ('dense','packed','int8','native'):
         r=json.loads((out/(name+'.jsonl')).read_text())
-        if (r['model'],r['revision'],r['parameters'],r['distinct_positions'],fixture)!=ident:raise ValueError('receipt identity mismatch')
+        if (r['model'],r['revision'],r['parameters'],r['distinct_positions'],r['fixture_sha256'])!=ident:raise ValueError('receipt identity mismatch')
         m=r if name=='native' else r['metrics']
         records.append(ModelReceipt(name,ident,m['median_prefill_ms'],m['median_decode_ms'],int(r['peak_rss_kib'])*1024,m['nll']-nll,1. if name=='dense' else m['top1_agreement']))
     f,r=select_model(tuple(records),max_nll_delta=a.max_nll_delta,min_top1=a.min_top1,max_peak_bytes=int(a.max_peak_gib*2**30))

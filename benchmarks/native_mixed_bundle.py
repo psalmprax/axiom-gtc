@@ -1,7 +1,7 @@
 """Native mixed bundle evaluation against the exact saved dense fixture.
 Separate process peak RSS; matched prefill emits every prompt logit.
 """
-import argparse,json,resource,statistics,time
+import argparse,json,resource,statistics,time,hashlib
 from pathlib import Path
 import numpy as np
 import torch
@@ -27,6 +27,6 @@ def main():
                     if i:dec.append(dns)
                     else:outputs.append(torch.from_numpy(z))
         y=torch.cat(outputs);nll=float(torch.nn.functional.cross_entropy(y,targets))
-        print(json.dumps(dict(kind='native_mixed_bundle',model=src.get('model'),revision=src['revision'],parameters=src['parameters'],load_ms=load,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,logical_weight_bytes=op.weight_bytes,cache_bytes=op.cache_bytes,median_prefill_ms=statistics.median(pre)/1e6,median_decode_ms=statistics.median(dec)/1e6,decode_samples=len(dec),nll=nll,reference_nll=float(torch.nn.functional.cross_entropy(ref,targets)),top1_agreement=float((y.argmax(-1)==ref.argmax(-1)).float().mean()),max_logit_error=float((y-ref).abs().max()),distinct_positions=targets.numel())),flush=True)
+        print(json.dumps(dict(kind='native_mixed_bundle',fixture_sha256=hashlib.sha256((root/'fixture.safetensors').read_bytes()).hexdigest(),model=src.get('model'),revision=src['revision'],parameters=src['parameters'],load_ms=load,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,logical_weight_bytes=op.weight_bytes,cache_bytes=op.cache_bytes,median_prefill_ms=statistics.median(pre)/1e6,median_decode_ms=statistics.median(dec)/1e6,decode_samples=len(dec),nll=nll,reference_nll=float(torch.nn.functional.cross_entropy(ref,targets)),top1_agreement=float((y.argmax(-1)==ref.argmax(-1)).float().mean()),max_logit_error=float((y-ref).abs().max()),distinct_positions=targets.numel())),flush=True)
     finally:op.close()
 if __name__=='__main__':main()

@@ -1,7 +1,7 @@
 """Persistent native GPT-NeoX inference, default RoPE and exact GELU subset.
 
-The source model is used only during construction. Uniform rowwise INT8 is
-opt-in; this is not the mixed-precision sharded checkpoint format.
+The source model is used only during construction. Supports uniform rows
+and validated mixed-precision sharded checkpoints.
 """
 import ctypes as C
 from threading import RLock
@@ -46,10 +46,13 @@ class NativeNeoX:
                         if p.n!=shape[1]:raise ValueError('packed input shape')
                         if p._dense is not None:upload(32,np.arange(offset,offset+p.o),p._dense,None)
                         else:
-                            for bits,ids,w,s in p.parts:
-                                ids=ids.numpy();order=np.argsort(ids);upload(bits,ids[order]+offset,w[order],None if s is None else s[order])
+                            for part_bits,ids,w,s in p.parts:
+                                ids=ids.numpy();order=np.argsort(ids);upload(part_bits,ids[order]+offset,w[order],None if s is None else s[order])
                         offset+=p.o
                     if offset!=shape[0]:raise ValueError('packed output shape')
+                    # The temporary restored model is private to from_bundle.
+                    # Release each layer's packed plans as native takes ownership.
+                    mod.ops.clear()
                 return
             if tuple(mod.weight.shape)!=shape:raise ValueError('matrix shape')
             w=mod.weight.detach().contiguous().numpy();bias=getattr(mod,'bias',None);b=None if bias is None else bias.detach().contiguous().numpy()
@@ -73,7 +76,8 @@ class NativeNeoX:
     @classmethod
     def from_bundle(cls,config,path,library,*,capacity=128):
         """Restore validated sharded payloads, then copy packed rows to native.
-        During conversion two packed copies coexist; no dense transformer body.
+        Layer plans are released after transfer. Vocabulary and current layer
+        may coexist in both representations; no dense transformer body.
         """
         from accelerate import init_empty_weights
         from transformers import GPTNeoXForCausalLM
