@@ -58,3 +58,19 @@ class Extended(unittest.TestCase):
         with ReusableProjection(w,strategy='factor') as p:torch.testing.assert_close(p.apply(x),ref,rtol=0,atol=0)
         lib=os.environ.get('GTC_CUDA_LIBRARY')
         if lib:torch.testing.assert_close(CudaPacked4(lib,w).apply(x),ref,rtol=0,atol=0)
+
+    def test_registered_attention_graph(self):
+        from axiom_gtc.hybrid_library import register_native_attention
+        lib=os.environ.get('GTC_NATIVE_LIBRARY')
+        if not lib:self.skipTest('native library missing')
+        op=register_native_attention();self.assertIs(op,register_native_attention())
+        for causal in (False,True):
+            q=torch.randn(1,2,7,5,dtype=torch.float64,requires_grad=True)
+            k=torch.randn(1,2,7 if causal else 9,5,dtype=torch.float64,requires_grad=True)
+            v=torch.randn(1,2,k.shape[2],3,dtype=torch.float64,requires_grad=True)
+            ref=torch.nn.functional.scaled_dot_product_attention(q,k,v,is_causal=causal)
+            def f(a,b,c):return op(a,b,c,lib,causal)
+            compiled=torch.compile(f,backend='eager',fullgraph=True)
+            for run in (f,compiled):
+                y=run(q,k,v);torch.testing.assert_close(y,ref)
+                for a,b in zip(torch.autograd.grad(y.square().sum(),(q,k,v)),torch.autograd.grad(ref.square().sum(),(q,k,v),retain_graph=True)):torch.testing.assert_close(a,b)

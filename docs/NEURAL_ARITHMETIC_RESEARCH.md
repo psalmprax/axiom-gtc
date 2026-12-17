@@ -467,3 +467,24 @@ Report CI success only after actual run evidence. Resource probe
 records child peak RSS/CPU/wall time including startup and setup,
 optional whole-domain energy with single-wrap assumption; no
 attribution to individual route and no dedicated-host claim.
+
+### Registered native operator and direct-pointer comparison
+
+register_native_attention() registers native CPU FP64 attention and
+backward through torch.library.custom_op, fake shape implementations
+and first-order autograd. Local eager and torch.compile(backend='eager',
+fullgraph=True) forward/gradient comparisons against SDPA passed for
+causal/noncausal native cases and a rectangular portable case. This
+tests graph capture, not Inductor optimization, higher derivatives,
+general operator fusion or GPU execution. PyTorch remains optional.
+
+Direct dispatch paired pilot compares old ab40aaf NumPy wrapper
+against direct Torch tensor buffer calls, same isolated native lib,
+15 randomized paired rounds, single thread, prepared weights, exact
+INT64 results including zero point 7. [Eight raw cases](hybrid-direct-dispatch-isolated.jsonl).
+Packed 1x64x10 24.687 -> 15.773 us (1.565x); expanded
+8x128x64 14.872 -> 12.057 us (1.233x); expanded single-token
+4096x1024 110.723 -> 104.725 us (1.057x). All eight measured
+medians improved, but still include Python validation and dispatch.
+No universal latency claim. Reproduce with direct_dispatch.py and
+the trusted ab40aaf hybrid_neural.py source.
