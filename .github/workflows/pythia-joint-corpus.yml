@@ -2,7 +2,7 @@ name: Pythia-1B joint vocabulary corpus smoke
 on:
   push:
     branches: ['feature/native-transformer-continuation']
-    paths: ['.github/workflows/pythia-joint-corpus.yml', 'benchmarks/pythia_joint_corpus.sh']
+    paths: ['.github/workflows/pythia-joint-corpus.yml', 'benchmarks/pythia_joint_corpus.sh', 'src/axiom_gtc/sharded_bundle.py']
 permissions:
   contents: read
 jobs:

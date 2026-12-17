@@ -75,12 +75,20 @@ def restore_sharded(factory,path,library,*,kernel='prefill'):
             self.register_buffer('bias',None if l.bias is None else torch.empty_like(l.bias,device='meta'))
         def forward(self,x):
             xx=x.reshape(-1,self.n)
-            if kernel=='int8':
-                prepared=prepare_residual(xx);parts=[]
+            # Bound work per shard independently of the prompt length.
+            # Prepare each activation tile once, share across output shards.
+            maxrows=min(1024,200000000//max(p.plan.n*p.plan.o for p in self.ops))
+            width=sum(p.plan.o for p in self.ops)
+            if not len(xx) or len(xx)*width>20000000:raise ValueError('sharded activation output budget')
+            y=torch.empty((len(xx),width),dtype=xx.dtype,device=xx.device)
+            for start in range(0,len(xx),maxrows):
+                tile=xx[start:start+maxrows];prepared=prepare_residual(tile) if kernel=='int8' else None;col=0
                 for p in self.ops:
-                    z,info=p._run(xx,prepared);parts.append(z);key=info['route'];self.route_counts[key]=self.route_counts.get(key,0)+1
-            else:parts=[p.apply(xx) for p in self.ops]
-            y=torch.cat(parts,dim=-1).reshape(*x.shape[:-1],-1)
+                    if kernel=='int8':
+                        z,info=p._run(tile,prepared);key=info['route'];self.route_counts[key]=self.route_counts.get(key,0)+1
+                    else:z=p.apply(tile)
+                    y[start:start+len(tile),col:col+p.plan.o]=z;col+=p.plan.o
+            y=y.reshape(*x.shape[:-1],width)
             return y if self.bias is None else y+self.bias
     for r in rows:
         name=r['name'];l=_layer(model,name)
