@@ -171,3 +171,61 @@ Torch factorization. Unknown/untied real weights are not assumed
 compressible; the no-repetition control keeps the original payload.
 No general transformer model, native GPU or end-to-end accelerated
 training claim. Reproduce with benchmarks/tied_linear.py.
+
+## Strong PyTorch comparator gate
+
+Baseline 183692aee57754c7e39e4359a9be679fcd3e2b2c. Runtime CPU
+dispatch for signed integer dot: scalar, AVX2 widening+madd, AVX512
+VNNI with 128 bias and exact correction; per-lane accumulator bound
+under 2^31 for up to 1M features. Existing INT4 uses selected dot;
+INT8 linear uses native dot rather than singleton convolution.
+PreparedLinear copies weights into 16-output/4-input tiles and
+precomputes sums; VNNI computes up to four input rows and 16 output
+channels together with vector correction and int64 publication.
+Input width <=65536 ensures the raw biased and corrected accumulators
+fit signed int32. Portable scalar tile fallback. Prepared INT4 expands
+nibbles to int8 runtime weights; the runtime plan is NOT 4-bit storage
+and setup time/memory must be charged for cold workloads. PreparedConv
+lowers only <=64 patches at a time, ungrouped 1D/2D/3D, old grouped
+sparse path remains. FP64 tied training AVX2/FMA with rounding changes
+within tested tolerances; no general gradient implementation.
+PreparedAttention groups identical keys and computes their mean values
+and log multiplicity as additive attention bias. Mathematically exact
+in real arithmetic for noncausal inference with no masks/dropout;
+floating roundoff tolerance, no native CUDA or backward. Torch SDPA
+still executes the compressed operator. Discovery can be expensive
+and unique keys do not benefit. Use only on reusable eligible K/V.
+
+[Raw local evidence](neural-pytorch-gate.jsonl), isolated strict GCC
+C++17 builds normal and GTC_NEURAL_PORTABLE, one requested CPU thread,
+nine randomized median calls per case, same output semantics per
+comparison. 384 integer-dot checks, 480 prepared projection checks,
+150 prepared CNN checks (old exact native reference), 180 tied FP64
+comparisons and 64 attention SDPA comparisons = 1258 local executions.
+Full repository CI separate. Local AMD EPYC 9V74, Torch 2.10.0+cpu.
+No dedicated host/energy/GPU. Prepared projection comparison uses
+packed INT4 source weights, expanded int8 runtime plan, vs PyTorch
+prepared signed INT8 _int_mm with identical weight values and int64
+output conversion. Single token 4096x1024: prior 4170.294 us, plan
+157.542 us, Torch 714.094 us (4.53x vs Torch); plan preparation
+9209.68 us, so cold calls lose. 32x4096x512: 565.694 vs 653.535 us.
+Other four projection cases lose (including 128x512x1024:
+558.334 vs 520.589 us). Dense CNN compares prepared FP32 Torch
+with exact small integer results converted to int64. 1D 273.273
+vs 648.166 us in final pilot, but preceding 238.371 vs 222.899 us:
+not a robust win. Largest 2D direct 9499.668 to 848.582 us (11.19x),
+Torch 699.803 us. Tied training 64x1024 with 64 unique rows:
+5736.985 to 2202.139 us, stronger factored Torch 1059.073 us.
+Grouped attention 512 queries, 4096 keys, 16 unique: 8887.209
+to 293.804 us (30.25x), preparation 21472.175 us, all unique
+9157.013 vs 9518.756 us. No claim of faster general SDPA.
+
+Fresh 40-epoch digits MLP rerun (same split/architecture, different
+RNG state than prior model): 436/450 FP32, 434/450 quantized, 444/450
+agreement. Same quantized activations/weights/scales/bias in matched
+NumPy, old native, prepared native, Torch _int_mm paths, exact output.
+450 sample median batch: 1615.214/306.402/195.608/225.503 us, prepared
+native 1.15x vs Torch INT8 comparator; original FP32 Torch 132.135 us
+(faster, different precision and accuracy). Preparation excluded.
+Do not claim universal PyTorch superiority, trained transformer
+speedup, native GPU, or physical runtime model memory reduction.

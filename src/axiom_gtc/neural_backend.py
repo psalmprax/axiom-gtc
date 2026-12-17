@@ -6,6 +6,8 @@ class NeuralCPU:
         self.lib=C.CDLL(str(library));S=C.c_size_t;V=C.c_void_p
         self.conv=self.lib.gtc_neural_conv_i8;self.conv.argtypes=[V]*8+[S]*7+[C.c_int];self.conv.restype=C.c_int
         self.linear=self.lib.gtc_neural_linear_i4;self.linear.argtypes=[V]*3+[S]*6+[C.c_int];self.linear.restype=C.c_int
+        self._linear8=getattr(self.lib,'gtc_neural_linear_i8',None)
+        if self._linear8 is not None:self._linear8.argtypes=self.linear.argtypes;self._linear8.restype=C.c_int
     def cross_correlation(self,x,w,*,stride=1,padding=0,dilation=1,groups=1,zero_point=0):
         import numpy as np
         if type(x) is not np.ndarray or type(w) is not np.ndarray or x.dtype!=np.int8 or w.dtype!=np.int8 or x.ndim not in (3,4,5) or w.ndim!=x.ndim:raise TypeError('require NCHW-style int8 arrays')
@@ -36,10 +38,15 @@ class NeuralCPU:
         if self.linear(x.ctypes.data,packed.ctypes.data,y.ctypes.data,r,in_features,o,x.size,packed.size,y.size,zero_point):raise ValueError('native linear rejected')
         return y
     def linear_int8(self,x,w,*,zero_point=0):
-        """INT8 linear operator via the exact grouped convolution kernel."""
+        """Exact INT8 linear; SIMD when available, legacy convolution fallback."""
         import numpy as np
-        if type(x) is not np.ndarray or type(w) is not np.ndarray or x.ndim!=2 or w.ndim!=2:raise TypeError('require matrices')
-        return self.cross_correlation(x[:,:,None],w[:,:,None],zero_point=zero_point)[:,:,0]
+        if type(x) is not np.ndarray or type(w) is not np.ndarray or x.ndim!=2 or w.ndim!=2 or x.dtype!=np.int8 or w.dtype!=np.int8:raise TypeError('require int8 matrices')
+        if self._linear8 is None:return self.cross_correlation(x[:,:,None],w[:,:,None],zero_point=zero_point)[:,:,0]
+        rows,n=x.shape;o=w.shape[0]
+        if not rows or not n or not o or w.shape[1]!=n or max(x.size,w.size,rows*o)>10000000 or type(zero_point) is not int or not -128<=zero_point<=127:raise ValueError('invalid linear dimensions')
+        x=np.ascontiguousarray(x);w=np.ascontiguousarray(w);y=np.empty((rows,o),np.int64)
+        if self._linear8(x.ctypes.data,w.ctypes.data,y.ctypes.data,rows,n,o,x.size,w.size,y.size,zero_point):raise ValueError('native INT8 linear rejected')
+        return y
 
 def pack_int4(w):
     import numpy as np

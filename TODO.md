@@ -331,3 +331,9 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 
 - [x] Exact duplicate-row INT4 projection plan with batched token shapes and packed-size admission; CPU FP64 tied linear forward/backward and optional Torch first-order autograd integration, 320 local checks. Synthetic repeated-row speed/size gains, trained digits negative structural-compression control. Arbitrary dense parameter training, native CNN/attention backward, native CUDA and pretrained-model evaluations remain open.
 - [x] TensorFlow 2.20.0 grouped CNN exactness/timing evidence, all six cases matched on CI run 50012560220. Optimized quantized/compiled TF baselines remain open.
+
+## PyTorch parity and superiority gate
+- [x] CPU runtime AVX2/VNNI exact integer dot, prepared tiled INT8/INT4 projection and bounded patch CNN; SIMD tied FP64 forward/backward; repeated-key prepared noncausal attention. 1258 local native/portable/numerical checks, real small trained model and stronger PyTorch prepared baselines, wins and losses recorded. No blanket superiority.
+- [ ] Dense projection and CNN holdouts across shapes/threads/devices, compare PyTorch INT8, optimized oneDNN/FBGEMM and quantized kernels, improve tiled kernels without expanded weight memory penalty; automatic measured dispatch.
+- [ ] General causal/unique-key attention matching or exceeding fused SDPA; native CNN/attention backward, arbitrary dense training and optimized compiler/operator coverage.
+- [ ] Native GPU kernels and actual GPU benchmarks, pretrained model evaluation (accuracy, throughput, full storage and runtime memory), dedicated hardware and attributable energy. No completion claim without evidence.

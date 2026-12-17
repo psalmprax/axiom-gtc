@@ -253,6 +253,18 @@ int gtc_neural_linear_i4(const int8_t* x,const uint8_t* w,int64_t* y,size_t rows
    At most 10M elements per array and 200M unique-row dot products' terms. */
 int gtc_neural_tied_forward_f64(const double* x,const double* w,const uint32_t* map,double* y,size_t rows,size_t in,size_t unique,size_t out,size_t xn,size_t wn,size_t mn,size_t yn);
 int gtc_neural_tied_backward_f64(const double* x,const double* w,const uint32_t* map,const double* dy,double* dx,double* dw,size_t rows,size_t in,size_t unique,size_t out,size_t xn,size_t wn,size_t mn,size_t yn,size_t dxn,size_t dwn);
+/* Optional CPU INT8 linear and immutable prepared integer weight plans.
+   Native weights copied in 16-output/4-input tiles; INT4 expands to int8
+   runtime storage. Plan input width <=65536, 10M padded weight bytes,
+   200M terms per execute. Output int64; zero point applies to activations.
+   Prepared convolution is ungrouped 1D/2D/3D; bounded 64-patch tiles.
+   Disjoint contiguous buffers, valid handles only; no concurrent free.
+   Runtime CPU dispatch; GTC_NEURAL_PORTABLE disables intrinsics. */
+int gtc_neural_linear_i8(const int8_t* x,const int8_t* w,int64_t* y,size_t rows,size_t in,size_t out,size_t xn,size_t wn,size_t yn,int zero);
+int gtc_neural_plan_create(const uint8_t* w,size_t n,size_t o,size_t wn,int bits,void** handle);
+void gtc_neural_plan_free(void* handle);
+int gtc_neural_plan_execute(const void* handle,const int8_t* x,int64_t* y,size_t rows,size_t xn,size_t yn,int zero);
+int gtc_neural_plan_conv(const void* handle,const int8_t* x,int64_t* y,const size_t* shape,const size_t* kernel,const size_t* stride,const size_t* pad,const size_t* dilation,size_t batch,size_t ci,size_t xn,size_t yn,int zero);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,
