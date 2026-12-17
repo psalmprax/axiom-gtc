@@ -81,3 +81,15 @@ class NativeNeoXTests(unittest.TestCase):
             ref=restore_sharded(factory,root,lib,kernel='prefill')
             with torch.no_grad():y=ref(torch.from_numpy(ids)[None],use_cache=False).logits[0].numpy()
             np.testing.assert_allclose(op.run(ids),y,atol=5e-5,rtol=5e-5)
+
+    def test_parallel_projection_parity(self):
+        from axiom_gtc.native_neox import NativeNeoX
+        torch.manual_seed(31)
+        c=GPTNeoXConfig(vocab_size=1025,hidden_size=256,num_hidden_layers=1,num_attention_heads=4,intermediate_size=1024,max_position_embeddings=32,rotary_pct=.5,hidden_act='gelu')
+        m=GPTNeoXForCausalLM(c).eval().requires_grad_(False)
+        ids=np.arange(13,dtype=np.int64);lib=os.environ['GTC_NATIVE_LIBRARY']
+        a=NativeNeoX(m,lib,bits=8,capacity=32,threads=1);self.addCleanup(a.close)
+        b=NativeNeoX(m,lib,bits=8,capacity=32,threads=2);self.addCleanup(b.close)
+        self.assertIn(b.threads,(1,2))
+        np.testing.assert_array_equal(a.run(ids[:8]),b.run(ids[:8]))
+        for i in range(8,13):np.testing.assert_array_equal(a.run(ids[i:i+1]),b.run(ids[i:i+1]))

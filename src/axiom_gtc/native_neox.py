@@ -7,10 +7,10 @@ import ctypes as C
 from threading import RLock
 import numpy as np
 class NativeNeoX:
-    def __init__(self,model,library,*,bits=32,vocab_bits=None,capacity=128,_packed=False):
+    def __init__(self,model,library,*,bits=32,vocab_bits=None,capacity=128,threads=1,_packed=False):
         import torch
         from transformers import GPTNeoXForCausalLM
-        if type(model) is not GPTNeoXForCausalLM or model.training or any(t.requires_grad or t.device.type!='cpu' or t.dtype!=torch.float32 for t in model.parameters()) or bits not in (8,16,32) or vocab_bits not in (None,8,16,32):raise ValueError('frozen CPU GPTNeoX FP32 source required')
+        if type(model) is not GPTNeoXForCausalLM or model.training or any(t.requires_grad or t.device.type!='cpu' or t.dtype!=torch.float32 for t in model.parameters()) or bits not in (8,16,32) or vocab_bits not in (None,8,16,32) or type(threads) is not int or not 1<=threads<=8:raise ValueError('frozen CPU GPTNeoX FP32 source required')
         c=model.config;self.v=c.vocab_size;self.d=c.hidden_size;self.depth=c.num_hidden_layers;self.cap=capacity;self.position=0;self.bits=bits;self.vocab_bits=bits if vocab_bits is None else vocab_bits
         if c.hidden_act!='gelu' or getattr(c,'rope_scaling',None) is not None or type(capacity) is not int or not 1<=capacity<=min(c.max_position_embeddings,4096):raise ValueError('unsupported NeoX config')
         rot=int(c.hidden_size//c.num_attention_heads*c.rotary_pct)
@@ -28,6 +28,9 @@ class NativeNeoX:
         lib.gtc_neox_run.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_int];lib.gtc_neox_run.restype=C.c_int
         self._handle=lib.gtc_neox_create(self.v,self.d,c.num_attention_heads,self.depth,c.intermediate_size,rot,capacity,c.layer_norm_eps,theta,int(c.use_parallel_residual),int(tied))
         if not self._handle:raise ValueError('NeoX native budget')
+        lib.gtc_neox_threads.argtypes=[C.c_void_p,C.c_int];lib.gtc_neox_threads.restype=C.c_int
+        self.threads=int(lib.gtc_neox_threads(self._handle,threads))
+        if not self.threads:self.close();raise ValueError('native thread policy')
         def matrix(slot,mod,shape):
             if _packed and (hasattr(mod,'ops') or hasattr(mod,'table')):
                 bias=getattr(mod,'bias',None);b=None if bias is None else bias.detach().contiguous().numpy()
@@ -75,7 +78,7 @@ class NativeNeoX:
             self.weight_bytes=int(lib.gtc_neox_weight_bytes(self._handle));self.cache_bytes=2*self.depth*self.cap*self.d*4
         except BaseException:self.close();raise
     @classmethod
-    def from_bundle(cls,config,path,library,*,capacity=128):
+    def from_bundle(cls,config,path,library,*,capacity=128,threads=1):
         """Restore validated sharded payloads, then copy packed rows to native.
         Body shards are loaded, checked and transferred individually. No
         full Python packed body or dense transformer body is constructed.
@@ -88,7 +91,7 @@ class NativeNeoX:
                 return GPTNeoXForCausalLM(config)
         model=restore_sharded(factory,path,library,kernel='prefill',_native_stream=True)
         if not hasattr(model.gpt_neox.embed_in,'table'):model.tie_weights()
-        return cls(model,library,capacity=capacity,_packed=True)
+        return cls(model,library,capacity=capacity,threads=threads,_packed=True)
     def reset(self):
         with self._lock:
             if not self._handle:raise ValueError('closed')

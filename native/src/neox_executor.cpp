@@ -117,7 +117,7 @@ struct Matrix{
  size_t bytes()const{return sizeof(float)*(f.size()+s.size()+b.size())+q.size()+sizeof(int16_t)*q16.size()+q4.size()+kind.size()+sizeof(S)*offset.size();}
 };
 struct Engine{
- S v,d,h,l,m,rot,cap,hd,pos=0,block_rows;float eps;bool parallel,tied;
+ S v,d,h,l,m,rot,cap,hd,pos=0,block_rows;int threads=1;float eps;bool parallel,tied;
  std::vector<Matrix> matrices;std::vector<std::vector<float>> norms;
  std::vector<float> keys,values,cosine,sine,x,u,qkv,query,att,attout,hidden,mlp,score,output;
  std::vector<float> bx,bu,bqkv,batt,battout,bhidden,bmlp;
@@ -150,6 +150,9 @@ struct Engine{
   return a.bits==32?fd(a.f.data()+j*a.n,in,a.n):(a.bits==8?qd(a.q.data()+j*a.n,in,a.n):q16d(a.q16.data()+j*a.n,in,a.n))*a.s[j];
  }
  void mat(const Matrix&a,const float*in,float*out)const{
+#ifdef GTC_NEOX_OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && a.o*a.n>=262144)
+#endif
   for(S j=0;j<a.o;++j){const float z=rowdot(a,j,in);out[j]=z+(a.b.empty()?0.f:a.b[j]);}
  }
  void norm(const float*g,const float*b,const float*in,float*out)const{
@@ -194,6 +197,9 @@ struct Engine{
  }
  
  void mat_batch(const Matrix&a,const float*in,float*out,S rows)const{
+#ifdef GTC_NEOX_OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && a.o*a.n*rows>=262144)
+#endif
   for(S j=0;j<a.o;++j){
    const float bias=a.b.empty()?0.f:a.b[j];
    for(S r0=0;r0<rows;r0+=4){
@@ -316,6 +322,16 @@ extern "C" size_t gtc_neox_weight_bytes(void*h){
  for(const auto&m:e.matrices)n+=m.bytes();
  for(const auto&a:e.norms)n+=a.size()*sizeof(float);
  return n;
+}
+extern "C" int gtc_neox_threads(void*h,int requested){
+ if(!h||requested<1||requested>8)return 0;
+ auto&e=*static_cast<Engine*>(h);
+#ifdef GTC_NEOX_OPENMP
+ e.threads=requested;
+#else
+ e.threads=1;
+#endif
+ return e.threads;
 }
 extern "C" int gtc_neox_reset(void*h){if(!h)return 1;static_cast<Engine*>(h)->pos=0;return 0;}
 extern "C" int gtc_neox_run(void*h,const int64_t*ids,S count,float*out,S out_n,int last){
