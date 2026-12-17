@@ -99,6 +99,22 @@ def verify(p,w):
 def _sparse(w):
     rr,cc=np.nonzero(w);return rr.astype(np.int16),cc.astype(np.int16),w[rr,cc].copy()
 
+def _rank_exceeds_modular(w,limit):
+    """A modular nonzero minor proves a rational rank lower bound.
+    A low modular rank is not a proof of low rational rank."""
+    p=65521
+    a=w.astype(np.int64)%p;r=0
+    for j in range(a.shape[1]):
+        ids=np.flatnonzero(a[r:,j])
+        if not len(ids):continue
+        k=r+int(ids[0]);a[[r,k]]=a[[k,r]]
+        a[r]=(a[r]*pow(int(a[r,j]),-1,p))%p
+        if r+1<len(a):a[r+1:]=(a[r+1:]-a[r+1:,j:j+1]*a[r:r+1])%p
+        r+=1
+        if r>limit:return True
+        if r==len(a):break
+    return False
+
 def _rational_rank(w,max_rank=8):
     """Row echelon discovery over Q with independently checked coefficients.
     Basis rows are normalized integer vectors with a single common denominator.
@@ -106,7 +122,7 @@ def _rational_rank(w,max_rank=8):
     """
     from fractions import Fraction as F
     o,n=w.shape
-    if min(o,n)<8:return None
+    if min(o,n)<8 or _rank_exceeds_modular(w,max_rank):return None
     basis=[];pivots=[];coeff=[]
     for row in w:
         z=[F(int(x)) for x in row];c=[]
