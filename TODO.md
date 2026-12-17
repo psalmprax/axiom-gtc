@@ -444,3 +444,6 @@ At 32a768f core PR/push both 16/16, native mixed 4/4 completed. Balanced Pythia-
 
 ### Further validation
 Latest competitive Pythia-70M ONNX INT8 wins the 8/64-token prefill and cached decode comparison. Residual-prefill quality passed but performance regressed. New fused integer four-activation tiles and bounded BLAS candidate are separate opt-in routes; benchmark against ONNX and compare on pinned corpus. Native fixed-output rational receipts, modular-rank screening and tiled structure search, and frozen-backbone pretrained factor adaptation have been added. Remaining: full compiled-runtime proof, broader structure discovery, all-model training scaling, repeatable quality-constrained speed superiority, final exact-head tests and hardware-specific evidence.
+
+### Next corrective batch
+Added selected-logit projection with unchanged KV coverage, joint fixture/corpus quality admission with source policy identity and actual residual cached decoding, global cross-tile rational factor discovery, multi-layer pretrained adaptation (six MLP projections), and fail-closed/replayable bounded native output certification. Exact-head tests pending. General compiled execution proof and consistent ONNX superiority remain unresolved research/engineering targets; no hardware measurement inferred from code. Do not merge until fresh validation.
