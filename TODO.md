@@ -368,3 +368,15 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Register optional Torch library native attention forward/backward operators with fake shape functions and first-order autograd; eager/fullgraph capture validated on local native and portable CPU builds. Direct-pointer dispatch paired benchmark passed eight cases; broader operator registry, Inductor lowering/fusion and universal speed parity remain open.
 
 - [x] Actual pinned SmolLM2-135M four-projection/32-token CPU smoke retrieved from CI run 50034653343, artifact 17106117353. Identical matched quantized logits, all four routes selected Torch, no extra hybrid weight reduction, 0.31% slower than matched Torch. Quantization quality regressed on the single sequence. Full-model/large-checkpoint/task/generation and dedicated GPU/energy gates remain open.
+
+## Mathematical discovery compiler H12–H25
+- [x] H12/H13/H14 bounded exact Kronecker certificate search, independent full-entry reconstruction, block-local rank factors and dense fallback, storage-selected portfolio. General tensor train, hierarchical recursion, arbitrary float and circuit discovery remain open.
+- [x] H15 per-row INT4/INT8/FP32 mixed precision with separate calibration/validation inputs and dense fallback if payload is larger; third-input pilot. Real-model sensitivity/quality gates separate.
+- [x] H16/H22 side-effect-restricted frozen FX cross-layer sharing and repeated-linear elimination; output and input gradients validated. No silent tying of trainable weights.
+- [x] H17/H18 native sequential INT4 graph scheduler, one native call, two bounded INT8 scratch buffers, atomic output; no general arbitrary graph lowering or compressed activation algebra.
+- [x] H19 incremental repeated-key causal cache and native whole-prefix causal grouping; exact real-arithmetic semantics within floating tolerance. Unique-key control slower, multihead streaming native KV and real model cache evidence outstanding.
+- [x] H21 trainable Kronecker factors forward/gradients and optimizer step; not training independently dense parameters or general graph optimization.
+- [x] H23 bucketed sample-weighted gradient reduction, two actual Gloo ranks passed shape and gradient test; no bandwidth/speed or multi-host scaling claim.
+- [ ] H20 actual tensor-core CUDA execution and verification.
+- [ ] H24 multi-architecture pretrained evaluation, full model/task/generation and independent quality holdouts.
+- [ ] H25 dedicated memory/energy and independent performance validation.

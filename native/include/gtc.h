@@ -287,6 +287,14 @@ int gtc_conv64(const double*x,const double*w,const double*dy,double*y,double*dx,
    indices, signs or possible INT64_MIN negation before any writes.
    xn=rows*unique, yn=rows*out, each <=10M elements. */
 int gtc_neural_signed_gather_i64(const int64_t* x,const int64_t* ids,const int64_t* signs,int64_t* y,size_t rows,size_t unique,size_t out,size_t xn,size_t yn);
+/* Whole sequential packed INT4 graph, <=64 layers. All pointers valid
+   and disjoint, widths/zeros have layers+1 entries, other arrays layers.
+   Caller retains and serializes plans, output published only on success.
+   Each layer has the existing packed requantization work limits.
+   Causal group attention: contiguous finite FP64 q,k [n,d], v,y [n,e].
+   Single sequence/head, no gradients or arbitrary mask; prefix only. */
+int gtc_int4_graph(const void* const* plans,const int32_t* const* biases,const size_t* widths,const int* zeros,const unsigned* shifts,const int* relus,size_t layers,const int8_t*x,int8_t*y,size_t rows,size_t xn,size_t yn);
+int gtc_causal_group64(const double*q,const double*k,const double*v,double*y,size_t n,size_t d,size_t e,size_t*unique);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

@@ -510,3 +510,74 @@ control, not a held-out corpus or full-model quantization benchmark.
 Do not conflate weight payload with total memory. Peak child RSS
 1242948 KiB includes checkpoint load and all three arms; CPU
 9.011885 s, wall 11.352352342 s. Energy null, shared Azure runner.
+
+## H12-H25 mathematical discovery compiler, bounded CPU extension
+
+Baseline 2ae9c6f full ten-job CI passed. Kronecker search checks up to
+32 shape candidates (configurable to 64) via rearrangement rank-one
+integer gcd, certifies full reconstruction with np.kron, rejects
+tampered certificate. Up to 4M INT4 elements and bounded factors.
+Two matrix multiplications on reshaped tensor, FP32 CPU only under
+highest precision, integer absolute-sum bound <2^24, autocast disabled;
+FP64 otherwise. BlockProjection applies separately certified rank
+factors to row blocks, leaves other blocks dense. StructureProjection
+chooses smallest logical tensor payload among global Kronecker,
+rank, blocks and dense; not a latency oracle. General tensor train
+and unrestricted factorization not implemented. Reported factor
+payload excludes the retained Python tuple certificate, tensor
+headers, and temporary arrays. Not total plan RSS.
+
+MixedLinear admits each output row to INT4 then INT8 using per-row
+scales and elementwise output tolerance on two separate calibration/
+validation inputs; otherwise FP32. Retains packed nibble storage,
+decodes per call, falls back to original dense if metadata makes
+the payload larger. Approximate, no out-of-sample guarantee.
+Pilot had 32 exactly representable rows and 96 FP32, 103552 vs
+131072 B including row IDs and scales, third-input max error zero.
+No arbitrary-model quality or runtime speed claim.
+
+compile_shared_graph traces trusted explicitly frozen pure-op graphs,
+shares exactly equal linear weights AND biases and eliminates
+identical calls on the same FX input. It rejects unsupported or
+mutating operators and hooks; input gradient matched, no trainable
+parameter tying. NativeInt4Graph executes up to 64 sequential
+requantized layers in one C++ call with two int8 scratch buffers;
+plans locked in stable order, output published only on success.
+No general compiler/activation algebra. kron_linear trains
+explicit Kronecker factors, native Torch differentiation, one SGD
+step validated against dense mathematical reference gradients.
+
+CausalKeyCache grows tensors by unique key count; exact byte keys
+(can distinguish signed zeros), per-group value sum and multiplicity.
+Native full-prefix C++ implementation updates groups incrementally,
+normalizes stable exponentials, validates finite inputs/results and
+publishes atomically. Single head and sequence, FP64, no masks,
+dropout or gradients, worst-case work bound. No claim of streaming
+native persistent KV, per-device GPU cache, or real model repeated keys.
+Python cache tensor bytes exclude key dictionary copies and metadata.
+Native full-prefix output scratch and full inputs not included in that
+cache measure. Unique-key control intentionally retained.
+
+[Local isolated results](h25-isolated.jsonl), Torch 2.10.0+cpu,
+NumPy 2.3.5, one requested CPU thread, strict GCC native and portable
+parity+graph builds. Seven test methods passed each, including 60
+Kronecker integer comparisons per build, 20 tamper checks, portfolio/
+block and autocast checks, 93 incremental prefix checks and 3 native
+sequence checks, mixed precision, frozen graph and training gradients,
+four multi-layer native graph batch shapes. Two actual local Gloo
+ranks passed bucketed gradient and collective shape rejection,
+using ordered shape hash and one coalesced data collective; caller
+owns parameter order. No lossy compression or speed claim.
+Nine rotated medians for projection/graph, five for causal cases.
+Kron 1x1024x1024 66.088 ->44.896 us, factor tensor bytes 1048576
+->8192, setup 32.2 ms; 32x512x1024 157.232 ->130.352 us;
+128x512x1024 446.199 ->454.351 us. Old graph 64.135 ->23.705 us
+single token, 32 rows 111.996 ->62.803 us, 128 rows
+385.629 ->335.716 us. Native grouped causal 1024 tokens/8 keys
+1108.085 us vs full fused Torch SDPA 11078.971 us (10.0x);
+unique-key 36031.656 vs 7813.081 us (slower). Python incremental
+cache slower than Torch decode; its allocated tensors 8256 vs
+1048576 B with eight keys, unique-key tensor overhead 1056768 B.
+Do not compare native full-sequence timing to one-token decoding
+as equivalent online latency. All outputs verified within numerical
+tolerance, no model speed or dedicated-memory/energy conclusion.
