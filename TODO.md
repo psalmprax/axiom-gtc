@@ -411,3 +411,7 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [ ] General nonlinear arithmetic-circuit synthesis, general composable proofs, scalable mixed tensor decomposition and arbitrary graph compiler.
 - [ ] Global propagated error guarantees, full compressed activation nonlinearities, large-scale compressed-domain training and architecture quality evaluation.
 - [ ] Native GPU fused execution and dedicated hardware benchmarking, external serving-engine comparisons, multi-host and energy validation.
+
+- [x] Add checked native linear circuits, bounded nonlinear polynomial DAG proofs, factored Hadamard operations, retained-memory-aware route selection, latent sequence training and actual competitive CPU benchmark harness (latest evidence pending).
+- [x] Pinned 1.012B parameter Pythia pilot passed at 84b8f4d (four selected projections, 24 distinct positions; no whole-model claim).
+- [ ] Full-billion-model compressed restoration, general nonlinear graph compilation and actual GPU/multi-host/energy validation; standardized serving comparisons remain separate.

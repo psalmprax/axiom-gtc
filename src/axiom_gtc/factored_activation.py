@@ -23,3 +23,10 @@ class FactoredActivation:
         if self.left==other.left:
             return FactoredActivation(self.left,tuple(tuple(a+b for a,b in zip(x,y)) for x,y in zip(self.right,other.right)))
         return FactoredActivation(tuple(a+b for a,b in zip(self.left,other.left)),self.right+other.right)
+
+    def hadamard(self,other):
+        """Exact elementwise product in factored form; rank can multiply."""
+        if type(other) is not FactoredActivation or len(self.left)!=len(other.left) or len(self.right[0])!=len(other.right[0]) or len(self.right)*len(other.right)>64:raise ValueError('Hadamard rank or shape budget')
+        left=tuple(tuple(a*b for a in u for b in v) for u,v in zip(self.left,other.left))
+        right=tuple(tuple(a*b for a,b in zip(u,v)) for u in self.right for v in other.right)
+        return FactoredActivation(left,right)
