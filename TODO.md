@@ -1,5 +1,7 @@
 # AXIOM-GTC — Master TODO and research gates
 
+**Current continuation checkpoint (2026-12-17):** [consolidated implementation state, evidence and acceptance criteria](docs/CURRENT_STATE_2026-12-17.md). Current priority is fresh exact-head integration, broader quality-admitted runtime evidence, wider factor adaptation, and bounded mathematical certification. Historical items below are retained; they are not the current release status.
+
 Status: 2026-12-15. All historical TODOs retained; [x] means a bounded implemented requirement, not completion of an entire research area. Reference baseline dev12 is on stage/master. Further reference releases use the finite G0 release gate. Prior development evidence is linked from PROGRESS.md.
 
 ## G0 — Reference foundation

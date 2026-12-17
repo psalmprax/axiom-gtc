@@ -1,0 +1,89 @@
+# AXIOM-GTC — technical checkpoint, 2026-12-17
+
+## Repository and validation identity
+
+- Repository: psalmprax/axiom-gtc; [draft PR #2](https://github.com/psalmprax/axiom-gtc/pull/2).
+- Integration base: `stage` at `0ffd4e77e49aaa9b533540b1da79912a41839828`; not modified by this continuation.
+- Fully validated core checkpoint: `2489f82626c47e2b2f42f7a9e97f35702de5bb71`. [PR 16/16](https://github.com/psalmprax/axiom-gtc/actions/runs/50170312460), [push 16/16](https://github.com/psalmprax/axiom-gtc/actions/runs/50170306147), [Pythia-1B corpus smoke 1/1](https://github.com/psalmprax/axiom-gtc/actions/runs/50170306091).
+- New implementation snapshot (before this documentation-only commit): `03d7ee753672170a713776da6c62751d03bf60c0`. Core exact-head tests queued at recording. No new implementation is promoted on the basis of its predecessor's CI.
+- Historical reference ABI 10 and G0 release evidence remain in existing documentation. This continuation contains experimental neural/compiler capabilities in addition to the reference exact-arithmetic core.
+
+## Implemented codebase
+
+| Workstream | Implemented scope | Boundary |
+|---|---|---|
+| Reference mathematical engine | Exact integer/rational sparse and dense contraction, modular/CRT arithmetic, bounded Smith and chain certificates, geometric costs, native CSR and prepared plans | Bounded inputs and search; no general number-field, physical-cost or theorem certification |
+| Compiler | Checked integer SSA, common-expression discovery, native code generation and GCC/Clang/Rust/LLVM candidates; optional MLIR lowering; bounded chain and identity optimization | Finite operator domains; not a universal model compiler |
+| Structure discovery | Sparse, low rank, rational, Kronecker, Toeplitz/circulant, repeated rows, hierarchical tiles, TT/Tucker and bounded recurrence/identity routes | Exact checked representations, finite rank/shape limits; arbitrary pretrained weights need not compress |
+| Native model execution | C++ GPT-NeoX default-RoPE/GELU subset, Rust and C++ latent transformer, mixed INT4/8/16/FP32, persistent KV, selected logits, AVX2/VNNI residual path, optional bounded BLAS | Architecture-specific and quality-policy-specific; no blanket acceleration claim |
+| Checkpoint and quality | Sharded safetensors, streaming body transfer, packed vocabulary, fixture/corpus and competitive quality admission | Trusted architecture factory; no cryptographic provenance or universal quality guarantee |
+| Training | Real-corpus latent and distillation experiments, adaptive factors, activation-weighted SVD, covariance fitting, shared dictionaries, distributed factor gradient experiment | Partial pretrained projection training; not full pretrained model retraining |
+| Numerical verification | Independent coefficients, rational error graphs and intervals, bounded recorded native outputs, signed integer overflow and scalar/FMA error bounds | Conditional algorithm/recorded-output evidence; not instruction-level proof of arbitrary compiled inference |
+| Hardware | CPU scalar/SIMD, permission-gated AMX and experimental CUDA code/harnesses | No AMX/GPU result without execution on appropriate hardware |
+
+## Verified quantitative evidence
+
+### Latest quality-admitted Pythia-70M INT16 tier
+
+Source: [run 50169750112](https://github.com/psalmprax/axiom-gtc/actions/runs/50169750112), job 154714316986, commit 3c1dc3e. Pinned model revision a39f36b100fe8a5377810d56c3f4789b9c53ac42; pinned WikiText-2 revision 00aa25585682d4957f9e86edc73f59be7419af99 and test-file digest 3ee89cd6a2ab912afd5d01e98867b46a67d9ec7a9eca0910e5e4c3cdd4cc1925. Three independent 65-token windows at offsets 8192, 16384, 32768, two threads. Median latency in ms, cache setup excluded.
+
+| Workload | ONNX FP32 | ONNX dynamic INT8 | Best admitted native | Native top1 |
+|---|---:|---:|---:|---:|
+| 8 token full logits (24 positions) | 8.634 | 3.228 | 9.172 | 100% |
+| 64 token full logits (192 positions) | 29.041 | 11.169 | 34.757 | 100% |
+| 64 token last logit (3 positions) | 16.543 | 6.782 | 19.954 | 100% |
+| Cached decode (3 positions) | 5.852 | 2.392 | 2.413 | 100% |
+
+Native decode 2.425x faster than ONNX FP32, not faster than ONNX INT8. ONNX INT8 failed the 95% aggregate/worst-prompt top1 and .02 NLL gates. ONNX FP32 wins all three prefill workloads under these gates. Native logical weights 142,604,544 B versus ONNX FP32 serialized graph approximately 281.76 MB; these are different storage concepts, not RSS. 4,095 scored prefix targets: dense NLL 4.56593330765, native 4.56590344216, delta -0.00002986549; dense RSS 1,029,640 KiB, native 858,684 KiB; elapsed 6.0536 vs 6.4705 seconds. Different logit projection policies are reported; no general speed/accuracy claim.
+
+Prior mixed INT4/8/16-vocabulary policy still fails the independent prompt gate despite bounded prefix corpus NLL admission. Do not select solely on short fixture or corpus-average NLL. Larger-model runs in this workflow remained in progress at recording; prior Pythia-2.8B fixture measurements must not be generalized to this INT16 policy or to near-7B models.
+
+### Latest partial pretrained factor adaptation
+
+Source: [run 50170025393](https://github.com/psalmprax/axiom-gtc/actions/runs/50170025393), commit 46ea9e2. All-block experiment: six of 24 candidate projections admitted. Original targeted dense weight bytes 75,497,472; fixed factors 75,210,752; adaptive 74,440,704 (1.40% below original, 1.02% below fixed). Independent test 2,048 targets: fixed NLL 5.155369341, adaptive 5.127137214, accuracy 21.63% vs 21.48%. Dense-reference validation passed in both. The single-projection experiment rejected all candidates; the three-block experiment admitted one projection and no rank reduction. These are bounded adaptation results; neither overall model parameter savings nor training-speed superiority is implied.
+
+## New corrective implementation in this continuation
+
+| Commit | Implementation | Validation required |
+|---|---|---|
+| [9f864b8](https://github.com/psalmprax/axiom-gtc/commit/9f864b860382e63955d31b694a019e9fde687cf4) | Configurable bounded 32..1024-row BLAS tiles, 8 MiB scratch cap, parallel unpack, workspace receipt; compare 128/512 rows on 12 fixed held-out windows | Numeric parity, actual latency, scratch and quality admission |
+| [3e74a97](https://github.com/psalmprax/axiom-gtc/commit/3e74a97b0c98b301361806eb5f2d3a5a19d8b180) | Wide sampled covariance factorization using thin SVD, measured global execution selector with payload cap and independent holdout | Exact reference checks and actual pretrained adaptation, no reselect on holdout |
+| [03d7ee7](https://github.com/psalmprax/axiom-gtc/commit/03d7ee753672170a713776da6c62751d03bf60c0) | Independent rational interval GPT-NeoX oracle with unit-frequency rotary, causal attention, LayerNorm and GELU; recorded native output error checker | Tiny fixed-sequence native parity and corrupted-output rejection; broader rotary and compiled proof outstanding |
+
+The earlier missing optional Transformers dependency and joint-vocabulary source-identity regression were corrected; both prior core and joint-corpus smoke tests now pass. This does not certify the above new commits.
+
+## Remaining engineering and research register
+
+| Priority | Limitation | Concrete acceptance criterion |
+|---|---|---|
+| Critical | Long prompt prefill still slower than admitted ONNX FP32 | Same-run quality-admitted median and tail latency across 8/64/longer prompt sizes, multiple seeds/machines, report peak RSS and scratch; select only measured winner |
+| Critical | Decode superiority coverage limited | At least broader held-out windows and multiple cache lengths, real persistent-cache teacher forcing, matched thread budget, independent corpus quality |
+| Critical | Latest integration unvalidated | Exact-head PR and push core pass; smoke/model/training evidence complete; fix failures; do not merge on a previous head |
+| High | General mathematical discovery and algorithm choice | Verified global/local portfolio; calibration timing and untouched holdout; explicit byte/work bounds; no claim of exhaustive optimality |
+| High | Compiled/runtime numerical certification | Extend bounded independent replay across rotary dimensions, nonlinear and cached execution; validate arithmetic environment and actual outputs; full instruction-level proof remains research |
+| High | Modest pretrained factor compression | Wide covariance candidates, multiple layers and independent validation/test; compare whole-model storage, time including search, and rejected candidates; unrestricted full-model training not achieved |
+| High | Deployment hardening | Full allocator/peak RSS accounting, checkpoint provenance, fuzz/sanitizer coverage, cross-platform packaging, license and independent review |
+| Research | Universal structure discovery, arbitrary graph and pretrained transformer proof | Define finite falsifiable domains; no promise of general solution |
+
+### External blockers (not implementation-completion claims)
+
+- Actual CUDA tensor-core evaluation on suitable GPU.
+- Actual AMX measurements with CPU/OS permission.
+- Near-7B pretrained end-to-end execution with adequate memory and a pinned revision.
+- Dedicated calibrated energy/resource measurements, independent hardware repeats.
+- Independent external review and deployment/branch-protection permissions.
+
+Do not mark these as passed based on an implemented harness, a skipped job or a synthetic test. See [historical H68–H85 evidence](h68-h85.md), [master TODO](../TODO.md), and [limitations](../LIMITATIONS.md).
+
+## Reproduction (Linux CPU; optional dependencies)
+
+Use exact commit and pinned dependencies in the corresponding workflow. For core builds:
+
+```bash
+cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release
+cmake --build build/native --parallel 2
+GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" PYTHONPATH=src \
+  python -m unittest discover -s tests -p 'test_hybrid*.py' -v
+```
+
+For the independent pretrained comparison, use the native-mixed-evidence workflow's prepared bundle and pinned model/corpus. The benchmark `benchmarks/onnx_native_model.py` now includes the 512-row candidate and expanded held-out windows. The previous timing values above belong to the three-window checkpoint and should not be pooled with the new workload. For training, use `benchmarks/pretrained_factor_adaptation.py --layers 6 --projections all --steps 32`. Model downloads and actual run time depend on available resources. New results must be tied to the exact implementation SHA and workload.
