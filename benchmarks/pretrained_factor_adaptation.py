@@ -15,8 +15,8 @@ def main():
     from huggingface_hub import snapshot_download,hf_hub_download
     from pathlib import Path
     import pyarrow.parquet as pq
-    p=argparse.ArgumentParser();p.add_argument('--steps',type=int,default=64);p.add_argument('--threads',type=int,default=2);p.add_argument('--layers',type=int,default=1);p.add_argument('--projections',choices=('input','both'),default='input');a=p.parse_args()
-    if not 32<=a.steps<=256 or not 1<=a.threads<=8 or not 1<=a.layers<=6 or a.layers*(2 if a.projections=='both' else 1)>6:raise ValueError('training budget')
+    p=argparse.ArgumentParser();p.add_argument('--steps',type=int,default=64);p.add_argument('--threads',type=int,default=2);p.add_argument('--layers',type=int,default=1);p.add_argument('--projections',choices=('input','both','all'),default='input');a=p.parse_args()
+    if not 32<=a.steps<=256 or not 1<=a.threads<=8 or not 1<=a.layers<=6 or a.layers*({'input':1,'both':2,'all':4}[a.projections])>24:raise ValueError('training budget')
     torch.set_num_threads(a.threads);torch.set_float32_matmul_precision('highest');torch.manual_seed(2026)
     name,revision=MODELS['pythia'];root=snapshot_download(name,revision=revision,allow_patterns=['*.json','*.safetensors','*.txt'])
     tok=AutoTokenizer.from_pretrained(root,local_files_only=True,trust_remote_code=False)
@@ -43,9 +43,12 @@ def main():
     if a.layers>len(m.gpt_neox.layers):raise ValueError('layer budget')
     targets=[]
     for i in range(len(m.gpt_neox.layers)-a.layers,len(m.gpt_neox.layers)):
-        parent=m.gpt_neox.layers[i].mlp
-        for key in ('dense_h_to_4h','dense_4h_to_h') if a.projections=='both' else ('dense_h_to_4h',):
-            targets.append((f'{i}.{key}',parent,key,getattr(parent,key)))
+        block=m.gpt_neox.layers[i]
+        for key in ('dense_h_to_4h','dense_4h_to_h') if a.projections in ('both','all') else ('dense_h_to_4h',):
+            targets.append((f'{i}.mlp.{key}',block.mlp,key,getattr(block.mlp,key)))
+        if a.projections=='all':
+            for key in ('query_key_value','dense'):
+                targets.append((f'{i}.attention.{key}',block.attention,key,getattr(block.attention,key)))
     dense=score('test',tv);dense_val=[score('validation',r) for r in ev.split(16)]
     original_bytes=sum(o.weight.numel()*4 for _,_,_,o in targets)
     def install(modules):
@@ -60,7 +63,22 @@ def main():
         if z.up.bias is not None:z.up.bias.requires_grad_(False)
         return z
     ranks=tuple(min(128,o.in_features,o.out_features) for _,_,_,o in targets)
-    first=tuple(factorize(o,k) for k,(_,_,_,o) in zip(ranks,targets))
+    # Search from the original dense model, rather than assuming that
+    # a jointly truncated initial backbone is acceptable.
+    first=[o for _,_,_,o in targets];initial=[];init_start=time.perf_counter_ns()
+    for j,k in enumerate(ranks):
+        o=targets[j][3];z=factorize(o,k);trial=first.copy();trial[j]=z;install(trial)
+        vals=[score('validation',r) for r in ev.split(16)]
+        delta=[v['nll']-b['nll'] for v,b in zip(vals,dense_val)]
+        ok=max(delta)<=.02
+        initial.append(dict(projection=targets[j][0],rank=k,dense_validation_delta=delta,admitted=ok))
+        if ok:first=trial
+        install(first)
+    init_ns=time.perf_counter_ns()-init_start
+    active=tuple(j for j,z in enumerate(first) if isinstance(z,LowRankLinear))
+    first=tuple(first)
+    if not active:
+        print(json.dumps(dict(kind='pretrained_factor_adaptation_rejected',model=name,revision=revision,reason='no initial factor candidate met dense validation gate',initial_candidates=initial,initial_search_ns=init_ns,digests=digests)),flush=True);return
     def train(modules,rows):
         install(modules);params=[p for z in modules for p in z.parameters() if p.requires_grad]
         opt=torch.optim.AdamW(params,lr=2e-4);lat=[]
@@ -76,7 +94,8 @@ def main():
     # Greedy coordinate search. The gate is relative to the common fixed
     # reference AND original dense backbone, never a drifting local baseline.
     selected=list(copy.deepcopy(first));candidates=[];t=time.perf_counter_ns()
-    for j,k0 in enumerate(ranks):
+    for j in active:
+        k0=ranks[j]
         for k in sorted(set(max(1,k0*i//4) for i in (1,2,3))):
             if k>=k0:continue
             z=compress_factor(first[j],k)
@@ -94,6 +113,10 @@ def main():
     for route,z in (('fixed',fixed),('adaptive',tuple(selected))):
         total,med=train(z,starts[cut:])
         valid=[score('validation',r) for r in ev.split(16)];dense_delta=[r['nll']-b['nll'] for r,b in zip(valid,dense_val)]
+        admitted=max(dense_delta)<=.02
         result=score('test',tv)
-        print(json.dumps(dict(kind='pretrained_factor_adaptation',model=name,revision=revision,dataset=DATASET,dataset_revision=REV,digests=digests,route=route,projections=[q[0] for q in targets],ranks=[q.down.out_features for q in z],trainable_parameters=sum(p.numel() for p in m.parameters() if p.requires_grad),projection_weight_bytes=sum((q.down.weight.numel()+q.up.weight.numel())*4 for q in z),dense_projection_weight_bytes=original_bytes,training_tokens=a.steps*2*seq,median_first_step_ns=med0,median_second_step_ns=med,training_ns=t0+total,search_ns=search if route=='adaptive' else 0,dense_test=dense,test=result,rank_candidates=candidates,dense_validation_delta=dense_delta,validation_admitted=max(dense_delta)<=.02,optimizer_reset_both_arms=True)),flush=True)
+        # Rejected candidates never become the selected model; the original
+        # dense projections remain available for complete rollback.
+        if not admitted:install(tuple(o for _,_,_,o in targets))
+        print(json.dumps(dict(kind='pretrained_factor_adaptation',model=name,revision=revision,dataset=DATASET,dataset_revision=REV,digests=digests,route=route,projections=[q[0] for q in targets],ranks=[q.down.out_features if isinstance(q,LowRankLinear) else None for q in z],trainable_parameters=sum(p.numel() for p in m.parameters() if p.requires_grad),projection_weight_bytes=sum((q.down.weight.numel()+q.up.weight.numel() if isinstance(q,LowRankLinear) else q.weight.numel())*4 for q in z),dense_projection_weight_bytes=original_bytes,training_tokens=a.steps*2*seq,median_first_step_ns=med0,median_second_step_ns=med,training_ns=t0+total,search_ns=search if route=='adaptive' else 0,dense_test=dense,test=result,initial_candidates=initial,initial_search_ns=init_ns,rank_candidates=candidates,dense_validation_delta=dense_delta,validation_admitted=admitted,selected_route=route if admitted else 'original_dense',optimizer_reset_both_arms=True)),flush=True)
 if __name__=='__main__':main()

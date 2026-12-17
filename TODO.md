@@ -447,3 +447,6 @@ Latest competitive Pythia-70M ONNX INT8 wins the 8/64-token prefill and cached d
 
 ### Next corrective batch
 Added selected-logit projection with unchanged KV coverage, joint fixture/corpus quality admission with source policy identity and actual residual cached decoding, global cross-tile rational factor discovery, multi-layer pretrained adaptation (six MLP projections), and fail-closed/replayable bounded native output certification. Exact-head tests pending. General compiled execution proof and consistent ONNX superiority remain unresolved research/engineering targets; no hardware measurement inferred from code. Do not merge until fresh validation.
+
+### Latest optimisation batch
+Cached VNNI correction, vectorized BLAS tile unpack, global convolution discovery and bounded NTT kernel cache/one-prime execution, dense-first factor admission with all-block experiment, and independent integer dot domain proof are implemented. Prior 70M quality policy passes measured corpus gate and has higher fixture agreement than ONNX INT8 but remains slower; do not promote new routes before benchmark admission. Latest CI and experiments remain required. Full compiled-runtime proof, broader structures, full-model training and hardware-specific results remain open.
