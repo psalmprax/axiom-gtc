@@ -133,6 +133,57 @@ void pair_dot_avx2(const int8_t*x0,const int8_t*x1,const uint8_t*w,S n,int bits,
  for(;i<n;++i){const int v=bits==4?nibble(w[i/2],i):int(w[i])-((w[i]&128)?256:0);z0+=int32_t(x0[i])*v;z1+=int32_t(x1[i])*v;}
 }
 #endif
+#ifdef GTC_NEOX_AVX
+__attribute__((target("avx2")))
+void pair_tile_avx2(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,S n,int bits,S count,int32_t*z0,int32_t*z1){
+ __m256i a[4],b[4];for(S r=0;r<count;++r){a[r]=_mm256_setzero_si256();b[r]=a[r];}
+ S i=0;
+ for(;i+16<=n;i+=16){
+  __m128i ww;
+  if(bits==4){
+   uint64_t raw;std::memcpy(&raw,w+i/2,8);const auto p=_mm_cvtsi64_si128(static_cast<int64_t>(raw));
+   const auto mask=_mm_set1_epi8(15),sign=_mm_set1_epi8(8);
+   ww=_mm_sub_epi8(_mm_xor_si128(_mm_unpacklo_epi8(_mm_and_si128(p,mask),_mm_and_si128(_mm_srli_epi16(p,4),mask)),sign),sign);
+  }else ww=_mm_loadu_si128(reinterpret_cast<const __m128i*>(w+i));
+  const auto q=_mm256_cvtepi8_epi16(ww);
+  for(S r=0;r<count;++r){
+   a[r]=_mm256_add_epi32(a[r],_mm256_madd_epi16(q,_mm256_cvtepi8_epi16(_mm_loadu_si128(reinterpret_cast<const __m128i*>(x0[r]+i)))));
+   b[r]=_mm256_add_epi32(b[r],_mm256_madd_epi16(q,_mm256_cvtepi8_epi16(_mm_loadu_si128(reinterpret_cast<const __m128i*>(x1[r]+i)))));
+  }
+ }
+ for(S r=0;r<count;++r){
+  alignas(32) int32_t aa[8],bb[8];_mm256_store_si256(reinterpret_cast<__m256i*>(aa),a[r]);_mm256_store_si256(reinterpret_cast<__m256i*>(bb),b[r]);
+  z0[r]=z1[r]=0;for(S j=0;j<8;++j){z0[r]+=aa[j];z1[r]+=bb[j];}
+ }
+ for(;i<n;++i){const int v=bits==4?nibble(w[i/2],i):int(w[i])-((w[i]&128)?256:0);for(S r=0;r<count;++r){z0[r]+=int32_t(x0[r][i])*v;z1[r]+=int32_t(x1[r][i])*v;}}
+}
+#endif
+#ifdef GTC_NEOX_VNNI
+__attribute__((target("avx512vnni,avx512vl,avx512bw,avx2")))
+void pair_tile_vnni(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,S n,int bits,S count,int32_t*z0,int32_t*z1){
+ __m256i a[4],b[4],correction=_mm256_setzero_si256();for(S r=0;r<count;++r){a[r]=correction;b[r]=correction;}
+ const auto shift=_mm256_set1_epi8(static_cast<char>(128));S i=0;
+ for(;i+32<=n;i+=32){
+  __m256i ww;
+  if(bits==4){
+   const auto p=_mm_loadu_si128(reinterpret_cast<const __m128i*>(w+i/2));
+   const auto mask=_mm_set1_epi8(15),sign=_mm_set1_epi8(8);
+   const auto lo=_mm_and_si128(p,mask),hi=_mm_and_si128(_mm_srli_epi16(p,4),mask);
+   ww=_mm256_set_m128i(_mm_sub_epi8(_mm_xor_si128(_mm_unpackhi_epi8(lo,hi),sign),sign),_mm_sub_epi8(_mm_xor_si128(_mm_unpacklo_epi8(lo,hi),sign),sign));
+  }else ww=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(w+i));
+  correction=_mm256_dpbusd_epi32(correction,shift,ww);
+  for(S r=0;r<count;++r){
+   a[r]=_mm256_dpbusd_epi32(a[r],_mm256_xor_si256(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(x0[r]+i)),shift),ww);
+   b[r]=_mm256_dpbusd_epi32(b[r],_mm256_xor_si256(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(x1[r]+i)),shift),ww);
+  }
+ }
+ for(S r=0;r<count;++r){
+  alignas(32) int32_t aa[8],bb[8];_mm256_store_si256(reinterpret_cast<__m256i*>(aa),_mm256_sub_epi32(a[r],correction));_mm256_store_si256(reinterpret_cast<__m256i*>(bb),_mm256_sub_epi32(b[r],correction));
+  z0[r]=z1[r]=0;for(S j=0;j<8;++j){z0[r]+=aa[j];z1[r]+=bb[j];}
+ }
+ for(;i<n;++i){const int v=bits==4?nibble(w[i/2],i):int(w[i])-((w[i]&128)?256:0);for(S r=0;r<count;++r){z0[r]+=int32_t(x0[r][i])*v;z1[r]+=int32_t(x1[r][i])*v;}}
+}
+#endif
 struct ResidualInput{
  std::vector<int8_t> q0,q1;
  double s0=0,s1=0,error=0;
@@ -334,10 +385,36 @@ struct Engine{
    for(S j=0;j<a.o;++j){
     const int bits=a.bits==1?a.kind[j]:a.bits;
     const float bias=a.b.empty()?0.f:a.b[j];
-    for(S r=0;r<rows;++r){
-     float z=0;const bool ok=valid[r]&&integer_row(a,j,batch_prepared[r],z);
-     if(ok)++used;else{if(bits==4||bits==8)++skipped;z=rowdot(a,j,in+r*a.n);}
-     out[r*a.o+j]=z+bias;
+    for(S r0=0;r0<rows;r0+=4){
+     const S count=std::min(S(4),rows-r0);bool ok[4]={};float tmp[4]={};
+#ifdef GTC_NEOX_AVX
+     if(bits==4||bits==8){
+      const S k=a.bits==1?a.offset[j]:j;const uint8_t*w=bits==4?a.q4.data()+k*((a.n+1)/2):reinterpret_cast<const uint8_t*>(a.q.data()+k*a.n);
+      const int8_t*pa[4];const int8_t*pb[4];S idx[4],n0=0;
+      for(S t=0;t<count;++t){
+       const auto&p=batch_prepared[r0+t];
+       if(valid[r0+t]&&std::nextafter(p.error*a.l1[j],std::numeric_limits<double>::infinity())<=residual_atol){idx[n0]=t;pa[n0]=p.q0.data();pb[n0]=p.q1.data();++n0;}
+      }
+      if(n0){
+       int32_t z0[4],z1[4];
+#ifdef GTC_NEOX_VNNI
+       if(vnni)pair_tile_vnni(pa,pb,w,a.n,bits,n0,z0,z1);else
+#endif
+       pair_tile_avx2(pa,pb,w,a.n,bits,n0,z0,z1);
+       for(S i=0;i<n0;++i){const S t=idx[i];const auto&p=batch_prepared[r0+t];tmp[t]=float((double(z0[i])*p.s0+double(z1[i])*p.s1)*double(a.s[j]));ok[t]=std::isfinite(tmp[t]);}
+      }else{
+       // When every activation fails admission, preserve the efficient float tile.
+       if(bits==4)tile4(w,in+r0*a.n,a.n,count,tmp);
+       else tile_quant(reinterpret_cast<const int8_t*>(w),in+r0*a.n,a.n,count,tmp);
+       for(S t=0;t<count;++t)out[(r0+t)*a.o+j]=tmp[t]*a.s[j]+bias;
+       skipped+=count;continue;
+      }
+     }
+#endif
+     for(S t=0;t<count;++t){
+      if(ok[t])++used;else{if(bits==4||bits==8)++skipped;tmp[t]=rowdot(a,j,in+(r0+t)*a.n);}
+      out[(r0+t)*a.o+j]=tmp[t]+bias;
+     }
     }
    }
    residual_rows+=used;fallback_rows+=skipped;return;
@@ -502,4 +579,17 @@ extern "C" int gtc_neox_run(void*h,const int64_t*ids,S count,float*out,S out_n,i
   }
  }
  return 0;
+}
+
+extern "C" int gtc_neox_test_integer_tile(const int8_t*x0,const int8_t*x1,const uint8_t*w,S n,S rows,int bits,int32_t*z0,int32_t*z1,int isa){
+ if(!x0||!x1||!w||!z0||!z1||!n||n>16384||!rows||rows>4||(bits!=4&&bits!=8)||(isa!=1&&isa!=2))return 1;
+#ifdef GTC_NEOX_AVX
+ if(!__builtin_cpu_supports("avx2"))return 3;
+ const int8_t*a[4],*b[4];for(S i=0;i<rows;++i){a[i]=x0+i*n;b[i]=x1+i*n;}
+ if(isa==1){pair_tile_avx2(a,b,w,n,bits,rows,z0,z1);return 0;}
+#ifdef GTC_NEOX_VNNI
+ if(__builtin_cpu_supports("avx512vnni")&&__builtin_cpu_supports("avx512vl")&&__builtin_cpu_supports("avx512bw")){pair_tile_vnni(a,b,w,n,bits,rows,z0,z1);return 0;}
+#endif
+#endif
+ return 3;
 }

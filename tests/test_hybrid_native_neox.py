@@ -120,3 +120,23 @@ class NativeNeoXTests(unittest.TestCase):
         if s['integer_isa']!='unavailable':self.assertGreater(s['integer_rows'],0)
         else:self.assertEqual(s['integer_rows'],0)
         b.reset();b.enable_residual(0);a.reset();np.testing.assert_array_equal(a.run(ids),b.run(ids))
+
+    def test_integer_tile_exact_coefficients(self):
+        import ctypes as C
+        fn=C.CDLL(os.environ['GTC_NATIVE_LIBRARY']).gtc_neox_test_integer_tile
+        fn.argtypes=[C.c_void_p]*3+[C.c_size_t]*2+[C.c_int]+[C.c_void_p]*2+[C.c_int];fn.restype=C.c_int
+        rng=np.random.default_rng(42)
+        for bits in (4,8):
+            for n in (1,15,16,31,32,33,257,16384):
+                w=rng.integers(-(2**(bits-1)),2**(bits-1),n,dtype=np.int8)
+                if bits==4:
+                    p=np.zeros((n+1)//2,np.uint8);p[:]=(w[::2].astype(np.uint8)&15);p[:n//2]|=(w[1::2].astype(np.uint8)&15)<<4
+                else:p=w
+                a=rng.integers(-128,128,(4,n),dtype=np.int8);b=rng.integers(-128,128,(4,n),dtype=np.int8)
+                for rows in (1,3,4):
+                    for isa in (1,2):
+                        x=np.zeros(rows,np.int32);y=x.copy();rc=fn(a.ctypes.data,b.ctypes.data,p.ctypes.data,n,rows,bits,x.ctypes.data,y.ctypes.data,isa)
+                        if rc==3:continue
+                        self.assertEqual(rc,0)
+                        np.testing.assert_array_equal(x,a[:rows].astype(np.int64)@w.astype(np.int64))
+                        np.testing.assert_array_equal(y,b[:rows].astype(np.int64)@w.astype(np.int64))
