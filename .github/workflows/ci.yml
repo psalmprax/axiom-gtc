@@ -116,6 +116,7 @@ jobs:
       - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_further_math.py' -v
       - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_polynomial_circuit.py' -v
       - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_rational_rewrite.py' -v
+      - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_architecture_math.py' -v
       - name: H26-H40 paired CPU and architecture evidence
         env:
           GTC_NATIVE_LIBRARY: ${{ github.workspace }}/build/native/libaxiom_gtc_native.so
