@@ -56,13 +56,14 @@ def weighted_gradient_mean(local_sum,examples,group=None):
 
 
 class CudaPacked4:
-    """Explicit synchronous native CUDA prototype adapter, no host tensor copy at apply."""
-    def __init__(self,library,w):
+    """Explicit synchronous native CUDA prototype adapter, optional WMMA route."""
+    def __init__(self,library,w,*,tensor_core=False):
         import ctypes as C
         import torch
         from .neural_backend import pack_int4
         if not isinstance(w,torch.Tensor) or w.device.type!='cuda' or w.dtype!=torch.int8 or w.ndim!=2 or not w.numel() or w.shape[1]>65536 or w.numel()>10000000:raise ValueError('require bounded CUDA int4 weights')
-        self.o,self.n=w.shape;self.device=w.device;self._w=torch.from_numpy(pack_int4(w.cpu().numpy())).to(w.device);self.lib=C.CDLL(str(library));self.fn=self.lib.gtc_cuda_packed4;self.fn.argtypes=[C.c_void_p]*3+[C.c_size_t]*6+[C.c_int,C.c_void_p];self.fn.restype=C.c_int;self._lock=RLock();torch.cuda.current_stream(self.device).synchronize()
+        if type(tensor_core) is not bool or (tensor_core and (w.shape[1]>8192 or torch.cuda.get_device_capability(w.device)[0]<8)):raise ValueError('tensor core route requires Ampere+ and <=8192 features')
+        self.o,self.n=w.shape;self.device=w.device;self._w=torch.from_numpy(pack_int4(w.cpu().numpy())).to(w.device);self.lib=C.CDLL(str(library));self.fn=self.lib.gtc_cuda_tensor_packed4 if tensor_core else self.lib.gtc_cuda_packed4;self.fn.argtypes=[C.c_void_p]*3+[C.c_size_t]*6+[C.c_int,C.c_void_p];self.fn.restype=C.c_int;self._lock=RLock();torch.cuda.current_stream(self.device).synchronize()
     def apply(self,x,*,zero_point=0):
         import torch
         if not isinstance(x,torch.Tensor) or x.device!=self.device or x.dtype!=torch.int8 or x.ndim!=2 or x.shape[1]!=self.n or not x.shape[0] or max(x.numel(),x.shape[0]*self.o)>10000000 or x.shape[0]*self.n*self.o>200000000 or type(zero_point) is not int or not -128<=zero_point<=127:raise ValueError('CUDA input budget')

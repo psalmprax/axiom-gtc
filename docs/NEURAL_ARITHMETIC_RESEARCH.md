@@ -581,3 +581,34 @@ cache slower than Torch decode; its allocated tensors 8256 vs
 Do not compare native full-sequence timing to one-token decoding
 as equivalent online latency. All outputs verified within numerical
 tolerance, no model speed or dedicated-memory/energy conclusion.
+
+### H20, H24, H25 deployment gates
+
+Optional CUDA build now has Ampere+ WMMA 16x16x16 tile prototype
+using packed INT4 source weights, converted into shared FP16 tiles,
+FP32 accumulation, INT64 output. Input width <=8192 and bound
+255*8*n <2^24; this is a proposed exact-integer execution domain,
+not a device-verified result. Tail dimensions, extreme zero points
+and width 8192 tested by a new device smoke source, not executed.
+CudaPacked4(...,tensor_core=True) opts in. CMake targets SM80,
+current stream and device buffers, no full expanded weight array.
+No compiler or GPU present locally; actual compile, exactness and
+speed remain gates, scalar CUDA prototype remains available.
+No general accelerator training, native GPU CNN/attention or
+tensor core superiority claim.
+
+Two-architecture CI matrix benchmarks pinned SmolLM2-135M and
+Pythia-70M (revision a39f36b100fe8a5377810d56c3f4789b9c53ac42).
+First four eligible linear projections only; FP32 activations
+and per-output-row uniform INT4 weight-only versus adaptive mixed
+INT4/INT8/FP32. Different fixed texts for calibration, admission
+and evaluation (2/2/3 sequences), compare same-token NLL,
+perplexity, next-token agreement, logit errors, layer payload,
+setup and median full-model execution. These are small smoke texts,
+not an independent corpus or comparable optimized quantized kernels.
+New results pending actual CI; no local transformers or checkpoint
+available. Per-arm resource script launches fresh processes with
+optional hardware domain counter, records startup/model load/setup
+and child peak RSS; no fabricated energy. Timing per arm within
+the process, separate process-level resource record. Dedicated
+hardware and repeated independent host measurements remain open.

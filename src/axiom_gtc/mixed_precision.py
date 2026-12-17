@@ -5,6 +5,8 @@ class MixedLinear:
         from .neural_backend import pack_int4
         if any(not isinstance(t,torch.Tensor) or t.device.type!='cpu' or t.dtype!=torch.float32 or t.ndim!=2 or t.requires_grad or not t.numel() or t.numel()>4000000 or not torch.isfinite(t).all().item() for t in (w,training,holdout)) or training.shape[1]!=w.shape[1] or holdout.shape[1]!=w.shape[1] or torch.equal(training,holdout) or not math.isfinite(atol) or not math.isfinite(rtol) or atol<0 or rtol<0 or max(training.shape[0],holdout.shape[0])*w.numel()>200000000:raise ValueError('invalid precision calibration')
         self.o,self.n=w.shape;self.parts=[];self.storage_bytes=0;self.counts={};remaining=torch.arange(self.o)
+        self._precision=torch.get_float32_matmul_precision()
+        if torch.is_autocast_enabled('cpu'):raise ValueError('calibrate without autocast')
         ref=training@w.T;held=holdout@w.T
         if not torch.isfinite(ref).all() or not torch.isfinite(held).all():raise ValueError('reference overflow')
         self._dense=None
@@ -28,6 +30,7 @@ class MixedLinear:
     def apply(self,x):
         import torch
         if not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.float32 or x.ndim!=2 or x.requires_grad or x.shape[1]!=self.n or not x.numel() or x.shape[0]*self.n*self.o>200000000:raise ValueError('invalid mixed input')
+        if torch.is_autocast_enabled('cpu') or torch.get_float32_matmul_precision()!=self._precision:raise ValueError('precision policy changed; recalibrate')
         if self._dense is not None:return x@self._dense.T
         y=torch.empty((x.shape[0],self.o),dtype=torch.float32)
         for bits,ids,v,s in self.parts:

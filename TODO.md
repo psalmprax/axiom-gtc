@@ -380,3 +380,7 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [ ] H20 actual tensor-core CUDA execution and verification.
 - [ ] H24 multi-architecture pretrained evaluation, full model/task/generation and independent quality holdouts.
 - [ ] H25 dedicated memory/energy and independent performance validation.
+
+- [x] H20 Ampere+ WMMA half-operand/FP32-accumulator packed INT4 prototype and device test, optional Torch CUDA adapter selection; [ ] actual compile/device oracle, tensor core performance and memory validation.
+- [x] H24 two pinned public pretrained architecture evaluation harness (SmolLM2-135M, Pythia-70M), row-wise uniform INT4 vs adaptive mixed vs FP32, distinct calibration/admission/evaluation texts. [ ] retrieve new actual CI artifacts; full-model/independent corpus and generation benchmarks still open.
+- [x] H25 fresh process resource probe per pretrained execution arm, optional measured domain energy path. [ ] actual controlled dedicated CPU/GPU measurements, allocation/RSS attribution, energy, independent benchmark sessions.

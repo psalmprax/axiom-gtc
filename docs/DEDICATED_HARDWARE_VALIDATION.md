@@ -66,3 +66,14 @@ pretrained smoke CI is a shared-host functional comparison, not
 dedicated memory or energy evidence.
 
 Retrieved shared-host pretrained CI resource record: [pretrained-resource-ci.jsonl](pretrained-resource-ci.jsonl), 1,242,948 KiB peak child RSS, 9.011885 CPU seconds, energy null. These include startup and model loading; no separate per-backend or dedicated-hardware claims.
+
+H25 fresh-process pretrained mixed-precision probe:
+  bash benchmarks/mixed_resource.sh smol build/mixed
+  bash benchmarks/mixed_resource.sh pythia build/mixed
+Optional third argument is a readable energy_uj path with sibling
+max_energy_range_uj; idle/load repetition and wrap bounds remain
+caller responsibility. Each arm reloads checkpoint; peak child RSS
+includes model load, calibration and temporary tensors. Shared CI
+is not dedicated hardware, energy is null without a real counter.
+The compare harness uses separate fixed admission and evaluation
+texts, not an independent standardized evaluation dataset.
