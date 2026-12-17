@@ -54,3 +54,35 @@ extern "C" int gtc_neural_linear_i4(const int8_t* x,const uint8_t* w,int64_t* y,
     }catch(...){return 2;}
     return 0;
 }
+
+namespace {
+bool tied_shape(size_t rows,size_t in,size_t unique,size_t out,size_t xn,size_t wn,size_t mn,size_t yn,const uint32_t* map){
+    if(!rows||!in||!unique||!out||unique>out||rows>1000000||in>1000000||out>1000000||!map)return false;
+    if(rows>10000000/in||unique>10000000/in||rows>10000000/out||rows*unique>200000000/in||xn!=rows*in||wn!=unique*in||mn!=out||yn!=rows*out)return false;
+    for(size_t j=0;j<out;++j)if(map[j]>=unique)return false;
+    return true;
+}
+}
+extern "C" int gtc_neural_tied_forward_f64(const double* x,const double* w,const uint32_t* map,double* y,size_t rows,size_t in,size_t unique,size_t out,size_t xn,size_t wn,size_t mn,size_t yn){
+    if(!x||!w||!y||!tied_shape(rows,in,unique,out,xn,wn,mn,yn,map))return 1;
+    try{
+        std::vector<double> tmp(unique);
+        for(size_t r=0;r<rows;++r){
+            for(size_t j=0;j<unique;++j){double acc=0;for(size_t i=0;i<in;++i)acc+=x[r*in+i]*w[j*in+i];tmp[j]=acc;}
+            for(size_t j=0;j<out;++j)y[r*out+j]=tmp[map[j]];
+        }
+        return 0;
+    }catch(...){return 2;}
+}
+extern "C" int gtc_neural_tied_backward_f64(const double* x,const double* w,const uint32_t* map,const double* dy,double* dx,double* dw,size_t rows,size_t in,size_t unique,size_t out,size_t xn,size_t wn,size_t mn,size_t yn,size_t dxn,size_t dwn){
+    if(!x||!w||!dy||!dx||!dw||dxn!=xn||dwn!=wn||!tied_shape(rows,in,unique,out,xn,wn,mn,yn,map))return 1;
+    try{
+        std::vector<double> tmp(unique);std::fill(dx,dx+dxn,0);std::fill(dw,dw+dwn,0);
+        for(size_t r=0;r<rows;++r){
+            std::fill(tmp.begin(),tmp.end(),0);
+            for(size_t j=0;j<out;++j)tmp[map[j]]+=dy[r*out+j];
+            for(size_t j=0;j<unique;++j)for(size_t i=0;i<in;++i){dx[r*in+i]+=tmp[j]*w[j*in+i];dw[j*in+i]+=tmp[j]*x[r*in+i];}
+        }
+        return 0;
+    }catch(...){return 2;}
+}

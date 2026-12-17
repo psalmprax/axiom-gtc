@@ -246,6 +246,13 @@ void gtc_arithmetic_buffer_free(void* out);
    No bias/scale, no GPU or gradient ABI. */
 int gtc_neural_conv_i8(const int8_t* x,const int8_t* w,int64_t* y,const size_t* shape,const size_t* kernel,const size_t* stride,const size_t* pad,const size_t* dilation,size_t batch,size_t ci,size_t co,size_t groups,size_t xn,size_t wn,size_t yn,int zero);
 int gtc_neural_linear_i4(const int8_t* x,const uint8_t* w,int64_t* y,size_t rows,size_t in,size_t out,size_t xn,size_t wn,size_t yn,int zero);
+/* Optional CPU FP64 tied-row linear forward/backward. Contiguous,
+   disjoint arrays, lengths in elements; map entries index unique weight
+   rows. Gradients are for shared parameters, not independent dense rows.
+   Standard floating-point rounding; no higher-order gradient ABI.
+   At most 10M elements per array and 200M unique-row dot products' terms. */
+int gtc_neural_tied_forward_f64(const double* x,const double* w,const uint32_t* map,double* y,size_t rows,size_t in,size_t unique,size_t out,size_t xn,size_t wn,size_t mn,size_t yn);
+int gtc_neural_tied_backward_f64(const double* x,const double* w,const uint32_t* map,const double* dy,double* dx,double* dw,size_t rows,size_t in,size_t unique,size_t out,size_t xn,size_t wn,size_t mn,size_t yn,size_t dxn,size_t dwn);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

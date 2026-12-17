@@ -121,3 +121,53 @@ comparison and CUDA Torch attention harness in neural_frameworks.py;
 CI job installs TensorFlow CPU 2.20.0 and verifies six grouped cases.
 CUDA is not available on the local host; optional GPU harness uses
 Torch CUDA, not a native AXIOM-GTC GPU backend. No energy estimate.
+
+### TensorFlow CPU evidence
+
+CI run [50012560220](https://github.com/psalmprax/axiom-gtc/actions/runs/50012560220),
+feature head 2efc2eb, all seven jobs passed. Six grouped (groups=2)
+float64 TensorFlow 2.20.0 vs native INT8 exact output cases matched.
+Sparse native 1D/2D/3D medians 89.24/82.33/89.904 us vs
+1563.272/1241.351/2304.188 us; dense also matched. The TF baseline
+includes eager calls, dtype/layout conversions, two group calls,
+concatenation and output conversion. It is not a compiled graph,
+prepared-input or optimized quantized baseline. Peak RSS includes
+the whole process and both frameworks. [Raw CI records](neural-tensorflow-ci.jsonl).
+The first neural CI run failed Python 3.10 due to NumPy 2.3.5;
+matrix now pins compatible NumPy 2.2.6. No GPU measurements.
+
+### Exact repeated-row projections and native tied training
+
+Int4Projection.prepare discovers exact duplicate quantized weight rows
+and stores unique packed rows plus a uint32 gather map only if this
+is smaller than the original packed payload. It accepts batched token
+arrays and computes unique row outputs once, then gathers. Preparation
+is excluded from warmed timings; no claim that real weights have ties.
+The digits trained-model control had 64/64 and 10/10 unique rows:
+no extra structural compression, retaining 2048 and 320 bytes.
+This negative result is essential; INT4 quantization is the only major
+weight payload reduction measured on that model.
+
+TiedCPU computes FP64 forward and first-order backward directly in
+native C++, summing output derivatives by the row map, then computing
+input and shared-weight gradients. Optional Torch autograd bridge,
+CPU only, no double backward. The alternative Torch device-native
+linear+gather is GPU-capable when Torch CUDA is available. Training
+tied weights is NOT equivalent to training independently parameterized
+dense rows. Bias, optimizer and loss remain external. Standard
+floating-point rounding applies.
+
+320 local tests: 80 exact integer projection comparisons, 80
+FP64 forward and 160 input/shared-weight gradient comparisons
+against expanded Torch. [Five paired/triple-arm cases](tied-linear-isolated.jsonl),
+nine randomized medians, prepared INT4 weights, full inference wrapper
+or forward+backward including outputs, CPU only. Synthetic 128x512
+input and 1024 outputs with 16 unique rows: packed weights 262144
+to 8192 B including row IDs (32x), native ordinary INT4 7664.501
+to 284.981 us (26.894x). Expanded tied-reference Torch FP64 training
+18011.190 us, native tied 3058.724 us, factored Torch 1157.188 us.
+Native is faster than expanding ties, but slower than the stronger
+Torch factorization. Unknown/untied real weights are not assumed
+compressible; the no-repetition control keeps the original payload.
+No general transformer model, native GPU or end-to-end accelerated
+training claim. Reproduce with benchmarks/tied_linear.py.

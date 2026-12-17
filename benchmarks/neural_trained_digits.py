@@ -50,6 +50,10 @@ params=[(l.weight.detach().numpy().copy(),l.bias.detach().numpy().copy()) for l 
 qparams=[]
 for w,b in params:
     scale=float(np.max(np.abs(w))/7);q=np.clip(np.rint(w/scale),-8,7).astype(np.int8);qparams.append((q,pack_int4(q),scale,b))
+from axiom_gtc.structured_linear import Int4Projection
+for q,p,s,b in qparams:
+    plan=Int4Projection.prepare(q)
+    print(json.dumps({'trained_shape':list(q.shape),'unique_rows':int(np.unique(q,axis=0).shape[0]),'packed_bytes':p.nbytes,'plan_bytes':plan.storage_bytes}))
 def inference(x,native):
     for i,(q,p,sw,b) in enumerate(qparams):
         sx=max(float(np.max(np.abs(x)))/127,1e-12);qx=np.clip(np.rint(x/sx),-127,127).astype(np.int8)
