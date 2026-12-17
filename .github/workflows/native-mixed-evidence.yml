@@ -74,6 +74,7 @@ jobs:
           done
           python benchmarks/native_mixed_bundle.py --path build/native-model --library build/native/libaxiom_gtc_native.so --rounds 2 | tee build/native-mixed-results/native.jsonl
           python benchmarks/native_mixed_bundle.py --path build/native-model --library build/native/libaxiom_gtc_native.so --rounds 2 --residual-atol .02 | tee build/native-mixed-results/native-residual.jsonl
+          python benchmarks/native_mixed_bundle.py --path build/native-model --library build/native/libaxiom_gtc_native.so --rounds 2 --residual-atol .02 --residual-prefill | tee build/native-mixed-results/native-residual-prefill.jsonl
           python benchmarks/compare_model_receipts.py --path build/native-model --receipts build/native-mixed-results | tee build/native-mixed-results/pareto.jsonl
           tokens=2048
           if [ "$LABEL" = pythia-70m ]; then

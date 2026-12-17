@@ -188,7 +188,7 @@ struct Engine{
  std::vector<float> bx,bu,bqkv,batt,battout,bhidden,bmlp;
  using FD=float(*)(const float*,const float*,S);using QD=float(*)(const int8_t*,const float*,S);
  FD fd=dot_f;QD qd=dot_q<int8_t>;
- using Q16D=float(*)(const int16_t*,const float*,S);Q16D q16d=dot_q<int16_t>;bool avx=false;bool vnni=false;double residual_atol=0;uint64_t residual_rows=0,fallback_rows=0;ResidualInput prepared;
+ using Q16D=float(*)(const int16_t*,const float*,S);Q16D q16d=dot_q<int16_t>;bool avx=false;bool vnni=false;double residual_atol=0;uint64_t residual_rows=0,fallback_rows=0;ResidualInput prepared;std::vector<ResidualInput> batch_prepared;bool residual_prefill=false;
  using Q4D=float(*)(const uint8_t*,const float*,S);Q4D q4d=dot4;
  Engine(S V,S D,S H,S L,S M,S R,S C,float E,float theta,bool P,bool T):
  v(V),d(D),h(H),l(L),m(M),rot(R),cap(C),hd(D/H),block_rows(std::min(S(32),C)),eps(E),parallel(P),tied(T),
@@ -217,9 +217,11 @@ struct Engine{
   }}
   return a.bits==32?fd(a.f.data()+j*a.n,in,a.n):(a.bits==8?qd(a.q.data()+j*a.n,in,a.n):q16d(a.q16.data()+j*a.n,in,a.n))*a.s[j];
  }
- bool set_residual(double tol){
+ bool set_residual(double tol,bool prefill){
   if(!std::isfinite(tol)||tol<0||tol>0.1||pos||!ready())return false;
-  residual_atol=tol;residual_rows=fallback_rows=0;
+  residual_atol=tol;residual_prefill=prefill;residual_rows=fallback_rows=0;
+  if(tol&&avx){const S maxn=std::max(d,m);prepared.q0.reserve(maxn);prepared.q1.reserve(maxn);if(prefill){batch_prepared.resize(block_rows);for(auto&p:batch_prepared){p.q0.reserve(maxn);p.q1.reserve(maxn);}}}
+  if(!prefill)batch_prepared.clear();
   for(auto&a:matrices){
    a.l1.clear();if(!tol||!avx||!a.ready()||a.bits==32||a.bits==16)continue;
    a.l1.resize(a.o);
@@ -305,7 +307,41 @@ struct Engine{
   ++pos;return true;
  }
  
- void mat_batch(const Matrix&a,const float*in,float*out,S rows)const{
+ bool integer_row(const Matrix&a,S j,const ResidualInput&p,float&z)const{
+#ifdef GTC_NEOX_AVX
+  const int bits=a.bits==1?a.kind[j]:a.bits;
+  if((bits!=4&&bits!=8)||std::nextafter(p.error*a.l1[j],std::numeric_limits<double>::infinity())>residual_atol)return false;
+  const S k=a.bits==1?a.offset[j]:j;
+  const uint8_t*w=bits==4?a.q4.data()+k*((a.n+1)/2):reinterpret_cast<const uint8_t*>(a.q.data()+k*a.n);
+  int32_t q0,q1;
+#ifdef GTC_NEOX_VNNI
+  if(vnni)pair_dot(p.q0.data(),p.q1.data(),w,a.n,bits,q0,q1);else
+#endif
+  pair_dot_avx2(p.q0.data(),p.q1.data(),w,a.n,bits,q0,q1);
+  z=float((double(q0)*p.s0+double(q1)*p.s1)*double(a.s[j]));
+  return std::isfinite(z);
+#else
+  (void)a;(void)j;(void)p;(void)z;return false;
+#endif
+ }
+ void mat_batch(const Matrix&a,const float*in,float*out,S rows){
+  if(residual_prefill&&avx&&residual_atol>0&&!a.l1.empty()){
+   bool valid[32]={};for(S r=0;r<rows;++r)valid[r]=batch_prepared[r].prepare(in+r*a.n,a.n);
+   uint64_t used=0,skipped=0;
+#ifdef GTC_NEOX_OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && a.o*a.n*rows>=262144) reduction(+:used,skipped)
+#endif
+   for(S j=0;j<a.o;++j){
+    const int bits=a.bits==1?a.kind[j]:a.bits;
+    const float bias=a.b.empty()?0.f:a.b[j];
+    for(S r=0;r<rows;++r){
+     float z=0;const bool ok=valid[r]&&integer_row(a,j,batch_prepared[r],z);
+     if(ok)++used;else{if(bits==4||bits==8)++skipped;z=rowdot(a,j,in+r*a.n);}
+     out[r*a.o+j]=z+bias;
+    }
+   }
+   residual_rows+=used;fallback_rows+=skipped;return;
+  }
 #ifdef GTC_NEOX_OPENMP
 #pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && a.o*a.n*rows>=262144)
 #endif
@@ -442,9 +478,9 @@ extern "C" int gtc_neox_threads(void*h,int requested){
 #endif
  return e.threads;
 }
-extern "C" int gtc_neox_residual(void*h,double atol){
- if(!h)return 1;
- try{return static_cast<Engine*>(h)->set_residual(atol)?0:1;}catch(...){return 2;}
+extern "C" int gtc_neox_residual(void*h,double atol,int prefill){
+ if(!h||(prefill!=0&&prefill!=1))return 1;
+ try{return static_cast<Engine*>(h)->set_residual(atol,prefill!=0)?0:1;}catch(...){return 2;}
 }
 extern "C" int gtc_neox_residual_stats(void*h,uint64_t*out,S n){
  if(!h||!out||n!=3)return 1;

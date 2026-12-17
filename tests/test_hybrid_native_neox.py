@@ -107,3 +107,16 @@ class NativeNeoXTests(unittest.TestCase):
         if s['integer_isa']!='unavailable':self.assertGreater(s['integer_rows'],0)
         else:self.assertEqual(s['integer_rows'],0)
         b.reset();b.enable_residual(0);a.reset();np.testing.assert_array_equal(a.run(ids),b.run(ids))
+
+    def test_native_residual_prefill(self):
+        from axiom_gtc.native_neox import NativeNeoX
+        torch.manual_seed(42);c=GPTNeoXConfig(vocab_size=97,hidden_size=32,num_hidden_layers=2,num_attention_heads=4,intermediate_size=64,max_position_embeddings=64,rotary_pct=.5,hidden_act='gelu')
+        m=GPTNeoXForCausalLM(c).eval().requires_grad_(False)
+        lib=os.environ['GTC_NATIVE_LIBRARY'];a=NativeNeoX(m,lib,bits=8,capacity=64);self.addCleanup(a.close)
+        b=NativeNeoX(m,lib,bits=8,capacity=64);self.addCleanup(b.close)
+        b.enable_residual(.001,prefill=True);ids=np.arange(41,dtype=np.int64)
+        np.testing.assert_allclose(a.run(ids),b.run(ids),atol=.005,rtol=.005)
+        s=b.residual_stats()
+        if s['integer_isa']!='unavailable':self.assertGreater(s['integer_rows'],0)
+        else:self.assertEqual(s['integer_rows'],0)
+        b.reset();b.enable_residual(0);a.reset();np.testing.assert_array_equal(a.run(ids),b.run(ids))

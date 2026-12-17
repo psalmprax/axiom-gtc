@@ -8,7 +8,7 @@ def main():
     fixture=hashlib.sha256((root/'fixture.safetensors').read_bytes()).hexdigest()
     base=json.loads((out/'dense.jsonl').read_text());nll=base['metrics']['nll'];records=[]
     ident=(src['model'],src['revision'],src['parameters'],base['distinct_positions'],fixture)
-    for name in ('dense','packed','int8','native')+ (('native-residual',) if (out/'native-residual.jsonl').is_file() else ()):
+    for name in ('dense','packed','int8','native')+tuple(a for a in ('native-residual','native-residual-prefill') if (out/(a+'.jsonl')).is_file()):
         r=json.loads((out/(name+'.jsonl')).read_text())
         if (r['model'],r['revision'],r['parameters'],r['distinct_positions'],r['fixture_sha256'])!=ident:raise ValueError('receipt identity mismatch')
         m=r if name.startswith('native') else r['metrics']
