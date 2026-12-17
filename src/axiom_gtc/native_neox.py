@@ -52,7 +52,8 @@ class NativeNeoX:
                     if offset!=shape[0]:raise ValueError('packed output shape')
                     # The temporary restored model is private to from_bundle.
                     # Release each layer's packed plans as native takes ownership.
-                    mod.ops.clear()
+                    if isinstance(mod.ops,list):mod.ops.clear()
+                    else:mod.ops=()
                 return
             if tuple(mod.weight.shape)!=shape:raise ValueError('matrix shape')
             w=mod.weight.detach().contiguous().numpy();bias=getattr(mod,'bias',None);b=None if bias is None else bias.detach().contiguous().numpy()
@@ -76,8 +77,8 @@ class NativeNeoX:
     @classmethod
     def from_bundle(cls,config,path,library,*,capacity=128):
         """Restore validated sharded payloads, then copy packed rows to native.
-        Layer plans are released after transfer. Vocabulary and current layer
-        may coexist in both representations; no dense transformer body.
+        Body shards are loaded, checked and transferred individually. No
+        full Python packed body or dense transformer body is constructed.
         """
         from accelerate import init_empty_weights
         from transformers import GPTNeoXForCausalLM
@@ -85,7 +86,7 @@ class NativeNeoX:
         def factory():
             with init_empty_weights(include_buffers=False):
                 return GPTNeoXForCausalLM(config)
-        model=restore_sharded(factory,path,library,kernel='prefill')
+        model=restore_sharded(factory,path,library,kernel='prefill',_native_stream=True)
         if not hasattr(model.gpt_neox.embed_in,'table'):model.tie_weights()
         return cls(model,library,capacity=capacity,_packed=True)
     def reset(self):

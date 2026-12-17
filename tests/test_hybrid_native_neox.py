@@ -41,7 +41,17 @@ class NativeNeoXTests(unittest.TestCase):
         lib=os.environ['GTC_NATIVE_LIBRARY'];ids=np.arange(19,dtype=np.int64)
         with tempfile.TemporaryDirectory() as d:
             root=d+'/bundle';export_sharded(m,cal,root,atol=.001,rtol=.001,compress_vocab=True)
-            op=NativeNeoX.from_bundle(c,root,lib,capacity=32);self.addCleanup(op.close)
+            from unittest.mock import patch
+            from axiom_gtc import sharded_bundle
+            original=sharded_bundle.load_plan;calls=[]
+            def tracked(path):
+                calls.append(str(path));return original(path)
+            with patch.object(sharded_bundle,'load_plan',side_effect=tracked):
+                op=NativeNeoX.from_bundle(c,root,lib,capacity=32)
+            import json
+            manifest=json.loads((__import__('pathlib').Path(root)/'manifest.json').read_text())
+            self.assertEqual(len(calls),sum(r['count'] for r in manifest['linears']))
+            self.addCleanup(op.close)
             def factory():
                 with init_empty_weights(include_buffers=False):return GPTNeoXForCausalLM(c)
             ref=restore_sharded(factory,root,lib,kernel='prefill')

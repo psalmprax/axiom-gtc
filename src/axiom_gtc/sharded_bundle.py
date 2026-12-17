@@ -45,7 +45,7 @@ def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03,compress_vocab=Fa
     (root/'manifest.json').write_text(json.dumps({'version':2,'linears':manifest,**({'vocab':vocab} if vocab is not None else {})}),encoding='utf-8')
     return dict(linears=len(manifest),shards=index,selected_dense_bytes=original,selected_payload_bytes=stored,remaining_state_bytes=dense_bytes,packed_rows=sum(x['packed_rows'] for x in manifest),vocab=vocab)
 
-def restore_sharded(factory,path,library,*,kernel='prefill'):
+def restore_sharded(factory,path,library,*,kernel='prefill',_native_stream=False):
     import torch
     from safetensors.torch import load_file
     from .packed_tiled import PackedTiled
@@ -74,6 +74,7 @@ def restore_sharded(factory,path,library,*,kernel='prefill'):
             super().__init__();self.n=l.in_features;self.ops=ops;self.route_counts={}
             self.register_buffer('bias',None if l.bias is None else torch.empty_like(l.bias,device='meta'))
         def forward(self,x):
+            if _native_stream:raise RuntimeError('native transfer placeholder is not executable')
             xx=x.reshape(-1,self.n)
             # Bound work per shard independently of the prompt length.
             # Prepare each activation tile once, share across output shards.
@@ -93,13 +94,22 @@ def restore_sharded(factory,path,library,*,kernel='prefill'):
     for r in rows:
         name=r['name'];l=_layer(model,name)
         if (l.in_features,l.out_features)!=(r['n'],r['o']):raise ValueError('architecture mismatch')
-        ops=[];out=packed=0
-        for i in range(r['start'],r['start']+r['count']):
-            p=load_plan(root/f'part-{i}.safetensors')
-            if p.n!=r['n'] or out+p.o>r['o']:raise ValueError('shard dimensions')
-            out+=p.o;packed+=p.counts.get(4,0)+p.counts.get(8,0)
-            ops.append(PackedPrefill(p,library,workspace=workspace) if kernel=='prefill' else PackedTiled(p,library) if kernel=='tiled' else ResidualInt8(p,library,min_rows=1,workspace=workspace))
-        if out!=r['o'] or packed!=r['packed_rows']:raise ValueError('shard partition')
+        def plans(r=r):
+            out=packed=0
+            for i in range(r['start'],r['start']+r['count']):
+                p=load_plan(root/f'part-{i}.safetensors')
+                if p.n!=r['n'] or out+p.o>r['o']:raise ValueError('shard dimensions')
+                out+=p.o;packed+=p.counts.get(4,0)+p.counts.get(8,0)
+                yield p
+                del p
+            if out!=r['o'] or packed!=r['packed_rows']:raise ValueError('shard partition')
+        if _native_stream:
+            # One-shot transfer iterator, not a normal inference module. Every
+            # shard is validated before upload; final partition is checked on exhaustion.
+            from types import SimpleNamespace
+            ops=(SimpleNamespace(plan=p) for p in plans())
+        else:
+            ops=[PackedPrefill(p,library,workspace=workspace) if kernel=='prefill' else PackedTiled(p,library) if kernel=='tiled' else ResidualInt8(p,library,min_rows=1,workspace=workspace) for p in plans()]
         parent,_,key=name.rpartition('.');setattr(model.get_submodule(parent),key,Block(l,ops))
     vocab_keys=set()
     if 'vocab' in data:

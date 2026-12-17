@@ -55,6 +55,27 @@ int nibble(uint8_t a,S i){const int v=(a>>((i&1)*4))&15;return v<8?v:v-16;}
 float dot4(const uint8_t*w,const float*x,S n){float z=0;for(S i=0;i<n;++i)z+=float(nibble(w[i/2],i))*x[i];return z;}
 #ifdef GTC_NEOX_AVX
 __attribute__((target("avx2,fma")))
+__m256 load4(const uint8_t*w) __attribute__((target("avx2,fma")));
+__m256 load4(const uint8_t*w){
+ uint32_t v;std::memcpy(&v,w,4);const auto p=_mm_cvtsi32_si128(static_cast<int>(v));
+ const auto mask=_mm_set1_epi8(15),sign=_mm_set1_epi8(8);
+ const auto lo=_mm_and_si128(p,mask),hi=_mm_and_si128(_mm_srli_epi16(p,4),mask);
+ return _mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_sub_epi8(_mm_xor_si128(_mm_unpacklo_epi8(lo,hi),sign),sign)));
+}
+__attribute__((target("avx2,fma")))
+void tile4(const uint8_t*w,const float*x,S n,S rows,float*out){
+ __m256 acc[4];for(S r=0;r<rows;++r)acc[r]=_mm256_setzero_ps();
+ S i=0;for(;i+8<=n;i+=8){
+  const auto q=load4(w+i/2);
+  for(S r=0;r<rows;++r)acc[r]=_mm256_fmadd_ps(q,_mm256_loadu_ps(x+r*n+i),acc[r]);
+ }
+ for(S r=0;r<rows;++r){
+  alignas(32) float z[8];_mm256_store_ps(z,acc[r]);float s=0;for(float v:z)s+=v;
+  for(S j=i;j<n;++j){s+=float(nibble(w[j/2],j))*x[r*n+j];}
+  out[r]=s;
+ }
+}
+__attribute__((target("avx2,fma")))
 float dot4_avx(const uint8_t*w,const float*x,S n){
  __m256 a=_mm256_setzero_ps();S i=0;
  for(;i+8<=n;i+=8){
@@ -177,7 +198,12 @@ struct Engine{
    for(S r0=0;r0<rows;r0+=4){
     const S count=std::min(S(4),rows-r0);float tmp[4];
 #ifdef GTC_NEOX_AVX
-    if(avx&&(a.bits==8||a.bits==16)){
+    if(avx&&a.bits==1&&a.kind[j]!=32){
+     const S k=a.offset[j];
+     if(a.kind[j]==4)tile4(a.q4.data()+k*((a.n+1)/2),in+r0*a.n,a.n,count,tmp);
+     else tile_quant(a.q.data()+k*a.n,in+r0*a.n,a.n,count,tmp);
+     for(S t=0;t<count;++t)tmp[t]*=a.s[j];
+    }else if(avx&&(a.bits==8||a.bits==16)){
      if(a.bits==8)tile_quant(a.q.data()+j*a.n,in+r0*a.n,a.n,count,tmp);
      else tile_quant(a.q16.data()+j*a.n,in+r0*a.n,a.n,count,tmp);
      for(S t=0;t<count;++t)tmp[t]*=a.s[j];
