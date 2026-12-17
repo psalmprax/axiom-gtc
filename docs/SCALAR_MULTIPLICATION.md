@@ -943,3 +943,19 @@ arithmetic and result construction, [raw CSV](polynomial-packed-isolated.csv).
 dictionary path, not FLINT's polynomial implementation. All eight
 compact-support pilot cases improved; huge sparse degrees take the
 dictionary route. No physical quota or arbitrary ring claim.
+
+### Persistent lane timing and lifecycle pilot
+
+Standalone C++ pool stress: 500 varying-worker runs, exceptions
+in each of four lanes and reuse after every failure (508 assertions).
+Process thread count increased by three on warmed four-worker execution,
+then returned to baseline on close. [12 matched cases](persistent-lanes-isolated.csv)
+on isolated old/new native libraries with prepacked ABI, nine rotated
+single-call rounds. 128-term polynomial, four workers: 730.038 to
+598.453 us (1.220x). 256-term case 0.919x. 4096 factors of 1024 bits
+with four workers: 28038.795 to 36379.756 us (0.771x); most large wide
+cases near parity or slower. Below threshold the 64-term polynomial
+does not spawn workers in either arm, so differences there are noise.
+The last two wide rows are 1024 factors of 4096 bits; the first two
+wide rows are 1024 factors of 1024 bits. Pool is a lifecycle feature,
+not proof of general speedup. Worker selection remains opt-in.

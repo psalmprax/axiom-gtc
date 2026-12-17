@@ -116,3 +116,33 @@ The full source-derived recursive construction, fixed-tape bit-cost
 implementation and proof replay remain open. Next gate: build the actual
 shared-query pencil using the quotient Gram coordinates, verify the
 endpoint maps and compare charged/free call counts and data movement.
+
+## Actual shared-query geometric pencil, finite binary instance
+
+`shared_pencil.py` implements a finite specialization of the
+source-pinned kernel section, beyond the previous rectangle coefficient
+certificate. Parameters q=ell=2, label length L=2, four labels, Gram
+rank two with directions e_0/e_1 indexed by label parity; three
+distinguished axes and one auxiliary axis per half, one digit per axis.
+Four independent rows of 256 field residues. The charged rectangles are
+the two letter classes for each coordinate, weight 1/2. Free rectangles
+connect opposite parity, weight -1/2. For each query j, charged transfers
+enter common coordinates via exchanging j and the auxiliary axis for
+odd labels; apply the pair kernels in both directions, then return to
+destination coordinates. For a free rectangle the two directions are
+orthogonal, so the two pair kernels factor into one auxiliary transform
+at the source and one at the destination with a coordinate exchange
+between them. Source and destination auxiliary transforms are shared
+across the three weighted queries. The independent reference uses
+a full Walsh transform, diagonal spectral multipliers and inverse.
+
+All 1024 basis inputs and 30 random weighted batches passed exactly
+over F_998244353. The finite schedule performs 32 pair-kernel calls
+(24 charged + 8 shared free endpoints) vs 24 direct calls with three
+nonzero weights. Hence NO total call-count or CPU speedup claim for
+this instance. This is actual finite endpoint sharing, not the general
+quotient-Gram/dual-basis machinery or large-parameter saving. The
+general construction requires larger q,L,m, multiple digit columns,
+matrix row weights and the recursive predictor/repair program;
+the fixed-tape address interchange and uniform bit-cost proof are
+still unimplemented. This is not a proof of the complete theorem.
