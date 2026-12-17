@@ -34,6 +34,7 @@ evaluate joint int8 joint
 
 python - "$work" "$out" "$max_tokens" <<'PY'
 import json
+import hashlib
 import math
 import sys
 from pathlib import Path
@@ -45,14 +46,27 @@ records = {label: json.loads((out / f"{label}.jsonl").read_text()) for label in 
 dense = records["dense"]
 identity = (
     "dataset", "dataset_revision", "dataset_sha256", "split", "tokenizer_model",
-    "model_revision", "corpus_tokens", "evaluated_tokens", "window", "stride", "full_test_split",
+    "model_revision", "token_ids_sha256", "corpus_tokens", "evaluated_tokens", "window", "stride", "full_test_split",
 )
 sources = {
     label: json.loads((work / label / "source.json").read_text())
     for label in ("body", "joint")
 }
-if sources["body"] != sources["joint"] or sources["body"]["model"] != "EleutherAI/pythia-1b":
+# Same original model; exactly the vocabulary policy differs.
+def base_identity(source):
+    return {k: v for k, v in source.items() if k != "compression_policy"}
+def body_policy(source):
+    return {k: v for k, v in source["compression_policy"].items() if k != "joint_vocab"}
+if (base_identity(sources["body"]) != base_identity(sources["joint"])
+    or body_policy(sources["body"]) != body_policy(sources["joint"])
+    or sources["body"]["compression_policy"]["joint_vocab"] is not False
+    or sources["joint"]["compression_policy"]["joint_vocab"] is not True
+    or sources["body"]["model"] != "EleutherAI/pythia-1b"):
     raise ValueError("unmatched checkpoint identities")
+for label, mode in (("dense", "body"), ("body", "body"), ("joint", "joint")):
+    digest = hashlib.sha256((work / mode / "source.json").read_bytes()).hexdigest()
+    if records[label]["source_sha256"] != digest:
+        raise ValueError("checkpoint receipt digest mismatch")
 source = sources["body"]
 target_tokens = (min(cap, dense["corpus_tokens"]) if cap else dense["corpus_tokens"]) - 1
 if (
