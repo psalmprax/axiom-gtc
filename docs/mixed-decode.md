@@ -1,0 +1,7 @@
+# Packed mixed-precision CPU decode (H15/H17/H18/H24)
+
+The baseline MixedLinear expands INT4 and INT8 weights to FP32 on each call. The opt-in NativeMixedDecode adapter executes single-row FP32 activations against packed weights using runtime-dispatched AVX2/FMA or portable scalar code, with no dense weight expansion. FP32 rows still use Torch. Multi-row inputs, dense-only plans and other precision policies use the existing path. No new quantization is performed, but floating reductions may differ; workload-specific accuracy validation remains necessary.
+
+Use `NativeMixedDecode(plan, library).apply(x)` for a plan calibrated by MixedLinear. Run `GTC_NATIVE_LIBRARY=build/native/libaxiom_gtc_native.so PYTHONPATH=src python benchmarks/mixed_decode.py` for paired synthetic measurements. The optional hybrid CI suite includes numerical comparisons. There is no default-policy change or pretrained generation performance claim.
+
+Local standalone prototype: 200 packed-kernel comparisons and 44 synthetic mixed-adapter comparisons (including multi-row fallback) passed at rtol=3e-4, atol=2e-4 for single rows, exact comparison for multi-row fallback. Mixed synthetic adapter medians (baseline/native microseconds): 19x31 88.28/56.15; 768x768 1993.97/182.17; 1024x1024 3874.29/383.68; 3072x768 9335.82/919.94. Shared host; synthetic plans, not integrated pretrained evidence. The repository adapter adds packed-buffer metadata checks beyond this timed prototype. Full-model compressed loading, actual generation benchmarks, GPU and energy evidence remain outstanding.
