@@ -46,7 +46,15 @@ def main():
     root=Path(a.path);src=json.loads((root/'source.json').read_text());torch.set_num_threads(2);torch.set_float32_matmul_precision('highest')
     m=AutoModelForCausalLM.from_pretrained(src['path'],local_files_only=True,use_safetensors=True,trust_remote_code=False,torch_dtype=torch.float32).eval().requires_grad_(False)
     if src['parameters']>100000000:raise ValueError('ONNX export budget')
-    native=NativeNeoX.from_bundle(m.config,root/'bundle',a.library,capacity=64,threads=2)
+    engines={'native_mixed':NativeNeoX.from_bundle(m.config,root/'bundle',a.library,capacity=64,threads=2)}
+    for name in ('native_residual','native_integer_prefill','native_blas'):
+        op=NativeNeoX.from_bundle(m.config,root/'bundle',a.library,capacity=64,threads=2)
+        if name=='native_blas':
+            if not op.blas_available:op.close();continue
+            op.enable_blas_prefill()
+        op.enable_residual(.02,prefill=name=='native_integer_prefill')
+        engines[name]=op
+    native=engines['native_mixed']
     x=load_file(str(root/'fixture.safetensors'))['x0'];x=torch.cat((x,x,x,x),1)[:,:64].contiguous()
     empty=torch.empty(0)
     with torch.inference_mode(),tempfile.TemporaryDirectory() as tmp:
@@ -63,27 +71,27 @@ def main():
             fp=ort.InferenceSession(str(path),sess_options=so,providers=['CPUExecutionProvider']);q=ort.InferenceSession(str(qpath),sess_options=so,providers=['CPUExecutionProvider'])
             def feed(session):return {i.name:ids.numpy() if i.name=='ids' else c.numpy() for i in session.get_inputs()}
             f0,f1=feed(fp),feed(q)
-            def native_prepare():
-                native.reset()
-                if past:native.run(x[0,:past].contiguous().numpy(),last_only=True)
-            def native_run():return native.run(ids[0].numpy())
-            routes={'torch_explicit':lambda:model(ids,c)[0],'onnx_fp32':lambda:fp.run(None,f0)[0],'onnx_dynamic_int8':lambda:q.run(None,f1)[0],'native_mixed':native_run}
+            def native_prepare(name):
+                op=engines[name];op.reset()
+                if past:op.run(x[0,:past].contiguous().numpy(),last_only=True)
+            routes={'torch_explicit':lambda:model(ids,c)[0],'onnx_fp32':lambda:fp.run(None,f0)[0],'onnx_dynamic_int8':lambda:q.run(None,f1)[0]}
+            routes.update({name:(lambda op=op:op.run(ids[0].numpy())) for name,op in engines.items()})
             stats={};times={k:[] for k in routes}
             for k,fn in routes.items():
-                if k=='native_mixed':native_prepare()
+                if k in engines:native_prepare(k)
                 y=torch.as_tensor(fn()).reshape_as(ref);diff=y-ref
                 if k=='onnx_fp32':torch.testing.assert_close(y,ref,atol=.004,rtol=.0004)
                 if not torch.isfinite(y).all():raise RuntimeError('nonfinite baseline')
                 stats[k]=dict(max_abs=float(diff.abs().max()),mse=float(diff.square().mean()),top1_agreement=float((y.argmax(-1)==ref.argmax(-1)).float().mean()))
                 for _ in range(3):
-                    if k=='native_mixed':native_prepare()
+                    if k in engines:native_prepare(k)
                     fn()
             keys=list(routes)
             for i in range(15):
                 for k in keys[i%len(keys):]+keys[:i%len(keys)]:
-                    if k=='native_mixed':native_prepare()
+                    if k in engines:native_prepare(k)
                     t=time.perf_counter_ns();routes[k]();times[k].append(time.perf_counter_ns()-t)
-            print(json.dumps(dict(kind='onnx_native_model',model=src['model'],revision=src['revision'],length=length,past=past,threads=2,native_threads=native.threads,median_ns={k:statistics.median(v) for k,v in times.items()},errors=stats,onnx_bytes=path.stat().st_size,onnx_int8_bytes=qpath.stat().st_size,native_logical_bytes=native.weight_bytes,cache_policy='external ONNX cache input/new cache output; native persistent cache; setup excluded',torch=torch.__version__,onnxruntime=ort.__version__)),flush=True)
+            print(json.dumps(dict(kind='onnx_native_model',model=src['model'],revision=src['revision'],length=length,past=past,threads=2,native_threads=native.threads,median_ns={k:statistics.median(v) for k,v in times.items()},errors=stats,onnx_bytes=path.stat().st_size,onnx_int8_bytes=qpath.stat().st_size,native_logical_bytes={name:op.weight_bytes for name,op in engines.items()},native_execution_stats={name:op.residual_stats() for name,op in engines.items()},cache_policy='external ONNX cache input/new cache output; native persistent cache; setup excluded',torch=torch.__version__,onnxruntime=ort.__version__)),flush=True)
             del fp,q
-    native.close()
+    for op in engines.values():op.close()
 if __name__=='__main__':main()

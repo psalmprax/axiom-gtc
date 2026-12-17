@@ -361,23 +361,6 @@ struct Engine{
   ++pos;return true;
  }
  
- bool integer_row(const Matrix&a,S j,const ResidualInput&p,float&z)const{
-#ifdef GTC_NEOX_AVX
-  const int bits=a.bits==1?a.kind[j]:a.bits;
-  if((bits!=4&&bits!=8)||std::nextafter(p.error*a.l1[j],std::numeric_limits<double>::infinity())>residual_atol)return false;
-  const S k=a.bits==1?a.offset[j]:j;
-  const uint8_t*w=bits==4?a.q4.data()+k*((a.n+1)/2):reinterpret_cast<const uint8_t*>(a.q.data()+k*a.n);
-  int32_t q0,q1;
-#ifdef GTC_NEOX_VNNI
-  if(vnni)pair_dot(p.q0.data(),p.q1.data(),w,a.n,bits,q0,q1);else
-#endif
-  pair_dot_avx2(p.q0.data(),p.q1.data(),w,a.n,bits,q0,q1);
-  z=float((double(q0)*p.s0+double(q1)*p.s1)*double(a.s[j]));
-  return std::isfinite(z);
-#else
-  (void)a;(void)j;(void)p;(void)z;return false;
-#endif
- }
  bool set_blas(bool enabled){
   if(pos||!ready()||(enabled&&residual_prefill))return false;
 #ifdef GTC_NEOX_BLAS
@@ -404,6 +387,9 @@ struct Engine{
 #endif
   if(residual_prefill&&avx&&residual_atol>0&&!a.l1.empty()){
    bool valid[32]={};for(S r=0;r<rows;++r)valid[r]=batch_prepared[r].prepare(in+r*a.n,a.n);
+#ifndef GTC_NEOX_AVX
+   (void)valid;
+#endif
    uint64_t used=0,skipped=0;
 #ifdef GTC_NEOX_OPENMP
 #pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && a.o*a.n*rows>=262144) reduction(+:used,skipped)
