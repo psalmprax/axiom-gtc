@@ -281,6 +281,7 @@ struct Matrix{
   lookup(row,out);
  }
  size_t bytes()const{return sizeof(float)*(f.size()+s.size()+b.size())+q.size()+sizeof(int16_t)*q16.size()+q4.size()+kind.size()+sizeof(S)*offset.size()+sizeof(double)*l1.size()+sizeof(int32_t)*shift_sums.size();}
+ size_t capacity_bytes()const{return sizeof(float)*(f.capacity()+s.capacity()+b.capacity())+q.capacity()+sizeof(int16_t)*q16.capacity()+q4.capacity()+kind.capacity()+sizeof(S)*offset.capacity()+sizeof(double)*l1.capacity()+sizeof(int32_t)*shift_sums.capacity();}
 };
 struct Engine{
  S v,d,h,l,m,rot,cap,hd,pos=0,block_rows;int threads=1;float eps;bool parallel,tied;
@@ -324,7 +325,7 @@ struct Engine{
   if(tol&&avx){const S maxn=std::max(d,m);prepared.q0.reserve(maxn);prepared.q1.reserve(maxn);if(prefill){batch_prepared.resize(block_rows);for(auto&p:batch_prepared){p.q0.reserve(maxn);p.q1.reserve(maxn);}}}
   if(!prefill)batch_prepared.clear();
   for(auto&a:matrices){
-   a.l1.clear();a.shift_sums.clear();if(!tol||!avx||!a.ready()||a.bits==32||a.bits==16)continue;
+   a.l1.clear();a.shift_sums.clear();if(!tol||!avx||!a.ready()||a.bits==32||a.bits==16||(a.bits==1&&a.q.empty()&&a.q4.empty())){std::vector<double>().swap(a.l1);std::vector<int32_t>().swap(a.shift_sums);continue;}
    a.l1.resize(a.o);if(vnni)a.shift_sums.resize(a.o);
    for(S j=0;j<a.o;++j){
     const int bits=a.bits==1?a.kind[j]:a.bits;const S k=a.bits==1?a.offset[j]:j;
@@ -632,6 +633,16 @@ extern "C" size_t gtc_neox_weight_bytes(void*h){
  for(const auto&m:e.matrices)n+=m.bytes();
  for(const auto&a:e.norms)n+=a.size()*sizeof(float);
  return n;
+}
+extern "C" int gtc_neox_buffer_capacity(void*h,uint64_t*out,S count){
+ if(!h||!out||count!=5)return 1;
+ const auto&e=*static_cast<Engine*>(h);
+ uint64_t weights=0;for(const auto&a:e.matrices)weights+=a.capacity_bytes();
+ for(const auto&a:e.norms)weights+=a.capacity()*sizeof(float);
+ const uint64_t kv=(e.keys.capacity()+e.values.capacity())*sizeof(float);
+ const uint64_t scratch=(e.cosine.capacity()+e.sine.capacity()+e.x.capacity()+e.u.capacity()+e.qkv.capacity()+e.query.capacity()+e.att.capacity()+e.attout.capacity()+e.hidden.capacity()+e.mlp.capacity()+e.score.capacity()+e.output.capacity()+e.bx.capacity()+e.bu.capacity()+e.bqkv.capacity()+e.batt.capacity()+e.battout.capacity()+e.bhidden.capacity()+e.bmlp.capacity()+e.batch_scores.capacity())*sizeof(float);
+ uint64_t residual=e.prepared.q0.capacity()+e.prepared.q1.capacity();for(const auto&p:e.batch_prepared)residual+=p.q0.capacity()+p.q1.capacity();
+ out[0]=weights;out[1]=kv;out[2]=scratch;out[3]=residual;out[4]=e.blas_workspace.capacity()*sizeof(float);return 0;
 }
 extern "C" int gtc_neox_threads(void*h,int requested){
  if(!h||requested<1||requested>8)return 0;

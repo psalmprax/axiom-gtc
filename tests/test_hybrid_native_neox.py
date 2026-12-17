@@ -219,3 +219,15 @@ class NativeNeoXTests(unittest.TestCase):
         op.reset();op.enable_blas_prefill(False)
         self.assertEqual(op.blas_workspace_bytes,0)
         with self.assertRaises(ValueError):op.enable_blas_prefill(tile_rows=1025)
+
+    def test_native_buffer_capacity_accounting(self):
+        from axiom_gtc.native_neox import NativeNeoX
+        c=GPTNeoXConfig(vocab_size=97,hidden_size=32,num_hidden_layers=1,num_attention_heads=4,intermediate_size=64,max_position_embeddings=32,rotary_pct=.5,hidden_act='gelu')
+        m=GPTNeoXForCausalLM(c).eval().requires_grad_(False)
+        op=NativeNeoX(m,os.environ['GTC_NATIVE_LIBRARY'],bits=16,capacity=32);self.addCleanup(op.close)
+        r=op.buffer_capacity_bytes()
+        self.assertGreaterEqual(r['weights'],op.weight_bytes);self.assertEqual(r['kv'],op.cache_bytes)
+        self.assertGreater(r['scratch'],0);self.assertEqual(r['blas'],0)
+        self.assertEqual(r['total'],sum(v for k,v in r.items() if k!='total'))
+        before=op.weight_bytes;op.enable_residual(.02)
+        self.assertEqual(op.weight_bytes,before)

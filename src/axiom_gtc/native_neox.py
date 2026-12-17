@@ -124,6 +124,16 @@ class NativeNeoX:
             if self._lib.gtc_neox_residual(self._handle,float(atol),int(prefill)):raise ValueError('residual policy')
             self._lib.gtc_neox_residual_stats.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t];self._lib.gtc_neox_residual_stats.restype=C.c_int
             self.weight_bytes=int(self._lib.gtc_neox_weight_bytes(self._handle))
+    def buffer_capacity_bytes(self):
+        """Owned vector backing capacities, excluding object/allocator/BLAS overhead."""
+        with self._lock:
+            if not self._handle:raise ValueError('closed')
+            fn=self._lib.gtc_neox_buffer_capacity
+            fn.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t];fn.restype=C.c_int
+            z=(C.c_uint64*5)()
+            if fn(self._handle,z,5):raise ValueError('capacity receipt')
+            result=dict(zip(('weights','kv','scratch','residual','blas'),map(int,z)))
+            result['total']=sum(result.values());return result
     def residual_stats(self):
         with self._lock:
             if not self._handle:raise ValueError('closed')
