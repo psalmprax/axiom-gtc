@@ -1,0 +1,23 @@
+{"checks_simd_native_and_portable":384}
+{"checks_prepared_native_and_portable":480}
+{"shape":[1,64,10],"old_simd_plan_torch_us":[6.51,5.948,4.987,4.397],"plan_prepare_us":48.352}
+{"shape":[450,64,64],"old_simd_plan_torch_us":[136.572,136.382,25.438,24.716],"plan_prepare_us":42.112}
+{"shape":[64,256,512],"old_simd_plan_torch_us":[599.424,316.277,70.304,62.943],"plan_prepare_us":272.792}
+{"shape":[128,512,1024],"old_simd_plan_torch_us":[4248.519,1715.662,558.334,520.589],"plan_prepare_us":1055.037}
+{"shape":[32,4096,512],"old_simd_plan_torch_us":[6195.903,2929.393,565.694,653.535],"plan_prepare_us":3969.678}
+{"shape":[1,4096,1024],"old_simd_plan_torch_us":[4170.294,3847.948,157.542,714.094],"plan_prepare_us":9209.68}
+{"checks_conv_native_and_portable":150}
+{"conv":1,"shape":[4096],"kernel":[31],"channels":[4,8],"direct_prepared_torch_f32_us":[1091.34,273.273,648.166]}
+{"conv":2,"shape":[64,64],"kernel":[5,5],"channels":[4,8],"direct_prepared_torch_f32_us":[931.745,513.968,276.739]}
+{"conv":3,"shape":[16,16,16],"kernel":[3,3,3],"channels":[4,8],"direct_prepared_torch_f32_us":[2506.288,586.015,425.057]}
+{"conv":2,"shape":[32,32],"kernel":[3,3],"channels":[32,64],"direct_prepared_torch_f32_us":[9499.668,848.582,699.803]}
+{"checks_attention":64}
+{"shape":[128,1024,16],"sdpa_plan_us":[573.477,112.496],"prepare_us":4562.002}
+{"shape":[512,4096,16],"sdpa_plan_us":[8887.209,293.804],"prepare_us":21472.175}
+{"shape":[512,4096,128],"sdpa_plan_us":[8999.66,620.185],"prepare_us":20705.804}
+{"shape":[512,4096,4096],"sdpa_plan_us":[9157.013,9518.756],"prepare_us":15944.178}
+{"checks_tied_native_and_portable":180}
+{"shape":[64,256,8,512],"old_simd_factored_torch_us":[384.377,333.673,294.204]}
+{"shape":[128,512,16,1024],"old_simd_factored_torch_us":[1821.648,946.326,883.343]}
+{"shape":[64,1024,64,1024],"old_simd_factored_torch_us":[5736.985,2202.139,1059.073]}
+{"model":"digits MLP 64-64-10","train":1347,"test":450,"float_correct":436,"quant_correct":434,"quant_prediction_agreement":444,"float_weight_bytes":18944,"lossless_zlib_bytes":17711,"int8_weight_bytes":4736,"int4_weight_bytes":2368,"bias_bytes":296,"scale_bytes":16,"float_torch_batch_us":132.135,"numpy_us":1615.214,"old_native_us":306.402,"prepared_native_us":195.608,"torch_int8_same_weights_us":225.503,"peak_rss_kib":383520}

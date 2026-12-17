@@ -1,0 +1,10 @@
+{"kron":[1,1024,1024],"setup_ms":32.212291,"torch_int8_kron_us":[66.088,44.896],"dense_bytes":1048576,"factor_bytes":8192}
+{"kron":[32,512,1024],"setup_ms":15.524052,"torch_int8_kron_us":[157.232,130.352],"dense_bytes":524288,"factor_bytes":6144}
+{"kron":[128,512,1024],"setup_ms":19.457772,"torch_int8_kron_us":[446.199,454.351],"dense_bytes":524288,"factor_bytes":6144}
+{"graph_rows":1,"layers":8,"old_native_us":[64.135,23.705]}
+{"graph_rows":32,"layers":8,"old_native_us":[111.996,62.803]}
+{"graph_rows":128,"layers":8,"old_native_us":[385.629,335.716]}
+{"causal":[256,8],"decode_python_native_prefill_us":[6895.286,26458.279,354.563,817.907],"dense_tensor_bytes":262144,"group_tensor_bytes":8256,"group_logical_bytes":8256}
+{"causal":[1024,8],"decode_python_native_prefill_us":[38561.341,97093.301,1108.085,11078.971],"dense_tensor_bytes":1048576,"group_tensor_bytes":8256,"group_logical_bytes":8256}
+{"causal":[1024,1024],"decode_python_native_prefill_us":[36753.632,167468.005,36031.656,7813.081],"dense_tensor_bytes":1048576,"group_tensor_bytes":1056768,"group_logical_bytes":1056768}
+{"mixed_counts":{"4":32,"8":0,"32":96},"mixed_bytes":103552,"dense_bytes":131072,"third_max_error":0.0,"third_fraction_within":1.0}

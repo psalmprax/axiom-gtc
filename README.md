@@ -51,3 +51,18 @@ Adaptive pruning preparation and 32/64/128-vector AVX-512 dispatch improve all 3
 Certified compact int32 working storage and AVX-512 for eligible 32/64/128-vector prepared chains improve isolated projected execution by up to 2.08x, with int64 fallback. 26/30 nonempty large-batch medians improve; memory, selection and benchmark limits documented.
 
 Runtime masked-tail SIMD and fixed 24/48/96 specializations accelerate formerly scalar batch counts; certified narrow prefixes widen once to int64 when needed. Same-layout projected A/B: 39/42 lower medians, up to 11.57x on diagnostic workloads, mixed 64-vector cases up to 1.63x; benchmark scope and regressions documented.
+
+## Proof-producing mathematical discovery (research)
+See [R01–R10 source investigation and roadmap](docs/STRASSEN_ATG_DISCOVERY.md). Standalone finite experiment verifies the known Strassen seven-product identity and deterministically rediscovers the three-product convolution identity. No claim of novel mathematics, general compiler, or runtime speedup from this experiment.
+
+
+### Certified finite geometry and arithmetic
+
+`normalized_mean_width` encloses the segment-normalized mean width of finite rational site sets; affine ranks 0–2 also return an exact radical expression. `shared_index_price_bounds` prices one specified shared index. `certify_rational_dot` and `verify_rational_dot` compute and independently check a bounded rational dot via modular residues. See the [proof scope and remaining gates](docs/GEOMETRY_IMPLEMENTATION_GATES.md) and [FLINT capacity comparison](docs/INTEGER_DOT_CAPACITY.md). These APIs are not a general tensor spectrum or adelic comparison solver.
+
+
+For repeated exact sparse contractions with fixed coordinate patterns, [prepare the contraction](docs/PROJECTED_SPARSE_PLAN.md) and optionally request only the outputs the caller needs. The values-only view is scoped; use the standard plan if all supplied values must be checked. An [optional native signed-integer path](docs/PROJECTED_NATIVE_PLAN.md) keeps the same checked exact fallback. Call the [direct values-only builder](docs/PROJECTED_DIRECT_SETUP.md) when no parent plan is needed. Use the [profile-based route selector](docs/PROJECTED_ROUTE_SELECTION.md) to compare known paths before committing to a reused plan.
+
+For exact integer dot products with reusable input vectors, the [opt-in binary GMP path](docs/INTEGER_DOT_BINARY.md) avoids decimal serialization and the general rational tensor kernel. The [compact exact dot route](docs/INTEGER_DOT_COMPACT.md) also supports omitted zeros and mixed widths.
+
+For individual exact products, use the [bounded scalar multiplication API](docs/SCALAR_MULTIPLICATION.md). It permits a separate configurable input/product ceiling without changing tensor limits.

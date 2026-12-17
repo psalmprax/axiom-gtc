@@ -19,3 +19,6 @@ Check shape and integer domains, D=U*A*V, det U and det V each ±1, D diagonal w
 Exact-source refinement recomputes the original rational at a higher absolute precision and checks the old ball matches recomputation. Unknown correlated balls are not exact-source data. For q nonzero rational, a supplied prime set is checked to cover numerator and denominator prime factors by dividing them out. With the usual normalization |p|_p=1/p, |q|_infinity times product_p |q|_p=1. This elementary scalar identity is not an adelic tensor comparison theorem. Need number-field/completion semantics, tensor-specific comparison hypotheses, certified approximations and independent proof checks before M06/M07/M08 closure.
 
 No new theorem, speedup over general optimizers, or physical quantum advantage claimed.
+
+## Active Strassen/ATG investigation
+See [R01–R10 research specification](STRASSEN_ATG_DISCOVERY.md) for the finite restriction/certificate model, dyadic two-error rank-estimate source and hypotheses, adelic scope, and absolute-shtuka source dependency. The executed bilinear probe is exact over integer coefficients, not an implementation of general asymptotic spectra or proof of the recent manuscripts.

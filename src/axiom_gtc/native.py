@@ -4,12 +4,14 @@ Load only a trusted locally built library. Python owns argument lifetimes;
 C++ owns and frees the returned buffer. The reference Tensor is a value object.
 """
 import ast
+import sys
 from array import array
 import ctypes as C
 from math import isfinite
 from pathlib import Path
 from fractions import Fraction
-from .bounds import bounded_items, budget, exact, MAX_ENTRIES
+from .bounds import bounded_items, budget, exact, MAX_BITS, MAX_ENTRIES
+from .binary_dot import BinaryDotOperand, CompactDotOperand
 from .core import ChainPlan, _integer, _shape
 from .tensor import Tensor
 from .padic import OPERATIONS, _arguments
@@ -81,6 +83,79 @@ class NativeEngine:
             fn = getattr(lib,name)
             fn.argtypes = [C.c_size_t]
             fn.restype = C.c_size_t
+        self._projected_terms_i64 = getattr(lib, 'gtc_projected_terms_i64', None)
+        if self._projected_terms_i64 is not None:
+            i64s = C.POINTER(C.c_int64)
+            self._projected_terms_i64.argtypes = [C.c_char_p, C.c_size_t, C.c_int,
+                                                  i64s, C.c_size_t, i64s, C.c_size_t,
+                                                  i64s, C.c_size_t]
+            self._projected_terms_i64.restype = C.c_int
+        self._mul_integer = getattr(lib, 'gtc_mul_integer', None)
+        if self._mul_integer is not None:
+            self._mul_integer.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
+                                          C.c_size_t, C.c_void_p, C.c_size_t,
+                                          C.POINTER(C.c_size_t)]
+            self._mul_integer.restype = C.c_int
+        self._mul_integer_limited = getattr(lib, 'gtc_mul_integer_limited', None)
+        if self._mul_integer_limited is not None:
+            self._mul_integer_limited.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._mul_integer_limited.restype = C.c_int
+        self._product_integers = getattr(lib, 'gtc_product_integers_limited', None)
+        if self._product_integers is not None:
+            self._product_integers.argtypes = [C.POINTER(C.c_char_p), C.POINTER(C.c_size_t),
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t,
+                C.POINTER(C.c_size_t)]
+            self._product_integers.restype = C.c_int
+        self._product_integers_parallel = getattr(lib, 'gtc_product_integers_parallel_limited', None)
+        if self._product_integers_parallel is not None:
+            self._product_integers_parallel.argtypes = [C.POINTER(C.c_char_p), C.POINTER(C.c_size_t),
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t,
+                C.POINTER(C.c_size_t)]
+            self._product_integers_parallel.restype = C.c_int
+        self._product_i64 = getattr(lib, 'gtc_product_i64_le_limited', None)
+        if self._product_i64 is not None:
+            self._product_i64.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._product_i64.restype = C.c_int
+        self._product_packed = getattr(lib, 'gtc_product_packed_limited', None)
+        if self._product_packed is not None:
+            self._product_packed.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._product_packed.restype = C.c_int
+        self._mul_integer_sparse = getattr(lib, 'gtc_mul_integer_sparse_limited', None)
+        if self._mul_integer_sparse is not None:
+            self._mul_integer_sparse.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._mul_integer_sparse.restype = C.c_int
+        self._mul_integer_signed_sparse = getattr(lib, 'gtc_mul_integer_signed_sparse_limited', None)
+        if self._mul_integer_signed_sparse is not None:
+            self._mul_integer_signed_sparse.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._mul_integer_signed_sparse.restype = C.c_int
+        self._mul_integer_convolution = getattr(lib, 'gtc_mul_integer_convolution_limited', None)
+        if self._mul_integer_convolution is not None:
+            self._mul_integer_convolution.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._mul_integer_convolution.restype = C.c_int
+        self._mul_signed_packed = getattr(lib, 'gtc_mul_signed_packed_limited', None)
+        if self._mul_signed_packed is not None:
+            self._mul_signed_packed.argtypes = [C.c_char_p, C.c_size_t, C.c_char_p, C.c_size_t,
+                C.c_size_t, C.c_size_t, C.c_size_t, C.c_void_p, C.c_size_t, C.POINTER(C.c_size_t)]
+            self._mul_signed_packed.restype = C.c_int
+        self._dot_binary = getattr(lib, 'gtc_dot_binary', None)
+        if self._dot_binary is not None:
+            self._dot_binary.argtypes = [C.c_char_p, C.c_size_t, C.c_size_t,
+                                         C.c_char_p, C.c_size_t, C.c_size_t,
+                                         C.c_size_t, C.c_uint64, C.c_void_p, C.c_size_t,
+                                         C.POINTER(C.c_size_t)]
+            self._dot_binary.restype = C.c_int
+        self._dot_compact = getattr(lib, 'gtc_dot_compact', None)
+        if self._dot_compact is not None:
+            operand = [C.c_char_p, C.c_size_t, C.c_size_t, C.c_size_t]
+            self._dot_compact.argtypes = operand*2 + [C.c_size_t, C.c_uint64, C.c_void_p,
+                                                    C.c_size_t, C.POINTER(C.c_size_t)]
+            self._dot_compact.restype = C.c_int
         dims = C.POINTER(C.c_size_t)
         values = C.POINTER(C.c_char_p)
         lib.gtc_contract.argtypes = [dims, C.c_size_t, values, C.c_size_t,
@@ -125,6 +200,30 @@ class NativeEngine:
             fn.argtypes = args
             fn.restype = C.c_int
 
+    def _run_projected_terms(self, terms, compact, left, right, outputs):
+        """Return None if the optional signed-word path is inapplicable."""
+        fn = self._projected_terms_i64
+        if fn is None or not terms:
+            return None
+        if (len(left) + len(right))*8 > self._max_input_bytes or outputs*8 > self._max_output_bytes:
+            return None
+        try:
+            a, b = array('q', left), array('q', right)
+        except OverflowError:
+            return None
+        out = array('q', [0]) * outputs
+        if a.itemsize != C.sizeof(C.c_int64):
+            return None
+        def buffer(values):
+            return (C.c_int64 * len(values)).from_buffer(values)
+        status = fn(terms, len(terms), compact, buffer(a), len(a), buffer(b), len(b),
+                    buffer(out), outputs)
+        if status in (4, 5, 6):
+            return None
+        if status:
+            raise RuntimeError(f'native projected terms failed (status {status})')
+        return tuple(out)
+
     @staticmethod
     def _check(status):
         if status == 1:
@@ -156,6 +255,16 @@ class NativeEngine:
                     self._lib.gtc_exchange_state_limit(states)
             finally:
                 self._lib.gtc_exchange_candidate_limit(candidates)
+        finally:
+            self._lib.gtc_exchange_input_limit(previous)
+
+    def _legacy_scalar_call(self,fn,*args):
+        # Scalar operations never use the joint matrix planner.
+        previous=self._lib.gtc_exchange_input_limit(self._max_input_bytes)
+        if not previous:
+            raise RuntimeError('native input budget configuration failed')
+        try:
+            self._check(fn(*args))
         finally:
             self._lib.gtc_exchange_input_limit(previous)
 
@@ -272,6 +381,427 @@ class NativeEngine:
             a,b=s.split('/')
             return Fraction(int(a,16),int(b,16))
         return tuple(map(parse_hex,rows))
+
+    def prepare_integer(self, value, *, max_bits=2**21):
+        """Own an immutable native GMP integer for repeated scalar products."""
+        from .scalar import PreparedInteger
+        return PreparedInteger(self,value,max_bits=max_bits)
+
+    def multiply_prepared_integer(self, a, b, *, max_bits=2**21):
+        """Multiply two live operands owned by this engine."""
+        from .scalar import PreparedInteger
+        if type(a) is not PreparedInteger or type(b) is not PreparedInteger:
+            raise TypeError('prepared scalar operands required')
+        if a._engine is not self or b._engine is not self:
+            raise ValueError('prepared operands belong to a different engine')
+        return a.multiply(b,max_bits=max_bits)
+
+    def _validate_scalar(self,a,b,max_bits):
+        if type(a) is not int or type(b) is not int:
+            raise TypeError('scalar multiplication requires exact integers')
+        if not budget(max_bits, 2**24):
+            raise ValueError('scalar bit budget must be positive')
+        ab,bb=a.bit_length(),b.bit_length()
+        if max(ab,bb)>max_bits or (ab and bb and ab+bb-1>max_bits):
+            raise ValueError('scalar bit budget exceeded')
+        an,bn=1+(ab+7)//8,1+(bb+7)//8
+        if an+bn>self._max_input_bytes:
+            raise NativeInputLimit('native scalar input byte budget exceeded')
+        lower=1+(ab+bb-1+7)//8 if ab and bb else 1
+        if lower>self._max_output_bytes:
+            raise NativeOutputLimit('native scalar output byte budget exceeded')
+        return ab,bb,an,bn
+
+    def sparse_arithmetic_workspace(self):
+        """Own reusable compressed integer and sparse polynomial scratch."""
+        from .sparse_arithmetic import SparseArithmeticWorkspace
+        return SparseArithmeticWorkspace(self)
+
+    def prepare_signed_terms(self,terms,*,negative=False):
+        """Encode known non-adjacent signed digits without constructing an integer.
+
+        Supply at most 16 (exponent, digit) pairs in increasing order,
+        with gaps of at least two, digits +/-1, highest digit +1.
+        The separate global sign applies to the positive magnitude.
+        The empty sequence encodes zero and cannot be negative.
+        """
+        if type(negative) is not bool:
+            raise TypeError('negative must be a bool')
+        data=bytearray([negative])
+        previous=-2
+        last=1
+        for i,(exponent,digit) in enumerate(terms):
+            if i>=16:
+                raise ValueError('signed term budget exceeded')
+            budget(exponent,2**24)
+            if type(digit) is not int:
+                raise TypeError('signed digit must be an exact integer')
+            if digit not in (-1,1) or exponent<previous+2:
+                raise ValueError('require increasing non-adjacent signed digits')
+            if len(data)+5>self._max_input_bytes:
+                raise NativeInputLimit('native signed operand byte budget exceeded')
+            data.extend(exponent.to_bytes(4,'little'))
+            data.append(int(digit<0))
+            previous=exponent
+            last=digit
+        if last<0 or (len(data)==1 and negative):
+            raise ValueError('invalid signed magnitude')
+        if len(data)>self._max_input_bytes:
+            raise NativeInputLimit('native signed operand byte budget exceeded')
+        return bytes(data)
+
+    def multiply_signed_packed(self,a,b,*,max_bits=2**21):
+        """Multiply compressed NAF operands, returning an exact Python integer.
+
+        Native independently validates the format, exact operand widths,
+        input and result limits. The output remains dense signed magnitude.
+        Input budget counts compressed bytes, not hypothetical expansion.
+        """
+        if self._mul_signed_packed is None:
+            raise NotImplementedError('native library lacks packed signed multiplier')
+        if not budget(max_bits,2**24):
+            raise ValueError('scalar bit budget must be positive')
+        for raw in (a,b):
+            if type(raw) is not bytes:
+                raise TypeError('require immutable packed signed bytes')
+            if not 1<=len(raw)<=81 or (len(raw)-1)%5:
+                raise ValueError('invalid signed operand length')
+        if len(a)+len(b)>self._max_input_bytes:
+            raise NativeInputLimit('native signed operand byte budget exceeded')
+        # For valid inputs the last exponent is the largest; malformed input
+        # is rejected by native validation before publishing any result.
+        upper=0 if len(a)==1 or len(b)==1 else (
+            int.from_bytes(a[-5:-1],'little')+int.from_bytes(b[-5:-1],'little')+2)
+        cap=min(self._max_output_bytes,1+(min(max_bits,upper)+7)//8)
+        out,written=C.create_string_buffer(cap),C.c_size_t()
+        self._check(self._mul_signed_packed(a,len(a),b,len(b),max_bits,
+            self._max_input_bytes,self._max_output_bytes,out,cap,C.byref(written)))
+        if not 1<=written.value<=cap:
+            raise RuntimeError('invalid packed signed output size')
+        raw=C.string_at(out,written.value)
+        mag=int.from_bytes(raw[1:],'little')
+        return -mag if raw[0] else mag
+
+    def multiply_integer(self, a, b, *, max_bits=2**21, sparse=False, signed_sparse=False, convolution=False):
+        """Exact native scalar product, with explicit input/result bit ceiling.
+
+        Opt in to sparse set-bit or signed-run detection for large operands.
+        The modes are mutually exclusive. Ordinary GMP remains the default;
+        no retry on rejection. Tensor/dot coefficient bounds are unchanged.
+        """
+        if any(type(v) is not bool for v in (sparse,signed_sparse,convolution)):
+            raise TypeError('scalar route flags must be bools')
+        if sum((sparse,signed_sparse,convolution))>1:
+            raise ValueError('choose one sparse scalar route')
+        if convolution and self._mul_integer_convolution is None:
+            raise NotImplementedError('native library lacks convolution scalar route')
+        if signed_sparse and self._mul_integer_signed_sparse is None:
+            raise NotImplementedError('native library lacks signed sparse scalar route')
+        if sparse and self._mul_integer_sparse is None:
+            raise NotImplementedError('native library lacks sparse scalar route')
+        if self._mul_integer is None:
+            raise NotImplementedError('native library does not support scalar multiplication')
+        ab,bb,an,bn=self._validate_scalar(a,b,max_bits)
+        def pack(value,width):
+            return bytes((value<0,))+abs(value).to_bytes(width-1,'little')
+        cap=min(self._max_output_bytes,1+(min(max_bits,ab+bb)+7)//8) if ab and bb else 1
+        out,written=C.create_string_buffer(cap),C.c_size_t()
+        pa=pack(a,an)
+        limited=(self._mul_integer_convolution if convolution else
+                 self._mul_integer_signed_sparse if signed_sparse else
+                 self._mul_integer_sparse if sparse else self._mul_integer_limited)
+        if limited is not None:
+            pb=pa if a is b else pack(b,bn)
+            self._check(limited(pa,an,pb,bn,max_bits,
+                self._max_input_bytes,self._max_output_bytes,out,cap,C.byref(written)))
+        else:
+            pb=pack(b,bn)
+            previous=self._lib.gtc_exchange_output_limit(self._max_output_bytes)
+            if not previous:
+                raise RuntimeError('native output budget configuration failed')
+            try:
+                self._legacy_scalar_call(self._mul_integer,pa,an,pb,bn,max_bits,
+                                         out,cap,C.byref(written))
+            finally:
+                self._lib.gtc_exchange_output_limit(previous)
+        if not 1<=written.value<=cap:
+            raise RuntimeError('invalid native scalar output size')
+        raw=C.string_at(out,written.value)
+        mag=int.from_bytes(raw[1:],'little')
+        return -mag if raw[0] else mag
+
+    def multiply_integer_adaptive(self,a,b,*,python_max_bits,max_bits=2**21):
+        """Opt-in, caller-selected Python/native crossover, with equal budgets.
+
+        This is explicit dispatch, not a fallback from a rejected native call.
+        No universal hardware-independent threshold is asserted.
+        """
+        if type(a) is not int or type(b) is not int:
+            raise TypeError('scalar multiplication requires exact integers')
+        budget(python_max_bits,2**24)
+        if max(a.bit_length(),b.bit_length())>python_max_bits:
+            return self.multiply_integer(a,b,max_bits=max_bits)
+        self._validate_scalar(a,b,max_bits)
+        result=a*b
+        bits=result.bit_length()
+        if bits>max_bits:
+            raise ValueError('scalar bit budget exceeded')
+        if 1+(bits+7)//8>self._max_output_bytes:
+            raise NativeOutputLimit('native scalar output byte budget exceeded')
+        return result
+
+    def product_integers(self,values,*,max_bits=2**21,max_factors=MAX_ENTRIES,workers=1):
+        """Exact bounded product using an adaptive product tree.
+
+        Optional workers (1..4, including caller) cap per-call concurrency.
+        The default remains single-threaded; small subtrees do not fork.
+
+        Empty input returns one. All factors, including those after zero,
+        are checked. Logical byte budgets charge encoded input and final
+        output only, not the native tree's physical scratch allocation.
+        """
+        if self._product_integers is None:
+            raise NotImplementedError('native library does not support product trees')
+        if not budget(max_bits,2**24):
+            raise ValueError('scalar bit budget must be positive')
+        budget(max_factors,MAX_ENTRIES)
+        if not budget(workers,4):
+            raise ValueError('product worker budget must be positive')
+        if workers!=1 and self._product_integers_parallel is None:
+            raise NotImplementedError('native library does not support parallel product trees')
+        factors=bounded_items(values,max_factors)
+        sizes=[]
+        remaining=self._max_input_bytes
+        lower,upper=1,0
+        zero=False
+        for value in factors:
+            if type(value) is not int:
+                raise TypeError('scalar product requires exact integers')
+            width=value.bit_length()
+            if width>max_bits:
+                raise ValueError('scalar bit budget exceeded')
+            size=1+(width+7)//8
+            if size>remaining:
+                raise NativeInputLimit('native product input byte budget exceeded')
+            remaining-=size
+            sizes.append(size)
+            if width:
+                lower+=width-1
+                upper+=width
+            else:
+                zero=True
+        if not zero and lower>max_bits:
+            raise ValueError('scalar bit budget exceeded')
+        minimum=1 if zero else 1+(lower+7)//8
+        if minimum>self._max_output_bytes:
+            raise NativeOutputLimit('native product output byte budget exceeded')
+        cap=1 if zero else min(self._max_output_bytes,1+(min(max_bits,max(1,upper))+7)//8)
+        packed=[bytes((v<0,))+abs(v).to_bytes(s-1,'little') for v,s in zip(factors,sizes)]
+        n=len(factors)
+        data=(C.c_char_p*n)(*packed)
+        lengths=(C.c_size_t*n)(*sizes)
+        out,written=C.create_string_buffer(cap),C.c_size_t()
+        if workers==1:
+            self._check(self._product_integers(data,lengths,n,max_bits,self._max_input_bytes,
+                self._max_output_bytes,out,cap,C.byref(written)))
+        else:
+            self._check(self._product_integers_parallel(data,lengths,n,max_bits,self._max_input_bytes,
+                self._max_output_bytes,workers,out,cap,C.byref(written)))
+        if not 1<=written.value<=cap:
+            raise RuntimeError('invalid native product output size')
+        raw=C.string_at(out,written.value)
+        mag=int.from_bytes(raw[1:],'little')
+        return -mag if raw[0] else mag
+
+    def prepare_product_i64(self,values,*,max_factors=MAX_ENTRIES):
+        """Create reusable immutable LE int64 bytes from an array or exact ints.
+
+        The signed fixed-width format charges eight bytes per factor.
+        No native handles or mutable buffers are retained.
+        """
+        budget(max_factors,MAX_ENTRIES)
+        if type(values) is array:
+            if values.typecode!='q' or values.itemsize!=8:
+                raise TypeError('require signed 64-bit array (typecode q)')
+            if len(values)>max_factors:
+                raise ValueError('product factor budget exceeded')
+            if len(values)>self._max_input_bytes//8:
+                raise NativeInputLimit('native packed product input byte budget exceeded')
+            words=values if sys.byteorder=='little' else values[:]
+        else:
+            words=array('q')
+            if words.itemsize!=8:
+                raise RuntimeError('signed 64-bit array unavailable')
+            for i,value in enumerate(values):
+                if i>=max_factors:
+                    raise ValueError('product factor budget exceeded')
+                if i>=self._max_input_bytes//8:
+                    raise NativeInputLimit('native packed product input byte budget exceeded')
+                if type(value) is not int:
+                    raise TypeError('packed product requires exact integers')
+                if not -(1<<63)<=value<(1<<63):
+                    raise ValueError('packed product factor outside signed 64-bit range')
+                words.append(value)
+        if sys.byteorder!='little':
+            words.byteswap()
+        return words.tobytes()
+
+    def product_i64_workspace(self,*,max_bits=2**21,max_factors=MAX_ENTRIES):
+        """Own reusable single-worker native and output scratch for int64 products."""
+        from .scalar import IntegerProductWorkspace
+        return IntegerProductWorkspace(self,max_bits=max_bits,max_factors=max_factors)
+
+    def product_i64(self,values,*,max_bits=2**21,max_factors=MAX_ENTRIES):
+        """Exact product of int64 factors; bytes are reusable packed LE input.
+
+        Accepts immutable packed bytes, array('q'), or an iterable of exact
+        signed int64 integers. Input budget counts actual fixed-width bytes.
+        This explicit, single-worker route does not change general products.
+        """
+        if self._product_i64 is None:
+            raise NotImplementedError('native library does not support packed int64 products')
+        if not budget(max_bits,2**24):
+            raise ValueError('scalar bit budget must be positive')
+        budget(max_factors,MAX_ENTRIES)
+        raw=values if type(values) is bytes else self.prepare_product_i64(values,max_factors=max_factors)
+        if len(raw)%8 or len(raw)//8>max_factors:
+            raise ValueError('packed product length or factor budget exceeded')
+        if len(raw)>self._max_input_bytes:
+            raise NativeInputLimit('native packed product input byte budget exceeded')
+        n=len(raw)//8
+        cap=min(self._max_output_bytes,1+(min(max_bits,max(1,64*n))+7)//8)
+        out,written=C.create_string_buffer(cap),C.c_size_t()
+        self._check(self._product_i64(raw,len(raw),n,max_bits,self._max_input_bytes,
+            self._max_output_bytes,out,cap,C.byref(written)))
+        if not 1<=written.value<=cap:
+            raise RuntimeError('invalid native packed product output size')
+        result=C.string_at(out,written.value)
+        mag=int.from_bytes(result[1:],'little')
+        return -mag if result[0] else mag
+
+    def prepare_product_packed(self,values,*,max_factors=MAX_ENTRIES):
+        """Prepare immutable contiguous arbitrary-width factor records.
+
+        Counts length headers toward input bytes; factor widths are bounded
+        by the scalar ceiling. Actual execution may impose smaller limits.
+        """
+        from .scalar import PackedIntegerProduct
+        budget(max_factors,MAX_ENTRIES)
+        data=bytearray()
+        count=0
+        for value in values:
+            if count>=max_factors:
+                raise ValueError('product factor budget exceeded')
+            if type(value) is not int:
+                raise TypeError('packed product requires exact integers')
+            width=value.bit_length()
+            if width>2**24:
+                raise ValueError('scalar bit budget exceeded')
+            size=1+(width+7)//8
+            if len(data)+4+size>self._max_input_bytes:
+                raise NativeInputLimit('native packed product input byte budget exceeded')
+            data.extend(size.to_bytes(4,'little'))
+            data.append(int(value<0))
+            data.extend(abs(value).to_bytes(size-1,'little'))
+            count+=1
+        return PackedIntegerProduct(bytes(data),count)
+
+    def prepare_product_powers(self,pairs,*,max_factors=MAX_ENTRIES):
+        """Prepare (exact integer, positive multiplicity) records without expansion.
+
+        max_factors bounds the sum of multiplicities; input bytes count the
+        actual compressed records, including both four-byte headers.
+        """
+        from .scalar import PackedPowerProduct
+        budget(max_factors,MAX_ENTRIES)
+        data=bytearray()
+        expanded=count=0
+        for value,exponent in pairs:
+            if type(value) is not int:
+                raise TypeError('power product requires exact integer bases')
+            if not budget(exponent,max_factors-expanded):
+                raise ValueError('power product multiplicity must be positive')
+            width=value.bit_length()
+            if width>2**24:
+                raise ValueError('scalar bit budget exceeded')
+            size=1+(width+7)//8
+            if len(data)+8+size>self._max_input_bytes:
+                raise NativeInputLimit('native power product input byte budget exceeded')
+            data.extend(size.to_bytes(4,'little'))
+            data.extend(exponent.to_bytes(4,'little'))
+            data.append(int(value<0))
+            data.extend(abs(value).to_bytes(size-1,'little'))
+            expanded+=exponent
+            count+=1
+        return PackedPowerProduct(bytes(data),count)
+
+    def product_packed_workspace(self,*,max_bits=2**21,max_factors=MAX_ENTRIES):
+        """Own reusable single-worker scratch for framed arbitrary-width products."""
+        from .scalar import WideIntegerProductWorkspace
+        return WideIntegerProductWorkspace(self,max_bits=max_bits,max_factors=max_factors)
+
+    def product_packed(self,packed,*,max_bits=2**21,max_factors=MAX_ENTRIES,workers=1):
+        """Evaluate reusable packed factors; no per-factor ctypes objects.
+
+        The format charges all record headers against input bytes. Native
+        validates the framing, signs, values and exact result on every call.
+        """
+        from .scalar import PackedIntegerProduct
+        if self._product_packed is None:
+            raise NotImplementedError('native library does not support framed products')
+        if type(packed) is not PackedIntegerProduct:
+            raise TypeError('require a PackedIntegerProduct')
+        if not budget(max_bits,2**24) or not budget(workers,4):
+            raise ValueError('scalar bit and worker budgets must be positive')
+        if packed.count>budget(max_factors,MAX_ENTRIES):
+            raise ValueError('product factor budget exceeded')
+        raw=packed.payload
+        if len(raw)>self._max_input_bytes:
+            raise NativeInputLimit('native packed product input byte budget exceeded')
+        # All framing and sign bytes are excluded from this upper bound.
+        upper=max(1,8*(len(raw)-5*packed.count))
+        cap=min(self._max_output_bytes,1+(min(max_bits,upper)+7)//8)
+        out,written=C.create_string_buffer(cap),C.c_size_t()
+        self._check(self._product_packed(raw,len(raw),packed.count,max_bits,
+            self._max_input_bytes,self._max_output_bytes,workers,out,cap,C.byref(written)))
+        if not 1<=written.value<=cap:
+            raise RuntimeError('invalid native packed product output size')
+        result=C.string_at(out,written.value)
+        mag=int.from_bytes(result[1:],'little')
+        return -mag if result[0] else mag
+
+    def dot_binary(self, a, b, *, max_multiplications=1_000_000):
+        """Exact opt-in dot for two reusable prepared binary integer operands.
+
+        Tested separately from the original integer_dot route. No automatic
+        dispatch or fallback. Work, packed input, and binary output ceilings
+        apply; the certified coefficient bound is the same as the direct dot.
+        """
+        return self._run_packed_dot(self._dot_binary, BinaryDotOperand, a, b, max_multiplications)
+
+    def dot_compact(self, a, b, *, max_multiplications=1_000_000):
+        """Exact opt-in dot for two variable-width or sparse prepared operands."""
+        return self._run_packed_dot(self._dot_compact, CompactDotOperand, a, b, max_multiplications)
+
+    def _run_packed_dot(self, fn, operand_type, a, b, max_multiplications):
+        if fn is None:
+            raise NotImplementedError('native library does not support requested packed dot')
+        if type(a) is not operand_type or type(b) is not operand_type:
+            raise TypeError('packed dot requires matching prepared operands')
+        work = budget(max_multiplications)
+        if a.count != b.count or a.count > work:
+            raise ValueError('binary dot count or work budget exceeded')
+        if a.packed_payload_bytes + b.packed_payload_bytes > self._max_input_bytes:
+            raise NativeInputLimit('native binary dot input byte budget exceeded')
+        cap = min(self._max_output_bytes, 1+(MAX_BITS+7)//8)
+        out, written = C.create_string_buffer(cap), C.c_size_t()
+        def args(v):
+            fields = (v._payload, v.packed_payload_bytes, v.width)
+            return (*fields, v.nonzeros) if operand_type is CompactDotOperand else fields
+        self._call(fn, *args(a), *args(b), a.count, work, out, cap, C.byref(written))
+        raw = C.string_at(out, written.value)
+        mag = int.from_bytes(raw[1:], 'little')
+        return -mag if raw[0] else mag
 
     def dot_i64_batch(self,a,b,width,*,max_multiplications=1_000_000):
         """Zero-copy writable native-endian signed 64-bit input; decimal output.

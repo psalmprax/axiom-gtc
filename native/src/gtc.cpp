@@ -1,6 +1,7 @@
 #include "gtc.h"
 #include <gmpxx.h>
 #include <algorithm>
+#include <array>
 #include <cstdlib>
 #include <limits>
 #include <map>
@@ -11,6 +12,11 @@
 #include <vector>
 #include <type_traits>
 #include <memory>
+#include <future>
+#include <condition_variable>
+#include <mutex>
+#include <thread>
+#include <exception>
 #include <utility>
 namespace {
 constexpr size_t entries=100000, rank_limit=16, bits=4096, token_limit=2500;
@@ -157,6 +163,1343 @@ extern "C" size_t gtc_exchange_output_limit(size_t limit) {
     const size_t previous=output_limit; output_limit=limit; return previous;
 }
 extern "C" void gtc_free(char* p) {std::free(p);}
+namespace {
+uint32_t projected_index(const uint8_t* p, bool narrow) {
+    uint32_t v=uint32_t(p[0]) | (uint32_t(p[1]) << 8);
+    if(!narrow) v |= (uint32_t(p[2]) << 16) | (uint32_t(p[3]) << 24);
+    return v;
+}
+template<bool Compact>
+int projected_terms(const uint8_t* p,size_t bytes,const int64_t* a,size_t an,
+                    const int64_t* b,size_t bn,int64_t* out,size_t n) {
+    constexpr size_t width=Compact?2:4, stride=2*width+4;
+    for(size_t offset=0;offset<bytes;offset+=stride) {
+        const auto i=projected_index(p+offset,Compact);
+        const auto j=projected_index(p+offset+width,Compact);
+        const auto k=projected_index(p+offset+2*width,false);
+        if(i>=an || j>=bn || k>=n) return 1;
+        int64_t product, sum;
+        if(__builtin_mul_overflow(a[i],b[j],&product) ||
+           __builtin_add_overflow(out[k],product,&sum)) return 6;
+        out[k]=sum;
+    }
+    return 0;
+}
+}
+extern "C" int gtc_projected_terms_i64(const uint8_t* p,size_t bytes,int compact,
+                                       const int64_t* a,size_t an,const int64_t* b,size_t bn,
+                                       int64_t* out,size_t n) {
+    if((compact!=0 && compact!=1) || bytes>16000000 || bytes%(compact?8:12) ||
+       an>entries || bn>entries || n>entries ||
+       (bytes && (!p || !an || !bn || !n)) || (an && !a) || (bn && !b) || (n && !out))
+        return 1;
+    if((an+bn)*sizeof(int64_t)>input_limit) return 5;
+    if(n*sizeof(int64_t)>output_limit) return 4;
+    if(n) std::fill_n(out,n,0);
+    return compact?projected_terms<true>(p,bytes,a,an,b,bn,out,n)
+                  :projected_terms<false>(p,bytes,a,an,b,bn,out,n);
+}
+namespace {
+void import_dot_magnitude(mpz_class& v,const uint8_t* p,size_t width) {
+#if !defined(GTC_PORTABLE_DOT_IMPORT) && defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && \
+    __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ && GMP_NAIL_BITS == 0 && __GNU_MP_VERSION >= 6
+            // GMP limbs and the payload have the same least-significant-first
+            // byte layout. Only the partial high limb needs zero filling.
+            const size_t limb_bytes=sizeof(mp_limb_t);
+            size_t count=(width+limb_bytes-1)/limb_bytes;
+            mp_limb_t* limbs=mpz_limbs_write(v.get_mpz_t(),static_cast<mp_size_t>(count));
+            limbs[count-1]=0;
+            std::memcpy(limbs,p,width);
+            while(count && limbs[count-1]==0) --count;
+            mpz_limbs_finish(v.get_mpz_t(),static_cast<mp_size_t>(count));
+#else
+            const size_t word=width%sizeof(mp_limb_t)==0 ? sizeof(mp_limb_t) : 1;
+            mpz_import(v.get_mpz_t(),width/word,-1,word,-1,0,p);
+#endif
+}
+void prove_dot_bound(const mpz_class& a,const mpz_class& b,size_t n) {
+    // Exact admission is unchanged. The cheap sufficient bound avoids a
+    // redundant big multiplication away from the boundary.
+    if(a==0 || b==0) return;
+    size_t extra=0;
+    for(size_t k=n-1;k;k>>=1) ++extra;
+    if(mpz_sizeinbase(a.get_mpz_t(),2)+mpz_sizeinbase(b.get_mpz_t(),2)+extra<=bits) return;
+    mpz_class sum;
+    mpz_mul(sum.get_mpz_t(),a.get_mpz_t(),b.get_mpz_t());
+    mpz_mul_ui(sum.get_mpz_t(),sum.get_mpz_t(),static_cast<unsigned long>(n));
+    require(mpz_sizeinbase(sum.get_mpz_t(),2)<=bits);
+}
+void publish_dot(const mpz_class& result,uint8_t* out,size_t cap,size_t* written) {
+    const size_t size=1+(result==0?0:(mpz_sizeinbase(result.get_mpz_t(),2)+7)/8);
+    check_output(0,size);
+    if(size>cap) throw OutputBudgetExceeded{};
+    out[0]=result<0 ? 1 : 0;
+    if(size>1) {
+#if !defined(GTC_PORTABLE_DOT_IMPORT) && defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && \
+    __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ && GMP_NAIL_BITS == 0 && __GNU_MP_VERSION >= 6
+        std::memcpy(out+1,mpz_limbs_read(result.get_mpz_t()),size-1);
+#else
+        mpz_export(out+1,nullptr,-1,1,0,0,result.get_mpz_t());
+#endif
+    }
+    *written=size;
+}
+void dot_term(mpz_class& result,const mpz_class& x,const mpz_class& y,bool negative) {
+    if(negative)
+        mpz_submul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+    else
+        mpz_addmul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+}
+
+struct CompactDotCursor {
+    const uint8_t* data;
+    size_t size,width,n,nz,offset,seen=0,index=0,len=0;
+    const uint8_t* value=nullptr;
+    bool negative=false, maximum_seen=false;
+
+    CompactDotCursor(const uint8_t* p,size_t bytes,size_t w,size_t count,size_t nz_count)
+        :data(p),size(bytes),width(w),n(count),nz(nz_count),offset(w) {
+        require(data && width && width<=(bits+7)/8 && size>=width && nz<=n);
+        if(nz==0) {
+            require(width==1 && data[0]==0);
+            maximum_seen=true;
+        } else {
+            require(data[width-1]!=0);
+        }
+    }
+
+    void advance() {
+        if(seen==nz) {
+            require(offset==size && maximum_seen);
+            index=n;
+            return;
+        }
+        const bool dense=nz==n;
+        const size_t header=dense?2:6;
+        require(size-offset>=header);
+        const uint8_t* p=data+offset;
+        const size_t next=dense?seen:projected_index(p,false);
+        require(next<n && (seen==0 || next>index));
+        const uint32_t tag=projected_index(p+header-2,true);
+        len=tag&32767;
+        negative=(tag&32768)!=0;
+        offset+=header;
+        require(len && len<=width && len<=size-offset);
+        value=data+offset;
+        require(value[len-1]!=0);
+        if(len==width) {
+            size_t k=len;
+            // Both are unsigned little-endian magnitudes of equal byte width.
+            while(k && value[k-1]==data[k-1]) --k;
+            if(k) require(value[k-1]<data[k-1]);
+            else maximum_seen=true;
+        }
+        offset+=len;
+        index=next;
+        ++seen;
+    }
+};
+}
+extern "C" int gtc_dot_binary(const uint8_t* a,size_t an,size_t aw,
+                             const uint8_t* b,size_t bn,size_t bw,size_t n,
+                             uint64_t work,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    return guard([&]{
+        require(a && b && out && n && n<=entries && n<=work && work<=work_limit &&
+                aw && aw<=(bits+7)/8 && bw && bw<=(bits+7)/8);
+        require(an==aw+n*(aw+1) && bn==bw+n*(bw+1));
+        if(an+bn>input_remaining) throw InputBudgetExceeded{};
+        // A singleton's validated maxima are its operands. Multiply once,
+        // then check the exact product bound before publishing anything.
+        if(n==1) {
+            require(a[2*aw]<=1 && b[2*bw]<=1 &&
+                    std::memcmp(a,a+aw,aw)==0 && std::memcmp(b,b+bw,bw)==0);
+            mpz_class x,y,result;
+            import_dot_magnitude(x,a,aw);
+            import_dot_magnitude(y,b,bw);
+            require((x!=0 || a[2*aw]==0) && (y!=0 || b[2*bw]==0));
+            mpz_mul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+            require(mpz_sizeinbase(result.get_mpz_t(),2)<=bits);
+            if(a[2*aw]!=b[2*bw]) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+            publish_dot(result,out,cap,written);
+            return;
+        }
+        mpz_class max_a,max_b,x,y,result;
+
+        import_dot_magnitude(max_a,a,aw);
+        import_dot_magnitude(max_b,b,bw);
+        prove_dot_bound(max_a,max_b,n);
+        const uint8_t* ap=a+aw;
+        const uint8_t* bp=b+bw;
+        const uint8_t* sign_a=ap+n*aw;
+        const uint8_t* sign_b=bp+n*bw;
+        bool maximum_a_seen=false, maximum_b_seen=false;
+        for(size_t i=0;i<n;++i,ap+=aw,bp+=bw) {
+            require(sign_a[i]<=1 && sign_b[i]<=1);
+            import_dot_magnitude(x,ap,aw);
+            import_dot_magnitude(y,bp,bw);
+            const int ca=mpz_cmp(x.get_mpz_t(),max_a.get_mpz_t());
+            const int cb=mpz_cmp(y.get_mpz_t(),max_b.get_mpz_t());
+            require(ca<=0 && cb<=0 && (x!=0 || sign_a[i]==0) && (y!=0 || sign_b[i]==0));
+            maximum_a_seen |= ca==0;
+            maximum_b_seen |= cb==0;
+            dot_term(result,x,y,sign_a[i]!=sign_b[i]);
+        }
+        require(maximum_a_seen && maximum_b_seen);
+        publish_dot(result,out,cap,written);
+    });
+}
+extern "C" int gtc_dot_compact(const uint8_t* a,size_t an,size_t aw,size_t anz,
+                              const uint8_t* b,size_t bn,size_t bw,size_t bnz,size_t n,
+                              uint64_t work,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    return guard([&]{
+        require(out && n && n<=entries && n<=work && work<=work_limit);
+        if(an>input_remaining || bn>input_remaining-an) throw InputBudgetExceeded{};
+        CompactDotCursor l(a,an,aw,n,anz),r(b,bn,bw,n,bnz);
+        mpz_class x,y,result;
+        if(n!=1) {
+            import_dot_magnitude(x,a,aw);
+            import_dot_magnitude(y,b,bw);
+            prove_dot_bound(x,y,n);
+        }
+        l.advance();
+        r.advance();
+        while(l.index<n || r.index<n) {
+            if(l.index<r.index) l.advance();
+            else if(r.index<l.index) r.advance();
+            else {
+                import_dot_magnitude(x,l.value,l.len);
+                import_dot_magnitude(y,r.value,r.len);
+                dot_term(result,x,y,l.negative!=r.negative);
+                l.advance();
+                r.advance();
+            }
+        }
+        if(n==1) require(mpz_sizeinbase(result.get_mpz_t(),2)<=bits);
+        publish_dot(result,out,cap,written);
+    });
+}
+// Independent, opt-in scalar API. Sign byte + minimal LE magnitude (zero
+// is a single zero byte). Caller-provided bit and transport budgets apply.
+// GMP selects its multiplication algorithm; no new asymptotic claim.
+template<bool Sparse,bool Signed=false,bool Convolution=false>
+static int scalar_mul_impl(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+                                size_t max_bits,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    return guard([&]{
+        constexpr size_t ceiling=16777216;
+        require(a && b && out && an && bn && max_bits && max_bits<=ceiling);
+        const size_t max_bytes=(max_bits+7)/8;
+        require(an-1<=max_bytes && bn-1<=max_bytes);
+        if(an>input_remaining || bn>input_remaining-an) throw InputBudgetExceeded{};
+        auto valid=[](const uint8_t* p,size_t size) {
+            return p[0]<=1 && (size==1 ? p[0]==0 : p[size-1]!=0);
+        };
+        require(valid(a,an) && valid(b,bn));
+        auto magnitude_bits=[](const uint8_t* p,size_t size) {
+            if(size==1) return size_t(0);
+            const size_t top=sizeof(unsigned)*8-__builtin_clz(static_cast<unsigned>(p[size-1]));
+            return (size-2)*8+top;
+        };
+        const size_t ab=magnitude_bits(a,an),bb=magnitude_bits(b,bn);
+        require(ab<=max_bits && bb<=max_bits);
+        if(!ab || !bb) {
+            check_output(0,1);
+            if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0; *written=1; return;
+        }
+        // A nonzero product has ab+bb-1 or ab+bb bits. Reject only
+        // definitely excessive sizes before allocating GMP objects.
+        require(ab+bb-1<=max_bits);
+        const size_t min_output=1+(ab+bb-1+7)/8;
+        check_output(0,min_output);
+        if(min_output>cap) throw OutputBudgetExceeded{};
+#if defined(__SIZEOF_INT128__)
+        if(ab<=64 && bb<=64) {
+            auto load=[](const uint8_t* p,size_t size) {
+                uint64_t value=0;
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+                std::memcpy(&value,p+1,size-1);
+#else
+                for(size_t i=size;i>1;--i) value=(value<<8)|p[i-1];
+#endif
+                return value;
+            };
+            const __uint128_t product=__uint128_t(load(a,an))*load(b,bn);
+            const uint64_t high=static_cast<uint64_t>(product>>64),low=static_cast<uint64_t>(product);
+            // Nonzero inputs guarantee that either high or low is nonzero.
+            const size_t actual_bits=high ? 128-__builtin_clzll(high) : 64-__builtin_clzll(low);
+            const size_t bytes=(actual_bits+7)/8;
+            require(actual_bits<=max_bits);
+            check_output(0,bytes+1);
+            if(bytes+1>cap) throw OutputBudgetExceeded{};
+            out[0]=a[0]!=b[0];
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+            std::memcpy(out+1,&product,bytes);
+#else
+            auto v=product;
+            for(size_t i=0;i<bytes;++i,v>>=8) out[i+1]=static_cast<uint8_t>(v);
+#endif
+            *written=bytes+1; return;
+        }
+#endif
+#if !defined(GTC_PORTABLE_DOT_IMPORT) && defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && \
+    __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ && GMP_NAIL_BITS == 0
+        // Fixed-size aligned scratch: canonical, nonzero inputs guarantee
+        // nonzero top limbs. GMP's mpn API selects its tuned algorithms.
+        constexpr size_t stack_limbs=8;
+        constexpr size_t limb_bytes=sizeof(mp_limb_t);
+        const size_t na=(an-1+limb_bytes-1)/limb_bytes;
+        const size_t nb=(bn-1+limb_bytes-1)/limb_bytes;
+        if(na<=stack_limbs && nb<=stack_limbs) {
+            mp_limb_t x[stack_limbs],y[stack_limbs],z[2*stack_limbs];
+            x[na-1]=0; y[nb-1]=0;
+            std::memcpy(x,a+1,an-1); std::memcpy(y,b+1,bn-1);
+            if(na==nb && an==bn && std::memcmp(a+1,b+1,an-1)==0)
+                mpn_sqr(z,x,static_cast<mp_size_t>(na));
+            else if(na>=nb)
+                mpn_mul(z,x,static_cast<mp_size_t>(na),y,static_cast<mp_size_t>(nb));
+            else
+                mpn_mul(z,y,static_cast<mp_size_t>(nb),x,static_cast<mp_size_t>(na));
+            const size_t nz=na+nb-(z[na+nb-1]==0);
+            const size_t top=sizeof(unsigned long long)*8-__builtin_clzll(static_cast<unsigned long long>(z[nz-1]));
+            const size_t actual_bits=(nz-1)*GMP_NUMB_BITS+top;
+            require(actual_bits<=max_bits);
+            const size_t bytes=(actual_bits+7)/8;
+            check_output(0,bytes+1);
+            if(bytes+1>cap) throw OutputBudgetExceeded{};
+            out[0]=a[0]!=b[0];
+            std::memcpy(out+1,z,bytes);
+            *written=bytes+1; return;
+        }
+#endif
+        mpz_class x,y,result;
+        import_dot_magnitude(x,a+1,an-1);
+        if constexpr(Sparse) {
+            if(std::min(ab,bb)>=4096) {
+                import_dot_magnitude(y,b+1,bn-1);
+                std::array<mp_bitcnt_t,16> positions{};
+                const size_t limit=std::min(ab,bb)>=65536?16:std::min(ab,bb)>=16384?8:4;
+                auto scan=[&](const mpz_class& v) {
+                    size_t n=0;
+                    mp_bitcnt_t i=mpz_scan1(v.get_mpz_t(),0);
+                    while(i!=std::numeric_limits<mp_bitcnt_t>::max()) {
+                        if(n==limit) return size_t(0);
+                        positions[n++]=i;
+                        i=mpz_scan1(v.get_mpz_t(),i+1);
+                    }
+                    return n;
+                };
+                if constexpr(Signed) {
+                    struct Term {mp_bitcnt_t bit;bool subtract;};
+                    std::array<Term,16> terms{},other{};
+                    auto runs=[&](const mpz_class& v,auto& t,size_t bound) {
+                        size_t n=0;
+                        mp_bitcnt_t i=mpz_scan1(v.get_mpz_t(),0);
+                        if constexpr(Convolution) {
+                            // NAF: at each effective odd bit, choose -1 when
+                            // the next bit is one, otherwise +1. A carry skips
+                            // the remaining run of ones; +1 skips the zero gap.
+                            while(i!=std::numeric_limits<mp_bitcnt_t>::max()) {
+                                if(n==bound)return size_t(0);
+                                const bool minus=mpz_tstbit(v.get_mpz_t(),i+1)!=0;
+                                t[n++]={i,minus};
+                                i=minus?mpz_scan0(v.get_mpz_t(),i+1):mpz_scan1(v.get_mpz_t(),i+2);
+                            }
+                            return n;
+                        }
+                        while(i!=std::numeric_limits<mp_bitcnt_t>::max()) {
+                            const mp_bitcnt_t end=mpz_scan0(v.get_mpz_t(),i);
+                            if(end-i==1) {
+                                if(n==bound)return size_t(0);
+                                t[n++]={i,false};
+                            } else {
+                                if(bound-n<2)return size_t(0);
+                                t[n++]={i,true};t[n++]={end,false};
+                            }
+                            i=mpz_scan1(v.get_mpz_t(),end);
+                        }
+                        return n;
+                    };
+                    size_t n=runs(x,terms,limit);
+                    const mpz_class* dense=&y;
+                    if constexpr(Convolution) {
+                        const bool consider=std::min(ab,bb)>=16384 && n>=4;
+                        const size_t nx=n;
+                        const size_t ny=n==1?0:runs(y,other,consider||!n?limit:n-1);
+                        if(consider && ny>=4 && nx*ny<=128) {
+                            // Accumulate positive and negative binary coefficients
+                            // separately. Carry on a duplicate exponent is exact.
+                            mpz_class positive,negative;
+                            auto add_bit=[](mpz_class& v,mp_bitcnt_t bit) {
+                                while(mpz_tstbit(v.get_mpz_t(),bit)) {
+                                    mpz_clrbit(v.get_mpz_t(),bit++);
+                                }
+                                mpz_setbit(v.get_mpz_t(),bit);
+                            };
+                            // Reserve once: each signed sum has at most 128 terms.
+                            mpz_realloc2(positive.get_mpz_t(),ab+bb+8);
+                            mpz_realloc2(negative.get_mpz_t(),ab+bb+8);
+                            for(size_t i=0;i<nx;++i) for(size_t j=0;j<ny;++j) {
+                                auto& target=terms[i].subtract!=other[j].subtract?negative:positive;
+                                add_bit(target,terms[i].bit+other[j].bit);
+                            }
+                            mpz_sub(result.get_mpz_t(),positive.get_mpz_t(),negative.get_mpz_t());
+                            require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+                            if(a[0]!=b[0]) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+                            publish_dot(result,out,cap,written);
+                            return;
+                        }
+                        if(ny && (!n || ny<n)){n=ny;terms=other;dense=&x;}
+                    } else if(n!=1) {
+                        const size_t m=runs(y,other,n?n-1:limit);
+                        if(m){n=m;terms=other;dense=&x;}
+                    }
+                    if(n) {
+                        // Descending signed-digit Horner evaluation. Highest term
+                        // is always positive. Runs may introduce one extra high bit.
+                        if(n==1) mpz_mul_2exp(result.get_mpz_t(),dense->get_mpz_t(),terms[0].bit);
+                        else {
+                            for(size_t j=n-1;j>0;--j) {
+                                mpz_mul_2exp(result.get_mpz_t(),j==n-1?dense->get_mpz_t():result.get_mpz_t(),terms[j].bit-terms[j-1].bit);
+                                if(terms[j-1].subtract)mpz_sub(result.get_mpz_t(),result.get_mpz_t(),dense->get_mpz_t());
+                                else mpz_add(result.get_mpz_t(),result.get_mpz_t(),dense->get_mpz_t());
+                            }
+                            if(terms[0].bit)mpz_mul_2exp(result.get_mpz_t(),result.get_mpz_t(),terms[0].bit);
+                        }
+                    } else if(an==bn && std::memcmp(a+1,b+1,an-1)==0)
+                        mpz_mul(result.get_mpz_t(),x.get_mpz_t(),x.get_mpz_t());
+                    else mpz_mul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+                    require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+                    if(a[0]!=b[0]) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+                    publish_dot(result,out,cap,written);
+                    return;
+                }
+                const mpz_class* dense=&y;
+                size_t n=scan(x);
+                if(!n){n=scan(y);dense=&x;}
+                if(n) {
+                    mpz_mul_2exp(result.get_mpz_t(),dense->get_mpz_t(),positions[0]);
+                    mpz_class tmp;
+                    for(size_t i=1;i<n;++i) {
+                        mpz_mul_2exp(tmp.get_mpz_t(),dense->get_mpz_t(),positions[i]);
+                        mpz_add(result.get_mpz_t(),result.get_mpz_t(),tmp.get_mpz_t());
+                    }
+                } else if(an==bn && std::memcmp(a+1,b+1,an-1)==0)
+                    mpz_mul(result.get_mpz_t(),x.get_mpz_t(),x.get_mpz_t());
+                else mpz_mul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+                require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+                if(a[0]!=b[0]) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+                publish_dot(result,out,cap,written);
+                return;
+            }
+        }
+        if(an==bn && std::memcmp(a+1,b+1,an-1)==0)
+            mpz_mul(result.get_mpz_t(),x.get_mpz_t(),x.get_mpz_t());
+        else {
+            import_dot_magnitude(y,b+1,bn-1);
+            mpz_mul(result.get_mpz_t(),x.get_mpz_t(),y.get_mpz_t());
+        }
+        require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+        if(a[0]!=b[0]) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+        publish_dot(result,out,cap,written);
+    });
+}
+extern "C" int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,uint8_t* out,size_t cap,size_t* written) {
+    return scalar_mul_impl<false>(a,an,b,bn,max_bits,out,cap,written);
+}
+namespace {
+struct PreparedInteger {
+    mpz_class value;
+    size_t bits=0,bytes=0;
+};
+}
+extern "C" int gtc_integer_prepare(const uint8_t* data,size_t n,size_t max_bits,void** out) {
+    if(!out) return 1;
+    *out=nullptr;
+    return guard([&]{
+        require(data && n && max_bits && max_bits<=16777216 && n-1<=(max_bits+7)/8);
+        if(n>input_remaining) throw InputBudgetExceeded{};
+        require(data[0]<=1 && (n==1 ? data[0]==0 : data[n-1]!=0));
+        auto value=std::make_unique<PreparedInteger>();
+        if(n>1) {
+            size_t top=0;
+            for(unsigned v=data[n-1];v;v>>=1) ++top;
+            value->bits=(n-2)*8+top;
+            require(value->bits<=max_bits);
+            import_dot_magnitude(value->value,data+1,n-1);
+            if(data[0]) mpz_neg(value->value.get_mpz_t(),value->value.get_mpz_t());
+        }
+        value->bytes=n;
+        *out=value.release();
+    });
+}
+extern "C" void gtc_integer_free(void* value) {
+    delete static_cast<PreparedInteger*>(value);
+}
+extern "C" int gtc_mul_prepared_integer(const void* a,const void* b,size_t max_bits,
+                                         uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    return guard([&]{
+        require(a && b && out && max_bits && max_bits<=16777216);
+        const auto& x=*static_cast<const PreparedInteger*>(a);
+        const auto& y=*static_cast<const PreparedInteger*>(b);
+        if(x.bytes>input_remaining || y.bytes>input_remaining-x.bytes) throw InputBudgetExceeded{};
+        require(x.bits<=max_bits && y.bits<=max_bits);
+        if(!x.bits || !y.bits) {
+            check_output(0,1);
+            if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0; *written=1; return;
+        }
+        require(x.bits+y.bits-1<=max_bits);
+        const size_t min_output=1+(x.bits+y.bits-1+7)/8;
+        check_output(0,min_output);
+        if(min_output>cap) throw OutputBudgetExceeded{};
+        mpz_class result;
+        mpz_mul(result.get_mpz_t(),x.value.get_mpz_t(),y.value.get_mpz_t());
+        require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+        publish_dot(result,out,cap,written);
+    });
+}
+namespace {
+struct ScalarTransportScope {
+    size_t previous_input=input_limit,previous_output=output_limit;
+    ScalarTransportScope(size_t in,size_t out) {input_limit=in;output_limit=out;}
+    ~ScalarTransportScope(){input_limit=previous_input;output_limit=previous_output;}
+};
+bool scalar_limits_valid(size_t in,size_t out) {
+    return in && in<=input_ceiling && out && out<=output_ceiling;
+}
+}
+extern "C" int gtc_mul_integer_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return gtc_mul_integer(a,an,b,bn,max_bits,out,cap,written);
+}
+extern "C" int gtc_mul_integer_sparse_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return scalar_mul_impl<true>(a,an,b,bn,max_bits,out,cap,written);
+}
+extern "C" int gtc_mul_integer_signed_sparse_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return scalar_mul_impl<true,true>(a,an,b,bn,max_bits,out,cap,written);
+}
+extern "C" int gtc_mul_integer_convolution_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return scalar_mul_impl<true,true,true>(a,an,b,bn,max_bits,out,cap,written);
+}
+namespace {
+struct PackedSignedTerm {mp_bitcnt_t bit;bool subtract;};
+struct PackedSignedMagnitude {
+    std::array<PackedSignedTerm,16> terms{};
+    size_t count=0,width=0;
+    bool negative=false;
+};
+PackedSignedMagnitude decode_signed_magnitude(const uint8_t* p,size_t bytes,size_t max_bits) {
+    require(p && bytes>=1 && bytes<=81 && (bytes-1)%5==0 && p[0]<=1);
+    PackedSignedMagnitude v;
+    v.count=(bytes-1)/5;v.negative=p[0]!=0;
+    if(!v.count){require(!v.negative);return v;}
+    for(size_t i=0;i<v.count;++i) {
+        const auto* t=p+1+5*i;
+        const size_t bit=uint32_t(t[0])|(uint32_t(t[1])<<8)|(uint32_t(t[2])<<16)|(uint32_t(t[3])<<24);
+        require(bit<=max_bits && t[4]<=1 && (!i || bit>=v.terms[i-1].bit+2));
+        v.terms[i]={static_cast<mp_bitcnt_t>(bit),t[4]!=0};
+    }
+    require(!v.terms[v.count-1].subtract);
+    // Non-adjacency ensures the sign of the second highest term determines
+    // whether the magnitude lies above or below the leading power of two.
+    v.width=v.terms[v.count-1].bit+1-(v.count>1 && v.terms[v.count-2].subtract);
+    require(v.width<=max_bits);
+    return v;
+}
+void accumulate_signed_bit(mpz_class& v,mp_bitcnt_t bit) {
+    while(mpz_tstbit(v.get_mpz_t(),bit))mpz_clrbit(v.get_mpz_t(),bit++);
+    mpz_setbit(v.get_mpz_t(),bit);
+}
+}
+extern "C" int gtc_mul_signed_packed_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written)return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output))return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(out && max_bits && max_bits<=16777216);
+        if(an>input_remaining || bn>input_remaining-an)throw InputBudgetExceeded{};
+        const auto x=decode_signed_magnitude(a,an,max_bits),y=decode_signed_magnitude(b,bn,max_bits);
+        if(!x.count || !y.count){check_output(0,1);if(!cap)throw OutputBudgetExceeded{};out[0]=0;*written=1;return;}
+        require(x.width+y.width-1<=max_bits);
+        const size_t min_output=1+(x.width+y.width-1+7)/8;
+        check_output(0,min_output);if(min_output>cap)throw OutputBudgetExceeded{};
+        mpz_class positive,negative;
+        // Accumulators grow only to the highest used bit. Reserve positive
+        // storage once; negative storage is not allocated for positive-only terms.
+        mpz_realloc2(positive.get_mpz_t(),x.width+y.width+9);
+        for(size_t i=0;i<x.count;++i)for(size_t j=0;j<y.count;++j) {
+            auto& target=x.terms[i].subtract!=y.terms[j].subtract?negative:positive;
+            accumulate_signed_bit(target,x.terms[i].bit+y.terms[j].bit);
+        }
+        if(negative!=0)mpz_sub(positive.get_mpz_t(),positive.get_mpz_t(),negative.get_mpz_t());
+        require(mpz_sizeinbase(positive.get_mpz_t(),2)<=max_bits);
+        if(x.negative!=y.negative)mpz_neg(positive.get_mpz_t(),positive.get_mpz_t());
+        publish_dot(positive,out,cap,written);
+    });
+}
+extern "C" int gtc_integer_prepare_limited(const uint8_t* data,size_t n,size_t max_bits,
+    size_t max_input,void** out) {
+    if(!out) return 1;
+    *out=nullptr;
+    if(!scalar_limits_valid(max_input,output_limit)) return 1;
+    ScalarTransportScope scope(max_input,output_limit);
+    return gtc_integer_prepare(data,n,max_bits,out);
+}
+extern "C" int gtc_mul_prepared_integer_limited(const void* a,const void* b,size_t max_bits,
+    size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return gtc_mul_prepared_integer(a,b,max_bits,out,cap,written);
+}
+namespace {
+// Product of nonzero canonical magnitudes, balanced by input count.
+void scalar_product_range(mpz_class& result,const uint8_t* const* data,
+                          const size_t* sizes,size_t first,size_t last) {
+#ifndef GTC_PRODUCT_SEQUENTIAL
+    if(last-first>8) {
+        const size_t mid=first+(last-first)/2;
+        mpz_class right;
+        scalar_product_range(result,data,sizes,first,mid);
+        scalar_product_range(right,data,sizes,mid,last);
+        mpz_mul(result.get_mpz_t(),result.get_mpz_t(),right.get_mpz_t());
+        return;
+    }
+#endif
+    mpz_class operand;
+    result=1;
+    for(size_t i=first;i<last;++i) {
+        const auto* p=data[i];const size_t width=sizes[i]-1;
+        if(width<=sizeof(unsigned long)) {
+            unsigned long word=0;
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+            std::memcpy(&word,p+1,width);
+#else
+            for(size_t j=width;j;j--) word=(word<<8)|p[j];
+#endif
+            if(word!=1) mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),word);
+        } else {
+            import_dot_magnitude(operand,p+1,width);
+            mpz_mul(result.get_mpz_t(),result.get_mpz_t(),operand.get_mpz_t());
+        }
+    }
+}
+}
+namespace {
+struct ProductFactor {const uint8_t* p; size_t width;};
+// Weight by encoded magnitude size, retaining a count split when comparable.
+void weighted_product_range(mpz_class& result,const ProductFactor* data,
+                            const size_t* prefix,size_t first,size_t last,size_t workers) {
+    if(last-first>8) {
+        size_t mid=first+(last-first)/2;
+        const size_t total=prefix[last]-prefix[first];
+        const size_t left=prefix[mid]-prefix[first];
+        if(left<total/4 || total-left<total/4) {
+            const size_t target=prefix[first]+total/2;
+            auto it=std::lower_bound(prefix+first+1,prefix+last,target);
+            mid=static_cast<size_t>(it-prefix);
+            if(mid==last) --mid;
+            else if(mid>first+1 && target-prefix[mid-1]<prefix[mid]-target) --mid;
+        }
+        mpz_class right;
+        const size_t a_bytes=prefix[mid]-prefix[first],b_bytes=prefix[last]-prefix[mid];
+        if(workers>1 && std::min(a_bytes,b_bytes)>=16384) {
+            const size_t lw=workers/2,rw=workers-lw;
+            // Each subtree owns its GMP objects and only reads the inputs.
+            // The future joins even during unwinding of a failed left branch.
+            auto job=std::async(std::launch::async,[&]{
+                weighted_product_range(right,data,prefix,mid,last,rw);
+            });
+            weighted_product_range(result,data,prefix,first,mid,lw);
+            job.get();
+        } else {
+            weighted_product_range(result,data,prefix,first,mid,a_bytes>=b_bytes?workers:1);
+            weighted_product_range(right,data,prefix,mid,last,a_bytes>=b_bytes?1:workers);
+        }
+        mpz_mul(result.get_mpz_t(),result.get_mpz_t(),right.get_mpz_t());
+        return;
+    }
+    mpz_class operand;
+    unsigned long pending=1;
+    result=1;
+    for(size_t i=first;i<last;++i) {
+        const auto* p=data[i].p; const size_t width=data[i].width;
+        if(width<=sizeof(unsigned long)) {
+            unsigned long word=0,combined;
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+            std::memcpy(&word,p+1,width);
+#else
+            for(size_t j=width;j;j--) word=(word<<8)|p[j];
+#endif
+            if(__builtin_mul_overflow(pending,word,&combined)) {
+                mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),pending);
+                pending=word;
+            } else pending=combined;
+        } else {
+            import_dot_magnitude(operand,p+1,width);
+            mpz_mul(result.get_mpz_t(),result.get_mpz_t(),operand.get_mpz_t());
+        }
+    }
+    if(pending!=1) mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),pending);
+}
+}
+static int product_integers_impl(const uint8_t* const* data,const size_t* sizes,
+    size_t count,size_t max_bits,size_t max_input,size_t max_output,size_t workers,
+    uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output) || !workers || workers>4) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(out && count<=entries && (!count || (data && sizes)) && max_bits && max_bits<=16777216);
+        size_t remaining=input_remaining, lower=1;
+        size_t units=0, left_bytes=0,right_bytes=0,largest=0;
+        bool zero=false,negative=false;
+        // Validate every input (even after a zero) before any publication.
+        for(size_t i=0;i<count;++i) {
+            const size_t n=sizes[i];const auto* p=data[i];
+            require(p && n && n-1<=(max_bits+7)/8);
+            if(n>remaining) throw InputBudgetExceeded{};
+            remaining-=n;
+            require(p[0]<=1 && (n==1 ? p[0]==0 : p[n-1]!=0));
+            if(n==1){zero=true;continue;}
+            size_t top=0;
+            for(unsigned v=p[n-1];v;v>>=1) ++top;
+            const size_t width=(n-2)*8+top;
+            require(width<=max_bits);
+            negative^=p[0]!=0;
+            if(n==2 && p[1]==1) ++units;
+            else {
+                largest=std::max(largest,n-1);
+                (i<count/2?left_bytes:right_bytes)+=n-1;
+            }
+            // Saturate at max_bits+1: no overflow for the 100k-factor cap.
+            if(lower<=max_bits) lower=(width-1>max_bits-lower)?max_bits+1:lower+width-1;
+        }
+        if(zero) {
+            check_output(0,1);
+            if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0;*written=1;return;
+        }
+        require(lower<=max_bits);
+        const size_t min_output=1+(lower+7)/8;
+        check_output(0,min_output);
+        if(min_output>cap) throw OutputBudgetExceeded{};
+        mpz_class result;
+        // Avoid planning overhead for small or count-balanced inputs.
+        const size_t total_bytes=left_bytes+right_bytes;
+#ifdef GTC_PRODUCT_SEQUENTIAL
+        constexpr bool force_sequential=true;
+#else
+        constexpr bool force_sequential=false;
+#endif
+        if(force_sequential || count<=8 ||
+           ((workers==1 || total_bytes<32768) && units<count/4 && largest<=total_bytes/4 &&
+            left_bytes>=total_bytes/4 && right_bytes>=total_bytes/4)) {
+            scalar_product_range(result,data,sizes,0,count);
+        } else {
+            std::vector<ProductFactor> factors;
+            std::vector<size_t> prefix;
+            factors.reserve(count); prefix.reserve(count+1); prefix.push_back(0);
+            for(size_t i=0;i<count;++i) {
+                if(sizes[i]==2 && data[i][1]==1) continue;
+                factors.push_back({data[i],sizes[i]-1});
+                prefix.push_back(prefix.back()+sizes[i]-1);
+            }
+            weighted_product_range(result,factors.data(),prefix.data(),0,factors.size(),workers);
+        }
+        require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+        if(negative) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+        publish_dot(result,out,cap,written);
+    });
+}
+extern "C" int gtc_product_integers_limited(const uint8_t* const* data,const size_t* sizes,
+    size_t count,size_t max_bits,size_t max_input,size_t max_output,
+    uint8_t* out,size_t cap,size_t* written) {
+    return product_integers_impl(data,sizes,count,max_bits,max_input,max_output,1,out,cap,written);
+}
+extern "C" int gtc_product_integers_parallel_limited(const uint8_t* const* data,const size_t* sizes,
+    size_t count,size_t max_bits,size_t max_input,size_t max_output,size_t workers,
+    uint8_t* out,size_t cap,size_t* written) {
+    return product_integers_impl(data,sizes,count,max_bits,max_input,max_output,workers,out,cap,written);
+}
+namespace {
+// Fixed LE two's-complement input. memcpy is alignment-safe.
+uint64_t load_product_word(const uint8_t* p) {
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    uint64_t word; std::memcpy(&word,p,8); return word;
+#else
+    uint64_t word=0; for(size_t j=8;j;j--) word=(word<<8)|p[j-1]; return word;
+#endif
+}
+void product_word_range(mpz_class& result,const uint64_t* words,size_t first,size_t last) {
+    if(last-first>16) {
+        const size_t mid=first+(last-first)/2;
+        mpz_class right;
+        product_word_range(result,words,first,mid);
+        product_word_range(right,words,mid,last);
+        mpz_mul(result.get_mpz_t(),result.get_mpz_t(),right.get_mpz_t());
+        return;
+    }
+    result=1;
+    for(size_t i=first;i<last;++i) {
+        if(words[i]<=std::numeric_limits<unsigned long>::max())
+            mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),static_cast<unsigned long>(words[i]));
+        else {
+            mpz_class operand;
+            mpz_import(operand.get_mpz_t(),1,1,sizeof(uint64_t),0,0,words+i);
+            mpz_mul(result.get_mpz_t(),result.get_mpz_t(),operand.get_mpz_t());
+        }
+    }
+}
+}
+extern "C" int gtc_product_i64_le_limited(const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(out && count<=entries && bytes==count*8 && (!count || data) && max_bits && max_bits<=16777216);
+        if(bytes>input_remaining) throw InputBudgetExceeded{};
+        size_t lower=1;
+        bool zero=false,negative=false;
+        std::vector<uint64_t> words;
+        words.reserve(count);
+        uint64_t pending=1;
+        for(size_t i=0;i<count;++i) {
+            const uint64_t raw=load_product_word(data+8*i);
+            const bool sign=(raw>>63)!=0;
+            const uint64_t mag=sign?uint64_t(0)-raw:raw;
+            if(!mag) {zero=true;continue;}
+            const size_t width=64-__builtin_clzll(static_cast<unsigned long long>(mag));
+            require(width<=max_bits);
+            negative^=sign;
+            if(lower<=max_bits) lower=(width-1>max_bits-lower)?max_bits+1:lower+width-1;
+            if(zero || mag==1) continue;
+            uint64_t combined;
+            if(__builtin_mul_overflow(pending,mag,&combined)) {
+                words.push_back(pending); pending=mag;
+            } else pending=combined;
+        }
+        if(zero) {
+            check_output(0,1);if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0;*written=1;return;
+        }
+        require(lower<=max_bits);
+        const size_t min_output=1+(lower+7)/8;
+        check_output(0,min_output);if(min_output>cap) throw OutputBudgetExceeded{};
+        if(pending!=1) words.push_back(pending);
+        mpz_class result;
+        product_word_range(result,words.data(),0,words.size());
+        require(mpz_sizeinbase(result.get_mpz_t(),2)<=max_bits);
+        if(negative) mpz_neg(result.get_mpz_t(),result.get_mpz_t());
+        publish_dot(result,out,cap,written);
+    });
+}
+// Contiguous length-prefixed canonical scalar records. The header bytes
+// count against the transport budget; the existing tree validates values.
+extern "C" int gtc_product_packed_limited(const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,size_t workers,
+    uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output) || !workers || workers>4 ||
+       !out || count>entries || (bytes && !data) || !max_bits || max_bits>16777216) return 1;
+    if(bytes>max_input) return 5;
+    if(count>bytes/5) return 1;
+    int status=0;
+    const int parsed=guard([&]{
+        std::vector<const uint8_t*> factors;
+        std::vector<size_t> sizes;
+        factors.reserve(count); sizes.reserve(count);
+        size_t offset=0;
+        for(size_t i=0;i<count;++i) {
+            require(bytes-offset>=4);
+            const auto* p=data+offset;
+            const size_t n=uint32_t(p[0])|(uint32_t(p[1])<<8)|(uint32_t(p[2])<<16)|(uint32_t(p[3])<<24);
+            offset+=4;
+            require(n && n<=bytes-offset && n-1<=(max_bits+7)/8);
+            factors.push_back(data+offset); sizes.push_back(n);
+            offset+=n;
+        }
+        require(offset==bytes);
+        status=product_integers_impl(factors.data(),sizes.data(),count,max_bits,
+                                      max_input,max_output,workers,out,cap,written);
+    });
+    return parsed?parsed:status;
+}
+namespace {
+// A single caller owns this mutable workspace. No retained input pointers.
+struct WordProductWorkspace {
+    size_t max_count,max_bits;
+    std::vector<uint64_t> words;
+    mpz_class result,operand;
+    // Depth is bounded by ceil(log2(100000)), even before leaf grouping.
+    std::array<mpz_class,18> right,merge;
+    WordProductWorkspace(size_t count,size_t bits):max_count(count),max_bits(bits) {}
+};
+void workspace_word_range(mpz_class& result,WordProductWorkspace& ws,size_t first,size_t last,size_t depth) {
+    if(last-first>16) {
+        const size_t mid=first+(last-first)/2;
+        auto& right=ws.right[depth];
+        workspace_word_range(result,ws,first,mid,depth+1);
+        workspace_word_range(right,ws,mid,last,depth+1);
+        auto& merged=ws.merge[depth];
+        mpz_mul(merged.get_mpz_t(),result.get_mpz_t(),right.get_mpz_t());
+        mpz_swap(result.get_mpz_t(),merged.get_mpz_t());
+        return;
+    }
+    result=1;
+    for(size_t i=first;i<last;++i) {
+        if(ws.words[i]<=std::numeric_limits<unsigned long>::max())
+            mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),static_cast<unsigned long>(ws.words[i]));
+        else {
+            mpz_import(ws.operand.get_mpz_t(),1,1,sizeof(uint64_t),0,0,ws.words.data()+i);
+            mpz_mul(result.get_mpz_t(),result.get_mpz_t(),ws.operand.get_mpz_t());
+        }
+    }
+}
+}
+extern "C" int gtc_product_i64_workspace_create(size_t max_count,size_t max_bits,void** out) {
+    if(!out) return 1;
+    *out=nullptr;
+    return guard([&]{
+        require(max_count<=entries && max_bits && max_bits<=16777216);
+        *out=new WordProductWorkspace(max_count,max_bits);
+    });
+}
+extern "C" void gtc_product_i64_workspace_free(void* handle) {
+    delete static_cast<WordProductWorkspace*>(handle);
+}
+extern "C" int gtc_product_i64_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(handle && out && count<=entries && bytes==count*8 && (!count || data) && max_bits && max_bits<=16777216);
+        auto& ws=*static_cast<WordProductWorkspace*>(handle);
+        require(count<=ws.max_count && max_bits<=ws.max_bits);
+        if(bytes>input_remaining) throw InputBudgetExceeded{};
+        size_t lower=1,shift=0;
+        bool zero=false,negative=false;
+        ws.words.clear();
+        ws.words.reserve(count);
+        uint64_t pending=1;
+        for(size_t i=0;i<count;++i) {
+            const uint64_t raw=load_product_word(data+8*i);
+            const bool sign=(raw>>63)!=0;
+            const uint64_t mag=sign?uint64_t(0)-raw:raw;
+            if(!mag) {zero=true;continue;}
+            const size_t width=64-__builtin_clzll(static_cast<unsigned long long>(mag));
+            require(width<=max_bits);
+            negative^=sign;
+            if(lower<=max_bits) lower=(width-1>max_bits-lower)?max_bits+1:lower+width-1;
+            if(zero || mag==1) continue;
+            const unsigned trailing=__builtin_ctzll(static_cast<unsigned long long>(mag));
+            shift+=trailing; // <= 63 * entries
+            const uint64_t odd=mag>>trailing;
+            if(odd==1) continue;
+            uint64_t combined;
+            if(__builtin_mul_overflow(pending,odd,&combined)) {
+                ws.words.push_back(pending); pending=odd;
+            } else pending=combined;
+        }
+        if(zero) {
+            check_output(0,1);if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0;*written=1;return;
+        }
+        require(lower<=max_bits);
+        const size_t min_output=1+(lower+7)/8;
+        check_output(0,min_output);if(min_output>cap) throw OutputBudgetExceeded{};
+        if(pending!=1) ws.words.push_back(pending);
+        workspace_word_range(ws.result,ws,0,ws.words.size(),0);
+        require(mpz_sizeinbase(ws.result.get_mpz_t(),2)+shift<=max_bits);
+        if(shift) mpz_mul_2exp(ws.result.get_mpz_t(),ws.result.get_mpz_t(),shift);
+        if(negative) mpz_neg(ws.result.get_mpz_t(),ws.result.get_mpz_t());
+        publish_dot(ws.result,out,cap,written);
+    });
+}
+namespace {
+// A workspace owns these lanes; callers serialize run and destruction.
+// A run always drains every lane before returning or rethrowing.
+class PersistentLanes {
+    std::mutex mutex_;
+    std::condition_variable ready_,done_;
+    std::array<std::thread,3> threads_;
+    std::array<bool,3> queued_{};
+    std::array<std::exception_ptr,4> errors_{};
+    std::function<void(size_t)> job_;
+    size_t pending_=0;
+    bool stop_=false;
+    void worker(size_t i) {
+        std::unique_lock<std::mutex> lock(mutex_);
+        for(;;) {
+            ready_.wait(lock,[&]{return stop_||queued_[i];});
+            if(stop_)return;
+            queued_[i]=false;
+            lock.unlock();
+            try{job_(i+1);}catch(...){errors_[i+1]=std::current_exception();}
+            lock.lock();
+            if(--pending_==0)done_.notify_one();
+        }
+    }
+public:
+    ~PersistentLanes() {
+        {std::lock_guard<std::mutex> lock(mutex_);stop_=true;}
+        ready_.notify_all();
+        for(auto& t:threads_)if(t.joinable())t.join();
+    }
+    template<class F> void run(size_t n,F&& f) {
+        if(n==1){f(0);return;}
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            // Start idle threads before publishing borrowed references.
+            // If construction fails, no task has been dispatched.
+            for(size_t i=0;i<n-1;++i)if(!threads_[i].joinable())threads_[i]=std::thread([this,i]{worker(i);});
+            job_=std::forward<F>(f);
+            errors_.fill(nullptr);pending_=n-1;
+            for(size_t i=0;i<n-1;++i)queued_[i]=true;
+        }
+        ready_.notify_all();
+        try{job_(0);}catch(...){errors_[0]=std::current_exception();}
+        std::unique_lock<std::mutex> lock(mutex_);
+        done_.wait(lock,[&]{return pending_==0;});
+        job_=nullptr;
+        for(size_t i=0;i<n;++i)if(errors_[i])std::rethrow_exception(errors_[i]);
+    }
+};
+struct WideProductFactor {size_t offset,width; unsigned shift,repetitions;};
+struct WideProductScratch {
+    mpz_class result,operand;
+    // At most 16 weighted splits, then at most 17 count splits.
+    std::array<mpz_class,34> right,merge;
+};
+struct WideProductWorkspace:WideProductScratch {
+    size_t max_count,max_bits;
+    std::vector<WideProductFactor> factors;
+    std::vector<size_t> weights;
+    std::array<std::unique_ptr<WideProductScratch>,3> lanes;
+    PersistentLanes pool;
+    WideProductWorkspace(size_t count,size_t limit):max_count(count),max_bits(limit) {}
+};
+template<bool Grouped>
+void wide_product_range(mpz_class& result,WideProductWorkspace& ws,WideProductScratch& scratch,const uint8_t* data,
+                        size_t first,size_t last,size_t depth) {
+    if(last-first>(Grouped?1U:8U)) {
+        size_t mid=first+(last-first)/2;
+        if constexpr(Grouped) {
+            if(depth<16) {
+                const size_t target=ws.weights[first]+(ws.weights[last]-ws.weights[first])/2;
+                auto it=std::lower_bound(ws.weights.begin()+first+1,ws.weights.begin()+last,target);
+                mid=static_cast<size_t>(it-ws.weights.begin());
+                if(mid==last) --mid;
+                else if(mid>first+1 && target-ws.weights[mid-1]<ws.weights[mid]-target) --mid;
+            }
+        }
+        auto& right=scratch.right[depth];
+        wide_product_range<Grouped>(result,ws,scratch,data,first,mid,depth+1);
+        wide_product_range<Grouped>(right,ws,scratch,data,mid,last,depth+1);
+        auto& merged=scratch.merge[depth];
+        mpz_mul(merged.get_mpz_t(),result.get_mpz_t(),right.get_mpz_t());
+        mpz_swap(result.get_mpz_t(),merged.get_mpz_t());
+        return;
+    }
+    result=1;
+    unsigned long pending=1;
+    for(size_t i=first;i<last;++i) {
+        const auto& f=ws.factors[i];const auto* p=data+f.offset;
+        if constexpr(Grouped) {
+            // Grouped leaves contain exactly one distinct magnitude.
+            import_dot_magnitude(result,p,f.width);
+            if(f.shift) mpz_fdiv_q_2exp(result.get_mpz_t(),result.get_mpz_t(),f.shift);
+            if(f.repetitions>1) mpz_pow_ui(result.get_mpz_t(),result.get_mpz_t(),f.repetitions);
+            return;
+        }
+        if(f.width<=sizeof(unsigned long)) {
+            unsigned long word=0,combined;
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+            std::memcpy(&word,p,f.width);
+#else
+            for(size_t j=f.width;j;j--) word=(word<<8)|p[j-1];
+#endif
+            word>>=f.shift;
+            if(__builtin_mul_overflow(pending,word,&combined)) {
+                mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),pending);pending=word;
+            } else pending=combined;
+        } else {
+            import_dot_magnitude(scratch.operand,p,f.width);
+            if(f.shift) mpz_fdiv_q_2exp(scratch.operand.get_mpz_t(),scratch.operand.get_mpz_t(),f.shift);
+            mpz_mul(result.get_mpz_t(),result.get_mpz_t(),scratch.operand.get_mpz_t());
+        }
+    }
+    if(pending!=1) mpz_mul_ui(result.get_mpz_t(),result.get_mpz_t(),pending);
+}
+template<bool Grouped>
+void wide_product_dispatch(WideProductWorkspace& ws,const uint8_t* data,size_t workers) {
+    const size_t n=ws.factors.size();
+    if(workers==1 || n<32){wide_product_range<Grouped>(ws.result,ws,ws,data,0,n,0);return;}
+    if constexpr(!Grouped){
+        ws.weights.clear();ws.weights.push_back(0);
+        for(const auto& f:ws.factors)ws.weights.push_back(ws.weights.back()+f.width);
+    }
+    const size_t total=ws.weights.back();
+    if(total<65536){wide_product_range<Grouped>(ws.result,ws,ws,data,0,n,0);return;}
+    std::array<size_t,5> ends{};ends[workers]=n;
+    for(size_t j=1;j<workers;++j){
+        const size_t target=total*j/workers;
+        auto it=std::lower_bound(ws.weights.begin()+ends[j-1]+1,ws.weights.begin()+n-(workers-j)+1,target);
+        ends[j]=std::min(n-(workers-j),static_cast<size_t>(it-ws.weights.begin()));
+    }
+    // Avoid spawning when one heavily skewed factor dominates a partition.
+    for(size_t j=0;j<workers;++j)if(ws.weights[ends[j+1]]-ws.weights[ends[j]]<16384){
+        wide_product_range<Grouped>(ws.result,ws,ws,data,0,n,0);return;
+    }
+    for(size_t j=1;j<workers;++j)if(!ws.lanes[j-1])ws.lanes[j-1]=std::make_unique<WideProductScratch>();
+    ws.pool.run(workers,[&](size_t j){
+        auto& lane=j?*ws.lanes[j-1]:static_cast<WideProductScratch&>(ws);
+        wide_product_range<Grouped>(lane.result,ws,lane,data,ends[j],ends[j+1],0);
+    });
+    // Pairwise merge (4 workers) to avoid a serial unbalanced fold.
+    if(workers==4){auto& a=ws.lanes[1]->result;auto& b=ws.lanes[2]->result;mpz_mul(a.get_mpz_t(),a.get_mpz_t(),b.get_mpz_t());}
+    mpz_mul(ws.result.get_mpz_t(),ws.result.get_mpz_t(),ws.lanes[0]->result.get_mpz_t());
+    if(workers>=3)mpz_mul(ws.result.get_mpz_t(),ws.result.get_mpz_t(),ws.lanes[1]->result.get_mpz_t());
+}
+}
+extern "C" int gtc_product_wide_workspace_create(size_t max_count,size_t max_bits,void** out) {
+    if(!out) return 1;
+    *out=nullptr;
+    return guard([&]{
+        require(max_count<=entries && max_bits && max_bits<=16777216);
+        *out=new WideProductWorkspace(max_count,max_bits);
+    });
+}
+extern "C" void gtc_product_wide_workspace_free(void* handle) {
+    delete static_cast<WideProductWorkspace*>(handle);
+}
+template<bool Grouped,bool Adaptive=false>
+static int wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written,size_t workers=1) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)||!workers||workers>4) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(handle && out && count<=entries && (!bytes || data) && max_bits && max_bits<=16777216);
+        auto& ws=*static_cast<WideProductWorkspace*>(handle);
+        require(count<=ws.max_count && max_bits<=ws.max_bits);
+        if(bytes>input_remaining) throw InputBudgetExceeded{};
+        require(count<=bytes/5);
+        size_t offset=0,lower=1,shift=0;
+        bool zero=false,negative=false;
+        ws.factors.clear();
+        for(size_t i=0;i<count;++i) {
+            require(bytes-offset>=4);
+            const auto* p=data+offset;
+            const size_t n=uint32_t(p[0])|(uint32_t(p[1])<<8)|(uint32_t(p[2])<<16)|(uint32_t(p[3])<<24);
+            offset+=4;
+            require(n && n<=bytes-offset && n-1<=(max_bits+7)/8);
+            p=data+offset;const size_t start=offset+1;
+            offset+=n;
+            require(p[0]<=1 && (n==1?p[0]==0:p[n-1]!=0));
+            if(n==1){zero=true;continue;}
+            const size_t top=sizeof(unsigned)*8-__builtin_clz(static_cast<unsigned>(p[n-1]));
+            const size_t width=(n-2)*8+top;
+            require(width<=max_bits);
+            negative^=p[0]!=0;
+            if(lower<=max_bits) lower=(width-1>max_bits-lower)?max_bits+1:lower+width-1;
+            if(zero || lower>max_bits) continue;
+            size_t skip=0;
+            while(p[1+skip]==0) ++skip; // canonical nonzero high byte bounds scan
+            const unsigned trailing=__builtin_ctz(static_cast<unsigned>(p[1+skip]));
+            shift+=8*skip+trailing;
+            const size_t trimmed=n-1-skip;
+            if(trimmed==1 && (p[1+skip]>>trailing)==1) continue;
+            if constexpr(Grouped) {
+                if(!ws.factors.empty()) {
+                    auto& prev=ws.factors.back();
+                    if(prev.width==trimmed && prev.shift==trailing &&
+                       std::memcmp(data+prev.offset,p+1+skip,trimmed)==0) {
+                        ++prev.repetitions;
+                        continue;
+                    }
+                }
+            }
+            ws.factors.push_back({start+skip,trimmed,trailing,1});
+        }
+        require(offset==bytes);
+        if(zero) {
+            check_output(0,1);if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0;*written=1;return;
+        }
+        require(lower<=max_bits);
+        const size_t min_output=1+(lower+7)/8;
+        check_output(0,min_output);if(min_output>cap) throw OutputBudgetExceeded{};
+        bool grouped=Grouped;
+        if constexpr(Adaptive) {
+            // Four stratified blocks of eight adjacent descriptors. Fingerprints
+            // are only a routing heuristic; exact grouping still uses memcmp.
+            const size_t n=ws.factors.size();
+            if(n>=64 && (n>=256 || lower-shift>=n*64)) {
+                std::array<uint64_t,32> sample{};
+                size_t k=0;
+                for(size_t block=0;block<4;++block) {
+                    const size_t base=block*(n-8)/3;
+                    for(size_t j=0;j<8;++j) {
+                        const auto& f=ws.factors[base+j];
+                        const auto* p=data+f.offset;
+                        uint64_t x=0,y=0;
+                        const size_t take=std::min(size_t(8),f.width);
+                        std::memcpy(&x,p,take);
+                        std::memcpy(&y,p+f.width-take,take);
+                        sample[k++]=x^(y*UINT64_C(0x9e3779b97f4a7c15))^(uint64_t(f.width)*UINT64_C(0xbf58476d1ce4e5b9))^f.shift;
+                    }
+                }
+                std::sort(sample.begin(),sample.end());
+                size_t duplicates=0;
+                for(size_t i=1;i<sample.size();++i) duplicates+=sample[i]==sample[i-1];
+                grouped=duplicates>=(lower-shift<n*64?24U:8U);
+            }
+        }
+        if(grouped) {
+            auto less=[&](const WideProductFactor& a,const WideProductFactor& b) {
+                if(a.width!=b.width) return a.width<b.width;
+                if(a.shift!=b.shift) return a.shift<b.shift;
+                return std::memcmp(data+a.offset,data+b.offset,a.width)<0;
+            };
+            if constexpr(Adaptive) {
+                size_t unique=0;
+                for(const auto f:ws.factors) {
+                    if(unique && f.width==ws.factors[unique-1].width && f.shift==ws.factors[unique-1].shift &&
+                       std::memcmp(data+f.offset,data+ws.factors[unique-1].offset,f.width)==0)
+                        ws.factors[unique-1].repetitions+=f.repetitions;
+                    else ws.factors[unique++]=f;
+                }
+                ws.factors.resize(unique);
+            }
+            std::sort(ws.factors.begin(),ws.factors.end(),less);
+            size_t unique=0;
+            for(const auto f:ws.factors) {
+                if(unique && !less(ws.factors[unique-1],f)) ws.factors[unique-1].repetitions+=f.repetitions;
+                else ws.factors[unique++]=f;
+            }
+            ws.factors.resize(unique);
+            ws.weights.clear();ws.weights.push_back(0);
+            for(const auto& f:ws.factors) ws.weights.push_back(ws.weights.back()+f.width*f.repetitions);
+            wide_product_dispatch<true>(ws,data,workers);
+        } else wide_product_dispatch<false>(ws,data,workers);
+        require(mpz_sizeinbase(ws.result.get_mpz_t(),2)+shift<=max_bits);
+        if(shift) mpz_mul_2exp(ws.result.get_mpz_t(),ws.result.get_mpz_t(),shift);
+        if(negative) mpz_neg(ws.result.get_mpz_t(),ws.result.get_mpz_t());
+        publish_dot(ws.result,out,cap,written);
+    });
+}
+extern "C" int gtc_product_wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    return wide_workspace_execute<false>(handle,data,bytes,count,max_bits,max_input,max_output,out,cap,written);
+}
+extern "C" int gtc_product_wide_workspace_execute_grouped(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    return wide_workspace_execute<true>(handle,data,bytes,count,max_bits,max_input,max_output,out,cap,written);
+}
+extern "C" int gtc_product_wide_workspace_execute_adaptive(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    return wide_workspace_execute<false,true>(handle,data,bytes,count,max_bits,max_input,max_output,out,cap,written);
+}
+// Each record: LE32 scalar payload length, LE32 positive multiplicity,
+// followed by canonical signed-magnitude scalar payload.
+extern "C" int gtc_product_wide_workspace_execute_powers(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written) return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output)) return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(handle && out && count<=entries && (!bytes || data) && max_bits && max_bits<=16777216);
+        auto& ws=*static_cast<WideProductWorkspace*>(handle);
+        require(count<=ws.max_count && max_bits<=ws.max_bits);
+        if(bytes>input_remaining) throw InputBudgetExceeded{};
+        require(count<=bytes/9);
+        size_t offset=0,expanded=0,lower=1,shift=0;
+        bool zero=false,negative=false;
+        ws.factors.clear();ws.weights.clear();ws.weights.push_back(0);
+        auto read32=[](const uint8_t* p) {
+            return uint32_t(p[0])|(uint32_t(p[1])<<8)|(uint32_t(p[2])<<16)|(uint32_t(p[3])<<24);
+        };
+        for(size_t i=0;i<count;++i) {
+            require(bytes-offset>=8);
+            const size_t n=read32(data+offset),rep=read32(data+offset+4);
+            offset+=8;
+            require(rep && rep<=ws.max_count-expanded && n && n<=bytes-offset && n-1<=(max_bits+7)/8);
+            expanded+=rep;
+            const auto* p=data+offset;const size_t start=offset+1;
+            offset+=n;
+            require(p[0]<=1 && (n==1?p[0]==0:p[n-1]!=0));
+            if(n==1){zero=true;continue;}
+            const size_t top=sizeof(unsigned)*8-__builtin_clz(static_cast<unsigned>(p[n-1]));
+            const size_t width=(n-2)*8+top;
+            require(width<=max_bits);
+            negative^=(p[0]!=0 && (rep&1));
+            if(lower<=max_bits) lower=(width-1>(max_bits-lower)/rep)?max_bits+1:lower+(width-1)*rep;
+            if(zero || lower>max_bits) continue;
+            size_t skip=0;
+            while(p[1+skip]==0) ++skip;
+            const unsigned trailing=__builtin_ctz(static_cast<unsigned>(p[1+skip]));
+            shift+=(8*skip+trailing)*rep;
+            const size_t trimmed=n-1-skip;
+            if(trimmed==1 && (p[1+skip]>>trailing)==1) continue;
+            ws.factors.push_back({start+skip,trimmed,trailing,static_cast<unsigned>(rep)});
+            ws.weights.push_back(ws.weights.back()+trimmed*rep);
+        }
+        require(offset==bytes);
+        if(zero) {
+            check_output(0,1);if(!cap) throw OutputBudgetExceeded{};
+            out[0]=0;*written=1;return;
+        }
+        require(lower<=max_bits);
+        const size_t min_output=1+(lower+7)/8;
+        check_output(0,min_output);if(min_output>cap) throw OutputBudgetExceeded{};
+        // Multiplicities are already explicit. No sorting or expansion.
+        wide_product_dispatch<true>(ws,data,1);
+        require(mpz_sizeinbase(ws.result.get_mpz_t(),2)+shift<=max_bits);
+        if(shift) mpz_mul_2exp(ws.result.get_mpz_t(),ws.result.get_mpz_t(),shift);
+        if(negative) mpz_neg(ws.result.get_mpz_t(),ws.result.get_mpz_t());
+        publish_dot(ws.result,out,cap,written);
+    });
+}
 extern "C" int gtc_contract(const size_t* as,size_t ar,const char*const* av,size_t an,
  const size_t* bs,size_t br,const char*const* bv,size_t bn,const size_t* aa,const size_t* ba,
  size_t k,uint64_t work,char** out) {
@@ -1992,4 +3335,366 @@ extern "C" int gtc_csr_chain_projected_execute(const void* handle,
     const int64_t* vectors,size_t vector_count,size_t input_length,
     uint64_t work,int64_t* out,size_t output_length){
     return chain_execute_batch_impl(handle,vectors,vector_count,input_length,work,out,output_length,true);
+}
+
+extern "C" int gtc_product_wide_workspace_execute_parallel(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,size_t workers,uint8_t* out,size_t cap,size_t* written) {
+    return wide_workspace_execute<false,true>(handle,data,bytes,count,max_bits,max_input,max_output,out,cap,written,workers);
+}
+namespace {
+struct SparseEvent { uint32_t bit; int64_t coefficient; };
+using SparseEvents=std::vector<SparseEvent>;
+struct SparseArithmeticScratch {
+    std::array<SparseEvents,4> lanes;
+    SparseEvents merged,x,y,result;
+    PersistentLanes pool;
+};
+constexpr size_t sparse_terms=256,sparse_pairs=65536;
+uint32_t sparse_read32(const uint8_t* p) {
+    return uint32_t(p[0])|(uint32_t(p[1])<<8)|(uint32_t(p[2])<<16)|(uint32_t(p[3])<<24);
+}
+void sparse_write(uint8_t* p,uint64_t v,size_t n) {
+    for(size_t i=0;i<n;++i){p[i]=static_cast<uint8_t>(v);v>>=8;}
+}
+size_t sparse_width(const SparseEvents& v) {
+    if(v.empty())return 0;
+    return size_t(v.back().bit)+1-(v.size()>1 && v[v.size()-2].coefficient<0);
+}
+bool sparse_decode(const uint8_t* p,size_t bytes,size_t max_bits,SparseEvents& v,size_t term_cap=sparse_terms) {
+    require(p && bytes>=1 && (bytes-1)%5==0 && (bytes-1)/5<=term_cap && p[0]<=1);
+    v.clear();
+    for(size_t i=1;i<bytes;i+=5) {
+        uint32_t bit=sparse_read32(p+i);
+        require(bit<=max_bits && p[i+4]<=1 && (v.empty() || bit>=v.back().bit+2));
+        v.push_back({bit,p[i+4]?-1:1});
+    }
+    require(v.empty()?!p[0]:v.back().coefficient==1);
+    require(sparse_width(v)<=max_bits);
+    return p[0]!=0;
+}
+void sparse_poly_decode(const uint8_t* p,size_t bytes,SparseEvents& v) {
+    require(bytes%6==0 && bytes/6<=sparse_terms && (!bytes || p));
+    v.clear();
+    for(size_t i=0;i<bytes;i+=6) {
+        uint32_t degree=sparse_read32(p+i);
+        int64_t c=uint32_t(p[i+4])|(uint32_t(p[i+5])<<8);
+        if(c>=32768)c-=65536;
+        require(degree<=16777216 && c && (v.empty()||degree>v.back().bit));
+        v.push_back({degree,c});
+    }
+}
+void sparse_convolve(SparseArithmeticScratch& ws,const SparseEvents& a,const SparseEvents& b,size_t workers,size_t pair_cap=sparse_pairs) {
+    const size_t pairs=a.size()*b.size();require(pairs<=pair_cap);
+    ws.merged.clear();
+    if(!pairs)return;
+    workers=pairs<16384?1:std::min(workers,a.size());
+    auto fill=[&](size_t lane){
+        auto& v=ws.lanes[lane];v.clear();
+        const size_t first=a.size()*lane/workers,last=a.size()*(lane+1)/workers;
+        v.reserve((last-first)*b.size());
+        for(size_t i=first;i<last;++i)for(const auto& y:b)
+            v.push_back({a[i].bit+y.bit,a[i].coefficient*y.coefficient});
+        std::sort(v.begin(),v.end(),[](const SparseEvent& x,const SparseEvent& y){return x.bit<y.bit;});
+        size_t used=0;
+        for(auto e:v){if(used && v[used-1].bit==e.bit)v[used-1].coefficient+=e.coefficient;else v[used++]=e;}
+        v.resize(used);
+    };
+    ws.pool.run(workers,fill);
+    if(workers==1){ws.merged.swap(ws.lanes[0]);return;}
+    std::array<size_t,4> idx{};
+    ws.merged.reserve(pairs);
+    while(true){
+        uint32_t next=UINT32_MAX;
+        for(size_t j=0;j<workers;++j)if(idx[j]<ws.lanes[j].size())next=std::min(next,ws.lanes[j][idx[j]].bit);
+        if(next==UINT32_MAX)break;
+        int64_t c=0;
+        for(size_t j=0;j<workers;++j)if(idx[j]<ws.lanes[j].size() && ws.lanes[j][idx[j]].bit==next)c+=ws.lanes[j][idx[j]++].coefficient;
+        if(c)ws.merged.push_back({next,c});
+    }
+}
+bool sparse_normalize(SparseArithmeticScratch& ws,size_t max_bits,size_t term_cap=sparse_terms) {
+    const auto& v=ws.merged;auto& out=ws.result;out.clear();
+    size_t i=0;uint32_t bit=0;int64_t carry=0;
+    while(i<v.size() || carry) {
+        if(!carry && i<v.size())bit=v[i].bit;
+        int64_t c=carry;
+        if(i<v.size() && v[i].bit==bit)c+=v[i++].coefficient;
+        int64_t digit=0;
+        if(c%2){
+            // Look at the next coefficient modulo two: choose +/-1 so the
+            // effective next bit is even. Negative carry is also exact.
+            const int64_t next=i<v.size() && v[i].bit==bit+1?v[i].coefficient:0;
+            digit=((uint64_t(c)+2*uint64_t(next))&3)==1?1:-1;
+            if(out.size()==term_cap)return false;
+            require(bit<=max_bits);
+            out.push_back({bit,digit});
+        }
+        carry=(c-digit)/2;++bit;
+    }
+    require(out.empty()||out.back().coefficient==1);
+    require(sparse_width(out)<=max_bits);return true;
+}
+void sparse_multiply(SparseArithmeticScratch& ws,size_t max_bits,size_t workers) {
+    if(ws.x.empty()||ws.y.empty()){ws.result.clear();return;}
+    require(sparse_width(ws.x)+sparse_width(ws.y)-1<=max_bits);
+    sparse_convolve(ws,ws.x,ws.y,workers);require(sparse_normalize(ws,max_bits));
+}
+void sparse_publish(const SparseEvents& v,bool sign,uint8_t* out,size_t cap,size_t* written) {
+    const size_t n=1+5*v.size();check_output(0,n);if(n>cap)throw OutputBudgetExceeded{};
+    out[0]=!v.empty()&&sign;
+    for(size_t i=0;i<v.size();++i){sparse_write(out+1+5*i,v[i].bit,4);out[5+5*i]=v[i].coefficient<0;}
+    *written=n;
+}
+}
+extern "C" int gtc_sparse_arithmetic_create(void** out) {
+    if(!out)return 1;
+    *out=nullptr;return guard([&]{*out=new SparseArithmeticScratch;});
+}
+extern "C" void gtc_sparse_arithmetic_free(void* handle){delete static_cast<SparseArithmeticScratch*>(handle);}
+extern "C" int gtc_sparse_arithmetic_execute(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t mode,size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written)return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output))return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(handle && out && mode<=1 && max_bits && max_bits<=16777216 && workers && workers<=4);
+        if(an>input_remaining||bn>input_remaining-an)throw InputBudgetExceeded{};
+        auto& ws=*static_cast<SparseArithmeticScratch*>(handle);
+        if(mode==0){
+            const bool x=sparse_decode(a,an,max_bits,ws.x),y=sparse_decode(b,bn,max_bits,ws.y);
+            sparse_multiply(ws,max_bits,workers);sparse_publish(ws.result,x!=y,out,cap,written);
+        }else{
+            sparse_poly_decode(a,an,ws.x);sparse_poly_decode(b,bn,ws.y);
+            sparse_convolve(ws,ws.x,ws.y,workers);
+            size_t n=0;for(auto e:ws.merged)n+=e.coefficient!=0;
+            check_output(0,n*12);if(n*12>cap)throw OutputBudgetExceeded{};
+            size_t i=0;for(auto e:ws.merged)if(e.coefficient){sparse_write(out+i,e.bit,4);sparse_write(out+i+4,uint64_t(e.coefficient),8);i+=12;}
+            *written=i;
+        }
+    });
+}
+extern "C" int gtc_sparse_arithmetic_chain(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    if(!written)return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output))return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    return guard([&]{
+        require(handle&&out&&count<=entries&&(!bytes||data)&&max_bits&&max_bits<=16777216&&workers&&workers<=4);
+        if(bytes>input_remaining)throw InputBudgetExceeded{};
+        auto& ws=*static_cast<SparseArithmeticScratch*>(handle);
+        // Validate the entire input before execution, including factors after zero.
+        size_t offset=0;bool sign=false,zero=false;
+        auto next=[&](){require(bytes-offset>=4);size_t n=sparse_read32(data+offset);offset+=4;require(n<=bytes-offset);const auto* p=data+offset;offset+=n;return std::pair<const uint8_t*,size_t>{p,n};};
+        for(size_t i=0;i<count;++i){auto f=next();sign^=sparse_decode(f.first,f.second,max_bits,ws.y);zero|=ws.y.empty();}
+        require(offset==bytes);
+        ws.x.clear();ws.x.push_back({0,1});
+        if(zero)ws.x.clear();
+        else{
+            offset=0;size_t work=0;
+            for(size_t i=0;i<count;++i){auto f=next();sparse_decode(f.first,f.second,max_bits,ws.y);const size_t pairs=ws.x.size()*ws.y.size();require(pairs<=1000000-work);work+=pairs;sparse_multiply(ws,max_bits,workers);ws.x.swap(ws.result);}
+        }
+        sparse_publish(ws.x,sign,out,cap,written);
+    });
+}
+
+namespace {
+constexpr size_t hybrid_terms=4096,hybrid_pairs=1000000;
+struct HybridOperand {bool dense,negative;size_t width;};
+HybridOperand hybrid_decode(const uint8_t* p,size_t n,size_t max_bits,SparseEvents& terms) {
+    require(p && n>=2 && p[0]<=1);
+    if(p[0]==0){const bool sign=sparse_decode(p+1,n-1,max_bits,terms,hybrid_terms);return {false,sign,sparse_width(terms)};}
+    terms.clear();require(p[1]<=1 && (n==2?!p[1]:p[n-1]!=0));
+    require(n-2<=(max_bits+7)/8);
+    size_t width=n==2?0:(n-3)*8+sizeof(unsigned)*8-__builtin_clz(static_cast<unsigned>(p[n-1]));
+    require(width<=max_bits);return {true,p[1]!=0,width};
+}
+void hybrid_materialize(mpz_class& v,const uint8_t* p,size_t n,const SparseEvents& terms,HybridOperand a) {
+    if(a.dense){v=0;if(n>2)import_dot_magnitude(v,p+2,n-2);return;}
+    mpz_class neg;v=0;
+    for(auto e:terms)mpz_setbit(e.coefficient<0?neg.get_mpz_t():v.get_mpz_t(),e.bit);
+    if(neg!=0)mpz_sub(v.get_mpz_t(),v.get_mpz_t(),neg.get_mpz_t());
+}
+// Bounded probe: collect NAF directly from an already imported magnitude.
+// Stop when the candidate cannot beat the dense byte size or 64 terms.
+bool hybrid_probe(const mpz_class& v,size_t width,SparseEvents& terms) {
+    terms.clear();
+    const size_t limit=std::min(size_t(64),(width+7)/40);
+    if(!limit)return false;
+    mp_bitcnt_t bit=mpz_scan1(v.get_mpz_t(),0);
+    while(bit!=std::numeric_limits<mp_bitcnt_t>::max()) {
+        if(terms.size()==limit){terms.clear();return false;}
+        const bool minus=mpz_tstbit(v.get_mpz_t(),bit+1)!=0;
+        terms.push_back({static_cast<uint32_t>(bit),minus?-1:1});
+        bit=minus?mpz_scan0(v.get_mpz_t(),bit+1):mpz_scan1(v.get_mpz_t(),bit+2);
+    }
+    return true;
+}
+void hybrid_horner(mpz_class& z,const mpz_class& v,const SparseEvents& terms) {
+    z=v;
+    for(size_t j=terms.size()-1;j>0;--j) {
+        mpz_mul_2exp(z.get_mpz_t(),z.get_mpz_t(),terms[j].bit-terms[j-1].bit);
+        if(terms[j-1].coefficient<0)mpz_sub(z.get_mpz_t(),z.get_mpz_t(),v.get_mpz_t());
+        else mpz_add(z.get_mpz_t(),z.get_mpz_t(),v.get_mpz_t());
+    }
+    if(terms[0].bit)mpz_mul_2exp(z.get_mpz_t(),z.get_mpz_t(),terms[0].bit);
+}
+void hybrid_publish_dense(mpz_class& z,bool sign,uint8_t* out,size_t cap,size_t* written) {
+    const size_t n=2+(z==0?0:(mpz_sizeinbase(z.get_mpz_t(),2)+7)/8);
+    check_output(0,n);if(n>cap)throw OutputBudgetExceeded{};
+    if(sign && z!=0)mpz_neg(z.get_mpz_t(),z.get_mpz_t());
+    size_t used=0;publish_dot(z,out+1,cap-1,&used);out[0]=1;*written=used+1;
+}
+}
+template<bool Recompress>
+static int sparse_arithmetic_hybrid_impl(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written,uint8_t** owned=nullptr) {
+    if(owned)*owned=nullptr;
+    if(!written)return 1;
+    *written=0;
+    if(!scalar_limits_valid(max_input,max_output))return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    std::unique_ptr<uint8_t,decltype(&std::free)> allocation(nullptr,&std::free);
+    const int status=guard([&]{
+        auto reserve=[&](size_t n){
+            check_output(0,n);
+            if(owned){allocation.reset(static_cast<uint8_t*>(std::malloc(n)));if(!allocation)throw std::bad_alloc();out=allocation.get();cap=n;}
+            else if(n>cap)throw OutputBudgetExceeded{};
+        };
+        require(handle&&(out||owned)&&max_bits&&max_bits<=16777216&&workers&&workers<=4);
+        if(an>input_remaining||bn>input_remaining-an)throw InputBudgetExceeded{};
+        auto& ws=*static_cast<SparseArithmeticScratch*>(handle);
+        auto x=hybrid_decode(a,an,max_bits,ws.x),y=hybrid_decode(b,bn,max_bits,ws.y);
+        const bool sign=x.negative!=y.negative;
+        if(!x.width||!y.width){reserve(2);out[0]=out[1]=0;*written=2;return;}
+        require(x.width+y.width-1<=max_bits);
+        mpz_class u,v,z;
+        const bool imported_x=Recompress&&x.dense,imported_y=Recompress&&y.dense;
+        if constexpr(Recompress){
+            if(imported_x){hybrid_materialize(u,a,an,ws.x,x);if(hybrid_probe(u,x.width,ws.x))x.dense=false;}
+            if(imported_y){hybrid_materialize(v,b,bn,ws.y,y);if(hybrid_probe(v,y.width,ws.y))y.dense=false;}
+        }
+        if(!x.dense&&!y.dense&&ws.x.size()*ws.y.size()<=hybrid_pairs){
+            sparse_convolve(ws,ws.x,ws.y,workers,hybrid_pairs);
+            if(sparse_normalize(ws,max_bits,hybrid_terms)){
+                const size_t n=2+5*ws.result.size(),dense=2+(sparse_width(ws.result)+7)/8;
+                if(n<=dense){reserve(n);size_t used=0;sparse_publish(ws.result,sign,out+1,cap-1,&used);out[0]=0;*written=used+1;return;}
+            }
+        }
+        // Only representation/work crossover selects dense; invalid input,
+        // bit or transport failures never silently retry.
+        if constexpr(Recompress){
+            const bool hx=!x.dense && ws.x.size()<=16 && (ws.x.size()==1 || std::min(x.width,y.width)>=16384);
+            const bool hy=!y.dense && ws.y.size()<=16 && (ws.y.size()==1 || std::min(x.width,y.width)>=16384);
+            if(hx && (!hy || ws.x.size()<=ws.y.size())){
+                if(!imported_y)hybrid_materialize(v,b,bn,ws.y,y);
+                hybrid_horner(z,v,ws.x);
+            }else if(hy){
+                if(!imported_x)hybrid_materialize(u,a,an,ws.x,x);
+                hybrid_horner(z,u,ws.y);
+            }else{
+                if(!imported_x)hybrid_materialize(u,a,an,ws.x,x);
+                if(!imported_y)hybrid_materialize(v,b,bn,ws.y,y);
+                mpz_mul(z.get_mpz_t(),u.get_mpz_t(),v.get_mpz_t());
+            }
+            const size_t width=mpz_sizeinbase(z.get_mpz_t(),2);require(width<=max_bits);
+            if(hybrid_probe(z,width,ws.result)){
+                const size_t n=2+5*ws.result.size();reserve(n);
+                size_t used=0;sparse_publish(ws.result,sign,out+1,cap-1,&used);out[0]=0;*written=used+1;return;
+            }
+        }else{
+            hybrid_materialize(u,a,an,ws.x,x);hybrid_materialize(v,b,bn,ws.y,y);
+            mpz_mul(z.get_mpz_t(),u.get_mpz_t(),v.get_mpz_t());require(mpz_sizeinbase(z.get_mpz_t(),2)<=max_bits);
+        }
+        reserve(2+(mpz_sizeinbase(z.get_mpz_t(),2)+7)/8);
+        hybrid_publish_dense(z,sign,out,cap,written);
+    });
+    if(status==0 && owned)*owned=allocation.release();
+    return status;
+}
+
+extern "C" int gtc_sparse_arithmetic_hybrid(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    return sparse_arithmetic_hybrid_impl<false>(handle,a,an,b,bn,max_bits,workers,max_input,max_output,out,cap,written);
+}
+
+extern "C" int gtc_sparse_arithmetic_recompress(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    return sparse_arithmetic_hybrid_impl<true>(handle,a,an,b,bn,max_bits,workers,max_input,max_output,out,cap,written);
+}
+
+extern "C" int gtc_sparse_arithmetic_owned(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,int recompress,uint8_t** out,size_t* written) {
+    if(out)*out=nullptr;
+    if(written)*written=0;
+    if(!out||!written||(recompress!=0&&recompress!=1))return 1;
+    if(recompress)return sparse_arithmetic_hybrid_impl<true>(handle,a,an,b,bn,max_bits,workers,max_input,max_output,nullptr,0,written,out);
+    return sparse_arithmetic_hybrid_impl<false>(handle,a,an,b,bn,max_bits,workers,max_input,max_output,nullptr,0,written,out);
+}
+extern "C" void gtc_arithmetic_buffer_free(void* out){std::free(out);}
+namespace {
+using PolyKey=std::array<uint32_t,16>;
+struct PolyTerm {PolyKey key{};mpz_class value;};
+struct PolyInput {std::vector<PolyTerm> terms;PolyKey maxima{};size_t width=0;};
+PolyInput read_poly(const uint8_t* p,size_t bytes,size_t dim,size_t max_bits) {
+    require(p&&bytes>=4);
+    const size_t count=sparse_read32(p),header=4*dim+4;
+    require(count<=entries&&count<=(bytes-4)/(header+2));
+    PolyInput v;v.terms.reserve(count);size_t pos=4,total=0;
+    for(size_t i=0;i<count;++i){
+        require(bytes-pos>=header);
+        PolyTerm t;
+        for(size_t j=0;j<dim;++j){t.key[j]=sparse_read32(p+pos+4*j);require(t.key[j]<=2147483647U);v.maxima[j]=std::max(v.maxima[j],t.key[j]);}
+        require(v.terms.empty()||v.terms.back().key<t.key);
+        const size_t n=sparse_read32(p+pos+4*dim);pos+=header;
+        require(n>=2&&n<=bytes-pos&&p[pos]<=1&&p[pos+n-1]!=0&&n-1<=(max_bits+7)/8);
+        const size_t width=(n-2)*8+sizeof(unsigned)*8-__builtin_clz(static_cast<unsigned>(p[pos+n-1]));
+        require(width<=max_bits&&width<=134217728-total);total+=width;v.width=std::max(v.width,width);
+        import_dot_magnitude(t.value,p+pos+1,n-1);if(p[pos])mpz_neg(t.value.get_mpz_t(),t.value.get_mpz_t());
+        pos+=n;v.terms.push_back(std::move(t));
+    }
+    require(pos==bytes);return v;
+}
+}
+extern "C" int gtc_polynomial_exact_owned(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t dim,size_t max_terms,size_t max_pairs,size_t max_bits,size_t max_input,size_t max_output,uint8_t** out,size_t* written) {
+    if(out)*out=nullptr;
+    if(written)*written=0;
+    if(!out||!written||!scalar_limits_valid(max_input,max_output))return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    std::unique_ptr<uint8_t,decltype(&std::free)> allocation(nullptr,&std::free);
+    const int status=guard([&]{
+        require(dim&&dim<=16&&max_terms&&max_terms<=entries&&max_pairs&&max_pairs<=1000000&&max_bits&&max_bits<=16777216);
+        if(an>input_remaining||bn>input_remaining-an)throw InputBudgetExceeded{};
+        const auto x=read_poly(a,an,dim,max_bits),y=read_poly(b,bn,dim,max_bits);
+        std::map<PolyKey,mpz_class> result;
+        if(!x.terms.empty()&&!y.terms.empty()){
+            for(size_t j=0;j<dim;++j)require(x.maxima[j]<=2147483647U-y.maxima[j]);
+            require(x.terms.size()<=max_pairs/y.terms.size());
+            const size_t pairs=x.terms.size()*y.terms.size();
+            require(x.width+y.width<=536870912/pairs);
+            for(const auto& u:x.terms)for(const auto& v:y.terms){
+                PolyKey key{};for(size_t j=0;j<dim;++j)key[j]=u.key[j]+v.key[j];
+                auto it=result.try_emplace(key).first;
+                require(result.size()<=entries);
+                mpz_addmul(it->second.get_mpz_t(),u.value.get_mpz_t(),v.value.get_mpz_t());
+                if(it->second==0)result.erase(it);
+            }
+        }
+        require(result.size()<=max_terms);
+        size_t bytes=4,total=0;
+        for(const auto& e:result){const size_t width=mpz_sizeinbase(e.second.get_mpz_t(),2);require(width<=max_bits&&width<=134217728-total);total+=width;const size_t n=4*dim+5+(width+7)/8;check_output(bytes,n);bytes+=n;}
+        check_output(0,bytes);allocation.reset(static_cast<uint8_t*>(std::malloc(bytes)));if(!allocation)throw std::bad_alloc();
+        auto* p=allocation.get();sparse_write(p,result.size(),4);size_t pos=4;
+        for(const auto& e:result){
+            for(size_t j=0;j<dim;++j)sparse_write(p+pos+4*j,e.first[j],4);
+            const size_t n=1+(mpz_sizeinbase(e.second.get_mpz_t(),2)+7)/8;
+            sparse_write(p+pos+4*dim,n,4);pos+=4*dim+4;
+            size_t used=0;publish_dot(e.second,p+pos,n,&used);pos+=used;
+        }
+        *written=bytes;
+    });
+    if(status==0)*out=allocation.release();
+    return status;
 }

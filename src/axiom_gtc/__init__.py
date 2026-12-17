@@ -39,3 +39,68 @@ __all__ += ['CSRPlanI64']
 
 from .csr_chain_plan import CSRChainPlanI64
 __all__ += ['CSRChainPlanI64']
+
+from .euclidean_width import NormalizedWidth, normalized_mean_width, shared_index_price_bounds
+__all__ += ['NormalizedWidth','normalized_mean_width','shared_index_price_bounds']
+
+from .arithmetic_certificates import RationalDotCertificate, certify_rational_dot, verify_rational_dot
+__all__ += ['RationalDotCertificate','certify_rational_dot','verify_rational_dot']
+
+from .geometric_layout import LayoutPrice, LayoutComparison, compare_shared_index_layouts
+__all__ += ['LayoutPrice','LayoutComparison','compare_shared_index_layouts']
+
+from .coordinate_sparse_plan import (ProjectedContraction, prepare_coordinate_contraction,
+                                     prepare_coordinate_selected_values)
+__all__ += ['ProjectedContraction','prepare_coordinate_contraction']
+__all__ += ['prepare_coordinate_selected_values']
+
+from .projection_selection import ProjectionRouteDecision, ProjectionRouteProfile, select_projection_route
+__all__ += ['ProjectionRouteDecision', 'ProjectionRouteProfile', 'select_projection_route']
+
+from .binary_dot import (BinaryDotOperand, CompactDotOperand, prepare_binary_dot_operand,
+                         prepare_compact_dot_operand, prepare_sparse_dot_operand)
+__all__ += ['BinaryDotOperand','CompactDotOperand','prepare_binary_dot_operand',
+            'prepare_compact_dot_operand','prepare_sparse_dot_operand']
+
+from .projection_profile_bundle import (
+    coordinate_projection_profile_scope, decode_projection_profiles, encode_projection_profiles,
+)
+__all__ += ['coordinate_projection_profile_scope','decode_projection_profiles','encode_projection_profiles']
+
+from .coordinate_sparse_plan import prepare_canonical_coordinate_matmul
+__all__ += ['prepare_canonical_coordinate_matmul']
+
+from .unit_support import prepare_unit_support_intersection
+__all__ += ["prepare_unit_support_intersection"]
+
+from .rank2_skeleton import (Rank2SkeletonCertificate, discover_rank2_skeleton,
+                             verify_rank2_skeleton, prepare_rank2_skeleton)
+__all__ += ["Rank2SkeletonCertificate", "discover_rank2_skeleton",
+            "verify_rank2_skeleton", "prepare_rank2_skeleton"]
+
+from .scalar import PreparedInteger
+__all__ += ['PreparedInteger']
+
+from .scalar import PackedIntegerProduct
+__all__ += ['PackedIntegerProduct']
+
+from .scalar import IntegerProductWorkspace
+__all__ += ['IntegerProductWorkspace']
+
+from .scalar import WideIntegerProductWorkspace
+__all__ += ['WideIntegerProductWorkspace']
+
+from .scalar import PackedPowerProduct
+__all__ += ['PackedPowerProduct']
+
+from .sparse_arithmetic import SparseArithmeticWorkspace, signed_to_int, hybrid_to_int
+__all__ += ['SparseArithmeticWorkspace','signed_to_int','hybrid_to_int']
+
+from .polynomial import SparsePolynomial
+__all__ += ['SparsePolynomial']
+
+from .worker_calibration import SparseWorkerProfile, calibrate_sparse_workers
+__all__ += ['SparseWorkerProfile','calibrate_sparse_workers']
+
+from .wide_calibration import WideWorkerProfile, calibrate_wide_workers
+__all__ += ['WideWorkerProfile','calibrate_wide_workers']

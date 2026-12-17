@@ -1,0 +1,33 @@
+name: Scalar comparison evidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scalar-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y cmake g++ libgmp-dev libflint-dev
+      - run: cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release && cmake --build build/native --parallel 2
+      - run: g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -Werror -DWITH_FLINT -fPIC -shared benchmarks/direct_scalar.cpp -lflint -lgmpxx -lgmp -o build/direct_scalar.so
+      - name: Measure exact dense outputs
+        run: |
+          set -o pipefail
+          energy=""
+          for path in /sys/class/powercap/*/energy_uj; do
+            if test -r "$path" && test -r "$(dirname "$path")/max_energy_range_uj"; then
+              energy="$path"
+              break
+            fi
+          done
+          PYTHONPATH=src python benchmarks/compare_scalar_backends.py --library build/native/libaxiom_gtc_native.so --adapter build/direct_scalar.so --energy-path "$energy" | tee build/scalar-evidence.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: scalar-evidence
+          path: build/scalar-evidence.jsonl

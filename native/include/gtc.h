@@ -30,6 +30,271 @@ size_t gtc_exchange_input_limit(size_t limit);
    Status 3 on exhaustion; no partial plan. These are counts, not bytes. */
 size_t gtc_exchange_candidate_limit(size_t limit);
 size_t gtc_exchange_state_limit(size_t limit);
+/* Optional ABI 10 extension. Packed little-endian (left, right, output)
+   records use (u16,u16,u32) or (u32,u32,u32). Coefficients and scratch
+   use host int64_t. Buffers must not alias. Status 6 requests an exact
+   fallback after signed overflow. Scratch is unspecified on any error. */
+int gtc_projected_terms_i64(const uint8_t *terms, size_t term_bytes, int compact,
+                            const int64_t *a, size_t an, const int64_t *b, size_t bn,
+                            int64_t *scratch, size_t outputs);
+/* Optional ABI 10 extension for reusable signed integer dot operands.
+   Each input starts with width bytes of maximum magnitude, then count
+   width-byte magnitudes, all little-endian, followed by count sign bytes (0 or 1).
+   Scratch is a sign byte plus minimal little-endian magnitude (zero has just
+   the sign byte). All buffers must not alias. On failure *written is zero.
+   Limits count products, binary payload bytes, and the proved sum bound. */
+int gtc_dot_binary(const uint8_t* a, size_t an, size_t aw,
+                   const uint8_t* b, size_t bn, size_t bw, size_t count,
+                   uint64_t work, uint8_t* scratch, size_t capacity, size_t* written);
+/* Optional compact ABI 10 extension. The width-byte unsigned maximum is
+   followed by nz canonical nonzero records: increasing LE u32 index (omitted
+   when nz==count), LE u16 (negative flag in top bit, byte length in low
+   bits), and minimal LE magnitude. Absent indices are zero. Same proved
+   bound, result/scratch, and pointer contract as gtc_dot_binary. */
+int gtc_dot_compact(const uint8_t* a, size_t an, size_t aw, size_t anz,
+                    const uint8_t* b, size_t bn, size_t bw, size_t bnz, size_t count,
+                    uint64_t work, uint8_t* scratch, size_t capacity, size_t* written);
+/* Optional ABI 10 scalar extension. Canonical sign + minimal LE magnitude;
+   zero is one zero byte. max_bits bounds both inputs and exact product,
+   1..16777216. Nonoverlapping caller buffers; *written=0 on failure.
+   Input/output transport limits apply; not a physical RAM/CPU budget. */
+int gtc_mul_integer(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+                    size_t max_bits,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 immutable scalar handle. Creation copies canonical bytes;
+   on failure *out is NULL. Free exactly once; no concurrent destruction.
+   Prepared multiplication charges both original logical input sizes and
+   the same bit/output budgets as gtc_mul_integer. Trusted valid handles
+   from this library only, nonoverlapping output, *written=0 on failure. */
+int gtc_integer_prepare(const uint8_t* data,size_t n,size_t max_bits,void** out);
+void gtc_integer_free(void* value);
+int gtc_mul_prepared_integer(const void* a,const void* b,size_t max_bits,
+                             uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 scalar calls with explicit transport limits (1..64 MiB).
+   Override the calling thread's limits for this call and restore them on
+   every return. Read-only input operands may alias each other; output and
+   written must not alias inputs or each other. Existing scalar semantics. */
+int gtc_mul_integer_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+int gtc_integer_prepare_limited(const uint8_t* data,size_t n,size_t max_bits,
+    size_t max_input,void** out);
+int gtc_mul_prepared_integer_limited(const void* a,const void* b,size_t max_bits,
+    size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 scalar product tree: up to 100000 canonical signed
+   binary factors. Empty product is one. Validate all factors including
+   after zero. max_bits bounds each input and the exact final result;
+   byte ceilings count encoded input/output, not physical allocations.
+   Pointer arrays and each input must be readable, output disjoint.
+   No partial publication; written zero on failure. TLS restored. */
+int gtc_product_integers_limited(const uint8_t* const* data,const size_t* sizes,
+    size_t count,size_t max_bits,size_t max_input,size_t max_output,
+    uint8_t* out,size_t capacity,size_t* written);
+/* Same product contract, opt-in 1..4 total workers per call (including
+   caller). Read-only buffers remain valid until all workers join.
+   This is not a process-wide thread or physical memory quota. */
+int gtc_product_integers_parallel_limited(const uint8_t* const* data,const size_t* sizes,
+    size_t count,size_t max_bits,size_t max_input,size_t max_output,size_t workers,
+    uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 packed signed-int64 product. Exactly count*8 bytes
+   of little-endian two's-complement words; count <= 100000. Each factor
+   and final result must fit max_bits. Input budget charges actual 8*count
+   bytes; final result uses canonical sign/magnitude encoding. All words
+   validated even after zero. Empty product is one. Input may be unaligned;
+   output and written must not alias input or each other. Single worker;
+   no partial output, written=0 on failure; scoped TLS restored. */
+int gtc_product_i64_le_limited(const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 packed arbitrary-width product. Exactly count records:
+   LE uint32 payload length (>=1), then canonical signed scalar payload.
+   All framing bytes count toward the input budget. No trailing bytes.
+   Values and worker limit checked as in parallel product; output disjoint.
+   No partial publication, written=0 on failure; TLS restored. */
+int gtc_product_packed_limited(const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,size_t workers,
+    uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 reusable signed-int64 product scratch. Create sets hard
+   count/bit ceilings, execute can narrow the bit/transport limits. Retains
+   GMP storage but no input pointers; prior contents are not securely wiped.
+   One caller at a time; synchronize execution/free externally. Trusted
+   valid handle only, free exactly once. Same canonical output and exact
+   admission as packed int64 product; written=0 on failure; TLS restored.
+   Logical budgets are not physical allocator/RSS limits. */
+int gtc_product_i64_workspace_create(size_t max_count,size_t max_bits,void** out);
+void gtc_product_i64_workspace_free(void* handle);
+int gtc_product_i64_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 reusable framed arbitrary-width product workspace.
+   Same framing and logical budgets as gtc_product_packed_limited, single
+   worker, hard count/bit ceilings set at creation. Retains scratch and
+   offsets, not input pointers. Valid owned handle, externally serialize
+   execute/free; free once. Storage not securely erased. On failure
+   *written=0 and output untouched; transport limits restored. */
+int gtc_product_wide_workspace_create(size_t max_count,size_t max_bits,void** out);
+void gtc_product_wide_workspace_free(void* handle);
+int gtc_product_wide_workspace_execute(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 grouped workspace execution: same owned handle and
+   limits as normal wide workspace. Groups equal trimmed magnitudes
+   (exact bytes and residual shift), uses exact powers and a bounded
+   weighted tree. All original input factors are validated and charged.
+   Explicit opt-in; sorting overhead may regress unique inputs. */
+int gtc_product_wide_workspace_execute_grouped(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 adaptive wide product: bounded structural sampling
+   selects ordinary or exact grouped execution. Fingerprints are routing
+   hints only, never an equality test. Same ownership and limits as wide
+   workspace; single worker, no automatic fallback after rejection. */
+int gtc_product_wide_workspace_execute_adaptive(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 explicit factor/exponent products on a wide workspace.
+   Each record is LE uint32 payload length, LE uint32 positive exponent,
+   then canonical signed-magnitude payload. count counts records, but the
+   sum of exponents must fit the workspace's max_count. All framed bytes
+   are charged; every base is validated even after zero. No expansion or
+   sorting. Same owned handle, single-worker, exact output, no partial
+   publication and restored transport limits. */
+int gtc_product_wide_workspace_execute_powers(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 scalar sparse probe. Same canonical scalar and
+   resource contract as gtc_mul_integer_limited. For both widths >=4096
+   bits, bounded set-bit scan can select exact shifts/additions; otherwise
+   or if neither operand qualifies, use the existing GMP route. */
+int gtc_mul_integer_sparse_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 signed-run sparse scalar product. Same admission and
+   publication as gtc_mul_integer_limited. Encode a run [l,h) of set
+   bits as 2^h-2^l; bounded signed terms, exact shift/add/subtract,
+   GMP fallback if neither operand qualifies. No constant-time claim. */
+int gtc_mul_integer_signed_sparse_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 bounded signed sparse-by-sparse convolution. Uses
+   non-adjacent signed digits, exact carry and subtraction when both
+   representations qualify; otherwise signed-digit Horner/GMP fallback.
+   Same scalar admission contract. */
+int gtc_mul_integer_convolution_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 compressed non-adjacent signed-digit multiplication.
+   Each input: global sign byte (0/1), then 0..16 records of LE uint32
+   exponent and digit sign byte (0=+1, 1=-1). Strictly increasing,
+   nonadjacent exponents, highest digit positive, zero is one zero byte.
+   Exact factor/result bit limits, actual encoded byte budget, at most
+   256 term pairs; dense canonical signed-magnitude output. Both inputs
+   validated even for zero. Output/written disjoint from inputs; atomic
+   failure, written=0, scoped limits restored. No physical RAM quota. */
+int gtc_mul_signed_packed_limited(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t max_input,size_t max_output,uint8_t* out,size_t capacity,size_t* written);
+/* Optional ABI 10 adaptive wide product with reusable per-worker GMP scratch.
+   Workers 1..4. Single owner, serialize calls/free, same limits as adaptive
+   execution. Jobs finish before output; worker threads are retained until free. */
+int gtc_product_wide_workspace_execute_parallel(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t max_input,size_t max_output,size_t workers,uint8_t* out,size_t cap,size_t* written);
+/* Optional ABI 10 sparse workspace: one owner, serialize execution/free.
+   Mode 0: global sign + <=256 canonical NAF records (LE32 exponent,
+   sign byte), compressed output in same format; maximum 65536 pairs.
+   Mode 1: sorted distinct LE32 degree + signed LE16 coefficient, <=256
+   records, degree <=2^24, nonzero coefficients; output sorted LE32
+   degree + signed LE64 coefficient (may contain 65536 records).
+   max_bits bounds integer mode, not polynomial coefficient/degree.
+   Chain uses LE32 length before each NAF operand, <=100000 factors,
+   <=1000000 cumulative pairs, <=256 terms per intermediate. Zero is
+   one zero byte, empty chain is one. Actual input/output bytes charged.
+   Workers 1..4, atomic publication, written=0 on failure; no dense
+   materialization in integer mode, no secure erasure or RAM quota.
+   Input/output/written disjoint; valid owned handles only. */
+int gtc_sparse_arithmetic_create(void** out);
+void gtc_sparse_arithmetic_free(void* handle);
+int gtc_sparse_arithmetic_execute(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t mode,size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written);
+int gtc_sparse_arithmetic_chain(void* handle,const uint8_t* data,size_t bytes,size_t count,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written);
+/* Optional ABI 10 hybrid exact integer multiplication. A tag byte 0
+   precedes canonical NAF with <=4096 terms, tag 1 precedes canonical
+   dense signed magnitude. Both formats reusable as input. Select sparse
+   convolution for <=1000000 pairs, otherwise GMP; dense also selected if
+   NAF result exceeds 4096 terms or is larger than dense. Widths <=2^24
+   bits, actual encoded byte budgets, atomic failure. Workspace workers
+   are retained idle until destruction; do not fork an active workspace.
+   Serialize calls/free. Input/output/written disjoint. */
+int gtc_sparse_arithmetic_hybrid(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written);
+/* Optional ABI 10 recompressing hybrid product. Same tagged format and
+   limits as hybrid; bounded 64-term NAF probes on dense operands/results,
+   sparse Horner for qualifying mixed inputs, no retry after rejection. */
+int gtc_sparse_arithmetic_recompress(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written);
+/* Optional ABI 10 exact-size allocated arithmetic results.
+   Caller receives malloc-owned bytes on success and must free using
+   gtc_arithmetic_buffer_free. On error: null output, written=0.
+   No dense output reservation, computation retry or retained result.
+   Inputs and output pointer slots must be disjoint.
+   Polynomial: LE32 count then each record has dim LE32 exponents,
+   LE32 coefficient payload length, canonical nonzero signed magnitude.
+   Sorted distinct exponent tuples, dim 1..16, exponents <=2^31-1,
+   <=100000 live terms, <=1000000 pairs, <=2^29 estimated bit work,
+   coefficient bit ceiling <=2^24, aggregate coefficient bits <=2^27
+   per input and output. Exact arbitrary-precision GMP coefficients. */
+int gtc_sparse_arithmetic_owned(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,int recompress,uint8_t** out,size_t* written);
+int gtc_polynomial_exact_owned(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t dim,size_t max_terms,size_t max_pairs,size_t max_bits,size_t max_input,size_t max_output,uint8_t** out,size_t* written);
+void gtc_arithmetic_buffer_free(void* out);
+/* Optional CPU neural integer primitives. All arrays contiguous,
+   lengths in elements; disjoint input/output storage. Three spatial
+   axes, leading singleton axes for 1D/2D; N,C,D,H,W and O,C/groups,KD,KH,KW.
+   Symmetric signed int8 weights, activation zero point, int64 output.
+   Padding is activation zero point. Work/shape admission before writes.
+   Packed INT4 linear uses low nibble first, zero unused high nibble.
+   No bias/scale, no GPU or gradient ABI. */
+int gtc_neural_conv_i8(const int8_t* x,const int8_t* w,int64_t* y,const size_t* shape,const size_t* kernel,const size_t* stride,const size_t* pad,const size_t* dilation,size_t batch,size_t ci,size_t co,size_t groups,size_t xn,size_t wn,size_t yn,int zero);
+int gtc_neural_linear_i4(const int8_t* x,const uint8_t* w,int64_t* y,size_t rows,size_t in,size_t out,size_t xn,size_t wn,size_t yn,int zero);
+/* Optional CPU FP64 tied-row linear forward/backward. Contiguous,
+   disjoint arrays, lengths in elements; map entries index unique weight
+   rows. Gradients are for shared parameters, not independent dense rows.
+   Standard floating-point rounding; no higher-order gradient ABI.
+   At most 10M elements per array and 200M unique-row dot products' terms. */
+int gtc_neural_tied_forward_f64(const double* x,const double* w,const uint32_t* map,double* y,size_t rows,size_t in,size_t unique,size_t out,size_t xn,size_t wn,size_t mn,size_t yn);
+int gtc_neural_tied_backward_f64(const double* x,const double* w,const uint32_t* map,const double* dy,double* dx,double* dw,size_t rows,size_t in,size_t unique,size_t out,size_t xn,size_t wn,size_t mn,size_t yn,size_t dxn,size_t dwn);
+/* Optional CPU INT8 linear and immutable prepared integer weight plans.
+   Native weights copied in 16-output/4-input tiles; INT4 expands to int8
+   runtime storage. Plan input width <=65536, 10M padded weight bytes,
+   200M terms per execute. Output int64; zero point applies to activations.
+   Prepared convolution is ungrouped 1D/2D/3D; bounded 64-patch tiles.
+   Disjoint contiguous buffers, valid handles only; no concurrent free.
+   Runtime CPU dispatch; GTC_NEURAL_PORTABLE disables intrinsics. */
+int gtc_neural_linear_i8(const int8_t* x,const int8_t* w,int64_t* y,size_t rows,size_t in,size_t out,size_t xn,size_t wn,size_t yn,int zero);
+int gtc_neural_plan_create(const uint8_t* w,size_t n,size_t o,size_t wn,int bits,void** handle);
+void gtc_neural_plan_free(void* handle);
+int gtc_neural_plan_execute(const void* handle,const int8_t* x,int64_t* y,size_t rows,size_t xn,size_t yn,int zero);
+int gtc_neural_plan_conv(const void* handle,const int8_t* x,int64_t* y,const size_t* shape,const size_t* kernel,const size_t* stride,const size_t* pad,const size_t* dilation,size_t batch,size_t ci,size_t xn,size_t yn,int zero);
+/* Bounded nibble-packed runtime weight plans and FP64 attention.
+   Valid contiguous disjoint buffers; caller owns lifetime and serializes
+   free. Attention buffers have b*m*d, b*n*d, b*n*e, b*m*e elements,
+   respectively; gradients match those shapes. Aligned causal m=n.
+   No arbitrary masks, dropout or higher derivatives. FP rounding applies. */
+int gtc_packed4_create(const uint8_t*w,size_t n,size_t o,size_t wn,void**out);
+void gtc_packed4_free(void*p);
+size_t gtc_packed4_storage(const void*h);
+int gtc_packed4_run(const void*h,const int8_t*x,int64_t*y,size_t rows,size_t xn,size_t yn,int zero);
+int gtc_packed4_requant(const void*h,const int8_t*x,const int32_t*bias,int8_t*y,size_t rows,size_t xn,size_t yn,size_t bn,int zero,int output_zero,unsigned shift,int relu);
+int gtc_attention64(const double*q,const double*k,const double*v,double*y,size_t b,size_t m,size_t n,size_t d,size_t e,int causal);
+int gtc_attention64_backward(const double*q,const double*k,const double*v,const double*dy,double*dq,double*dk,double*dv,size_t b,size_t m,size_t n,size_t d,size_t e,int causal);
+/* FP64 1D/2D/3D convolution forward or first-order backward.
+   NCDHW, grouped O(C/groups)KDHW; zero padding; contiguous disjoint
+   arrays. Leading singleton axes for 1D/2D. In forward dy/dx/dw
+   unused; in backward y unused. Explicit logical work limits. */
+int gtc_conv64(const double*x,const double*w,const double*dy,double*y,double*dx,double*dw,const size_t*shape,const size_t*kernel,const size_t*stride,const size_t*pad,const size_t*dilation,size_t batch,size_t ci,size_t co,size_t groups,size_t xn,size_t wn,size_t yn,int backward);
+/* Exact signed row expansion, contiguous disjoint buffers. ids/signs
+   have out entries; signs null means all positive. Reject invalid
+   indices, signs or possible INT64_MIN negation before any writes.
+   xn=rows*unique, yn=rows*out, each <=10M elements. */
+int gtc_neural_signed_gather_i64(const int64_t* x,const int64_t* ids,const int64_t* signs,int64_t* y,size_t rows,size_t unique,size_t out,size_t xn,size_t yn);
+/* Whole sequential packed INT4 graph, <=64 layers. All pointers valid
+   and disjoint, widths/zeros have layers+1 entries, other arrays layers.
+   Caller retains and serializes plans, output published only on success.
+   Each layer has the existing packed requantization work limits.
+   Causal group attention: contiguous finite FP64 q,k [n,d], v,y [n,e].
+   Single sequence/head, no gradients or arbitrary mask; prefix only. */
+int gtc_int4_graph(const void* const* plans,const int32_t* const* biases,const size_t* widths,const int* zeros,const unsigned* shifts,const int* relus,size_t layers,const int8_t*x,int8_t*y,size_t rows,size_t xn,size_t yn);
+int gtc_causal_group64(const double*q,const double*k,const double*v,double*y,size_t n,size_t d,size_t e,size_t*unique);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

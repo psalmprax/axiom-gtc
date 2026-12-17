@@ -120,3 +120,6 @@ External blockers (e.g. unavailable hardware or external mathematical review) ar
 Computational reduction (eliminate unnecessary operations); memory reduction (compact mathematical representations); communication reduction (less data movement); energy reduction (less work and traffic); adaptive computation (select appropriate arithmetic domains and algorithms); hardware acceleration (compile optimised mathematics into efficient native instructions); mathematical correctness (verify transformations and preserve semantics).
 
 Instead of requiring increasingly powerful hardware to solve expensive mathematical problems, investigate how to make the mathematics itself less expensive to compute. Keep AXIOM-GTC independently versioned and reusable. The benefits to SCIENTIA-X, APEDP, neural networks, LLMs, scientific applications and computational hardware are hypotheses to validate, not guaranteed improvements.
+
+## Active research extension, 2026-12-15
+[R01–R10](STRASSEN_ATG_DISCOVERY.md) implements a bounded research agenda for Strassen-spectrum witnesses, ETG/ATG and adelic comparison, absolute-shtuka source study, Lean semantic bridges and cost-aware proof-producing search. The initial bilinear probe reduces symbolic multiplication counts but adds additions; no measured latency claim. G0 unchanged. Reusable workspace and native performance backlog retained.

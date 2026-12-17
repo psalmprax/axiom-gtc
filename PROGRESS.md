@@ -52,3 +52,6 @@ For new releases, record commit SHA, CI run, changed contract and raw benchmark 
 
 | 0c73955 | Compact-i32 exact-head CI passed (49465641689). |
 | 1fd88c2 | Masked-tail SIMD, fixed 24/48/96 specializations, certified narrow prefix with one exact widening; 672 matched timing records and all-count old/new differential tests on both builds; up to 11.57x diagnostic acceleration. [Evidence](docs/SPARSE_BENCHMARK.md). |
+
+| b850a65 | Mixed-width exact-head CI passed (49467842133). |
+| R01/R02 pilot | Source investigation and research workstream; exact bilinear probe (76 coefficients checked, 105 corrupted witnesses rejected), deterministic 416-candidate dictionary rediscovered three-product convolution at pair 4855. No runtime or Lean claim. [Evidence](docs/STRASSEN_ATG_DISCOVERY.md). |
