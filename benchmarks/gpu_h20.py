@@ -1,7 +1,7 @@
 """Actual Ampere+ CUDA validation, never reports a GPU result without execution."""
 import argparse,json,statistics,time
 import torch
-from axiom_gtc.hybrid_ops import CudaPacked4
+from axiom_gtc.hybrid_ops import CudaPacked4,CudaInt8
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--scalar',required=True);p.add_argument('--tensor',required=True);args=p.parse_args()
@@ -20,5 +20,15 @@ def main():
                 t=time.perf_counter_ns();op.apply(x,zero_point=127);times.append(time.perf_counter_ns()-t)
             rec[name+'_ns']=statistics.median(times)
         rec['speedup']=rec['scalar_ns']/rec['tensor_ns'];records.append(rec)
-    print(json.dumps(dict(device=torch.cuda.get_device_name(),capability=torch.cuda.get_device_capability(),torch=torch.__version__,cuda=torch.version.cuda,records=records)),flush=True)
+    int8=[]
+    for r,n,o in ((17,257,65),(32,1024,512),(16,8193,128)):
+        x=torch.randint(-128,128,(r,n),dtype=torch.int8);w=torch.randint(-128,128,(o,n),dtype=torch.int8)
+        ref=(x.long()-127)@w.long().T;x=x.to(device);op=CudaInt8(args.tensor,w.to(device))
+        torch.testing.assert_close(op.apply(x,zero_point=127).cpu(),ref,rtol=0,atol=0)
+        for _ in range(5):op.apply(x,zero_point=127)
+        t=[]
+        for _ in range(20):
+            start=time.perf_counter_ns();op.apply(x,zero_point=127);t.append(time.perf_counter_ns()-start)
+        int8.append(dict(shape=[r,n,o],median_ns=statistics.median(t),exact_cpu_parity=True))
+    print(json.dumps(dict(int8=int8,device=torch.cuda.get_device_name(),capability=torch.cuda.get_device_capability(),torch=torch.__version__,cuda=torch.version.cuda,records=records)),flush=True)
 if __name__=='__main__':main()

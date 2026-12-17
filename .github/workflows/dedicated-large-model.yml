@@ -1,0 +1,56 @@
+name: Dedicated large model and accelerator validation
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'Pinned GPT-NeoX model repository (e.g. EleutherAI/pythia-6.9b)'
+        required: true
+        default: EleutherAI/pythia-6.9b
+      revision:
+        description: 'Exact 40-hex source revision'
+        required: true
+      run_gpu:
+        description: 'Run dedicated Ampere+ validation'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  large-model:
+    runs-on: [self-hosted, linux, x64, large-model]
+    timeout-minutes: 360
+    env:
+      PYTHONPATH: src
+      MODEL_ID: ${{ inputs.model }}
+      MODEL_REVISION: ${{ inputs.revision }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          [[ "$MODEL_ID" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ && "$MODEL_REVISION" =~ ^[0-9a-f]{40}$ ]]
+          free -h
+          df -h .
+          cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/native --parallel 2
+          mkdir -p build/large-evidence
+          for arm in prepare dense packed int8; do
+            python benchmarks/billion_sharded.py --model-id "$MODEL_ID" --revision "$MODEL_REVISION" --parameter-cap 8000000000 --joint-vocab --arm "$arm" --path build/large-model --library build/native/libaxiom_gtc_native.so | tee "build/large-evidence/$arm.jsonl"
+          done
+          python benchmarks/native_mixed_bundle.py --path build/large-model --library build/native/libaxiom_gtc_native.so | tee build/large-evidence/native.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: large-model-evidence
+          path: build/large-evidence/
+  gpu:
+    if: inputs.run_gpu
+    runs-on: [self-hosted, linux, x64, ampere]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash benchmarks/validate_gpu_h20.sh
