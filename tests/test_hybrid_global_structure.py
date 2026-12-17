@@ -1,0 +1,22 @@
+import unittest
+import numpy as np
+from axiom_gtc.global_structure import discover_global,discover_global_rank,verify_global,GlobalRank
+class GlobalStructureTests(unittest.TestCase):
+    def test_cross_boundary_rank(self):
+        rng=np.random.default_rng(77);a=rng.integers(-2,3,(513,3),dtype=np.int16);b=rng.integers(-2,3,(3,259),dtype=np.int16)
+        a[:3]=np.eye(3,dtype=np.int16)*2;b[:,:3]=np.eye(3,dtype=np.int16)*3
+        w=(a@b).astype(np.int8);p=discover_global(w)
+        self.assertIsInstance(p,GlobalRank);self.assertTrue(verify_global(p,w))
+        self.assertLess(p.bytes,w.nbytes//10);self.assertFalse(p.left.flags.writeable)
+        x=rng.integers(-32768,32768,(5,259),dtype=np.int16)
+        np.testing.assert_array_equal(p.apply(x),x.astype(np.int64)@w.astype(np.int64).T)
+        w[200,140]^=1;self.assertFalse(verify_global(p,w))
+    def test_high_rank_rejected(self):
+        w=np.eye(129,dtype=np.int8);self.assertIsNone(discover_global_rank(w))
+    def test_fractional_coefficients(self):
+        rng=np.random.default_rng(11);a=rng.integers(-3,4,(129,2),dtype=np.int16);b=rng.integers(-3,4,(2,257),dtype=np.int16)
+        a[:2]=np.array([[2,1],[1,2]],np.int16);b[:,:2]=np.eye(2,dtype=np.int16)*2
+        w=(a@b).astype(np.int8);p=discover_global_rank(w)
+        self.assertIsNotNone(p);self.assertTrue(verify_global(p,w))
+        x=rng.integers(-32768,32768,(4,257),dtype=np.int16)
+        np.testing.assert_array_equal(p.apply(x),x.astype(np.int64)@w.astype(np.int64).T)
