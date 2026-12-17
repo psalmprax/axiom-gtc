@@ -248,3 +248,74 @@ extern "C" int gtc_residual_int8_f32(const int8_t*q,const float*s0,const float*s
  }
  return 0;
 }
+
+#if defined(__linux__) && defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 12
+#include <unistd.h>
+#include <sys/syscall.h>
+#define GTC_AMX 1
+namespace {
+bool amx_permission(){
+ // Linux XTILEDATA permission is per thread group, checked on calling thread.
+ // No tile instruction is issued before CPUID and kernel permission succeed.
+ return __builtin_cpu_supports("amx-tile")&&__builtin_cpu_supports("amx-int8")&&syscall(SYS_arch_prctl,0x1023,18UL)==0;
+}
+struct alignas(64) TileConfig {
+ uint8_t palette,start,reserved[14];uint16_t colsb[16];uint8_t rows[16];
+};
+static_assert(sizeof(TileConfig)==64,"AMX tile configuration ABI");
+__attribute__((target("amx-tile,amx-int8")))
+void amx_residual(const int8_t*q,const float*s0,const float*s1,const uint8_t*w,const float*scales,const int64_t*ids,float*y,size_t rows,size_t n,size_t k,size_t o,int bits){
+ TileConfig cfg{};cfg.palette=1;for(int t=0;t<5;++t){cfg.colsb[t]=64;cfg.rows[t]=16;}
+ _tile_loadconfig(&cfg);
+ alignas(64) uint8_t x0[16][64],x1[16][64];
+ alignas(64) int8_t ww[16][64];
+ alignas(64) int32_t a[16][16],b[16][16];
+ const size_t stride=bits==4?(n+1)/2:n;
+ for(size_t col=0;col<k;col+=16){
+  const size_t nc=k-col<16?k-col:16;int32_t correction[16]={};
+  for(size_t c=0;c<nc;++c){
+   const uint8_t*row=w+(col+c)*stride;
+   for(size_t z=0;z<n;++z)correction[c]+=128*(bits==4?decode4(row[z/2],z):int(row[z])-((row[z]&128)?256:0));
+  }
+  for(size_t row=0;row<rows;row+=16){
+   const size_t nr=rows-row<16?rows-row:16;_tile_zero(0);_tile_zero(1);
+   for(size_t base=0;base<n;base+=64){
+    const size_t nk=n-base<64?n-base:64;
+    std::memset(x0,128,sizeof(x0));std::memset(x1,128,sizeof(x1));std::memset(ww,0,sizeof(ww));
+    for(size_t r=0;r<nr;++r)for(size_t z=0;z<nk;++z){
+     x0[r][z]=static_cast<uint8_t>(int(q[(row+r)*n+base+z])+128);
+     x1[r][z]=static_cast<uint8_t>(int(q[(rows+row+r)*n+base+z])+128);
+    }
+    for(size_t c=0;c<nc;++c){
+     const uint8_t*weight=w+(col+c)*stride;
+     for(size_t z=0;z<nk;++z){const size_t j=base+z;ww[z/4][4*c+z%4]=static_cast<int8_t>(bits==4?decode4(weight[j/2],j):int(weight[j])-((weight[j]&128)?256:0));}
+    }
+    _tile_loadd(2,x0,64);_tile_loadd(3,x1,64);_tile_loadd(4,ww,64);
+    _tile_dpbusd(0,2,4);_tile_dpbusd(1,3,4);
+   }
+   _tile_stored(0,a,64);_tile_stored(1,b,64);
+   for(size_t r=0;r<nr;++r)for(size_t c=0;c<nc;++c)y[(row+r)*o+size_t(ids[col+c])]=(float(a[r][c]-correction[c])*s0[row+r]+float(b[r][c]-correction[c])*s1[row+r])*scales[col+c];
+  }
+ }
+ _tile_release();
+}
+}
+#endif
+extern "C" int gtc_amx_available(){
+#ifdef GTC_AMX
+ return amx_permission()?1:0;
+#else
+ return 0;
+#endif
+}
+extern "C" int gtc_amx_residual_int8_f32(const int8_t*q,const float*s0,const float*s1,const uint8_t*w,const float*scales,const int64_t*ids,float*y,size_t rows,size_t n,size_t k,size_t o,size_t qn,size_t s0n,size_t s1n,size_t wn,size_t sn,size_t idn,size_t yn,int bits){
+ if(!q||!s0||!s1||!w||!scales||!ids||!y||!rows||!n||!k||!o||n>65536||k>o||n>4000000/o||(bits!=4&&bits!=8)||rows>200000000/(n*o))return 1;
+ const size_t stride=bits==4?(n+1)/2:n;
+ if(qn!=2*rows*n||s0n!=rows||s1n!=rows||wn!=k*stride||sn!=k||idn!=k||yn!=rows*o)return 1;
+ for(size_t r=0;r<rows;++r)if(!std::isfinite(s0[r])||!std::isfinite(s1[r])||s0[r]<=0||s1[r]<=0)return 1;
+ for(size_t j=0;j<k;++j)if(ids[j]<0||size_t(ids[j])>=o||(j&&ids[j]<=ids[j-1])||!std::isfinite(scales[j])||scales[j]<=0)return 1;
+#ifdef GTC_AMX
+ if(amx_permission()){amx_residual(q,s0,s1,w,scales,ids,y,rows,n,k,o,bits);return 0;}
+#endif
+ return 2;
+}

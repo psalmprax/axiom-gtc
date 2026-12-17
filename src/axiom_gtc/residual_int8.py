@@ -31,11 +31,12 @@ class ResidualInt8:
     def __init__(self,plan,library,*,activation_atol=.02,min_rows=4,workspace=None,backend='native'):
         import torch
         if not math.isfinite(activation_atol) or activation_atol<0 or type(min_rows) is not int or not 1<=min_rows<=64:raise ValueError('INT8 activation policy')
-        if backend not in ('native','torch'):raise ValueError('integer backend')
+        if backend not in ('native','torch','amx'):raise ValueError('integer backend')
         self.plan=plan;self.atol=activation_atol;self.min_rows=min_rows;self.backend=backend
-        self._lib=C.CDLL(str(library));self._dot=self._lib.gtc_residual_int8_f32
+        self._lib=C.CDLL(str(library));self._dot=self._lib.gtc_amx_residual_int8_f32 if backend=='amx' else self._lib.gtc_residual_int8_f32
         self._dispatch=self._lib.gtc_integer_dispatch;self._dispatch.argtypes=[];self._dispatch.restype=C.c_int
         self.native_isa={0:'scalar',1:'avx2',2:'avx512vnni'}[self._dispatch()]
+        self._amx=self._lib.gtc_amx_available;self._amx.argtypes=[];self._amx.restype=C.c_int
         self._dot.argtypes=[C.c_void_p]*7+[C.c_size_t]*11+[C.c_int];self._dot.restype=C.c_int
         self.fallback=PackedPrefill(plan,library,workspace=workspace)
         self._l1=0.
@@ -52,6 +53,7 @@ class ResidualInt8:
             return self.fallback.apply(x),{'route':'packed_fp32_activation','reason':reason,'real_residual_bound':bound}
         if (not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.float32 or x.ndim!=2 or x.requires_grad or x.shape[1]!=p.n or not self.min_rows<=x.shape[0]<=1024 or p.n>65536 or x.shape[0]*p.n*p.o>200000000 or p._dense is not None or p._precision!='highest' or torch.get_float32_matmul_precision()!=p._precision or torch.is_autocast_enabled('cpu') or (self.backend=='torch' and not hasattr(torch,'_int_mm'))):
             return fallback('input_or_backend')
+        if self.backend=='amx' and not self._amx():return fallback('amx_unavailable')
         if not math.isfinite(self._l1):return fallback('nonfinite_weight_bound')
         if prepared is None:prepared=prepare_residual(x)
         if prepared is None:return fallback('activation_range')
@@ -73,5 +75,5 @@ class ResidualInt8:
         except (RuntimeError,NotImplementedError,AttributeError):
             return fallback('integer_backend_rejected',bound)
         if not torch.isfinite(y).all().item():return fallback('nonfinite_output',bound)
-        return y,{'route':'residual_int8','reason':None,'real_residual_bound':bound,'backend':self.backend,'isa':self.native_isa if self.backend=='native' else None}
+        return y,{'route':'residual_int8','reason':None,'real_residual_bound':bound,'backend':self.backend,'isa':self.native_isa if self.backend=='native' else 'amx_int8' if self.backend=='amx' else None}
     def apply(self,x):return self.apply_with_report(x)[0]
