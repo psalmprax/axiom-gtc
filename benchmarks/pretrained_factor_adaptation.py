@@ -39,6 +39,7 @@ def main():
                 x=batch(split,ids);z=m(x[:,:-1],use_cache=False).logits;y=x[:,1:];total+=y.numel()
                 loss+=float(torch.nn.functional.cross_entropy(z.reshape(-1,z.shape[-1]),y.reshape(-1),reduction='sum'))
                 correct+=int((z.argmax(-1)==y).sum())
+        if not total or not math.isfinite(loss):raise ValueError('nonfinite or empty evaluation')
         return dict(nll=loss/total,accuracy=correct/total,targets=total)
     if a.layers>len(m.gpt_neox.layers):raise ValueError('layer budget')
     targets=[]
@@ -86,6 +87,7 @@ def main():
             x=batch('train',ids);t=time.perf_counter_ns()
             z=m(x[:,:-1],use_cache=False).logits
             loss=torch.nn.functional.cross_entropy(z.reshape(-1,z.shape[-1]),x[:,1:].reshape(-1))
+            if not torch.isfinite(loss).item():raise ValueError('nonfinite training loss')
             opt.zero_grad(set_to_none=True);loss.backward();torch.nn.utils.clip_grad_norm_(params,1.);opt.step()
             lat.append(time.perf_counter_ns()-t)
         return sum(lat),statistics.median(lat[2:])
@@ -118,5 +120,5 @@ def main():
         # Rejected candidates never become the selected model; the original
         # dense projections remain available for complete rollback.
         if not admitted:install(tuple(o for _,_,_,o in targets))
-        print(json.dumps(dict(kind='pretrained_factor_adaptation',model=name,revision=revision,dataset=DATASET,dataset_revision=REV,digests=digests,route=route,projections=[q[0] for q in targets],ranks=[q.down.out_features if isinstance(q,LowRankLinear) else None for q in z],trainable_parameters=sum(p.numel() for p in m.parameters() if p.requires_grad),projection_weight_bytes=sum((q.down.weight.numel()+q.up.weight.numel() if isinstance(q,LowRankLinear) else q.weight.numel())*4 for q in z),dense_projection_weight_bytes=original_bytes,training_tokens=a.steps*2*seq,median_first_step_ns=med0,median_second_step_ns=med,training_ns=t0+total,search_ns=search if route=='adaptive' else 0,dense_test=dense,test=result,initial_candidates=initial,initial_search_ns=init_ns,rank_candidates=candidates,dense_validation_delta=dense_delta,validation_admitted=admitted,selected_route=route if admitted else 'original_dense',optimizer_reset_both_arms=True)),flush=True)
+        print(json.dumps(dict(kind='pretrained_factor_adaptation',model=name,revision=revision,dataset=DATASET,dataset_revision=REV,digests=digests,route=route,projections=[q[0] for q in targets],ranks=[q.down.out_features if isinstance(q,LowRankLinear) else None for q in z],trainable_parameters=sum(p.numel() for q in z for p in q.parameters() if p.requires_grad),projection_weight_bytes=sum((q.down.weight.numel()+q.up.weight.numel() if isinstance(q,LowRankLinear) else q.weight.numel())*4 for q in z),dense_projection_weight_bytes=original_bytes,training_tokens=a.steps*2*seq,median_first_step_ns=med0,median_second_step_ns=med,training_ns=t0+total,search_ns=search if route=='adaptive' else 0,dense_test=dense,test=result,initial_candidates=initial,initial_search_ns=init_ns,rank_candidates=candidates,dense_validation_delta=dense_delta,validation_admitted=admitted,selected_route=route if admitted else 'original_dense',optimizer_reset_both_arms=True)),flush=True)
 if __name__=='__main__':main()
