@@ -77,3 +77,5 @@ includes model load, calibration and temporary tensors. Shared CI
 is not dedicated hardware, energy is null without a real counter.
 The compare harness uses separate fixed admission and evaluation
 texts, not an independent standardized evaluation dataset.
+
+Retrieved fresh-process Pythia and SmolLM2 resource records from the H25 CI artifacts above: near-identical RSS for partial quantization, null energy on all six arms, no dedicated-hardware claim. Summary: [h25-pretrained-ci.jsonl](h25-pretrained-ci.jsonl).

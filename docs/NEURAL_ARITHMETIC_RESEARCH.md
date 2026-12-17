@@ -612,3 +612,35 @@ optional hardware domain counter, records startup/model load/setup
 and child peak RSS; no fabricated energy. Timing per arm within
 the process, separate process-level resource record. Dedicated
 hardware and repeated independent host measurements remain open.
+
+### Retrieved actual mixed-precision pretrained evidence
+
+Both pretrained matrix jobs passed on cc178eb7c672d723aec21e7d2b7371325a987154,
+[run 50041524369](https://github.com/psalmprax/axiom-gtc/actions/runs/50041524369).
+Artifacts downloaded and inspected:
+[Pythia](https://github.com/psalmprax/axiom-gtc/actions/runs/50041524369/artifacts/17108488309),
+[SmolLM2](https://github.com/psalmprax/axiom-gtc/actions/runs/50041524369/artifacts/17107789699).
+Each artifact has compare.jsonl plus three individual arm and resource
+records. Summary in [h25-pretrained-ci.jsonl](h25-pretrained-ci.jsonl).
+Four selected projections per model, FP32 activation, uniform INT4
+versus adaptive row-wise INT4/INT8/FP32. Pythia: FP32/uniform/mixed
+perplexity 61.718641/66.274219/61.492533, agreement uniform 54/59
+and mixed 59/59. Selected-layer FP32/uniform/mixed payload
+12582912/1628160/3198712 B. Median full three-sequence latency
+146.440599/187.729712/153.067563 ms. SmolLM2: perplexity
+27.298006/27.942199/27.494561, agreement uniform 53/58 and mixed
+57/58, payload 3538944/460800/696384 B, latency
+362.237736/372.751815/366.438665 ms. This is a positive quality
+and selected-layer storage result, negative latency control versus
+FP32. Not full-model quantization, exact inference, independent
+standardized corpus, optimized integer runtime or serving benchmark.
+Per-arm fresh-process RSS (KiB) Pythia 839108/838792/839348,
+SmolLM2 1208836/1208860/1208712: no meaningful total memory gain.
+All six energy counters null; shared Azure runners and peak includes
+model initialization. Results must not be interpreted as physical
+weight allocation or energy reduction.
+
+CUDA compatibility correction: GTC_CUDA=ON retains original scalar
+target without forcing SM80. GTC_CUDA_TENSOR=ON additionally builds
+libgtc_cuda_tensor.so and its device smoke with SM80 target. Pass that
+library to CudaPacked4(...,tensor_core=True). No compile/device claim.
