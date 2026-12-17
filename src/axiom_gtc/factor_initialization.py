@@ -22,7 +22,27 @@ def factor_from_basis(orig,rank,basis):
     z=LowRankLinear(orig.in_features,orig.out_features,rank,bias=orig.bias is not None)
     with torch.no_grad():
         z.up.weight.copy_(u[:,:rank]*s[:rank].sqrt())
-        z.down.weight.copy_(s[:rank,None].sqrt()*(v[:rank]/scale))
+        right=s[:rank,None].sqrt()*v[:rank]
+        if scale.ndim==2:right=torch.linalg.solve_triangular(scale.T,right.T,upper=True).T
+        else:right=right/scale
+        z.down.weight.copy_(right)
         if orig.bias is not None:z.up.bias.copy_(orig.bias)
     if z.up.bias is not None:z.up.bias.requires_grad_(False)
     return z
+
+def covariance_basis(weight,gram):
+    """Whiten the regularized activation Gram objective, bounded CPU FP64.
+
+    For G=L L^T, truncated SVD(W L) minimizes weighted squared error.
+    Returned transform is inverted by a triangular solve, not explicit inverse.
+    This is calibration fitting, not a held-out quality guarantee.
+    """
+    if type(weight) is not torch.Tensor or weight.ndim!=2 or weight.dtype!=torch.float32 or weight.device.type!='cpu' or not torch.isfinite(weight).all() or not 1<=weight.shape[1]<=512:raise ValueError('covariance weight domain')
+    n=weight.shape[1]
+    if type(gram) is not torch.Tensor or gram.shape!=(n,n) or gram.device.type!='cpu' or not torch.isfinite(gram).all():raise ValueError('covariance domain')
+    with torch.no_grad():
+        g=gram.double();g=(g+g.T)*.5
+        ridge=max(float(g.diagonal().mean())*.01,1e-8)
+        l=torch.linalg.cholesky(g+ridge*torch.eye(n,dtype=torch.float64))
+        u,s,v=torch.linalg.svd(weight.double()@l,full_matrices=False)
+    return u,s,v,l

@@ -43,3 +43,12 @@ class GlobalStructureTests(unittest.TestCase):
         x=rng.integers(-32768,32768,(4,w.shape[1]),dtype=np.int16)
         np.testing.assert_array_equal(p.apply(x),x.astype(np.int64)@w.astype(np.int64).T)
         w[100,200]^=1;self.assertFalse(verify_kronecker(p,w))
+
+    def test_global_row_dictionary(self):
+        from axiom_gtc.global_structure import discover_global_dictionary,verify_dictionary
+        rng=np.random.default_rng(42);rows=rng.integers(-128,128,(17,256),dtype=np.int8);ids=rng.integers(0,17,513)
+        w=rows[ids];p=discover_global_dictionary(w);self.assertIsNotNone(p)
+        self.assertTrue(verify_dictionary(p,w));self.assertLess(p.bytes,w.nbytes//10)
+        x=rng.integers(-32768,32768,(7,256),dtype=np.int16)
+        np.testing.assert_array_equal(p.apply(x),x.astype(np.int64)@w.astype(np.int64).T)
+        w[100,200]^=1;self.assertFalse(verify_dictionary(p,w))

@@ -453,3 +453,6 @@ Cached VNNI correction, vectorized BLAS tile unpack, global convolution discover
 
 ### Corrective continuation after 4794b07
 Validated previous exact-head PR/push 32/32. All fixed-rank pretrained initialization experiments rejected by quality gate. Added activation-RMS weighted storage-aware rank ladder, native FP32 fallback tiles and head-parallel prefill, global Kronecker discovery, conditional native FP32 reduction envelopes and actual dot oracle, held-out quality-constrained ONNX comparison with matched last-logit prefill. Current head validation and measured performance/training acceptance remain open. No unrestricted universal structure search, complete compiled transformer proof, full-model training or hardware measurement claimed.
+
+### Corrective continuation after d12f81e
+Prior core PR and push 32/32 passed, but held-out 70M quality policy failed competitive prompt gates. Added opt-in INT16 body ladder and high-quality 70M tier, 64-token native prefill blocks, exact global row dictionaries, composed quantization/roundoff envelopes, and covariance-aware pretrained factor search. Remaining: actual new exact-head tests, held-out model quality and speed, expanded proof of native nonlinear/compiled execution, larger-scale pretrained training, general structure search and hardware evidence. No unmeasured speed/quality result claimed.

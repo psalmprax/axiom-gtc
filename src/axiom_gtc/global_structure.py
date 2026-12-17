@@ -202,10 +202,50 @@ def discover_global_kronecker(w):
             if verify_kronecker(p,w):best=p
     return best
 
+@dataclass(frozen=True)
+class GlobalRowDictionary:
+    shape:tuple
+    rows:np.ndarray
+    index:np.ndarray
+    @property
+    def bytes(self):return 32+self.rows.nbytes+self.index.nbytes
+    @property
+    def operation_estimate(self):return 2*self.rows.size+self.shape[0]
+    def apply(self,x):
+        if not _dictionary_safe(self) or type(x) is not np.ndarray or x.dtype!=np.int16 or x.ndim!=2 or x.shape[1]!=self.shape[1] or not 1<=len(x)<=256:raise ValueError('dictionary input')
+        z=x.astype(np.int64)@self.rows.astype(np.int64).T
+        return z[:,self.index]
+
+def _dictionary_safe(p):
+    if type(p) is not GlobalRowDictionary or type(p.shape) is not tuple or len(p.shape)!=2:return False
+    o,n=p.shape
+    if type(o) is not int or type(n) is not int or not 1<=o<=4096 or not 1<=n<=4096 or o*n>1048576:return False
+    r,i=p.rows,p.index
+    return type(r) is np.ndarray and r.dtype==np.int8 and r.ndim==2 and r.shape[1]==n and 1<=len(r)<=o and type(i) is np.ndarray and i.dtype==np.uint16 and i.shape==(o,) and int(i.max())<len(r)
+
+def verify_dictionary(p,w):
+    if not _domain(w) or not _dictionary_safe(p) or p.shape!=w.shape:return False
+    for i in range(0,len(w),128):
+        if not np.array_equal(p.rows[p.index[i:i+128]],w[i:i+128]):return False
+    return True
+
+def discover_global_dictionary(w):
+    if not _domain(w):raise ValueError('global discovery budget')
+    # Byte-exact keys, not probabilistic hashes. Preserve first occurrence.
+    mapping={};rows=[];index=[]
+    for row in w:
+        key=row.tobytes()
+        if key not in mapping:
+            mapping[key]=len(rows);rows.append(row.copy())
+        index.append(mapping[key])
+    p=GlobalRowDictionary(w.shape,_immutable(np.stack(rows)),_immutable(np.array(index,dtype=np.uint16)))
+    return p if p.bytes<w.nbytes and verify_dictionary(p,w) else None
+
 def discover_global(w,*,tile=64,max_rank=8):
     """Select the smallest verified global candidate; tile fallback otherwise.
     Storage selection is not a measured execution-time decision."""
     if type(tile) is not int or tile not in (32,64,128):raise ValueError('tile')
     p=discover_global_rank(w,max_rank=max_rank);q=discover_global_convolution(w);k=discover_global_kronecker(w)
-    candidates=[z for z in (p,q,k) if z is not None]
+    r=discover_global_dictionary(w)
+    candidates=[z for z in (p,q,k,r) if z is not None]
     return min(candidates,key=lambda z:z.bytes) if candidates else discover_tiled(w,tile=tile)

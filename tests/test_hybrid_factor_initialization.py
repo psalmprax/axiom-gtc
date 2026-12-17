@@ -18,3 +18,16 @@ class FactorInitializationTests(unittest.TestCase):
         self.assertTrue(torch.equal(m.bias,b.up.bias))
         self.assertFalse(b.up.bias.requires_grad)
         with self.assertRaises(ValueError):factor_from_basis(m,32,factor_basis(m.weight.detach()))
+
+    def test_correlated_calibration(self):
+        from axiom_gtc.factor_initialization import covariance_basis,factor_basis,factor_from_basis
+        torch.manual_seed(7);m=torch.nn.Linear(32,64).eval().requires_grad_(False)
+        x=torch.randn(128,4)@torch.randn(4,32)+.01*torch.randn(128,32)
+        g=x.double().T@x.double()/len(x);k=8
+        a=factor_from_basis(m,k,factor_basis(m.weight.detach()))
+        b=factor_from_basis(m,k,covariance_basis(m.weight.detach(),g))
+        ridge=max(float(g.diagonal().mean())*.01,1e-8)
+        def loss(z):
+            e=(z.up.weight@z.down.weight-m.weight).double()
+            return float((e@(g+ridge*torch.eye(32,dtype=torch.float64))*e).sum())
+        self.assertLessEqual(loss(b),loss(a)+1e-5)

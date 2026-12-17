@@ -24,3 +24,19 @@ class ReductionProofTests(unittest.TestCase):
                 self.assertEqual(rc,0)
                 p=reduction_envelope(tuple(map(abs,a)),tuple(map(abs,b)),layout=layout)
                 self.assertLessEqual(abs(F(float(y[0]))-ref),p.rounding_error)
+
+    def test_quantized_projection_envelope(self):
+        from axiom_gtc.roundoff import quantized_projection_envelope
+        r=np.random.default_rng(21)
+        w=r.normal(size=257).astype(np.float32);x=r.normal(size=257).astype(np.float32)
+        scale=np.float32(np.max(np.abs(w))/32767);q=np.rint(w/scale).astype(np.int16)
+        perturb=np.float32(.0001);xp=(x+perturb).astype(np.float32);bias=np.float32(.2)
+        ref=sum((F(float(a))*F(float(b)) for a,b in zip(w,x)),F(float(bias)))
+        err=max(abs(F(float(a))-F(float(b))) for a,b in zip(x,xp))
+        p=quantized_projection_envelope(tuple(F(float(z)) for z in w),tuple(int(z) for z in q),F(float(scale)),tuple(abs(F(float(z))) for z in x),err,bias=F(float(bias)))
+        z=np.float32(0)
+        for a,b in zip(q,xp):z=np.float32(z+np.float32(np.float32(a)*b))
+        out=np.float32(np.float32(z*scale)+bias)
+        self.assertLessEqual(abs(F(float(out))-ref),p.total_error)
+        self.assertGreater(p.weight_approximation,0)
+        self.assertGreater(p.activation_approximation,0)
