@@ -15,7 +15,7 @@ def main():
     from transformers import AutoModelForCausalLM,AutoTokenizer,AutoConfig
     from huggingface_hub import snapshot_download
     from safetensors.torch import save_file,load_file
-    p=argparse.ArgumentParser();p.add_argument('--arm',choices=('prepare','dense','packed'),required=True);p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--threads',type=int,default=2);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--arm',choices=('prepare','dense','packed','int8'),required=True);p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--threads',type=int,default=2);args=p.parse_args()
     if not 1<=args.threads<=8:raise ValueError('thread budget')
     torch.set_num_threads(args.threads);torch.set_float32_matmul_precision('highest');root=Path(args.path)
     if args.arm=='prepare':
@@ -55,7 +55,7 @@ def main():
         def factory():
             with init_empty_weights(include_buffers=False):
                 return AutoModelForCausalLM.from_config(config,trust_remote_code=False,torch_dtype=torch.float32)
-        model=restore_sharded(factory,root/'bundle',args.library);model.tie_weights()
+        model=restore_sharded(factory,root/'bundle',args.library,kernel='int8' if args.arm=='int8' else 'prefill');model.tie_weights()
     load_ms=(time.perf_counter_ns()-t)/1e6
     f=load_file(str(root/'fixture.safetensors'));ev=[f[f'x{i}'] for i in range(len(f))]
     metrics,logits=measure(model,ev,8,2);targets=torch.cat([x[0,9:17] for x in ev])
@@ -64,5 +64,8 @@ def main():
     else:
         ref=load_file(str(root/'reference.safetensors'))['logits']
         metrics['top1_agreement']=float((logits.argmax(-1)==ref.argmax(-1)).float().mean());metrics['max_logit_error']=float((logits-ref).abs().max())
-    print(json.dumps(dict(arm=args.arm,model=MODEL,revision=REVISION,parameters=source['parameters'],load_ms=load_ms,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,distinct_positions=targets.numel(),metrics=metrics,bundle_bytes=sum(f.stat().st_size for f in (root/'bundle').glob('*')) if args.arm=='packed' else None)),flush=True)
+    routes={}
+    for mod in model.modules():
+        for k,v in getattr(mod,'route_counts',{}).items():routes[k]=routes.get(k,0)+v
+    print(json.dumps(dict(activation_routes=routes,arm=args.arm,model=MODEL,revision=REVISION,parameters=source['parameters'],load_ms=load_ms,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,distinct_positions=targets.numel(),metrics=metrics,bundle_bytes=sum(f.stat().st_size for f in (root/'bundle').glob('*')) if args.arm in ('packed','int8') else None)),flush=True)
 if __name__=='__main__':main()

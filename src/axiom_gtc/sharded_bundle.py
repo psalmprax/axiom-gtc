@@ -44,7 +44,8 @@ def restore_sharded(factory,path,library,*,kernel='prefill'):
     from safetensors.torch import load_file
     from .packed_tiled import PackedTiled
     from .packed_prefill import PackedPrefill,PrefillWorkspace
-    if kernel not in ('prefill','tiled'):raise ValueError('sharded kernel')
+    from .residual_int8 import ResidualInt8,prepare_residual
+    if kernel not in ('prefill','tiled','int8'):raise ValueError('sharded kernel')
     root=Path(path)
     if (root/'manifest.json').stat().st_size>262144 or (root/'state.safetensors').stat().st_size>2_000_100_000:raise ValueError('bundle file budget')
     data=json.loads((root/'manifest.json').read_text(encoding='utf-8'));rows=data.get('linears') if isinstance(data,dict) and data.get('version')==2 else None
@@ -64,10 +65,16 @@ def restore_sharded(factory,path,library,*,kernel='prefill'):
     workspace=PrefillWorkspace()
     class Block(torch.nn.Module):
         def __init__(self,l,ops):
-            super().__init__();self.n=l.in_features;self.ops=ops
+            super().__init__();self.n=l.in_features;self.ops=ops;self.route_counts={}
             self.register_buffer('bias',None if l.bias is None else torch.empty_like(l.bias,device='meta'))
         def forward(self,x):
-            xx=x.reshape(-1,self.n);y=torch.cat([p.apply(xx) for p in self.ops],dim=-1).reshape(*x.shape[:-1],-1)
+            xx=x.reshape(-1,self.n)
+            if kernel=='int8':
+                prepared=prepare_residual(xx);parts=[]
+                for p in self.ops:
+                    z,info=p._run(xx,prepared);parts.append(z);key=info['route'];self.route_counts[key]=self.route_counts.get(key,0)+1
+            else:parts=[p.apply(xx) for p in self.ops]
+            y=torch.cat(parts,dim=-1).reshape(*x.shape[:-1],-1)
             return y if self.bias is None else y+self.bias
     for r in rows:
         name=r['name'];l=_layer(model,name)
@@ -77,7 +84,7 @@ def restore_sharded(factory,path,library,*,kernel='prefill'):
             p=load_plan(root/f'part-{i}.safetensors')
             if p.n!=r['n'] or out+p.o>r['o']:raise ValueError('shard dimensions')
             out+=p.o;packed+=p.counts.get(4,0)+p.counts.get(8,0)
-            ops.append(PackedPrefill(p,library,workspace=workspace) if kernel=='prefill' else PackedTiled(p,library))
+            ops.append(PackedPrefill(p,library,workspace=workspace) if kernel=='prefill' else PackedTiled(p,library) if kernel=='tiled' else ResidualInt8(p,library,min_rows=1,workspace=workspace))
         if out!=r['o'] or packed!=r['packed_rows']:raise ValueError('shard partition')
         parent,_,key=name.rpartition('.');setattr(model.get_submodule(parent),key,Block(l,ops))
     state=load_file(str(root/'state.safetensors'),device='cpu');expected=model.state_dict()

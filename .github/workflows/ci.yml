@@ -115,6 +115,7 @@ jobs:
       - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_next_math.py' -v
       - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_further_math.py' -v
       - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_polynomial_circuit.py' -v
+      - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_rational_rewrite.py' -v
       - name: H26-H40 paired CPU and architecture evidence
         env:
           GTC_NATIVE_LIBRARY: ${{ github.workspace }}/build/native/libaxiom_gtc_native.so
@@ -322,7 +323,7 @@ jobs:
           set -o pipefail
           mkdir -p build/billion-evidence
           python benchmarks/billion_sharded.py --arm prepare --path build/billion-bundle --library build/native/libaxiom_gtc_native.so | tee build/billion-evidence/prepare.jsonl
-          for arm in dense packed; do
+          for arm in dense packed int8; do
             python benchmarks/hybrid_resource_probe.py --output "build/billion-evidence/$arm.jsonl" -- python benchmarks/billion_sharded.py --arm "$arm" --path build/billion-bundle --library build/native/libaxiom_gtc_native.so | tee "build/billion-evidence/$arm-resource.jsonl"
             cat "build/billion-evidence/$arm.jsonl"
           done

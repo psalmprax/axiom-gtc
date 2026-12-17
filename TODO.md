@@ -420,3 +420,6 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Add AOT verified integer SSA compilation, bounded BLAS prefill, global shared scratch and signed Ubuntu-only dependency installation; validation pending.
 - [x] Add streaming sharded transformer-body Pythia-1B export and separate-process restoration/quality/resource evidence; validation pending.
 - [ ] General mathematical identity discovery, full-model quality gates on standard corpora, faster quantized kernels than external engines, GPU and dedicated energy validation.
+
+- [x] First full Pythia-1B transformer-body sharded restoration passed on 27911ea (64 linears, 256 shards, 79.59% parameter coverage, 24 distinct positions; remaining state dense; slower than FP32).
+- [x] Add independently checked rational-function cancellation with original pole guards and sharded residual INT8 comparison (new-head evidence pending).

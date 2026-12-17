@@ -20,3 +20,6 @@ class ShardedTests(unittest.TestCase):
             self.assertEqual(list(g.parameters()),[])
             torch.testing.assert_close(g(x),m(x),rtol=3e-4,atol=2e-4)
             self.assertIs(g[0].ops[0]._workspace,g[2].ops[0]._workspace)
+            h=restore_sharded(lambda:factory('meta'),root,os.environ['GTC_NATIVE_LIBRARY'],kernel='int8')
+            torch.testing.assert_close(h(x),g(x),rtol=.003,atol=.02)
+            self.assertTrue(h[0].route_counts)

@@ -14,6 +14,18 @@ def _signed_rows(bits,v,n):
     a=torch.stack((v&15,v>>4),dim=-1).reshape(len(v),-1)[:,:n]
     return (a^8).to(torch.int8).sub_(8).contiguous()
 
+
+def prepare_residual(x):
+    import torch
+    if not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.float32 or x.ndim!=2 or x.requires_grad or not x.numel() or x.shape[0]>1024 or x.shape[1]>65536 or not torch.isfinite(x).all().item() or x.abs().max().item()>1e20:return None
+    def quant(t):
+        s=(t.abs().amax(1,keepdim=True)/127).clamp_min(1e-30)
+        q=(t/s).round().clamp(-127,127).to(torch.int8)
+        return q,s
+    q0,s0=quant(x);q1,s1=quant(x-q0.float()*s0)
+    error=float((x.double()-q0.double()*s0.double()-q1.double()*s1.double()).abs().max())
+    return torch.cat((q0,q1),dim=0).contiguous(),s0,s1,error
+
 class ResidualInt8:
     def __init__(self,plan,library,*,activation_atol=.02,min_rows=4,workspace=None):
         import torch
@@ -26,24 +38,21 @@ class ResidualInt8:
             q=_signed_rows(bits,v,plan.n)
             l1=q.to(torch.int16).abs().sum(1).double()*s.double()
             self._l1=max(self._l1,float(l1.max()))
-    def apply_with_report(self,x):
+    def apply_with_report(self,x):return self._run(x,None)
+    def _run(self,x,prepared):
         import torch
         p=self.plan
         def fallback(reason,bound=None):
             return self.fallback.apply(x),{'route':'packed_fp32_activation','reason':reason,'real_residual_bound':bound}
-        if (not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.float32 or x.ndim!=2 or x.requires_grad or x.shape[1]!=p.n or not self.min_rows<=x.shape[0]<=1024 or p.n>65536 or x.shape[0]*p.n*p.o>200000000 or p._dense is not None or p._precision!='highest' or torch.get_float32_matmul_precision()!=p._precision or torch.is_autocast_enabled('cpu') or not torch.isfinite(x).all().item() or not hasattr(torch,'_int_mm')):
+        if (not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.float32 or x.ndim!=2 or x.requires_grad or x.shape[1]!=p.n or not self.min_rows<=x.shape[0]<=1024 or p.n>65536 or x.shape[0]*p.n*p.o>200000000 or p._dense is not None or p._precision!='highest' or torch.get_float32_matmul_precision()!=p._precision or torch.is_autocast_enabled('cpu') or not hasattr(torch,'_int_mm')):
             return fallback('input_or_backend')
         if not math.isfinite(self._l1):return fallback('nonfinite_weight_bound')
-        if x.abs().max().item()>1e20:return fallback('activation_range')
-        def quant(t):
-            s=(t.abs().amax(1,keepdim=True)/127).clamp_min(1e-30)
-            q=(t/s).round().clamp(-127,127).to(torch.int8)
-            return q,s
-        q0,s0=quant(x);q1,s1=quant(x-q0.float()*s0)
-        error=float((x.double()-q0.double()*s0.double()-q1.double()*s1.double()).abs().max())
+        if prepared is None:prepared=prepare_residual(x)
+        if prepared is None:return fallback('activation_range')
+        q,s0,s1,error=prepared
         bound=error*self._l1
         if not math.isfinite(bound) or bound>self.atol:return fallback('residual_budget',bound)
-        q=torch.cat((q0,q1),dim=0).contiguous();y=torch.empty((x.shape[0],p.o),dtype=torch.float32)
+        y=torch.empty((x.shape[0],p.o),dtype=torch.float32)
         try:
             for bits,ids,v,s in p.parts:
                 if bits==32:y[:,ids]=x@v.T;continue
