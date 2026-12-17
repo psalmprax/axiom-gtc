@@ -36,8 +36,9 @@ def load_bundle(factory,path,library,*,max_rows=32,kernel='batch'):
     from safetensors.torch import load_file
     from .packed_batch import PackedBatch
     from .packed_tiled import PackedTiled
-    from .packed_prefill import PackedPrefill
+    from .packed_prefill import PackedPrefill,PrefillWorkspace
     if kernel not in ('batch','tiled','prefill'):raise ValueError('bundle kernel')
+    workspace=PrefillWorkspace() if kernel=='prefill' else None
     path=Path(path)
     if (path/'manifest.json').stat().st_size>65536 or (path/'state.safetensors').stat().st_size>2_000_100_000:raise ValueError('bundle file budget')
     m=json.loads((path/'manifest.json').read_text(encoding='utf-8'))
@@ -55,7 +56,7 @@ def load_bundle(factory,path,library,*,max_rows=32,kernel='batch'):
     for i,name in enumerate(names):
         l=_layer(model,name);p=load_plan(path/f'plan-{i}.safetensors')
         if (p.n,p.o)!=(l.in_features,l.out_features):raise ValueError('plan shape mismatch')
-        parent,_,key=name.rpartition('.');setattr(model.get_submodule(parent),key,Packed(l,PackedBatch(p,library,max_rows=max_rows) if kernel=='batch' else PackedTiled(p,library) if kernel=='tiled' else PackedPrefill(p,library)))
+        parent,_,key=name.rpartition('.');setattr(model.get_submodule(parent),key,Packed(l,PackedBatch(p,library,max_rows=max_rows) if kernel=='batch' else PackedTiled(p,library) if kernel=='tiled' else PackedPrefill(p,library,workspace=workspace)))
     state=load_file(str(path/'state.safetensors'),device='cpu')
     expected=model.state_dict()
     if set(state)!=set(expected) or any(t.shape!=expected[k].shape or t.dtype!=expected[k].dtype for k,t in state.items()):raise ValueError('bundle state contract')

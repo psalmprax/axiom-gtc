@@ -415,3 +415,8 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Add checked native linear circuits, bounded nonlinear polynomial DAG proofs, factored Hadamard operations, retained-memory-aware route selection, latent sequence training and actual competitive CPU benchmark harness (latest evidence pending).
 - [x] Pinned 1.012B parameter Pythia pilot passed at 84b8f4d (four selected projections, 24 distinct positions; no whole-model claim).
 - [ ] Full-billion-model compressed restoration, general nonlinear graph compilation and actual GPU/multi-host/energy validation; standardized serving comparisons remain separate.
+
+## Consolidation after H26–H40
+- [x] Add AOT verified integer SSA compilation, bounded BLAS prefill, global shared scratch and signed Ubuntu-only dependency installation; validation pending.
+- [x] Add streaming sharded transformer-body Pythia-1B export and separate-process restoration/quality/resource evidence; validation pending.
+- [ ] General mathematical identity discovery, full-model quality gates on standard corpora, faster quantized kernels than external engines, GPU and dedicated energy validation.
