@@ -11,3 +11,14 @@ class CompetitiveAdmissionTests(unittest.TestCase):
         self.assertEqual(select_competitive(times,errors)['selected'],'dense')
         errors['native']=r(.98,.96,.01,32)
         with self.assertRaises(ValueError):select_competitive(times,errors)
+
+    def test_no_holdout_reselection(self):
+        from axiom_gtc.competitive_admission import confirm_competitive
+        def r(a,d):return dict(top1_agreement=a,minimum_prompt_agreement=a,nll_delta=d,positions=32)
+        times={'native':1,'dense':2}
+        cal={'native':r(1,.01),'dense':r(1,0)}
+        hold={'native':r(.9,.01),'dense':r(1,0)}
+        q=confirm_competitive(times,cal,times,hold)
+        self.assertEqual(q['calibration_selected'],'native');self.assertIsNone(q['confirmed_route'])
+        hold['native']=r(1,.01)
+        self.assertEqual(confirm_competitive(times,cal,times,hold)['confirmed_route'],'native')

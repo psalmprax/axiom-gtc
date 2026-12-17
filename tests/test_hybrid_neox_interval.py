@@ -58,3 +58,17 @@ class NeoXIntervalTests(unittest.TestCase):
             try:y=np.concatenate([op.run(np.array([k],np.int64)) for k in ids])
             finally:op.close()
             self.assertTrue(check_neox_output(m,ids,y)['admitted'])
+
+    def test_strict_neox_receipt_and_replay(self):
+        from axiom_gtc.neox_interval import run_certified_neox,verify_neox_receipt
+        torch.manual_seed(17)
+        c=GPTNeoXConfig(vocab_size=16,hidden_size=8,num_hidden_layers=1,num_attention_heads=1,intermediate_size=16,max_position_embeddings=8,rotary_pct=.5,hidden_act='gelu')
+        m=GPTNeoXForCausalLM(c).eval().requires_grad_(False);ids=(1,3,7,9)
+        for bits in (32,16):
+            r,y=run_certified_neox(m,ids,os.environ['GTC_NATIVE_LIBRARY'],bits=bits,cached=True,budget=F(1,1000))
+            self.assertFalse(y.flags.writeable)
+            self.assertTrue(verify_neox_receipt(m,ids,y,r,max_budget=F(1,1000)))
+            self.assertFalse(verify_neox_receipt(m,ids,y,dict(r,error_upper_bound=F(0)),max_budget=F(1,1000)))
+            z=y.copy();z[0,0]+=1
+            self.assertFalse(verify_neox_receipt(m,ids,z,r,max_budget=F(1,1000)))
+            self.assertFalse(verify_neox_receipt(m,(1,3,7,8),y,r,max_budget=F(1,1000)))
