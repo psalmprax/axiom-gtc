@@ -35,8 +35,8 @@ def main():
     import pyarrow.parquet as pq
     from axiom_gtc.model_bundle import load_bundle
     from axiom_gtc.sharded_bundle import restore_sharded
-    p=argparse.ArgumentParser();p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--arm',choices=('dense','packed','int8','native'),required=True);p.add_argument('--sharded',action='store_true');p.add_argument('--max-tokens',type=int,default=512);p.add_argument('--window',type=int,default=64);p.add_argument('--stride',type=int,default=32);p.add_argument('--threads',type=int,default=1);a=p.parse_args()
-    if a.arm=='native' and not a.sharded:raise ValueError('native corpus requires sharded bundle')
+    p=argparse.ArgumentParser();p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--arm',choices=('dense','packed','int8','native','native-residual-prefill'),required=True);p.add_argument('--sharded',action='store_true');p.add_argument('--max-tokens',type=int,default=512);p.add_argument('--window',type=int,default=64);p.add_argument('--stride',type=int,default=32);p.add_argument('--threads',type=int,default=1);a=p.parse_args()
+    if a.arm.startswith('native') and not a.sharded:raise ValueError('native corpus requires sharded bundle')
     if not 0<=a.max_tokens<=1000000 or a.max_tokens==1 or not 1<=a.threads<=8:raise ValueError('corpus budget')
     torch.set_num_threads(a.threads);torch.set_float32_matmul_precision('highest')
     root=Path(a.path);source=json.loads((root/'source.json').read_text())
@@ -56,10 +56,11 @@ def main():
             with init_empty_weights(include_buffers=False):
                 return AutoModelForCausalLM.from_config(config,trust_remote_code=False,torch_dtype=torch.float32)
         kernel='int8' if a.arm=='int8' else 'prefill'
-        if a.arm=='native':
+        if a.arm.startswith('native'):
             from axiom_gtc.native_neox import NativeNeoX
             from types import SimpleNamespace
             native=NativeNeoX.from_bundle(config,root/'bundle',a.library,capacity=a.window,threads=a.threads)
+            if a.arm=='native-residual-prefill':native.enable_residual(.02,prefill=True)
             def model(input_ids,use_cache=False):
                 if use_cache:raise ValueError('corpus windows are independent')
                 native.reset()
@@ -72,6 +73,7 @@ def main():
             model=load_bundle(factory,root/'bundle',a.library,kernel=kernel);model.tie_weights()
     try:metrics=evaluate(model,ids,window=a.window,stride=a.stride)
     finally:
+        stats=None if native is None else native.residual_stats()
         if native is not None:native.close()
-    print(json.dumps(dict(dataset=DATASET,dataset_revision=REV,dataset_sha256=digest,split='test',token_ids_sha256=hashlib.sha256(ids.contiguous().numpy().tobytes()).hexdigest(),native_configured_threads=None if native is None else native.threads,tokenizer_model=source['path'],model_revision=source['revision'],arm=a.arm,full_test_split=ids.shape[1]==corpus_tokens,corpus_tokens=corpus_tokens,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,**metrics)),flush=True)
+    print(json.dumps(dict(dataset=DATASET,dataset_revision=REV,dataset_sha256=digest,split='test',token_ids_sha256=hashlib.sha256(ids.contiguous().numpy().tobytes()).hexdigest(),native_configured_threads=None if native is None else native.threads,native_residual_routes=stats,tokenizer_model=source['path'],model_revision=source['revision'],arm=a.arm,full_test_split=ids.shape[1]==corpus_tokens,corpus_tokens=corpus_tokens,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,**metrics)),flush=True)
 if __name__=='__main__':main()

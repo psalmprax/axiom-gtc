@@ -81,7 +81,7 @@ jobs:
             tokens=4096
             if [ "$FULL_SMALL_CORPUS" = true ]; then tokens=0; fi
           fi
-          for arm in dense packed native; do
+          for arm in dense packed native native-residual-prefill; do
             python benchmarks/standard_corpus.py --sharded --path build/native-model --library build/native/libaxiom_gtc_native.so --arm "$arm" --threads 2 --max-tokens "$tokens" --window 64 --stride 32 | tee "build/native-mixed-results/corpus-$arm.jsonl"
           done
           python benchmarks/compare_native_corpus.py build/native-mixed-results | tee build/native-mixed-results/corpus-comparison.jsonl
