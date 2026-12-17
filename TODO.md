@@ -308,3 +308,11 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 - [x] Finite shared-pencil precomputed coordinates and parity-aggregated free routes (32 to 28 pair calls); stronger factored direct baseline (16 calls), 2148 exact local comparisons. Geometry remains slower than factored direct; general recursive construction and proof verification remain open.
 
 - [x] Tested and rejected a reduced-lane sparse scheduling heuristic; negative paired results documented, no production change. Persistent scheduling calibration remains open.
+
+## Neural arithmetic research (new workstream)
+
+- [ ] Benchmark exact structured integer convolution versus SciPy direct/FFT, NumPy and textbook convolution; distinguish linear convolution from CNN cross-correlation.
+- [ ] Compare equivalent PyTorch and TensorFlow CPU/GPU convolution, quantized INT8/INT4 inference, sparse and low-rank/tensor-factorized layers, transformer linear layers and attention.
+- [ ] Discover exact weight structure in real trained models, with lossless compression, representation cost and preprocessing included. Evaluate approximate alternatives separately with accuracy tolerances.
+- [ ] Measure inference latency/throughput, model bytes, peak memory, energy, accuracy and training/backpropagation separately; independent held-out workloads and device-specific baselines. No neural-network superiority claim before matched evidence.
+- [x] Exact-size native-owned hybrid output and arbitrary-precision native multivariate sparse convolution, existing packed route retained. 2698 local native/portable checks. Public wrapper CI and matched performance evidence separate.

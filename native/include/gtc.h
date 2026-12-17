@@ -221,6 +221,22 @@ int gtc_sparse_arithmetic_hybrid(void* handle,const uint8_t* a,size_t an,const u
    sparse Horner for qualifying mixed inputs, no retry after rejection. */
 int gtc_sparse_arithmetic_recompress(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
     size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written);
+/* Optional ABI 10 exact-size allocated arithmetic results.
+   Caller receives malloc-owned bytes on success and must free using
+   gtc_arithmetic_buffer_free. On error: null output, written=0.
+   No dense output reservation, computation retry or retained result.
+   Inputs and output pointer slots must be disjoint.
+   Polynomial: LE32 count then each record has dim LE32 exponents,
+   LE32 coefficient payload length, canonical nonzero signed magnitude.
+   Sorted distinct exponent tuples, dim 1..16, exponents <=2^31-1,
+   <=100000 live terms, <=1000000 pairs, <=2^29 estimated bit work,
+   coefficient bit ceiling <=2^24, aggregate coefficient bits <=2^27
+   per input and output. Exact arbitrary-precision GMP coefficients. */
+int gtc_sparse_arithmetic_owned(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,int recompress,uint8_t** out,size_t* written);
+int gtc_polynomial_exact_owned(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t dim,size_t max_terms,size_t max_pairs,size_t max_bits,size_t max_input,size_t max_output,uint8_t** out,size_t* written);
+void gtc_arithmetic_buffer_free(void* out);
 int gtc_contract(const size_t *as, size_t ar, const char *const *av, size_t an,
                  const size_t *bs, size_t br, const char *const *bv, size_t bn,
                  const size_t *aa, const size_t *ba, size_t k, uint64_t work,

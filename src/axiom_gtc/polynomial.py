@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 from itertools import islice
 from math import gcd
+import ctypes as C
+import struct
 
 TERM_CAP=100000
 DEGREE_CAP=2**31-1
@@ -119,6 +121,8 @@ class SparsePolynomial:
             if carry:raise ArithmeticError('packed coefficient carry overflow')
             return SparsePolynomial(n,tuple(sorted(out)))
         if pairs>max_pairs or pairs*(aw+bw)>SPARSE_BIT_WORK:raise ValueError('sparse polynomial work budget')
+        if native_engine is not None:
+            return _native_sparse(self,other,native_engine,max_terms,max_pairs,max_coefficient_bits)
         result={}
         for x,c in a:
             for y,d in b:
@@ -128,3 +132,41 @@ class SparsePolynomial:
                 else:result.pop(key,None)
         if len(result)>max_terms or any(c.bit_length()>max_coefficient_bits for c in result.values()):raise ValueError('result polynomial budget')
         return SparsePolynomial(n,tuple(sorted(result.items())))
+
+def _native_sparse(a,b,engine,max_terms,max_pairs,max_bits):
+    """Native GMP sparse fallback; output framing is validated on decode."""
+    from .native import NativeInputLimit
+    lib=engine._lib
+    fn=getattr(lib,'gtc_polynomial_exact_owned',None)
+    release=getattr(lib,'gtc_arithmetic_buffer_free',None)
+    if fn is None or release is None:raise NotImplementedError('native exact polynomial unavailable')
+    S=C.c_size_t;V=C.c_void_p;P=C.c_char_p
+    fn.argtypes=[P,S,P,S,S,S,S,S,S,S,C.POINTER(V),C.POINTER(S)]
+    fn.restype=C.c_int;release.argtypes=[V];release.restype=None
+    dim=a.variables;header=struct.Struct('<'+'I'*dim+'I')
+    def encode(poly,remaining):
+        if remaining<4:raise NativeInputLimit('native polynomial input budget')
+        data=bytearray(struct.pack('<I',len(poly.terms)))
+        for powers,c in poly.terms:
+            size=1+(c.bit_length()+7)//8
+            if len(data)+header.size+size>remaining:raise NativeInputLimit('native polynomial input budget')
+            data.extend(header.pack(*powers,size));data.append(c<0)
+            data.extend(abs(c).to_bytes(size-1,'little'))
+        return bytes(data)
+    x=encode(a,engine._max_input_bytes);y=encode(b,engine._max_input_bytes-len(x))
+    out=V();written=S()
+    try:
+        engine._check(fn(x,len(x),y,len(y),dim,max_terms,max_pairs,max_bits,
+                         engine._max_input_bytes,engine._max_output_bytes,C.byref(out),C.byref(written)))
+        if not out.value or not 4<=written.value<=engine._max_output_bytes:raise RuntimeError('invalid native polynomial result')
+        data=C.string_at(out,written.value)
+    finally:
+        if out.value:release(out)
+    count=struct.unpack_from('<I',data)[0];pos=4;terms=[]
+    if count>max_terms:raise RuntimeError('invalid native polynomial count')
+    for _ in range(count):
+        *powers,size=header.unpack_from(data,pos);pos+=header.size
+        if size<2 or size>len(data)-pos or data[pos]>1 or not data[pos+size-1]:raise RuntimeError('invalid native polynomial coefficient')
+        c=int.from_bytes(data[pos+1:pos+size],'little');terms.append((tuple(powers),-c if data[pos] else c));pos+=size
+    if pos!=len(data):raise RuntimeError('invalid native polynomial framing')
+    return SparsePolynomial(dim,tuple(terms))

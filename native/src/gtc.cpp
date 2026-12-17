@@ -3549,18 +3549,25 @@ void hybrid_publish_dense(mpz_class& z,bool sign,uint8_t* out,size_t cap,size_t*
 }
 template<bool Recompress>
 static int sparse_arithmetic_hybrid_impl(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
-    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written,uint8_t** owned=nullptr) {
+    if(owned)*owned=nullptr;
     if(!written)return 1;
     *written=0;
     if(!scalar_limits_valid(max_input,max_output))return 1;
     ScalarTransportScope scope(max_input,max_output);
-    return guard([&]{
-        require(handle&&out&&max_bits&&max_bits<=16777216&&workers&&workers<=4);
+    std::unique_ptr<uint8_t,decltype(&std::free)> allocation(nullptr,&std::free);
+    const int status=guard([&]{
+        auto reserve=[&](size_t n){
+            check_output(0,n);
+            if(owned){allocation.reset(static_cast<uint8_t*>(std::malloc(n)));if(!allocation)throw std::bad_alloc();out=allocation.get();cap=n;}
+            else if(n>cap)throw OutputBudgetExceeded{};
+        };
+        require(handle&&(out||owned)&&max_bits&&max_bits<=16777216&&workers&&workers<=4);
         if(an>input_remaining||bn>input_remaining-an)throw InputBudgetExceeded{};
         auto& ws=*static_cast<SparseArithmeticScratch*>(handle);
         auto x=hybrid_decode(a,an,max_bits,ws.x),y=hybrid_decode(b,bn,max_bits,ws.y);
         const bool sign=x.negative!=y.negative;
-        if(!x.width||!y.width){check_output(0,2);if(cap<2)throw OutputBudgetExceeded{};out[0]=out[1]=0;*written=2;return;}
+        if(!x.width||!y.width){reserve(2);out[0]=out[1]=0;*written=2;return;}
         require(x.width+y.width-1<=max_bits);
         mpz_class u,v,z;
         const bool imported_x=Recompress&&x.dense,imported_y=Recompress&&y.dense;
@@ -3572,7 +3579,7 @@ static int sparse_arithmetic_hybrid_impl(void* handle,const uint8_t* a,size_t an
             sparse_convolve(ws,ws.x,ws.y,workers,hybrid_pairs);
             if(sparse_normalize(ws,max_bits,hybrid_terms)){
                 const size_t n=2+5*ws.result.size(),dense=2+(sparse_width(ws.result)+7)/8;
-                if(n<=dense){check_output(0,n);if(n>cap)throw OutputBudgetExceeded{};size_t used=0;sparse_publish(ws.result,sign,out+1,cap-1,&used);out[0]=0;*written=used+1;return;}
+                if(n<=dense){reserve(n);size_t used=0;sparse_publish(ws.result,sign,out+1,cap-1,&used);out[0]=0;*written=used+1;return;}
             }
         }
         // Only representation/work crossover selects dense; invalid input,
@@ -3593,15 +3600,18 @@ static int sparse_arithmetic_hybrid_impl(void* handle,const uint8_t* a,size_t an
             }
             const size_t width=mpz_sizeinbase(z.get_mpz_t(),2);require(width<=max_bits);
             if(hybrid_probe(z,width,ws.result)){
-                const size_t n=2+5*ws.result.size();check_output(0,n);if(n>cap)throw OutputBudgetExceeded{};
+                const size_t n=2+5*ws.result.size();reserve(n);
                 size_t used=0;sparse_publish(ws.result,sign,out+1,cap-1,&used);out[0]=0;*written=used+1;return;
             }
         }else{
             hybrid_materialize(u,a,an,ws.x,x);hybrid_materialize(v,b,bn,ws.y,y);
             mpz_mul(z.get_mpz_t(),u.get_mpz_t(),v.get_mpz_t());require(mpz_sizeinbase(z.get_mpz_t(),2)<=max_bits);
         }
+        reserve(2+(mpz_sizeinbase(z.get_mpz_t(),2)+7)/8);
         hybrid_publish_dense(z,sign,out,cap,written);
     });
+    if(status==0 && owned)*owned=allocation.release();
+    return status;
 }
 
 extern "C" int gtc_sparse_arithmetic_hybrid(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
@@ -3612,4 +3622,79 @@ extern "C" int gtc_sparse_arithmetic_hybrid(void* handle,const uint8_t* a,size_t
 extern "C" int gtc_sparse_arithmetic_recompress(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
     size_t max_bits,size_t workers,size_t max_input,size_t max_output,uint8_t* out,size_t cap,size_t* written) {
     return sparse_arithmetic_hybrid_impl<true>(handle,a,an,b,bn,max_bits,workers,max_input,max_output,out,cap,written);
+}
+
+extern "C" int gtc_sparse_arithmetic_owned(void* handle,const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t max_bits,size_t workers,size_t max_input,size_t max_output,int recompress,uint8_t** out,size_t* written) {
+    if(out)*out=nullptr;
+    if(written)*written=0;
+    if(!out||!written||(recompress!=0&&recompress!=1))return 1;
+    if(recompress)return sparse_arithmetic_hybrid_impl<true>(handle,a,an,b,bn,max_bits,workers,max_input,max_output,nullptr,0,written,out);
+    return sparse_arithmetic_hybrid_impl<false>(handle,a,an,b,bn,max_bits,workers,max_input,max_output,nullptr,0,written,out);
+}
+extern "C" void gtc_arithmetic_buffer_free(void* out){std::free(out);}
+namespace {
+using PolyKey=std::array<uint32_t,16>;
+struct PolyTerm {PolyKey key{};mpz_class value;};
+struct PolyInput {std::vector<PolyTerm> terms;PolyKey maxima{};size_t width=0;};
+PolyInput read_poly(const uint8_t* p,size_t bytes,size_t dim,size_t max_bits) {
+    require(p&&bytes>=4);
+    const size_t count=sparse_read32(p),header=4*dim+4;
+    require(count<=entries&&count<=(bytes-4)/(header+2));
+    PolyInput v;v.terms.reserve(count);size_t pos=4,total=0;
+    for(size_t i=0;i<count;++i){
+        require(bytes-pos>=header);
+        PolyTerm t;
+        for(size_t j=0;j<dim;++j){t.key[j]=sparse_read32(p+pos+4*j);require(t.key[j]<=2147483647U);v.maxima[j]=std::max(v.maxima[j],t.key[j]);}
+        require(v.terms.empty()||v.terms.back().key<t.key);
+        const size_t n=sparse_read32(p+pos+4*dim);pos+=header;
+        require(n>=2&&n<=bytes-pos&&p[pos]<=1&&p[pos+n-1]!=0&&n-1<=(max_bits+7)/8);
+        const size_t width=(n-2)*8+sizeof(unsigned)*8-__builtin_clz(static_cast<unsigned>(p[pos+n-1]));
+        require(width<=max_bits&&width<=134217728-total);total+=width;v.width=std::max(v.width,width);
+        import_dot_magnitude(t.value,p+pos+1,n-1);if(p[pos])mpz_neg(t.value.get_mpz_t(),t.value.get_mpz_t());
+        pos+=n;v.terms.push_back(std::move(t));
+    }
+    require(pos==bytes);return v;
+}
+}
+extern "C" int gtc_polynomial_exact_owned(const uint8_t* a,size_t an,const uint8_t* b,size_t bn,
+    size_t dim,size_t max_terms,size_t max_pairs,size_t max_bits,size_t max_input,size_t max_output,uint8_t** out,size_t* written) {
+    if(out)*out=nullptr;
+    if(written)*written=0;
+    if(!out||!written||!scalar_limits_valid(max_input,max_output))return 1;
+    ScalarTransportScope scope(max_input,max_output);
+    std::unique_ptr<uint8_t,decltype(&std::free)> allocation(nullptr,&std::free);
+    const int status=guard([&]{
+        require(dim&&dim<=16&&max_terms&&max_terms<=entries&&max_pairs&&max_pairs<=1000000&&max_bits&&max_bits<=16777216);
+        if(an>input_remaining||bn>input_remaining-an)throw InputBudgetExceeded{};
+        const auto x=read_poly(a,an,dim,max_bits),y=read_poly(b,bn,dim,max_bits);
+        std::map<PolyKey,mpz_class> result;
+        if(!x.terms.empty()&&!y.terms.empty()){
+            for(size_t j=0;j<dim;++j)require(x.maxima[j]<=2147483647U-y.maxima[j]);
+            require(x.terms.size()<=max_pairs/y.terms.size());
+            const size_t pairs=x.terms.size()*y.terms.size();
+            require(x.width+y.width<=536870912/pairs);
+            for(const auto& u:x.terms)for(const auto& v:y.terms){
+                PolyKey key{};for(size_t j=0;j<dim;++j)key[j]=u.key[j]+v.key[j];
+                auto it=result.try_emplace(key).first;
+                require(result.size()<=entries);
+                mpz_addmul(it->second.get_mpz_t(),u.value.get_mpz_t(),v.value.get_mpz_t());
+                if(it->second==0)result.erase(it);
+            }
+        }
+        require(result.size()<=max_terms);
+        size_t bytes=4,total=0;
+        for(const auto& e:result){const size_t width=mpz_sizeinbase(e.second.get_mpz_t(),2);require(width<=max_bits&&width<=134217728-total);total+=width;const size_t n=4*dim+5+(width+7)/8;check_output(bytes,n);bytes+=n;}
+        check_output(0,bytes);allocation.reset(static_cast<uint8_t*>(std::malloc(bytes)));if(!allocation)throw std::bad_alloc();
+        auto* p=allocation.get();sparse_write(p,result.size(),4);size_t pos=4;
+        for(const auto& e:result){
+            for(size_t j=0;j<dim;++j)sparse_write(p+pos+4*j,e.first[j],4);
+            const size_t n=1+(mpz_sizeinbase(e.second.get_mpz_t(),2)+7)/8;
+            sparse_write(p+pos+4*dim,n,4);pos+=4*dim+4;
+            size_t used=0;publish_dot(e.second,p+pos,n,&used);pos+=used;
+        }
+        *written=bytes;
+    });
+    if(status==0)*out=allocation.release();
+    return status;
 }

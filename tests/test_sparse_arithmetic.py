@@ -147,3 +147,20 @@ class SparseArithmeticTests(unittest.TestCase):
             p=ws.prepare_hybrid_integer(1<<65536)
             self.assertEqual(len(ws.multiply_hybrid(p,p,recompress=True)),7)
             with self.assertRaises(NativeOutputLimit):ws.multiply_hybrid(p,p)
+
+    def test_owned_hybrid_exact_size_and_release(self):
+        from axiom_gtc import hybrid_to_int
+        with self.engine.sparse_arithmetic_workspace() as ws:
+            a=ws.prepare_hybrid_integer(1<<4000000)
+            result=ws.multiply_hybrid(a,a,max_bits=2**24,recompress=True)
+            self.assertEqual(len(result),7)
+            self.assertEqual(hybrid_to_int(result),1<<8000000)
+            self.assertIsNone(ws._out)
+            # Dense output also uses the owned path; no retained dense buffer.
+            b=ws.prepare_hybrid_integer((1<<100000)-1)
+            self.assertEqual(hybrid_to_int(ws.multiply_hybrid(b,b)),((1<<100000)-1)**2)
+            self.assertIsNone(ws._out)
+            # Explicit old-library fallback remains valid.
+            ws._owned=None
+            self.assertEqual(hybrid_to_int(ws.multiply_hybrid(b,b)),((1<<100000)-1)**2)
+            self.assertIsNotNone(ws._out)

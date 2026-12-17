@@ -63,3 +63,25 @@ class PolynomialTests(unittest.TestCase):
         with self.assertRaises(ValueError):a.multiply(b,strategy='packed',max_packed_bits=8)
         x=Poly.from_terms(1,[((2**31-1,),1)])
         with self.assertRaises(ValueError):x.multiply(x)
+
+    def test_native_arbitrary_precision_sparse(self):
+        import os
+        from axiom_gtc import NativeEngine,NativeInputLimit,NativeOutputLimit
+        lib=os.environ.get('GTC_NATIVE_LIBRARY')
+        if not lib:self.skipTest('native library not configured')
+        engine=NativeEngine(lib)
+        r=random.Random(631)
+        for dim in (1,2,4,16):
+            for width in (8,128,1024,4096):
+                def make():
+                    terms={tuple(r.randrange(20) for _ in range(dim)):r.choice((-1,1))*(r.getrandbits(width)|1) for _ in range(12)}
+                    return Poly.from_terms(dim,terms.items())
+                a,b=make(),make()
+                self.assertEqual(a.multiply(b,strategy='sparse',native_engine=engine),a.multiply(b,strategy='sparse'))
+        a=Poly.from_terms(2,[((0,0),1),((1000000,2000000),-1)])
+        b=Poly.from_terms(2,[((0,0),1),((1000000,2000000),1)])
+        self.assertEqual(a.multiply(b,strategy='sparse',native_engine=engine),a.multiply(b,strategy='sparse'))
+        with self.assertRaises(NativeInputLimit):
+            a.multiply(b,strategy='sparse',native_engine=NativeEngine(lib,max_input_bytes=4))
+        with self.assertRaises(NativeOutputLimit):
+            a.multiply(b,strategy='sparse',native_engine=NativeEngine(lib,max_output_bytes=4))

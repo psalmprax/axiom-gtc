@@ -104,6 +104,14 @@ class SparseArithmeticWorkspace:
             recompress.argtypes=[V,P,S,P,S,S,S,S,S,V,S,C.POINTER(S)]
             recompress.restype=C.c_int
         self._recompress=recompress
+        owned=getattr(lib,'gtc_sparse_arithmetic_owned',None)
+        release=getattr(lib,'gtc_arithmetic_buffer_free',None)
+        if owned is not None and release is not None:
+            owned.argtypes=[V,P,S,P,S,S,S,S,S,C.c_int,C.POINTER(V),C.POINTER(S)]
+            owned.restype=C.c_int
+            release.argtypes=[V];release.restype=None
+        else:owned=None
+        self._owned=owned;self._release=release
         self._engine=engine;self._execute=execute;self._chain=chain
         self._lock=RLock();self._out=None;self._written=S()
         h=V()
@@ -240,6 +248,20 @@ class SparseArithmeticWorkspace:
         cap=2+(min(max_bits,aw+bw)+7)//8 if aw and bw else 2
         with self._lock:
             self._alive()
+            if self._owned is not None:
+                # The native publisher allocates only the chosen output size.
+                # Drop any older dense-sized scratch from legacy calls.
+                self._out=None
+                out=C.c_void_p();written=C.c_size_t()
+                try:
+                    self._engine._check(self._owned(self._handle,a,len(a),b,len(b),max_bits,workers,
+                        self._engine._max_input_bytes,self._engine._max_output_bytes,int(recompress),
+                        C.byref(out),C.byref(written)))
+                    if not out.value or not 2<=written.value<=min(cap,self._engine._max_output_bytes):
+                        raise RuntimeError('invalid owned hybrid output')
+                    return C.string_at(out,written.value)
+                finally:
+                    if out.value:self._release(out)
             return self._run(fn,(a,len(a),b,len(b),max_bits,workers),cap)
 
     def product_hybrid(self,operands,*,max_bits=2**21,workers=1,recompress=False):

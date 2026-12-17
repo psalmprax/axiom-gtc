@@ -1062,3 +1062,33 @@ At 192 and 256 terms both policies select four workers; differences
 there are measurement variation, not scheduler gains. The proposal
 is rejected: existing persistent lane policy retained. More
 representative holdouts and scheduling calibration remain open.
+
+## Exact-size owned outputs and native sparse polynomials
+
+Hybrid output now has an optional owned-buffer ABI, selected automatically
+by the current Python workspace when present. The native computation
+allocates the actual chosen representation after output admission, once;
+no retry or size-query recomputation. Caller copies the bytes and always
+frees through the matching library function. On failure the output
+pointer is null and written=0. Existing caller-buffer ABI preserved.
+Old libraries retain the prior buffer policy. New hybrid calls drop
+previous retained output scratch; native arithmetic scratch and dense
+operands can still require memory. Exact output allocation is not RSS.
+
+SparsePolynomial.multiply(..., strategy='sparse', native_engine=engine)
+now uses a native GMP map of exponent tuples and arbitrary-precision
+coefficients. The auto strategy also selects it when packing is not
+eligible and a native engine is explicitly provided. Sorted canonical
+binary input/output, exact mpz_addmul, cancellation, up to 16 variables,
+100000 live map entries, 1M pairs, 2^29 estimated pair bit work,
+2^24 coefficient bits and aggregate 2^27 coefficient bits per value.
+The live-map cap can reject products with excessive intermediate support
+even if final cancellation would fit. Native resource failures propagate;
+no retry. The packed native route remains available for compact supports.
+
+Local isolated strict C++17 normal and portable-import builds passed
+1349 checks each (2698 total) against independent Python arithmetic:
+owned success and null-on-rejection, zero, dense/sparse outputs, exact
+limits, 1..16-variable polynomials and 8..4096-bit coefficients,
+input/output, term and pair limits, malformed framing. Full public
+wrapper CI separate. Dedicated-hardware resource measurements remain open.
