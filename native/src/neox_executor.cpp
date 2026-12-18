@@ -20,6 +20,26 @@
 #endif
 namespace {
 using S=std::size_t;
+#ifdef GTC_NEOX_AVX
+__attribute__((target("avx2")))
+bool finite_batch_avx(const float*p,S n){
+ // An all-ones exponent denotes either sign of infinity or a NaN.
+ const auto exponent=_mm256_set1_epi32(0x7f800000);
+ auto bad=_mm256_setzero_si256();
+ S i=0;
+ for(;i+8<=n;i+=8){
+  const auto x=_mm256_castps_si256(_mm256_loadu_ps(p+i));
+  bad=_mm256_or_si256(bad,_mm256_cmpeq_epi32(_mm256_and_si256(x,exponent),exponent));
+ }
+ return !_mm256_movemask_epi8(bad)&&std::all_of(p+i,p+n,[](float a){return std::isfinite(a);});
+}
+#endif
+bool finite_batch(const float*p,S n){
+#ifdef GTC_NEOX_AVX
+ if(__builtin_cpu_supports("avx2"))return finite_batch_avx(p,n);
+#endif
+ return std::all_of(p,p+n,[](float a){return std::isfinite(a);});
+}
 float dot_f(const float*a,const float*b,S n){
  float s=0;for(S i=0;i<n;++i)s+=a[i]*b[i];return s;
 }
@@ -242,6 +262,7 @@ void unpack4_scaled(const uint8_t*w,float*out,S n,float scale){
 }
 #endif
 struct Matrix{
+ bool grouped64=false;
  S o=0,n=0;int bits=0;std::vector<float> f,s,b;std::vector<int8_t> q;std::vector<int16_t> q16;
  std::vector<double> l1;std::vector<int32_t> shift_sums;
  std::vector<uint8_t> q4,kind;std::vector<S> offset;S filled=0;
@@ -263,12 +284,20 @@ struct Matrix{
  }
  bool ready()const{return bits!=0&&(bits!=1||filled==o);}
  void lookup(S row,float*out)const{
+  if(grouped64){
+   for(S i=0;i<n;++i)out[i]=float(q[row*n+i])*s[(row*n+i)/64];
+   return;
+  }
   if(bits==1){const S j=offset[row];for(S i=0;i<n;++i){out[i]=kind[row]==32?f[j*n+i]:(kind[row]==4?float(nibble(q4[j*((n+1)/2)+i/2],i)):kind[row]==16?float(q16[j*n+i]):float(q[j*n+i]))*s[row];}return;}
   for(S i=0;i<n;++i)out[i]=bits==32?f[row*n+i]:(bits==8?float(q[row*n+i]):float(q16[row*n+i]))*s[row];
  }
  void lookup_fast(S row,float*out,bool avx)const{
 #ifdef GTC_NEOX_AVX
   if(avx){
+   if(grouped64){
+    for(S i=0;i<n;i+=64)unpack_scaled(q.data()+row*n+i,out+i,64,s[(row*n+i)/64]);
+    return;
+   }
    const S j=bits==1?offset[row]:row;const int k=bits==1?kind[row]:bits;
    if(k==32){std::copy_n(f.data()+j*n,n,out);return;}
    if(k==4){unpack4_scaled(q4.data()+j*((n+1)/2),out,n,s[row]);return;}
@@ -309,6 +338,7 @@ void panel32(const int16_t*w,const float*x,float*y,S n,S stride,const float*scal
 #endif
 struct Engine{
  S v,d,h,l,m,rot,cap,hd,pos=0,block_rows;int threads=1;float eps;bool parallel,tied;
+ std::vector<float> long_scores;
  std::vector<std::vector<int16_t>> panels;
  std::vector<Matrix> matrices;std::vector<std::vector<float>> norms;
  std::vector<float> keys,values,cosine,sine,x,u,qkv,query,att,attout,hidden,mlp,score,output;
@@ -336,6 +366,11 @@ struct Engine{
   return std::all_of(norms.begin(),norms.end(),[](const auto& a){return !a.empty();});
  }
  float rowdot(const Matrix&a,S j,const float*in)const{
+  if(a.grouped64){
+   float z=0;
+   for(S i=0;i<a.n;i+=64)z+=qd(a.q.data()+j*a.n+i,in+i,64)*a.s[(j*a.n+i)/64];
+   return z;
+  }
   if(a.bits==1){const S k=a.offset[j];switch(a.kind[j]){
    case 32:return fd(a.f.data()+k*a.n,in,a.n);
    case 4:return q4d(a.q4.data()+k*((a.n+1)/2),in,a.n)*a.s[j];
@@ -346,6 +381,7 @@ struct Engine{
  }
  bool set_residual(double tol,bool prefill){
   if(!std::isfinite(tol)||tol<0||tol>0.1||pos||!ready()||(prefill&&tol>0&&(blas_prefill||!panels.empty())))return false;
+  if(tol&&std::any_of(matrices.begin(),matrices.end(),[](const Matrix&a){return a.grouped64;}))return false;
   // Stage all allocations and metadata before publishing the new policy.
   // A failed allocation leaves the previously usable engine unchanged.
   const bool eligible=std::any_of(matrices.begin(),matrices.end(),[](const Matrix&a){return !a.q.empty()||!a.q4.empty();});
@@ -459,7 +495,7 @@ struct Engine{
   for(S index=0;index<matrices.size();++index){
    if(index==(tied?1:0))continue;
    const Matrix&a=matrices[index];
-   if(a.bits==32||a.o%32||a.o*a.n>67108864-total)continue;
+   if(a.grouped64||a.bits==32||a.o%32||a.o*a.n>67108864-total)continue;
    auto&p=next[index];p.resize(a.o*a.n);total+=p.size();
    for(S j=0;j<a.o;++j){
     const S k=a.bits==1?a.offset[j]:j;
@@ -482,8 +518,12 @@ struct Engine{
   if(enabled){
    if(openblas_get_num_threads()!=threads)return false;
    // Allocate before changing the active policy; replacement is bounded.
-   std::vector<float> scratch(tile*std::max(d,m));blas_workspace.swap(scratch);blas_rows=tile;blas_prefill=true;
-  }else{blas_prefill=false;blas_rows=128;std::vector<float>().swap(blas_workspace);}
+   std::vector<float> scratch(tile*std::max(d,m));
+   // Long causal attention reuses one head of up to 64 queries, at most
+   // 8 MiB beyond the bounded projection workspace.
+   std::vector<float> scores(cap>2048?64*cap:0);
+   long_scores.swap(scores);blas_workspace.swap(scratch);blas_rows=tile;blas_prefill=true;
+  }else{std::vector<float>().swap(long_scores);blas_prefill=false;blas_rows=128;std::vector<float>().swap(blas_workspace);}
   return true;
 #else
   (void)tile;return !enabled;
@@ -501,6 +541,10 @@ struct Engine{
     const float*b=a.b.empty()?nullptr:a.b.data()+j;
     S r=0;
     for(;r+12<=rows;r+=12)panel32<12>(w,in+r*a.n,out+r*a.o+j,a.n,a.o,a.s.data()+j,b);
+    if(r+8<=rows){
+     panel32<8>(w,in+r*a.n,out+r*a.o+j,a.n,a.o,a.s.data()+j,b);
+     r+=8;
+    }
     for(;r+4<=rows;r+=4)panel32<4>(w,in+r*a.n,out+r*a.o+j,a.n,a.o,a.s.data()+j,b);
     for(;r<rows;++r)panel32<1>(w,in+r*a.n,out+r*a.o+j,a.n,a.o,a.s.data()+j,b);
     if(a.bits==1)for(S k=j;k<j+32;++k)if(a.kind[k]==32)
@@ -597,7 +641,7 @@ struct Engine{
      else if(a.kind[j]==16)tile_quant(a.q16.data()+k*a.n,in+r0*a.n,a.n,count,tmp);
      else tile_quant(a.q.data()+k*a.n,in+r0*a.n,a.n,count,tmp);
      for(S t=0;t<count;++t)tmp[t]*=a.s[j];
-    }else if(avx&&(a.bits==8||a.bits==16)){
+    }else if(avx&&!a.grouped64&&(a.bits==8||a.bits==16)){
      if(a.bits==8)tile_quant(a.q.data()+j*a.n,in+r0*a.n,a.n,count,tmp);
      else tile_quant(a.q16.data()+j*a.n,in+r0*a.n,a.n,count,tmp);
      for(S t=0;t<count;++t)tmp[t]*=a.s[j];
@@ -616,6 +660,9 @@ struct Engine{
   const float scale=1/std::sqrt(float(hd));
   for(S layer=0;layer<l;++layer){
    const auto&n=norms[layer];const S slot=2+layer*4;
+#ifdef GTC_NEOX_OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && rows*d>=32768)
+#endif
    for(S row=0;row<rows;++row)norm(n.data(),n.data()+d,bx.data()+row*d,bu.data()+row*d);
    mat_batch(matrices[slot],bu.data(),bqkv.data(),rows);
    float*kc=keys.data()+layer*cap*d;float*vc=values.data()+layer*cap*d;
@@ -631,7 +678,7 @@ struct Engine{
    const S per=window ? emit_count/(rows/window) : emit_count;
    const S first=prune&&!window?emit_begin:0,active=prune?emit_count:rows;
    if(prune){
-    if(!std::all_of(bqkv.begin(),bqkv.begin()+rows*3*d,[](float a){return std::isfinite(a);}))return false;
+    if(!finite_batch(bqkv.data(),rows*3*d))return false;
     pruned_final_rows+=rows-active;
     if(!active)continue;
     if(window){
@@ -641,6 +688,33 @@ struct Engine{
       std::memmove(bx.data()+w*per*d,bx.data()+(w*window+emit_begin)*d,per*d*sizeof(float));
     }
    }
+#ifdef GTC_NEOX_BLAS
+   if(!window&&active>=16&&active<=64&&pos>=256&&!long_scores.empty()){
+    const S n=pos+first+active;
+    for(S j=0;j<h;++j){
+     float* weights=long_scores.data();
+     cblas_sgemm(CblasRowMajor,CblasNoTrans,CblasTrans,int(active),int(n),int(hd),
+                 scale,bqkv.data()+first*3*d+j*3*hd,int(3*d),kc+j*hd,int(d),
+                 0.f,weights,int(n));
+#ifdef GTC_NEOX_OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && active*n>=65536)
+#endif
+     for(S r=0;r<active;++r){
+      float* q=weights+r*n;
+      const S valid=pos+first+r+1;
+      const float mx=*std::max_element(q,q+valid);
+      double den=0;
+      for(S t=0;t<valid;++t){q[t]=std::exp(q[t]-mx);den+=q[t];}
+      const float inv=float(1./den);
+      for(S t=0;t<valid;++t)q[t]*=inv;
+      std::fill(q+valid,q+n,0.f);
+     }
+     cblas_sgemm(CblasRowMajor,CblasNoTrans,CblasNoTrans,int(active),int(hd),int(n),
+                 1.f,weights,int(n),vc+j*hd,int(d),0.f,batt.data()+j*hd,int(d));
+    }
+   }else
+#endif
+   {
 #ifdef GTC_NEOX_OPENMP
 #pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && active*d*(pos+rows)>=262144)
 #endif
@@ -661,16 +735,23 @@ struct Engine{
     for(S t=begin;t<=end;++t){const float p=float(scratch[t]/den);for(S i=0;i<hd;++i)z[i]+=p*vc[t*d+j*hd+i];}
    }
 
+   }
    mat_batch(matrices[slot+1],batt.data(),battout.data(),active);
    float*selected=bx.data()+first*d;
    if(!parallel){for(S i=0;i<active*d;++i)selected[i]+=battout[i];}
+#ifdef GTC_NEOX_OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && active*d>=32768)
+#endif
    for(S row=0;row<active;++row)norm(n.data()+2*d,n.data()+3*d,selected+row*d,bu.data()+row*d);
    mat_batch(matrices[slot+2],bu.data(),bhidden.data(),active);
+#ifdef GTC_NEOX_OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && active*m>=16384)
+#endif
    for(S i=0;i<active*m;++i){float&a=bhidden[i];a=.5f*a*(1+std::erf(a*.7071067811865475f));}
    mat_batch(matrices[slot+3],bhidden.data(),bmlp.data(),active);
    for(S i=0;i<active*d;++i)selected[i]+=parallel?battout[i]+bmlp[i]:bmlp[i];
   }
-  if(!std::all_of(bx.begin(),bx.begin()+rows*d,[](float a){return std::isfinite(a);}))return false;
+  if(!finite_batch(bx.data(),rows*d))return false;
   const auto&n=norms[l];const Matrix&head=matrices[tied?0:1];
   if(emit_count){
    if(single){
@@ -683,17 +764,20 @@ struct Engine{
     }
     mat_batch(head,bu.data(),out,emit_count);
    }
-   if(!std::all_of(out,out+emit_count*v,[](float a){return std::isfinite(a);}))return false;
+   if(!finite_batch(out,emit_count*v))return false;
   }
   pos+=rows;return true;
  }
 };
 bool finite(const float*p,S n){return p&&std::all_of(p,p+n,[](float a){return std::isfinite(a);});}
 }
-extern "C" void* gtc_neox_create(S v,S d,S h,S l,S m,S rot,S cap,float eps,float theta,int parallel,int tied){
+extern "C" void* gtc_neox_create_budget(S v,S d,S h,S l,S m,S rot,S cap,float eps,float theta,int parallel,int tied,S kv_budget){
  if(v<2||v>65536||d<4||d>4096||!h||h>d||d%h||!l||l>40||m<d||m>16384||rot<2||rot>d/h||rot%2||!cap||cap>32768||!std::isfinite(eps)||eps<=0||!std::isfinite(theta)||theta<=1||(parallel!=0&&parallel!=1)||(tied!=0&&tied!=1))return nullptr;
- if(l*cap*d>15000000||(2-S(tied))*v*d+l*(4*d*d+2*d*m)>8000000000ULL)return nullptr;
+ if(kv_budget>1073741824||l*cap*d>kv_budget/(2*sizeof(float))||(2-S(tied))*v*d+l*(4*d*d+2*d*m)>8000000000ULL)return nullptr;
  try{return new Engine(v,d,h,l,m,rot,cap,eps,theta,parallel!=0,tied!=0);}catch(...){return nullptr;}
+}
+extern "C" void* gtc_neox_create(S v,S d,S h,S l,S m,S rot,S cap,float eps,float theta,int parallel,int tied){
+ return gtc_neox_create_budget(v,d,h,l,m,rot,cap,eps,theta,parallel,tied,120000000);
 }
 extern "C" void gtc_neox_destroy(void*h){delete static_cast<Engine*>(h);}
 extern "C" int gtc_neox_matrix(void*h,S slot,const float*w,S wn,const float*b,S bn,int bits){
@@ -712,6 +796,23 @@ extern "C" int gtc_neox_packed_begin(void*h,S slot,const float*b,S bn){
  if(slot>=2){switch((slot-2)%4){case 0:o=3*e.d;break;case 1:o=e.d;break;case 2:o=e.m;break;default:o=e.d;n=e.m;break;}}
  if(b?(bn!=o||slot<2||!finite(b,bn)):bn!=0)return 1;
  try{Matrix a;a.o=o;a.n=n;a.bits=1;a.kind.resize(o);a.offset.resize(o);a.s.resize(o,1.f);if(b)a.b.assign(b,b+o);e.matrices[slot]=std::move(a);return 0;}catch(...){return 2;}
+}
+// One positive scale per 64 contiguous input features, body only. Begin
+// supplies the validated bias and dimensions. Never mix with row uploads.
+extern "C" int gtc_neox_grouped64(void*h,S slot,const int8_t*q,S count,const float*scales,S sn){
+ if(!h||!q||!scales||slot<2)return 1;
+ auto&e=*static_cast<Engine*>(h);
+ if(e.pos||slot>=e.matrices.size())return 1;
+ auto&a=e.matrices[slot];
+ if(a.bits!=1||a.filled||a.n%64||count!=a.o*a.n||sn!=count/64)return 1;
+ for(S i=0;i<sn;++i)
+  if(!(scales[i]>0&&scales[i]<=std::numeric_limits<float>::max()/128.f))return 1;
+ try{
+  std::vector<int8_t> weights(q,q+count);
+  std::vector<float> steps(scales,scales+sn);
+  a.s.swap(steps);a.q.swap(weights);a.grouped64=true;a.bits=8;
+  return 0;
+ }catch(...){return 2;}
 }
 extern "C" int gtc_neox_packed_rows(void*h,S slot,const int64_t*ids,S count,const void*w,S wn,const float*s,S sn,int bits){
  if(!h||!ids||!w||!count||(bits!=4&&bits!=8&&bits!=16&&bits!=32))return 1;
@@ -752,7 +853,7 @@ extern "C" int gtc_neox_buffer_capacity(void*h,uint64_t*out,S count){
  for(const auto&p:e.panels)weights+=p.capacity()*sizeof(int16_t);
  for(const auto&a:e.norms)weights+=a.capacity()*sizeof(float);
  const uint64_t kv=(e.keys.capacity()+e.values.capacity())*sizeof(float);
- const uint64_t scratch=(e.cosine.capacity()+e.sine.capacity()+e.x.capacity()+e.u.capacity()+e.qkv.capacity()+e.query.capacity()+e.att.capacity()+e.attout.capacity()+e.hidden.capacity()+e.mlp.capacity()+e.score.capacity()+e.output.capacity()+e.bx.capacity()+e.bu.capacity()+e.bqkv.capacity()+e.batt.capacity()+e.battout.capacity()+e.bhidden.capacity()+e.bmlp.capacity()+e.batch_scores.capacity())*sizeof(float);
+ const uint64_t scratch=(e.long_scores.capacity()+e.cosine.capacity()+e.sine.capacity()+e.x.capacity()+e.u.capacity()+e.qkv.capacity()+e.query.capacity()+e.att.capacity()+e.attout.capacity()+e.hidden.capacity()+e.mlp.capacity()+e.score.capacity()+e.output.capacity()+e.bx.capacity()+e.bu.capacity()+e.bqkv.capacity()+e.batt.capacity()+e.battout.capacity()+e.bhidden.capacity()+e.bmlp.capacity()+e.batch_scores.capacity())*sizeof(float);
  uint64_t residual=e.prepared.q0.capacity()+e.prepared.q1.capacity();for(const auto&p:e.batch_prepared)residual+=p.q0.capacity()+p.q1.capacity();
  out[0]=weights;out[1]=kv;out[2]=scratch;out[3]=residual;out[4]=e.blas_workspace.capacity()*sizeof(float);return 0;
 }
@@ -822,7 +923,8 @@ int run_range(void*h,const int64_t*ids,S count,float*out,S out_n,S first,S emit_
  const auto rollback=[&](){e.pos=before;e.residual_rows=prior_residual;e.fallback_rows=prior_fallback;e.pruned_final_rows=prior_pruned;return 2;};
  try{
  for(S i=0;i<count;){
-  const S rows=std::min(S(64),count-i);
+  // Reuse each packed weight panel for the complete short prompt.
+  const S rows=std::min(e.panels.empty()?S(64):e.block_rows,count-i);
   if(rows>=4){
    const S lo=std::max(i,first),hi=std::min(i+rows,end),take=hi>lo?hi-lo:0;
    if(!e.batch(ids+i,rows,out+written*e.v,take?lo-i:0,take,single)){return rollback();}
@@ -846,13 +948,13 @@ extern "C" int gtc_neox_windows(void*h,const int64_t*ids,S batch,S width,S first
  auto&e=*static_cast<Engine*>(h);
  if(!e.ready()||e.pos||batch>e.block_rows/width||out_n!=batch*count*e.v)return 1;
  for(S i=0;i<batch*width;++i)if(ids[i]<0||S(ids[i])>=e.v)return 1;
- const auto used=e.residual_rows,skipped=e.fallback_rows;
+ const auto used=e.residual_rows,skipped=e.fallback_rows,pruned=e.pruned_final_rows;
  try{
   const bool ok=e.batch(ids,batch*width,out,first,batch*count,false,width);
   e.pos=0;
   if(ok)return 0;
  }catch(...){e.pos=0;}
- e.residual_rows=used;e.fallback_rows=skipped;return 2;
+ e.residual_rows=used;e.fallback_rows=skipped;e.pruned_final_rows=pruned;return 2;
 }
 extern "C" int gtc_neox_run(void*h,const int64_t*ids,S count,float*out,S out_n,int last){
  if(!count||(last!=0&&last!=1))return 1;

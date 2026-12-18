@@ -1,8 +1,10 @@
 # AXIOM-GTC — reference kernels
 
+[Sustained inference, resident 6.9B and training validation](docs/SUSTAINED_VALIDATION_2026-12-18.md) records the latest measured results and remaining acceptance gaps.
+
 **A bounded exact-arithmetic, tensor-compiler and neural-execution research project.** The reference foundation is an exact-arithmetic library. The continuation branch additionally implements bounded integer IR, code generation, structured tensor execution, compressed checkpoints, native transformer inference and independent numerical verification. These experimental capabilities do not constitute a universal compiler, custom ISA or validated hardware platform.
 
-**Current technical checkpoint:** [2026-12-17 implementation status, verified benchmarks and open limitations](docs/CURRENT_STATE_2026-12-17.md).
+Earlier technical checkpoint from [2026-12-17 implementation status, verified benchmarks and open limitations](docs/CURRENT_STATE_2026-12-17.md).
 
 Current focus: exact sparse contraction and measurable execution costs. C++17/GMP provides the native kernels; Python provides an independent reference and interface. The small Rust crate demonstrates checked integer arithmetic and C ABI interoperability, not a replacement engine.
 

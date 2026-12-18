@@ -10,6 +10,10 @@ on:
         description: 'Exact 40-hex source revision'
         default: c0e3eee36dc47af0c49f361c74cfe459c09f7f23
         required: true
+      run_full_dense:
+        description: 'Also materialize the complete dense model and bundle on a high-memory runner'
+        type: boolean
+        default: false
       run_gpu:
         description: 'Run dedicated Ampere+ validation'
         type: boolean
@@ -22,6 +26,8 @@ jobs:
     timeout-minutes: 360
     env:
       PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: '2'
+      RUN_FULL_DENSE: ${{ inputs.run_full_dense }}
       MODEL_ID: ${{ inputs.model }}
       MODEL_REVISION: ${{ inputs.revision }}
       HF_HUB_DISABLE_TELEMETRY: '1'
@@ -40,6 +46,14 @@ jobs:
           if [[ "$MODEL_ID" = EleutherAI/pythia-6.9b && "$MODEL_REVISION" = c0e3eee36dc47af0c49f361c74cfe459c09f7f23 ]]; then
             checkpoint=$(python -c 'import os,huggingface_hub as h; print(h.snapshot_download(os.environ["MODEL_ID"],revision=os.environ["MODEL_REVISION"],allow_patterns=["*.json","*.safetensors"]))')
             python benchmarks/streamed_neox.py "$checkpoint" --large | tee build/large-evidence/streamed.jsonl
+            export GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so"
+            for phase in reference resident; do
+              python benchmarks/resident_neox.py "$checkpoint" --large --phase "$phase" --reference build/large-reference.safetensors | tee "build/large-evidence/$phase.jsonl"
+            done
+            for phase in reference resident; do
+              python benchmarks/resident_neox.py "$checkpoint" --large --extended --grouped --phase "$phase" --reference build/large-extended.safetensors | tee "build/large-evidence/grouped-$phase.jsonl"
+            done
+            if [[ "$RUN_FULL_DENSE" != true ]]; then exit 0; fi
           fi
           for arm in prepare dense packed int8; do
             python benchmarks/billion_sharded.py --model-id "$MODEL_ID" --revision "$MODEL_REVISION" --parameter-cap 8000000000 --joint-vocab --arm "$arm" --path build/large-model --library build/native/libaxiom_gtc_native.so | tee "build/large-evidence/$arm.jsonl"

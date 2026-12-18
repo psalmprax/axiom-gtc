@@ -4,7 +4,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
-from axiom_gtc.model_resource import ModelReceipt,select_model
+from axiom_gtc.model_resource import ModelReceipt,select_model,select_for_mix
 
 
 def main():
@@ -17,7 +17,11 @@ def main():
     p.add_argument('--require-corpus',action='store_true')
     p.add_argument('--workload',choices=('balanced','decode','prefill','corpus','memory'),
                    default='balanced')
+    p.add_argument('--mix',nargs=3,type=int,metavar=('PREFILLS','DECODES','CORPORA'))
+    p.add_argument('--memory-ms-per-gib',type=float,default=0.)
     a = p.parse_args()
+    if a.mix is None and a.memory_ms_per_gib or a.mix and a.workload != 'balanced':
+        p.error('supply --mix with the memory price and without a single workload')
     root, out = a.path, a.receipts
     src = json.loads((root/'source.json').read_text())
     fixture = hashlib.sha256((root/'fixture.safetensors').read_bytes()).hexdigest()
@@ -68,7 +72,12 @@ def main():
                                     peak*1024,delta,agreement,corpus_seconds=elapsed))
     options = dict(max_nll_delta=a.max_nll_delta,min_top1=a.min_top1,
                    max_peak_bytes=int(a.max_peak_gib*2**30))
-    front, report = select_model(tuple(records),workload=a.workload,**options)
+    if a.mix is None:
+        front, report = select_model(tuple(records),workload=a.workload,**options)
+    else:
+        front, report = select_for_mix(tuple(records),prefills=a.mix[0],decodes=a.mix[1],
+                                       corpora=a.mix[2],memory_ms_per_gib=a.memory_ms_per_gib,
+                                       **options)
     report['by_workload'] = {k:select_model(tuple(records),workload=k,**options)[1]['selected']
                              for k in report['measured_costs']}
     scope = 'matched fixture plus pinned corpus subset' if corpus else 'fixed teacher-forced fixture'

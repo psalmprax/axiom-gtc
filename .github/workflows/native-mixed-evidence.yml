@@ -8,7 +8,7 @@ on:
         default: false
   push:
     branches: ['feature/native-transformer-continuation']
-    paths: ['src/axiom_gtc/native_neox.py','native/src/neox_executor.cpp','benchmarks/native_mixed_bundle.py','benchmarks/compare_model_receipts.py','benchmarks/standard_corpus.py','benchmarks/onnx_native_model.py','.github/workflows/native-mixed-evidence.yml']
+    paths: ['native/src/corpus_score.cpp','src/axiom_gtc/corpus_score.py','benchmarks/paired_corpus.py','benchmarks/pretrained_long_neox.py','benchmarks/full_model_adaptation.py','src/axiom_gtc/adaptive_checkpoint.py','src/axiom_gtc/native_neox.py','native/src/neox_executor.cpp','benchmarks/native_mixed_bundle.py','benchmarks/compare_model_receipts.py','benchmarks/standard_corpus.py','benchmarks/onnx_native_model.py','.github/workflows/native-mixed-evidence.yml']
 permissions:
   contents: read
 jobs:
@@ -110,8 +110,14 @@ jobs:
           if [ "$LABEL" = pythia-70m-adaptive ]; then
             export GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so"
             python benchmarks/paired_corpus.py --path build/native-model --library "$GTC_NATIVE_LIBRARY" | tee build/native-mixed-results/holdout.jsonl
+            panels=()
+            if grep -qw avx512bw /proc/cpuinfo; then panels=(--panels); fi
+            for scoring in native both; do
+              python benchmarks/paired_corpus.py --path build/native-model --library "$GTC_NATIVE_LIBRARY" "${panels[@]}" --scoring "$scoring" --offset 98304 | tee "build/native-mixed-results/paired-$scoring.jsonl"
+            done
+            python benchmarks/pretrained_long_neox.py | tee build/native-mixed-results/pretrained-long.jsonl
             python benchmarks/long_neox.py | tee build/native-mixed-results/long-context.jsonl
-            python benchmarks/full_model_adaptation.py | tee build/native-mixed-results/adaptation.jsonl
+            python benchmarks/full_model_adaptation.py --steps 128 --seeds 4321 4322 4323 | tee build/native-mixed-results/adaptation.jsonl
           fi
           python benchmarks/compare_native_corpus.py build/native-mixed-results build/native-model | tee build/native-mixed-results/corpus-comparison.jsonl
           python benchmarks/compare_model_receipts.py --path build/native-model --receipts build/native-mixed-results --require-corpus | tee build/native-mixed-results/joint-admission.jsonl

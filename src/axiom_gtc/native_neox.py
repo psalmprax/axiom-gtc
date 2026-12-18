@@ -6,13 +6,26 @@ and validated mixed-precision sharded checkpoints.
 import ctypes as C
 from threading import RLock
 import numpy as np
+
+
+def blas_tile_rows(width, requested=512):
+    """Align the projection tile to 32 rows within the 8 MiB FP32 limit."""
+    if type(width) is not int or not 1 <= width <= 16384:
+        raise ValueError('invalid projection width')
+    if type(requested) is not int or not 32 <= requested <= 1024:
+        raise ValueError('invalid tile request')
+    return min(requested, (8 << 20)//(4*width))//32*32
+
+
 class NativeNeoX:
-    def __init__(self,model,library,*,bits=32,vocab_bits=None,capacity=128,threads=1,_packed=False):
+    def __init__(self,model,library,*,bits=32,vocab_bits=None,capacity=128,threads=1,kv_budget=120000000,_packed=False,_tensor=None,_group_size=None):
         import torch
         from transformers import GPTNeoXForCausalLM
-        if type(model) is not GPTNeoXForCausalLM or model.training or any(t.requires_grad or t.device.type!='cpu' or t.dtype!=torch.float32 for t in model.parameters()) or bits not in (8,16,32) or vocab_bits not in (None,8,16,32) or type(threads) is not int or not 1<=threads<=8:raise ValueError('frozen CPU GPTNeoX FP32 source required')
+        if type(model) is not GPTNeoXForCausalLM or model.training or any(t.requires_grad or t.device.type!=('cpu' if _tensor is None else 'meta') or t.dtype!=torch.float32 for t in model.parameters()) or bits not in (8,16,32) or vocab_bits not in (None,8,16,32) or type(threads) is not int or not 1<=threads<=8:raise ValueError('frozen CPU GPTNeoX FP32 source required')
         c=model.config;self.v=c.vocab_size;self.d=c.hidden_size;self.depth=c.num_hidden_layers;self.cap=capacity;self.position=0;self.bits=bits;self.vocab_bits=bits if vocab_bits is None else vocab_bits
         if c.hidden_act!='gelu' or getattr(c,'rope_scaling',None) is not None or type(capacity) is not int or not 1<=capacity<=min(c.max_position_embeddings,32768):raise ValueError('unsupported NeoX config')
+        self.projection_width = max(c.intermediate_size,self.d)
+        module_names = {id(mod):name for name,mod in model.named_modules()}
         rot=int(c.hidden_size//c.num_attention_heads*c.rotary_pct)
         theta=float(getattr(c,'rope_theta',c.rotary_emb_base));tied=(model.gpt_neox.embed_in.table is model.embed_out.table if hasattr(model.gpt_neox.embed_in,'table') else model.gpt_neox.embed_in.weight is model.embed_out.weight)
         self._lib=C.CDLL(str(library));self._lock=RLock();self._handle=None
@@ -26,12 +39,68 @@ class NativeNeoX:
         lib.gtc_neox_weight_bytes.argtypes=[C.c_void_p];lib.gtc_neox_weight_bytes.restype=C.c_size_t
         lib.gtc_neox_reset.argtypes=[C.c_void_p];lib.gtc_neox_reset.restype=C.c_int
         lib.gtc_neox_run.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_int];lib.gtc_neox_run.restype=C.c_int
-        self._handle=lib.gtc_neox_create(self.v,self.d,c.num_attention_heads,self.depth,c.intermediate_size,rot,capacity,c.layer_norm_eps,theta,int(c.use_parallel_residual),int(tied))
+        if type(kv_budget) is not int or not 1 <= kv_budget <= 1 << 30:
+            raise ValueError('KV budget')
+        args = (self.v,self.d,c.num_attention_heads,self.depth,c.intermediate_size,
+                rot,capacity,c.layer_norm_eps,theta,int(c.use_parallel_residual),int(tied))
+        if kv_budget == 120000000:
+            self._handle = lib.gtc_neox_create(*args)
+        else:
+            fn = lib.gtc_neox_create_budget
+            fn.argtypes = lib.gtc_neox_create.argtypes+[C.c_size_t]
+            fn.restype = C.c_void_p
+            self._handle = fn(*args,kv_budget)
         if not self._handle:raise ValueError('NeoX native budget')
         lib.gtc_neox_threads.argtypes=[C.c_void_p,C.c_int];lib.gtc_neox_threads.restype=C.c_int
         self.threads=int(lib.gtc_neox_threads(self._handle,threads))
         if not self.threads:self.close();raise ValueError('native thread policy')
         def matrix(slot,mod,shape):
+            if _tensor is not None:
+                name = module_names[id(mod)]
+                precision = self.vocab_bits if slot < 2 else self.bits
+                bias = None
+                if getattr(mod,'bias',None) is not None:
+                    bias = _tensor(name+'.bias')
+                    if bias.shape != (shape[0],) or not bias.is_floating_point():
+                        raise ValueError('checkpoint bias')
+                    bias = bias.float().contiguous().numpy()
+                if lib.gtc_neox_packed_begin(self._handle,slot,None if bias is None else bias.ctypes.data,
+                                              0 if bias is None else bias.size):
+                    raise ValueError('checkpoint matrix begin')
+                # Keep only one mapped source projection and one integer
+                # projection in Python. Conversion scratch is row-bounded.
+                weight = _tensor(name+'.weight')
+                if tuple(weight.shape) != shape or not weight.is_floating_point():
+                    raise ValueError('checkpoint matrix shape')
+                limit = 2**(precision-1)-1
+                q = torch.empty(shape,dtype=torch.int8 if precision==8 else torch.int16)
+                grouped = slot>=2 and _group_size==64
+                width = 64 if grouped else shape[1]
+                scales = torch.empty((shape[0],shape[1]//width),dtype=torch.float32)
+                for i in range(0,len(weight),256):
+                    w = weight[i:i+256].float()
+                    if not torch.isfinite(w).all():
+                        raise ValueError('nonfinite checkpoint')
+                    blocks = w.reshape(len(w),-1,width)
+                    scale = (blocks.abs().amax(2)/limit).clamp_min(1e-30)
+                    scales[i:i+len(w)] = scale
+                    q[i:i+len(w)].view_as(blocks).copy_(
+                        (blocks/scale[:,:,None]).round_().clamp_(-limit,limit))
+                del blocks, w
+                del weight
+                if grouped:
+                    fn = lib.gtc_neox_grouped64
+                    fn.argtypes = [C.c_void_p,C.c_size_t]*3
+                    fn.restype = C.c_int
+                    if fn(self._handle,slot,q.data_ptr(),q.numel(),scales.data_ptr(),scales.numel()):
+                        raise ValueError('grouped projection upload')
+                    return
+                ids = np.arange(shape[0],dtype=np.int64)
+                if lib.gtc_neox_packed_rows(self._handle,slot,ids.ctypes.data,len(ids),
+                                            q.data_ptr(),q.numel(),scales.data_ptr(),
+                                            scales.numel(),precision):
+                    raise ValueError('checkpoint projection upload')
+                return
             if _packed and (hasattr(mod,'ops') or hasattr(mod,'table')):
                 bias=getattr(mod,'bias',None);b=None if bias is None else bias.detach().contiguous().numpy()
                 if lib.gtc_neox_packed_begin(self._handle,slot,None if b is None else b.ctypes.data,0 if b is None else b.size):raise ValueError('packed matrix begin')
@@ -64,7 +133,15 @@ class NativeNeoX:
             if lib.gtc_neox_matrix(self._handle,slot,w.ctypes.data,w.size,None if b is None else b.ctypes.data,0 if b is None else b.size,self.vocab_bits if slot<2 else bits):raise ValueError('native matrix rejected')
         def norm(layer,*mods):
             if any(m.eps!=c.layer_norm_eps or tuple(m.weight.shape)!=(self.d,) or tuple(m.bias.shape)!=(self.d,) for m in mods):raise ValueError('normalization shape')
-            w=np.concatenate([t.detach().contiguous().numpy() for m in mods for t in (m.weight,m.bias)])
+            if _tensor is None:
+                tensors = [t for m in mods for t in (m.weight,m.bias)]
+            else:
+                tensors = [_tensor(module_names[id(m)]+suffix)
+                           for m in mods for suffix in ('.weight','.bias')]
+                if any(t.shape != (self.d,) or not t.is_floating_point() for t in tensors):
+                    raise ValueError('checkpoint normalization shape')
+                tensors = [t.float() for t in tensors]
+            w = np.concatenate([t.detach().contiguous().numpy() for t in tensors])
             if lib.gtc_neox_norm(self._handle,layer,w.ctypes.data,w.size):raise ValueError('native norm rejected')
         try:
             matrix(0,model.gpt_neox.embed_in,(self.v,self.d))
@@ -77,6 +154,42 @@ class NativeNeoX:
             norm(self.depth,model.gpt_neox.final_layer_norm)
             self.weight_bytes=int(lib.gtc_neox_weight_bytes(self._handle));self.cache_bytes=2*self.depth*self.cap*self.d*4
         except BaseException:self.close();raise
+    @classmethod
+    def from_safetensors(cls, config, path, library, *, capacity=64, threads=2,
+                         bits=8, vocab_bits=16, group_size=None, kv_budget=120000000):
+        """Load a trusted local NeoX snapshot into a resident integer engine."""
+        import json
+        from pathlib import Path
+        import torch
+        from safetensors import safe_open
+        from transformers import GPTNeoXForCausalLM
+        if bits not in (8,16) or vocab_bits not in (8,16):
+            raise ValueError('resident precision')
+        if group_size is not None and (type(group_size) is not int or group_size!=64 or
+                bits!=8 or config.hidden_size%64 or config.intermediate_size%64):
+            raise ValueError('grouped INT8 requires 64-aligned projections')
+        root = Path(path)
+        index = root/'model.safetensors.index.json'
+        files = None
+        if index.is_file():
+            if index.stat().st_size > 1_000_000:
+                raise ValueError('checkpoint index budget')
+            files = json.loads(index.read_text())['weight_map']
+            if not isinstance(files,dict) or not files:
+                raise ValueError('checkpoint index')
+
+        def tensor(name):
+            file = 'model.safetensors' if files is None else files[name]
+            if type(file) is not str or Path(file).name != file or not file.endswith('.safetensors'):
+                raise ValueError('checkpoint file name')
+            with safe_open(root/file,framework='pt',device='cpu') as src:
+                return src.get_tensor(name)
+
+        with torch.device('meta'):
+            model = GPTNeoXForCausalLM(config).eval().requires_grad_(False)
+        return cls(model,library,bits=bits,vocab_bits=vocab_bits,capacity=capacity,
+                   threads=threads,_tensor=tensor,_group_size=group_size,kv_budget=kv_budget)
+
     @classmethod
     def from_bundle(cls,config,path,library,*,capacity=128,threads=1):
         """Restore validated sharded payloads, then copy packed rows to native.

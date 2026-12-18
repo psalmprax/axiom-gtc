@@ -49,7 +49,9 @@ class Evidence(unittest.TestCase):
                 return self.l(x)+self.l(x)
         model = Net().eval().requires_grad_(False)
         source = torch.fx.symbolic_trace(model)
-        g, report = compile_shared_graph(model)
+        from axiom_gtc.fx_roundoff import verify
+        g, report = compile_shared_graph(model,input_width=8,input_radius=1)
+        self.assertTrue(verify(source,g,8,1,report['binary32_certificate']))
         self.assertEqual(verify_shared_graph(source,g),report['expression_sha256'])
         g.l.weight[0,0] += 1
         with self.assertRaises(ValueError):
@@ -63,7 +65,7 @@ class Evidence(unittest.TestCase):
         import sys
         from pathlib import Path
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'benchmarks'))
-        from standard_corpus import evaluate
+        from standard_corpus import evaluate,reference_score
         for n in (2,7,32,63,64,65,123,128,255,256,257):
             ids = torch.arange(n)[None]
             def selected(x, first, count):
@@ -73,6 +75,16 @@ class Evidence(unittest.TestCase):
                 evaluate(None,ids,window=32,stride=13,selected_logits=selected,
                          batch_size=batch,predictions=preds)
                 self.assertEqual(preds,list(range(1,n)))
+                replay = []
+                checked = evaluate(None,ids,window=32,stride=13,selected_logits=selected,
+                                   batch_size=batch,predictions=replay,scorer=reference_score)
+                self.assertEqual(preds,replay)
+                if os.getenv('GTC_NATIVE_LIBRARY'):
+                    from axiom_gtc.corpus_score import CorpusScorer
+                    scorer = CorpusScorer(os.environ['GTC_NATIVE_LIBRARY'],64,threads=1)
+                    actual = evaluate(None,ids,window=32,stride=13,selected_logits=selected,
+                                      batch_size=batch,scorer=scorer)
+                    self.assertAlmostEqual(checked['nll'],actual['nll'],places=6)
 
     @unittest.skipUnless(os.getenv('GTC_NATIVE_LIBRARY'),'native optional')
     def test_native_boundaries(self):
@@ -130,6 +142,15 @@ class Evidence(unittest.TestCase):
                 x = (np.arange(4*length,dtype=np.int64)%96).reshape(4,length)
                 np.testing.assert_allclose(fast.windows(x,1,length-1),
                                            ref.windows(x,1,length-1),rtol=5e-5,atol=5e-5)
+            fast.enable_final_layer_pruning()
+            for length in (8,65,128,255):
+                x = np.arange(length+1,dtype=np.int64)%96
+                ref.reset()
+                fast.reset()
+                expected = ref.run(x)
+                y = fast.run(x[:-1],last_only=True)
+                np.testing.assert_allclose(y[0],expected[-2],rtol=5e-5,atol=5e-5)
+                np.testing.assert_allclose(fast.run(x[-1:])[0],expected[-1],rtol=5e-5,atol=5e-5)
 
 
 class CorpusEvidence(unittest.TestCase):
@@ -158,6 +179,19 @@ class CorpusEvidence(unittest.TestCase):
             self.assertEqual(report['corpus_only_selection'],'native')
             self.assertTrue(report['arms']['native']['passes_corpus_targets'])
             self.assertFalse(report['arms']['packed']['passes_corpus_targets'])
+            for name in ('dense-windows','native-windows'):
+                # Different top-1 than unbatched dense. Only the matched
+                # window reference is a valid quality and speed control.
+                data = bytes([2,0,0,0])*10
+                (root/f'predictions-{name}.bin').write_bytes(data)
+                sample = dict(row,arm=name,batch_size=4,nll=2.1,
+                              elapsed_seconds=1.5 if name=='dense-windows' else 1.,
+                              prediction_sha256=hashlib.sha256(data).hexdigest())
+                (root/f'corpus-{name}.jsonl').write_text(json.dumps(sample))
+            result = compare(root,root)['arms']['native-windows']
+            self.assertTrue(result['passes_corpus_targets'])
+            self.assertEqual(result['matched_dense_speedup'],1.5)
+            self.assertEqual(result['nll_delta'],0)
             (root/'predictions-native.bin').write_bytes(bytes(1))
             with self.assertRaises(ValueError):
                 compare(root,root)

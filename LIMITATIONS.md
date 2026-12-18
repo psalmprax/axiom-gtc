@@ -1,6 +1,6 @@
 # Supported scope and known limitations
 
-[18 December workload validation and open targets](docs/WORKLOAD_VALIDATION_2026-12-18.md) supersedes the earlier checkpoint for the twelve inference, training and hardening priorities.
+[Sustained inference, resident 6.9B and training validation](docs/SUSTAINED_VALIDATION_2026-12-18.md) records the latest measured results and remaining acceptance gaps. See the [earlier workload checkpoint](docs/WORKLOAD_VALIDATION_2026-12-18.md) for the previous baseline.
 
 **Earlier continuation register:** [2026-12-17 technical checkpoint](docs/CURRENT_STATE_2026-12-17.md) separates verified scope, new experimental implementation, open engineering/research objectives and external hardware blockers. The reference baseline notes below are historical and remain applicable to their stated scope.
 

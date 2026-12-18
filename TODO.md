@@ -1,6 +1,6 @@
 # AXIOM-GTC — Master TODO and research gates
 
-[18 December workload validation and open targets](docs/WORKLOAD_VALIDATION_2026-12-18.md) supersedes the earlier checkpoint for the twelve inference, training and hardening priorities.
+[Sustained inference, resident 6.9B and training validation](docs/SUSTAINED_VALIDATION_2026-12-18.md) records the latest measured results and remaining acceptance gaps. See the [earlier workload checkpoint](docs/WORKLOAD_VALIDATION_2026-12-18.md) for the previous baseline.
 
 **Earlier continuation checkpoint (2026-12-17):** [consolidated implementation state, evidence and acceptance criteria](docs/CURRENT_STATE_2026-12-17.md). Current priority is fresh exact-head integration, broader quality-admitted runtime evidence, wider factor adaptation, and bounded mathematical certification. Historical items below are retained; they are not the current release status.
 

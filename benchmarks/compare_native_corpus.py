@@ -18,7 +18,12 @@ def compare(root, model=None):
     rows = {a: json.loads((root / f'corpus-{a}.jsonl').read_text()) for a in names}
     base = rows['dense']
     arms = {}
-    for a,r in rows.items():
+    references = {}
+    if 'native-windows' in rows and 'dense-windows' not in rows:
+        raise ValueError('missing dense window baseline')
+    names = sorted(names, key=lambda a: not a.startswith('dense'))
+    for a in names:
+        r = rows[a]
         if (any(r[k] != base[k] for k in keys) or r['arm'] != a
                 or not math.isfinite(r['nll']) or not 1 <= r['evaluated_tokens'] <= 999999
                 or not math.isfinite(r['elapsed_seconds']) or r['elapsed_seconds'] <= 0
@@ -31,15 +36,17 @@ def compare(root, model=None):
                 hashlib.sha256(data).hexdigest() != r['prediction_sha256']):
             raise ValueError('prediction identity')
         pred = np.frombuffer(data, dtype='<i4')
-        if a == 'dense':
-            ref = pred
-        baseline = rows['dense-windows'] if a.endswith('-windows') else base
+        if a in ('dense','dense-windows'):
+            references[a] = pred
+        matched = 'dense-windows' if a.endswith('-windows') else 'dense'
+        baseline = rows[matched]
+        ref = references[matched]
         if baseline['batch_size'] != r['batch_size']:
             raise ValueError('unmatched batch size')
         agreement = float(np.mean(pred == ref))
-        delta = r['nll']-base['nll']
+        delta = r['nll']-baseline['nll']
         speed = baseline['elapsed_seconds']/r['elapsed_seconds']
-        arms[a] = dict(nll=r['nll'], nll_delta=delta, top1_agreement=agreement,
+        arms[a] = dict(baseline=matched,nll=r['nll'], nll_delta=delta, top1_agreement=agreement,
                        perplexity=r['perplexity'], elapsed_seconds=r['elapsed_seconds'],
                        peak_rss_kib=r['peak_rss_kib'], batch_size=r['batch_size'],
                        logit_projection_policy=r['logit_projection_policy'],

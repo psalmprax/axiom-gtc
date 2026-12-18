@@ -80,3 +80,34 @@ def select_model(records, *, max_nll_delta, min_top1, max_peak_bytes,
                        energy_constrained=max_joules is not None,
                        energy_available=tuple(x.name for x in records if x.joules is not None),
                        selection_policy=workload, measured_costs=tuple(costs(records[0])))
+
+
+def select_for_mix(records, *, prefills, decodes, corpora, memory_ms_per_gib,
+                   max_peak_bytes, max_nll_delta=.005, min_top1=.98):
+    """Price a specified number of measured calls and one resident peak.
+
+    Each corpus unit is an entire matched receipt. Durations are estimates
+    from individual service times, excluding queuing and model switching.
+    """
+    counts = (prefills,decodes,corpora)
+    if (any(type(n) is not int or not 0 <= n <= 10**9 for n in counts)
+            or not any(counts) or type(memory_ms_per_gib) not in (int,float)
+            or not 0 <= memory_ms_per_gib <= 1e15):
+        raise ValueError('workload mix')
+    front, report = select_model(records,max_nll_delta=max_nll_delta,min_top1=min_top1,
+                                 max_peak_bytes=max_peak_bytes,
+                                 workload='corpus' if corpora else 'balanced')
+    scores = {}
+    for row in front:
+        service = (row.prefill_ms*prefills + row.decode_ms*decodes
+                   + (row.corpus_seconds or 0.)*1000*corpora)
+        penalty = row.peak_bytes/2**30*memory_ms_per_gib
+        score = service+penalty
+        if not math.isfinite(score):
+            raise ValueError('workload cost overflow')
+        scores[row.name] = dict(service_ms=service,peak_cost_ms=penalty,total_ms=score)
+    ranked = tuple(sorted(front,key=lambda x:(scores[x.name]['total_ms'],x.peak_bytes,x.name)))
+    report.update(selection_policy='mix',selected=ranked[0].name if ranked else None,
+                  workload_counts=dict(prefills=prefills,decodes=decodes,corpora=corpora),
+                  memory_ms_per_gib=memory_ms_per_gib,frontier_costs=scores)
+    return ranked,report

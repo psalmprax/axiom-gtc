@@ -21,4 +21,24 @@ from pathlib import Path
 import ctypes
 lib = ctypes.CDLL(str(next(Path("install").rglob("libaxiom_gtc_native.so")).resolve()))
 assert lib.gtc_neox_windows
+assert lib.gtc_neox_create_budget and lib.gtc_corpus_score
+from axiom_gtc.fx_roundoff import certify, verify
+from axiom_gtc.native_neox import blas_tile_rows
+assert blas_tile_rows(10240)==192
+PY
+# The optional platform wheel builds directly from the unpacked sdist.
+cd "$tmp"/axiom_gtc-*/
+GTC_BUILD_NATIVE=1 python -m build --no-isolation --wheel -o "$tmp/platform"
+python -m pip install --no-deps --target "$tmp/platform-pkg" "$tmp"/platform/*linux*.whl
+cd "$tmp"
+PYTHONPATH="$tmp/platform-pkg" python - <<'PY'
+from axiom_gtc.native_library import bundled_library
+from axiom_gtc.native import NativeEngine
+from axiom_gtc.corpus_score import CorpusScorer
+import numpy as np
+library = bundled_library()
+assert library.is_relative_to(__import__('pathlib').Path("platform-pkg").resolve())
+NativeEngine(library)
+loss, best = CorpusScorer(library, 1, threads=1)(np.zeros((1, 2), np.float32), np.array([0], np.int64))
+assert best == [0] and abs(loss - np.log(2)) < 1e-10
 PY

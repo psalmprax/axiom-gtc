@@ -8,6 +8,9 @@ import hashlib
 import json
 import math
 import resource
+import tempfile
+from pathlib import Path
+from axiom_gtc.adaptive_checkpoint import quantize_rows, unpack_rows, save_adaptive, restore_adaptive
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -25,15 +28,10 @@ class AdaptiveRows(nn.Module):
 
     def forward(self, w):
         with torch.no_grad():
-            peak = w.abs().amax(1,keepdim=True).clamp_min(1e-20)
-            step = peak/127
-            q = (w/step).round().clamp_(-127,127)*step
-            self.low = ((q-w).square().sum(1) <= .008**2*w.square().sum(1))
-            high = ~self.low
-            scale = peak[high]/32767
-            q[high] = (w[high]/scale).round().clamp_(-32767,32767)*scale
-            delta = q-w
-        return w+delta
+            parts = quantize_rows(w)
+            self.low = parts[0]
+            q = unpack_rows(*parts)
+        return (w-w.detach())+q
 
 
 def tokens(tok, split):
@@ -46,8 +44,8 @@ def tokens(tok, split):
     return torch.tensor(tok.encode(text,add_special_tokens=False,verbose=False)),hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def train(steps):
-    torch.manual_seed(4321)
+def train(steps,seed=4321):
+    torch.manual_seed(seed)
     torch.set_num_threads(3)
     name, revision = MODELS['pythia']
     tok = AutoTokenizer.from_pretrained(name,revision=revision)
@@ -89,7 +87,20 @@ def train(steps):
             curve[i] = evaluate()
     if not all(map(math.isfinite,curve.values())):
         raise ValueError('nonfinite validation')
-    return dict(model=name,revision=revision,steps=steps,train_tokens=steps*256,
+    with tempfile.TemporaryDirectory() as tmp, torch.no_grad():
+        path = Path(tmp)/'model.safetensors'
+        save_adaptive(model,path)
+        size = path.stat().st_size
+        restored = restore_adaptive(AutoModelForCausalLM.from_config(model.config),path).eval()
+        max_error = 0.
+        for batch in val.split(4):
+            x = batch[:,:-1]
+            before = model(input_ids=x,use_cache=False).logits
+            after = restored(input_ids=x,use_cache=False).logits
+            torch.testing.assert_close(before,after,atol=0,rtol=0)
+            max_error = max(max_error,float((before-after).abs().max()))
+    return dict(model=name,revision=revision,seed=seed,steps=steps,train_tokens=steps*256,
+                checkpoint_bytes=size,roundtrip_logit_max_error=max_error,
                 validation_tokens=2048,train_sha256=train_hash,validation_sha256=val_hash,
                 trainable_parameters=sum(p.numel() for p in model.parameters()),
                 adaptive_linears=len(policies),changed_precision_rows=sum(
@@ -101,7 +112,11 @@ def train(steps):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--steps',type=int,default=64)
+    parser.add_argument('--seeds',type=int,nargs='+',default=[4321])
     args = parser.parse_args()
+    if not 1 <= len(args.seeds) <= 8 or len(set(args.seeds)) != len(args.seeds):
+        parser.error('use one to eight distinct seeds')
     if not 4 <= args.steps <= 1024:
         parser.error('steps must be in [4,1024]')
-    print(json.dumps(train(args.steps),allow_nan=False))
+    for seed in args.seeds:
+        print(json.dumps(train(args.steps,seed),allow_nan=False),flush=True)

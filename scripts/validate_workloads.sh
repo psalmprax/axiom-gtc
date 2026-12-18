@@ -25,9 +25,15 @@ done
 python benchmarks/compare_native_corpus.py "$out" "$base/model" | tee "$out/corpus-comparison.jsonl"
 python benchmarks/compare_model_receipts.py --path "$base/model" --receipts "$out" --require-corpus | tee "$out/selection.jsonl"
 python benchmarks/paired_corpus.py "${args[@]}" | tee "$out/paired.jsonl"
+panels=()
 if [[ ${RUN_PANELS:-0} = 1 ]]; then
+  panels=(--panels)
   python benchmarks/paired_corpus.py "${args[@]}" --panels | tee "$out/panels.jsonl"
 fi
+for scoring in native both; do
+  python benchmarks/paired_corpus.py "${args[@]}" "${panels[@]}" --scoring "$scoring" --offset 98304 | tee "$out/paired-$scoring.jsonl"
+done
+python benchmarks/pretrained_long_neox.py | tee "$out/pretrained-long.jsonl"
 python benchmarks/long_neox.py | tee "$out/long.jsonl"
-python benchmarks/full_model_adaptation.py | tee "$out/adaptation.jsonl"
+python benchmarks/full_model_adaptation.py --steps 128 --seeds 4321 4322 4323 | tee "$out/adaptation.jsonl"
 python benchmarks/onnx_native_model.py "${args[@]}" | tee "$out/competitive.jsonl"

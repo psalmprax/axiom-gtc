@@ -21,8 +21,16 @@ def windows(n, window, stride):
         prev = end
 
 
+def reference_score(z, target):
+    flat = torch.from_numpy(z).flatten(0,1).double()
+    loss = torch.nn.functional.cross_entropy(flat,torch.from_numpy(target).flatten(),reduction='sum')
+    if not torch.isfinite(loss):
+        raise ValueError('nonfinite reference loss')
+    return float(loss),flat.argmax(-1).tolist()
+
+
 def evaluate(model, ids, *, window=128, stride=64, selected_logits=None,
-             batch_size=1, predictions=None):
+             batch_size=1, predictions=None, scorer=None):
     if (ids.ndim != 2 or ids.shape[0] != 1 or ids.shape[1] < 2
             or not 1 <= stride < window <= 1024 or type(batch_size) is not int
             or not 1 <= batch_size <= 16):
@@ -45,14 +53,20 @@ def evaluate(model, ids, *, window=128, stride=64, selected_logits=None,
                 if z.ndim != 3 or z.shape[:2] != (len(chunk), k):
                     raise ValueError('selected logits shape')
                 target = x[:,first+1:first+1+k]
-                # aminmax propagates NaN. Avoid multiple full-size mask tensors.
-                lo, hi = torch.aminmax(z)
-                if not math.isfinite(float(lo)) or not math.isfinite(float(hi)):
-                    raise RuntimeError('nonfinite corpus logits')
-                if predictions is not None:
-                    predictions.extend(z.argmax(-1).flatten().tolist())
-                loss += float(torch.nn.functional.cross_entropy(
-                    z.reshape(-1, z.shape[-1]), target.reshape(-1), reduction='sum'))
+                if scorer is not None:
+                    chunk_loss, top1 = scorer(z.numpy(), target.numpy())
+                    loss += chunk_loss
+                    if predictions is not None:
+                        predictions.extend(top1)
+                else:
+                    # aminmax propagates NaN. Avoid multiple full-size mask tensors.
+                    lo, hi = torch.aminmax(z)
+                    if not math.isfinite(float(lo)) or not math.isfinite(float(hi)):
+                        raise RuntimeError('nonfinite corpus logits')
+                    if predictions is not None:
+                        predictions.extend(z.argmax(-1).flatten().tolist())
+                    loss += float(torch.nn.functional.cross_entropy(
+                        z.reshape(-1, z.shape[-1]), target.reshape(-1), reduction='sum'))
                 total += target.numel()
                 del z
     if total != n-1:
@@ -131,14 +145,14 @@ def main():
                 return AutoModelForCausalLM.from_config(config,trust_remote_code=False,torch_dtype=torch.float32)
         kernel='int8' if a.arm=='int8' else 'prefill'
         if a.arm.startswith('native'):
-            from axiom_gtc.native_neox import NativeNeoX
+            from axiom_gtc.native_neox import NativeNeoX, blas_tile_rows
             native=NativeNeoX.from_bundle(config,root/'bundle',a.library,capacity=a.window*a.batch_size,threads=a.threads)
             if a.arm=='native-blas':native.enable_blas_prefill();native.enable_residual(.02)
             if a.arm=='native-residual':native.enable_residual(.02)
             if a.arm=='native-residual-prefill':native.enable_residual(.02,prefill=True)
             if a.arm == 'native-windows':
                 native.enable_final_layer_pruning()
-                native.enable_blas_prefill(tile_rows=512)
+                native.enable_blas_prefill(tile_rows=blas_tile_rows(native.projection_width))
             elif a.arm == 'native':
                 native.enable_final_layer_pruning()
             model = None

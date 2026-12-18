@@ -3,12 +3,18 @@
 #include <cstdint>
 #include <cmath>
 #include <random>
+#include <limits>
+#include <algorithm>
 #include <iostream>
 #include <memory>
 #include <vector>
 extern "C" {
+int gtc_corpus_score(const float*,size_t,size_t,const int64_t*,int64_t*,double*,int);
+void* gtc_neox_create_budget(size_t,size_t,size_t,size_t,size_t,size_t,size_t,float,float,int,int,size_t);
 void* gtc_neox_create(size_t,size_t,size_t,size_t,size_t,size_t,size_t,float,float,int,int);
 void gtc_neox_destroy(void*);
+int gtc_neox_packed_begin(void*,size_t,const float*,size_t);
+int gtc_neox_grouped64(void*,size_t,const int8_t*,size_t,const float*,size_t);
 int gtc_neox_matrix(void*,size_t,const float*,size_t,const float*,size_t,int);
 int gtc_neox_norm(void*,size_t,const float*,size_t);
 int gtc_neox_run(void*,const int64_t*,size_t,float*,size_t,int);
@@ -44,6 +50,41 @@ bool close(const std::vector<float>&a,const std::vector<float>&b){
  return true;
 }
 int main(){
+ CHECK(!gtc_neox_create_budget(17,8,2,2,16,2,80,1e-5f,10000.f,1,0,10239));
+ CHECK(!gtc_neox_create_budget(17,8,2,2,16,2,80,1e-5f,10000.f,1,0,1073741825));
+ {
+  Handle h(gtc_neox_create(17,128,2,1,128,8,32,1.e-5f,10000.f,1,0),gtc_neox_destroy);
+  CHECK(h);
+  std::vector<int8_t> weights(128*128,7);
+  std::vector<float> scales(256,.002f);
+  auto upload=[&](){return gtc_neox_grouped64(h.get(),3,weights.data(),weights.size(),scales.data(),scales.size());};
+  CHECK(upload()!=0);
+  CHECK(!gtc_neox_packed_begin(h.get(),3,nullptr,0));
+  scales[6]=std::numeric_limits<float>::quiet_NaN();
+  CHECK(upload()!=0);
+  scales[6]=.001f;
+  scales.pop_back();CHECK(upload()!=0);
+  scales.push_back(.002f);CHECK(!upload());CHECK(upload()!=0);
+ }
+ std::mt19937 gen(8021);
+ for(unsigned trial=0;trial<256;++trial){
+  const size_t n=2+gen()%3072;
+  std::vector<float> logits(n);
+  for(auto&v:logits)v=(int(gen()%2001)-1000)*.05f;
+  if(trial%3==0)logits.front()=logits.back()=51;
+  const auto peak=std::max_element(logits.begin(),logits.end());
+  double sum=0,loss=0;
+  for(float v:logits)sum+=std::exp(double(v)-*peak);
+  int64_t label=gen()%n,best=-1;
+  CHECK(!gtc_corpus_score(logits.data(),1,n,&label,&best,&loss,1));
+  CHECK(best==peak-logits.begin());
+  CHECK(std::abs(loss-(std::log(sum)+double(*peak)-logits[label]))<2e-6);
+  logits[gen()%n]=std::numeric_limits<float>::quiet_NaN();
+  CHECK(gtc_corpus_score(logits.data(),1,n,&label,&best,&loss,1));
+  label=n;
+  CHECK(gtc_corpus_score(logits.data(),1,n,&label,&best,&loss,1));
+ }
+
  for(int parallel:{0,1})for(int bits:{8,16,32}){
   auto a=model(parallel,bits),b=model(parallel,bits);CHECK(a&&b);
   CHECK(gtc_neox_prune_final(b.get(),1)==0);
