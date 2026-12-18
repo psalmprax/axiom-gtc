@@ -49,3 +49,15 @@ Corpus compares different logit projection policies (`all_logits` vs `selected_r
 ## Remaining acceptance gates
 
 Exact-head PR/push CI; actual expanded prefill, long-cache and independent timing evidence; pretrained factor-training audit; whole-model training; broader mathematical certificate and graph domains; physical memory/allocator measurement and more fuzzing/packaging. External blockers: dedicated GPU/AMX/near-7B and energy hardware, independent review. No new blanket speed or quality superiority, no merge into stage.
+
+## Prompt-paired latency acceptance
+
+The matched NeoX benchmark now rotates route order across prompts and repeats,
+reports the fixed calibration choice against both ONNX FP32 and dynamic INT8,
+and counts one timing vote per holdout prompt, not one vote per repeat.
+For each prompt, take the median ratio of paired-round baseline and candidate
+latencies. The stricter diagnostic requires an admitted baseline, lower pooled
+median and p95, at least 1.05x median paired speedup, and a one-sided sign test
+at 0.05 (ties count against passage). This is conditional on the independence of
+prompt signs and is not a familywise or cross-machine significance claim.
+No holdout reselection, default routing changes or full-corpus claims.

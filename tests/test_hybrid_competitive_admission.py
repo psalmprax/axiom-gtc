@@ -34,3 +34,37 @@ class CompetitiveAdmissionTests(unittest.TestCase):
         self.assertFalse(compare_confirmed_latency(dict(q,confirmed_route=None),{'native':baseline,'onnx_fp32':baseline})['median_and_tail_faster'])
         with self.assertRaises(ValueError):compare_confirmed_latency(q,{'native':[[4],[5]],'onnx_fp32':baseline})
         with self.assertRaises(ValueError):compare_confirmed_latency(dict(q,calibration_selected='other'),{'native':baseline,'onnx_fp32':baseline})
+
+    def test_paired_prompt_gate_does_not_count_repeats_as_independent(self):
+        from axiom_gtc.competitive_admission import compare_confirmed_latency
+        q=dict(calibration_selected='native',confirmed_route='native',holdout_admitted=['native','onnx_fp32'])
+        def compare(native, dense):
+            return compare_confirmed_latency(q,{'native':native,'onnx_fp32':dense})
+        r=compare([[5]*20]*2,[[10]*20]*2)
+        self.assertTrue(r['median_and_tail_faster'])
+        self.assertFalse(r['paired_prompt_gate_passed'])
+        self.assertEqual(r['paired_prompt_sign_p_value'],.25)
+        r=compare([[5]*3]*6,[[10]*3]*6)
+        self.assertTrue(r['paired_prompt_gate_passed'])
+        self.assertEqual(r['paired_prompt_sign_p_value'],1/64)
+        self.assertEqual(r['paired_median_speedup'],2)
+        r=compare([[5]*3]*5+[[10]*3],[[10]*3]*6)
+        self.assertEqual(r['paired_prompt_wins'],5)
+        self.assertFalse(r['paired_prompt_gate_passed'])
+
+    def test_paired_gate_requires_practical_gain_and_quality_matched_baseline(self):
+        from axiom_gtc.competitive_admission import compare_confirmed_latency
+        q=dict(calibration_selected='native',confirmed_route='native',
+               holdout_admitted=['native','onnx_fp32'])
+        times={'native':[[99]*5]*6,'onnx_fp32':[[100]*5]*6,
+               'onnx_dynamic_int8':[[120]*5]*6}
+        r=compare_confirmed_latency(q,times)
+        self.assertTrue(r['median_and_tail_faster'])
+        self.assertEqual(r['paired_prompt_sign_p_value'],1/64)
+        self.assertFalse(r['paired_prompt_gate_passed'])
+        r=compare_confirmed_latency(q,times,baseline='onnx_dynamic_int8')
+        self.assertFalse(r['baseline_quality_admitted'])
+        self.assertFalse(r['paired_prompt_gate_passed'])
+        q['holdout_admitted'].append('onnx_dynamic_int8')
+        r=compare_confirmed_latency(q,times,baseline='onnx_dynamic_int8')
+        self.assertTrue(r['paired_prompt_gate_passed'])

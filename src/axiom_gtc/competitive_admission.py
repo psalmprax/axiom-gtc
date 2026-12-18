@@ -32,7 +32,8 @@ def compare_confirmed_latency(confirmation,holdout_samples,*,baseline='onnx_fp32
 
     Samples are per-prompt sequences of timings in the same prompt order.
     No holdout winner selection, and no faster-than-baseline claim based
-    solely on a successful numerical-quality confirmation.
+    solely on a successful numerical-quality confirmation. The paired gate
+    also requires a practical effect: at least 1.05x paired median speedup.
     """
     import statistics
     if type(confirmation) is not dict or type(holdout_samples) is not dict or baseline not in holdout_samples:raise ValueError('latency evidence domain')
@@ -42,11 +43,11 @@ def compare_confirmed_latency(confirmation,holdout_samples,*,baseline='onnx_fp32
         if any(type(t) not in (int,float) or not math.isfinite(t) or t<=0 for row in samples for t in row):raise ValueError('invalid latency')
         return samples
     ref=checked(holdout_samples[baseline]);shape=tuple(map(len,ref))
-    if len(ref)<2:raise ValueError('multiple holdout prompts required')
+    if not 2<=len(ref)<=128:raise ValueError('2..128 holdout prompts required')
     for samples in holdout_samples.values():
         if tuple(map(len,checked(samples)))!=shape:raise ValueError('unmatched latency coverage')
     chosen=confirmation['confirmed_route']
-    result=dict(baseline=baseline,route=chosen,holdout_prompts=len(ref),samples_per_route=sum(shape),quality_confirmed=chosen is not None,baseline_quality_admitted=baseline in confirmation['holdout_admitted'],median_speedup=None,p95_speedup=None,prompt_wins=None,median_and_tail_faster=False)
+    result=dict(baseline=baseline,route=chosen,paired_median_speedup=None,paired_prompt_wins=None,paired_prompt_sign_p_value=None,paired_prompt_gate_passed=False,paired_prompt_min_speedup=1.05,holdout_prompts=len(ref),samples_per_route=sum(shape),quality_confirmed=chosen is not None,baseline_quality_admitted=baseline in confirmation['holdout_admitted'],median_speedup=None,p95_speedup=None,prompt_wins=None,median_and_tail_faster=False)
     if chosen is None:return result
     if chosen!=confirmation['calibration_selected'] or chosen not in confirmation['holdout_admitted'] or chosen not in holdout_samples:raise ValueError('unconfirmed latency route')
     src=holdout_samples[chosen]
@@ -54,5 +55,25 @@ def compare_confirmed_latency(confirmation,holdout_samples,*,baseline='onnx_fp32
         flat=sorted(t for row in samples for t in row)
         return statistics.median(flat),flat[math.ceil(.95*len(flat))-1]
     a,b=metrics(ref);c,d=metrics(src)
-    result.update(median_speedup=a/c,p95_speedup=b/d,prompt_wins=sum(statistics.median(x)<statistics.median(y) for x,y in zip(src,ref)),median_and_tail_faster=chosen!=baseline and baseline in confirmation['holdout_admitted'] and c<a and d<b)
+    # Repeats within one prompt are not independent trials. Compare the
+    # matched rounds and count one win per prompt; ties are not wins.
+    effects=[statistics.median(y/x for x,y in zip(a,b,strict=True))
+             for a,b in zip(src,ref,strict=True)]
+    if not all(math.isfinite(effect) and effect>0 for effect in effects):raise ValueError('invalid paired ratio')
+    paired_effect=statistics.median(effects)
+    wins=sum(effect>1 for effect in effects)
+    n=len(effects)
+    one_sided=math.fsum(math.ldexp(math.comb(n,k),-n)
+                        for k in range(wins,n+1))
+    admissible=chosen!=baseline and baseline in confirmation['holdout_admitted']
+    faster=admissible and c<a and d<b
+    result.update(median_speedup=a/c,p95_speedup=b/d,
+                  prompt_wins=sum(statistics.median(x)<statistics.median(y)
+                                  for x,y in zip(src,ref,strict=True)),
+                  median_and_tail_faster=faster,
+                  paired_median_speedup=paired_effect,
+                  paired_prompt_wins=wins,
+                  paired_prompt_sign_p_value=one_sided,
+                  paired_prompt_gate_passed=faster and paired_effect>=1.05 and one_sided<=.05,
+                  paired_prompt_gate_scope='conditional on independent prompt signs; descriptive for each workload, not cross-machine or multiple-workload evidence')
     return result
