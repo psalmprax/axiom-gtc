@@ -23,10 +23,11 @@ class BlockPacked(torch.nn.Module):
 def main():
     from transformers import AutoModelForCausalLM,AutoTokenizer
     from huggingface_hub import snapshot_download
+    from axiom_gtc.download_retry import retry_download
     p=argparse.ArgumentParser();p.add_argument('--library',required=True);p.add_argument('--local');p.add_argument('--layers',type=int,default=4);p.add_argument('--threads',type=int,default=2);p.add_argument('--rounds',type=int,default=2);args=p.parse_args()
     if not 1<=args.layers<=8 or not 1<=args.threads<=8 or not 1<=args.rounds<=5:raise ValueError('large pilot budget')
     torch.set_num_threads(args.threads);torch.set_float32_matmul_precision('highest')
-    path=args.local or snapshot_download(MODEL,revision=REVISION,allow_patterns=['*.json','*.safetensors','*.txt','*.model'])
+    path=args.local or retry_download(snapshot_download,MODEL,revision=REVISION,allow_patterns=['*.json','*.safetensors','*.txt','*.model'])
     tok=AutoTokenizer.from_pretrained(path,local_files_only=True,trust_remote_code=False)
     m=AutoModelForCausalLM.from_pretrained(path,local_files_only=True,trust_remote_code=False,use_safetensors=True,torch_dtype=torch.float32).eval().requires_grad_(False)
     params=sum(p.numel() for p in m.parameters())

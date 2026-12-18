@@ -1,0 +1,133 @@
+name: Native mixed pretrained evidence
+on:
+  workflow_dispatch:
+    inputs:
+      full_small_corpus:
+        description: 'Score the entire WikiText-2 test split on the 70M model'
+        type: boolean
+        default: false
+  push:
+    branches: ['feature/native-transformer-continuation']
+    paths: ['native/src/corpus_score.cpp','src/axiom_gtc/corpus_score.py','benchmarks/paired_corpus.py','benchmarks/pretrained_long_neox.py','benchmarks/full_model_adaptation.py','src/axiom_gtc/adaptive_checkpoint.py','src/axiom_gtc/native_neox.py','native/src/neox_executor.cpp','benchmarks/native_mixed_bundle.py','benchmarks/compare_model_receipts.py','benchmarks/standard_corpus.py','benchmarks/onnx_native_model.py','.github/workflows/native-mixed-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  native-mixed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: EleutherAI/pythia-70m
+            revision: a39f36b100fe8a5377810d56c3f4789b9c53ac42
+            cap: 1000000000
+            label: pythia-70m-adaptive
+          - model: EleutherAI/pythia-70m
+            revision: a39f36b100fe8a5377810d56c3f4789b9c53ac42
+            cap: 1000000000
+            label: pythia-70m
+          - model: EleutherAI/pythia-70m
+            revision: a39f36b100fe8a5377810d56c3f4789b9c53ac42
+            cap: 1000000000
+            label: pythia-70m-quality
+          - model: EleutherAI/pythia-70m
+            revision: a39f36b100fe8a5377810d56c3f4789b9c53ac42
+            cap: 1000000000
+            label: pythia-70m-int16
+          - model: EleutherAI/pythia-2.8b
+            revision: 2a259cdd96a4beb1cdf467512e3904197345f6a9
+            cap: 3000000000
+            label: pythia-28b
+          - model: EleutherAI/pythia-2.8b
+            revision: 2a259cdd96a4beb1cdf467512e3904197345f6a9
+            cap: 3000000000
+            label: pythia-28b-quality
+          - model: EleutherAI/pythia-2.8b
+            revision: 2a259cdd96a4beb1cdf467512e3904197345f6a9
+            cap: 3000000000
+            label: pythia-28b-vocab16
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      MODEL_ID: ${{ matrix.model }}
+      MODEL_REVISION: ${{ matrix.revision }}
+      PARAMETER_CAP: ${{ matrix.cap }}
+      LABEL: ${{ matrix.label }}
+      FULL_SMALL_CORPUS: ${{ inputs.full_small_corpus || false }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: bash benchmarks/install_ci_deps.sh cmake g++ libgmp-dev libopenblas-dev
+      - run: python -m pip install numpy==2.2.6
+      - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install transformers==4.57.1 safetensors==0.6.2 accelerate==1.10.1 pyarrow==21.0.0
+      - run: cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release && cmake --build build/native --parallel 2
+      - run: |
+          set -o pipefail
+          mkdir -p build/native-mixed-results
+          policy=()
+          if [ "$LABEL" = pythia-70m-adaptive ]; then policy=(--vocab-bits 16 --body-precision adaptive --body-atol .0001 --body-rtol .0001); fi
+          if [[ "$LABEL" = pythia-28b-quality || "$LABEL" = pythia-70m-quality ]]; then policy=(--vocab-bits 16 --body-atol .02 --body-rtol .02); fi
+          if [ "$LABEL" = pythia-28b-vocab16 ]; then policy=(--vocab-bits 16); fi
+          if [ "$LABEL" = pythia-70m-int16 ]; then policy=(--vocab-bits 16 --body-precision int16 --body-atol .002 --body-rtol .002); fi
+          # A rejected precision policy is evidence; unrelated errors still fail.
+          if ! python benchmarks/billion_sharded.py --model-id "$MODEL_ID" --revision "$MODEL_REVISION" --parameter-cap "$PARAMETER_CAP" --joint-vocab "${policy[@]}" --arm prepare --path build/native-model --library build/native/libaxiom_gtc_native.so 2>&1 | tee build/native-mixed-results/prepare.jsonl; then
+            if [[ "$LABEL" = pythia-28b-quality || "$LABEL" = pythia-28b-vocab16 ]] && grep -Eq '^ValueError: (bundle payload budget|remaining state budget)$' build/native-mixed-results/prepare.jsonl; then
+              printf '{"kind":"precision_policy_rejected","reason":"bundle_byte_cap","label":"%s"}\n' "$LABEL" | tee build/native-mixed-results/rejection.jsonl
+              exit 0
+            fi
+            exit 1
+          fi
+          for arm in dense packed int8; do
+            python benchmarks/billion_sharded.py --model-id "$MODEL_ID" --revision "$MODEL_REVISION" --parameter-cap "$PARAMETER_CAP" --joint-vocab "${policy[@]}" --arm "$arm" --path build/native-model --library build/native/libaxiom_gtc_native.so | tee "build/native-mixed-results/$arm.jsonl"
+          done
+          python benchmarks/native_mixed_bundle.py --path build/native-model --library build/native/libaxiom_gtc_native.so --rounds 2 | tee build/native-mixed-results/native.jsonl
+          python benchmarks/native_mixed_bundle.py --path build/native-model --library build/native/libaxiom_gtc_native.so --rounds 2 --residual-atol .02 | tee build/native-mixed-results/native-residual.jsonl
+          python benchmarks/native_mixed_bundle.py --path build/native-model --library build/native/libaxiom_gtc_native.so --rounds 2 --residual-atol .02 --residual-prefill | tee build/native-mixed-results/native-residual-prefill.jsonl
+          python benchmarks/native_mixed_bundle.py --path build/native-model --library build/native/libaxiom_gtc_native.so --rounds 2 --residual-atol .02 --blas-prefill | tee build/native-mixed-results/native-blas.jsonl
+          python benchmarks/compare_model_receipts.py --path build/native-model --receipts build/native-mixed-results | tee build/native-mixed-results/pareto.jsonl
+          tokens=2048
+          if [[ "$LABEL" = pythia-70m* ]]; then
+            tokens=4096
+            if [ "$FULL_SMALL_CORPUS" = true ]; then tokens=0; fi
+          fi
+          for arm in dense packed int8 native native-residual native-residual-prefill native-blas; do
+            python benchmarks/standard_corpus.py --sharded --path build/native-model --library build/native/libaxiom_gtc_native.so --arm "$arm" --threads 2 --max-tokens "$tokens" --window 64 --stride 32 | tee "build/native-mixed-results/corpus-$arm.jsonl"
+          done
+          if [[ "$LABEL" = pythia-70m-adaptive || "$LABEL" = pythia-28b-quality ]]; then
+            batch=4
+            if [ "$LABEL" = pythia-28b-quality ]; then batch=2; fi
+            for arm in dense-windows native-windows; do
+              python benchmarks/standard_corpus.py --sharded --path build/native-model --library build/native/libaxiom_gtc_native.so --arm "$arm" --threads 2 --max-tokens "$tokens" --window 64 --stride 32 --batch-size "$batch" | tee "build/native-mixed-results/corpus-$arm.jsonl"
+            done
+          fi
+          if [ "$LABEL" = pythia-70m-adaptive ]; then
+            export GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so"
+            python benchmarks/paired_corpus.py --path build/native-model --library "$GTC_NATIVE_LIBRARY" | tee build/native-mixed-results/holdout.jsonl
+            panels=()
+            if grep -qw avx512bw /proc/cpuinfo; then panels=(--panels); fi
+            for scoring in native both; do
+              python benchmarks/paired_corpus.py --path build/native-model --library "$GTC_NATIVE_LIBRARY" "${panels[@]}" --scoring "$scoring" --offset 98304 | tee "build/native-mixed-results/paired-$scoring.jsonl"
+            done
+            python benchmarks/pretrained_long_neox.py | tee build/native-mixed-results/pretrained-long.jsonl
+            python benchmarks/long_neox.py | tee build/native-mixed-results/long-context.jsonl
+            python benchmarks/full_model_adaptation.py --steps 128 --seeds 4321 4322 4323 | tee build/native-mixed-results/adaptation.jsonl
+          fi
+          python benchmarks/compare_native_corpus.py build/native-mixed-results build/native-model | tee build/native-mixed-results/corpus-comparison.jsonl
+          python benchmarks/compare_model_receipts.py --path build/native-model --receipts build/native-mixed-results --require-corpus | tee build/native-mixed-results/joint-admission.jsonl
+          cp build/native-model/predictions-*.bin build/native-mixed-results/
+          if [[ "$LABEL" = pythia-70m* ]]; then
+            python -m pip install onnx==1.19.1 onnxruntime==1.23.2
+            python benchmarks/onnx_native_model.py --path build/native-model --library build/native/libaxiom_gtc_native.so | tee build/native-mixed-results/onnx-model.jsonl
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-mixed-${{ matrix.label }}
+          path: build/native-mixed-results/

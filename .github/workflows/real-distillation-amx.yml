@@ -1,0 +1,55 @@
+name: Real corpus distillation and AMX evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/native-transformer-continuation']
+    paths: ['benchmarks/real_corpus_distillation.py','benchmarks/adaptive_real_training.py','benchmarks/pretrained_factor_adaptation.py', '.github/workflows/real-distillation-amx.yml']
+permissions:
+  contents: read
+jobs:
+  distillation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install huggingface_hub==0.36.2 pyarrow==21.0.0 transformers==4.57.1 safetensors==0.6.2
+      - run: |
+          set -o pipefail
+          mkdir -p build/distillation
+          PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/real_corpus_distillation.py | tee build/distillation/metrics.jsonl
+          PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/adaptive_real_training.py | tee build/distillation/adaptive.jsonl
+          PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/pretrained_factor_adaptation.py | tee build/distillation/pretrained-adaptive.jsonl
+          PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/pretrained_factor_adaptation.py --layers 3 --projections both | tee build/distillation/pretrained-multilayer.jsonl
+          PYTHONPATH=src HF_HUB_DISABLE_TELEMETRY=1 python benchmarks/pretrained_factor_adaptation.py --layers 6 --projections all --steps 32 | tee build/distillation/pretrained-all-blocks.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: distillation
+          path: build/distillation/
+  amx:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, linux, x64, amx]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          lscpu
+          cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/native --parallel 2
+          mkdir -p build/amx
+          GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" PYTHONPATH=src python benchmarks/amx_evidence.py | tee build/amx/metrics.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: amx-actual
+          path: build/amx/

@@ -1,0 +1,33 @@
+name: Pythia-1B joint vocabulary corpus smoke
+on:
+  push:
+    branches: ['feature/native-transformer-continuation']
+    paths: ['.github/workflows/pythia-joint-corpus.yml', 'benchmarks/pythia_joint_corpus.sh', 'src/axiom_gtc/sharded_bundle.py']
+permissions:
+  contents: read
+jobs:
+  matched-prefix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONPATH: src
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: bash benchmarks/install_ci_deps.sh cmake g++ libgmp-dev
+      - run: python -m pip install numpy==2.2.6
+      - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install transformers==4.57.1 safetensors==0.6.2 accelerate==1.10.1 pyarrow==21.0.0
+      - run: cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release && cmake --build build/native --parallel 2
+      - name: Compare FP32, body INT8 and joint INT8 on the same tokens
+        run: bash benchmarks/pythia_joint_corpus.sh 256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pythia-1b-joint-corpus-prefix
+          path: 'build/pythia-1b-joint-corpus/*.json*'

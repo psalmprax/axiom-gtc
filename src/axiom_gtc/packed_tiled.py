@@ -18,7 +18,14 @@ class PackedTiled:
         b=None if bias is None else bias.contiguous()
         for bits,ids,v,s in p.parts:
             k=len(ids)
-            if bits==32:
+            if bits in (16,32):
+                # INT16 fallback is tiled, not a persistent dense expansion.
+                if bits==16:
+                    for i in range(0,k,max(1,524288//p.n)):
+                        j=min(k,i+max(1,524288//p.n));z=x@(v[i:j].float()*s[i:j,None]).T
+                        if b is not None:z=z+b[ids[i:j]]
+                        y[:,ids[i:j]]=z.relu() if relu else z
+                    continue
                 z=x@v.T
                 if b is not None:z=z+b[ids]
                 y[:,ids]=z.relu() if relu else z

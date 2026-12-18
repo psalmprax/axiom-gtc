@@ -13,6 +13,7 @@ class PersistentQuantized:
         import torch
         if not math.isfinite(atol) or not math.isfinite(rtol) or min(atol,rtol)<0 or type(max_extra_logical_bytes) is not int or not 0<=max_extra_logical_bytes<=16000000:raise ValueError('prepack policy')
         self.plan=plan;self.fallback=PackedPrefill(plan,library);self.parts=[];self.admitted=False;self.reason='unsupported';self.extra_logical_bytes=0;self.engine=torch.backends.quantized.engine
+        if any(bits==16 for bits,_,_,_ in plan.parts):self.reason='int16_fallback';return
         if plan._dense is not None or self.engine not in ('x86','fbgemm','onednn','qnnpack'):return
         for x in (calibration,admission):
             if not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.float32 or x.ndim!=2 or x.shape[1]!=plan.n or not 1<=len(x)<=64 or x.requires_grad or not torch.isfinite(x).all().item():raise ValueError('prepack calibration')

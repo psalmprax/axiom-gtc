@@ -1,10 +1,21 @@
 """Owned, reusable CSR buffers for certified exact signed-int64 matrices."""
+import ctypes as C
 from array import array
 from itertools import islice, repeat
 from operator import lt
 from .sparse import SparseTensor
 
 I64_MAX = (1 << 63) - 1
+# Binary CSR layout shared with the native ABI (gtc.cpp entry_bytes): uint32
+# row offsets and column indices, int64 values. Derived from the C types the
+# ABI declares rather than repeated as literals in each byte-budget check.
+CSR_INDEX_BYTES = C.sizeof(C.c_uint32)
+CSR_ENTRY_BYTES = C.sizeof(C.c_uint32) + C.sizeof(C.c_int64)
+
+
+def csr_bytes(rows, nnz):
+    """Binary size of a CSR matrix with `rows` rows and `nnz` stored entries."""
+    return CSR_INDEX_BYTES*(rows + 1) + CSR_ENTRY_BYTES*nnz
 
 
 class CSRMatrixI64:
@@ -43,9 +54,16 @@ class CSRMatrixI64:
         obj = object.__new__(cls)
         obj._shape, obj._rows, obj._cols, obj._values = shape, rows, cols, values
         # A native result already has certified values. Avoid scanning every
-        # output coefficient just to cache a bound that may never be used.
+        # output coefficient just to cache a bound that may never be used;
+        # _magnitude() computes it on first use instead.
         obj._max_abs = largest
         return obj
+
+    def _magnitude(self):
+        """Largest stored |value|; computed once on first use for native results."""
+        if self._max_abs is None:
+            self._max_abs = max(map(abs, self._values), default=0)
+        return self._max_abs
 
     @property
     def shape(self): return self._shape
@@ -63,7 +81,7 @@ class CSRMatrixI64:
     def nnz(self): return len(self._values)
 
     @property
-    def nbytes(self): return 4*len(self._rows)+12*self.nnz
+    def nbytes(self): return csr_bytes(len(self._rows) - 1, self.nnz)
 
     def to_sparse(self):
         m,n = self.shape

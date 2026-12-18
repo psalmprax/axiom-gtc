@@ -1,5 +1,9 @@
 # Supported scope and known limitations
 
+[Sustained inference, resident 6.9B and training validation](docs/SUSTAINED_VALIDATION_2026-12-18.md) records the latest measured results and remaining acceptance gaps. See the [earlier workload checkpoint](docs/WORKLOAD_VALIDATION_2026-12-18.md) for the previous baseline.
+
+**Earlier continuation register:** [2026-12-17 technical checkpoint](docs/CURRENT_STATE_2026-12-17.md) separates verified scope, new experimental implementation, open engineering/research objectives and external hardware blockers. The reference baseline notes below are historical and remain applicable to their stated scope.
+
 Verified reference baseline 0bbdcb9, ABI 10, all five jobs passed (49429609022). Integer sparse speed repair 333c6c7 exact-head CI passed (49431985712). Binary CSR candidate ee58b13 exact-head CI passed (49433930949). Adaptive row candidate ec58b09 has 121 local tests plus final focused checks; exact-head remote validation pending at recording. Follow-up sparse performance work is subject to the [finite G0 release gate](docs/G0_RELEASE_GATE.md). This register is not a claim that all future research is a release blocker.
 
 ## Supported contract
@@ -14,10 +18,11 @@ Linux, trusted callers and libraries, bounded exact rational/integer kernels. De
 | N02 | Rust consumer and checked kernel are implemented and CI-verified; larger Rust engine is optional and deferred until profiling establishes a need. |
 | N03 | Borrowed contiguous int64 batched-dot input exists; general tensor/rational binary input and owned output/batching remain open. |
 | N04 | Linux worker caps CPU/address space/transfers/time and kills its process group on timeout; not a security sandbox. Raw C pointers require trusted readable memory, borrowed inputs cannot be mutated concurrently; filesystem/network, escaped descendants and GMP failure remain outside guarantees. |
-| N05 | Full-ceiling exhaustion witnesses, broader fuzz and sanitizer differential runs, maintainable source review. |
+| N05 | verify-local.sh now gates every prepared CSR chain batch kernel: a scalar reference build (GTC_DISABLE_BATCH_SIMD) must match the AVX-512 build exactly for 1..128 vectors and both int32 paths, and the batch kernels run under ASan/UBSan through Python. Full-ceiling exhaustion witnesses, broader fuzzing and maintainable source review remain open. |
 | N06 | Linux native install and Python/Rust CI verified; native wheels, cross-platform builds, license/SBOM review and branch protection pending. |
 | N07 | Physical data-movement/bandwidth, allocation and energy cost calibration; geometric cost and logical entries are not physical metrics. |
 | N08 | Competitive performance remains unproven: [frozen sparse comparison](docs/SPARSE_BENCHMARK.md) shows 1.45–2.98x improvement over our prior rerun but ~3.28x slower than SciPy on the largest case. General rational/tensor, larger and independent performance holdouts remain open. |
+| N09 | Byte budgets select the contraction kernel: with the default budgets a certified rank-two int64 product uses the binary CSR kernel and binary byte accounting; any custom byte budget routes every contraction to the GMP kernel and decimal-text accounting (see `NativeEngine.contract_sparse`). Results are identical; budget meaning and speed differ. One budget semantics across kernels remains open. |
 
 ## Mathematical backlog
 
@@ -72,3 +77,11 @@ Compact-i32 candidate 631d375 uses a conservative whole-chain proof and empirica
 Mixed-width/arbitrary-count candidate 1fd88c2: runtime AVX-512F+DQ, masked tails and fixed 24/48/96 paths; certified narrow prefix can widen once but cannot narrow again. 39/42 isolated execution medians lower, up to 11.57x on newly vectorized diagnostics; three 64-vector regressions. Temporary narrow/wide allocation overlap, no reusable workspace or physical memory benchmark. No full Python/independent competitive timing; CI required.
 
 R01–R10 research: finite coefficient checking and bounded non-neural dictionary search demonstrated only for two toy bilinear maps. No generic certificate parser, full tensor spectrum, absolute-shtuka implementation, adelic theorem audit or Lean replay. Source scope review is not proof validation; no novel theorem or wall-clock gain. See docs/STRASSEN_ATG_DISCOVERY.md.
+
+## Continuation clarification (2026-12-18)
+
+The active engineering register is [the current checkpoint](docs/CURRENT_STATE_2026-12-17.md#continuation-checkpoint--2026-12-18). The latest implementation adds native policy transactions and rollback, scalar pruning, proportional-row discovery, independent pretrained validation audit and strict bounded NeoX output certificates. Local synthetic arithmetic checks do not replace exact-head CI. Universal mathematical discovery, instruction-level proof of arbitrary compiled transformers, full-model training, physical allocator and external library memory accounting, broader sanitizer/fuzz coverage and hardware-specific evidence are still open. Earlier quality-admitted decode results are workload-specific and do not establish blanket ONNX superiority.
+
+### 2026-12-18 follow-up
+
+Local Git checkout and available core CPU execution are restored; see [validation checkpoint](docs/VALIDATION_2026-12-18.md) for precise coverage. CMake, OpenBLAS, optional Python model dependencies, leak detection under container tracing and full cross-platform CI remain unvalidated locally. Held-out speed receipts now distinguish quality confirmation from observed median and tail speed, but new real-model timings are outstanding. The 2.8B quality policy's completed subset corpus was slower than dense despite faster fixture decode/prefill and lower RSS; other compression policies failed corpus quality. This remains a core optimization problem.

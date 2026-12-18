@@ -1,5 +1,9 @@
 # AXIOM-GTC — Master TODO and research gates
 
+[Sustained inference, resident 6.9B and training validation](docs/SUSTAINED_VALIDATION_2026-12-18.md) records the latest measured results and remaining acceptance gaps. See the [earlier workload checkpoint](docs/WORKLOAD_VALIDATION_2026-12-18.md) for the previous baseline.
+
+**Earlier continuation checkpoint (2026-12-17):** [consolidated implementation state, evidence and acceptance criteria](docs/CURRENT_STATE_2026-12-17.md). Current priority is fresh exact-head integration, broader quality-admitted runtime evidence, wider factor adaptation, and bounded mathematical certification. Historical items below are retained; they are not the current release status.
+
 Status: 2026-12-15. All historical TODOs retained; [x] means a bounded implemented requirement, not completion of an entire research area. Reference baseline dev12 is on stage/master. Further reference releases use the finite G0 release gate. Prior development evidence is linked from PROGRESS.md.
 
 ## G0 — Reference foundation
@@ -426,3 +430,58 @@ See [Strassen, ATG and proof-producing discovery](docs/STRASSEN_ATG_DISCOVERY.md
 
 ## H41–H57
 See [H41–H57 evidence ledger](docs/h41-h57.md). Bounded prototypes are not phase completion. Remaining: full native transformer scheduling, AMX, broader exact/approximate graph certificates and discovery, standardized full-corpus and quality gates, dedicated llama.cpp comparison, >2B execution, dedicated GPU/energy measurements.
+
+## Native transformer continuation
+- [x] Persistent native latent-model prefill and KV decode baseline; tests/benchmark pending.
+- [x] Attention, normalization and GELU real-arithmetic bounds; sequential nonlinear shared dictionary.
+- [x] Full WikiText-2 workflow, real byte-language-model training and pinned Pythia-2.8B pilot.
+- [ ] Native pretrained transformer architecture, fully batched optimized prefill, certified IEEE roundoff, broader accuracy and repeatable dedicated-host speed comparison, actual AMX execution on capable hardware. No claim of completion until evidence.
+
+## H58–H67 implementation ledger
+See docs/h58-h67.md. Compiler SSA GCC/Clang/Rust/LLVM benchmark verified; Rust/C++ native latent parity verified. MLIR lowering, bounded superoptimisation, native pretrained GPT-NeoX, factor-preserving attention/normalization, measured kernel dispatch and fused batched native prefill are implemented and pending exact-head validation. Remaining: full pretrained mixed INT4/INT8 native restoration and batched execution, global IEEE/transcendental model proof, reliable accuracy-constrained superiority against ONNX and PyTorch, broader admitted cross-layer dictionaries, actual AMX/GPU/energy evidence on compatible dedicated hardware. Full WikiText-2 small-model evaluation and 2.8B sharded evaluation completed in run 50071469911; larger corpus evaluation remains outstanding.
+
+## H68–H85 evidence ledger
+See [H68–H85](docs/h68-h85.md). Exact matrix discovery/recurrence tests passed at 9a3fa04. Native mixed sharded import, global chain precision selection, factor training/collective, CUDA INT8 prototype and dedicated near-7B validation, matched native model evidence and resource selection are implemented; validate exact branch head. Remaining engineering: streaming one-shard native restore, optimized native mixed multi-row kernel and architecture coverage, stronger full-model IEEE/transcendental error proofs, real pretrained joint dictionary and nonlinear approximation admission, actual GPU/AMX/energy and near-7B host measurements, reproducible competitive runtime superiority. No completed phase is inferred from code existence.
+
+## Current corrective continuation
+At 32a768f core PR/push both 16/16, native mixed 4/4 completed. Balanced Pythia-2.8B (.02 body, INT16 vocab) passes 95% fixture gate with actual VNNI decode 71.75ms and dense 413.15ms; native non-residual corpus delta .01245, versus .02 research threshold. Vocab16-only passes fixture but fails corpus NLL threshold (.03512). New AVX2 integer fallback, integer prefill, residual corpus gate, exact NTT, rational low-rank discovery, interval sequence reference, full-model static ONNX baseline and adaptive corpus training benchmark are committed; exact-head testing pending. Remaining: faster long-context prefill, repeatable quality-constrained external runtime superiority, actual compiled-native complete IEEE proof, general tensor discovery and large-scale pretrained adaptive training. Hardware blockers GPU/AMX/near-7B/energy unchanged.
+
+### Further validation
+Latest competitive Pythia-70M ONNX INT8 wins the 8/64-token prefill and cached decode comparison. Residual-prefill quality passed but performance regressed. New fused integer four-activation tiles and bounded BLAS candidate are separate opt-in routes; benchmark against ONNX and compare on pinned corpus. Native fixed-output rational receipts, modular-rank screening and tiled structure search, and frozen-backbone pretrained factor adaptation have been added. Remaining: full compiled-runtime proof, broader structure discovery, all-model training scaling, repeatable quality-constrained speed superiority, final exact-head tests and hardware-specific evidence.
+
+### Next corrective batch
+Added selected-logit projection with unchanged KV coverage, joint fixture/corpus quality admission with source policy identity and actual residual cached decoding, global cross-tile rational factor discovery, multi-layer pretrained adaptation (six MLP projections), and fail-closed/replayable bounded native output certification. Exact-head tests pending. General compiled execution proof and consistent ONNX superiority remain unresolved research/engineering targets; no hardware measurement inferred from code. Do not merge until fresh validation.
+
+### Latest optimisation batch
+Cached VNNI correction, vectorized BLAS tile unpack, global convolution discovery and bounded NTT kernel cache/one-prime execution, dense-first factor admission with all-block experiment, and independent integer dot domain proof are implemented. Prior 70M quality policy passes measured corpus gate and has higher fixture agreement than ONNX INT8 but remains slower; do not promote new routes before benchmark admission. Latest CI and experiments remain required. Full compiled-runtime proof, broader structures, full-model training and hardware-specific results remain open.
+
+### Corrective continuation after 4794b07
+Validated previous exact-head PR/push 32/32. All fixed-rank pretrained initialization experiments rejected by quality gate. Added activation-RMS weighted storage-aware rank ladder, native FP32 fallback tiles and head-parallel prefill, global Kronecker discovery, conditional native FP32 reduction envelopes and actual dot oracle, held-out quality-constrained ONNX comparison with matched last-logit prefill. Current head validation and measured performance/training acceptance remain open. No unrestricted universal structure search, complete compiled transformer proof, full-model training or hardware measurement claimed.
+
+### Corrective continuation after d12f81e
+Prior core PR and push 32/32 passed, but held-out 70M quality policy failed competitive prompt gates. Added opt-in INT16 body ladder and high-quality 70M tier, 64-token native prefill blocks, exact global row dictionaries, composed quantization/roundoff envelopes, and covariance-aware pretrained factor search. Remaining: actual new exact-head tests, held-out model quality and speed, expanded proof of native nonlinear/compiled execution, larger-scale pretrained training, general structure search and hardware evidence. No unmeasured speed/quality result claimed.
+
+### Follow-up after 82cea9c
+- [x] Record repeated 12-window INT16 quality-admitted decode results and limits in [current checkpoint](docs/CURRENT_STATE_2026-12-17.md).
+- [x] Implement own-precision cached ONNX comparison and longer contexts, native vector-capacity receipt, multi-frequency bounded rotary oracle, lower-rank search across candidate bases, disjoint activation-row holdout checks, final-layer selected-logit dependency pruning and equivalent explicit baseline.
+- [ ] Exact-head integration/parity and new matched latency/quality evidence; verify 2.8B jobs and download-retry resilience. No promotion on predecessor CI.
+- [ ] Repeatable quality-constrained prefill gains, materially greater pretrained compression, general mathematical discovery/proof, full training, production hardening and hardware evidence remain open as scoped in the checkpoint.
+
+### 2026-12-18 continuation
+- [x] Record consolidated previous metric register and exact validation status in [current checkpoint](docs/CURRENT_STATE_2026-12-17.md#continuation-checkpoint--2026-12-18).
+- [x] Harden residual-policy transactions and native failure rollback; complete scalar-tail pruning and add native C++ release/ASan/UBSan contract tests.
+- [x] Extend exact global dictionary discovery to proportional rows; isolated arithmetic reproduction 12/12 comparisons and 3/3 corruption checks.
+- [x] Separate final pretrained validation audit from rank-search windows; report whole-model parameter bytes and reject nonfinite gradients.
+- [x] Add fail-closed bounded NeoX output receipts with independent replay and separate within-run competitive selection/confirmation windows.
+- [ ] Run exact-head native/sanitizer, model, training and matched benchmark evidence; fix confirmed regressions; no promotion until validation.
+- [ ] Materially improve all-workload prefill and pretrained compression with quality admission, expand finite proof/discovery domains, full-model training, physical memory accounting, deployment hardening and hardware measurements. See checkpoint for limits and acceptance criteria.
+
+### 2026-12-18 validation follow-up
+
+- [x] Recover exact repository checkout and run available integrated Linux CPU native and Python validation.
+- [x] Reduce proportional dictionary discovery overhead and preserve exact representation on the benchmark comparison.
+- [x] Report held-out median/tail performance separately from quality confirmation, without holdout reselection.
+- [ ] Execute fresh exact-head CI and actual pretrained held-out performance benchmark; close regressions before promotion.
+- [ ] Complete leak, packaging/CMake, optional framework, GPU/AMX and independent near-7B/energy validation on suitable environments.
+
+Evidence and scope: [2026-12-18 validation checkpoint](docs/VALIDATION_2026-12-18.md).

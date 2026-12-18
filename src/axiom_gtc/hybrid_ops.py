@@ -71,3 +71,12 @@ class CudaPacked4:
             x=x.contiguous();y=torch.empty((x.shape[0],self.o),device=self.device,dtype=torch.int64);stream=torch.cuda.current_stream(self.device)
             if self.fn(x.data_ptr(),self._w.data_ptr(),y.data_ptr(),x.shape[0],self.n,self.o,x.numel(),self._w.numel(),y.numel(),zero_point,stream.cuda_stream):raise ValueError('CUDA launch rejected')
             stream.synchronize();return y
+
+class CudaInt8(CudaPacked4):
+    """Chunked INT8 tensor-core path, same checked synchronous ABI."""
+    def __init__(self,library,w):
+        import ctypes as C
+        import torch
+        if not isinstance(w,torch.Tensor) or w.device.type!='cuda' or w.dtype!=torch.int8 or w.ndim!=2 or not w.numel() or w.shape[1]>65536 or w.numel()>10000000 or torch.cuda.get_device_capability(w.device)[0]<8:raise ValueError('bounded Ampere+ CUDA INT8 weights required')
+        self.o,self.n=w.shape;self.device=w.device;self._w=w.detach().contiguous().clone()
+        self.lib=C.CDLL(str(library));self.fn=self.lib.gtc_cuda_tensor_int8;self.fn.argtypes=[C.c_void_p]*3+[C.c_size_t]*6+[C.c_int,C.c_void_p];self.fn.restype=C.c_int;self._lock=RLock();torch.cuda.current_stream(self.device).synchronize()

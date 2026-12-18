@@ -40,8 +40,9 @@ def main():
     if not 1<=args.layers<=16 or not 8<=args.tokens<=64:raise ValueError('benchmark bounds')
     from transformers import AutoModelForCausalLM,AutoTokenizer
     from huggingface_hub import snapshot_download
+    from axiom_gtc.download_retry import retry_download
     name,rev=MODELS[args.model]
-    path=args.local or snapshot_download(name,revision=rev,allow_patterns=['*.json','*.safetensors','*.model','*.txt'])
+    path=args.local or retry_download(snapshot_download,name,revision=rev,allow_patterns=['*.json','*.safetensors','*.model','*.txt'])
     torch.set_num_threads(1)
     tok=AutoTokenizer.from_pretrained(path,local_files_only=True,trust_remote_code=False)
     model=AutoModelForCausalLM.from_pretrained(path,local_files_only=True,trust_remote_code=False,use_safetensors=True,torch_dtype=torch.float32).eval().requires_grad_(False)
