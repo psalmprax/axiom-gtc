@@ -2,6 +2,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cmath>
+#include <random>
 #include <iostream>
 #include <memory>
 #include <vector>
@@ -15,6 +16,7 @@ int gtc_neox_run_range(void*,const int64_t*,size_t,float*,size_t,size_t,size_t);
 int gtc_neox_prune_final(void*,int);
 uint64_t gtc_neox_pruned_final_rows(void*);
 int gtc_neox_reset(void*);
+int gtc_neox_windows(void*,const int64_t*,size_t,size_t,size_t,size_t,float*,size_t);
 int gtc_neox_residual(void*,double,int);
 int gtc_neox_buffer_capacity(void*,uint64_t*,size_t);
 }
@@ -51,6 +53,35 @@ int main(){
   CHECK(gtc_neox_residual(b.get(),-.01,1)!=0);
   CHECK(gtc_neox_residual(b.get(),0,0)==0);
   CHECK(gtc_neox_buffer_capacity(b.get(),caps,5)==0&&caps[3]==0);
+  std::vector<int64_t> inputs(75);
+  for(size_t i=0;i<inputs.size();++i)inputs[i]=(i*5)%17;
+  std::vector<float> batched(3*7*17),isolated(batched.size());
+  CHECK(gtc_neox_windows(b.get(),inputs.data(),3,25,17,7,batched.data(),batched.size())==0);
+  for(size_t i=0;i<3;++i){
+   CHECK(gtc_neox_reset(a.get())==0);
+   CHECK(gtc_neox_run_range(a.get(),inputs.data()+i*25,25,isolated.data()+i*7*17,7*17,17,7)==0);
+  }
+  CHECK(close(batched,isolated));
+  CHECK(gtc_neox_windows(a.get(),inputs.data(),3,25,17,7,batched.data(),batched.size())!=0);
+  CHECK(gtc_neox_windows(b.get(),inputs.data(),3,25,19,7,batched.data(),batched.size())!=0);
+  // Reproducible differential fuzzing. Interleave valid windows with
+  // invalid tokens and output sizes, checking that the handle stays usable.
+  std::mt19937 rng(4253);
+  for(unsigned trial=0;trial<100;++trial){
+   const size_t width=1+rng()%25,batch=1+rng()%3,first=rng()%width,n=1+rng()%(width-first);
+   for(auto&id:inputs)id=rng()%17;
+   batched.resize(batch*n*17);isolated.resize(batched.size());
+   CHECK(gtc_neox_windows(b.get(),inputs.data(),batch,width,first,n,batched.data(),batched.size()-1)!=0);
+   const auto token=inputs[0];inputs[0]=-1;
+   CHECK(gtc_neox_windows(b.get(),inputs.data(),batch,width,first,n,batched.data(),batched.size())!=0);
+   inputs[0]=token;
+   CHECK(gtc_neox_windows(b.get(),inputs.data(),batch,width,first,n,batched.data(),batched.size())==0);
+   for(size_t j=0;j<batch;++j){
+    CHECK(gtc_neox_reset(a.get())==0);
+    CHECK(gtc_neox_run_range(a.get(),inputs.data()+j*width,width,isolated.data()+j*n*17,n*17,first,n)==0);
+   }
+   CHECK(close(batched,isolated));
+  }
   for(size_t count:{65,66,67,70}){
    CHECK(gtc_neox_reset(a.get())==0&&gtc_neox_reset(b.get())==0);
    std::vector<int64_t> ids(count);for(size_t i=0;i<count;++i)ids[i]=int64_t(i%17);

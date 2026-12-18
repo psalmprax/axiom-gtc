@@ -13,6 +13,8 @@ def compile_shared_graph(model):
         elif node.op=='call_function':
             if node.target not in allowed or node.kwargs:raise ValueError('unsupported graph operation')
         elif node.op not in ('placeholder','output'):raise ValueError('unsupported graph node')
+    from .graph_verifier import expression_signature
+    signature = expression_signature(g)
     canonical=[];seen={};shared=elided=0
     for node in nodes:
         if not node.op=='call_module':continue
@@ -26,4 +28,7 @@ def compile_shared_graph(model):
         key=(match,node.args[0])
         if key in seen:node.replace_all_uses_with(seen[key]);g.graph.erase_node(node);elided+=1
         else:seen[key]=node
-    g.delete_all_unused_submodules();g.graph.lint();g.recompile();return g,{'shared_calls':shared,'elided_linears':elided}
+    g.delete_all_unused_submodules();g.graph.lint();g.recompile()
+    if expression_signature(g) != signature:
+        raise ValueError('shared graph verification failed')
+    return g,{'shared_calls':shared,'elided_linears':elided,'expression_sha256':signature}

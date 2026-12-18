@@ -1,6 +1,8 @@
 # Supported scope and known limitations
 
-**Current continuation register:** [2026-12-17 technical checkpoint](docs/CURRENT_STATE_2026-12-17.md) separates verified scope, new experimental implementation, open engineering/research objectives and external hardware blockers. The reference baseline notes below are historical and remain applicable to their stated scope.
+[18 December workload validation and open targets](docs/WORKLOAD_VALIDATION_2026-12-18.md) supersedes the earlier checkpoint for the twelve inference, training and hardening priorities.
+
+**Earlier continuation register:** [2026-12-17 technical checkpoint](docs/CURRENT_STATE_2026-12-17.md) separates verified scope, new experimental implementation, open engineering/research objectives and external hardware blockers. The reference baseline notes below are historical and remain applicable to their stated scope.
 
 Verified reference baseline 0bbdcb9, ABI 10, all five jobs passed (49429609022). Integer sparse speed repair 333c6c7 exact-head CI passed (49431985712). Binary CSR candidate ee58b13 exact-head CI passed (49433930949). Adaptive row candidate ec58b09 has 121 local tests plus final focused checks; exact-head remote validation pending at recording. Follow-up sparse performance work is subject to the [finite G0 release gate](docs/G0_RELEASE_GATE.md). This register is not a claim that all future research is a release blocker.
 

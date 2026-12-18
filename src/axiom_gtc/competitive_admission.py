@@ -77,3 +77,22 @@ def compare_confirmed_latency(confirmation,holdout_samples,*,baseline='onnx_fp32
                   paired_prompt_gate_passed=faster and paired_effect>=1.05 and one_sided<=.05,
                   paired_prompt_gate_scope='conditional on independent prompt signs; descriptive for each workload, not cross-machine or multiple-workload evidence')
     return result
+
+
+def native_confirmation(cal_latency, cal_quality, hold_latency, hold_quality, samples):
+    """Freeze a native choice on calibration. Compare to every admitted external route."""
+    policy = dict(min_top1=.98, max_nll_delta=.005)
+    if set(samples) != set(cal_latency) or set(hold_latency) != set(cal_latency):
+        raise ValueError("unmatched competitive evidence")
+    calibration = select_competitive(cal_latency, cal_quality, **policy)
+    holdout = select_competitive(hold_latency, hold_quality, **policy)
+    choice = next((k for k in calibration['admitted'] if k.startswith('native_')), None)
+    fixed = dict(calibration_selected=choice,
+                 confirmed_route=choice if choice in holdout['admitted'] else None,
+                 holdout_admitted=holdout['admitted'])
+    comparisons = {k:compare_confirmed_latency(fixed,samples,baseline=k)
+                   for k in samples if not k.startswith('native_')}
+    eligible = [r for r in comparisons.values() if r['baseline_quality_admitted']]
+    return dict(**fixed, **policy, comparisons=comparisons,
+                faster_than_all_admitted=bool(eligible) and
+                all(r['paired_prompt_gate_passed'] for r in eligible))

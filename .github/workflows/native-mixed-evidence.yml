@@ -22,6 +22,10 @@ jobs:
           - model: EleutherAI/pythia-70m
             revision: a39f36b100fe8a5377810d56c3f4789b9c53ac42
             cap: 1000000000
+            label: pythia-70m-adaptive
+          - model: EleutherAI/pythia-70m
+            revision: a39f36b100fe8a5377810d56c3f4789b9c53ac42
+            cap: 1000000000
             label: pythia-70m
           - model: EleutherAI/pythia-70m
             revision: a39f36b100fe8a5377810d56c3f4789b9c53ac42
@@ -68,6 +72,7 @@ jobs:
           set -o pipefail
           mkdir -p build/native-mixed-results
           policy=()
+          if [ "$LABEL" = pythia-70m-adaptive ]; then policy=(--vocab-bits 16 --body-precision adaptive --body-atol .0001 --body-rtol .0001); fi
           if [[ "$LABEL" = pythia-28b-quality || "$LABEL" = pythia-70m-quality ]]; then policy=(--vocab-bits 16 --body-atol .02 --body-rtol .02); fi
           if [ "$LABEL" = pythia-28b-vocab16 ]; then policy=(--vocab-bits 16); fi
           if [ "$LABEL" = pythia-70m-int16 ]; then policy=(--vocab-bits 16 --body-precision int16 --body-atol .002 --body-rtol .002); fi
@@ -88,16 +93,30 @@ jobs:
           python benchmarks/native_mixed_bundle.py --path build/native-model --library build/native/libaxiom_gtc_native.so --rounds 2 --residual-atol .02 --blas-prefill | tee build/native-mixed-results/native-blas.jsonl
           python benchmarks/compare_model_receipts.py --path build/native-model --receipts build/native-mixed-results | tee build/native-mixed-results/pareto.jsonl
           tokens=2048
-          if [[ "$LABEL" = pythia-70m || "$LABEL" = pythia-70m-quality || "$LABEL" = pythia-70m-int16 ]]; then
+          if [[ "$LABEL" = pythia-70m* ]]; then
             tokens=4096
             if [ "$FULL_SMALL_CORPUS" = true ]; then tokens=0; fi
           fi
           for arm in dense packed int8 native native-residual native-residual-prefill native-blas; do
             python benchmarks/standard_corpus.py --sharded --path build/native-model --library build/native/libaxiom_gtc_native.so --arm "$arm" --threads 2 --max-tokens "$tokens" --window 64 --stride 32 | tee "build/native-mixed-results/corpus-$arm.jsonl"
           done
-          python benchmarks/compare_native_corpus.py build/native-mixed-results | tee build/native-mixed-results/corpus-comparison.jsonl
+          if [[ "$LABEL" = pythia-70m-adaptive || "$LABEL" = pythia-28b-quality ]]; then
+            batch=4
+            if [ "$LABEL" = pythia-28b-quality ]; then batch=2; fi
+            for arm in dense-windows native-windows; do
+              python benchmarks/standard_corpus.py --sharded --path build/native-model --library build/native/libaxiom_gtc_native.so --arm "$arm" --threads 2 --max-tokens "$tokens" --window 64 --stride 32 --batch-size "$batch" | tee "build/native-mixed-results/corpus-$arm.jsonl"
+            done
+          fi
+          if [ "$LABEL" = pythia-70m-adaptive ]; then
+            export GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so"
+            python benchmarks/paired_corpus.py --path build/native-model --library "$GTC_NATIVE_LIBRARY" | tee build/native-mixed-results/holdout.jsonl
+            python benchmarks/long_neox.py | tee build/native-mixed-results/long-context.jsonl
+            python benchmarks/full_model_adaptation.py | tee build/native-mixed-results/adaptation.jsonl
+          fi
+          python benchmarks/compare_native_corpus.py build/native-mixed-results build/native-model | tee build/native-mixed-results/corpus-comparison.jsonl
           python benchmarks/compare_model_receipts.py --path build/native-model --receipts build/native-mixed-results --require-corpus | tee build/native-mixed-results/joint-admission.jsonl
-          if [[ "$LABEL" = pythia-70m || "$LABEL" = pythia-70m-quality || "$LABEL" = pythia-70m-int16 ]]; then
+          cp build/native-model/predictions-*.bin build/native-mixed-results/
+          if [[ "$LABEL" = pythia-70m* ]]; then
             python -m pip install onnx==1.19.1 onnxruntime==1.23.2
             python benchmarks/onnx_native_model.py --path build/native-model --library build/native/libaxiom_gtc_native.so | tee build/native-mixed-results/onnx-model.jsonl
           fi

@@ -8,6 +8,7 @@ on:
         default: EleutherAI/pythia-6.9b
       revision:
         description: 'Exact 40-hex source revision'
+        default: c0e3eee36dc47af0c49f361c74cfe459c09f7f23
         required: true
       run_gpu:
         description: 'Run dedicated Ampere+ validation'
@@ -36,6 +37,10 @@ jobs:
           cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release
           cmake --build build/native --parallel 2
           mkdir -p build/large-evidence
+          if [[ "$MODEL_ID" = EleutherAI/pythia-6.9b && "$MODEL_REVISION" = c0e3eee36dc47af0c49f361c74cfe459c09f7f23 ]]; then
+            checkpoint=$(python -c 'import os,huggingface_hub as h; print(h.snapshot_download(os.environ["MODEL_ID"],revision=os.environ["MODEL_REVISION"],allow_patterns=["*.json","*.safetensors"]))')
+            python benchmarks/streamed_neox.py "$checkpoint" --large | tee build/large-evidence/streamed.jsonl
+          fi
           for arm in prepare dense packed int8; do
             python benchmarks/billion_sharded.py --model-id "$MODEL_ID" --revision "$MODEL_REVISION" --parameter-cap 8000000000 --joint-vocab --arm "$arm" --path build/large-model --library build/native/libaxiom_gtc_native.so | tee "build/large-evidence/$arm.jsonl"
           done
@@ -54,4 +59,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: bash benchmarks/validate_gpu_h20.sh
+      - run: |
+          set -o pipefail
+          bash benchmarks/validate_gpu_h20.sh | tee gpu-results.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cuda-evidence
+          path: gpu-results.log

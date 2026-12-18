@@ -12,7 +12,7 @@ class NativeNeoX:
         from transformers import GPTNeoXForCausalLM
         if type(model) is not GPTNeoXForCausalLM or model.training or any(t.requires_grad or t.device.type!='cpu' or t.dtype!=torch.float32 for t in model.parameters()) or bits not in (8,16,32) or vocab_bits not in (None,8,16,32) or type(threads) is not int or not 1<=threads<=8:raise ValueError('frozen CPU GPTNeoX FP32 source required')
         c=model.config;self.v=c.vocab_size;self.d=c.hidden_size;self.depth=c.num_hidden_layers;self.cap=capacity;self.position=0;self.bits=bits;self.vocab_bits=bits if vocab_bits is None else vocab_bits
-        if c.hidden_act!='gelu' or getattr(c,'rope_scaling',None) is not None or type(capacity) is not int or not 1<=capacity<=min(c.max_position_embeddings,4096):raise ValueError('unsupported NeoX config')
+        if c.hidden_act!='gelu' or getattr(c,'rope_scaling',None) is not None or type(capacity) is not int or not 1<=capacity<=min(c.max_position_embeddings,32768):raise ValueError('unsupported NeoX config')
         rot=int(c.hidden_size//c.num_attention_heads*c.rotary_pct)
         theta=float(getattr(c,'rope_theta',c.rotary_emb_base));tied=(model.gpt_neox.embed_in.table is model.embed_out.table if hasattr(model.gpt_neox.embed_in,'table') else model.gpt_neox.embed_in.weight is model.embed_out.weight)
         self._lib=C.CDLL(str(library));self._lock=RLock();self._handle=None
@@ -98,6 +98,16 @@ class NativeNeoX:
             if not self._handle:raise ValueError('closed')
             self._lib.gtc_neox_blas_available.argtypes=[C.c_void_p];self._lib.gtc_neox_blas_available.restype=C.c_int
             return bool(self._lib.gtc_neox_blas_available(self._handle))
+    def prepare_panels(self):
+        """Opt into a bounded auxiliary AVX-512 prefill layout, or return 0."""
+        with self._lock:
+            if not self._handle or self.position:
+                raise ValueError("configure at reset")
+            fn = self._lib.gtc_neox_panels
+            fn.argtypes = [C.c_void_p]
+            fn.restype = C.c_size_t
+            return int(fn(self._handle))
+
     def enable_blas_prefill(self,enabled=True,*,tile_rows=128):
         """Bounded tile dequantization plus OpenBLAS; never whole-model expansion.
 
@@ -176,6 +186,29 @@ class NativeNeoX:
             fn.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_size_t,C.c_size_t];fn.restype=C.c_int
             if fn(self._handle,a.ctypes.data,len(a),y.ctypes.data,y.size,first,count):raise ValueError('native range rejected')
             self.position+=len(a);return y
+    def windows(self, ids, first, count, *, out=None):
+        """Project independent windows together on a reset engine."""
+        if (type(ids) is not np.ndarray or ids.dtype != np.int64 or ids.ndim != 2
+                or not 1 <= ids.size <= min(256, self.cap) or type(first) is not int
+                or type(count) is not int or first < 0 or not 1 <= count <= ids.shape[1]-first):
+            raise ValueError("window shape")
+        with self._lock:
+            if not self._handle or self.position:
+                raise ValueError("reset before independent windows")
+            a = np.ascontiguousarray(ids)
+            shape = (len(a), count, self.v)
+            y = np.empty(shape, np.float32) if out is None else out
+            if (type(y) is not np.ndarray or y.dtype != np.float32 or y.shape != shape
+                    or not y.flags.c_contiguous or not y.flags.aligned or not y.flags.writeable
+                    or not a.flags.aligned or np.shares_memory(a, y)):
+                raise ValueError("window buffer")
+            fn = self._lib.gtc_neox_windows
+            fn.argtypes = [C.c_void_p]*2 + [C.c_size_t]*4 + [C.c_void_p, C.c_size_t]
+            fn.restype = C.c_int
+            if fn(self._handle, a.ctypes.data, *a.shape, first, count, y.ctypes.data, y.size):
+                raise ValueError("window execution rejected")
+            return y
+
     def close(self):
         with self._lock:
             if self._handle:self._lib.gtc_neox_destroy(self._handle);self._handle=None

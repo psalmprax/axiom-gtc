@@ -17,8 +17,13 @@ def main():
             for _ in range(5):op.apply(x,zero_point=127)
             times=[]
             for _ in range(20):
-                t=time.perf_counter_ns();op.apply(x,zero_point=127);times.append(time.perf_counter_ns()-t)
+                torch.cuda.synchronize()
+                t=time.perf_counter_ns()
+                op.apply(x,zero_point=127)
+                torch.cuda.synchronize()
+                times.append(time.perf_counter_ns()-t)
             rec[name+'_ns']=statistics.median(times)
+            rec[name+'_p95_ns']=sorted(times)[18]
         rec['speedup']=rec['scalar_ns']/rec['tensor_ns'];records.append(rec)
     int8=[]
     for r,n,o in ((17,257,65),(32,1024,512),(16,8193,128)):
@@ -28,7 +33,11 @@ def main():
         for _ in range(5):op.apply(x,zero_point=127)
         t=[]
         for _ in range(20):
-            start=time.perf_counter_ns();op.apply(x,zero_point=127);t.append(time.perf_counter_ns()-start)
-        int8.append(dict(shape=[r,n,o],median_ns=statistics.median(t),exact_cpu_parity=True))
-    print(json.dumps(dict(int8=int8,device=torch.cuda.get_device_name(),capability=torch.cuda.get_device_capability(),torch=torch.__version__,cuda=torch.version.cuda,records=records)),flush=True)
+            torch.cuda.synchronize()
+            start=time.perf_counter_ns()
+            op.apply(x,zero_point=127)
+            torch.cuda.synchronize()
+            t.append(time.perf_counter_ns()-start)
+        int8.append(dict(shape=[r,n,o],median_ns=statistics.median(t),p95_ns=sorted(t)[18],exact_cpu_parity=True))
+    print(json.dumps(dict(int8=int8,peak_allocated_bytes=torch.cuda.max_memory_allocated(),timing='synchronised wall clock',device=torch.cuda.get_device_name(),capability=torch.cuda.get_device_capability(),torch=torch.__version__,cuda=torch.version.cuda,records=records)),flush=True)
 if __name__=='__main__':main()

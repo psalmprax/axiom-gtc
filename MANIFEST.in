@@ -1,0 +1,5 @@
+include README.md LIMITATIONS.md
+include native/CMakeLists.txt
+recursive-include native/include *.h
+recursive-include native/src *.cpp *.hpp *.h *.inc
+recursive-include native/tests *.cpp

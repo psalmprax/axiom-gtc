@@ -23,5 +23,5 @@ def main():
             for i in range(31):
                 for k in keys[i%len(keys):]+keys[:i%len(keys)]:
                     t=time.perf_counter_ns();routes[k](x);ts[k].append(time.perf_counter_ns()-t)
-            print(json.dumps(dict(kind='amx_actual',shape=[rows,n,o],native_isa=vnni.native_isa,amx_route=info,median_ns={k:statistics.median(v) for k,v in ts.items()},max_abs_error=float((y-ref).abs().max()),logical_weight_bytes=p.storage_bytes)),flush=True)
+            print(json.dumps(dict(kind='amx_actual',shape=[rows,n,o],native_isa=vnni.native_isa,amx_route=info,median_ns={k:statistics.median(v) for k,v in ts.items()},p95_ns={k:sorted(v)[29] for k,v in ts.items()},speedup_vs_native=statistics.median(ts["native"])/statistics.median(ts["amx"]),max_abs_error=float((y-ref).abs().max()),logical_weight_bytes=p.storage_bytes)),flush=True)
 if __name__=='__main__':main()

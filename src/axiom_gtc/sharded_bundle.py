@@ -10,7 +10,7 @@ from .model_bundle import _layer
 
 MAX_SHARDS=4096
 MAX_BYTES=8_000_000_000
-def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03,compress_vocab=False,vocab_bits=8,precision_ladder=(4,8,32)):
+def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03,compress_vocab=False,vocab_bits=8,precision_ladder=(4,8,32),adaptive=False):
     import torch
     from safetensors.torch import save_file
     from .mixed_precision import MixedLinear
@@ -22,10 +22,17 @@ def export_sharded(model,calibrations,path,*,atol=.03,rtol=.03,compress_vocab=Fa
         if n>65536 or l.weight.numel()>100000000 or a.ndim!=2 or b.ndim!=2 or min(len(a),len(b))<1:raise ValueError('shard calibration')
         chunk=min(4000000//n,200000000//(n*max(len(a),len(b))))
         if chunk<1:raise ValueError('shard work budget')
+        # Scale the absolute row budget by the RMS response of this layer.
+        # Only calibration activations set the budget; holdout can veto a row.
+        layer_atol = atol
+        if adaptive:
+            energy = sum(float((a @ w.T).double().square().sum())
+                         for w in l.weight.split(chunk))
+            layer_atol *= (energy / (len(a) * o)) ** .5
         start=index;payload=0;packed_rows=0
         for w in l.weight.split(chunk):
             if index>=MAX_SHARDS:raise ValueError('shard count')
-            p=MixedLinear(w.detach(),a,b,atol=atol,rtol=rtol,precision_ladder=precision_ladder)
+            p=MixedLinear(w.detach(),a,b,atol=layer_atol,rtol=rtol,precision_ladder=precision_ladder)
             file=root/f'part-{index}.safetensors';save_plan(p,file)
             payload+=p.storage_bytes;packed_rows+=p.counts.get(4,0)+p.counts.get(8,0);index+=1
         original+=l.weight.numel()*4;stored+=payload

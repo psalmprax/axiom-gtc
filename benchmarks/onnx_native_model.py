@@ -48,12 +48,20 @@ def main():
     from transformers import AutoModelForCausalLM
     from axiom_gtc.native_neox import NativeNeoX
     from safetensors.torch import load_file
-    p=argparse.ArgumentParser();p.add_argument('--path',required=True);p.add_argument('--library',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--path',required=True);p.add_argument('--library',required=True);p.add_argument('--panel-prefill-only',action='store_true');a=p.parse_args()
     root=Path(a.path);src=json.loads((root/'source.json').read_text());torch.set_num_threads(2);torch.set_float32_matmul_precision('highest')
     m=AutoModelForCausalLM.from_pretrained(src['path'],local_files_only=True,use_safetensors=True,trust_remote_code=False,torch_dtype=torch.float32).eval().requires_grad_(False)
     if src['parameters']>100000000:raise ValueError('ONNX export budget')
     engines={'native_mixed':NativeNeoX.from_bundle(m.config,root/'bundle',a.library,capacity=160,threads=2)}
-    for name in ('native_residual','native_integer_prefill','native_blas','native_blas512','native_pruned','native_blas512_pruned'):
+    panel = NativeNeoX.from_bundle(m.config,root/'bundle',a.library,capacity=160,threads=2)
+    if panel.prepare_panels():
+        panel.enable_final_layer_pruning()
+        engines['native_panels'] = panel
+    else:
+        panel.close()
+        if a.panel_prefill_only:
+            raise RuntimeError('AVX-512 panels unavailable')
+    for name in () if a.panel_prefill_only else ('native_residual','native_integer_prefill','native_blas','native_blas512','native_pruned','native_blas512_pruned'):
         op=NativeNeoX.from_bundle(m.config,root/'bundle',a.library,capacity=160,threads=2)
         if name.startswith('native_blas'):
             if not op.blas_available:op.close();continue
@@ -67,7 +75,7 @@ def main():
     from axiom_gtc.download_retry import retry_download
     import pyarrow.parquet as pq
     from standard_corpus import DATASET,REV,FILE,SHA
-    from axiom_gtc.competitive_admission import select_competitive,confirm_competitive,compare_confirmed_latency
+    from axiom_gtc.competitive_admission import select_competitive,confirm_competitive,compare_confirmed_latency,native_confirmation
     corpus=Path(retry_download(hf_hub_download,DATASET,FILE,repo_type='dataset',revision=REV))
     if hashlib.sha256(corpus.read_bytes()).hexdigest()!=SHA:raise ValueError('dataset digest')
     tok=AutoTokenizer.from_pretrained(src['path'],local_files_only=True,trust_remote_code=False)
@@ -81,6 +89,7 @@ def main():
     try:
         with torch.inference_mode(),tempfile.TemporaryDirectory() as tmp:
             for length,past,last_only in ((8,0,False),(64,0,False),(64,0,True),(128,0,True),(1,8,False),(1,48,False),(1,128,False)):
+                if past and a.panel_prefill_only:continue
                 model=FixedNeoX(m,length,past,last_only).eval()
                 x=prompts[0];ids=x[:,past:past+length].contiguous()
                 c=FixedNeoX(m,past,0,True)(x[:,:past],empty)[1] if past else empty
@@ -157,7 +166,8 @@ def main():
                 med={k:statistics.median(v) for k,v in times.items()}
                 p95={k:sorted(v)[math.ceil(.95*len(v))-1] for k,v in times.items()}
                 selection=select_competitive(med,errors)
-                print(json.dumps(dict(kind='onnx_native_model',model=src['model'],revision=src['revision'],length=length,past=past,last_only=last_only,threads=2,native_threads=native.threads,median_ns=med,p95_ns=p95,samples_per_route={k:len(v) for k,v in times.items()},errors=errors,quality_selection=selection,quality_selection_scope='descriptive pooled comparison only; not deployment selection',independent_selection=confirmed,independent_latency=compare_confirmed_latency(confirmed,holdout_samples),independent_latency_vs_onnx_int8=compare_confirmed_latency(confirmed,holdout_samples,baseline='onnx_dynamic_int8'),calibration_median_ns=part_med[0],holdout_median_ns=part_med[1],calibration_errors=part_errors[0],holdout_errors=part_errors[1],calibration_offsets=offsets[:len(offsets)//2],holdout_offsets=offsets[len(offsets)//2:],prompt_offsets=offsets,prompt_sha256=prompt_hash,dataset_revision=REV,dataset_sha256=SHA,onnx_bytes=path.stat().st_size,onnx_int8_bytes=qpath.stat().st_size,native_logical_bytes={name:op.weight_bytes for name,op in engines.items()},native_pruned_final_rows={name:op.pruned_final_rows for name,op in engines.items()},native_buffer_capacity_bytes={name:op.buffer_capacity_bytes() for name,op in engines.items()},native_blas_workspace_bytes={name:op.blas_workspace_bytes for name,op in engines.items()},native_execution_stats={name:op.residual_stats() for name,op in engines.items()},last_only_baseline_prunes_final_layer=True,cache_policy='each ONNX precision generates its own prefix cache; external input/new cache output; native persistent own cache; setup excluded',torch=torch.__version__,onnxruntime=ort.__version__)),flush=True)
+                strict = native_confirmation(part_med[0],part_errors[0],part_med[1],part_errors[1],holdout_samples)
+                print(json.dumps(dict(kind='onnx_native_model',strict_native=strict,model=src['model'],revision=src['revision'],length=length,past=past,last_only=last_only,threads=2,native_threads=native.threads,median_ns=med,p95_ns=p95,samples_per_route={k:len(v) for k,v in times.items()},errors=errors,quality_selection=selection,quality_selection_scope='descriptive pooled comparison only; not deployment selection',independent_selection=confirmed,independent_latency=compare_confirmed_latency(confirmed,holdout_samples),independent_latency_vs_onnx_int8=compare_confirmed_latency(confirmed,holdout_samples,baseline='onnx_dynamic_int8'),calibration_median_ns=part_med[0],holdout_median_ns=part_med[1],calibration_errors=part_errors[0],holdout_errors=part_errors[1],calibration_offsets=offsets[:len(offsets)//2],holdout_offsets=offsets[len(offsets)//2:],prompt_offsets=offsets,prompt_sha256=prompt_hash,dataset_revision=REV,dataset_sha256=SHA,onnx_bytes=path.stat().st_size,onnx_int8_bytes=qpath.stat().st_size,native_logical_bytes={name:op.weight_bytes for name,op in engines.items()},native_pruned_final_rows={name:op.pruned_final_rows for name,op in engines.items()},native_buffer_capacity_bytes={name:op.buffer_capacity_bytes() for name,op in engines.items()},native_blas_workspace_bytes={name:op.blas_workspace_bytes for name,op in engines.items()},native_execution_stats={name:op.residual_stats() for name,op in engines.items()},last_only_baseline_prunes_final_layer=True,cache_policy='each ONNX precision generates its own prefix cache; external input/new cache output; native persistent own cache; setup excluded',torch=torch.__version__,onnxruntime=ort.__version__)),flush=True)
                 del fp,q,prefix_fp,prefix_q
     finally:
         for op in engines.values():op.close()
