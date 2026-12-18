@@ -18,10 +18,11 @@ Linux, trusted callers and libraries, bounded exact rational/integer kernels. De
 | N02 | Rust consumer and checked kernel are implemented and CI-verified; larger Rust engine is optional and deferred until profiling establishes a need. |
 | N03 | Borrowed contiguous int64 batched-dot input exists; general tensor/rational binary input and owned output/batching remain open. |
 | N04 | Linux worker caps CPU/address space/transfers/time and kills its process group on timeout; not a security sandbox. Raw C pointers require trusted readable memory, borrowed inputs cannot be mutated concurrently; filesystem/network, escaped descendants and GMP failure remain outside guarantees. |
-| N05 | Full-ceiling exhaustion witnesses, broader fuzz and sanitizer differential runs, maintainable source review. |
+| N05 | verify-local.sh now gates every prepared CSR chain batch kernel: a scalar reference build (GTC_DISABLE_BATCH_SIMD) must match the AVX-512 build exactly for 1..128 vectors and both int32 paths, and the batch kernels run under ASan/UBSan through Python. Full-ceiling exhaustion witnesses, broader fuzzing and maintainable source review remain open. |
 | N06 | Linux native install and Python/Rust CI verified; native wheels, cross-platform builds, license/SBOM review and branch protection pending. |
 | N07 | Physical data-movement/bandwidth, allocation and energy cost calibration; geometric cost and logical entries are not physical metrics. |
 | N08 | Competitive performance remains unproven: [frozen sparse comparison](docs/SPARSE_BENCHMARK.md) shows 1.45–2.98x improvement over our prior rerun but ~3.28x slower than SciPy on the largest case. General rational/tensor, larger and independent performance holdouts remain open. |
+| N09 | Byte budgets select the contraction kernel: with the default budgets a certified rank-two int64 product uses the binary CSR kernel and binary byte accounting; any custom byte budget routes every contraction to the GMP kernel and decimal-text accounting (see `NativeEngine.contract_sparse`). Results are identical; budget meaning and speed differ. One budget semantics across kernels remains open. |
 
 ## Mathematical backlog
 

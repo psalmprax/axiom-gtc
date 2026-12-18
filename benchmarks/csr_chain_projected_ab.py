@@ -19,6 +19,7 @@ def coordinates(coord,h):
     return list(i),list(o)
 
 def run(old,new):
+    require_scipy()
     _,create,_,free=plan_bind(old);old_batch=batch_bind(old)
     _,new_create_dense,_,new_free=plan_bind(new);new_batch=batch_bind(new)
     create_proj,coord,execute=projected_bind(new)

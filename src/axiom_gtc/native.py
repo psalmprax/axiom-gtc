@@ -17,7 +17,7 @@ from .tensor import Tensor
 from .padic import OPERATIONS, _arguments
 from .padic_ball import BALL_OPS, _exp, _op_args, _validate
 from .sparse import SparseTensor, _contract_arguments
-from .csr import CSRMatrixI64, I64_MAX
+from .csr import CSRMatrixI64, I64_MAX, CSR_INDEX_BYTES, CSR_ENTRY_BYTES
 from .live import PlannerSearchLimit, LiveChainPlan, MAX_LIVE_ENTRIES, _options, _matrix_dimensions
 
 
@@ -937,15 +937,17 @@ class NativeEngine:
             if (not all(type(d) is int and 1<=d<=MAX_ENTRIES for d in x.shape)
                     or len(x._rows)!=x.shape[0]+1 or len(x._cols)!=x.nnz or x.nnz>MAX_ENTRIES):
                 raise ValueError('invalid CSR buffer lengths')
-        if (a._max_abs is not None and b._max_abs is not None
-                and k*a._max_abs*b._max_abs>I64_MAX):
+        # Always check, including operands returned by earlier native calls
+        # (their bound is computed once on first use), so an uncertified
+        # product fails with this message rather than a generic native status.
+        if k*a._magnitude()*b._magnitude()>I64_MAX:
             raise ValueError('integer accumulation bound not certified')
         if a.nbytes+b.nbytes>self._max_input_bytes:
             raise NativeInputLimit('native binary CSR input byte budget exceeded')
-        row_bytes=4*(m+1)
+        row_bytes=CSR_INDEX_BYTES*(m+1)
         if row_bytes>self._max_output_bytes:
             raise NativeOutputLimit('native binary CSR output byte budget exceeded')
-        capacity=min(cap,m*n,(self._max_output_bytes-row_bytes)//12)
+        capacity=min(cap,m*n,(self._max_output_bytes-row_bytes)//CSR_ENTRY_BYTES)
         rows=array('I',[0])*(m+1)
         cols=array('I',[0])*capacity
         values=array('q',[0])*capacity
@@ -954,11 +956,15 @@ class NativeEngine:
         count=C.c_size_t()
         previous=self._lib.gtc_exchange_output_limit(self._max_output_bytes)
         if not previous: raise RuntimeError('native output budget configuration failed')
+        # ctypes views export the output arrays' buffers. Hold them by name and
+        # release them explicitly: the arrays are resized below, which fails
+        # (BufferError) while any export is alive.
+        outputs=(ptr(rows,C.c_uint32),ptr(cols,C.c_uint32),ptr(values,C.c_int64))
         try:
-            self._call(self._csr,m,k,n,*args(a),*args(b),work,cap,
-                       ptr(rows,C.c_uint32),ptr(cols,C.c_uint32),ptr(values,C.c_int64),capacity,C.byref(count))
+            self._call(self._csr,m,k,n,*args(a),*args(b),work,cap,*outputs,capacity,C.byref(count))
         finally:
             self._lib.gtc_exchange_output_limit(previous)
+            del outputs
         if count.value>capacity or rows[-1]!=count.value:
             raise RuntimeError('invalid native CSR result size')
         del cols[count.value:]
@@ -966,6 +972,20 @@ class NativeEngine:
         return CSRMatrixI64._from_buffers((m,n),rows,cols,values)
 
     def contract_sparse(self,a,b,axes_a,axes_b,*,max_multiplications=1_000_000,max_output_entries=MAX_ENTRIES):
+        """Exact sparse contraction; the result never depends on the kernel used.
+
+        Kernel selection depends on the engine's byte budgets. With the
+        default max_input_bytes and max_output_bytes, a rank-two A[1]xB[0]
+        product of int64 integers within the certified accumulation bound
+        runs on the binary CSR kernel, whose budgets count binary CSR bytes
+        (4-byte indices, 8-byte values). With any custom byte budget, every
+        contraction uses the general GMP kernel, whose budgets count decimal
+        text bytes. A custom budget therefore keeps its documented text
+        meaning, but it is not comparable with the default case, and the same
+        call may take a different kernel (with different speed) once a budget
+        is changed. Multiplication and output-entry limits mean the same in
+        both kernels.
+        """
         aa,ba,_,_,shape,work,cap=_contract_arguments(a,b,axes_a,axes_b,max_multiplications,max_output_entries)
         # Preserve text-budget semantics for callers with custom byte caps.
         # Default caps dominate all possible bounded int64 text/CSR payloads.

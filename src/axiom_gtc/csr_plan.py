@@ -4,7 +4,7 @@ import ctypes as C
 from threading import RLock
 from weakref import finalize
 from .bounds import budget, MAX_ENTRIES
-from .csr import CSRMatrixI64
+from .csr import CSRMatrixI64, csr_bytes
 from .native import NativeOutputLimit
 
 
@@ -94,17 +94,21 @@ class CSRPlanI64:
             work=budget(max_multiplications);cap=budget(max_output_entries,MAX_ENTRIES)
             if self._products>work or self._nnz>cap:raise ValueError('symbolic plan exceeds resource budget')
             m,_=self._shape
-            if 4*(m+1)+12*self._nnz>self._engine._max_output_bytes:
+            if csr_bytes(m,self._nnz)>self._engine._max_output_bytes:
                 raise NativeOutputLimit('symbolic CSR output byte budget exceeded')
             rows=array('I',[0])*(m+1);cols=array('I',[0])*self._nnz;values=array('q',[0])*self._nnz
             count=C.c_size_t();lib=self._engine._lib
             previous=lib.gtc_exchange_output_limit(self._engine._max_output_bytes)
             if not previous:raise RuntimeError('native output budget configuration failed')
+            # Hold the output views by name and release them before resizing
+            # the arrays below (resizing fails while a buffer export is alive).
+            outputs=(self._ptr(rows,C.c_uint32,'I'),self._ptr(cols,C.c_uint32,'I'),self._ptr(values,C.c_int64,'q'))
             try:
                 self._engine._call(self._execute,self._handle,av,len(a),bv,len(b),work,cap,
-                    self._ptr(rows,C.c_uint32,'I'),self._ptr(cols,C.c_uint32,'I'),
-                    self._ptr(values,C.c_int64,'q'),self._nnz,C.byref(count))
-            finally:lib.gtc_exchange_output_limit(previous)
+                    *outputs,self._nnz,C.byref(count))
+            finally:
+                lib.gtc_exchange_output_limit(previous)
+                del outputs
             if count.value>self._nnz or rows[-1]!=count.value:raise RuntimeError('invalid native CSR result')
             del cols[count.value:];del values[count.value:]
             return CSRMatrixI64._from_buffers(self._shape,rows,cols,values)

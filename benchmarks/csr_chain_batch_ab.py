@@ -7,6 +7,7 @@ def batch_bind(path):
     return fn
 
 def run_batch(path):
+    require_scipy()
     _,create,execute,free=plan_bind(path);batch=batch_bind(path)
     cases=[(str(n),p,[n]*(depth+1)) for n,p,depth in CASES]+[('rectangular',3,[32,128,64,256,16]),('wide',0.001,[10000]*3),('dense-row',20,[128]*4),('holdout-wide',0.02,[4096]*4),('holdout-rect',12,[96,256,32,128])]
     records=[]

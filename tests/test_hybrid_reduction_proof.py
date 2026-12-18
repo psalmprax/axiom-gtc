@@ -18,7 +18,11 @@ class ReductionProofTests(unittest.TestCase):
         for n in (1,15,16,17,257,16384):
             x=r.normal(size=n).astype(np.float32);w=r.normal(size=n).astype(np.float32)
             a=tuple(F(float(z)) for z in x);b=tuple(F(float(z)) for z in w);ref=sum((i*j for i,j in zip(a,b)),F(0))
-            for isa,layout in ((0,'scalar'),(1,'avx2_fma')):
+            # The scalar kernel mirrors the AVX2 layout exactly (two 8-lane FMA
+            # accumulators, ordered lane sum, fused tail), so both ISAs are
+            # certified against the same 'avx2_fma' envelope; bit-identity is
+            # asserted in test_neox_kernel_portability.
+            for isa,layout in ((0,'avx2_fma'),(1,'avx2_fma')):
                 y=np.empty(1,np.float32);rc=fn(x.ctypes.data,w.ctypes.data,n,y.ctypes.data,isa)
                 if rc==3:continue
                 self.assertEqual(rc,0)

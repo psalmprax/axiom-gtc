@@ -29,6 +29,13 @@ if(GTC_NEOX_BLAS)
   endif()
 endif()
 target_compile_options(axiom_gtc_native PRIVATE -Wall -Wextra -Wpedantic -Werror)
+# Scalar reference build for the prepared CSR chain batch kernels. Compiles out
+# every AVX-512 batch and int32 path so verify-local.sh can compare the scalar
+# implementation against the vector one with the exact validators.
+option(GTC_DISABLE_BATCH_SIMD "Build the scalar CSR chain batch reference without AVX-512 kernels" OFF)
+if(GTC_DISABLE_BATCH_SIMD)
+  target_compile_definitions(axiom_gtc_native PRIVATE GTC_DISABLE_BATCH_SIMD=1)
+endif()
 option(GTC_SANITIZE "Enable address and undefined behavior sanitizers" OFF)
 if(GTC_SANITIZE)
   add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer)

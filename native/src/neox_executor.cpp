@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cmath>
+#include <cassert>
 #include <vector>
 #include <algorithm>
 #include <limits>
@@ -40,23 +41,48 @@ bool finite_batch(const float*p,S n){
 #endif
  return std::all_of(p,p+n,[](float a){return std::isfinite(a);});
 }
+// Register tiles accumulate at most this many rows. Tile functions split any
+// larger request into chunks of tile_max, so a caller cannot overrun the
+// fixed per-row register arrays; callers size their scratch from it too.
+constexpr S tile_max=4;
+// Reduction order is part of the numerical result. Each scalar kernel below
+// mirrors its AVX2 counterpart exactly: the same accumulator lanes, fused
+// multiply-adds, lane-sum order and fused tail. A CPU without AVX2+FMA, or a
+// non-x86 build, therefore returns bit-identical results, and model-quality
+// figures do not depend on the host. Every multiply-add, scalar and vector,
+// is an explicit fma, so compiler floating-point contraction and tail
+// vectorization cannot change any of them (GCC 13 had compiled the old
+// implicit tails inconsistently: partly fused, partly as separately rounded
+// vector products). Trade-off: on x86 CPUs without FMA (pre-2013) std::fma
+// is a library call, so the scalar fallback is slower there.
 float dot_f(const float*a,const float*b,S n){
- float s=0;for(S i=0;i<n;++i)s+=a[i]*b[i];return s;
+ // dot_f_avx: two 8-lane accumulators over 16-element blocks.
+ float x[8]={},y[8]={};S i=0;
+ for(;i+16<=n;i+=16)for(S l=0;l<8;++l){x[l]=std::fma(a[i+l],b[i+l],x[l]);y[l]=std::fma(a[i+8+l],b[i+8+l],y[l]);}
+ float s=0;for(S l=0;l<8;++l)s+=x[l]+y[l];
+ for(;i<n;++i)s=std::fma(a[i],b[i],s);
+ return s;
 }
 template<class T> float dot_q(const T*a,const float*b,S n){
- float s=0;for(S i=0;i<n;++i)s+=float(a[i])*b[i];return s;
+ // dot_q_avx: one 8-lane accumulator over 8-element blocks.
+ float x[8]={};S i=0;
+ for(;i+8<=n;i+=8)for(S l=0;l<8;++l)x[l]=std::fma(float(a[i+l]),b[i+l],x[l]);
+ float s=0;for(S l=0;l<8;++l)s+=x[l];
+ for(;i<n;++i)s=std::fma(float(a[i]),b[i],s);
+ return s;
 }
 #ifdef GTC_NEOX_AVX
 __attribute__((target("avx2,fma")))
 float dot_f_avx(const float*a,const float*b,S n){
  __m256 x=_mm256_setzero_ps(),y=x;S i=0;
  for(;i+16<=n;i+=16){x=_mm256_fmadd_ps(_mm256_loadu_ps(a+i),_mm256_loadu_ps(b+i),x);y=_mm256_fmadd_ps(_mm256_loadu_ps(a+i+8),_mm256_loadu_ps(b+i+8),y);}
- alignas(32) float z[8];_mm256_store_ps(z,_mm256_add_ps(x,y));float s=0;for(float v:z)s+=v;for(;i<n;++i)s+=a[i]*b[i];return s;
+ alignas(32) float z[8];_mm256_store_ps(z,_mm256_add_ps(x,y));float s=0;for(float v:z)s+=v;for(;i<n;++i)s=std::fma(a[i],b[i],s);return s;
 }
 // Match dot_f_avx's two accumulators and reduction order, sharing weights.
 __attribute__((target("avx2,fma")))
-void tile_float(const float*w,const float*x,S n,S rows,float*out){
- __m256 a[4],b[4];for(S r=0;r<rows;++r){a[r]=_mm256_setzero_ps();b[r]=a[r];}
+void tile_float_block(const float*w,const float*x,S n,S rows,float*out){
+ assert(rows<=tile_max);
+ __m256 a[tile_max],b[tile_max];for(S r=0;r<rows;++r){a[r]=_mm256_setzero_ps();b[r]=a[r];}
  S i=0;
  for(;i+16<=n;i+=16){
   const auto w0=_mm256_loadu_ps(w+i),w1=_mm256_loadu_ps(w+i+8);
@@ -67,9 +93,13 @@ void tile_float(const float*w,const float*x,S n,S rows,float*out){
  }
  for(S r=0;r<rows;++r){
   alignas(32) float z[8];_mm256_store_ps(z,_mm256_add_ps(a[r],b[r]));float s=0;for(float v:z)s+=v;
-  for(S j=i;j<n;++j){s+=w[j]*x[r*n+j];}
+  for(S j=i;j<n;++j){s=std::fma(w[j],x[r*n+j],s);}
   out[r]=s;
  }
+}
+// Any row count: register blocks of at most tile_max rows each.
+void tile_float(const float*w,const float*x,S n,S rows,float*out){
+ for(S r0=0;r0<rows;r0+=tile_max)tile_float_block(w,x+r0*n,n,std::min(tile_max,rows-r0),out+r0);
 }
 template<class T> __attribute__((target("avx2,fma")))
 __m256 load_quant(const T*a){
@@ -80,23 +110,36 @@ template<class T> __attribute__((target("avx2,fma")))
 float dot_q_avx(const T*a,const float*b,S n){
  __m256 x=_mm256_setzero_ps();S i=0;
  for(;i+8<=n;i+=8)x=_mm256_fmadd_ps(load_quant(a+i),_mm256_loadu_ps(b+i),x);
- alignas(32) float z[8];_mm256_store_ps(z,x);float s=0;for(float v:z)s+=v;for(;i<n;++i)s+=float(a[i])*b[i];return s;
+ alignas(32) float z[8];_mm256_store_ps(z,x);float s=0;for(float v:z)s+=v;for(;i<n;++i)s=std::fma(float(a[i]),b[i],s);return s;
 }
 template<class T> __attribute__((target("avx2,fma")))
-void tile_quant(const T*w,const float*x,S n,S rows,float*out){
- __m256 acc[4];for(S r=0;r<rows;++r)acc[r]=_mm256_setzero_ps();
+void tile_quant_block(const T*w,const float*x,S n,S rows,float*out){
+ assert(rows<=tile_max);
+ __m256 acc[tile_max];for(S r=0;r<rows;++r)acc[r]=_mm256_setzero_ps();
  S i=0;for(;i+8<=n;i+=8){const auto q=load_quant(w+i);
   for(S r=0;r<rows;++r)acc[r]=_mm256_fmadd_ps(q,_mm256_loadu_ps(x+r*n+i),acc[r]);
  }
  for(S r=0;r<rows;++r){
   alignas(32) float z[8];_mm256_store_ps(z,acc[r]);float s=0;for(float v:z)s+=v;
-  for(S j=i;j<n;++j){s+=float(w[j])*x[r*n+j];}
+  for(S j=i;j<n;++j){s=std::fma(float(w[j]),x[r*n+j],s);}
   out[r]=s;
  }
 }
+// Any row count: register blocks of at most tile_max rows each.
+template<class T>
+void tile_quant(const T*w,const float*x,S n,S rows,float*out){
+ for(S r0=0;r0<rows;r0+=tile_max)tile_quant_block(w,x+r0*n,n,std::min(tile_max,rows-r0),out+r0);
+}
 #endif
 int nibble(uint8_t a,S i){const int v=(a>>((i&1)*4))&15;return v<8?v:v-16;}
-float dot4(const uint8_t*w,const float*x,S n){float z=0;for(S i=0;i<n;++i)z+=float(nibble(w[i/2],i))*x[i];return z;}
+float dot4(const uint8_t*w,const float*x,S n){
+ // dot4_avx: one 8-lane accumulator over 8-element blocks.
+ float a[8]={};S i=0;
+ for(;i+8<=n;i+=8)for(S l=0;l<8;++l)a[l]=std::fma(float(nibble(w[(i+l)/2],i+l)),x[i+l],a[l]);
+ float s=0;for(S l=0;l<8;++l)s+=a[l];
+ for(;i<n;++i)s=std::fma(float(nibble(w[i/2],i)),x[i],s);
+ return s;
+}
 #ifdef GTC_NEOX_AVX
 __attribute__((target("avx2,fma")))
 __m256 load4(const uint8_t*w) __attribute__((target("avx2,fma")));
@@ -107,17 +150,22 @@ __m256 load4(const uint8_t*w){
  return _mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(_mm_sub_epi8(_mm_xor_si128(_mm_unpacklo_epi8(lo,hi),sign),sign)));
 }
 __attribute__((target("avx2,fma")))
-void tile4(const uint8_t*w,const float*x,S n,S rows,float*out){
- __m256 acc[4];for(S r=0;r<rows;++r)acc[r]=_mm256_setzero_ps();
+void tile4_block(const uint8_t*w,const float*x,S n,S rows,float*out){
+ assert(rows<=tile_max);
+ __m256 acc[tile_max];for(S r=0;r<rows;++r)acc[r]=_mm256_setzero_ps();
  S i=0;for(;i+8<=n;i+=8){
   const auto q=load4(w+i/2);
   for(S r=0;r<rows;++r)acc[r]=_mm256_fmadd_ps(q,_mm256_loadu_ps(x+r*n+i),acc[r]);
  }
  for(S r=0;r<rows;++r){
   alignas(32) float z[8];_mm256_store_ps(z,acc[r]);float s=0;for(float v:z)s+=v;
-  for(S j=i;j<n;++j){s+=float(nibble(w[j/2],j))*x[r*n+j];}
+  for(S j=i;j<n;++j){s=std::fma(float(nibble(w[j/2],j)),x[r*n+j],s);}
   out[r]=s;
  }
+}
+// Any row count: register blocks of at most tile_max rows each.
+void tile4(const uint8_t*w,const float*x,S n,S rows,float*out){
+ for(S r0=0;r0<rows;r0+=tile_max)tile4_block(w,x+r0*n,n,std::min(tile_max,rows-r0),out+r0);
 }
 __attribute__((target("avx2,fma")))
 float dot4_avx(const uint8_t*w,const float*x,S n){
@@ -131,7 +179,7 @@ float dot4_avx(const uint8_t*w,const float*x,S n){
   a=_mm256_fmadd_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(s)),_mm256_loadu_ps(x+i),a);
  }
  alignas(32) float z[8];_mm256_store_ps(z,a);float sum=0;for(float v:z)sum+=v;
- for(;i<n;++i){sum+=float(nibble(w[i/2],i))*x[i];}return sum;
+ for(;i<n;++i){sum=std::fma(float(nibble(w[i/2],i)),x[i],sum);}return sum;
 }
 #endif
 #if defined(GTC_NEOX_AVX) && ((defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 11) || (defined(__clang__) && __clang_major__ >= 14))
@@ -178,8 +226,9 @@ void pair_dot_avx2(const int8_t*x0,const int8_t*x1,const uint8_t*w,S n,int bits,
 #endif
 #ifdef GTC_NEOX_AVX
 __attribute__((target("avx2")))
-void pair_tile_avx2(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,S n,int bits,S count,int32_t*z0,int32_t*z1){
- __m256i a[4],b[4];for(S r=0;r<count;++r){a[r]=_mm256_setzero_si256();b[r]=a[r];}
+void pair_tile_avx2_block(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,S n,int bits,S count,int32_t*z0,int32_t*z1){
+ assert(count<=tile_max);
+ __m256i a[tile_max],b[tile_max];for(S r=0;r<count;++r){a[r]=_mm256_setzero_si256();b[r]=a[r];}
  S i=0;
  for(;i+16<=n;i+=16){
   __m128i ww;
@@ -200,11 +249,16 @@ void pair_tile_avx2(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,
  }
  for(;i<n;++i){const int v=bits==4?nibble(w[i/2],i):int(w[i])-((w[i]&128)?256:0);for(S r=0;r<count;++r){z0[r]+=int32_t(x0[r][i])*v;z1[r]+=int32_t(x1[r][i])*v;}}
 }
+// Any row count: register blocks of at most tile_max rows each.
+void pair_tile_avx2(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,S n,int bits,S count,int32_t*z0,int32_t*z1){
+ for(S r0=0;r0<count;r0+=tile_max)pair_tile_avx2_block(x0+r0,x1+r0,w,n,bits,std::min(tile_max,count-r0),z0+r0,z1+r0);
+}
 #endif
 #ifdef GTC_NEOX_VNNI
 __attribute__((target("avx512vnni,avx512vl,avx512bw,avx2")))
-void pair_tile_vnni(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,S n,int bits,S count,int32_t*z0,int32_t*z1,int32_t shift_sum){
- __m256i a[4],b[4];for(S r=0;r<count;++r){a[r]=_mm256_setzero_si256();b[r]=a[r];}
+void pair_tile_vnni_block(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,S n,int bits,S count,int32_t*z0,int32_t*z1,int32_t shift_sum){
+ assert(count<=tile_max);
+ __m256i a[tile_max],b[tile_max];for(S r=0;r<count;++r){a[r]=_mm256_setzero_si256();b[r]=a[r];}
  const auto shift=_mm256_set1_epi8(static_cast<char>(128));S i=0;
  for(;i+32<=n;i+=32){
   __m256i ww;
@@ -224,6 +278,10 @@ void pair_tile_vnni(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,
   z0[r]=z1[r]=-shift_sum;for(S j=0;j<8;++j){z0[r]+=aa[j];z1[r]+=bb[j];}
  }
  for(;i<n;++i){const int v=bits==4?nibble(w[i/2],i):int(w[i])-((w[i]&128)?256:0);for(S r=0;r<count;++r){z0[r]+=int32_t(x0[r][i])*v;z1[r]+=int32_t(x1[r][i])*v;}}
+}
+// Any row count: register blocks of at most tile_max rows each.
+void pair_tile_vnni(const int8_t*const*x0,const int8_t*const*x1,const uint8_t*w,S n,int bits,S count,int32_t*z0,int32_t*z1,int32_t shift_sum){
+ for(S r0=0;r0<count;r0+=tile_max)pair_tile_vnni_block(x0+r0,x1+r0,w,n,bits,std::min(tile_max,count-r0),z0+r0,z1+r0,shift_sum);
 }
 #endif
 struct ResidualInput{
@@ -585,7 +643,7 @@ struct Engine{
     const int bits=a.bits==1?a.kind[j]:a.bits;
     const float bias=a.b.empty()?0.f:a.b[j];
     for(S r0=0;r0<rows;r0+=4){
-     const S count=std::min(S(4),rows-r0);bool ok[4]={};float tmp[4]={};
+     const S count=std::min(tile_max,rows-r0);bool ok[tile_max]={};float tmp[tile_max]={};
 #ifdef GTC_NEOX_AVX
      if(bits==32||bits==16){
       const S k=a.bits==1?a.offset[j]:j;
@@ -596,13 +654,13 @@ struct Engine{
      }
      if(bits==4||bits==8){
       const S k=a.bits==1?a.offset[j]:j;const uint8_t*w=bits==4?a.q4.data()+k*((a.n+1)/2):reinterpret_cast<const uint8_t*>(a.q.data()+k*a.n);
-      const int8_t*pa[4];const int8_t*pb[4];S idx[4],n0=0;
+      const int8_t*pa[tile_max];const int8_t*pb[tile_max];S idx[tile_max],n0=0;
       for(S t=0;t<count;++t){
        const auto&p=batch_prepared[r0+t];
        if(valid[r0+t]&&std::nextafter(p.error*a.l1[j],std::numeric_limits<double>::infinity())<=residual_atol){idx[n0]=t;pa[n0]=p.q0.data();pb[n0]=p.q1.data();++n0;}
       }
       if(n0){
-       int32_t z0[4],z1[4];
+       int32_t z0[tile_max],z1[tile_max];
 #ifdef GTC_NEOX_VNNI
        if(vnni)pair_tile_vnni(pa,pb,w,a.n,bits,n0,z0,z1,a.shift_sums[j]);else
 #endif
@@ -631,7 +689,7 @@ struct Engine{
   for(S j=0;j<a.o;++j){
    const float bias=a.b.empty()?0.f:a.b[j];
    for(S r0=0;r0<rows;r0+=4){
-    const S count=std::min(S(4),rows-r0);float tmp[4];
+    const S count=std::min(tile_max,rows-r0);float tmp[tile_max];
 #ifdef GTC_NEOX_AVX
     if(avx&&(a.bits==32||(a.bits==1&&a.kind[j]==32))){
      const S k=a.bits==1?a.offset[j]:j;tile_float(a.f.data()+k*a.n,in+r0*a.n,a.n,count,tmp);
@@ -965,10 +1023,10 @@ extern "C" int gtc_neox_run_range(void*h,const int64_t*ids,S count,float*out,S o
 }
 
 extern "C" int gtc_neox_test_integer_tile(const int8_t*x0,const int8_t*x1,const uint8_t*w,S n,S rows,int bits,int32_t*z0,int32_t*z1,int isa){
- if(!x0||!x1||!w||!z0||!z1||!n||n>16384||!rows||rows>4||(bits!=4&&bits!=8)||(isa!=1&&isa!=2))return 1;
+ if(!x0||!x1||!w||!z0||!z1||!n||n>16384||!rows||rows>tile_max||(bits!=4&&bits!=8)||(isa!=1&&isa!=2))return 1;
 #ifdef GTC_NEOX_AVX
  if(!__builtin_cpu_supports("avx2"))return 3;
- const int8_t*a[4],*b[4];for(S i=0;i<rows;++i){a[i]=x0+i*n;b[i]=x1+i*n;}
+ const int8_t*a[tile_max],*b[tile_max];for(S i=0;i<rows;++i){a[i]=x0+i*n;b[i]=x1+i*n;}
  if(isa==1){pair_tile_avx2(a,b,w,n,bits,rows,z0,z1);return 0;}
 #ifdef GTC_NEOX_VNNI
  if(__builtin_cpu_supports("avx512vnni")&&__builtin_cpu_supports("avx512vl")&&__builtin_cpu_supports("avx512bw")){int32_t shift_sum=0;for(S i=0;i<n/32*32;++i){const int v=bits==4?nibble(w[i/2],i):int(w[i])-((w[i]&128)?256:0);shift_sum+=128*v;}pair_tile_vnni(a,b,w,n,bits,rows,z0,z1,shift_sum);return 0;}
@@ -982,6 +1040,43 @@ extern "C" int gtc_neox_test_float_dot(const float*x,const float*w,S n,float*out
  if(isa==0){*out=dot_f(w,x,n);return std::isfinite(*out)?0:2;}
 #ifdef GTC_NEOX_AVX
  if(__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma")){*out=dot_f_avx(w,x,n);return std::isfinite(*out)?0:2;}
+#endif
+ return 3;
+}
+
+// Test hook: quantized weight dot products, as selected by the engine.
+// bits 16/8 read int16/int8 weights; bits 4 reads (n+1)/2 packed nibbles.
+// isa 0 is the scalar kernel, 1 the AVX2+FMA kernel (status 3 if absent).
+extern "C" int gtc_neox_test_quant_dot(const void*w,int bits,const float*x,S n,float*out,int isa){
+ if(!w||!x||!out||!n||n>16384||(bits!=4&&bits!=8&&bits!=16)||(isa!=0&&isa!=1)||!finite(x,n))return 1;
+ if(isa==0){
+  *out=bits==16?dot_q(static_cast<const int16_t*>(w),x,n):bits==8?dot_q(static_cast<const int8_t*>(w),x,n):dot4(static_cast<const uint8_t*>(w),x,n);
+  return std::isfinite(*out)?0:2;
+ }
+#ifdef GTC_NEOX_AVX
+ if(__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma")){
+  *out=bits==16?dot_q_avx(static_cast<const int16_t*>(w),x,n):bits==8?dot_q_avx(static_cast<const int8_t*>(w),x,n):dot4_avx(static_cast<const uint8_t*>(w),x,n);
+  return std::isfinite(*out)?0:2;
+ }
+#endif
+ return 3;
+}
+
+// Test hook: one weight row against `rows` activation rows (row-major
+// rows x n) through the register-tile kernels, for any row count. bits 32
+// reads float weights, 16/8 integer weights, 4 packed nibbles. Status 3 when
+// AVX2+FMA is unavailable (the tiles exist only on that path).
+extern "C" int gtc_neox_test_tile(const void*w,int bits,const float*x,S n,S rows,float*out){
+ if(!w||!x||!out||!n||n>16384||!rows||rows>64||(bits!=4&&bits!=8&&bits!=16&&bits!=32)||!finite(x,n*rows))return 1;
+ if(bits==32&&!finite(static_cast<const float*>(w),n))return 1;
+#ifdef GTC_NEOX_AVX
+ if(__builtin_cpu_supports("avx2")&&__builtin_cpu_supports("fma")){
+  if(bits==32)tile_float(static_cast<const float*>(w),x,n,rows,out);
+  else if(bits==16)tile_quant(static_cast<const int16_t*>(w),x,n,rows,out);
+  else if(bits==8)tile_quant(static_cast<const int8_t*>(w),x,n,rows,out);
+  else tile4(static_cast<const uint8_t*>(w),x,n,rows,out);
+  return finite(out,rows)?0:2;
+ }
 #endif
  return 3;
 }

@@ -1,8 +1,24 @@
 """Prepared numeric chain A/B; changing vectors, identical right association."""
 from csr_chain_ab import *
-import numpy as np
-import scipy
-from scipy.sparse import csr_matrix
+# The exact correctness validators (csr_chain_*_validate.py) reuse this
+# module's ctypes bindings and oracle through star imports but never touch
+# NumPy or SciPy; only the timing comparisons do. Keep the import optional so
+# verify-local.sh can gate the validators on hosts without SciPy.
+try:
+    import numpy as np
+    import scipy
+    from scipy.sparse import csr_matrix
+except ImportError as _scipy_missing:
+    np=scipy=csr_matrix=None
+    SCIPY_IMPORT_ERROR=_scipy_missing
+else:
+    SCIPY_IMPORT_ERROR=None
+
+
+def require_scipy():
+    """Fail clearly when a timing comparison runs without NumPy/SciPy."""
+    if SCIPY_IMPORT_ERROR is not None:
+        raise SystemExit(f'timing comparison requires NumPy and SciPy: {SCIPY_IMPORT_ERROR}')
 
 H=C.c_void_p
 
@@ -29,6 +45,7 @@ def descriptors(dims,mats):
 
 
 def run(path):
+    require_scipy()
     old,create,execute,free=plan_bind(path)
     records=[]
     cases=[(str(n),p,[n]*(depth+1)) for n,p,depth in CASES]+[
