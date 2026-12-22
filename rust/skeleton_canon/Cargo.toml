@@ -1,0 +1,21 @@
+[package]
+name = "skeleton-canon"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Independent implementation (T-BS4) of the UMSD skeleton canonical form v1.1"
+publish = false
+
+[lib]
+name = "skeleton_canon"
+path = "src/lib.rs"
+
+[[bin]]
+name = "skeleton-canon"
+path = "src/main.rs"
+
+# No dependencies at all: the big integers, rationals and SHA-256 are written in this crate.
+[dependencies]
+
+# A workspace of its own, so it never joins a workspace that may later appear above it.
+[workspace]
