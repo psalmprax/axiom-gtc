@@ -9,3 +9,8 @@ section 7.
 
 | date | smallest input (hex) | Rust output | reference output | verdict | oracle used | repair commit |
 |---|---|---|---|---|---|---|
+| 2026-12-22 | `534B454C310201` (uppercase) | `ERROR` (not lowercase hexadecimal) | a form: the reference decoded uppercase | Rust right (section 7: lowercase hexadecimal) | specification text; section 9 does not cover the batch encoding | non-neural-program-search d69a800 (reference) |
+| 2026-12-22 | the empty line | `ERROR` (0 bytes) | no output line: blank lines were skipped, shifting later outputs | Rust right (section 7: one output per input line) | specification text | non-neural-program-search d69a800 (reference) |
+| 2026-12-22 | `534b454c310201` followed by `\r` | `ERROR` (odd length) | a form: the reference stripped whitespace | Rust right (section 7: lowercase hexadecimal, nothing else) | specification text | non-neural-program-search d69a800 (reference) |
+
+The three rows above were found by a hand-written probe of 53 grammar edge inputs, before the frozen differential fuzz. The permanent set with the full outputs is `src/fixtures/umsd_skeleton_divergences_v1.json` in psalmprax/non-neural-program-search.
