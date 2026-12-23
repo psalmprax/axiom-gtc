@@ -23,3 +23,18 @@ class ShardedTests(unittest.TestCase):
             h=restore_sharded(lambda:factory('meta'),root,os.environ['GTC_NATIVE_LIBRARY'],kernel='int8')
             torch.testing.assert_close(h(x),g(x),rtol=.003,atol=.02)
             self.assertTrue(h[0].route_counts)
+
+    def test_long_prefill_tiles(self):
+        from axiom_gtc.sharded_bundle import export_sharded,restore_sharded
+        old=torch.get_float32_matmul_precision();torch.set_float32_matmul_precision('highest');self.addCleanup(torch.set_float32_matmul_precision,old)
+        torch.manual_seed(58)
+        def factory(device):return torch.nn.Sequential(torch.nn.Linear(1024,2048,bias=False,device=device))
+        m=factory('cpu').eval().requires_grad_(False)
+        m[0].weight.copy_(torch.randint(-7,8,m[0].weight.shape).float()/128)
+        a,b=torch.randn(2,1024),torch.randn(3,1024);x=torch.randn(97,1024)
+        with tempfile.TemporaryDirectory() as d:
+            root=d+'/bundle';export_sharded(m,{'0':(a,b)},root,atol=.001,rtol=.001)
+            for kernel in ('prefill','int8'):
+                g=restore_sharded(lambda:factory('meta'),root,os.environ['GTC_NATIVE_LIBRARY'],kernel=kernel)
+                expected=torch.cat([g(t) for t in x.split(32)])
+                torch.testing.assert_close(g(x),expected,atol=.001,rtol=.001)

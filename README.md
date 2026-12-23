@@ -1,6 +1,10 @@
 # AXIOM-GTC — reference kernels
 
-**A bounded exact-arithmetic and tensor-contraction research library.** Arithmetic and Geometric Tensor Compiler is the long-term project name, not a description of a compiler that exists today. There is no compiler IR, lowering, code generation, custom ISA or hardware backend.
+[Sustained inference, resident 6.9B and training validation](docs/SUSTAINED_VALIDATION_2026-12-18.md) records the latest measured results and remaining acceptance gaps.
+
+**A bounded exact-arithmetic, tensor-compiler and neural-execution research project.** The reference foundation is an exact-arithmetic library. The continuation branch additionally implements bounded integer IR, code generation, structured tensor execution, compressed checkpoints, native transformer inference and independent numerical verification. These experimental capabilities do not constitute a universal compiler, custom ISA or validated hardware platform.
+
+Earlier technical checkpoint from [2026-12-17 implementation status, verified benchmarks and open limitations](docs/CURRENT_STATE_2026-12-17.md).
 
 Current focus: exact sparse contraction and measurable execution costs. C++17/GMP provides the native kernels; Python provides an independent reference and interface. The small Rust crate demonstrates checked integer arithmetic and C ABI interoperability, not a replacement engine.
 
@@ -30,7 +34,7 @@ ABI 10 is the reference-release interface. Compatible changes do not increment t
 - [Architecture](docs/ARCHITECTURE.md), [mathematical scope](docs/MATHEMATICAL_SCOPE.md) and [limitations](LIMITATIONS.md).
 - [Backlog](TODO.md), [research roadmap](docs/PERFORMANCE_RESEARCH_ROADMAP.md), [progress and historical evidence](PROGRESS.md).
 
-Stable branch: master; integration: stage; active development: feature/reference-foundation. The verified dev12 reference baseline was fast-forwarded to stage and master. CI is required before further integration. This is a private research repository; no public distribution license has been selected.
+Stable branch: master; integration: stage; active continuation: feature/native-transformer-continuation ([draft PR #2](https://github.com/psalmprax/axiom-gtc/pull/2)). The dev12 reference baseline and earlier foundation development are historical checkpoints. CI is required before further integration. This is a private research repository; no public distribution license has been selected.
 
 Specialized native CSR chain-vector action now evaluates right-associated chains without intermediate CSR objects; isolated prepared-ctypes A/B improves 3.46–9.59x on seven nonempty cases. See benchmark scope and remaining competitive evaluation in docs/SPARSE_BENCHMARK.md.
 

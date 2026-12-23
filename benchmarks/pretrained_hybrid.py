@@ -25,7 +25,8 @@ def main():
     if not 4<=args.tokens<=128 or not 1<=args.layers<=16 or bool(args.model)==args.download_public:raise ValueError('choose local model OR pinned public checkpoint; bounded tokens/layers')
     if args.download_public:
         from huggingface_hub import snapshot_download
-        model_path=snapshot_download(MODEL,revision=REVISION,allow_patterns=['*.json','*.safetensors','*.model','*.txt'])
+        from axiom_gtc.download_retry import retry_download
+        model_path=retry_download(snapshot_download,MODEL,revision=REVISION,allow_patterns=['*.json','*.safetensors','*.model','*.txt'])
     else:model_path=args.model
     from transformers import AutoModelForCausalLM,AutoTokenizer
     torch.set_num_threads(1);generator=torch.Generator().manual_seed(631)

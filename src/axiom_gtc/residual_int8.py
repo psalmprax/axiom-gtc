@@ -41,7 +41,7 @@ class ResidualInt8:
         self.fallback=PackedPrefill(plan,library,workspace=workspace)
         self._l1=0.
         for bits,ids,v,s in plan.parts:
-            if bits==32:continue
+            if bits in (16,32):continue
             q=_signed_rows(bits,v,plan.n)
             l1=q.to(torch.int16).abs().sum(1).double()*s.double()
             self._l1=max(self._l1,float(l1.max()))
@@ -53,6 +53,7 @@ class ResidualInt8:
             return self.fallback.apply(x),{'route':'packed_fp32_activation','reason':reason,'real_residual_bound':bound}
         if (not isinstance(x,torch.Tensor) or x.device.type!='cpu' or x.dtype!=torch.float32 or x.ndim!=2 or x.requires_grad or x.shape[1]!=p.n or not self.min_rows<=x.shape[0]<=1024 or p.n>65536 or x.shape[0]*p.n*p.o>200000000 or p._dense is not None or p._precision!='highest' or torch.get_float32_matmul_precision()!=p._precision or torch.is_autocast_enabled('cpu') or (self.backend=='torch' and not hasattr(torch,'_int_mm'))):
             return fallback('input_or_backend')
+        if not any(bits in (4,8) for bits,_,_,_ in p.parts):return fallback('no_int8_or_int4_rows')
         if self.backend=='amx' and not self._amx():return fallback('amx_unavailable')
         if not math.isfinite(self._l1):return fallback('nonfinite_weight_bound')
         if prepared is None:prepared=prepare_residual(x)
@@ -64,6 +65,10 @@ class ResidualInt8:
         try:
             for bits,ids,v,s in p.parts:
                 if bits==32:y[:,ids]=x@v.T;continue
+                if bits==16:
+                    for i in range(0,len(ids),max(1,524288//p.n)):
+                        j=min(len(ids),i+max(1,524288//p.n));y[:,ids[i:j]]=x@(v[i:j].float()*s[i:j,None]).T
+                    continue
                 if self.backend=='torch':
                     w=_signed_rows(bits,v,p.n)
                     a,b=torch._int_mm(q,w.T.contiguous()).float().chunk(2,dim=0)

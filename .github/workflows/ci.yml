@@ -24,6 +24,11 @@ jobs:
       - run: bash benchmarks/install_ci_deps.sh cmake g++ libgmp-dev
       - run: python -m pip install numpy==2.2.6
       - run: bash verify-local.sh
+      - name: Verify wheel, sdist and installed native entry points
+        if: matrix.python == '3.12'
+        run: |
+          python -m pip install build "setuptools>=68" wheel
+          bash scripts/check_distribution.sh
   rust-interop:
     runs-on: ubuntu-latest
     steps:
@@ -99,6 +104,8 @@ jobs:
 
   hybrid-neural-evidence:
     runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -106,7 +113,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - run: bash benchmarks/install_ci_deps.sh cmake g++ libgmp-dev
+      - run: bash benchmarks/install_ci_deps.sh cmake g++ libgmp-dev libopenblas-dev
       - run: python -m pip install numpy==2.2.6
       - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
       - run: cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release && cmake --build build/native --parallel 2
@@ -117,6 +124,24 @@ jobs:
       - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_polynomial_circuit.py' -v
       - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_rational_rewrite.py' -v
       - run: PYTHONPATH=src python benchmarks/h41_h57_evidence.py
+      - run: PYTHONPATH=src python benchmarks/h68_h85_evidence.py
+      - run: GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" PYTHONPATH=src python benchmarks/native_latent_evidence.py
+      - run: rustup toolchain install 1.85.1 --profile minimal
+      - name: Install matching MLIR tools if distributed on runner
+        run: |
+          for version in 22 21 20 19 18; do
+            if apt-cache show "mlir-$version-tools" >/dev/null 2>&1; then
+              bash benchmarks/install_ci_deps.sh "mlir-$version-tools"
+              break
+            fi
+          done
+          command -v mlir-opt || command -v mlir-opt-22 || command -v mlir-opt-21 || command -v mlir-opt-20 || command -v mlir-opt-19 || command -v mlir-opt-18 || echo "MLIR unavailable on runner"
+      - run: RUSTUP_TOOLCHAIN=1.85.1 PYTHONPATH=src python -m unittest discover -s tests -p test_hybrid_compiler_portfolio.py -v
+      - run: RUSTUP_TOOLCHAIN=1.85.1 PYTHONPATH=src python benchmarks/compiler_portfolio_evidence.py
+      - run: rustc +1.85.1 --edition=2021 --crate-type=cdylib -C opt-level=3 -C target-cpu=native -C panic=abort rust/src/latent_executor.rs -o build/native/libgtc_rust_latent.so
+      - run: GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" GTC_RUST_LATENT_LIBRARY="$PWD/build/native/libgtc_rust_latent.so" PYTHONPATH=src python -m unittest discover -s tests -p test_hybrid_rust_latent.py -v
+      - run: GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" GTC_RUST_LATENT_LIBRARY="$PWD/build/native/libgtc_rust_latent.so" PYTHONPATH=src python -m unittest discover -s tests -p test_hybrid_native_receipt.py -v
+      - run: GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" GTC_RUST_LATENT_LIBRARY="$PWD/build/native/libgtc_rust_latent.so" PYTHONPATH=src python benchmarks/native_latent_evidence.py
       - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_architecture_math.py' -v
       - name: H26-H40 paired CPU and architecture evidence
         env:
@@ -136,6 +161,7 @@ jobs:
       - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_smoke.py
       - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_h25.py
       - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_structured.py
+      - run: PYTHONPATH=src OMP_NUM_THREADS=1 python -m torch.distributed.run --standalone --nproc-per-node=2 tests/distributed_factor.py
       - name: Structured training and fresh-process checkpoint evidence
         env:
           GTC_NATIVE_LIBRARY: ${{ github.workspace }}/build/native/libaxiom_gtc_native.so
@@ -204,6 +230,8 @@ jobs:
 
   pretrained-mixed-evidence:
     runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '2'
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -218,8 +246,8 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy==2.2.6
       - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m pip install transformers==4.57.1 safetensors==0.6.2
-      - run: bash benchmarks/install_ci_deps.sh cmake g++ libgmp-dev
+      - run: python -m pip install transformers==4.57.1 safetensors==0.6.2 accelerate==1.10.1
+      - run: bash benchmarks/install_ci_deps.sh cmake g++ libgmp-dev libopenblas-dev
       - run: cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release && cmake --build build/native --parallel 2
       - name: Pretrained mixed precision and fresh-process resources
         env:
@@ -230,10 +258,17 @@ jobs:
           set -o pipefail
           mkdir -p build/mixed
           python benchmarks/pretrained_mixed.py --model ${{ matrix.model }} | tee build/mixed/compare.jsonl
+          if [ "${{ matrix.model }}" = pythia ]; then
+            GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" python -m unittest discover -s tests -p test_hybrid_native_neox.py -v
+            OPENBLAS_NUM_THREADS=2 GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" PYTHONPATH=src python -m unittest discover -s tests -p test_hybrid_sustained.py -v
+            GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" python -m unittest discover -s tests -p test_hybrid_int16_body.py -v
+            GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" python -m unittest discover -s tests -p test_hybrid_neox_interval.py -v
+            GTC_NATIVE_LIBRARY="$PWD/build/native/libaxiom_gtc_native.so" python benchmarks/native_neox_evidence.py | tee build/mixed/native-neox.jsonl
+            python benchmarks/pretrained_shared_dictionary.py | tee build/mixed/shared-dictionary.jsonl
+          fi
           bash benchmarks/mixed_resource.sh ${{ matrix.model }} build/mixed
           python benchmarks/pretrained_decode.py --model ${{ matrix.model }} --library build/native/libaxiom_gtc_native.so | tee build/mixed/cached-decode.jsonl
           python benchmarks/pretrained_decode.py --model ${{ matrix.model }} --library build/native/libaxiom_gtc_native.so --extended --layers 8 | tee build/mixed/extended-decode.jsonl
-          python -m pip install accelerate==1.10.1
           python benchmarks/pretrained_bundle.py --model ${{ matrix.model }} --arm prepare --path build/pretrained-bundle --library build/native/libaxiom_gtc_native.so | tee build/mixed/bundle-prepare.jsonl
           for arm in dense packed tiled prefill int8; do
             python benchmarks/hybrid_resource_probe.py --output "build/mixed/bundle-$arm.jsonl" -- python benchmarks/pretrained_bundle.py --model ${{ matrix.model }} --arm "$arm" --path build/pretrained-bundle --library build/native/libaxiom_gtc_native.so | tee "build/mixed/bundle-$arm-resource.jsonl"

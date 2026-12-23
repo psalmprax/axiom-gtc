@@ -1,5 +1,7 @@
 # Progress and evidence
 
+[Sustained inference, resident 6.9B and training validation](docs/SUSTAINED_VALIDATION_2026-12-18.md) records the latest measured results and remaining acceptance gaps.
+
 Current release family: bounded reference kernels, ABI 10. Historical development notes and raw test logs are preserved at the immutable [dev12 snapshot](https://github.com/psalmprax/axiom-gtc/tree/812b695b44f5a56e9e83a595bccb9901f60e7b3c); do not append per-dev sections to README.
 
 | Revision | Evidence |

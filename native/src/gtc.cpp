@@ -1,6 +1,7 @@
 #include "gtc.h"
 #include <gmpxx.h>
 #include <algorithm>
+#include <cassert>
 #include <array>
 #include <cstdlib>
 #include <limits>
@@ -22,6 +23,11 @@ namespace {
 constexpr size_t entries=100000, rank_limit=16, bits=4096, token_limit=2500;
 constexpr uint64_t work_limit=10000000;
 constexpr size_t candidate_ceiling=2000000,state_ceiling=100000;
+// Largest prepared CSR chain batch. Every fixed-size batch kernel array is
+// either sized from this constant (scalar and masked-tail kernels) or its
+// lane count is static_asserted against it (fixed-width and int32 kernels),
+// so raising it cannot silently overrun a stack array.
+constexpr size_t max_batch_lanes=128;
 thread_local size_t candidate_limit=candidate_ceiling,state_limit=state_ceiling;
 constexpr size_t output_ceiling=64U*1024U*1024U;
 thread_local size_t output_limit=output_ceiling;
@@ -2863,6 +2869,45 @@ size_t projected_output_count(const PreparedChain& p){
     const auto& s=p.stages.front();
     return !s.max_coefficient?0:s.compact?s.active.size():s.m;
 }
+// The single definition of which rows a chain stage computes, where each
+// result goes, and what must be zeroed first. Every stage implementation
+// (single vector, scalar batch, each AVX-512 int64 width, int32 and the int32
+// prefix) uses it, so the layout contract with plan creation lives here once.
+//  - Intermediate stage: computed row q writes slot q. A compact intermediate
+//    also owns one shared zero slot at active.size(), which the next stage
+//    reads for every structurally absent row (see scratch_width).
+//  - Final stage of a full chain: a compact stage scatters row q to its
+//    original row active[q] over a zeroed output; a full stage writes row q.
+//  - Final stage of a projected chain: writes every projected row, or only
+//    live rows over a zeroed output when skip_zero_rows is set.
+// Slots are `width` elements wide (one per batch vector).
+struct StageRows {
+    size_t count;             // rows to compute
+    const uint32_t* live;     // row ids to compute, or nullptr for 0..count-1
+    const uint32_t* scatter;  // destination per computed row, or nullptr
+    size_t row(size_t q) const { return live?live[q]:q; }
+    size_t destination(size_t row) const { return scatter?scatter[row]:row; }
+};
+// Always inlined: as an out-of-line call its 24-byte result lives in memory,
+// and the AVX-512 kernels' may_alias stores force reloads of it on every row
+// (measured 7.5% slower on the 32-vector int32 path).
+template<class T>
+inline __attribute__((always_inline))
+StageRows stage_rows(const PreparedChainStage& s,T* next,size_t width,bool final_stage,bool projected){
+    const size_t full=s.compact?s.active.size():s.m;
+    if(!final_stage){
+        if(s.compact)std::fill_n(next+s.active.size()*width,width,T(0));
+        return {full,nullptr,nullptr};
+    }
+    if(!projected){
+        if(!s.compact)return {full,nullptr,nullptr};
+        std::fill_n(next,s.m*width,T(0));
+        return {full,nullptr,s.active.data()};
+    }
+    if(!s.skip_zero_rows)return {full,nullptr,nullptr};
+    std::fill_n(next,full*width,T(0));
+    return {s.live_rows.size(),s.live_rows.data(),nullptr};
+}
 }
 // Caller supplies either both null coordinate buffers for a size query, or
 // both appropriately sized buffers (null is valid for an empty coordinate set).
@@ -2918,22 +2963,13 @@ extern "C" int gtc_csr_chain_plan_execute(const void* handle,const int64_t* vect
             const auto* v=s.coefficients.data();
             // Compact rows need only a contiguous zero fill and nonempty row
             // products; canonical full CSR stays preferable for denser rows.
-            if(s.compact){
-                if(!i)std::fill_n(next,s.m,int64_t(0));
-                else next[s.active.size()]=0;
-                for(size_t row=0;row<s.active.size();++row){
-                    int64_t sum=0;
-                    for(size_t j=rp[row];j<rp[row+1];++j)sum+=v[j]*current[ci[j]];
-                    next[i?row:s.active[row]]=sum;
-                    if(i)current_max=std::max(current_max,chain_magnitude(sum));
-                }
-            }else{
-                for(size_t row=0;row<s.m;++row){
-                    int64_t sum=0;
-                    for(size_t j=rp[row];j<rp[row+1];++j)sum+=v[j]*current[ci[j]];
-                    next[row]=sum;
-                    if(i)current_max=std::max(current_max,chain_magnitude(sum));
-                }
+            const auto rows=stage_rows(s,next,1,i==0,false);
+            for(size_t q=0;q<rows.count;++q){
+                const size_t row=rows.row(q);
+                int64_t sum=0;
+                for(size_t j=rp[row];j<rp[row+1];++j)sum+=v[j]*current[ci[j]];
+                next[rows.destination(row)]=sum;
+                if(i)current_max=std::max(current_max,chain_magnitude(sum));
             }
             if(!i)return;
             if(!current_max){std::fill_n(out,out_length,int64_t(0));return;}
@@ -2965,18 +3001,12 @@ uint64_t batch_magnitude_max(const int64_t* x,size_t count){
 template<size_t Lanes>
 __attribute__((target("avx512f,avx512dq")))
 uint64_t batch_stage_simd(const PreparedChainStage& s,const int64_t* current,int64_t* next,bool need_max,bool projected_final){
+    static_assert(Lanes>=8&&Lanes%8==0&&Lanes<=max_batch_lanes,"whole 8-lane int64 groups within the batch cap");
     const auto* rp=s.offsets.data();const auto* ci=s.columns.data();const auto* v=s.coefficients.data();
-    if(s.compact){
-        if(!need_max&&!projected_final)std::fill_n(next,s.m*Lanes,int64_t(0));
-        else if(need_max)std::fill_n(next+s.active.size()*Lanes,Lanes,int64_t(0));
-    }
-    const size_t full_rows=s.compact?s.active.size():s.m;
-    const bool skip=projected_final&&s.skip_zero_rows;
-    if(skip)std::fill_n(next,full_rows*Lanes,int64_t(0));
-    const size_t rows=skip?s.live_rows.size():full_rows;
+    const auto rows=stage_rows(s,next,Lanes,!need_max,projected_final);
     auto maximum=_mm512_setzero_si512();
-    for(size_t q=0;q<rows;++q){
-        const size_t row=skip?s.live_rows[q]:q;
+    for(size_t q=0;q<rows.count;++q){
+        const size_t row=rows.row(q);
         __m512i sums[Lanes/8];
         for(auto& sum:sums)sum=_mm512_setzero_si512();
         for(size_t j=rp[row];j<rp[row+1];++j){
@@ -2984,7 +3014,7 @@ uint64_t batch_stage_simd(const PreparedChainStage& s,const int64_t* current,int
             const auto a=_mm512_set1_epi64(v[j]);
             for(size_t t=0;t<Lanes/8;++t)sums[t]=_mm512_add_epi64(sums[t],_mm512_mullo_epi64(a,_mm512_loadu_si512(x+8*t)));
         }
-        auto* dst=next+(s.compact&&!need_max&&!projected_final?s.active[row]:row)*Lanes;
+        auto* dst=next+rows.destination(row)*Lanes;
         for(size_t t=0;t<Lanes/8;++t){
             _mm512_storeu_si512(dst+8*t,sums[t]);
             if(need_max){
@@ -3001,22 +3031,22 @@ uint64_t batch_stage_simd(const PreparedChainStage& s,const int64_t* current,int
 __attribute__((target("avx512f,avx512dq")))
 uint64_t batch_stage_simd_dynamic(const PreparedChainStage& s,const int64_t* current,int64_t* next,
                                   size_t stride,bool need_max,bool projected_final){
+    // sums[] holds one register per 8-lane group plus a masked tail group and
+    // is sized from the batch cap, so raising the cap grows it. The only
+    // caller rejects vector_count>max_batch_lanes before dispatch. This is a
+    // debug/sanitizer assertion on purpose: a throwing check here made GCC 13
+    // compile the kernel 1.2-1.45x slower at 17 and 33 vectors.
+    constexpr size_t max_groups=(max_batch_lanes+7)/8;
+    assert(stride>=1&&stride<=max_batch_lanes);
     const auto* rp=s.offsets.data();const auto* ci=s.columns.data();const auto* v=s.coefficients.data();
-    if(s.compact){
-        if(!need_max&&!projected_final)std::fill_n(next,s.m*stride,int64_t(0));
-        else if(need_max)std::fill_n(next+s.active.size()*stride,stride,int64_t(0));
-    }
-    const size_t full_rows=s.compact?s.active.size():s.m;
-    const bool skip=projected_final&&s.skip_zero_rows;
-    if(skip)std::fill_n(next,full_rows*stride,int64_t(0));
-    const size_t rows=skip?s.live_rows.size():full_rows;
+    const auto rows=stage_rows(s,next,stride,!need_max,projected_final);
     const size_t groups=stride/8,tail=stride%8;
     const auto mask=static_cast<__mmask8>((1u<<tail)-1u);
     auto maximum=_mm512_setzero_si512();
-    for(size_t q=0;q<rows;++q){
-        const size_t row=skip?s.live_rows[q]:q;
-        auto* dst=next+(s.compact&&!need_max&&!projected_final?s.active[row]:row)*stride;
-        __m512i sums[16];
+    for(size_t q=0;q<rows.count;++q){
+        const size_t row=rows.row(q);
+        auto* dst=next+rows.destination(row)*stride;
+        __m512i sums[max_groups];
         for(size_t t=0;t<groups+size_t(tail!=0);++t)sums[t]=_mm512_setzero_si512();
         for(size_t j=rp[row];j<rp[row+1];++j){
             const auto* x=current+ci[j]*stride;
@@ -3041,23 +3071,16 @@ uint64_t batch_stage_simd_dynamic(const PreparedChainStage& s,const int64_t* cur
 __attribute__((target("avx512f,avx512dq,avx512vl")))
 uint64_t batch_stage_simd4(const PreparedChainStage& s,const int64_t* current,int64_t* next,bool need_max,bool projected_final){
     const auto* rp=s.offsets.data();const auto* ci=s.columns.data();const auto* v=s.coefficients.data();
-    if(s.compact){
-        if(!need_max&&!projected_final)std::fill_n(next,s.m*4,int64_t(0));
-        else if(need_max)std::fill_n(next+s.active.size()*4,4,int64_t(0));
-    }
-    const size_t full_rows=s.compact?s.active.size():s.m;
-    const bool skip=projected_final&&s.skip_zero_rows;
-    if(skip)std::fill_n(next,full_rows*4,int64_t(0));
-    const size_t rows=skip?s.live_rows.size():full_rows;
+    const auto rows=stage_rows(s,next,4,!need_max,projected_final);
     auto maximum=_mm256_setzero_si256();
-    for(size_t q=0;q<rows;++q){
-        const size_t row=skip?s.live_rows[q]:q;
+    for(size_t q=0;q<rows.count;++q){
+        const size_t row=rows.row(q);
         auto sum=_mm256_setzero_si256();
         for(size_t j=rp[row];j<rp[row+1];++j){
             const auto x=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(current+ci[j]*4));
             sum=_mm256_add_epi64(sum,_mm256_mullo_epi64(_mm256_set1_epi64x(v[j]),x));
         }
-        auto* dst=next+(s.compact&&!need_max&&!projected_final?s.active[row]:row)*4;
+        auto* dst=next+rows.destination(row)*4;
         _mm256_storeu_si256(reinterpret_cast<__m256i*>(dst),sum);
         if(need_max)maximum=_mm256_max_epu64(maximum,_mm256_abs_epi64(sum));
     }
@@ -3083,6 +3106,9 @@ template<size_t Lanes>
 __attribute__((target("avx512f,avx512dq")))
 void chain_execute_i32(const PreparedChain& p,const int64_t* vectors,size_t input_length,
                       int64_t* out,size_t output_length,bool projected){
+    // Lanes%16==0 gives whole 16-lane int32 groups and makes input_length a
+    // multiple of 8, which the unmasked narrowing loop below relies on.
+    static_assert(Lanes>=16&&Lanes%16==0&&Lanes<=max_batch_lanes,"whole 16-lane int32 groups within the batch cap");
     // All allocations precede publication; the certificate removes any
     // later arithmetic rejection path. A zero stage ends evaluation.
     std::unique_ptr<int32_t[]> storage(new int32_t[input_length+2*p.scratch_width*Lanes]);
@@ -3097,16 +3123,12 @@ void chain_execute_i32(const PreparedChain& p,const int64_t* vectors,size_t inpu
         const auto& s=p.stages[i];
         if(!s.max_coefficient){if(output_length)std::fill_n(out,output_length,int64_t(0));return;}
         const auto* rp=s.offsets.data();const auto* ci=s.columns.data();const auto* v=s.coefficients.data();
-        if(s.compact){
-            if(i)std::fill_n(next+s.active.size()*Lanes,Lanes,int32_t(0));
-            else if(!projected)std::fill_n(out,s.m*Lanes,int64_t(0));
-        }
-        const size_t full_rows=s.compact?s.active.size():s.m;
-        const bool skip=projected&&!i&&s.skip_zero_rows;
-        if(skip)std::fill_n(out,output_length,int64_t(0));
-        const size_t rows=skip?s.live_rows.size():full_rows;
-        for(size_t q=0;q<rows;++q){
-            const size_t row=skip?s.live_rows[q]:q;
+        // Intermediate stages write int32 scratch; the final stage writes the
+        // int64 output. Both follow the one stage layout definition.
+        const auto rows=i?stage_rows(s,next,Lanes,false,projected):stage_rows(s,out,Lanes,true,projected);
+        assert(!i||!rows.scatter);
+        for(size_t q=0;q<rows.count;++q){
+            const size_t row=rows.row(q);
             __m512i sums[Lanes/16];
             for(auto& sum:sums)sum=_mm512_setzero_si512();
             for(size_t j=rp[row];j<rp[row+1];++j){
@@ -3115,10 +3137,12 @@ void chain_execute_i32(const PreparedChain& p,const int64_t* vectors,size_t inpu
                 for(size_t t=0;t<Lanes/16;++t)sums[t]=_mm512_add_epi32(sums[t],_mm512_mullo_epi32(a,_mm512_loadu_si512(x+16*t)));
             }
             if(i){
+                // Intermediate slot is the row itself (stage_rows contract);
+                // no per-row scatter test on this narrow, hot path.
                 auto* dst=next+row*Lanes;
                 for(size_t t=0;t<Lanes/16;++t)_mm512_storeu_si512(dst+16*t,sums[t]);
             }else{
-                auto* dst=out+(s.compact&&!projected?s.active[row]:row)*Lanes;
+                auto* dst=out+rows.destination(row)*Lanes;
                 for(size_t t=0;t<Lanes/16;++t){
                     _mm512_storeu_si512(dst+16*t,_mm512_cvtepi32_epi64(_mm512_castsi512_si256(sums[t])));
                     _mm512_storeu_si512(dst+16*t+8,_mm512_cvtepi32_epi64(_mm512_extracti64x4_epi64(sums[t],1)));
@@ -3135,6 +3159,9 @@ __attribute__((target("avx512f,avx512dq")))
 bool chain_execute_i32_prefix(const PreparedChain& p,const int64_t* vectors,size_t input_length,
                       int64_t* out,size_t output_length,bool projected,
                       size_t& remaining,uint64_t& current_max,std::unique_ptr<int64_t[]>& wide){
+    // Same lane constraints as chain_execute_i32 (whole int32 groups, 8-aligned
+    // narrowing and widening loops).
+    static_assert(Lanes>=16&&Lanes%16==0&&Lanes<=max_batch_lanes,"whole 16-lane int32 groups within the batch cap");
     // Compute a certified narrow prefix, then widen once if necessary.
     // Only the final stage can publish; all preceding values remain private.
     std::unique_ptr<int32_t[]> storage(new int32_t[input_length+2*p.scratch_width*Lanes]);
@@ -3164,16 +3191,12 @@ bool chain_execute_i32_prefix(const PreparedChain& p,const int64_t* vectors,size
         }
         auto maximum=_mm512_setzero_si512();
         const auto* rp=s.offsets.data();const auto* ci=s.columns.data();const auto* v=s.coefficients.data();
-        if(s.compact){
-            if(i)std::fill_n(next+s.active.size()*Lanes,Lanes,int32_t(0));
-            else if(!projected)std::fill_n(out,s.m*Lanes,int64_t(0));
-        }
-        const size_t full_rows=s.compact?s.active.size():s.m;
-        const bool skip=projected&&!i&&s.skip_zero_rows;
-        if(skip)std::fill_n(out,output_length,int64_t(0));
-        const size_t rows=skip?s.live_rows.size():full_rows;
-        for(size_t q=0;q<rows;++q){
-            const size_t row=skip?s.live_rows[q]:q;
+        // Intermediate stages write int32 scratch; the final stage writes the
+        // int64 output. Both follow the one stage layout definition.
+        const auto rows=i?stage_rows(s,next,Lanes,false,projected):stage_rows(s,out,Lanes,true,projected);
+        assert(!i||!rows.scatter);
+        for(size_t q=0;q<rows.count;++q){
+            const size_t row=rows.row(q);
             __m512i sums[Lanes/16];
             for(auto& sum:sums)sum=_mm512_setzero_si512();
             for(size_t j=rp[row];j<rp[row+1];++j){
@@ -3182,13 +3205,15 @@ bool chain_execute_i32_prefix(const PreparedChain& p,const int64_t* vectors,size
                 for(size_t t=0;t<Lanes/16;++t)sums[t]=_mm512_add_epi32(sums[t],_mm512_mullo_epi32(a,_mm512_loadu_si512(x+16*t)));
             }
             if(i){
+                // Intermediate slot is the row itself (stage_rows contract);
+                // no per-row scatter test on this narrow, hot path.
                 auto* dst=next+row*Lanes;
                 for(size_t t=0;t<Lanes/16;++t){
                     _mm512_storeu_si512(dst+16*t,sums[t]);
                     maximum=_mm512_max_epu32(maximum,_mm512_abs_epi32(sums[t]));
                 }
             }else{
-                auto* dst=out+(s.compact&&!projected?s.active[row]:row)*Lanes;
+                auto* dst=out+rows.destination(row)*Lanes;
                 for(size_t t=0;t<Lanes/16;++t){
                     _mm512_storeu_si512(dst+16*t,_mm512_cvtepi32_epi64(_mm512_castsi512_si256(sums[t])));
                     _mm512_storeu_si512(dst+16*t+8,_mm512_cvtepi32_epi64(_mm512_extracti64x4_epi64(sums[t],1)));
@@ -3215,7 +3240,7 @@ static int chain_execute_batch_impl(const void* handle,
         require(handle&&plan_aligned(handle,alignof(PreparedChain))&&(!input_length||vectors)&&(!output_length||out));
         require(plan_aligned(vectors,alignof(int64_t))&&plan_aligned(out,alignof(int64_t)));
         const auto& p=*static_cast<const PreparedChain*>(handle);
-        require(vector_count>0&&vector_count<=128&&work<=work_limit);
+        require(vector_count>0&&vector_count<=max_batch_lanes&&work<=work_limit);
         require(p.work<=work/vector_count);
         require(p.projected==projected);
         const size_t lanes=vector_count,length=p.stages.size();
@@ -3287,21 +3312,14 @@ static int chain_execute_batch_impl(const void* handle,
                 {
                 const auto* rp=s.offsets.data();const auto* ci=s.columns.data();
                 const auto* v=s.coefficients.data();
-                if(s.compact){
-                    if(!i&&!projected)std::fill_n(next,s.m*stride,int64_t(0));
-                    else if(i)std::fill_n(next+s.active.size()*stride,stride,int64_t(0));
-                }
-                const size_t full_rows=s.compact?s.active.size():s.m;
-                const bool skip=projected&&!i&&s.skip_zero_rows;
-                if(skip)std::fill_n(next,full_rows*stride,int64_t(0));
-                const size_t rows=skip?s.live_rows.size():full_rows;
+                const auto rows=stage_rows(s,next,stride,i==0,projected);
                 current_max=0;
-                for(size_t q=0;q<rows;++q){
-                    const size_t row=skip?s.live_rows[q]:q;
-                    const size_t target=s.compact&&!i&&!projected?s.active[row]:row;
+                for(size_t q=0;q<rows.count;++q){
+                    const size_t row=rows.row(q);
+                    const size_t target=rows.destination(row);
                     // Each lane accumulates in the original coefficient order.
                     // Fixed-width specializations permit compiler unrolling.
-                    int64_t sums[128];
+                    int64_t sums[max_batch_lanes];
                     std::fill_n(sums,stride,int64_t(0));
                     for(size_t j=rp[row];j<rp[row+1];++j){
                         const auto* x=current+ci[j]*stride;

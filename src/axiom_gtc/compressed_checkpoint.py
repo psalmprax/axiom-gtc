@@ -26,7 +26,7 @@ def load_plan(path):
         m=json.loads((f.metadata() or {}).get('axiom','null'))
         if not isinstance(m,dict) or m.get('version')!=1:raise ValueError('checkpoint version')
         n,o=m.get('n'),m.get('o');bits=m.get('bits');prec=m.get('precision')
-        if type(n) is not int or type(o) is not int or min(n,o)<1 or n*o>4000000 or prec not in ('highest','high','medium') or type(bits) is not list or any(type(b) is not int or b not in (4,8,32) for b in bits) or bits!=sorted(set(bits)):raise ValueError('checkpoint metadata')
+        if type(n) is not int or type(o) is not int or min(n,o)<1 or n*o>4000000 or prec not in ('highest','high','medium') or type(bits) is not list or any(type(b) is not int or b not in (4,8,16,32) for b in bits) or bits!=sorted(set(bits)):raise ValueError('checkpoint metadata')
         p=MixedLinear.__new__(MixedLinear);p.n=n;p.o=o;p._precision=prec;p._dense=None;p.parts=[];p.counts={};p.storage_bytes=0
         def get(key,shape,dtype):
             if tuple(f.get_slice(key).get_shape())!=shape:raise ValueError('checkpoint shape')
@@ -47,9 +47,9 @@ def load_plan(path):
             if len(sh)!=1 or not 1<=sh[0]<=o:raise ValueError('row count')
             k=sh[0];ids=get(f'i{b}',(k,),torch.int64)
             if ids.min().item()<0 or ids.max().item()>=o:raise ValueError('row ids')
-            v=get(f'w{b}',(k,(n+1)//2 if b==4 else n),{4:torch.uint8,8:torch.int8,32:torch.float32}[b])
+            v=get(f'w{b}',(k,(n+1)//2 if b==4 else n),{4:torch.uint8,8:torch.int8,16:torch.int16,32:torch.float32}[b])
             s=None if b==32 else get(f's{b}',(k,),torch.float32)
-            if (s is not None and (not torch.isfinite(s).all().item() or (s<=0).any().item() or (s>torch.finfo(torch.float32).max/128).any().item())) or (b==32 and not torch.isfinite(v).all().item()):raise ValueError('nonfinite payload')
+            if (s is not None and (not torch.isfinite(s).all().item() or (s<=0).any().item() or (s>torch.finfo(torch.float32).max/(32768 if b==16 else 128)).any().item())) or (b==32 and not torch.isfinite(v).all().item()):raise ValueError('nonfinite payload')
             allids.extend(ids.tolist());p.parts.append((b,ids,v,s));p.counts[b]=k;p.storage_bytes+=ids.numel()*8+v.numel()*v.element_size()+(0 if s is None else s.numel()*4)
         if sorted(allids)!=list(range(o)):raise ValueError('row partition')
         return p

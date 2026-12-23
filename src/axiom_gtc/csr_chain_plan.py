@@ -5,7 +5,7 @@ from itertools import islice
 from threading import RLock
 from weakref import finalize
 from .bounds import budget, MAX_ENTRIES
-from .csr import CSRMatrixI64
+from .csr import CSRMatrixI64, CSR_INDEX_BYTES, csr_bytes
 from .native import NativeOutputLimit
 
 
@@ -74,8 +74,8 @@ class CSRChainPlanI64:
             engine._call(create, length, (size*len(dims))(*dims), (pu*length)(*rr),
                          (pu*length)(*cc), (pi*length)(*vv), (size*length)(*counts),
                          work, C.byref(handle), C.byref(payload))
-            original_bytes = sum(4*(m+1)+12*nnz for m,nnz in zip(dims,counts))
-            if not handle.value or payload.value > original_bytes+(4*dims[-1] if projected else 0):
+            original_bytes = sum(csr_bytes(m,nnz) for m,nnz in zip(dims,counts))
+            if not handle.value or payload.value > original_bytes+(CSR_INDEX_BYTES*dims[-1] if projected else 0):
                 raise RuntimeError('invalid native CSR chain plan')
             self._input_coordinates, self._output_coordinates = range(dims[-1]), range(dims[0])
             if projected:

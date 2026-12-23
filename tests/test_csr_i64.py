@@ -178,3 +178,29 @@ class CSRIntegerTests(unittest.TestCase):
         self.assertEqual(self.e._csr(2,1,1,ar,None,None,0,br,bc,bv,1,0,0,
                                     rr,None,None,0,C.byref(count)),0)
         self.assertEqual((list(rr),count.value),([0,0,0],0))
+
+    def test_chained_native_result_bound_is_checked(self):
+        # A native product carries no cached magnitude bound. Feeding it to
+        # another product must still apply the Python accumulation check and
+        # fail with its specific message, not a generic native rejection.
+        a = self.csr((1, 1), [((0, 0), 2**31)])
+        product = self.e.csr_matmul_i64(a, a)
+        self.assertIsNone(product._max_abs)
+        with self.assertRaisesRegex(ValueError, 'integer accumulation bound not certified'):
+            self.e.csr_matmul_i64(product, self.csr((1, 1), [((0, 0), 4)]))
+        self.assertEqual(product._max_abs, 2**62)   # computed once, then cached
+        self.assertEqual(self.e.csr_matmul_i64(product, self.csr((1, 1), [((0, 0), 1)])).to_sparse().entries,
+                         (((0, 0), 2**62),))
+
+    def test_binary_byte_constants_match_native_budget(self):
+        # Output capacity is derived from the ABI's uint32+int64 entry size.
+        # Exactly one entry fits 8 offset bytes + 12 entry bytes; one byte
+        # less cannot publish the nonzero result.
+        from axiom_gtc.csr import CSR_INDEX_BYTES, CSR_ENTRY_BYTES, csr_bytes
+        self.assertEqual((CSR_INDEX_BYTES, CSR_ENTRY_BYTES), (4, 12))
+        a = self.csr((1, 1), [((0, 0), 3)])
+        self.assertEqual(a.nbytes, csr_bytes(1, 1))
+        self.assertEqual(NativeEngine(self.lib, max_output_bytes=20).csr_matmul_i64(a, a).to_sparse().entries,
+                         (((0, 0), 9),))
+        with self.assertRaises((NativeOutputLimit, ValueError)):
+            NativeEngine(self.lib, max_output_bytes=19).csr_matmul_i64(a, a)

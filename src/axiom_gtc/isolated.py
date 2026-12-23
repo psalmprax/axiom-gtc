@@ -187,7 +187,7 @@ class IsolatedNativeEngine:
             _write_json(inp,payload,self.transfer)
             try:
                 with subprocess.Popen(cmd,stdin=inp,stdout=out,stderr=subprocess.DEVNULL,
-                                      start_new_session=True,env={'PATH':os.defpath,'LC_ALL':'C'}) as process:
+                                      start_new_session=True,env={'PATH':os.defpath,'LC_ALL':'C','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1'}) as process:
                     try:
                         process.wait(timeout=self.wall)
                     except subprocess.TimeoutExpired:
