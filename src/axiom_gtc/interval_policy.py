@@ -1,4 +1,5 @@
 """Finite minimax planning for heterogeneous, closed observation intervals."""
+from bisect import bisect_left
 from functools import lru_cache
 import math
 import numpy as np
@@ -81,9 +82,12 @@ class _Limit(Exception):
     pass
 
 
-def solve(lower, upper, costs, *, depth=3, budget=250000, backend="numpy"):
+def solve(lower, upper, costs, *, depth=3, budget=250000, backend="numpy", indexed=False):
     """Minimize worst total integer cost within depth. Budget counts action visits.
 
+    Set indexed=True to accelerate terminal searches. A trusted callable
+    backend receives validated int32 arrays and returns endpoint masks in
+    the same format as broadcast_masks. Use only a verified implementation.
     Each reading may be any real point in its interval, independently per probe.
     A maximal overlap occurs at a left endpoint. A valid policy on a superset
     works on every subset, so retain only inclusion-maximal nontrivial sets.
@@ -93,7 +97,13 @@ def solve(lower, upper, costs, *, depth=3, budget=250000, backend="numpy"):
     if (len(costs) != m or any(type(c) is not int or c <= 0 for c in costs)
             or type(depth) is not int or not 0 <= depth <= 8 or type(budget) is not int or budget < 1):
         raise ValueError("invalid costs, depth or search budget")
-    if backend == 'cuda':
+    if type(indexed) is not bool:
+        raise ValueError('indexed must be boolean')
+    if callable(backend):
+        masks = backend(lo, hi)
+        if not isinstance(masks, np.ndarray) or masks.shape != lo.shape or masks.dtype != np.uint64:
+            raise ValueError("invalid backend mask shape or dtype")
+    elif backend == 'cuda':
         import cupy as cp
         masks = cp.asnumpy(cuda_masks(cp.asarray(lo), cp.asarray(hi)))
     elif backend == 'numpy':
@@ -103,6 +113,33 @@ def solve(lower, upper, costs, *, depth=3, budget=250000, backend="numpy"):
     groups = [_maximal(row) for row in masks.tolist()]
     order = sorted(range(m), key=lambda a: (costs[a], a))
     visits = 0
+    prices = [costs[a] for a in order]
+    # Each bit denotes an action rank in (price, id) order. A set of live
+    # states can be identified in one shot exactly when an action separates
+    # every live pair. Construct this index lazily for states actually visited.
+    @lru_cache(maxsize=64)
+    def pair_bits(i):
+        lhs = lo[:, i, None] <= hi
+        rhs = lo <= hi[:, i, None]
+        packed = np.packbits((lhs & rhs)[order, :].T, axis=1, bitorder='little')
+        return [int.from_bytes(row.tobytes(), 'little') for row in packed]
+
+    @lru_cache(maxsize=None)
+    def first_separator(live):
+        choices = (1 << m)-1
+        while live & (live-1):
+            first = live & -live
+            live ^= first
+            forbidden = pair_bits(first.bit_length()-1)
+            others = live
+            while others:
+                bit = others & -others
+                choices &= ~forbidden[bit.bit_length()-1]
+                if not choices:
+                    return m
+                others ^= bit
+        return (choices & -choices).bit_length()-1
+
 
     @lru_cache(maxsize=None)
     def optimize(live, left):
@@ -112,11 +149,24 @@ def solve(lower, upper, costs, *, depth=3, budget=250000, backend="numpy"):
         if not left:
             return math.inf, None
         best, node = math.inf, None
-        for a in order:
+        for rank, a in enumerate(order):
             visits += 1
             if visits > budget:
                 raise _Limit
             if costs[a] >= best:
+                break
+            if indexed and (left == 1 or costs[a]+prices[0] >= best):
+                # No multi-step continuation can improve the incumbent.
+                # Preserve the baseline's action-visit budget and tie order
+                # even though we skip the intervening comparisons.
+                direct = first_separator(live)
+                cutoff = bisect_left(prices, best, lo=rank)
+                last = min(direct, cutoff, m-1)
+                visits += last-rank
+                if visits > budget:
+                    raise _Limit
+                if direct < cutoff:
+                    return prices[direct], dict(action=order[direct], branches=[])
                 break
             subsets = _maximal(s & live for s in groups[a])
             if not subsets:
