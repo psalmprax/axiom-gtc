@@ -48,7 +48,30 @@ extern "C" __global__ void interval_masks(const int* lo, const int* hi,
 """
 
 
-def cuda_masks(lo, hi):
+# For short rows, two or four independent rows share one physical warp.
+# Inactive tail lanes still participate in every shuffle and ballot.
+_TILED = r"""
+extern "C" __global__ void tiled_masks(const int* lo, const int* hi,
+                                        unsigned long long* out, int m, int n) {
+    const int tile = n <= 8 ? 8 : n <= 16 ? 16 : 32;
+    const int lane = threadIdx.x % 32, local = lane % tile, start = lane - local;
+    const int row = (blockIdx.x * blockDim.x + threadIdx.x) / tile;
+    const int k = row*n + local;
+    const bool live = row < m && local < n;
+    const int a = live ? lo[k] : 0, b = live ? hi[k] : 0;
+    unsigned int result = 0;
+    const unsigned int valid = 0xffffffffu >> (32-tile);
+    for (int j = 0; j < n; ++j) {
+        const int x = __shfl_sync(0xffffffffu, a, start+j);
+        const unsigned int votes = __ballot_sync(0xffffffffu, live && a <= x && x <= b);
+        if (j == local) result = (votes >> start) & valid;
+    }
+    if (live) out[k] = result;
+}
+"""
+
+
+def cuda_masks(lo, hi, *, tiled=False):
     """On-device path. Use bounds() before transfer. No implicit copies."""
     import cupy as cp
     if (lo.shape != hi.shape or lo.ndim != 2 or not 1 <= lo.shape[1] <= 64
@@ -58,13 +81,19 @@ def cuda_masks(lo, hi):
         raise ValueError("expected contiguous int32 buffers on the current CUDA device")
     m, n = lo.shape
     out = cp.empty((m, n), dtype=cp.uint64)
-    _kernel(cp.cuda.Device().id)(((m+3)//4,), (128,), (lo, hi, out, np.int32(m), np.int32(n)))
+    if type(tiled) is not bool or (tiled and n > 32):
+        raise ValueError("tiled schedule requires 1..32 states")
+    tile = (8 if n <= 8 else 16 if n <= 16 else 32) if tiled else 32
+    _kernel(cp.cuda.Device().id, tiled)(((m*tile+127)//128,), (128,),
+                                        (lo, hi, out, np.int32(m), np.int32(n)))
     return out
 
 
 @lru_cache(maxsize=16)
-def _kernel(device):
+def _kernel(device, tiled=False):
     import cupy as cp
+    if tiled:
+        return cp.RawKernel(_TILED, 'tiled_masks')
     return cp.RawKernel(_SOURCE, 'interval_masks')
 
 
@@ -103,9 +132,9 @@ def solve(lower, upper, costs, *, depth=3, budget=250000, backend="numpy", index
         masks = backend(lo, hi)
         if not isinstance(masks, np.ndarray) or masks.shape != lo.shape or masks.dtype != np.uint64:
             raise ValueError("invalid backend mask shape or dtype")
-    elif backend == 'cuda':
+    elif backend in ('cuda', 'cuda_tiled'):
         import cupy as cp
-        masks = cp.asnumpy(cuda_masks(cp.asarray(lo), cp.asarray(hi)))
+        masks = cp.asnumpy(cuda_masks(cp.asarray(lo), cp.asarray(hi), tiled=backend == 'cuda_tiled'))
     elif backend == 'numpy':
         masks = broadcast_masks(lo, hi)
     else:

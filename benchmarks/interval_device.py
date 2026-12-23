@@ -19,7 +19,7 @@ def gate(ratios):
                 passed=bool(median(ratios) >= 1.25 and sum(v > 1 for v in ratios)*5 >= 4*len(ratios)))
 
 
-def case(cp, m, n):
+def case(cp, m, n, *, tiled=False):
     rng = np.random.default_rng(m*71+n)
     lo = rng.integers(-12, 12, size=(m, n), dtype=np.int32)
     hi = lo + rng.integers(0, 8, size=lo.shape, dtype=np.int32)
@@ -29,20 +29,28 @@ def case(cp, m, n):
     args = cp.asarray(lo), cp.asarray(hi)
     stream = cp.cuda.get_current_stream()
     start, stop = cp.cuda.Event(), cp.cuda.Event()
-    methods = [partial(broadcast_masks, xp=cp), cuda_masks]
+    methods = [partial(broadcast_masks, xp=cp), partial(cuda_masks, tiled=tiled)]
+    if tiled:
+        methods.append(cuda_masks)
+    cold = []
     for f in methods:
+        stream.synchronize()
+        t = time.perf_counter_ns()
+        out = cp.asnumpy(f(cp.asarray(lo), cp.asarray(hi)))
+        cold.append((time.perf_counter_ns()-t)/1000)
+        validate(out, expected)
         for _ in range(3):
             validate(cp.asnumpy(f(*args)), expected)
 
     def measure(f, resident):
         if resident:
             start.record(stream)
-            for _ in range(20):
-                out = f(*args)
+            batch = [f(*args) for _ in range(20)]
             stop.record(stream)
             stop.synchronize()
             elapsed = cp.cuda.get_elapsed_time(start, stop)*1000/20
-            validate(cp.asnumpy(out), expected)
+            for out in batch:
+                validate(cp.asnumpy(out), expected)
         else:
             stream.synchronize()
             t = time.perf_counter_ns()
@@ -51,14 +59,19 @@ def case(cp, m, n):
             validate(out, expected)
         return elapsed
 
-    result = dict(actions=m, states=n)
+    result = dict(actions=m, states=n, tiled=tiled, first_call_us=cold)
     for name, resident in [('resident', True), ('round_trip', False)]:
-        times = [[], []]
+        times = [[] for _ in methods]
         for j in range(21):
-            for i in [j%2, 1-j%2]:
+            for k in range(len(methods)):
+                i = (j+k) % len(methods)
                 times[i].append(measure(methods[i], resident))
-        ratios = [a/b for a, b in zip(*times)]
+        ratios = [a/b for a, b in zip(times[0], times[1])]
         result[name] = dict(cupy_us=times[0], kernel_us=times[1], **gate(ratios))
+        if tiled:
+            old = gate([a/b for a, b in zip(times[2], times[1])])
+            result[name].update(original_us=times[2], against_original=old)
+            result[name]['passed'] &= old['passed']
     return result
 
 
@@ -79,7 +92,10 @@ def run():
                                           (128, 24), (256, 64), (4096, 64)]]
     accepted = all(case[metric]['passed'] for case in results[-3:]
                    for metric in ('resident', 'round_trip'))
+    challengers = [case(cp, m, n, tiled=True) for m, n in
+                   [(17, 7), (259, 8), (4093, 16), (128, 24), (257, 32)]]
     return dict(status='accepted' if accepted else 'below_target', device=str(props['name']),
+                tiled_trials=challengers,
                 capability=device.compute_capability, cupy=cp.__version__,
                 runtime=cp.cuda.runtime.runtimeGetVersion(), driver=cp.cuda.runtime.driverGetVersion(),
                 cases=results)

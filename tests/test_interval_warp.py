@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
-from axiom_gtc.interval_policy import _SOURCE
+from axiom_gtc.interval_policy import _SOURCE, _TILED
 
 PRE = r'''
 #include <array>
@@ -83,3 +83,15 @@ class WarpTest(unittest.TestCase):
             subprocess.run(['c++', '-std=c++20', '-O2', '-pthread', '-x', 'c++', '-', '-o', str(exe)],
                            input=PRE+_SOURCE+POST, text=True, check=True, timeout=60)
             subprocess.run([str(exe)], check=True, timeout=60)
+
+
+    def test_packed_rows(self):
+        # Launch enough complete warps to include all rows and empty tiles.
+        post = (POST.replace('1, 24, 31, 32, 33, 63, 64', '1, 7, 8, 9, 15, 16, 17, 24, 31, 32')
+                .replace('m = 5', 'm = 17').replace('row<8', 'row<20')
+                .replace('interval_masks(', 'tiled_masks('))
+        with tempfile.TemporaryDirectory() as work:
+            exe = Path(work)/'check'
+            subprocess.run(['c++', '-std=c++20', '-O2', '-pthread', '-x', 'c++', '-', '-o', str(exe)],
+                           input=PRE+_TILED+post, text=True, check=True, timeout=60)
+            subprocess.run([str(exe)], check=True, timeout=90)
