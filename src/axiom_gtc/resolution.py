@@ -6,7 +6,7 @@ from .interval_policy import choose
 
 
 def _problem(lower, upper, prices, targets, depth):
-    lo, hi = inputs(lower, upper, prices, depth)
+    lo, hi = inputs(lower, upper, prices, depth, max_states=4096)
     t = np.asarray(targets)
     if (t.shape != (lo.shape[1], 2) or t.dtype.kind not in 'iu'
             or int(t.min()) < -2**31 or int(t.max()) >= 2**31 or (t[:, 0] > t[:, 1]).any()):
@@ -26,13 +26,19 @@ def diameter_floor(lo, hi, t):
     paired with itself accounts for uncertainty inside a single state.
     """
     n = len(t)
-    compatible = np.ones((n, n), dtype=bool)
-    for left, right in zip(lo, hi):
-        compatible &= left[:, None] <= right[None, :]
-    compatible &= compatible.T.copy()
-    d = np.where(compatible, t[:, 1, None]-t[None, :, 0], -1)
-    i, j = map(int, np.unravel_index(d.argmax(), d.shape))
-    return dict(diameter=int(d[i, j]), pair=[i, j],
+    best = -1
+    # Keep temporary storage linear in the number of expanded worlds.
+    for start in range(0,n,128):
+        end=min(start+128,n)
+        compatible=np.ones((end-start,n),dtype=bool)
+        for left,right in zip(lo,hi):
+            compatible &= left[start:end,None]<=right[None,:]
+            compatible &= right[start:end,None]>=left[None,:]
+        d=np.where(compatible,t[start:end,1,None]-t[None,:,0],-1)
+        u,v=map(int,np.unravel_index(d.argmax(),d.shape))
+        if d[u,v]>best:
+            best,i,j=int(d[u,v]),start+u,v
+    return dict(diameter=best, pair=[i, j],
                 readings=np.maximum(lo[:, i], lo[:, j]).tolist())
 
 
@@ -62,11 +68,14 @@ def replay(lower, upper, prices, targets, policy, *, depth, tolerance):
         edges = np.unique(np.concatenate([low, high]))
         points = np.r_[edges*2, edges[1:]+edges[:-1]]
         cells += len(points)
-        mask = (2*low <= points[:, None]) & (points[:, None] <= 2*high)
-        groups = np.unique(np.packbits(mask, axis=1, bitorder='little'), axis=0)
+        groups = set()
+        for start in range(0,len(points),128):
+            block=points[start:start+128,None]
+            mask=(2*low<=block) & (block<=2*high)
+            groups.update(int.from_bytes(row.tobytes(),'little')
+                          for row in np.packbits(mask,axis=1,bitorder='little'))
         costs, widths, levels = [], [], []
-        for packed in groups:
-            bits = int.from_bytes(packed.tobytes(), 'little')
+        for bits in groups:
             if not bits:
                 continue
             group = [states[i] for i in members(bits)]

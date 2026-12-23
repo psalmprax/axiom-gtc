@@ -4,10 +4,10 @@ import numpy as np
 from .interval_policy import solve, choose
 
 
-def inputs(lower, upper, prices, depth):
+def inputs(lower, upper, prices, depth, *, max_states=1024):
     lo, hi = np.asarray(lower), np.asarray(upper)
     if (lo.ndim != 2 or lo.shape != hi.shape or not 1 <= lo.shape[0] <= 4096
-            or not 1 <= lo.shape[1] <= 1024 or len(prices) != len(lo)
+            or not 1 <= lo.shape[1] <= max_states or len(prices) != len(lo)
             or any(q.dtype.kind not in 'iu' or int(q.min()) < -2**31 or int(q.max()) >= 2**31
                    for q in (lo, hi)) or np.any(lo > hi)
             or type(depth) is not int or not 1 <= depth <= 32
