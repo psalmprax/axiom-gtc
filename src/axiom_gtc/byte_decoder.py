@@ -106,7 +106,9 @@ def loss_grad(w,tokens):
     return loss,grad,logits
 
 
-def pretrain(data,*,steps=400,seed=814,width=64,context=48,layers=2,batch=12):
+def pretrain(data,*,steps=400,seed=814,width=64,context=48,layers=2,batch=12,learning_rate=.002):
+    if type(learning_rate) not in (int,float) or not 0 < learning_rate <= 1:
+        raise ValueError('invalid learning rate')
     if (not isinstance(data,bytes) or len(data)<=context or type(steps) is not int
             or steps<1 or type(batch) is not int or batch<1):
         raise ValueError('invalid training data')
@@ -122,7 +124,7 @@ def pretrain(data,*,steps=400,seed=814,width=64,context=48,layers=2,batch=12):
         for k,dx in grads.items():
             m[k]=.9*m[k]+.1*dx
             v[k]=.999*v[k]+.001*dx**2
-            w[k]-=.002*(m[k]/(1-.9**step))/(np.sqrt(v[k]/(1-.999**step))+1e-8)
+            w[k]-=learning_rate*(m[k]/(1-.9**step))/(np.sqrt(v[k]/(1-.999**step))+1e-8)
     validate(w)
     return w,losses
 
