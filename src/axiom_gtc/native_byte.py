@@ -38,18 +38,22 @@ def _pack_int8_blocked(arr):
 
 
 class NativeDecoder:
-    def __init__(self,w,*,packed,blocked=False,int8=False):
-        if type(packed) is not bool or type(blocked) is not bool or type(int8) is not bool:
+    def __init__(self,w,*,packed,blocked=False,int8=False,keep_head_fp16=False):
+        if (type(packed) is not bool or type(blocked) is not bool
+                or type(int8) is not bool or type(keep_head_fp16) is not bool):
             raise ValueError('invalid precision')
         self._d,self._context,self._layers=validate(w)
         self._fn=_load().step_token
         if int8:
             if self._d%64:
                 raise ValueError('int8 blocked projection requires width divisible by 64')
-            if any(np.abs(w[k]).max()>65504 for k in ('tokens','positions')):
+            fp16_keys=('tokens','positions','head') if keep_head_fp16 else ('tokens','positions')
+            if any(np.abs(w[k]).max()>65504 for k in fp16_keys):
                 raise ValueError('outside FP16 range')
-            self._format=4
+            self._format=5 if keep_head_fp16 else 4
         else:
+            if keep_head_fp16:
+                raise ValueError('keep_head_fp16 requires int8=True')
             if blocked and self._d%64:
                 raise ValueError('blocked projection requires width divisible by 64')
             self._format=int(packed)+2*int(blocked)
@@ -61,6 +65,9 @@ class NativeDecoder:
             if int8:
                 if k in ('tokens','positions'):
                     return np.array(a,dtype=np.float16,order='C',copy=True)
+                if keep_head_fp16 and k=='head':
+                    b=a.reshape(-1,64,a.shape[1]).transpose(0,2,1)
+                    return np.array(b,dtype=np.float16,order='C',copy=True)
                 return _pack_int8_blocked(a)
             if blocked and k not in ('tokens','positions'):
                 a=a.reshape(-1,64,a.shape[1]).transpose(0,2,1)

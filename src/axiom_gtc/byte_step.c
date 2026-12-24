@@ -9,7 +9,7 @@
 static SIMD512 void blocked_512(const void *restrict w,int fmt,const float *restrict x,float *restrict y,int m,int n){
     for(int r=0;r<m;r+=64){
         __m512 s0=_mm512_setzero_ps(),s1=s0,s2=s0,s3=s0;
-        if(fmt==4){
+        if(fmt==4 || fmt==5){
             const size_t stride=(size_t)n*64+256;
             const uint8_t *blk=(const uint8_t*)w+(size_t)(r/64)*stride;
             const float *sc=(const float*)blk;
@@ -58,7 +58,7 @@ static SIMD512 void blocked_512(const void *restrict w,int fmt,const float *rest
 static SIMD256 void blocked_256(const void *restrict w,int fmt,const float *restrict x,float *restrict y,int m,int n){
     for(int r=0;r<m;r+=64){
         __m256 s0=_mm256_setzero_ps(),s1=s0,s2=s0,s3=s0,s4=s0,s5=s0,s6=s0,s7=s0;
-        if(fmt==4){
+        if(fmt==4 || fmt==5){
             const size_t stride=(size_t)n*64+256;
             const uint8_t *blk=(const uint8_t*)w+(size_t)(r/64)*stride;
             const float *sc=(const float*)blk;
@@ -171,7 +171,7 @@ static SIMD256 void rms(const float *restrict x,float *restrict y,int d){
 }
 
 static SIMD256 float read_weight(const void *w,int fmt,int index){
-    return ((fmt&1) || fmt==4)?_cvtsh_ss(((const uint16_t*)w)[index]):((const float*)w)[index];
+    return ((fmt&1) || fmt==4 || fmt==5)?_cvtsh_ss(((const uint16_t*)w)[index]):((const float*)w)[index];
 }
 
 static SIMD256 void forward(const void *const *w,int fmt,int d,int n,int layers,
@@ -220,7 +220,8 @@ static SIMD256 void forward(const void *const *w,int fmt,int d,int n,int layers,
         for(int j=0;j<d;j++)x[j]+=z[j];
     }
     rms(x,z,d);
-    if(use512) linear_512(w[2],fmt,z,output,256,d); else linear_256(w[2],fmt,z,output,256,d);
+    const int head_fmt = (fmt==5) ? 3 : fmt;
+    if(use512) linear_512(w[2],head_fmt,z,output,256,d); else linear_256(w[2],head_fmt,z,output,256,d);
 }
 #endif
 
@@ -228,7 +229,7 @@ int step_token(const void *const *w,int half,int d,int n,int layers,
                int pos,int token,float *kv,float *output,float *work){
     if(!supported()||!w||!kv||!output||!work||d<4||d>2048||d%4||
        n<2||n>4096||layers<1||layers>24||pos<0||pos>=n||token<0||token>255||
-       (half<0||half>4||(half>=2&&d%64)))return -1;
+       (half<0||half>5||(half>=2&&d%64)))return -1;
     const int nweights=3+4*layers;
     for(int i=0;i<nweights;i++) if(!w[i]) return -1;
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
