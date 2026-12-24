@@ -25,6 +25,33 @@ def optimize(lower,upper,prices,targets,*,depth=4,tolerance=None,budget=100000):
     def span(mask):
         a,b=_range(t,list(members(mask)))
         return b-a
+    # Precompute price-sorted actions and unresolved maximal overlap cliques once.
+    sorted_actions=tuple(sorted(enumerate(prices),key=lambda p:(p[1],p[0])))
+    min_price=sorted_actions[0][1]
+    all_states=list(range(len(t)))
+    action_cliques=tuple(
+        tuple(sorted((g for g in set(overlaps(lo[j],hi[j],all_states)) if span(g)>tolerance),
+                     key=lambda x:(-x.bit_count(),x)))
+        for j in range(len(prices))
+    )
+    def unresolved_children(j,mask):
+        raw=[]
+        seen=set()
+        for g in action_cliques[j]:
+            s=g&mask
+            if s.bit_count()>1 and s not in seen and span(s)>tolerance:
+                seen.add(s)
+                raw.append(s)
+        if len(raw)<=1:
+            return tuple(raw)
+        # Keep only maximal unresolved subsets: minimax cost is monotone in subset inclusion.
+        raw.sort(key=lambda x:(-x.bit_count(),x))
+        kept=[]
+        for s in raw:
+            if not any((s&m)==s for m in kept):
+                kept.append(s)
+        kept.sort()
+        return tuple(kept)
     @lru_cache(maxsize=8192)
     def solve(mask,left):
         # cost, policy, fully solved (None cost means no known feasible route).
@@ -32,38 +59,45 @@ def optimize(lower,upper,prices,targets,*,depth=4,tolerance=None,budget=100000):
             return 0,None,True
         if not left:
             return None,None,True
-        states=list(members(mask))
-        choices={}
+        best=None
+        node=None
         complete=True
-        for j,price in sorted(enumerate(prices),key=lambda p:p[1]):
+        seen_children=set()
+        for j,price in sorted_actions:
+            if best is not None and price>=best:
+                break
             if out['visits']>=budget:
                 complete=False
                 break
             out['visits']+=1
-            children=tuple(sorted(s for s in set(overlaps(lo[j],hi[j],states)) if span(s)>tolerance))
+            children=unresolved_children(j,mask)
             if mask in children:
                 continue
-            # Equivalent maximal unresolved groups imply the same worst cost.
-            choices.setdefault(children,(price,j))
             if not children:
-                # A cheaper option cannot have been skipped; zero suffix cost.
+                best,node=price,dict(action=j,branches=[])
                 break
-        best=None
-        node=None
-        for children,(price,j) in sorted(choices.items(),key=lambda z:(z[1][0],len(z[0]),z[1][1])):
-            if best is not None and price>=best:
+            if left==1:
                 continue
+            if best is not None and price+min_price>=best:
+                continue
+            if children in seen_children:
+                continue
+            seen_children.add(children)
             worst=0
             branches=[]
             possible=True
             for child in sorted(children,key=lambda x:(-span(x),-x.bit_count())):
                 c,p,done=solve(child,left-1)
+                if not done:
+                    complete=False
                 if c is None:
-                    if not done: complete=False
                     possible=False
                     break
-                if not done: complete=False
-                worst=max(worst,c)
+                if c>worst:
+                    worst=c
+                if best is not None and price+worst>=best:
+                    possible=False
+                    break
                 branches.append(dict(mask=child,policy=p))
             if possible and (best is None or price+worst<best):
                 best,node=price+worst,dict(action=j,branches=branches)

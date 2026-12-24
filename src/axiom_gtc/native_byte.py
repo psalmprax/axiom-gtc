@@ -1,4 +1,4 @@
-"""Fused CPU byte-transformer sessions, both precisions share the same schedule."""
+"""Fused CPU byte-transformer sessions; supports FP32, FP16, and symmetric INT8."""
 from functools import lru_cache
 import ctypes as c
 from pathlib import Path
@@ -16,27 +16,52 @@ def _load():
         subprocess.run(['cc','-shared','-fPIC','-O3','-std=c11',str(src),'-lm','-o',str(lib)],check=True)
         module=c.CDLL(str(lib))
     if not module.supported():
-        raise RuntimeError('requires AVX512F, FMA and F16C')
+        raise RuntimeError('requires AVX512F or AVX2 with FMA and F16C')
     ptr=np.ctypeslib.ndpointer(np.float32,1,flags=('C_CONTIGUOUS','ALIGNED','WRITEABLE'))
     module.step_token.argtypes=[c.POINTER(c.c_void_p)]+[c.c_int]*6+[ptr,ptr,ptr]
     module.step_token.restype=c.c_int
     return module
 
 
+def _pack_int8_blocked(arr):
+    """Per-output-row symmetric INT8 packed in 64-output blocks: [64 f32 scales][n*64 i8]."""
+    m,n=arr.shape
+    blocks=[]
+    for r in range(0,m,64):
+        sub=arr[r:r+64]
+        amax=np.abs(sub).max(axis=1)
+        scale=np.where(amax>0,amax/127.0,1.0).astype(np.float32)
+        q=np.rint(sub/scale[:,None]).clip(-127,127).astype(np.int8)
+        # Transpose to (n, 64) for contiguous 64-output loads per input j.
+        blocks.append(scale.tobytes()+np.ascontiguousarray(q.T).tobytes())
+    return np.frombuffer(b''.join(blocks),dtype=np.uint8).copy()
+
+
 class NativeDecoder:
-    def __init__(self,w,*,packed,blocked=False):
-        if type(packed) is not bool:
+    def __init__(self,w,*,packed,blocked=False,int8=False):
+        if type(packed) is not bool or type(blocked) is not bool or type(int8) is not bool:
             raise ValueError('invalid precision')
         self._d,self._context,self._layers=validate(w)
         self._fn=_load().step_token
-        if type(blocked) is not bool or (blocked and self._d%64):
-            raise ValueError('blocked projection requires width divisible by 64')
-        self._format=int(packed)+2*int(blocked)
+        if int8:
+            if self._d%64:
+                raise ValueError('int8 blocked projection requires width divisible by 64')
+            if any(np.abs(w[k]).max()>65504 for k in ('tokens','positions')):
+                raise ValueError('outside FP16 range')
+            self._format=4
+        else:
+            if blocked and self._d%64:
+                raise ValueError('blocked projection requires width divisible by 64')
+            self._format=int(packed)+2*int(blocked)
+            if packed and any(np.abs(a).max()>65504 for a in w.values()):
+                raise ValueError('outside FP16 range')
         dtype=np.float16 if packed else np.float32
-        if packed and any(np.abs(a).max()>65504 for a in w.values()):
-            raise ValueError('outside FP16 range')
         def convert(k):
             a=w[k]
+            if int8:
+                if k in ('tokens','positions'):
+                    return np.array(a,dtype=np.float16,order='C',copy=True)
+                return _pack_int8_blocked(a)
             if blocked and k not in ('tokens','positions'):
                 a=a.reshape(-1,64,a.shape[1]).transpose(0,2,1)
             return np.array(a,dtype=dtype,order='C',copy=True)

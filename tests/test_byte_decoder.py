@@ -63,3 +63,14 @@ class ByteTests(unittest.TestCase):
                 np.testing.assert_allclose(session.step(x),baseline.step(x),atol=2e-5,rtol=2e-5)
         with self.assertRaises(ValueError):
             NativeDecoder(initialize(1,width=68),packed=True,blocked=True)
+        w128=initialize(91,width=128,context=12,layers=2)
+        n16=NativeDecoder(w128,packed=True,blocked=True)
+        ni8=NativeDecoder(w128,packed=True,blocked=True,int8=True)
+        self.assertLess(ni8.weight_bytes,n16.weight_bytes)
+        out_i8=ni8.step(7)
+        self.assertEqual(out_i8.shape,(256,))
+        self.assertTrue(np.isfinite(out_i8).all())
+        bad={k:v.copy() for k,v in w128.items()}
+        bad['tokens'][0,0]=70000.0
+        with self.assertRaises(ValueError):
+            Decoder(bad,packed=True)

@@ -131,6 +131,8 @@ class Decoder:
     """One decode session owns independent per-layer KV state."""
     def __init__(self,w,*,packed=False):
         self.d,self.context,self.depth=validate(w)
+        if packed and any(np.abs(a).max()>65504 for a in w.values()):
+            raise ValueError('outside FP16 range')
         self.packed=packed
         self.weights={}
         for k,x in w.items():
