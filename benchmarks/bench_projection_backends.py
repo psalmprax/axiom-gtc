@@ -6,6 +6,8 @@ packing. The vendor path keeps an extra FP32 matrix to avoid repeated casts.
 """
 from hashlib import sha256
 from itertools import product
+import argparse
+from pathlib import Path
 import json
 from statistics import median
 from time import perf_counter_ns
@@ -45,7 +47,7 @@ def configurations():
                 triton=list(product((16, 32, 64), (32, 64), (16, 32))))
 
 
-def case(shape):
+def case(shape, replica=0):
     from metrology.paired_latency import design, digest, decide
     m, k, n = shape
     choices = configurations()
@@ -93,19 +95,19 @@ def case(shape):
             return elapsed, sha256(out).hexdigest()
         return time_one
 
-    rng = np.random.default_rng(814)
+    rng = np.random.default_rng(814+replica)
     times = {(family, spec):[] for family in choices for spec in choices[family]}
     keys = list(times)
     tick = perf_counter_ns()
     for i in range(8):
-        time_one = prepare(i)
+        time_one = prepare(i+1000*replica)
         rng.shuffle(keys)
         for key in keys:
             times[key].append(time_one(*key)[0])
     tune_ns = perf_counter_ns()-tick
     picks = {f:min(choices[f], key=lambda c:median(times[f,c])) for f in choices}
     arms = dict(base=("torch_mm", ()), fixed=("triton", picks["triton"]), trial=("raw", picks["raw"]))
-    plan = design([str(i) for i in range(100,124)], [str(m) for m in arms.values()], 814)
+    plan = design([str(i+1000*replica) for i in range(100,124)], [str(m) for m in arms.values()], 814+replica)
     lock = digest(plan)
     rows = []
     for key, order in zip(plan["inputs"], plan["orders"]):
@@ -118,7 +120,7 @@ def case(shape):
                 commitment=lock, rows=rows, result=decide(plan,lock,rows))
 
 
-def run():
+def run(replica=0):
     if MISSING or not torch.cuda.is_available():
         return dict(status="unavailable", reason=MISSING or "CUDA required", speedup=None)
     if cp.cuda.runtime.is_hip or torch.version.hip or torch.cuda.get_device_capability()[0]<8:
@@ -127,14 +129,31 @@ def run():
     try:
         torch.set_float32_matmul_precision("highest")
         with cp.cuda.Device(torch.cuda.current_device()):
-            return dict(status="measured", torch=str(torch.__version__), triton=triton.__version__,
+            source = sha256(Path(__file__).read_bytes()+b"".join(
+                projection(tile).encode() for tile in (1,2,4,6))).hexdigest()
+            return dict(status="measured", replica=replica, source=source,
+                        driver=cp.cuda.runtime.driverGetVersion(),
+                        runtime=cp.cuda.runtime.runtimeGetVersion(),
+                        capability=list(torch.cuda.get_device_capability()), torch=str(torch.__version__), triton=triton.__version__,
                         cupy=cp.__version__, gpu=torch.cuda.get_device_name(),
-                        cases=[case(shape) for shape in ((47,256,768),(32,512,256),(65,257,513))])
+                        cases=[case(shape,replica) for shape in ((47,256,768),(32,512,256),(65,257,513))])
     finally:
         torch.set_float32_matmul_precision(old)
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--certify", action="store_true")
+    args = parser.parse_args()
     report = run()
+    if args.certify and report["status"]=="measured":
+        from metrology.device_certificate import certify
+        reports = [report, run(1)]
+        if reports[1]["status"]!="measured":
+            report = dict(status="unavailable", reason=reports[1]["reason"], speedup=None)
+        else:
+            verdict = certify(reports)
+            report = dict(status="passed" if verdict["passed"] else "below_target",
+                          reports=reports, verdict=verdict)
     print(json.dumps(report, indent=2, allow_nan=False))
-    raise SystemExit(2 if report["status"] == "unavailable" else 0)
+    raise SystemExit(2 if report["status"] == "unavailable" else int(report["status"]=="below_target"))
