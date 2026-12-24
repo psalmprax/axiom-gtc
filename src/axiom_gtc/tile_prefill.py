@@ -15,25 +15,39 @@ def projection(bits, b):
     """Reuse each converted INT8 vector across b independent positions."""
     if type(bits) is not int or bits not in (256, 512) or type(b) is not int or not 2 <= b <= 12:
         raise ValueError("invalid specialization")
-    lanes = bits//32
     # Leave registers for input broadcasts and converted weights.
     unroll = (4 if bits == 512 else 2) if b <= 6 else (2 if bits == 512 else 1)
+    return _generate(bits, b, unroll, 1, False, f"p{bits}_{b}")
+
+
+def _generate(bits, b, unroll, storage, add, name):
+    """Emit an unrolled microkernel for validated, internal plan coordinates."""
+    lanes = bits//32
+    dtype = {1: "int8_t", 2: "uint16_t", 4: "float"}[storage]
     inc = lanes*unroll
     vec, op = f"__m{bits}", f"_mm{bits}"
     load = "_mm_loadu_si128" if bits == 512 else "_mm_loadl_epi64"
-    lines = [f"""static SIMD{bits} void p{bits}_{b}(const void *w,const float *x,float *y,int m,int n) {{
+    lines = [f"""static SIMD{bits} void {name}(const void *w,const float *x,float *y,int m,int n) {{
     for(int r=0;r<m;r+=64) {{
-        const uint8_t *base=(const uint8_t*)w+(size_t)(r/64)*(n*64+256);
+        const uint8_t *base=(const uint8_t*)w+(size_t)(r/64)*(n*64*{storage}+256);
         const float *scale=(const float*)base;
         for(int off=0;off<64;off+={inc}) {{
-            const int8_t *start=(const int8_t*)(base+256)+off;"""]
+            const {dtype} *start=(const {dtype}*)(base+256)+off;"""]
     for i in range(b):
         for k in range(unroll):
             lines.append(f"{vec} s{i}_{k}={op}_setzero_ps();")
-    lines.append("for(int j=0;j<n;++j) { const int8_t *v=start+64*j;")
+    lines.append(f"for(int j=0;j<n;++j) {{ const {dtype} *v=start+64*j;")
     for k in range(unroll):
-        read = f"{load}((const __m128i*)(v+{k*lanes}))"
-        lines.append(f"{vec} w{k}={op}_cvtepi32_ps({op}_cvtepi8_epi32({read}));")
+        addr = f"(v+{k*lanes})"
+        if storage == 1:
+            val = f"{op}_cvtepi32_ps({op}_cvtepi8_epi32({load}((const __m128i*){addr})))"
+        elif storage == 2:
+            raw = (f"_mm256_loadu_si256((const __m256i*){addr})" if bits == 512
+                   else f"_mm_loadu_si128((const __m128i*){addr})")
+            val = f"{op}_cvtph_ps({raw})"
+        else:
+            val = f"{op}_loadu_ps({addr})"
+        lines.append(f"{vec} w{k}={val};")
     for i in range(b):
         lines.append(f"{vec} t{i}={op}_set1_ps(x[{i}*n+j]);")
         for k in range(unroll):
@@ -42,7 +56,16 @@ def projection(bits, b):
     for k in range(unroll):
         lines.append(f"{vec} factor{k}={op}_loadu_ps(scale+off+{k*lanes});")
         for i in range(b):
-            lines.append(f"{op}_storeu_ps(y+{i}*m+r+off+{k*lanes},{op}_mul_ps(s{i}_{k},factor{k}));")
+            dst = f"y+{i}*m+r+off+{k*lanes}"
+            prod = f"{op}_mul_ps(s{i}_{k},factor{k})"
+            if add:
+                # The residual must see the rounded product. Prevent contraction
+                # of the row scale into a different floating-point operation.
+                lines.append(f"{{ {vec} v={prod};")
+                lines.append('__asm__("" : "+v"(v));')
+                lines.append(f"{op}_storeu_ps({dst},{op}_add_ps({op}_loadu_ps({dst}),v)); }}")
+            else:
+                lines.append(f"{op}_storeu_ps({dst},{prod});")
     return "\n".join(lines+["}}}"])
 
 
@@ -53,9 +76,13 @@ def source():
 
 @lru_cache(maxsize=1)
 def runtime():
+    return _compile(source())
+
+
+def _compile(code):
     with TemporaryDirectory() as td:
         path = Path(td)/"prefill.c"
-        path.write_text(source())
+        path.write_text(code)
         lib = path.with_suffix(".so")
         subprocess.run(["cc", "-shared", "-fPIC", "-O3", "-std=c11", "-I", str(ROOT),
                         str(path), "-lm", "-o", str(lib)], check=True)
@@ -96,10 +123,13 @@ class Prefill:
         ids = np.frombuffer(tokens, dtype=np.uint8)
         sizes = np.asarray(plan, dtype=np.uint8)
         out = np.empty(len(tokens)*256, dtype=np.float32)
-        rc = self.lib.prefill(d._buffers, d._d, d._context, d._layers, d._pos,
-                              ids, len(ids), sizes, len(plan), self.bits, d._kv,
-                              out, self.work, self.work.size)
+        rc = self._invoke(d, ids, sizes, out)
         if rc or not np.isfinite(out).all():
             raise ArithmeticError("prefill failed")
         d._pos += len(ids)
         return out.reshape(-1, 256)
+
+    def _invoke(self, d, ids, sizes, out):
+        return self.lib.prefill(d._buffers, d._d, d._context, d._layers, d._pos,
+                                ids, len(ids), sizes, len(sizes), self.bits, d._kv,
+                                out, self.work, self.work.size)
