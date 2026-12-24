@@ -1,0 +1,1880 @@
+{
+  "architecture": "x86_64",
+  "sources": {
+    "bench_linear_discovery:fixture": "0b215032c173ce525fd03f6f030465837fe69966f151b8563e54c2ff2c8264bc",
+    "bench_linear_discovery:observe": "0b215032c173ce525fd03f6f030465837fe69966f151b8563e54c2ff2c8264bc",
+    "scientia_x.linear_discovery:discover": "71927799afa9b2623f89253f617f98b6832239b02ae3bded146221f14e82d638",
+    "metrology.linear_certificate:check": "14229619220823ad291e1a3d5a09a37f732ae19dea56749482556b36401b769b",
+    "axiom_gtc.linear_jump:prepare_matrix": "3323d03f9c64c2d7c802b2a8928ac3c35dd32676007a044d3cd6f5f2247a187a",
+    "axiom_loop.investigation.setup_routing:fit": "cad432dc0808af386b5b6d481bb9c8e865b474d09fcfa095c57c769a9a145ee9",
+    "__main__:run": "be858b1f982c6613b881f56f5f63e180e1f7c394a585f6fcdf59cdfb647b6edc"
+  },
+  "transfer": null,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "numpy": "2.3.5",
+  "calibration": [
+    {
+      "spec": [
+        "rank",
+        24,
+        2,
+        411
+      ],
+      "features": [
+        24,
+        3,
+        1,
+        31
+      ],
+      "ns": {
+        "direct": [
+          454677,
+          775902,
+          569070
+        ],
+        "dense_cache": [
+          675280,
+          451302,
+          758396
+        ],
+        "certified": [
+          1324722,
+          489470,
+          913982
+        ]
+      },
+      "selected": {
+        "certified": "certified",
+        "direct": "direct",
+        "dense_cache": "dense_cache"
+      },
+      "output_sha256": "2f0563662a67bbf8a051bfd513da09cb841454c14c37edf0e2267ea949cd9c3c",
+      "train_cost_ns": {
+        "direct": 569070,
+        "dense_cache": 675280,
+        "certified": 913982
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        24,
+        2,
+        411
+      ],
+      "features": [
+        24,
+        3,
+        16,
+        31
+      ],
+      "ns": {
+        "direct": [
+          7200706,
+          9910722,
+          11451441
+        ],
+        "dense_cache": [
+          1236299,
+          1556914,
+          1650735
+        ],
+        "certified": [
+          1182687,
+          1029987,
+          1468891
+        ]
+      },
+      "selected": {
+        "direct": "direct",
+        "dense_cache": "dense_cache",
+        "certified": "certified"
+      },
+      "output_sha256": "ce4a325bafe4d8652ea1d0866e6675917ffe5ff50349759993f96985b9d53b34",
+      "train_cost_ns": {
+        "direct": 9910722,
+        "dense_cache": 1556914,
+        "certified": 1182687
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        24,
+        2,
+        411
+      ],
+      "features": [
+        24,
+        3,
+        256,
+        31
+      ],
+      "ns": {
+        "direct": [
+          137899518,
+          133313437,
+          145917173
+        ],
+        "dense_cache": [
+          14560220,
+          11183806,
+          10761709
+        ],
+        "certified": [
+          14560982,
+          10244346,
+          8322351
+        ]
+      },
+      "selected": {
+        "dense_cache": "dense_cache",
+        "certified": "certified",
+        "direct": "direct"
+      },
+      "output_sha256": "9cdd19a93d4491472fdfea6ad8a74505a9a9d2f55ca3c2dfa6a17dd56e8b9ae3",
+      "train_cost_ns": {
+        "direct": 137899518,
+        "dense_cache": 11183806,
+        "certified": 10244346
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        24,
+        0,
+        412
+      ],
+      "features": [
+        24,
+        null,
+        1,
+        31
+      ],
+      "ns": {
+        "direct": [
+          461878,
+          650654,
+          452083
+        ],
+        "dense_cache": [
+          602711,
+          500907,
+          522339
+        ],
+        "certified": [
+          758506,
+          770475,
+          648240
+        ]
+      },
+      "selected": {
+        "certified": "dense_cache",
+        "direct": "direct",
+        "dense_cache": "dense_cache"
+      },
+      "output_sha256": "656ebc6c2d77e4ddefb8cc57a80a3118a6a5c61734c5a0d5752d934cf24afae9",
+      "train_cost_ns": {
+        "direct": 461878,
+        "dense_cache": 522339
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        24,
+        0,
+        412
+      ],
+      "features": [
+        24,
+        null,
+        16,
+        31
+      ],
+      "ns": {
+        "direct": [
+          7446646,
+          10286459,
+          8652510
+        ],
+        "dense_cache": [
+          1497514,
+          1048505,
+          1260285
+        ],
+        "certified": [
+          1335319,
+          1776576,
+          1529242
+        ]
+      },
+      "selected": {
+        "certified": "dense_cache",
+        "direct": "direct",
+        "dense_cache": "dense_cache"
+      },
+      "output_sha256": "1c10e2477d0523dcb599286a2ca1b2dc9f9ed74e72d6a1f2cf4c7002e6795cf6",
+      "train_cost_ns": {
+        "direct": 8652510,
+        "dense_cache": 1260285
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        24,
+        0,
+        412
+      ],
+      "features": [
+        24,
+        null,
+        256,
+        31
+      ],
+      "ns": {
+        "direct": [
+          170930826,
+          160215788,
+          126093492
+        ],
+        "dense_cache": [
+          22864203,
+          15258786,
+          9725101
+        ],
+        "certified": [
+          11486875,
+          13529572,
+          9782057
+        ]
+      },
+      "selected": {
+        "dense_cache": "dense_cache",
+        "certified": "dense_cache",
+        "direct": "direct"
+      },
+      "output_sha256": "78a2ceaa15014023df63b22371076c0f121d9e9bb006bf32abb732caaaa1cb0c",
+      "train_cost_ns": {
+        "direct": 160215788,
+        "dense_cache": 15258786
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        40,
+        6,
+        413
+      ],
+      "features": [
+        40,
+        7,
+        1,
+        31
+      ],
+      "ns": {
+        "direct": [
+          3668696,
+          1629614,
+          1705808
+        ],
+        "dense_cache": [
+          3193799,
+          1839681,
+          1924138
+        ],
+        "certified": [
+          1841744,
+          980542,
+          1007263
+        ]
+      },
+      "selected": {
+        "certified": "certified",
+        "direct": "direct",
+        "dense_cache": "dense_cache"
+      },
+      "output_sha256": "b37952ec5e01e5e998538c2d9d2d03f0afff83b4e0c2d188b4f2c36ec50e6ae0",
+      "train_cost_ns": {
+        "direct": 1705808,
+        "dense_cache": 1924138,
+        "certified": 1007263
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        40,
+        6,
+        413
+      ],
+      "features": [
+        40,
+        7,
+        16,
+        31
+      ],
+      "ns": {
+        "direct": [
+          27481052,
+          25680982,
+          26235730
+        ],
+        "dense_cache": [
+          2845402,
+          2466078,
+          3101418
+        ],
+        "certified": [
+          1376351,
+          2095307,
+          1835104
+        ]
+      },
+      "selected": {
+        "dense_cache": "dense_cache",
+        "certified": "certified",
+        "direct": "direct"
+      },
+      "output_sha256": "ba1c8ccd3bd7b9c1d52731087dd52d4db6fc3f25ea37d4c489750b198b8222f8",
+      "train_cost_ns": {
+        "direct": 26235730,
+        "dense_cache": 2845402,
+        "certified": 1835104
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        40,
+        6,
+        413
+      ],
+      "features": [
+        40,
+        7,
+        256,
+        31
+      ],
+      "ns": {
+        "direct": [
+          461627128,
+          517853774,
+          551724550
+        ],
+        "dense_cache": [
+          17813919,
+          18970428,
+          34344308
+        ],
+        "certified": [
+          10701397,
+          10371619,
+          13669493
+        ]
+      },
+      "selected": {
+        "certified": "certified",
+        "dense_cache": "dense_cache",
+        "direct": "direct"
+      },
+      "output_sha256": "851481d4a103a72f1565ed7809267ea01bedfdd591a7e2ad581dd4feac91115e",
+      "train_cost_ns": {
+        "direct": 517853774,
+        "dense_cache": 18970428,
+        "certified": 10701397
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        40,
+        0,
+        414
+      ],
+      "features": [
+        40,
+        null,
+        1,
+        31
+      ],
+      "ns": {
+        "direct": [
+          1876967,
+          1620119,
+          1991691
+        ],
+        "dense_cache": [
+          2325966,
+          4940598,
+          2539630
+        ],
+        "certified": [
+          2223120,
+          2530315,
+          2024681
+        ]
+      },
+      "selected": {
+        "dense_cache": "dense_cache",
+        "certified": "dense_cache",
+        "direct": "direct"
+      },
+      "output_sha256": "27004c437de95b5ae0c25c96707df2933353fd48bb3820c010d19dcdf4bdb336",
+      "train_cost_ns": {
+        "direct": 1876967,
+        "dense_cache": 2539630
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        40,
+        0,
+        414
+      ],
+      "features": [
+        40,
+        null,
+        16,
+        31
+      ],
+      "ns": {
+        "direct": [
+          31387086,
+          26864510,
+          33144073
+        ],
+        "dense_cache": [
+          3134819,
+          3369213,
+          2371114
+        ],
+        "certified": [
+          3001306,
+          6821061,
+          5830009
+        ]
+      },
+      "selected": {
+        "direct": "direct",
+        "certified": "dense_cache",
+        "dense_cache": "dense_cache"
+      },
+      "output_sha256": "60e6fd8719f59265242029eb62e2ed20ec246f883cd83be2a20506fa119677a2",
+      "train_cost_ns": {
+        "direct": 31387086,
+        "dense_cache": 3134819
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        40,
+        0,
+        414
+      ],
+      "features": [
+        40,
+        null,
+        256,
+        31
+      ],
+      "ns": {
+        "direct": [
+          490085798,
+          470623357,
+          524965966
+        ],
+        "dense_cache": [
+          18522009,
+          20695565,
+          22009541
+        ],
+        "certified": [
+          22311612,
+          16709228,
+          27559150
+        ]
+      },
+      "selected": {
+        "certified": "dense_cache",
+        "dense_cache": "dense_cache",
+        "direct": "direct"
+      },
+      "output_sha256": "6790b5491727ec675094cf632fa09b4196a3424093a21718fa8d3dede9b164dc",
+      "train_cost_ns": {
+        "direct": 490085798,
+        "dense_cache": 20695565
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        72,
+        9,
+        415
+      ],
+      "features": [
+        72,
+        10,
+        1,
+        31
+      ],
+      "ns": {
+        "direct": [
+          10552663,
+          14669725,
+          37050923
+        ],
+        "dense_cache": [
+          17396077,
+          11893329,
+          10112196
+        ],
+        "certified": [
+          5164758,
+          3486471,
+          18569613
+        ]
+      },
+      "selected": {
+        "dense_cache": "dense_cache",
+        "direct": "direct",
+        "certified": "certified"
+      },
+      "output_sha256": "c03e578cdf32a708163b445def021bf8a484f3ff62e6826906bb75997243d59b",
+      "train_cost_ns": {
+        "direct": 14669725,
+        "dense_cache": 11893329,
+        "certified": 5164758
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        72,
+        9,
+        415
+      ],
+      "features": [
+        72,
+        10,
+        16,
+        31
+      ],
+      "ns": {
+        "direct": [
+          183642277,
+          144482601,
+          150012039
+        ],
+        "dense_cache": [
+          35344836,
+          12365482,
+          12377410
+        ],
+        "certified": [
+          21576195,
+          3085895,
+          2673492
+        ]
+      },
+      "selected": {
+        "certified": "certified",
+        "dense_cache": "dense_cache",
+        "direct": "direct"
+      },
+      "output_sha256": "0583aad84670ef4e479f7372426b1a187638b17a229540ad2febe938577a6098",
+      "train_cost_ns": {
+        "direct": 150012039,
+        "dense_cache": 12377410,
+        "certified": 3085895
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        72,
+        9,
+        415
+      ],
+      "features": [
+        72,
+        10,
+        256,
+        31
+      ],
+      "ns": {
+        "direct": [
+          2725306930,
+          2714726478,
+          2451227771
+        ],
+        "dense_cache": [
+          42465073,
+          39490608,
+          36770807
+        ],
+        "certified": [
+          14548754,
+          12628040,
+          10426291
+        ]
+      },
+      "selected": {
+        "direct": "direct",
+        "certified": "certified",
+        "dense_cache": "dense_cache"
+      },
+      "output_sha256": "f0c5098027d350c675cff36994286888344558e89e9c1ee17a5118981ea8304b",
+      "train_cost_ns": {
+        "direct": 2714726478,
+        "dense_cache": 39490608,
+        "certified": 12628040
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        72,
+        0,
+        416
+      ],
+      "features": [
+        72,
+        null,
+        1,
+        31
+      ],
+      "ns": {
+        "direct": [
+          9745222,
+          8554972,
+          7921715
+        ],
+        "dense_cache": [
+          10738764,
+          10374273,
+          8587782
+        ],
+        "certified": [
+          9302892,
+          9550278,
+          10063632
+        ]
+      },
+      "selected": {
+        "direct": "direct",
+        "dense_cache": "dense_cache",
+        "certified": "dense_cache"
+      },
+      "output_sha256": "3aaf6b77b3a6e3faf3ab3499d7fca95aa25f086ba04638172d6862559a1973ed",
+      "train_cost_ns": {
+        "direct": 8554972,
+        "dense_cache": 10374273
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        72,
+        0,
+        416
+      ],
+      "features": [
+        72,
+        null,
+        16,
+        31
+      ],
+      "ns": {
+        "direct": [
+          128128352,
+          135476760,
+          141918028
+        ],
+        "dense_cache": [
+          9781237,
+          9613242,
+          10107999
+        ],
+        "certified": [
+          10977474,
+          10024033,
+          11643431
+        ]
+      },
+      "selected": {
+        "direct": "direct",
+        "certified": "dense_cache",
+        "dense_cache": "dense_cache"
+      },
+      "output_sha256": "62db2f3309e3cb22b3cf6a9e6c5c3f72840a58a91180b7f817a5fb5148b487c0",
+      "train_cost_ns": {
+        "direct": 135476760,
+        "dense_cache": 9781237
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        72,
+        0,
+        416
+      ],
+      "features": [
+        72,
+        null,
+        256,
+        31
+      ],
+      "ns": {
+        "direct": [
+          2443281194,
+          2387948139,
+          2305314022
+        ],
+        "dense_cache": [
+          30859842,
+          32898023,
+          34522068
+        ],
+        "certified": [
+          35639427,
+          34150586,
+          37452288
+        ]
+      },
+      "selected": {
+        "certified": "dense_cache",
+        "direct": "direct",
+        "dense_cache": "dense_cache"
+      },
+      "output_sha256": "d66cd75617e0ab78069451d7f495914ce4e53fac67a6960c1ae37ba75abead5f",
+      "train_cost_ns": {
+        "direct": 2387948139,
+        "dense_cache": 32898023
+      }
+    }
+  ],
+  "model": {
+    "direct": [
+      4.765789324529315,
+      1.8768189117420548,
+      -0.05785928065825511,
+      0.7339932069161983,
+      2.3610636456387068e-06,
+      -0.013362121403720045,
+      0.008453158722443508,
+      -0.021154531983516613
+    ],
+    "dense_cache": [
+      4.925468834329985,
+      1.7952502952537894,
+      -0.013045652997833843,
+      0.9963790716563402,
+      2.4401716217998234e-06,
+      -0.13820059268916374,
+      0.003159937018278154,
+      -0.026247225197045407
+    ],
+    "certified": [
+      8.455279246828955,
+      1.1173299659795504,
+      -0.13543334407468097,
+      0.7270122435452467,
+      4.188910423960576e-06,
+      -0.07826481037125724,
+      -0.025513065977263355,
+      0.0
+    ]
+  },
+  "fit_ns": 412243,
+  "heldout": [
+    {
+      "spec": [
+        "rank",
+        32,
+        4,
+        511
+      ],
+      "features": [
+        32,
+        5,
+        1,
+        31
+      ],
+      "ns": {
+        "direct": [
+          1065931,
+          878628,
+          1233835
+        ],
+        "dense_cache": [
+          990898,
+          954313,
+          960091
+        ],
+        "certified": [
+          694390,
+          602681,
+          587859
+        ],
+        "heuristic": [
+          876415,
+          660298,
+          661310
+        ],
+        "learned": [
+          917226,
+          768211,
+          587998
+        ]
+      },
+      "selected": {
+        "heuristic": "certified",
+        "certified": "certified",
+        "dense_cache": "dense_cache",
+        "direct": "direct",
+        "learned": "certified"
+      },
+      "output_sha256": "e1d22f7190791028d25f67ec598aca97457bc4479dab8ee0c500f295a42eed25",
+      "train_cost_ns": {
+        "direct": 1065931,
+        "dense_cache": 960091,
+        "certified": 602681
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        32,
+        4,
+        511
+      ],
+      "features": [
+        32,
+        5,
+        16,
+        31
+      ],
+      "ns": {
+        "direct": [
+          16668429,
+          14970651,
+          15268547
+        ],
+        "dense_cache": [
+          1503242,
+          2908978,
+          2372401
+        ],
+        "certified": [
+          1018760,
+          1025180,
+          1390512
+        ],
+        "heuristic": [
+          1089467,
+          1807052,
+          1100434
+        ],
+        "learned": [
+          1017999,
+          1384513,
+          1509311
+        ]
+      },
+      "selected": {
+        "heuristic": "certified",
+        "certified": "certified",
+        "learned": "certified",
+        "dense_cache": "dense_cache",
+        "direct": "direct"
+      },
+      "output_sha256": "f5829b938439aa1428468df90c4dd9ffe3f38a7e2ab1f1bd36f1b9aec1cf70ff",
+      "train_cost_ns": {
+        "direct": 15268547,
+        "dense_cache": 2372401,
+        "certified": 1025180
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        32,
+        4,
+        511
+      ],
+      "features": [
+        32,
+        5,
+        256,
+        31
+      ],
+      "ns": {
+        "direct": [
+          249673030,
+          248940762,
+          226572101
+        ],
+        "dense_cache": [
+          13664587,
+          11328766,
+          11388486
+        ],
+        "certified": [
+          9973177,
+          8685300,
+          8439538
+        ],
+        "heuristic": [
+          9758843,
+          7857068,
+          14877921
+        ],
+        "learned": [
+          10521626,
+          8328731,
+          10753056
+        ]
+      },
+      "selected": {
+        "heuristic": "certified",
+        "certified": "certified",
+        "dense_cache": "dense_cache",
+        "direct": "direct",
+        "learned": "certified"
+      },
+      "output_sha256": "865ecf3c1a07ecc303ad9d49e83d755d656c36876b76769700b53b8d0373e1fd",
+      "train_cost_ns": {
+        "direct": 248940762,
+        "dense_cache": 11388486,
+        "certified": 8685300
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        32,
+        0,
+        512
+      ],
+      "features": [
+        32,
+        null,
+        1,
+        31
+      ],
+      "ns": {
+        "direct": [
+          854632,
+          1178091,
+          884106
+        ],
+        "dense_cache": [
+          892299,
+          851837,
+          848683
+        ],
+        "certified": [
+          1035636,
+          1344353,
+          1037899
+        ],
+        "heuristic": [
+          1110018,
+          1150689,
+          1023587
+        ],
+        "learned": [
+          1051380,
+          1084209,
+          1144711
+        ]
+      },
+      "selected": {
+        "dense_cache": "dense_cache",
+        "heuristic": "direct",
+        "certified": "dense_cache",
+        "direct": "direct",
+        "learned": "dense_cache"
+      },
+      "output_sha256": "029969acb153af7e940d44db9acf0fc5cdb4276e0828b74a55dc23108bfa5248",
+      "train_cost_ns": {
+        "direct": 884106,
+        "dense_cache": 851837
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        32,
+        0,
+        512
+      ],
+      "features": [
+        32,
+        null,
+        16,
+        31
+      ],
+      "ns": {
+        "direct": [
+          13833362,
+          14305287,
+          13234667
+        ],
+        "dense_cache": [
+          1563945,
+          1633099,
+          1573649
+        ],
+        "certified": [
+          1745509,
+          1729044,
+          1592117
+        ],
+        "heuristic": [
+          1747793,
+          1838880,
+          1815695
+        ],
+        "learned": [
+          2407369,
+          2371906,
+          2184653
+        ]
+      },
+      "selected": {
+        "heuristic": "dense_cache",
+        "learned": "dense_cache",
+        "dense_cache": "dense_cache",
+        "certified": "dense_cache",
+        "direct": "direct"
+      },
+      "output_sha256": "4df67134623d2f51fe5a788774e09614c210bdde52278036de3dfc369e3ccf7a",
+      "train_cost_ns": {
+        "direct": 13833362,
+        "dense_cache": 1573649
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        32,
+        0,
+        512
+      ],
+      "features": [
+        32,
+        null,
+        256,
+        31
+      ],
+      "ns": {
+        "direct": [
+          219158966,
+          257177560,
+          227153286
+        ],
+        "dense_cache": [
+          20031201,
+          12752158,
+          12288016
+        ],
+        "certified": [
+          11599615,
+          12329288,
+          11913941
+        ],
+        "heuristic": [
+          11687668,
+          13213134,
+          12511655
+        ],
+        "learned": [
+          11865317,
+          12682252,
+          12861583
+        ]
+      },
+      "selected": {
+        "learned": "dense_cache",
+        "direct": "direct",
+        "dense_cache": "dense_cache",
+        "certified": "dense_cache",
+        "heuristic": "dense_cache"
+      },
+      "output_sha256": "d85a5a185483fde8fc1fb736fa9c66f6d5b69488976e201d8a6daae8b8b8f1ea",
+      "train_cost_ns": {
+        "direct": 227153286,
+        "dense_cache": 12752158
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        52,
+        7,
+        513
+      ],
+      "features": [
+        52,
+        8,
+        1,
+        31
+      ],
+      "ns": {
+        "direct": [
+          3402894,
+          3605971,
+          3274440
+        ],
+        "dense_cache": [
+          3267740,
+          3612771,
+          4822981
+        ],
+        "certified": [
+          1446076,
+          1066342,
+          1314227
+        ],
+        "heuristic": [
+          1146022,
+          1192973,
+          1489411
+        ],
+        "learned": [
+          1101495,
+          1622243,
+          1267886
+        ]
+      },
+      "selected": {
+        "heuristic": "certified",
+        "learned": "certified",
+        "dense_cache": "dense_cache",
+        "certified": "certified",
+        "direct": "direct"
+      },
+      "output_sha256": "5681f1c9cc1b426d0e0fe3e775c6a52bef958d34349e71339ec038147eadceee",
+      "train_cost_ns": {
+        "direct": 3402894,
+        "dense_cache": 3612771,
+        "certified": 1314227
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        52,
+        7,
+        513
+      ],
+      "features": [
+        52,
+        8,
+        16,
+        31
+      ],
+      "ns": {
+        "direct": [
+          49074017,
+          66356804,
+          60299937
+        ],
+        "dense_cache": [
+          4482346,
+          4432551,
+          5135393
+        ],
+        "certified": [
+          2179956,
+          1790557,
+          2259105
+        ],
+        "heuristic": [
+          1586699,
+          1457073,
+          1619849
+        ],
+        "learned": [
+          2297903,
+          1694963,
+          1897699
+        ]
+      },
+      "selected": {
+        "learned": "certified",
+        "certified": "certified",
+        "heuristic": "certified",
+        "direct": "direct",
+        "dense_cache": "dense_cache"
+      },
+      "output_sha256": "deaa23e40617c50e49080fbb3cd7e55a4f5b5b7414175ef03648f071550f9a3e",
+      "train_cost_ns": {
+        "direct": 60299937,
+        "dense_cache": 4482346,
+        "certified": 2179956
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        52,
+        7,
+        513
+      ],
+      "features": [
+        52,
+        8,
+        256,
+        31
+      ],
+      "ns": {
+        "direct": [
+          896390594,
+          842163213,
+          868585435
+        ],
+        "dense_cache": [
+          19050508,
+          19319286,
+          23452222
+        ],
+        "certified": [
+          10037444,
+          8690488,
+          9970653
+        ],
+        "heuristic": [
+          10258408,
+          8414780,
+          9523116
+        ],
+        "learned": [
+          9670900,
+          9101028,
+          9790611
+        ]
+      },
+      "selected": {
+        "heuristic": "certified",
+        "certified": "certified",
+        "direct": "direct",
+        "learned": "certified",
+        "dense_cache": "dense_cache"
+      },
+      "output_sha256": "0cd80f84e1c302898f9b9e8fba5503c286eece658615cecf2d3d9da69b4f280b",
+      "train_cost_ns": {
+        "direct": 868585435,
+        "dense_cache": 19319286,
+        "certified": 9970653
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        52,
+        0,
+        514
+      ],
+      "features": [
+        52,
+        null,
+        1,
+        31
+      ],
+      "ns": {
+        "direct": [
+          3610027,
+          3408221,
+          3357656
+        ],
+        "dense_cache": [
+          3430576,
+          3315732,
+          3744130
+        ],
+        "certified": [
+          4191826,
+          3714866,
+          3654375
+        ],
+        "heuristic": [
+          4627365,
+          3380961,
+          3756659
+        ],
+        "learned": [
+          3996001,
+          4984504,
+          3867577
+        ]
+      },
+      "selected": {
+        "certified": "dense_cache",
+        "direct": "direct",
+        "learned": "dense_cache",
+        "dense_cache": "dense_cache",
+        "heuristic": "direct"
+      },
+      "output_sha256": "767eea24fd6ac1da9cd578c4a669b378ebf8a908b6f6d7a28d17f8140b6e2141",
+      "train_cost_ns": {
+        "direct": 3408221,
+        "dense_cache": 3430576
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        52,
+        0,
+        514
+      ],
+      "features": [
+        52,
+        null,
+        16,
+        31
+      ],
+      "ns": {
+        "direct": [
+          53148624,
+          49496664,
+          55122157
+        ],
+        "dense_cache": [
+          4845044,
+          4329455,
+          4434774
+        ],
+        "certified": [
+          4761207,
+          5325870,
+          4797662
+        ],
+        "heuristic": [
+          4601757,
+          4834137,
+          5040820
+        ],
+        "learned": [
+          4503598,
+          4870652,
+          5163396
+        ]
+      },
+      "selected": {
+        "certified": "dense_cache",
+        "dense_cache": "dense_cache",
+        "direct": "direct",
+        "heuristic": "dense_cache",
+        "learned": "dense_cache"
+      },
+      "output_sha256": "02e9dbb3c4bd321cfc5a08b3ced28d6cc70470edc577e4315afca630f2e65f4a",
+      "train_cost_ns": {
+        "direct": 53148624,
+        "dense_cache": 4434774
+      }
+    },
+    {
+      "spec": [
+        "dense",
+        52,
+        0,
+        514
+      ],
+      "features": [
+        52,
+        null,
+        256,
+        31
+      ],
+      "ns": {
+        "direct": [
+          810871039,
+          913230716,
+          909579445
+        ],
+        "dense_cache": [
+          19982877,
+          25682193,
+          26869197
+        ],
+        "certified": [
+          22214260,
+          28024756,
+          27376194
+        ],
+        "heuristic": [
+          23269046,
+          28244637,
+          23955854
+        ],
+        "learned": [
+          20209781,
+          30178681,
+          27641956
+        ]
+      },
+      "selected": {
+        "dense_cache": "dense_cache",
+        "heuristic": "dense_cache",
+        "learned": "dense_cache",
+        "certified": "dense_cache",
+        "direct": "direct"
+      },
+      "output_sha256": "7c3c09d7045ba4746e245a8566b50325d9e34415d15ef039c98c46b54c014233",
+      "train_cost_ns": {
+        "direct": 909579445,
+        "dense_cache": 25682193
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        88,
+        10,
+        515
+      ],
+      "features": [
+        88,
+        11,
+        1,
+        31
+      ],
+      "ns": {
+        "direct": [
+          17152499,
+          16649478,
+          19469552
+        ],
+        "dense_cache": [
+          19458124,
+          17197748,
+          17719547
+        ],
+        "certified": [
+          4095501,
+          3323915,
+          2898912
+        ],
+        "heuristic": [
+          4376155,
+          3048689,
+          3241120
+        ],
+        "learned": [
+          3279137,
+          3184534,
+          3426841
+        ]
+      },
+      "selected": {
+        "dense_cache": "dense_cache",
+        "certified": "certified",
+        "direct": "direct",
+        "heuristic": "certified",
+        "learned": "certified"
+      },
+      "output_sha256": "f431944a7c09355d1fe1e8bfad94e929a50cad89fc5097c22e9e05a4d9179705",
+      "train_cost_ns": {
+        "direct": 17152499,
+        "dense_cache": 17719547,
+        "certified": 3323915
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        88,
+        10,
+        515
+      ],
+      "features": [
+        88,
+        11,
+        16,
+        31
+      ],
+      "ns": {
+        "direct": [
+          257690418,
+          357209397,
+          251484957
+        ],
+        "dense_cache": [
+          23720628,
+          19348585,
+          24537112
+        ],
+        "certified": [
+          3717780,
+          3548033,
+          3322383
+        ],
+        "heuristic": [
+          4067529,
+          3848768,
+          3873215
+        ],
+        "learned": [
+          3564389,
+          3976592,
+          4684061
+        ]
+      },
+      "selected": {
+        "certified": "certified",
+        "dense_cache": "dense_cache",
+        "heuristic": "certified",
+        "direct": "direct",
+        "learned": "certified"
+      },
+      "output_sha256": "8af4227293db6e4e806c4570d5a460461fc78e965b85fcaefa0529ca7ad79ff0",
+      "train_cost_ns": {
+        "direct": 257690418,
+        "dense_cache": 23720628,
+        "certified": 3548033
+      }
+    },
+    {
+      "spec": [
+        "rank",
+        88,
+        10,
+        515
+      ],
+      "features": [
+        88,
+        11,
+        256,
+        31
+      ],
+      "ns": {
+        "direct": [
+          4678931581,
+          4498481222,
+          4219521871
+        ],
+        "dense_cache": [
+          59015734,
+          60881120,
+          52546062
+        ],
+        "certified": [
+          11825314,
+          16783463,
+          12404709
+        ],
+        "heuristic": [
+          11658791,
+          12074900,
+          12855390
+        ],
+        "learned": [
+          13118608,
+          12200491,
+          13717405
+        ]
+      },
+      "selected": {
+        "dense_cache": "dense_cache",
+        "direct": "direct",
+        "certified": "certified",
+        "heuristic": "certified",
+        "learned": "certified"
+      },
+      "output_sha256": "dce9c6421f982382499d3d38e32fd1ed7ff9025a112818aacb210d95211bc43a",
+      "train_cost_ns": {
+        "direct": 4498481222,
+        "dense_cache": 59015734,
+        "certified": 12404709
+      }
+    },
+    {
+      "spec": [
+        "triangular",
+        88,
+        0,
+        516
+      ],
+      "features": [
+        88,
+        null,
+        1,
+        31
+      ],
+      "ns": {
+        "direct": [
+          17073449,
+          16721598,
+          15716959
+        ],
+        "dense_cache": [
+          16310127,
+          15466980,
+          21541092
+        ],
+        "certified": [
+          16678263,
+          16587595,
+          18941943
+        ],
+        "heuristic": [
+          15016202,
+          15534032,
+          18709222
+        ],
+        "learned": [
+          19773528,
+          17188254,
+          16141780
+        ]
+      },
+      "selected": {
+        "certified": "dense_cache",
+        "learned": "dense_cache",
+        "heuristic": "direct",
+        "dense_cache": "dense_cache",
+        "direct": "direct"
+      },
+      "output_sha256": "70085818c2d4de7a14147b09b5e74258309ed638f2cf6385644912a2d1c7f27a",
+      "train_cost_ns": {
+        "direct": 16721598,
+        "dense_cache": 16310127
+      }
+    },
+    {
+      "spec": [
+        "triangular",
+        88,
+        0,
+        516
+      ],
+      "features": [
+        88,
+        null,
+        16,
+        31
+      ],
+      "ns": {
+        "direct": [
+          237515771,
+          242009338,
+          244671683
+        ],
+        "dense_cache": [
+          22179697,
+          17597331,
+          18517141
+        ],
+        "certified": [
+          17337117,
+          17630422,
+          19336971
+        ],
+        "heuristic": [
+          22419150,
+          17775811,
+          19335288
+        ],
+        "learned": [
+          17979008,
+          18351521,
+          20342340
+        ]
+      },
+      "selected": {
+        "dense_cache": "dense_cache",
+        "heuristic": "dense_cache",
+        "direct": "direct",
+        "certified": "dense_cache",
+        "learned": "dense_cache"
+      },
+      "output_sha256": "92cca32e255b22ef718ba7e832c4d3dfa2f81ec8ce49c7f062b7e329f68424dd",
+      "train_cost_ns": {
+        "direct": 242009338,
+        "dense_cache": 18517141
+      }
+    },
+    {
+      "spec": [
+        "triangular",
+        88,
+        0,
+        516
+      ],
+      "features": [
+        88,
+        null,
+        256,
+        31
+      ],
+      "ns": {
+        "direct": [
+          4174994044,
+          4299936720,
+          3834148584
+        ],
+        "dense_cache": [
+          56712439,
+          58036114,
+          47966078
+        ],
+        "certified": [
+          51861075,
+          49139789,
+          54057010
+        ],
+        "heuristic": [
+          57674436,
+          49932918,
+          85900800
+        ],
+        "learned": [
+          53520610,
+          54599259,
+          54425040
+        ]
+      },
+      "selected": {
+        "certified": "dense_cache",
+        "dense_cache": "dense_cache",
+        "direct": "direct",
+        "learned": "dense_cache",
+        "heuristic": "dense_cache"
+      },
+      "output_sha256": "4bd7ee4cee3d9a9e832ccb38ece257baf403c368f87f8fdd4d47d05d33ad3eb2",
+      "train_cost_ns": {
+        "direct": 4174994044,
+        "dense_cache": 56712439
+      }
+    }
+  ],
+  "ratios": {
+    "direct": 61.60640195035928,
+    "dense_cache": 1.5005874869188212,
+    "certified": 0.9538297972471843,
+    "heuristic": 0.9737047275398278
+  },
+  "per_system": {
+    "511": {
+      "direct": 20.9300863555133,
+      "dense_cache": 1.161477945614568,
+      "certified": 0.8137033457337063,
+      "heuristic": 0.9089686650597466
+    },
+    "512": {
+      "direct": 14.987312780778874,
+      "dense_cache": 0.9404696274412399,
+      "certified": 0.9096883222447476,
+      "heuristic": 0.9565632012210405
+    },
+    "513": {
+      "direct": 72.62800260351646,
+      "dense_cache": 2.135662761262137,
+      "certified": 1.0489503941304805,
+      "heuristic": 0.958423431336538
+    },
+    "514": {
+      "direct": 26.463245696378078,
+      "dense_cache": 0.9188940340071571,
+      "certified": 0.9830207992859985,
+      "heuristic": 0.8914787742255532
+    },
+    "515": {
+      "direct": 234.28120085576282,
+      "dense_cache": 4.930511800212198,
+      "certified": 0.9461243818633215,
+      "heuristic": 0.9418335919347952
+    },
+    "516": {
+      "direct": 49.282877756153894,
+      "dense_cache": 1.0175056437341643,
+      "certified": 0.9578162307119733,
+      "heuristic": 1.028666106855219
+    }
+  },
+  "calibration_wall_ns": 21246038512,
+  "promoted": false,
+  "proof_trials": [
+    {
+      "spec": [
+        "rank",
+        120,
+        8,
+        303
+      ],
+      "ns": {
+        "python": [
+          153438534,
+          149463222,
+          137917366,
+          90495663,
+          79968864
+        ],
+        "numpy": [
+          3623922,
+          3568667,
+          3682316,
+          3550516,
+          2379656
+        ]
+      },
+      "receipt": {
+        "status": "proved",
+        "scope": "all nonnegative indices over declared finite field",
+        "dimension": 120,
+        "order": 9,
+        "checks": 120,
+        "system_sha256": "5ed23c568b046d479849fb5ee79fffdd0e859ddae0605b2f58144e38c681fb3e",
+        "recurrence_sha256": "4dea440bafaffffd5923c4b95dc001828655e47ed6a9f65f7f8c8b3c9ce3f7d8",
+        "witness_sha256": "10f25da791ae9ab449e616723bec48675bf143c038e983844739473aa12072dd"
+      },
+      "speedup": 38.64674568963706
+    },
+    {
+      "spec": [
+        "dense",
+        100,
+        0,
+        305
+      ],
+      "ns": {
+        "python": [
+          168524511,
+          220729457,
+          208302094,
+          152464833,
+          166980942
+        ],
+        "numpy": [
+          3939774,
+          4077883,
+          3951913,
+          3407029,
+          10157021
+        ]
+      },
+      "receipt": {
+        "status": "proved",
+        "scope": "all nonnegative indices over declared finite field",
+        "dimension": 100,
+        "order": 100,
+        "checks": 100,
+        "system_sha256": "8a0075117f600da6d88b960811e78a6be00ffafc2b0c360ff8d1b3b5fe8ce2a9",
+        "recurrence_sha256": "43cce138c9b50fabb9a4ff400fcdf52c67a922f4fd264a59185ad40c92c92d8d",
+        "witness_sha256": "e490e712624aea9e7de66937911c1f55fbb3c1c0ca270f8eabc4818e63f6609a"
+      },
+      "speedup": 42.643780619664454
+    }
+  ]
+}

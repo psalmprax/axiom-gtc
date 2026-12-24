@@ -34,7 +34,7 @@ def execute(source, batch):
                             logit_sha256=hashlib.sha256(out).hexdigest(),
                             max_abs=err, matching_tokens=agreement,
                             qualified=err<=1e-4 and agreement==len(batch)))
-    return dict(shape=asdict(source.shape),parameters=source.shape.parameters,batch=batch,
+    return dict(shape=asdict(source.shape),parameters=getattr(source,'parameters',source.shape.parameters),batch=batch,
                 origin="generated" if isinstance(source,Generated) else "local_checkpoint",
                 seed=getattr(source,"seed",None), total_seconds=elapsed, threads=3,
                 peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
@@ -69,6 +69,7 @@ if __name__=="__main__":
     mode.add_argument("--large",action="store_true")
     mode.add_argument("--suite",action="store_true")
     mode.add_argument("--checkpoint",type=Path)
+    mode.add_argument("--llama2-binary",type=Path)
     parser.add_argument("--token-batch",type=Path)
     a=parser.parse_args()
     if a.suite:
@@ -77,7 +78,11 @@ if __name__=="__main__":
         suite(a.output)
         raise SystemExit(0)
     shape=Shape() if a.large else Shape(128,4,320,4,512)
-    source=LocalLlama(a.checkpoint) if a.checkpoint else Generated(shape,828)
+    if a.llama2_binary:
+        from axiom_gtc.llama2_binary import Llama2Binary
+        source = Llama2Binary(a.llama2_binary)
+    else:
+        source=LocalLlama(a.checkpoint) if a.checkpoint else Generated(shape,828)
     batch=(json.loads(a.token_batch.read_text()) if a.token_batch else
            [list(range(12))+[12+i,21+i,28+i,34+i] for i in range(4)])
     report=execute(source,batch)

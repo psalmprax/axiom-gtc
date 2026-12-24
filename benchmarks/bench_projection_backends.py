@@ -7,6 +7,10 @@ packing. The vendor path keeps an extra FP32 matrix to avoid repeated casts.
 from hashlib import sha256
 from itertools import product
 import argparse
+import os
+import platform
+import subprocess
+import sys
 from pathlib import Path
 import json
 from statistics import median
@@ -122,7 +126,11 @@ def case(shape, replica=0):
 
 def run(replica=0):
     if MISSING or not torch.cuda.is_available():
-        return dict(status="unavailable", reason=MISSING or "CUDA required", speedup=None)
+        runtime=globals().get("torch")
+        return dict(status="unavailable", reason=MISSING or "CUDA required", speedup=None,
+                    architecture=platform.machine(),
+                    torch_version=str(runtime.__version__) if runtime is not None else None,
+                    cuda_devices=runtime.cuda.device_count() if runtime is not None else None)
     if cp.cuda.runtime.is_hip or torch.version.hip or torch.cuda.get_device_capability()[0]<8:
         return dict(status="unavailable", reason="NVIDIA compute capability >= 8 required", speedup=None)
     old = torch.get_float32_matmul_precision()
@@ -131,7 +139,9 @@ def run(replica=0):
         with cp.cuda.Device(torch.cuda.current_device()):
             source = sha256(Path(__file__).read_bytes()+b"".join(
                 projection(tile).encode() for tile in (1,2,4,6))).hexdigest()
-            return dict(status="measured", replica=replica, source=source,
+            return dict(status="measured", replica=replica, source=source, protocol=2,
+                        pid=os.getpid(), host=platform.node(), pci_bus=cp.cuda.Device().pci_bus_id,
+                        
                         driver=cp.cuda.runtime.driverGetVersion(),
                         runtime=cp.cuda.runtime.runtimeGetVersion(),
                         capability=list(torch.cuda.get_device_capability()), torch=str(torch.__version__), triton=triton.__version__,
@@ -144,16 +154,25 @@ def run(replica=0):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--certify", action="store_true")
+    parser.add_argument("--replica",type=int,choices=(0,1),default=0)
     args = parser.parse_args()
-    report = run()
-    if args.certify and report["status"]=="measured":
+    if args.certify:
         from metrology.device_certificate import certify
-        reports = [report, run(1)]
-        if reports[1]["status"]!="measured":
-            report = dict(status="unavailable", reason=reports[1]["reason"], speedup=None)
-        else:
-            verdict = certify(reports)
-            report = dict(status="passed" if verdict["passed"] else "below_target",
-                          reports=reports, verdict=verdict)
-    print(json.dumps(report, indent=2, allow_nan=False))
-    raise SystemExit(2 if report["status"] == "unavailable" else int(report["status"]=="below_target"))
+        reports=[]
+        for replica in range(2):
+            process=subprocess.run([sys.executable,str(Path(__file__).resolve()),
+                                    "--replica",str(replica)],capture_output=True,text=True)
+            if process.returncode not in (0,2):
+                raise RuntimeError(process.stderr[-3000:])
+            report=json.loads(process.stdout)
+            if report["status"]=="unavailable":
+                break
+            reports.append(report)
+        if len(reports)==2:
+            verdict=certify(reports)
+            report=dict(status="passed" if verdict["passed"] else "below_target",
+                        reports=reports,verdict=verdict)
+    else:
+        report=run(args.replica)
+    print(json.dumps(report,indent=2,allow_nan=False))
+    raise SystemExit(2 if report["status"]=="unavailable" else int(report["status"]=="below_target"))

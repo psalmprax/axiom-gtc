@@ -49,18 +49,23 @@ class Generated:
 
 
 class LocalLlama:
-    """Read an unquantized, bias-free, full-MHA Llama checkpoint offline."""
+    """Read a bias-free Llama checkpoint with plain RoPE, including grouped KV heads."""
     def __init__(self, directory):
         root = Path(directory).resolve(strict=True)
         cfg = json.loads((root/"config.json").read_text())
         d, heads = cfg["hidden_size"], cfg["num_attention_heads"]
-        if (cfg["model_type"] != "llama" or cfg.get("num_key_value_heads",heads)!=heads or
+        kv_heads = cfg.get("num_key_value_heads",heads)
+        if (cfg["model_type"] != "llama" or type(kv_heads) is not int or kv_heads<1 or heads%kv_heads or
                 cfg.get("head_dim",d//heads)*heads != d or cfg["hidden_act"]!="silu" or
                 any(cfg.get(k) for k in ("rope_scaling","rope_parameters","attention_bias",
-                    "mlp_bias","tie_word_embeddings","quantization_config","sliding_window"))):
-            raise ValueError("only standard untied Llama with full MHA and plain RoPE")
+                    "mlp_bias","quantization_config","sliding_window"))):
+            raise ValueError("only bias-free Llama with plain RoPE is supported")
         self.shape = Shape(d,heads,cfg["intermediate_size"],cfg["num_hidden_layers"],
                            cfg["vocab_size"],cfg["rms_norm_eps"],cfg.get("rope_theta",10000.))
+        self.kv_heads = kv_heads
+        self.tied = cfg.get("tie_word_embeddings",False)
+        self.parameters = (self.shape.parameters - int(self.tied)*self.shape.vocab*d
+                           - self.shape.depth*2*d*(d-kv_heads*(d//heads)))
         self.limit = cfg["max_position_embeddings"]
         mapping = root/"model.safetensors.index.json"
         self.files = json.loads(mapping.read_text())["weight_map"] if mapping.exists() else None
@@ -68,17 +73,24 @@ class LocalLlama:
 
     def load(self, name, rows, cols=None):
         from safetensors import safe_open
+        if name=="lm_head.weight" and self.tied:
+            name="model.embed_tokens.weight"
+        is_kv=name.endswith((".k_proj.weight",".v_proj.weight"))
+        source_rows=(self.kv_heads*(self.shape.width//self.shape.heads) if is_kv else rows)
         file = self.files[name] if self.files else "model.safetensors"
         path = (self.root/file).resolve(strict=True)
         if path.parent != self.root or path.suffix != ".safetensors":
             raise ValueError("invalid local shard")
         with safe_open(str(path), framework="pt", device="cpu") as f:
             w = f.get_tensor(name)
-            if tuple(w.shape) != ((rows,) if cols is None else (rows,cols)) or not w.is_floating_point():
+            if tuple(w.shape) != ((source_rows,) if cols is None else (source_rows,cols)) or not w.is_floating_point():
                 raise ValueError("wrong checkpoint tensor")
             a = w.float().contiguous().numpy()
             if not np.isfinite(a).all():
                 raise ValueError("nonfinite weights")
+            if is_kv and self.kv_heads!=self.shape.heads:
+                a=np.repeat(a.reshape(self.kv_heads,-1,cols),self.shape.heads//self.kv_heads,axis=0)
+                a=a.reshape(rows,cols)
             return a
 
 
