@@ -1,0 +1,35 @@
+{
+  "mode": "synthetic_cpu_exact_dot",
+  "shape": [
+    256,
+    512
+  ],
+  "raw_bytes": 262144,
+  "encoded_bytes": 197325,
+  "results": {
+    "streamed": {
+      "times_ms": [
+        335.973917,
+        269.209502,
+        261.31111,
+        275.677218,
+        266.675955
+      ],
+      "traced_peak_bytes": 70664,
+      "median_ms": 269.209502
+    },
+    "materialized": {
+      "times_ms": [
+        258.842588,
+        252.145023,
+        285.049351,
+        268.152409,
+        259.886682
+      ],
+      "traced_peak_bytes": 797733,
+      "median_ms": 259.886682
+    }
+  },
+  "decoded_block_upper_bytes": 8192,
+  "note": "Timed exact dot plus decoding; traced Python allocations separately, not RSS. Packed weights and shared input excluded from peaks."
+}
