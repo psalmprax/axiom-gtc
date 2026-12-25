@@ -8,13 +8,13 @@ No implicit extra constraint or full-width reconstruction is permitted.
 from .omega_chart_compiler import compile_chart,cost,Unsupported,gate
 from .omega_block_pivot import advance_block
 
-def compile_packets(n,initial,source,*,slots=None,partial=False,random_base=None,cap=128,max_degree=3):
+def compile_packets(n,initial,source,*,slots=None,partial=False,random_base=None,cap=128,max_degree=3,advance_fn=None):
     source=[gate(g,n) for g in source];slots=list(slots if slots is not None else [q for q in range(n) if q not in initial])
     chart={'slots':slots,'relations':[[q,sorted(p)] for q,p in sorted(initial.items())]};start=chart
     pos=0;packets=[];out=[];stop=None
     def run(a,b,c,partial0=False):
         rel={q:p for q,p in c['relations']}
-        return compile_chart(n,rel,source[a:b],slots=c['slots'],partial=partial0,cap=cap,max_degree=max_degree,pivot_limit=4,max_pivots=2,random_base=None if random_base is None else random_base+a,advance_fn=advance_block)
+        return compile_chart(n,rel,source[a:b],slots=c['slots'],partial=partial0,cap=cap,max_degree=max_degree,pivot_limit=4,max_pivots=2,random_base=None if random_base is None else random_base+a,advance_fn=advance_fn or advance_block)
     while pos<len(source):
         if source[pos][0]=='POP_CONDITION':stop='unmatched pop';break
         if source[pos][0]=='PUSH_CONDITION':
