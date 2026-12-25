@@ -224,7 +224,7 @@ def advance(c,g,depth,n,cap,degree,pivot_limit,max_pivots,random_bit=None):
     if best is None:raise Unsupported(failure)
     return best[:3]
 
-def compile_chart(n,initial,operations,*,slots=None,boundaries=(),cap=128,max_degree=3,pivot_limit=6,max_pivots=2,partial=False,random_base=None):
+def compile_chart(n,initial,operations,*,slots=None,boundaries=(),cap=128,max_degree=3,pivot_limit=6,max_pivots=2,partial=False,random_base=None,advance_fn=None):
     """Compile contiguous regions under one carried chart. No decode at cuts.
     If partial=True, stop before a rejected *unconditional cut* only.
     The certified prefix is never presented as a complete candidate.
@@ -245,7 +245,7 @@ def compile_chart(n,initial,operations,*,slots=None,boundaries=(),cap=128,max_de
     for i,raw in enumerate(operations):
         g=gate(raw,n)
         rb=random_base+i if random_base is not None and g[0]=='HMR' else None
-        try:nc,ops,steps=advance(c,g,depth,n,cap,max_degree,pivot_limit,max_pivots,rb)
+        try:nc,ops,steps=(advance_fn or advance)(c,g,depth,n,cap,max_degree,pivot_limit,max_pivots,rb)
         except Unsupported as e:
             if not partial:raise
             stop=str(e);break
