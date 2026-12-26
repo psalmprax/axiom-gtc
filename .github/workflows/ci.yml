@@ -42,6 +42,7 @@ jobs:
         env:
           GTC_NATIVE_LIB_DIR: ${{ github.workspace }}/build/native
           LD_LIBRARY_PATH: ${{ github.workspace }}/build/native
+      - run: cargo +1.85.1 test --locked --manifest-path rust/skeleton_canon/Cargo.toml
 
   scalar-evidence:
     runs-on: ubuntu-latest

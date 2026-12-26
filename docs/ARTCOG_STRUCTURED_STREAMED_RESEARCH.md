@@ -1,0 +1,17 @@
+# ArtCog-inspired independent research: exact incidence and streamed BF16
+These are independently implemented research sidecars, not ports of ArtCog or changes to NativeNeoX. No production default changes.
+
+## Exact incidence matvec
+A[u,v]=1 when the base-5 coordinate inner product is zero mod 5. This structured family admits a separable finite-field Fourier transform with primitive fifth root at primes 65521 and 65551. Character orthogonality certifies the modular answers; absolute sum bounds guarantee unique signed reconstruction via one or two moduli. O(d*5^d) bounded work/auxiliary arrays for fixed radix; not arbitrary dense matrices and not a full matrix-matrix benchmark. Reject dimensions beyond six and values beyond signed CRT capacity.
+Three focused tests passed: 32 seeded integer vectors (single- and dual-modulus) against two independently constructed direct references, zero/unit/constant vectors, five invalid-input controls. The 10 benchmark panels cover lengths 25,125,625,3125,15625 and two input magnitudes, alternating execution order and exact array equality against both direct references on each run. See artcog_incidence_receipt.json. Compared with the stronger projective direct baseline that computes each scalar-equivalent row once, at 15,625 columns the same-host medians were 7.157 vs 798.389 ms (111.55x) for magnitude 1 and 11.940 vs 779.940 ms (65.32x) for magnitude 1000. At length 25 small overhead means it loses. These are size-bounded CPU synthetic matvec timings including construction, not a generic BLAS/GPU performance claim; the direct references are NumPy integer arithmetic, not ArtCog or best-known optimized kernels.
+
+## Streamed exact BF16 matrix-vector reference
+Decode one codec block at a time (maximum 8,192 raw bytes) and accumulate exact integer dot products (common scale 2^-266). Supports batches 1–32 with one decode per block, rejects nonfinite inputs/corruption, and never reconstructs an entire weight matrix. Not a fused native/GPU kernel; batch and binary64 single-rounding checks pertain only to this exact dot reference, not complete model logits. Four focused test methods passed including block-crossing exact comparisons, batch and reversed-batch invariance, 52 binary64 outputs checked bit-for-bit against Fraction rounding, malformed data and signed zeros.
+Measured synthetic CPU run: weights 256×512, 262,144 raw bytes, 197,325 compressed bytes, 24.73% storage reduction. Streamed traced peak incremental allocation 70,664 bytes vs 797,733 for full decode (~91.1% lower); median decode+exact-dot 269.21 ms vs 259.89 ms (~3.6% slower). This is separate traced allocation, not process RSS or model memory. Full-model acceleration remains blocked on approved original checkpoints, supported native implementation and hardware. Keep research opt-in only.
+
+Reproduction:
+- PYTHONPATH=. python -m unittest discover -s tests -p test_artcog_incidence.py
+- PYTHONPATH=. python -m unittest discover -s tests -p test_artcog_streamed_dot.py
+- OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=. python -m benchmarks.artcog_incidence_study
+- OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=. python -m benchmarks.artcog_streamed_dot_study
+The incidence study uses threadpoolctl, the sidecars require NumPy. Both study receipts are attached in docs. Full repository CI not run; existing GitHub account billing lock prevents job startup.
