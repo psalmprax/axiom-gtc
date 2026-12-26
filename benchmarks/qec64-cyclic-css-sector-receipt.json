@@ -1,0 +1,80 @@
+{
+  "source_APEDP_commit": "b26f364fdae2279a83d8b19e87948097464aaeb1",
+  "source_APEDP_receipt_sha256": "398a323b6ac9404e6af70692c8f6fa3b2f37417261d0157cbe19c57aadb684e4",
+  "source_APEDP_program_sha256": "414e811d6170bc038bf488acc4989215c8251b1144cb991f6cff9614792073bb",
+  "source_GTC_commit": "6aadd95940ed0076015e7275ef1b95813777793a",
+  "source_sha256": {
+    "src/axiom_gtc/css_code_sector.py": "2f104c16cd194c77df856a6bd0ca5cdfaf58816b2d3a23f405a93092ff073f79",
+    "src/axiom_gtc/sparse_quantum.py": "5fc0dafc630c330245b0b6aca4d42301dad4a2481798eb716a645d81ad62f0b7",
+    "benchmarks/css_code_sector_benchmark.py": "24dabc66331d31650da20308b5146f4768d763b6765852f3090d18b11f2fc4df"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 261226,
+  "allocated_qubits": 64,
+  "active_qubits": 63,
+  "logical_qubits": 1,
+  "x_checks": 19,
+  "z_checks": 44,
+  "query_panel": {
+    "cases_per_trial": 96,
+    "queries_per_trial": 12288,
+    "trials": [
+      {
+        "reference_seconds": 0.10760526500001788,
+        "compact_seconds": 0.03215002900003583,
+        "ratio": 3.3469725641584325
+      },
+      {
+        "reference_seconds": 0.08124045200003138,
+        "compact_seconds": 0.02953965699998662,
+        "ratio": 2.7502164970997525
+      },
+      {
+        "reference_seconds": 0.08045700299999226,
+        "compact_seconds": 0.02654904199999919,
+        "ratio": 3.0305049425133572
+      }
+    ],
+    "max_absolute_amplitude_error": 2.168404344971009e-19,
+    "reference_median_seconds": 0.08124045200003138,
+    "compact_median_seconds": 0.02953965699998662,
+    "ratio_of_medians": 2.7502164970997525,
+    "scope": "Same packed syndrome pair plus queried complex amplitudes. Both timed paths produce same returned values; compact includes code-table construction and per-case state setup. No full arbitrary physical output; decoder setup/timing excluded."
+  },
+  "sparse_basis": {
+    "exact_sparse_branch_coefficients": 524288,
+    "exact_denominator_exponent": 19,
+    "exact_probability_mass": "1",
+    "physical_reference_gates": 4,
+    "signed_entries_matched": 524288,
+    "combined_superposition_support": 1048576,
+    "combined_above_cap_refused": true
+  },
+  "recovery": {
+    "radius": 3,
+    "tables": [
+      43745,
+      41728
+    ],
+    "correctable_cases": 80,
+    "phase_sensitive_recovery_error": 0.0,
+    "higher_weight_cases": 100,
+    "higher_weight_abstentions": 83,
+    "higher_weight_accepted_correct_coset": 17,
+    "higher_weight_accepted_residual_logical": 0,
+    "zero_syndrome_logical_controls": 3,
+    "logical_gate_steps": 256,
+    "logical_amplitude_error": 0.0
+  },
+  "compact_phase_payload": {
+    "complex_coefficients": 2,
+    "complex_bytes": 32,
+    "packed_frame_mask_bytes": 16,
+    "packed_sign_bytes": 1,
+    "shared_signature_table_entries": 4096,
+    "code_definition_and_python_overhead_excluded": true
+  },
+  "scope": "Research opt-in ideal CSS affine sectors. No hardware advantage/full arbitrary 64-qubit simulation, no full decoder beyond radius, no frozen v1 comparison because geometry/output workloads differ."
+}
