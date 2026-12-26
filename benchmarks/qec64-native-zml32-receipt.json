@@ -1,0 +1,170 @@
+{
+  "source_GTC_commit": "99d432925ba74084942c191dd85f07a0e3bee0d7",
+  "source_sha256": {
+    "src/axiom_gtc/native_zml32.py": "58dda18b44397ef15af0f8c9e76776a3772bcb41ae4302b56a459d723d344706",
+    "src/axiom_gtc/packed_z_ml.py": "c651d665c00b246286b4252e9bc57d2ab16a76d031dd1e79d681e6d72ed6b213",
+    "src/axiom_gtc/parity_highrate_css64.py": "a489a1a525b877659e7a940163c5990679801638db2b1ac2765c6cb6f197619d",
+    "src/axiom_gtc/parity_wide_css64.py": "c43c000eab9aad806a1de400161cd4df87b40c1306c405ea1367037d809c1df6",
+    "native/zml32/zml32.c": "c1af98d53dfd571102368505a251bce0b66c5136d2f4e4fa0ed11ebd0ff79406",
+    "native/zml32/build.sh": "60abec5b7ad356168bffd8a4004950b58260944252e65f1b9ed02d692d427ca0",
+    "native/zml32/bin/linux-x86_64/libzml32.so": "b584744cfd8be96fd52a8cd0a232dede9edcf4487a123ad09591e172d7c004b9",
+    "benchmarks/native_zml32_benchmark.py": "f406cdba5debc7ba5b6d654c4646a5c7adfc298be66aa3596d3d72509e06ad50",
+    "benchmarks/data/qec64-parity-wide.json": "657b7141cc62bdd7dd727a7f740bdc7471630ee8d7a933598bf98867a0c8dc93"
+  },
+  "target_graph_mask": 528411,
+  "seed": 261226,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "native_binary_sha256": "b584744cfd8be96fd52a8cd0a232dede9edcf4487a123ad09591e172d7c004b9",
+  "native_binary_bytes": 18272,
+  "native_verified_load_seconds": 0.00039387800006807083,
+  "setup": {
+    "python": {
+      "setup_trials_seconds": [
+        0.49446721200001775,
+        0.3040199429999575,
+        0.27470010700017156
+      ],
+      "setup_median_seconds": 0.3040199429999575,
+      "incremental_python_traced_retained_bytes": 4195257,
+      "incremental_python_traced_peak_bytes": 87201220,
+      "retained_table_bytes": 4194304
+    },
+    "native": {
+      "setup_trials_seconds": [
+        0.023964398000089204,
+        0.0216890730000614,
+        0.021799791000148616
+      ],
+      "setup_median_seconds": 0.021799791000148616,
+      "incremental_python_traced_retained_bytes": 864,
+      "incremental_python_traced_peak_bytes": 1140,
+      "retained_table_bytes": 2097152,
+      "native_context_bytes": 2097208,
+      "native_setup_heap_payload_bytes": 23829080,
+      "retained_python_plus_native_bytes": 2098072
+    },
+    "setup_speedup": 13.94600264735955,
+    "retained_table_reduction": 0.5
+  },
+  "exact_whole_table": {
+    "table_entries": 524288,
+    "observed_syndromes": 336734,
+    "missing_syndromes": 187554,
+    "all_physical_representatives_identical": true,
+    "full_logical_classes": 679121,
+    "patterns": 679121,
+    "failure_units": 342387,
+    "total_units": 10060183378795665,
+    "expanded_table_sha256": "927d668b02536f5689b710d31c0bff8c994f1d840a180201a7ad7a3ec6f9e530"
+  },
+  "independent_dictionary_oracle": {
+    "dictionary_full_logical_classes": 679121,
+    "observed_syndromes": 336734,
+    "failure_units": 342387,
+    "total_units": 10060183378795665,
+    "winner_masks_all_identical": true,
+    "seconds": 3.001454613000078
+  },
+  "warm_query_panel": {
+    "queries": 8192,
+    "admitted": 6329,
+    "abstentions": 1863,
+    "trial_seconds": {
+      "python_scalar": [
+        0.00438360700013618,
+        0.00860937700008435,
+        0.004681354000013016,
+        0.004358830000001035,
+        0.0043182330000490765
+      ],
+      "python_vectorized_table": [
+        0.00013956099996903504,
+        0.0002517220000299858,
+        9.119099991039548e-05,
+        9.606000003259396e-05,
+        6.500199992842681e-05
+      ],
+      "native_scalar": [
+        0.027702545000011014,
+        0.027599901999792564,
+        0.015731286000118416,
+        0.014017595000041183,
+        0.01482870399991043
+      ],
+      "native_batch": [
+        0.00040420699997412157,
+        0.00021856000012121513,
+        0.00027420399987931887,
+        0.000164808999898014,
+        0.00018928500003312365
+      ]
+    },
+    "median_seconds": {
+      "python_scalar": 0.00438360700013618,
+      "python_vectorized_table": 9.606000003259396e-05,
+      "native_scalar": 0.015731286000118416,
+      "native_batch": 0.00021856000012121513
+    },
+    "speedup_vs_python_scalar": {
+      "python_scalar": 1.0,
+      "python_vectorized_table": 45.63405162032881,
+      "native_scalar": 0.2786553496073483,
+      "native_batch": 20.05676700999724
+    },
+    "native_batch_vs_python_vectorized_speedup": 0.439513177064963,
+    "all_outputs_identical": true
+  },
+  "generic_graph_controls": [
+    {
+      "target_mask": null,
+      "table_entries": 262144,
+      "observed_syndromes": 202252,
+      "missing_syndromes": 59892,
+      "all_physical_representatives_identical": true,
+      "full_logical_classes": 637393,
+      "patterns": 679121,
+      "failure_units": 435141,
+      "total_units": 10060183378795665,
+      "expanded_table_sha256": "1dac6a5fcf666ca23065ae85ddf0b17296fca9f194cf5740b66ed2beba12baf8"
+    },
+    {
+      "target_mask": 5123,
+      "table_entries": 524288,
+      "observed_syndromes": 322369,
+      "missing_syndromes": 201919,
+      "all_physical_representatives_identical": true,
+      "full_logical_classes": 679121,
+      "patterns": 679121,
+      "failure_units": 356752,
+      "total_units": 10060183378795665,
+      "expanded_table_sha256": "33b70b5a5526755818679da2bfd9936ce2c9dedaa2adee80b9384d4af573add1"
+    },
+    {
+      "target_mask": 127,
+      "table_entries": 524288,
+      "observed_syndromes": 340301,
+      "missing_syndromes": 183987,
+      "all_physical_representatives_identical": true,
+      "full_logical_classes": 679121,
+      "patterns": 679121,
+      "failure_units": 338820,
+      "total_units": 10060183378795665,
+      "expanded_table_sha256": "749f19e44fb8d10fcddccf749444bc688040b12c14a6bfc8068d88b6887e4e8f"
+    },
+    {
+      "target_mask": 255,
+      "table_entries": 524288,
+      "observed_syndromes": 342621,
+      "missing_syndromes": 181667,
+      "all_physical_representatives_identical": true,
+      "full_logical_classes": 679121,
+      "patterns": 679121,
+      "failure_units": 336500,
+      "total_units": 10060183378795665,
+      "expanded_table_sha256": "3c4c60ff714d0779b7584bf4e39422581e9992093f04b7381c635270375e4bb6"
+    }
+  ],
+  "scope": "Same exact truncated weight<=4 biased Z ML aggregation, full logical character, deterministic first representative and lowest logical character ties. Native 32-bit entries encode four positions plus length. Native setup heap payload is explicit allocated table/context/radix buffers, excludes allocator and stack; Python tracemalloc separate and no full-process RSS claim. Warm scalar and batch outputs include arrays and validity, strong direct NumPy vectorized baseline included. No claim above weight4 or physical hardware advantage."
+}
