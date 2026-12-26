@@ -1,0 +1,424 @@
+{
+  "target_mask": "8865237303809",
+  "exact_masks": {
+    "sx": [
+      "56988644196659",
+      "92899407381333",
+      "170626631223193",
+      "287567464910337",
+      "575134929820674",
+      "1150269859641348",
+      "2286436965855547",
+      "4517711240078149",
+      "9035422480156298",
+      "18014960164686887",
+      "36029920329373774",
+      "72059840658747548",
+      "144119681317495096",
+      "288239362634990192",
+      "576478725269980384",
+      "1152942832935749875",
+      "2305866234065539285",
+      "4611714512749486233",
+      "9223380902092079617"
+    ],
+    "sz": [
+      "1846770855",
+      "9223372039844627945",
+      "9223372041325410165",
+      "8941268714",
+      "9223372054737313236",
+      "9223372072251606799",
+      "9223372105938301625",
+      "9223372175021827442",
+      "275831633475",
+      "9223372587141304353",
+      "1100573057090",
+      "2199301864483",
+      "9223376435458504774",
+      "8796839578667",
+      "9223389629962282225",
+      "35184435770693",
+      "70368871541386",
+      "9223512774597858580",
+      "9223653512340941352",
+      "562950972331088",
+      "1125900299392007",
+      "9225623837453559822",
+      "9227875637346446523",
+      "9232379236262290897",
+      "18014398815030178",
+      "36028797630060356",
+      "72057594688721455",
+      "9367487225526737145",
+      "288230376841465173",
+      "9799832790167643661",
+      "1152921504980578493",
+      "11529215046815932794",
+      "4611686019350773331"
+    ],
+    "lx": [
+      "14978968423",
+      "29957936846",
+      "59915873692",
+      "119831747384",
+      "239663494768",
+      "479326989536",
+      "958653979072",
+      "1917307958144",
+      "3834615916288",
+      "7669231832576",
+      "15338463665152",
+      "30676927330304"
+    ],
+    "lz": [
+      "395575409",
+      "791150818",
+      "668433682",
+      "908691186",
+      "366244146",
+      "9223372037587264100",
+      "960673903",
+      "9223372037039459336",
+      "9223372036880996449",
+      "9223372037202129075",
+      "9223372037549482342",
+      "1019461227"
+    ]
+  },
+  "source_sha256": {
+    "src/axiom_gtc/parity_ten_css64.py": "2093622054aa0b7919fac7effba32570e616751b38891d19dd86a933f272a009",
+    "src/axiom_gtc/native_physical_x7.py": "c7db9498fb0fafa58f68943dc906da6583e8fdbc1e2a171e4cca4e3b16807ada",
+    "src/axiom_gtc/native_css_frame.py": "f449886598bf5c4439e397631b214556e350b1980c2fcfaf0aa510768cb17c85",
+    "src/axiom_gtc/real_batched_css_sector.py": "79f63c3f783cbfc4124c59860072f69410515769d3c9c421621f79dac9e814cb",
+    "src/axiom_gtc/native_real_css_sector.py": "48914029c035931c9b145be69c7c67deac4ed8967946f76878a932f168b00c4f",
+    "src/axiom_gtc/batched_css_sector.py": "f0c0880b03eb17c1bb00cbe184fcf7a94532dcf990492349c09920fc9401a963",
+    "benchmarks/native_real_css_model.py": "f15b2f2fca3ccf4fd150b794d98c069b52111181d9c1e41120d35d96004e3052"
+  },
+  "checkpoint_sha256": "7ceeacba6e0a15a1df705b3438d8b7fbcba9656cb57df4cc4debd5542fe5ef35",
+  "contexts": [
+    [
+      0,
+      13
+    ],
+    [
+      0,
+      19
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      1,
+      25
+    ],
+    [
+      2,
+      21
+    ],
+    [
+      3,
+      20
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      6,
+      20
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      12,
+      19
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      15,
+      4
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      16,
+      1
+    ],
+    [
+      16,
+      19
+    ],
+    [
+      18,
+      6
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      20,
+      23
+    ],
+    [
+      20,
+      25
+    ],
+    [
+      21,
+      1
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      21,
+      19
+    ],
+    [
+      21,
+      20
+    ]
+  ],
+  "baseline": {
+    "nll": 2.5507386146821287,
+    "perplexity": 12.816566791881012,
+    "accuracy": 0.18572141787319021,
+    "targets": 2003
+  },
+  "panels": {
+    "0": {
+      "physical_X_weight": 0,
+      "physical_Z_weight": 0,
+      "contexts": 32,
+      "abstract_gates_each": 38,
+      "recovery_rounds_per_arm_trial": 0,
+      "max_state_error": 1.6653345369377348e-16,
+      "max_probability_error": 0.0,
+      "argmax_matches": 32,
+      "times": {
+        "complex_numpy": [
+          0.00830696999992142,
+          0.007278982999878281,
+          0.008082238000042707
+        ],
+        "real_numpy": [
+          0.0034435739999025827,
+          0.0032223310001882055,
+          0.0031781769998815435
+        ],
+        "complex_native": [
+          0.01095314100007272,
+          0.009285423999926934,
+          0.00812866599994777
+        ],
+        "real_native": [
+          0.003867138000032355,
+          0.003712097999823527,
+          0.0038117349999993166
+        ]
+      },
+      "storage": {
+        "complex_numpy": {
+          "logical_bytes": 131072,
+          "native_frame_payload_bytes": null
+        },
+        "real_numpy": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": null
+        },
+        "complex_native": {
+          "logical_bytes": 131072,
+          "native_frame_payload_bytes": 33072
+        },
+        "real_native": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": 33072
+        }
+      },
+      "speedup_vs_complex_numpy": {
+        "complex_numpy": 1.0,
+        "real_numpy": 2.5081960852471865,
+        "complex_native": 0.8704220722830003,
+        "real_native": 2.1203567404460584
+      },
+      "metric": {
+        "nll": 2.5507386146821287,
+        "perplexity": 12.816566791881012,
+        "accuracy": 0.18572141787319021,
+        "targets": 2003
+      }
+    },
+    "1": {
+      "physical_X_weight": 1,
+      "physical_Z_weight": 3,
+      "contexts": 32,
+      "abstract_gates_each": 38,
+      "recovery_rounds_per_arm_trial": 1216,
+      "max_state_error": 1.6653345369377348e-16,
+      "max_probability_error": 0.0,
+      "argmax_matches": 32,
+      "times": {
+        "complex_numpy": [
+          0.029251947999910044,
+          0.02718992400014031,
+          0.03309765700009848
+        ],
+        "real_numpy": [
+          0.022639383999830898,
+          0.023756337999884636,
+          0.02468779400010135
+        ],
+        "complex_native": [
+          0.02037125299989384,
+          0.015699106000056418,
+          0.017832385000019713
+        ],
+        "real_native": [
+          0.010638259999950606,
+          0.008988878000081968,
+          0.013474286000018765
+        ]
+      },
+      "storage": {
+        "complex_numpy": {
+          "logical_bytes": 131072,
+          "native_frame_payload_bytes": null
+        },
+        "real_numpy": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": null
+        },
+        "complex_native": {
+          "logical_bytes": 131072,
+          "native_frame_payload_bytes": 33072
+        },
+        "real_native": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": 33072
+        }
+      },
+      "speedup_vs_complex_numpy": {
+        "complex_numpy": 1.0,
+        "real_numpy": 1.2313323711782556,
+        "complex_native": 1.6403833811280828,
+        "real_native": 2.7496929009110382
+      },
+      "metric": {
+        "nll": 2.5507386146821287,
+        "perplexity": 12.816566791881012,
+        "accuracy": 0.18572141787319021,
+        "targets": 2003
+      }
+    },
+    "5": {
+      "physical_X_weight": 5,
+      "physical_Z_weight": 3,
+      "contexts": 32,
+      "abstract_gates_each": 38,
+      "recovery_rounds_per_arm_trial": 1216,
+      "max_state_error": 1.6653345369377348e-16,
+      "max_probability_error": 0.0,
+      "argmax_matches": 32,
+      "times": {
+        "complex_numpy": [
+          0.03499559499982752,
+          0.03413670500003718,
+          0.035592132999909154
+        ],
+        "real_numpy": [
+          0.03299564500002816,
+          0.06017444799999794,
+          0.02865170399991257
+        ],
+        "complex_native": [
+          0.015365140000085376,
+          0.020245397000053345,
+          0.015316217999952642
+        ],
+        "real_native": [
+          0.010143863000166675,
+          0.010707217999879504,
+          0.010111692999998922
+        ]
+      },
+      "storage": {
+        "complex_numpy": {
+          "logical_bytes": 131072,
+          "native_frame_payload_bytes": null
+        },
+        "real_numpy": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": null
+        },
+        "complex_native": {
+          "logical_bytes": 131072,
+          "native_frame_payload_bytes": 33072
+        },
+        "real_native": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": 33072
+        }
+      },
+      "speedup_vs_complex_numpy": {
+        "complex_numpy": 1.0,
+        "real_numpy": 1.0606125444675396,
+        "complex_native": 2.2775968848727097,
+        "real_native": 3.4499278035648255
+      },
+      "metric": {
+        "nll": 2.5507386146821287,
+        "perplexity": 12.816566791881012,
+        "accuracy": 0.18572141787319021,
+        "targets": 2003
+      }
+    }
+  },
+  "scope": "Actual trained eight-active-logical circuit in selected ten-site 64-data/12-logical affine sector. Same physical errors, native physical minweight <=7 X and exact Z ML in every arm; compare complex/generic vs real-specialized gates and native atomic frame. Three cyclic-order trials include state/frame setup and outputs; common decoder construction and gate plan excluded. No truncation, complex gate promotes. Ideal syndrome only, conditioned physical X<=5/Z3, not gate extraction or physical hardware."
+}
