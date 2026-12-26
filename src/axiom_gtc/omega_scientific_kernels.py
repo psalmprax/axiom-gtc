@@ -11,9 +11,14 @@ def timeit(f,repeat=9):
     return float(np.median(xs))
 
 def actual_binary(models,seed=4813):
+    models=list(models)
+    for r in models:
+        m=r["model"];n=m["degree"];t=np.asarray(m["tensor"])
+        if type(n) is not int or n not in (12,24) or t.shape!=(n,n) or t.dtype.kind not in "iu" or np.any(t<0) or np.any(t>=2**n):raise ValueError("invalid field tensor")
     rng=np.random.default_rng(seed);result=[]
     for n in (12,24):
         ms=[r["model"]["tensor"] for r in models if r["model"]["degree"]==n]
+        if not ms:continue
         T=np.asarray(ms,dtype=np.uint32)
         # A fixed output bit gives a real binary bilinear form per source region.
         A=(T&1).astype(np.uint8)

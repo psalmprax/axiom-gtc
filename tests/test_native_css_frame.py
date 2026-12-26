@@ -20,7 +20,7 @@ def mul(masks,word):
         if word>>i&1:out^=m
     return out
 
-def test_exact_frame_and_residual(code,active):
+def _check_exact_frame_and_residual(code,active):
     rng=np.random.default_rng(42);rows=32;d=1<<len(active);mask=sum(1<<j for j in active)
     fixed=words(rng,rows,code.k)&np.uint64(((1<<code.k)-1)^mask)
     state=rng.normal(size=(rows,d))+1j*rng.normal(size=(rows,d));state/=np.linalg.norm(state,axis=1)[:,None]
@@ -85,7 +85,7 @@ def test_actual_native_decoder():
 class TestNativeCSSFrame(unittest.TestCase):
     def test_exact(self):
         for c,active in [(MultiCSSCode(3,(3,),(4,),(1,),(3,)),(0,)),(parity_highrate_css64(137441055771),(0,2,4,7))]:
-            test_exact_frame_and_residual(c,active)
+            _check_exact_frame_and_residual(c,active)
     def test_atomic(self):test_atomic_controls()
     def test_decoder(self):test_actual_native_decoder()
 
