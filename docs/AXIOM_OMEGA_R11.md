@@ -1,0 +1,2 @@
+# AXIOM-OMEGA R11 exploratory arithmetic and hardware
+GF(2^24) via a GF(2^6) quartic projective tower: exact 105 terms, worse than incumbent 99. A rank-14 inner tensor would imply 98, but does not follow from these experiments. Two million direct GF24 and ten million GF64 search steps did not improve the incumbent. Independent tensor and compiled ANF receipts are collected in AXIOM-LOOP. Native AVX-512 VPOPCNTDQ dispatch with scalar fallback is a CPU microbenchmark over the actual 99-/42-term DQI tensors, not a GPU or end-to-end benchmark.
