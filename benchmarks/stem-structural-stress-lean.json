@@ -1,0 +1,25 @@
+{
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "files": {
+    "benchmarks/stem-structural-stress-proofs.lean": {
+      "sha256": "137f13fb74244478bcad3f2e58f8df015c9c5f17a3a678b80d0a80352468c994",
+      "declarations": 1434,
+      "exit_code": 0,
+      "axiom_free": 1434,
+      "seconds": 24.654930038999964,
+      "errors": ""
+    }
+  },
+  "negative_controls": {
+    "bad_proof": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmpa_6nyuej/Negative.lean:3:49: error: type mismatch\n  h\nhas type\n  P : Prop\nbut is expected to have type\n  Q : Prop\n"
+    },
+    "sorry": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmpa_6nyuej/Negative.lean:2:8: error: declaration uses 'sorry'\n"
+    }
+  }
+}
