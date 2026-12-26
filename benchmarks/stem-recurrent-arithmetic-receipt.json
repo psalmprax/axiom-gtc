@@ -1,0 +1,755 @@
+{
+  "scope": "Finite complete 400-cell addition/borrow training set; unseen multi-digit problems only, not unseen digit transitions. Deterministic host applies learned transition output recurrently and never calculates result digits. Symbolic integer truth used only in data generation/verification. No general arithmetic, multiplication, or quantum advantage claim. Stop at all 400 local cells or 300 epochs.",
+  "seeds": {
+    "261229": {
+      "hybrid": {
+        "parameters": 16243,
+        "history": [
+          {
+            "epoch": 10,
+            "steps": 70,
+            "local_exact": 28,
+            "seconds": 0.7441767809999078
+          },
+          {
+            "epoch": 20,
+            "steps": 140,
+            "local_exact": 40,
+            "seconds": 1.54531786799987
+          },
+          {
+            "epoch": 30,
+            "steps": 210,
+            "local_exact": 42,
+            "seconds": 2.3329170919998887
+          },
+          {
+            "epoch": 40,
+            "steps": 280,
+            "local_exact": 66,
+            "seconds": 3.2850066579997588
+          },
+          {
+            "epoch": 50,
+            "steps": 350,
+            "local_exact": 98,
+            "seconds": 4.257065606999561
+          },
+          {
+            "epoch": 60,
+            "steps": 420,
+            "local_exact": 161,
+            "seconds": 5.185798715999567
+          },
+          {
+            "epoch": 70,
+            "steps": 490,
+            "local_exact": 276,
+            "seconds": 6.143262936999577
+          },
+          {
+            "epoch": 80,
+            "steps": 560,
+            "local_exact": 269,
+            "seconds": 6.953278169999237
+          },
+          {
+            "epoch": 90,
+            "steps": 630,
+            "local_exact": 319,
+            "seconds": 7.6939863379994335
+          },
+          {
+            "epoch": 100,
+            "steps": 700,
+            "local_exact": 366,
+            "seconds": 8.417745501999377
+          },
+          {
+            "epoch": 110,
+            "steps": 770,
+            "local_exact": 362,
+            "seconds": 9.166777831999127
+          },
+          {
+            "epoch": 120,
+            "steps": 840,
+            "local_exact": 336,
+            "seconds": 10.050690024998971
+          },
+          {
+            "epoch": 130,
+            "steps": 910,
+            "local_exact": 376,
+            "seconds": 10.815331771999126
+          },
+          {
+            "epoch": 140,
+            "steps": 980,
+            "local_exact": 388,
+            "seconds": 11.647976597999445
+          },
+          {
+            "epoch": 150,
+            "steps": 1050,
+            "local_exact": 376,
+            "seconds": 12.449195734999421
+          },
+          {
+            "epoch": 160,
+            "steps": 1120,
+            "local_exact": 367,
+            "seconds": 13.434599578999268
+          },
+          {
+            "epoch": 170,
+            "steps": 1190,
+            "local_exact": 364,
+            "seconds": 14.318402751999315
+          },
+          {
+            "epoch": 180,
+            "steps": 1260,
+            "local_exact": 393,
+            "seconds": 15.210459405999131
+          },
+          {
+            "epoch": 190,
+            "steps": 1330,
+            "local_exact": 390,
+            "seconds": 16.20324326399907
+          },
+          {
+            "epoch": 200,
+            "steps": 1400,
+            "local_exact": 400,
+            "seconds": 17.12047260899874
+          }
+        ],
+        "best_local_exact": 400,
+        "training_seconds": 17.12047260899874,
+        "steps": 1400,
+        "checkpoint": "benchmarks/data/stem-recurrent-checkpoints/stem-recurrent-hybrid-261229.npz",
+        "sha256": "8cdefe5bd15598023c51dbba83d8c139c5c87e679cc19f703bbafae635a0cd7f",
+        "heldout_composed": {
+          "a3": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m3": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a6": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m6": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a12": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m12": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a24": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m24": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a60": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m60": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          }
+        }
+      },
+      "classical": {
+        "parameters": 16230,
+        "history": [
+          {
+            "epoch": 10,
+            "steps": 70,
+            "local_exact": 38,
+            "seconds": 0.542809559000375
+          },
+          {
+            "epoch": 20,
+            "steps": 140,
+            "local_exact": 40,
+            "seconds": 1.1572371490003093
+          },
+          {
+            "epoch": 30,
+            "steps": 210,
+            "local_exact": 54,
+            "seconds": 1.7033446210005536
+          },
+          {
+            "epoch": 40,
+            "steps": 280,
+            "local_exact": 83,
+            "seconds": 2.2822218580005824
+          },
+          {
+            "epoch": 50,
+            "steps": 350,
+            "local_exact": 114,
+            "seconds": 2.88563857900067
+          },
+          {
+            "epoch": 60,
+            "steps": 420,
+            "local_exact": 204,
+            "seconds": 3.5549575890007645
+          },
+          {
+            "epoch": 70,
+            "steps": 490,
+            "local_exact": 271,
+            "seconds": 4.095351287000767
+          },
+          {
+            "epoch": 80,
+            "steps": 560,
+            "local_exact": 299,
+            "seconds": 4.5468391570009885
+          },
+          {
+            "epoch": 90,
+            "steps": 630,
+            "local_exact": 339,
+            "seconds": 5.087992885001086
+          },
+          {
+            "epoch": 100,
+            "steps": 700,
+            "local_exact": 375,
+            "seconds": 5.646677624001029
+          },
+          {
+            "epoch": 110,
+            "steps": 770,
+            "local_exact": 334,
+            "seconds": 6.33751810900128
+          },
+          {
+            "epoch": 120,
+            "steps": 840,
+            "local_exact": 397,
+            "seconds": 7.107102633001489
+          },
+          {
+            "epoch": 130,
+            "steps": 910,
+            "local_exact": 379,
+            "seconds": 7.785170819001337
+          },
+          {
+            "epoch": 140,
+            "steps": 980,
+            "local_exact": 397,
+            "seconds": 8.284239411001465
+          },
+          {
+            "epoch": 150,
+            "steps": 1050,
+            "local_exact": 367,
+            "seconds": 8.865677415001471
+          },
+          {
+            "epoch": 160,
+            "steps": 1120,
+            "local_exact": 396,
+            "seconds": 9.512467055001537
+          },
+          {
+            "epoch": 170,
+            "steps": 1190,
+            "local_exact": 398,
+            "seconds": 10.008138032001455
+          },
+          {
+            "epoch": 180,
+            "steps": 1260,
+            "local_exact": 399,
+            "seconds": 10.709202718001507
+          },
+          {
+            "epoch": 190,
+            "steps": 1330,
+            "local_exact": 395,
+            "seconds": 11.312174096001229
+          },
+          {
+            "epoch": 200,
+            "steps": 1400,
+            "local_exact": 392,
+            "seconds": 11.908133050001425
+          },
+          {
+            "epoch": 210,
+            "steps": 1470,
+            "local_exact": 392,
+            "seconds": 12.346006065001177
+          },
+          {
+            "epoch": 220,
+            "steps": 1540,
+            "local_exact": 386,
+            "seconds": 12.768250286000978
+          },
+          {
+            "epoch": 230,
+            "steps": 1610,
+            "local_exact": 356,
+            "seconds": 13.212770830000409
+          },
+          {
+            "epoch": 240,
+            "steps": 1680,
+            "local_exact": 393,
+            "seconds": 13.594150194000349
+          },
+          {
+            "epoch": 250,
+            "steps": 1750,
+            "local_exact": 388,
+            "seconds": 13.9921984810004
+          },
+          {
+            "epoch": 260,
+            "steps": 1820,
+            "local_exact": 389,
+            "seconds": 14.390463525000314
+          },
+          {
+            "epoch": 270,
+            "steps": 1890,
+            "local_exact": 397,
+            "seconds": 14.822454412000184
+          },
+          {
+            "epoch": 280,
+            "steps": 1960,
+            "local_exact": 400,
+            "seconds": 15.286150495000243
+          }
+        ],
+        "best_local_exact": 400,
+        "training_seconds": 15.286150495000243,
+        "steps": 1960,
+        "checkpoint": "benchmarks/data/stem-recurrent-checkpoints/stem-recurrent-classical-261229.npz",
+        "sha256": "cf8349af691f3e234b16c1939fb7838f813e32bd20ad72e605d4201b013831e2",
+        "heldout_composed": {
+          "a3": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m3": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a6": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m6": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a12": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m12": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a24": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m24": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a60": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m60": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    "261230": {
+      "hybrid": {
+        "parameters": 16243,
+        "history": [
+          {
+            "epoch": 10,
+            "steps": 70,
+            "local_exact": 27,
+            "seconds": 0.7131065060002015
+          },
+          {
+            "epoch": 20,
+            "steps": 140,
+            "local_exact": 46,
+            "seconds": 1.4140962640004204
+          },
+          {
+            "epoch": 30,
+            "steps": 210,
+            "local_exact": 68,
+            "seconds": 2.189904011000749
+          },
+          {
+            "epoch": 40,
+            "steps": 280,
+            "local_exact": 201,
+            "seconds": 2.971217305000664
+          },
+          {
+            "epoch": 50,
+            "steps": 350,
+            "local_exact": 263,
+            "seconds": 3.8006174800005965
+          },
+          {
+            "epoch": 60,
+            "steps": 420,
+            "local_exact": 307,
+            "seconds": 4.525388006000753
+          },
+          {
+            "epoch": 70,
+            "steps": 490,
+            "local_exact": 341,
+            "seconds": 5.246007409000754
+          },
+          {
+            "epoch": 80,
+            "steps": 560,
+            "local_exact": 367,
+            "seconds": 5.9873036860003594
+          },
+          {
+            "epoch": 90,
+            "steps": 630,
+            "local_exact": 379,
+            "seconds": 6.8453451280003605
+          },
+          {
+            "epoch": 100,
+            "steps": 700,
+            "local_exact": 387,
+            "seconds": 7.696943359000272
+          },
+          {
+            "epoch": 110,
+            "steps": 770,
+            "local_exact": 386,
+            "seconds": 8.496222852000471
+          },
+          {
+            "epoch": 120,
+            "steps": 840,
+            "local_exact": 395,
+            "seconds": 9.270254037000484
+          },
+          {
+            "epoch": 130,
+            "steps": 910,
+            "local_exact": 395,
+            "seconds": 10.057396808000192
+          },
+          {
+            "epoch": 140,
+            "steps": 980,
+            "local_exact": 367,
+            "seconds": 10.877673562000439
+          },
+          {
+            "epoch": 150,
+            "steps": 1050,
+            "local_exact": 399,
+            "seconds": 11.712899757000343
+          },
+          {
+            "epoch": 160,
+            "steps": 1120,
+            "local_exact": 400,
+            "seconds": 12.496253496000236
+          }
+        ],
+        "best_local_exact": 400,
+        "training_seconds": 12.496253496000236,
+        "steps": 1120,
+        "checkpoint": "benchmarks/data/stem-recurrent-checkpoints/stem-recurrent-hybrid-261230.npz",
+        "sha256": "7489929a500c99f4a15a80df7d828a33c700bb513c5b89f65b6870a1c14ba040",
+        "heldout_composed": {
+          "a3": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m3": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a6": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m6": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a12": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m12": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a24": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m24": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a60": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m60": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          }
+        }
+      },
+      "classical": {
+        "parameters": 16230,
+        "history": [
+          {
+            "epoch": 10,
+            "steps": 70,
+            "local_exact": 31,
+            "seconds": 0.4967822600000318
+          },
+          {
+            "epoch": 20,
+            "steps": 140,
+            "local_exact": 41,
+            "seconds": 0.9514600380000502
+          },
+          {
+            "epoch": 30,
+            "steps": 210,
+            "local_exact": 66,
+            "seconds": 1.3966261729999019
+          },
+          {
+            "epoch": 40,
+            "steps": 280,
+            "local_exact": 81,
+            "seconds": 1.8164591699999733
+          },
+          {
+            "epoch": 50,
+            "steps": 350,
+            "local_exact": 183,
+            "seconds": 2.215006638000091
+          },
+          {
+            "epoch": 60,
+            "steps": 420,
+            "local_exact": 221,
+            "seconds": 2.646937231000038
+          },
+          {
+            "epoch": 70,
+            "steps": 490,
+            "local_exact": 269,
+            "seconds": 3.0815571010002714
+          },
+          {
+            "epoch": 80,
+            "steps": 560,
+            "local_exact": 326,
+            "seconds": 3.520524217000059
+          },
+          {
+            "epoch": 90,
+            "steps": 630,
+            "local_exact": 341,
+            "seconds": 3.9963367779998293
+          },
+          {
+            "epoch": 100,
+            "steps": 700,
+            "local_exact": 376,
+            "seconds": 4.425598395999941
+          },
+          {
+            "epoch": 110,
+            "steps": 770,
+            "local_exact": 376,
+            "seconds": 4.8405958209999085
+          },
+          {
+            "epoch": 120,
+            "steps": 840,
+            "local_exact": 382,
+            "seconds": 5.284598445000029
+          },
+          {
+            "epoch": 130,
+            "steps": 910,
+            "local_exact": 369,
+            "seconds": 5.7750117570000725
+          },
+          {
+            "epoch": 140,
+            "steps": 980,
+            "local_exact": 388,
+            "seconds": 6.190958028000011
+          },
+          {
+            "epoch": 150,
+            "steps": 1050,
+            "local_exact": 346,
+            "seconds": 6.628839259000017
+          },
+          {
+            "epoch": 160,
+            "steps": 1120,
+            "local_exact": 395,
+            "seconds": 7.057841833999817
+          },
+          {
+            "epoch": 170,
+            "steps": 1190,
+            "local_exact": 392,
+            "seconds": 7.522490771999799
+          },
+          {
+            "epoch": 180,
+            "steps": 1260,
+            "local_exact": 395,
+            "seconds": 8.01668495299998
+          },
+          {
+            "epoch": 190,
+            "steps": 1330,
+            "local_exact": 400,
+            "seconds": 8.520368431000179
+          }
+        ],
+        "best_local_exact": 400,
+        "training_seconds": 8.520368431000179,
+        "steps": 1330,
+        "checkpoint": "benchmarks/data/stem-recurrent-checkpoints/stem-recurrent-classical-261230.npz",
+        "sha256": "a805ff799c56e47fb89921f868a448e6215141a229f1765a1c51535894e530de",
+        "heldout_composed": {
+          "a3": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m3": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a6": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m6": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a12": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m12": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a24": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m24": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "a60": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          },
+          "m60": {
+            "exact": 68,
+            "examples": 68,
+            "abstained": 0
+          }
+        }
+      }
+    }
+  }
+}
