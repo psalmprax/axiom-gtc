@@ -1,0 +1,25 @@
+{
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "files": {
+    "benchmarks/stem-cost-ranker-proofs.lean": {
+      "sha256": "1291b1fa7e60dc85bbbdd6e853dc606d6b7059fd602856db49add21185bf62f3",
+      "declarations": 1163,
+      "exit_code": 0,
+      "axiom_free": 1163,
+      "seconds": 8.717670088000034,
+      "errors": ""
+    }
+  },
+  "negative_controls": {
+    "bad_proof": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmp5o0y5md8/Negative.lean:3:49: error: type mismatch\n  h\nhas type\n  P : Prop\nbut is expected to have type\n  Q : Prop\n"
+    },
+    "sorry": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmp5o0y5md8/Negative.lean:2:8: error: declaration uses 'sorry'\n"
+    }
+  }
+}

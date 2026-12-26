@@ -1,0 +1,297 @@
+{
+  "scope": "Feature-vector score cache, no changed weights or theorem oracle. Both arms share structural memoization, alternate timing order, cold each run. Test panel same as canonical ranker; exploratory runtime optimization, not equal training cost.",
+  "seeds": {
+    "261264": {
+      "hybrid": {
+        "state_cache": {
+          "runs": [
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1046,
+              "failed_nodes": 0,
+              "seconds": 0.3236003339999911,
+              "model_calls": 567,
+              "candidate_scores_computed": 1641
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1046,
+              "failed_nodes": 0,
+              "seconds": 0.28423874899999646,
+              "model_calls": 567,
+              "candidate_scores_computed": 1641
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1046,
+              "failed_nodes": 0,
+              "seconds": 0.28156708999995317,
+              "model_calls": 567,
+              "candidate_scores_computed": 1641
+            }
+          ],
+          "median_seconds": 0.28423874899999646
+        },
+        "feature_cache": {
+          "runs": [
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1046,
+              "failed_nodes": 0,
+              "seconds": 0.29563792300001523,
+              "model_calls": 473,
+              "candidate_scores_computed": 1146,
+              "candidate_cache_hits": 610,
+              "unique_feature_vectors": 1146
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1046,
+              "failed_nodes": 0,
+              "seconds": 0.342045789999986,
+              "model_calls": 473,
+              "candidate_scores_computed": 1146,
+              "candidate_cache_hits": 610,
+              "unique_feature_vectors": 1146
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1046,
+              "failed_nodes": 0,
+              "seconds": 0.2845759069999758,
+              "model_calls": 473,
+              "candidate_scores_computed": 1146,
+              "candidate_cache_hits": 610,
+              "unique_feature_vectors": 1146
+            }
+          ],
+          "median_seconds": 0.29563792300001523
+        }
+      },
+      "classical": {
+        "state_cache": {
+          "runs": [
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1063,
+              "failed_nodes": 0,
+              "seconds": 0.21516241699998773,
+              "model_calls": 581,
+              "candidate_scores_computed": 1667
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1063,
+              "failed_nodes": 0,
+              "seconds": 0.22488550899998927,
+              "model_calls": 581,
+              "candidate_scores_computed": 1667
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1063,
+              "failed_nodes": 0,
+              "seconds": 0.19370709000003217,
+              "model_calls": 581,
+              "candidate_scores_computed": 1667
+            }
+          ],
+          "median_seconds": 0.21516241699998773
+        },
+        "feature_cache": {
+          "runs": [
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1063,
+              "failed_nodes": 0,
+              "seconds": 0.2187596210000038,
+              "model_calls": 487,
+              "candidate_scores_computed": 1176,
+              "candidate_cache_hits": 599,
+              "unique_feature_vectors": 1176
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1063,
+              "failed_nodes": 0,
+              "seconds": 0.18542655999999624,
+              "model_calls": 487,
+              "candidate_scores_computed": 1176,
+              "candidate_cache_hits": 599,
+              "unique_feature_vectors": 1176
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1063,
+              "failed_nodes": 0,
+              "seconds": 0.25438051899999437,
+              "model_calls": 487,
+              "candidate_scores_computed": 1176,
+              "candidate_cache_hits": 599,
+              "unique_feature_vectors": 1176
+            }
+          ],
+          "median_seconds": 0.2187596210000038
+        }
+      }
+    },
+    "261265": {
+      "hybrid": {
+        "state_cache": {
+          "runs": [
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1045,
+              "failed_nodes": 0,
+              "seconds": 0.2804252340000062,
+              "model_calls": 566,
+              "candidate_scores_computed": 1639
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1045,
+              "failed_nodes": 0,
+              "seconds": 0.30048913299998503,
+              "model_calls": 566,
+              "candidate_scores_computed": 1639
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1045,
+              "failed_nodes": 0,
+              "seconds": 0.2861302239999759,
+              "model_calls": 566,
+              "candidate_scores_computed": 1639
+            }
+          ],
+          "median_seconds": 0.2861302239999759
+        },
+        "feature_cache": {
+          "runs": [
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1046,
+              "failed_nodes": 0,
+              "seconds": 0.2677919490000136,
+              "model_calls": 473,
+              "candidate_scores_computed": 1147,
+              "candidate_cache_hits": 610,
+              "unique_feature_vectors": 1147
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1046,
+              "failed_nodes": 0,
+              "seconds": 0.2983297399999856,
+              "model_calls": 473,
+              "candidate_scores_computed": 1147,
+              "candidate_cache_hits": 610,
+              "unique_feature_vectors": 1147
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1046,
+              "failed_nodes": 0,
+              "seconds": 0.3264342819999797,
+              "model_calls": 473,
+              "candidate_scores_computed": 1147,
+              "candidate_cache_hits": 610,
+              "unique_feature_vectors": 1147
+            }
+          ],
+          "median_seconds": 0.2983297399999856
+        }
+      },
+      "classical": {
+        "state_cache": {
+          "runs": [
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1056,
+              "failed_nodes": 0,
+              "seconds": 0.214558597000007,
+              "model_calls": 578,
+              "candidate_scores_computed": 1657
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1056,
+              "failed_nodes": 0,
+              "seconds": 0.19031642600003806,
+              "model_calls": 578,
+              "candidate_scores_computed": 1657
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1056,
+              "failed_nodes": 0,
+              "seconds": 0.23298938900001076,
+              "model_calls": 578,
+              "candidate_scores_computed": 1657
+            }
+          ],
+          "median_seconds": 0.214558597000007
+        },
+        "feature_cache": {
+          "runs": [
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1056,
+              "failed_nodes": 0,
+              "seconds": 0.3135304319999932,
+              "model_calls": 484,
+              "candidate_scores_computed": 1170,
+              "candidate_cache_hits": 595,
+              "unique_feature_vectors": 1170
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1056,
+              "failed_nodes": 0,
+              "seconds": 0.20518679099996007,
+              "model_calls": 484,
+              "candidate_scores_computed": 1170,
+              "candidate_cache_hits": 595,
+              "unique_feature_vectors": 1170
+            },
+            {
+              "cases": 120,
+              "proved": 120,
+              "nodes": 1056,
+              "failed_nodes": 0,
+              "seconds": 0.1948616070000071,
+              "model_calls": 484,
+              "candidate_scores_computed": 1170,
+              "candidate_cache_hits": 595,
+              "unique_feature_vectors": 1170
+            }
+          ],
+          "median_seconds": 0.20518679099996007
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "scope": "Third fresh formula panel with 120 alpha-distinct theorem shapes, disjoint under alpha-renaming from original training/validation/test and both previous fresh panels. No retraining. Same 128 node cap, independent proof checker and Lean export.",
+  "fresh_sha256": "23fe7fd9170bb44823ca72d76656e00111840b1c073414d3d8ac01fcd1ba19fc",
+  "alpha_distinct": 120,
+  "alpha_overlap_with_prior": 0,
+  "seeds": {
+    "261264": {
+      "hybrid": {
+        "cases": 120,
+        "proved": 118,
+        "nodes": 1452,
+        "failed_nodes": 256,
+        "seconds": 0.5504445930000088
+      },
+      "classical": {
+        "cases": 120,
+        "proved": 117,
+        "nodes": 1494,
+        "failed_nodes": 384,
+        "seconds": 0.34751447999997254
+      }
+    },
+    "261265": {
+      "hybrid": {
+        "cases": 120,
+        "proved": 118,
+        "nodes": 1429,
+        "failed_nodes": 256,
+        "seconds": 0.49642570499997873
+      },
+      "classical": {
+        "cases": 120,
+        "proved": 117,
+        "nodes": 1437,
+        "failed_nodes": 384,
+        "seconds": 0.29270816399997557
+      }
+    }
+  },
+  "structural": {
+    "cases": 120,
+    "proved": 113,
+    "nodes": 2503,
+    "failed_nodes": 896,
+    "seconds": 0.022197441000002982
+  },
+  "heuristic": {
+    "cases": 120,
+    "proved": 111,
+    "nodes": 2214,
+    "failed_nodes": 1152,
+    "seconds": 0.059084165999991
+  },
+  "lean_theorems_exported": 694
+}

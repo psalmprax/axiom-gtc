@@ -1,0 +1,74 @@
+{
+  "scope": "Historical positional Ranker checkpoints, unchanged, same strict alpha-disjoint test as candidate-conditioned model. Re-evaluated with equivalent rollout search and 128-node cap. No retraining.",
+  "seeds": {
+    "261260": {
+      "hybrid": {
+        "pure": {
+          "cases": 120,
+          "proved": 101,
+          "nodes": 4212,
+          "failed_nodes": 2432,
+          "seconds": 2.0459928870000113
+        },
+        "guarded": {
+          "cases": 120,
+          "proved": 108,
+          "nodes": 2551,
+          "failed_nodes": 1536,
+          "seconds": 0.2540024799999969
+        }
+      },
+      "classical": {
+        "pure": {
+          "cases": 120,
+          "proved": 106,
+          "nodes": 3693,
+          "failed_nodes": 1792,
+          "seconds": 1.2255293260000144
+        },
+        "guarded": {
+          "cases": 120,
+          "proved": 109,
+          "nodes": 2421,
+          "failed_nodes": 1408,
+          "seconds": 0.19515088399998604
+        }
+      }
+    },
+    "261261": {
+      "hybrid": {
+        "pure": {
+          "cases": 120,
+          "proved": 103,
+          "nodes": 3865,
+          "failed_nodes": 2176,
+          "seconds": 1.619857307000018
+        },
+        "guarded": {
+          "cases": 120,
+          "proved": 107,
+          "nodes": 2600,
+          "failed_nodes": 1664,
+          "seconds": 0.2789590889999545
+        }
+      },
+      "classical": {
+        "pure": {
+          "cases": 120,
+          "proved": 106,
+          "nodes": 3598,
+          "failed_nodes": 1792,
+          "seconds": 1.10903996899998
+        },
+        "guarded": {
+          "cases": 120,
+          "proved": 108,
+          "nodes": 2565,
+          "failed_nodes": 1536,
+          "seconds": 0.3611975139999686
+        }
+      }
+    }
+  },
+  "lean_theorems_exported": 432
+}
