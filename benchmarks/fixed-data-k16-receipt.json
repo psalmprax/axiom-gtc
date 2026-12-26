@@ -1,0 +1,92 @@
+{
+  "base": "506dc2f3d60a0d45239c085bbf1451cd0a20faa7",
+  "seed": 261253,
+  "mask": "9007199254740994",
+  "mask_receipt_sha256": "529cf542643910e726d90dff50d2e03febae5e67b85282454703e40edd34e251",
+  "source_sha256": {
+    "src/axiom_gtc/parity_k16_css64.py": "434a89158c97f82a2bd8208b730daecb467ffe4d5fc6d7ff0fc76c4a67a6240d",
+    "src/axiom_gtc/multi_css_sector.py": "290839e4d4eca465d34890f7c56a362f4cff5d8a1b9a1c713243b5c612a755ad",
+    "src/axiom_gtc/native_css_frame.py": "f449886598bf5c4439e397631b214556e350b1980c2fcfaf0aa510768cb17c85",
+    "benchmarks/fixed_data_k16_benchmark.py": "4a7f3d3c098e5b101a3e7c8bafa88660189505778ca3617f38361b4f9ecb666f",
+    "src/axiom_gtc/parity_twelve_css64.py": "37329af00365d9946cbabbc70a669d9e3f813e9a8a9bc2a0bc75e1c15cef8678"
+  },
+  "scope": "Actual independently checked 64/16 masks and fixed T12 comparison, generic radius-three syndrome decoder for both arms. Native frame uses existing arbitrary admitted k<=16 ABI, NOT X7/Z4 decoder. Full abstract logical states, conditioned X3/Z3 data faults, no physical noisy extraction or independent failure bound for this generic decoder. Each workload rotates every logical site, so T12 vs k16 wall times are capacity scaling, not same-work speedup.",
+  "t12": {
+    "physical_data": 64,
+    "logical_qubits": 12,
+    "code_rate": 0.1875,
+    "sx_rank": 19,
+    "sz_rank": 33,
+    "logical_coefficients": 4096,
+    "logical_coefficient_bytes": 65536,
+    "basis_support": 524288,
+    "physical_support": "2147483648",
+    "sparse_cap": 1000000,
+    "materialization_refused": true,
+    "radius3_axis_exhaustive_checks": 87490,
+    "decoder_setup_seconds": 0.3693504629999893,
+    "decoder_table_entries": [
+      43745,
+      43745
+    ],
+    "approx_python_decoder_payload_bytes": 18009332,
+    "logical_gates": 24,
+    "conditioned_X3_Z3_recovery_rounds": 24,
+    "seconds": {
+      "generic_scalar": [
+        0.01007510499999853,
+        0.0095343220000359,
+        0.009889005999980327
+      ],
+      "native_frame_generic_decoder": [
+        0.008782031999999163,
+        0.008431443999995736,
+        0.008161267999980737
+      ]
+    },
+    "native_frame_speedup": 1.1728721675652864,
+    "max_state_error_vs_independent_frame": 0.0,
+    "physical_amplitude_queries": 512,
+    "max_amplitude_error": 0.0,
+    "undetected_logical_infidelity": 0.9994364899509257
+  },
+  "k16": {
+    "physical_data": 64,
+    "logical_qubits": 16,
+    "code_rate": 0.25,
+    "sx_rank": 20,
+    "sz_rank": 28,
+    "logical_coefficients": 65536,
+    "logical_coefficient_bytes": 1048576,
+    "basis_support": 1048576,
+    "physical_support": "68719476736",
+    "sparse_cap": 1000000,
+    "materialization_refused": true,
+    "radius3_axis_exhaustive_checks": 87490,
+    "decoder_setup_seconds": 0.3231110589999844,
+    "decoder_table_entries": [
+      43558,
+      43745
+    ],
+    "approx_python_decoder_payload_bytes": 16528792,
+    "logical_gates": 32,
+    "conditioned_X3_Z3_recovery_rounds": 32,
+    "seconds": {
+      "generic_scalar": [
+        0.07809984400000758,
+        0.075807321999946,
+        0.08008414400001129
+      ],
+      "native_frame_generic_decoder": [
+        0.027653721999968184,
+        0.02497411900003499,
+        0.025017349999984617
+      ]
+    },
+    "native_frame_speedup": 3.1218272119171537,
+    "max_state_error_vs_independent_frame": 0.0,
+    "physical_amplitude_queries": 512,
+    "max_amplitude_error": 0.0,
+    "undetected_logical_infidelity": 0.9999992730964148
+  }
+}

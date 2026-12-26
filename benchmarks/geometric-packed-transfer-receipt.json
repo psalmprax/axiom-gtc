@@ -1,0 +1,399 @@
+{
+  "models": {
+    "classical_other": {
+      "checkpoint": "benchmarks/data/qtransformer-native/classical-wall-seed261226.npz",
+      "checkpoint_sha256": "fc5a1cfc13c4dba459e759c2b5a2730e47b0841f5dd4aba5b530c5f2a847dafc",
+      "baseline_validation": {
+        "nll": 1.800627726795994,
+        "perplexity": 6.053446182386469,
+        "accuracy": 0.45967622890321314,
+        "targets": 20323
+      },
+      "baseline_test": {
+        "nll": 1.722012099459026,
+        "perplexity": 5.595776403169006,
+        "accuracy": 0.48346782129502064,
+        "targets": 20324
+      },
+      "arms": {
+        "orthogonal": {
+          "config": {
+            "block2.attn.qkv": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261230
+            },
+            "block1.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261226
+            },
+            "block1.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261229
+            },
+            "block1.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261228
+            },
+            "block2.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261231
+            },
+            "block2.ffn.0": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261232
+            },
+            "block2.ffn.2": {
+              "bits": 8,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261233
+            },
+            "block1.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261227
+            }
+          },
+          "validation_delta": 0.007642244972948964,
+          "test_delta": 0.006463680840582242,
+          "quality_gate_pass": false,
+          "payload_reduction": 0.6030806402899427
+        },
+        "fixed8_direct": {
+          "config": {
+            "block1.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261226
+            },
+            "block1.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261227
+            },
+            "block1.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261228
+            },
+            "block1.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261229
+            },
+            "block2.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261230
+            },
+            "block2.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261231
+            },
+            "block2.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261232
+            },
+            "block2.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261233
+            }
+          },
+          "validation_delta": 0.0002355392355666286,
+          "test_delta": 0.0004404041507568568,
+          "quality_gate_pass": true,
+          "payload_reduction": 0.5769858048927816
+        },
+        "fixed8_orthogonal": {
+          "config": {
+            "block1.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261226
+            },
+            "block1.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261227
+            },
+            "block1.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261228
+            },
+            "block1.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261229
+            },
+            "block2.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261230
+            },
+            "block2.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261231
+            },
+            "block2.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261232
+            },
+            "block2.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261233
+            }
+          },
+          "validation_delta": 0.00019348081851489063,
+          "test_delta": 0.00019122583982622565,
+          "quality_gate_pass": true,
+          "payload_reduction": 0.5769858048927816
+        }
+      }
+    },
+    "sparse_other_seed": {
+      "checkpoint": "benchmarks/data/qtransformer-sparse-second/hybrid-matched-seed261227.npz",
+      "checkpoint_sha256": "4f4f912917cecd3b95686b8603ef78c638d1c655c49fb0b7b4bd753fb1dc5f3e",
+      "baseline_validation": {
+        "nll": 2.0503002873690206,
+        "perplexity": 7.7702340591534025,
+        "accuracy": 0.3822270334104217,
+        "targets": 20323
+      },
+      "baseline_test": {
+        "nll": 1.9896910450117187,
+        "perplexity": 7.313273940771304,
+        "accuracy": 0.39731352096044087,
+        "targets": 20324
+      },
+      "arms": {
+        "orthogonal": {
+          "config": {
+            "block1.ffn.2": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261229
+            },
+            "block2.attn.out": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261231
+            },
+            "block1.attn.out": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261227
+            },
+            "block2.ffn.output": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261234
+            },
+            "block2.ffn.input": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261232
+            },
+            "block1.ffn.0": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261228
+            },
+            "block2.attn.qkv": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261230
+            },
+            "block1.attn.qkv": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261226
+            },
+            "block2.ffn.qout": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261233
+            }
+          },
+          "validation_delta": 0.011173173314484863,
+          "test_delta": 0.010616202986271306,
+          "quality_gate_pass": false,
+          "payload_reduction": 0.6629932894169797
+        },
+        "fixed8_direct": {
+          "config": {
+            "block1.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261226
+            },
+            "block1.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261227
+            },
+            "block1.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261228
+            },
+            "block1.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261229
+            },
+            "block2.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261230
+            },
+            "block2.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261231
+            },
+            "block2.ffn.input": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261232
+            },
+            "block2.ffn.qout": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261233
+            },
+            "block2.ffn.output": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261234
+            }
+          },
+          "validation_delta": -4.332141371188314e-05,
+          "test_delta": -3.7190251608087976e-05,
+          "quality_gate_pass": true,
+          "payload_reduction": 0.5729237209875023
+        },
+        "fixed8_orthogonal": {
+          "config": {
+            "block1.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261226
+            },
+            "block1.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261227
+            },
+            "block1.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261228
+            },
+            "block1.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261229
+            },
+            "block2.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261230
+            },
+            "block2.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261231
+            },
+            "block2.ffn.input": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261232
+            },
+            "block2.ffn.qout": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261233
+            },
+            "block2.ffn.output": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261234
+            }
+          },
+          "validation_delta": -0.0001385317749567072,
+          "test_delta": -5.683893896168968e-05,
+          "quality_gate_pass": true,
+          "payload_reduction": 0.5729237209875023
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "src/axiom_gtc/geometric_packed_linear.py": "b794de3ca9cae8bf210a1f6141e58e3a266ba3141cce732dc24b66a947a76e37",
+    "benchmarks/geometric_packed_transfer.py": "8d4df4e2bb54f407c80a9b4f921a4d9feaafbba1ab36bfdb0f5e438f3cde912b"
+  },
+  "scope": "No rank/bit retuning; same policies on different trained checkpoints of the same architectures/corpus. This tests checkpoint transfer, not independent corpus generalization."
+}

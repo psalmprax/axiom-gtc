@@ -1,0 +1,121 @@
+{
+  "seed": 261227,
+  "first_receipt_sha256": "7ceeacba6e0a15a1df705b3438d8b7fbcba9656cb57df4cc4debd5542fe5ef35",
+  "source_sha256": {
+    "src/axiom_gtc/quantum_next_token.py": "dd0f1f00356fb2011877505c73d81e104878a22cb07f715c96571c8070eab587",
+    "src/axiom_gtc/mps.py": "3b212611a5a90699f7f0c309d414a7ab37ffba9c771c5a9b9f0358713bcf3b7d",
+    "benchmarks/quantum_next_token.py": "ebd2474e4e5e5cbea020b77a81f4ec53a61e4db0aa84fe4e5cf7b05969715edc",
+    "benchmarks/data/qtoken_alice_normalized.txt.gz": "ab11b95e6c0150df76bad018f6f6593c6f361a2b0a72f04778403d2c7d736eed"
+  },
+  "arms": {
+    "mlp": {
+      "selected_epoch": 24,
+      "validation_nll": 2.5644798596737437,
+      "train": {
+        "nll": 2.519521901641373,
+        "perplexity": 12.422655992138438,
+        "accuracy": 0.26707013622369363,
+        "targets": 94844
+      },
+      "test": {
+        "nll": 2.5180421000088065,
+        "perplexity": 12.404286520459694,
+        "accuracy": 0.2880480244058456,
+        "targets": 20323
+      },
+      "parameters": 675,
+      "parameter_bytes": 5400,
+      "train_seconds": 0.030275538000012148,
+      "test_unique_context_inference_seconds": 0.00022652399997014072,
+      "test_inference_trials_seconds": [
+        0.00022652399997014072,
+        0.00025719199999230113,
+        0.00022069400000646056,
+        0.00025062999998226587,
+        0.0002213050000250405
+      ],
+      "whole_process_peak_RSS_KiB": 31700,
+      "seed": 261227,
+      "isolated_subprocess_wall_seconds": 0.45426487999998244,
+      "extended": {
+        "selected_epoch": 192,
+        "validation_nll": 2.16050675014362,
+        "train": {
+          "nll": 2.117740856797281,
+          "perplexity": 8.312337498990638,
+          "accuracy": 0.38250179241702165,
+          "targets": 94844
+        },
+        "test": {
+          "nll": 2.122435895795367,
+          "perplexity": 8.351456007316031,
+          "accuracy": 0.39610293755843134,
+          "targets": 20323
+        },
+        "parameters": 675,
+        "parameter_bytes": 5400,
+        "train_seconds": 0.19981883499997366,
+        "test_unique_context_inference_seconds": 0.00022057399996811,
+        "test_inference_trials_seconds": [
+          0.0002592859999595021,
+          0.00022231699995245435,
+          0.00022057399996811,
+          0.0002204329999813126,
+          0.00021989300000768708
+        ]
+      }
+    },
+    "quantum": {
+      "selected_epoch": 24,
+      "validation_nll": 2.53772137174922,
+      "train": {
+        "nll": 2.4929490328820965,
+        "perplexity": 12.096897719140747,
+        "accuracy": 0.2950423853907469,
+        "targets": 94844
+      },
+      "test": {
+        "nll": 2.4903096462443437,
+        "perplexity": 12.065011427579472,
+        "accuracy": 0.31073168331447126,
+        "targets": 20323
+      },
+      "parameters": 664,
+      "parameter_bytes": 5312,
+      "train_seconds": 16.743902542,
+      "test_unique_context_inference_seconds": 0.017530728999986422,
+      "test_inference_trials_seconds": [
+        0.017530728999986422,
+        0.016754934999994475,
+        0.0169162070000084,
+        0.017906150000044363,
+        0.01777662000000646
+      ],
+      "measurement_flip_sensitivity": {
+        "0.01": {
+          "nll": 2.4912478178806268,
+          "perplexity": 12.076335790359629,
+          "accuracy": 0.3092063179648674,
+          "targets": 20323
+        },
+        "0.05": {
+          "nll": 2.499929904662248,
+          "perplexity": 12.181640054602404,
+          "accuracy": 0.30246518722629534,
+          "targets": 20323
+        },
+        "0.1": {
+          "nll": 2.521813798452396,
+          "perplexity": 12.451160089539055,
+          "accuracy": 0.30399055257589924,
+          "targets": 20323
+        }
+      },
+      "readout_noise_scope": "Analytic independent measurement-result flips of each measured Pauli; no finite shots, gate noise, error correction or physical claim.",
+      "whole_process_peak_RSS_KiB": 33672,
+      "seed": 261227,
+      "isolated_subprocess_wall_seconds": 17.086998576999974
+    }
+  },
+  "scope": "Same pinned data and fixed hyperparameters, independent parameter initialization. Test only after validation selection; no claim of statistically established superiority with two seeds."
+}

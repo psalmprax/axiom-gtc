@@ -1,0 +1,41 @@
+{
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "files": {
+    "benchmarks/stem-theorem-proofs.lean": {
+      "sha256": "3122edea5bad8f0d0648546d96100f958742b6f08bb9ae963d931d34f13f6aac",
+      "declarations": 575,
+      "exit_code": 0,
+      "axiom_free": 575,
+      "seconds": 3.7489905529996577,
+      "errors": ""
+    },
+    "benchmarks/stem-theorem-guarded-proofs.lean": {
+      "sha256": "57667a9dad1cdfde070c53c7e060b8fe1884078d3a42119cccb1702b5ea64dd8",
+      "declarations": 601,
+      "exit_code": 0,
+      "axiom_free": 601,
+      "seconds": 3.379621390000011,
+      "errors": ""
+    },
+    "benchmarks/stem-theorem-adaptive-proofs.lean": {
+      "sha256": "ac31ab90a361d21d34afd96adee9a74dc87cd91be5461077e8e994a17bd2e7c6",
+      "declarations": 132,
+      "exit_code": 0,
+      "axiom_free": 132,
+      "seconds": 4.962058546999742,
+      "errors": ""
+    }
+  },
+  "negative_controls": {
+    "bad_proof": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmphu8pl6i4/Negative.lean:3:49: error: type mismatch\n  h\nhas type\n  P : Prop\nbut is expected to have type\n  Q : Prop\n"
+    },
+    "sorry": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmphu8pl6i4/Negative.lean:2:8: error: declaration uses 'sorry'\n"
+    }
+  }
+}

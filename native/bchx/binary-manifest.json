@@ -1,0 +1,20 @@
+{
+  "schema": "axiom-gtc.native-bchx.v1",
+  "source_GTC_commit": "5b08c3b78c4671a0a1ac918f090cc4f2beff0beb",
+  "binary_path": "native/bchx/bin/linux-x86_64/libbchx.so",
+  "binary_sha256": "232e310365111d258b1df43455ee8f4176d00d96bd2003f4763db0650a7047b7",
+  "binary_size_bytes": 18192,
+  "git_executable_mode": "100755",
+  "target": "Linux x86_64, ELF shared object, stripped, glibc >= 2.14, no GPU/AVX requirement",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "compiler_flags": "-O3 -std=c11 -Wall -Wextra -Werror -fPIC -shared -Wl,--build-id=none -s",
+  "source_sha256": {
+    "src/axiom_gtc/native_bchx.py": "defed43295f9463ada3194542e91ed26fb24ab79c7bcd32ab19634ddca030a6f",
+    "src/axiom_gtc/bch_css_decoder.py": "fc2b71f3802be269683d0751b563337aa22a775c7250d699f1cdb48bb15b6284",
+    "native/bchx/bchx.c": "75728c843d535111de2be556338a28a0b1cdb5fafb42fa31c69c5a33848698b3",
+    "native/bchx/build.sh": "08a0749a7e0f4aad8a9bbafd9ac7a458a22a69a68279e7bf183c85403595bfb2"
+  },
+  "build_reproduced_byte_identical": true,
+  "windows_native_binary": false,
+  "scope": "Native C syndrome-only X representative; arbitrary certified consecutive roots and graph modes. No Z correction, full state output or hardware claim."
+}

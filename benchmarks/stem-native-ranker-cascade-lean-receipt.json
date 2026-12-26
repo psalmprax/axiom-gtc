@@ -1,0 +1,26 @@
+{
+  "files": {
+    "benchmarks/stem-native-ranker-cascade-proofs.lean": {
+      "sha256": "79dc7784927130d7498ade71af92f4bbfdc6be348376f1cad0ed7d44bfb59e72",
+      "declarations": 1360,
+      "axiom_free": 1360,
+      "exit_code": 0,
+      "chunks": 6,
+      "chunk_size": 250,
+      "chunk_errors": []
+    }
+  },
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "negative_controls": {
+    "bad_proof": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmpmmx59uiq/Negative.lean:3:49: error: type mismatch\n  h\nhas type\n  P : Prop\nbut is expected to have type\n  Q : Prop\n"
+    },
+    "sorry": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmpmmx59uiq/Negative.lean:2:8: error: declaration uses 'sorry'\n"
+    }
+  }
+}

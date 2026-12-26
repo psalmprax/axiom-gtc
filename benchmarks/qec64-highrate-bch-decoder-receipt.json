@@ -1,0 +1,464 @@
+{
+  "source_GTC_commit": "8769f2b37d43eea49a7d2056af04ef9237ba98c1",
+  "source_sha256": {
+    "src/axiom_gtc/bch_css_decoder.py": "fc2b71f3802be269683d0751b563337aa22a775c7250d699f1cdb48bb15b6284",
+    "src/axiom_gtc/multi_css_sector.py": "290839e4d4eca465d34890f7c56a362f4cff5d8a1b9a1c713243b5c612a755ad",
+    "src/axiom_gtc/highrate_css64.py": "13941d444bdfd13777cf42820f8ec493e7f8a4bb4ad60a07ffd66e2cdf6fa3b2",
+    "benchmarks/bch_css_decoder_benchmark.py": "d63d49d290e2631d7adc05acf9386a7d591c8ab5b18aefd071401d7d7f881742",
+    "benchmarks/data/qec64-parity-one-interim.json": "69d9d91e26dafa91ba6119cf64d176ffa73ca3103d97a720f11ff5e60395bdc7",
+    "benchmarks/data/qec64-parity-two-interim.json": "1d201f38c140b01c07e8c7e78ac1b118c4e4b65bfc87b719bea226561c4b7546",
+    "benchmarks/data/qec64-parity-optimized.json": "243bcb5729b6cb6d31659fe567f25d84abb2c3d6c45c9b2f812e31140114d5c0"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 261226,
+  "root_parameters": [
+    1,
+    12,
+    1,
+    6,
+    12
+  ],
+  "field_polynomial": "0x43",
+  "allocated_q": 64,
+  "logical_q": 12,
+  "x_checks": 18,
+  "z_checks": 34,
+  "setup": {
+    "table_radius3": {
+      "setup_seconds": 0.27887999899996885,
+      "incremental_python_traced_retained_bytes": 16508536,
+      "incremental_python_traced_peak_bytes": 16509972
+    },
+    "BCH_radius6_3": {
+      "setup_seconds": 0.0032096969999884095,
+      "incremental_python_traced_retained_bytes": 75992,
+      "incremental_python_traced_peak_bytes": 79736
+    },
+    "hybrid1_BCH_radius6_3": {
+      "setup_seconds": 0.00654768200001854,
+      "incremental_python_traced_retained_bytes": 93760,
+      "incremental_python_traced_peak_bytes": 98876
+    },
+    "hybrid2_BCH_radius6_3": {
+      "setup_seconds": 0.04179599099995812,
+      "incremental_python_traced_retained_bytes": 688708,
+      "incremental_python_traced_peak_bytes": 693824
+    },
+    "hybrid1_entries": [
+      128,
+      64
+    ],
+    "hybrid2_entries": [
+      4034,
+      2017
+    ],
+    "table_entries": [
+      43745,
+      41728
+    ],
+    "BCH_measured_root_linear_masks": 109,
+    "BCH_packed_map_bytes": 872,
+    "shared_GF64_multiplication_table_payload_bytes": 4096
+  },
+  "low_weight_cases_per_trial": 512,
+  "representative_query_only": {
+    "trials": [
+      {
+        "table_seconds": 0.0018710070000906853,
+        "BCH_seconds": 0.02386838600000374,
+        "hybrid1_seconds": 0.01691518500001621,
+        "hybrid2_seconds": 0.01272322800002712,
+        "ratio_table_over_BCH": 0.07838850101093522
+      },
+      {
+        "table_seconds": 0.0021778830000585003,
+        "BCH_seconds": 0.026373433000003388,
+        "hybrid1_seconds": 0.01969029600002159,
+        "hybrid2_seconds": 0.010754307999945922,
+        "ratio_table_over_BCH": 0.08257866922589185
+      },
+      {
+        "table_seconds": 0.0009720020000258955,
+        "BCH_seconds": 0.022433158000012554,
+        "hybrid1_seconds": 0.02183372500007863,
+        "hybrid2_seconds": 0.009647030999985873,
+        "ratio_table_over_BCH": 0.0433288081876547
+      }
+    ],
+    "table_median_seconds": 0.0018710070000906853,
+    "BCH_median_seconds": 0.02386838600000374,
+    "hybrid1_median_seconds": 0.01969029600002159,
+    "hybrid2_median_seconds": 0.010754307999945922,
+    "ratio_of_medians": 0.07838850101093522
+  },
+  "dominant_le2_query_only": {
+    "trials": [
+      {
+        "table_seconds": 0.0010283870000193929,
+        "BCH_seconds": 0.01571695899997394,
+        "hybrid1_seconds": 0.010733878999985791,
+        "hybrid2_seconds": 0.0008752009999852817
+      },
+      {
+        "table_seconds": 0.0008998569999221218,
+        "BCH_seconds": 0.016496589999974276,
+        "hybrid1_seconds": 0.011482722999971884,
+        "hybrid2_seconds": 0.0008139860000255794
+      },
+      {
+        "table_seconds": 0.0010302709999905346,
+        "BCH_seconds": 0.015472922000071776,
+        "hybrid1_seconds": 0.011244185000009566,
+        "hybrid2_seconds": 0.0006724500000245826
+      }
+    ],
+    "table_median_seconds": 0.0010283870000193929,
+    "BCH_median_seconds": 0.01571695899997394,
+    "hybrid1_median_seconds": 0.011244185000009566,
+    "hybrid2_median_seconds": 0.0008139860000255794,
+    "ratio_of_medians": 0.06543167797416141
+  },
+  "complete_sector_correction": {
+    "trials": [
+      {
+        "table_seconds": 0.02650267600006373,
+        "BCH_fast_sector_seconds": 0.08784450299992841,
+        "hybrid1_seconds": 0.16312099799995394,
+        "hybrid2_seconds": 0.18048087700003634,
+        "ratio_table_over_BCH": 0.30169987984433505
+      },
+      {
+        "table_seconds": 0.026302125000029264,
+        "BCH_fast_sector_seconds": 0.05509647500002757,
+        "hybrid1_seconds": 0.030730080000012094,
+        "hybrid2_seconds": 0.02464169799998217,
+        "ratio_table_over_BCH": 0.4773830812228206
+      },
+      {
+        "table_seconds": 0.024027144999990924,
+        "BCH_fast_sector_seconds": 0.03644841799996357,
+        "hybrid1_seconds": 0.03306556699999419,
+        "hybrid2_seconds": 0.02179114600005505,
+        "ratio_table_over_BCH": 0.6592095437452166
+      }
+    ],
+    "table_median_seconds": 0.026302125000029264,
+    "BCH_median_seconds": 0.05509647500002757,
+    "hybrid1_median_seconds": 0.03306556699999419,
+    "hybrid2_median_seconds": 0.02464169799998217,
+    "ratio_of_medians": 0.4773830812228206
+  },
+  "higher_X_radius_panel": [
+    {
+      "active_X_weight": 4,
+      "cases": 100,
+      "table_admitted": 0,
+      "BCH_admitted_exact": 100
+    },
+    {
+      "active_X_weight": 5,
+      "cases": 100,
+      "table_admitted": 0,
+      "BCH_admitted_exact": 100
+    },
+    {
+      "active_X_weight": 6,
+      "cases": 100,
+      "table_admitted": 0,
+      "BCH_admitted_exact": 100
+    }
+  ],
+  "negative_controls": {
+    "higher_weight_cases": 160,
+    "abstentions": 160,
+    "verified_admissions": 0,
+    "admitted_residual_logical": 0,
+    "logical_witnesses": 3
+  },
+  "graph_extension": {
+    "candidate_receipt_sha256": "69d9d91e26dafa91ba6119cf64d176ffa73ca3103d97a720f11ff5e60395bdc7",
+    "actual_candidate_interval": [
+      4.0247874691171005e-11,
+      4.090856705054675e-11
+    ],
+    "geometries": [
+      {
+        "name": "actual_interim",
+        "graph_mask": "0x1",
+        "x_checks": 19,
+        "z_checks": 33,
+        "logical_q": 12,
+        "effective_bound_cases_exact": 420,
+        "setup_excluded_crosscheck_seconds": 0.317919245999974,
+        "pure_setup_seconds": 0.0024699399999690286,
+        "hybrid2_setup_seconds": 0.03179696899996998,
+        "representative_trials": [
+          {
+            "pure_seconds": 0.025289583000017046,
+            "hybrid2_seconds": 0.017515419999995174
+          },
+          {
+            "pure_seconds": 0.024650644000075772,
+            "hybrid2_seconds": 0.01770720000001802
+          },
+          {
+            "pure_seconds": 0.027259092999997847,
+            "hybrid2_seconds": 0.02711658600003375
+          }
+        ],
+        "pure_query_median_seconds": 0.025289583000017046,
+        "hybrid2_query_median_seconds": 0.01770720000001802,
+        "hybrid_entries": [
+          2017,
+          4034
+        ]
+      },
+      {
+        "name": "two_site_control",
+        "graph_mask": "0x3",
+        "x_checks": 19,
+        "z_checks": 33,
+        "logical_q": 12,
+        "effective_bound_cases_exact": 420,
+        "setup_excluded_crosscheck_seconds": 0.28683044499996413,
+        "pure_setup_seconds": 0.009199142000056781,
+        "hybrid2_setup_seconds": 0.04590920900000128,
+        "representative_trials": [
+          {
+            "pure_seconds": 0.05472420399996736,
+            "hybrid2_seconds": 0.02026512999998431
+          },
+          {
+            "pure_seconds": 0.02787031900004422,
+            "hybrid2_seconds": 0.01962097700004506
+          },
+          {
+            "pure_seconds": 0.028227419000018017,
+            "hybrid2_seconds": 0.021610232999933032
+          }
+        ],
+        "pure_query_median_seconds": 0.028227419000018017,
+        "hybrid2_query_median_seconds": 0.02026512999998431,
+        "hybrid_entries": [
+          2017,
+          4034
+        ]
+      }
+    ],
+    "scope": "For graph extension, guarantee concerns effective active X mask a XOR T if X spectator, active Z mask unchanged; spectator Z recovered by extra graph X check. No guarantee for physical X weight6 when wt(T)>1."
+  },
+  "physical_graph_X": {
+    "candidate_receipt_sha256": "1d201f38c140b01c07e8c7e78ac1b118c4e4b65bfc87b719bea226561c4b7546",
+    "graph_mask": "0x3",
+    "root_candidate_interval": [
+      3.811868885096591e-11,
+      3.88151964775315e-11
+    ],
+    "physical_weight_panel": [
+      {
+        "weight": 0,
+        "cases": 100,
+        "effective_abstentions": 0,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      },
+      {
+        "weight": 1,
+        "cases": 100,
+        "effective_abstentions": 0,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      },
+      {
+        "weight": 2,
+        "cases": 100,
+        "effective_abstentions": 0,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      },
+      {
+        "weight": 3,
+        "cases": 100,
+        "effective_abstentions": 0,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      },
+      {
+        "weight": 4,
+        "cases": 100,
+        "effective_abstentions": 0,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      },
+      {
+        "weight": 5,
+        "cases": 100,
+        "effective_abstentions": 0,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      },
+      {
+        "weight": 6,
+        "cases": 100,
+        "effective_abstentions": 50,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      }
+    ],
+    "weight6_logical_tie": {
+      "errors": [
+        4276312,
+        9223373137599528960
+      ],
+      "shared_syndrome": 8014637298,
+      "chosen": 4276312,
+      "residual_logical_X_masks": [
+        0,
+        229
+      ],
+      "difference_weight": 12
+    },
+    "beyond_radius": {
+      "cases": 160,
+      "abstentions": 158,
+      "admitted_verified": 2,
+      "admitted_residual_logical": 1
+    },
+    "X_query_trials": [
+      {
+        "effective_seconds": 0.0857449820000511,
+        "physical_min_weight_seconds": 0.060802566000006664
+      },
+      {
+        "effective_seconds": 0.02297383199993419,
+        "physical_min_weight_seconds": 0.08046433399999842
+      },
+      {
+        "effective_seconds": 0.021235724000007394,
+        "physical_min_weight_seconds": 0.05590528599998379
+      }
+    ],
+    "effective_X_median_seconds": 0.02297383199993419,
+    "physical_min_weight_X_median_seconds": 0.060802566000006664,
+    "scope": "X two physical spectator hypotheses, deterministic minimum physical weight at radius <=6; actual graph dX>=12 guarantees logical correction for physical weight<=5, not all weight6. This is X only; current Z decoder radius3 does not realize the APEDP combined truncated-MAP bound."
+  },
+  "final_graph_X": {
+    "candidate_receipt_sha256": "243bcb5729b6cb6d31659fe567f25d84abb2c3d6c45c9b2f812e31140114d5c0",
+    "graph_mask": "0x1403",
+    "root_candidate_interval": [
+      3.546177903197236e-11,
+      3.615785070491516e-11
+    ],
+    "source_X_logical_weight_10_11_12": [
+      0,
+      9,
+      58
+    ],
+    "physical_weight_panel": [
+      {
+        "weight": 0,
+        "cases": 100,
+        "effective_abstentions": 0,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      },
+      {
+        "weight": 1,
+        "cases": 100,
+        "effective_abstentions": 0,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      },
+      {
+        "weight": 2,
+        "cases": 100,
+        "effective_abstentions": 0,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      },
+      {
+        "weight": 3,
+        "cases": 100,
+        "effective_abstentions": 0,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      },
+      {
+        "weight": 4,
+        "cases": 100,
+        "effective_abstentions": 50,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      },
+      {
+        "weight": 5,
+        "cases": 100,
+        "effective_abstentions": 50,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      },
+      {
+        "weight": 6,
+        "cases": 100,
+        "effective_abstentions": 50,
+        "effective_residual_logical": 0,
+        "physical_abstentions": 0,
+        "physical_residual_logical": 0
+      }
+    ],
+    "weight5_vs6_logical_ambiguity": {
+      "active_weight14_witness": 720875165382349831,
+      "physical_weight11_witness": 9944247202237120516,
+      "errors": [
+        20401356804,
+        9944247181835763712
+      ],
+      "shared_syndrome": 2909136036,
+      "chosen": 20401356804,
+      "residual_logical_X_masks": [
+        0,
+        178
+      ]
+    },
+    "X_query_trials": [
+      {
+        "effective_seconds": 0.021623370000042996,
+        "physical_min_weight_seconds": 0.06135318899998765
+      },
+      {
+        "effective_seconds": 0.023796322999942277,
+        "physical_min_weight_seconds": 0.0619689229999949
+      },
+      {
+        "effective_seconds": 0.03061246899994785,
+        "physical_min_weight_seconds": 0.07289569299996401
+      }
+    ],
+    "effective_X_median_seconds": 0.023796322999942277,
+    "physical_min_weight_X_median_seconds": 0.0619689229999949,
+    "scope": "Physical minimum-weight X <=6 on actual selected graph mask5123; dX11 guarantees logical correction for physical weight<=5. Weight6 can alias weight5, as concrete weight11 witness shows. Z uses only existing radius3 in this benchmark, not full source MAP bound."
+  },
+  "exhaustive_low_weight": {
+    "x_masks": 43745,
+    "z_masks": 43745,
+    "total_masks": 87490,
+    "all_exact_active_representatives": true,
+    "seconds": 4.2263170779999655
+  },
+  "scope": "Ideal data-error syndrome only; exact full measured-check verification. X active radius 6, Z active radius 3; spectator-X corrected separately, spectator-Z harmless. Warm query timing and full correction measured separately; full correction includes state setup and identical copied logical outputs; decoder setup/traced memory separately. No guarantee outside bounded radius or hardware extraction claim."
+}

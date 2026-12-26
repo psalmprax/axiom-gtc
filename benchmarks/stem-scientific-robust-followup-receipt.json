@@ -1,0 +1,1539 @@
+{
+  "scope": "Fresh synthetic coefficients and measurements, same library support families; 15% train contamination and missing observations. Training-only 85% trimmed candidate screen then Cauchy robust refit. Validation competitor score difference <=.01 marks structural ambiguity (heuristic, not confidence interval). NIST published-family comparator fit on training observations only; known law text never enters generated search.",
+  "fresh": [
+    {
+      "case": 0,
+      "hidden_features": [
+        "1",
+        "x*z",
+        "z^2"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        -2.0,
+        2.0,
+        2.0
+      ],
+      "arms": {
+        "soft_l1": {
+          "model": {
+            "features": [
+              "1",
+              "z^2",
+              "x*z"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              11,
+              12
+            ],
+            "den": null,
+            "params": [
+              -2.008543325470984,
+              2.0294127669562134,
+              1.9690545049441814
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 3.4089935378555656,
+              "median_abs": 0.19692115792198195
+            },
+            "scale": 16.26787038545368,
+            "selection_score": 0.018104913135899084
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "z^2",
+                  "x*z",
+                  "sqrt(z)"
+                ],
+                "denominator": null
+              },
+              "score_gap": 0.0018619916455497772,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.12072911143513758,
+            "median_abs": 0.05832614952105608
+          },
+          "relative_test_rmse": 0.007632741649895202,
+          "structure_exact": true
+        },
+        "trim_cauchy": {
+          "model": {
+            "features": [
+              "1",
+              "z^2",
+              "x*z"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              11,
+              12
+            ],
+            "den": null,
+            "params": [
+              -1.9526089289789617,
+              2.0209797314444327,
+              1.969350357255175
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 3.4204704824998453,
+              "median_abs": 0.17006482235918918
+            },
+            "scale": 16.26787038545368,
+            "selection_score": 0.01645403106427851
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "1",
+                  "z^2",
+                  "x*z"
+                ],
+                "denominator": "x^2"
+              },
+              "score_gap": 0.0020801216311612213,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.09883115430349605,
+            "median_abs": 0.043505360640410995
+          },
+          "relative_test_rmse": 0.0062483079581414315,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "log(1+x)",
+              "z^2",
+              "x*z"
+            ],
+            "denominator": null,
+            "support": [
+              6,
+              11,
+              12
+            ],
+            "den": null,
+            "params": [
+              -3.051333419470774,
+              1.9663518066367138,
+              2.3246629560691163
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 3.1860144439586477,
+              "median_abs": 0.581833030134129
+            },
+            "scale": 16.26787038545368,
+            "selection_score": 0.20184705117932963
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "z^2",
+                  "x*z",
+                  "exp(-z)"
+                ],
+                "denominator": null
+              },
+              "score_gap": 1.018351872875134e-05,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 1.000980002128915,
+            "median_abs": 0.6668414884608893
+          },
+          "relative_test_rmse": 0.06328400550737352,
+          "structure_exact": false
+        }
+      }
+    },
+    {
+      "case": 1,
+      "hidden_features": [
+        "x",
+        "sin(x)",
+        "exp(-z)"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        2.0,
+        2.0,
+        -3.0
+      ],
+      "arms": {
+        "soft_l1": {
+          "model": {
+            "features": [
+              "x",
+              "sin(x)",
+              "exp(-z)"
+            ],
+            "denominator": null,
+            "support": [
+              1,
+              4,
+              15
+            ],
+            "den": null,
+            "params": [
+              2.000174250066001,
+              1.9944740165989063,
+              -2.992816540778081
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.3768605513141061,
+              "median_abs": 0.02007392175952405
+            },
+            "scale": 1.763795289933517,
+            "selection_score": 0.01738109500240286
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "x",
+                  "sin(x)",
+                  "exp(-z)"
+                ],
+                "denominator": "x*z"
+              },
+              "score_gap": 0.0007353245166802115,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.003756404844574976,
+            "median_abs": 0.0027333030588341245
+          },
+          "relative_test_rmse": 0.0022110214732229657,
+          "structure_exact": true
+        },
+        "trim_cauchy": {
+          "model": {
+            "features": [
+              "x",
+              "sin(x)",
+              "exp(-z)"
+            ],
+            "denominator": null,
+            "support": [
+              1,
+              4,
+              15
+            ],
+            "den": null,
+            "params": [
+              2.0002448182744668,
+              1.9911492284365027,
+              -2.991872615615524
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.3772402326730953,
+              "median_abs": 0.02213066884025716
+            },
+            "scale": 1.763795289933517,
+            "selection_score": 0.01854718672090985
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "x",
+                  "sin(x)",
+                  "exp(-z)"
+                ],
+                "denominator": "x*z"
+              },
+              "score_gap": 0.00018928177814002758,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.005600000197982996,
+            "median_abs": 0.004504898801283241
+          },
+          "relative_test_rmse": 0.003296162474520025,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x",
+              "sin(x)",
+              "exp(-z)"
+            ],
+            "denominator": null,
+            "support": [
+              1,
+              4,
+              15
+            ],
+            "den": null,
+            "params": [
+              2.003450543674825,
+              2.0350521101508896,
+              -3.0170128891376393
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.37313958661171526,
+              "median_abs": 0.030074272486451448
+            },
+            "scale": 1.763795289933517,
+            "selection_score": 0.21755492859139003
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "sin(x)",
+                  "log(1+x)",
+                  "exp(-z)"
+                ],
+                "denominator": null
+              },
+              "score_gap": 0.0007532513951908348,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.02308069684535599,
+            "median_abs": 0.020681282068778395
+          },
+          "relative_test_rmse": 0.013585307881745569,
+          "structure_exact": true
+        }
+      }
+    },
+    {
+      "case": 2,
+      "hidden_features": [
+        "1",
+        "log(1+z)",
+        "x^2"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        -2.0,
+        2.0,
+        1.0
+      ],
+      "arms": {
+        "soft_l1": {
+          "model": {
+            "features": [
+              "1",
+              "x^2",
+              "log(1+z)"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              2,
+              16
+            ],
+            "den": null,
+            "params": [
+              -2.013529089468034,
+              0.9967200393365547,
+              2.023344285556755
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.9840179552569623,
+              "median_abs": 0.04699256238612043
+            },
+            "scale": 4.330613762052209,
+            "selection_score": 0.016851247644826074
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "1",
+                  "x^2",
+                  "log(1+z)"
+                ],
+                "denominator": "x*z"
+              },
+              "score_gap": 0.0002805823349851175,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.020036726951137222,
+            "median_abs": 0.013099546869052348
+          },
+          "relative_test_rmse": 0.00455048523454104,
+          "structure_exact": true
+        },
+        "trim_cauchy": {
+          "model": {
+            "features": [
+              "1",
+              "x^2",
+              "log(1+z)"
+            ],
+            "denominator": "x^2",
+            "support": [
+              0,
+              2,
+              16
+            ],
+            "den": 2,
+            "params": [
+              -2.0085105454556356,
+              0.9909855418150203,
+              2.034136604545344,
+              -0.0003503302659186633
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.9823493965554198,
+              "median_abs": 0.037353663210256016
+            },
+            "scale": 4.330613762052209,
+            "selection_score": 0.01662548942544225
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "1",
+                  "x^2",
+                  "log(1+z)"
+                ],
+                "denominator": null
+              },
+              "score_gap": 0.0009863024786154403,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.02898998836164535,
+            "median_abs": 0.022253244723819038
+          },
+          "relative_test_rmse": 0.00658383548924374,
+          "structure_exact": false
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x^2",
+              "sqrt(x)",
+              "z"
+            ],
+            "denominator": null,
+            "support": [
+              2,
+              7,
+              10
+            ],
+            "den": null,
+            "params": [
+              1.1337932529823835,
+              -1.4742461450852233,
+              0.6792649306745874
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.9346089186621053,
+              "median_abs": 0.15865910471884082
+            },
+            "scale": 4.330613762052209,
+            "selection_score": 0.2218144249325086
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "x",
+                  "x^2",
+                  "z^2"
+                ],
+                "denominator": null
+              },
+              "score_gap": 0.004888349749423954,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.296549985824566,
+            "median_abs": 0.22728621258435788
+          },
+          "relative_test_rmse": 0.06734864107740171,
+          "structure_exact": false
+        }
+      }
+    },
+    {
+      "case": 3,
+      "hidden_features": [
+        "z",
+        "cos(z)",
+        "x^3"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        1.0,
+        -2.0,
+        2.0
+      ],
+      "arms": {
+        "soft_l1": {
+          "model": {
+            "features": [
+              "x^3",
+              "sin(x)",
+              "z"
+            ],
+            "denominator": null,
+            "support": [
+              3,
+              4,
+              10
+            ],
+            "den": null,
+            "params": [
+              1.962037748562504,
+              -1.6876566426596114,
+              1.939498084395695
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 7.795223666755746,
+              "median_abs": 0.6800856376221951
+            },
+            "scale": 37.469070054941184,
+            "selection_score": 0.0241505875813032
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "x^3",
+                  "sqrt(x)",
+                  "cos(z)"
+                ],
+                "denominator": "z^2"
+              },
+              "score_gap": 0.0010182570263214431,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.6630759415768083,
+            "median_abs": 0.49245995883679505
+          },
+          "relative_test_rmse": 0.01916407257931088,
+          "structure_exact": false
+        },
+        "trim_cauchy": {
+          "model": {
+            "features": [
+              "x^3",
+              "z",
+              "cos(z)"
+            ],
+            "denominator": null,
+            "support": [
+              3,
+              10,
+              14
+            ],
+            "den": null,
+            "params": [
+              2.0088956266298883,
+              0.8933489095084428,
+              -2.2640550190433566
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 7.596716911572253,
+              "median_abs": 0.4752845791695508
+            },
+            "scale": 37.469070054941184,
+            "selection_score": 0.0186847177811629
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "x^3",
+                  "cos(z)",
+                  "sqrt(z)"
+                ],
+                "denominator": null
+              },
+              "score_gap": 0.0022422524370756744,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.1790927193435358,
+            "median_abs": 0.09854430551937199
+          },
+          "relative_test_rmse": 0.005176097723835312,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x^3",
+              "sqrt(x)",
+              "exp(-z)"
+            ],
+            "denominator": null,
+            "support": [
+              3,
+              7,
+              15
+            ],
+            "den": null,
+            "params": [
+              2.0204458328800685,
+              3.8566712549813156,
+              -17.20019032350015
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 7.271607899823621,
+              "median_abs": 1.8575427711414645
+            },
+            "scale": 37.469070054941184,
+            "selection_score": 0.20006961232721301
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "x^3",
+                  "sin(x)",
+                  "1/(1+z)"
+                ],
+                "denominator": null
+              },
+              "score_gap": 0.0006180421309809336,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 3.355750099869039,
+            "median_abs": 1.9631720357866018
+          },
+          "relative_test_rmse": 0.09698713893764548,
+          "structure_exact": false
+        }
+      }
+    },
+    {
+      "case": 4,
+      "hidden_features": [
+        "1",
+        "x",
+        "x*z"
+      ],
+      "hidden_denominator": "x",
+      "hidden_params": [
+        1.0,
+        -2.0,
+        -3.0,
+        0.25
+      ],
+      "arms": {
+        "soft_l1": {
+          "model": {
+            "features": [
+              "log(1+x)",
+              "x*z",
+              "1/(1+z)"
+            ],
+            "denominator": "x^2",
+            "support": [
+              6,
+              12,
+              18
+            ],
+            "den": 2,
+            "params": [
+              -3.689952504703796,
+              -1.9665486227874511,
+              2.1880309956293984,
+              0.023282019344716087
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 1.2710269300022898,
+              "median_abs": 0.1657014836483902
+            },
+            "scale": 6.1364547753377146,
+            "selection_score": 0.03500280368957351
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "x",
+                  "x*z"
+                ],
+                "denominator": "x^2"
+              },
+              "score_gap": 0.001401555477589994,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.20827667638695643,
+            "median_abs": 0.1722807686083745
+          },
+          "relative_test_rmse": 0.036953008283385075,
+          "structure_exact": false
+        },
+        "trim_cauchy": {
+          "model": {
+            "features": [
+              "x",
+              "1/(1+x)",
+              "x*z"
+            ],
+            "denominator": "x",
+            "support": [
+              1,
+              8,
+              12
+            ],
+            "den": 1,
+            "params": [
+              -1.7077572708826747,
+              1.1547899270891782,
+              -2.908634975182582,
+              0.23187337979706116
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 1.2263233882387876,
+              "median_abs": 0.06156560001984274
+            },
+            "scale": 6.1364547753377146,
+            "selection_score": 0.018032763586439782
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "1",
+                  "x",
+                  "x*z"
+                ],
+                "denominator": "x"
+              },
+              "score_gap": 0.0003568611557363509,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.034886296196444476,
+            "median_abs": 0.022080721816321258
+          },
+          "relative_test_rmse": 0.006189620531147349,
+          "structure_exact": false
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "sqrt(x)",
+              "x*z",
+              "sin(z)"
+            ],
+            "denominator": "x*z",
+            "support": [
+              7,
+              12,
+              13
+            ],
+            "den": 12,
+            "params": [
+              -1.1611456415832495,
+              -2.8295536147000186,
+              1.1425354901547982,
+              0.05202580510211307
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 1.192527649432403,
+              "median_abs": 0.3093534865168617
+            },
+            "scale": 6.1364547753377146,
+            "selection_score": 0.2023349528501615
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "log(1+x)",
+                  "x*z",
+                  "sin(z)"
+                ],
+                "denominator": "x*z"
+              },
+              "score_gap": 0.007202087954488207,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.6226139630003643,
+            "median_abs": 0.3165955585076161
+          },
+          "relative_test_rmse": 0.11046584442973442,
+          "structure_exact": false
+        }
+      }
+    },
+    {
+      "case": 5,
+      "hidden_features": [
+        "sqrt(x)",
+        "z^2",
+        "exp(-1*x)"
+      ],
+      "hidden_denominator": "z",
+      "hidden_params": [
+        -2.0,
+        4.0,
+        2.0,
+        0.15
+      ],
+      "arms": {
+        "soft_l1": {
+          "model": {
+            "features": [
+              "sqrt(x)",
+              "z",
+              "z^2"
+            ],
+            "denominator": null,
+            "support": [
+              7,
+              10,
+              11
+            ],
+            "den": null,
+            "params": [
+              -2.339502692159586,
+              3.056428042322788,
+              1.8906040204407084
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 2.822401079895858,
+              "median_abs": 0.21439155902319906
+            },
+            "scale": 12.640140454882694,
+            "selection_score": 0.02296116904621759
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "log(1+x)",
+                  "z",
+                  "z^2"
+                ],
+                "denominator": null
+              },
+              "score_gap": 0.00041910857196863355,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.28912184520809825,
+            "median_abs": 0.24138998110430077
+          },
+          "relative_test_rmse": 0.02294466847065095,
+          "structure_exact": false
+        },
+        "trim_cauchy": {
+          "model": {
+            "features": [
+              "exp(-1*x)",
+              "z^2",
+              "1/(1+z)"
+            ],
+            "denominator": "z^2",
+            "support": [
+              9,
+              11,
+              18
+            ],
+            "den": 11,
+            "params": [
+              4.467652493359675,
+              2.9185804626444694,
+              -4.6680284007870565,
+              0.013661472236974772
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 2.913351835836043,
+              "median_abs": 0.11529631377383298
+            },
+            "scale": 12.640140454882694,
+            "selection_score": 0.017121442454327774
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "sqrt(x)",
+                  "z",
+                  "z^2"
+                ],
+                "denominator": null
+              },
+              "score_gap": 0.005992058817690053,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.2098642990134902,
+            "median_abs": 0.14568017604912198
+          },
+          "relative_test_rmse": 0.01665480088930761,
+          "structure_exact": false
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "cos(x)",
+              "z^2"
+            ],
+            "denominator": null,
+            "support": [
+              5,
+              11
+            ],
+            "den": null,
+            "params": [
+              1.0941321400103432,
+              2.5418976123824377
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 2,
+            "validation": {
+              "rmse": 2.6650132997881233,
+              "median_abs": 0.5067290936695583
+            },
+            "scale": 12.640140454882694,
+            "selection_score": 0.21483731698239708
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "x^2",
+                  "z^2"
+                ],
+                "denominator": null
+              },
+              "score_gap": 0.0027134530615934294,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.956600395316865,
+            "median_abs": 0.7248766379925122
+          },
+          "relative_test_rmse": 0.07591567117192818,
+          "structure_exact": false
+        }
+      }
+    },
+    {
+      "case": 6,
+      "hidden_features": [
+        "1",
+        "sin(z)",
+        "1/(1+x)"
+      ],
+      "hidden_denominator": "x^2",
+      "hidden_params": [
+        4.0,
+        2.0,
+        4.0,
+        0.4
+      ],
+      "arms": {
+        "soft_l1": {
+          "model": {
+            "features": [
+              "exp(-1*x)",
+              "x*z",
+              "sqrt(z)"
+            ],
+            "denominator": "z^2",
+            "support": [
+              9,
+              12,
+              17
+            ],
+            "den": 11,
+            "params": [
+              10.832390405649853,
+              -0.1992494934762193,
+              1.7452885526211201,
+              0.0562392364540549
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.5705797655728341,
+              "median_abs": 0.13385688895190528
+            },
+            "scale": 2.3423936327807255,
+            "selection_score": 0.06514534358300819
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "cos(x)",
+                  "1/(1+x)",
+                  "exp(-z)"
+                ],
+                "denominator": "z^2"
+              },
+              "score_gap": 0.015058129449859486,
+              "structurally_ambiguous": false
+            }
+          },
+          "test": {
+            "rmse": 0.3072372647196712,
+            "median_abs": 0.10163991192861699
+          },
+          "relative_test_rmse": 0.12387974214120659,
+          "structure_exact": false
+        },
+        "trim_cauchy": {
+          "model": {
+            "features": [
+              "1/(1+x)",
+              "sin(z)"
+            ],
+            "denominator": "x^2",
+            "support": [
+              8,
+              13
+            ],
+            "den": 2,
+            "params": [
+              9.7764877446274,
+              1.3167885118908218,
+              0.15036435649140287
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.5043834089169102,
+              "median_abs": 0.08624820634460789
+            },
+            "scale": 2.3423936327807255,
+            "selection_score": 0.04282054336965562
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "1/(1+x)",
+                  "z",
+                  "z^2"
+                ],
+                "denominator": "x^2"
+              },
+              "score_gap": 1.2905134679358499e-06,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.14955749563323942,
+            "median_abs": 0.059227069039078484
+          },
+          "relative_test_rmse": 0.06030239857536431,
+          "structure_exact": false
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x",
+              "1/(1+x)",
+              "sin(z)"
+            ],
+            "denominator": "z^2",
+            "support": [
+              1,
+              8,
+              13
+            ],
+            "den": 11,
+            "params": [
+              -0.5501262818211257,
+              10.355745356626192,
+              0.8443565175632565,
+              0.011497077875912105
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.4910251511464455,
+              "median_abs": 0.2520602686816673
+            },
+            "scale": 2.3423936327807255,
+            "selection_score": 0.2176253781921081
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": false,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "x",
+                  "1/(1+x)",
+                  "sin(z)"
+                ],
+                "denominator": null
+              },
+              "score_gap": 0.004965165380406339,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.28495270045968457,
+            "median_abs": 0.21594926221057031
+          },
+          "relative_test_rmse": 0.11489448419479464,
+          "structure_exact": false
+        }
+      }
+    },
+    {
+      "case": 7,
+      "hidden_features": [
+        "x",
+        "z",
+        "x*z"
+      ],
+      "hidden_denominator": "z^2",
+      "hidden_params": [
+        2.0,
+        4.0,
+        -4.0,
+        0.15
+      ],
+      "arms": {
+        "soft_l1": {
+          "model": {
+            "features": [
+              "x",
+              "z",
+              "x*z"
+            ],
+            "denominator": "z^2",
+            "support": [
+              1,
+              10,
+              12
+            ],
+            "den": 11,
+            "params": [
+              2.0534076543544035,
+              4.012057089312259,
+              -4.05067452939127,
+              0.15331636386372804
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 1.00498859097827,
+              "median_abs": 0.06088213686439119
+            },
+            "scale": 4.7841714292278565,
+            "selection_score": 0.02072574316472963
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "1",
+                  "z^2",
+                  "x*z"
+                ],
+                "denominator": "z^2"
+              },
+              "score_gap": 0.007175350390404938,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.03613053798466913,
+            "median_abs": 0.021984879034443017
+          },
+          "relative_test_rmse": 0.007993628935922304,
+          "structure_exact": true
+        },
+        "trim_cauchy": {
+          "model": {
+            "features": [
+              "x",
+              "z",
+              "x*z"
+            ],
+            "denominator": "z^2",
+            "support": [
+              1,
+              10,
+              12
+            ],
+            "den": 11,
+            "params": [
+              2.0204030249680964,
+              3.973324229065743,
+              -4.009717126952146,
+              0.15099833180358407
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 1.0052810144685274,
+              "median_abs": 0.057548574878251046
+            },
+            "scale": 4.7841714292278565,
+            "selection_score": 0.020028953336970856
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "z",
+                  "x*z",
+                  "1/(1+z)"
+                ],
+                "denominator": "z^2"
+              },
+              "score_gap": 0.007661113536093615,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.02775724983677798,
+            "median_abs": 0.02354136894663611
+          },
+          "relative_test_rmse": 0.006141097471923654,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x",
+              "z",
+              "x*z"
+            ],
+            "denominator": "z^2",
+            "support": [
+              1,
+              10,
+              12
+            ],
+            "den": 11,
+            "params": [
+              2.262295435425625,
+              4.481073513661503,
+              -4.420025739717133,
+              0.17366579750357433
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 1.001249802873549,
+              "median_abs": 0.12114222829412169
+            },
+            "scale": 4.7841714292278565,
+            "selection_score": 0.21728384730459924
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true,
+            "ambiguity_audit": {
+              "competing_structure": {
+                "features": [
+                  "z",
+                  "x*z",
+                  "exp(-z)"
+                ],
+                "denominator": "z^2"
+              },
+              "score_gap": 0.007378771078332652,
+              "structurally_ambiguous": true
+            }
+          },
+          "test": {
+            "rmse": 0.18814621201252937,
+            "median_abs": 0.11205044804015851
+          },
+          "relative_test_rmse": 0.041626034053677555,
+          "structure_exact": true
+        }
+      }
+    }
+  ],
+  "real": {
+    "Misra1a": {
+      "published_family_train_fit": {
+        "params_scaled_x": [
+          235.70811116329207,
+          0.38507548453233625
+        ],
+        "validation": {
+          "rmse": 0.13278971909083448,
+          "median_abs": 0.07147199701140039
+        },
+        "test": {
+          "rmse": 0.09176842244305324,
+          "median_abs": 0.08346011217113869
+        }
+      },
+      "trim_cauchy": {
+        "model": {
+          "features": [
+            "x"
+          ],
+          "denominator": "x",
+          "support": [
+            1
+          ],
+          "den": 1,
+          "params": [
+            91.18390525839935,
+            0.20983520204612907
+          ],
+          "rate_idx": null,
+          "real": true,
+          "nparams": 2,
+          "validation": {
+            "rmse": 0.07257515479712649,
+            "median_abs": 0.04003524413911386
+          },
+          "scale": 22.79715877993352,
+          "selection_score": 0.005756150603045921
+        },
+        "selection": {
+          "tested": 630,
+          "refined": 36,
+          "admitted": true,
+          "ambiguity_audit": {
+            "competing_structure": {
+              "features": [
+                "x^3",
+                "sin(x)"
+              ],
+              "denominator": "x"
+            },
+            "score_gap": 0.002628036258374972,
+            "structurally_ambiguous": true
+          }
+        },
+        "test": {
+          "rmse": 0.06309714674235999,
+          "median_abs": 0.04727332158709174
+        }
+      }
+    },
+    "Chwirut1": {
+      "published_family_train_fit": {
+        "params_scaled_x": [
+          1.2043712848437174,
+          0.006762030050586712,
+          0.04774123898571937
+        ],
+        "validation": {
+          "rmse": 2.1605883029264557,
+          "median_abs": 1.234595104910282
+        },
+        "test": {
+          "rmse": 3.4554099711698734,
+          "median_abs": 1.8436714386247743
+        }
+      },
+      "trim_cauchy": {
+        "model": {
+          "features": [
+            "exp(-0.4*x)",
+            "exp(-5*x)"
+          ],
+          "denominator": null,
+          "support": [
+            12,
+            18
+          ],
+          "den": null,
+          "params": [
+            9.498240888102298,
+            108.72242733819888
+          ],
+          "rate_idx": null,
+          "real": true,
+          "nparams": 2,
+          "validation": {
+            "rmse": 1.7629010082582186,
+            "median_abs": 0.8046853949626467
+          },
+          "scale": 25.27766202207585,
+          "selection_score": 0.0358338537108332
+        },
+        "selection": {
+          "tested": 630,
+          "refined": 35,
+          "admitted": true,
+          "ambiguity_audit": {
+            "competing_structure": {
+              "features": [
+                "1/(1+x)",
+                "exp(-5*x)"
+              ],
+              "denominator": null
+            },
+            "score_gap": 0.00035599532775755505,
+            "structurally_ambiguous": true
+          }
+        },
+        "test": {
+          "rmse": 3.258194782809052,
+          "median_abs": 1.6279023466712417
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "scope": "Actual canonical plan-model inference with ideal syndromes, no physical noisy extraction or QPU training claim.",
+  "checkpoint_sha256": "99e27442590d9e334884ee4723275bf710f1b2b9945922d8aa3ab2231e3dc4ea",
+  "target_mask": "619317511169",
+  "tasks": [
+    "second_derivative",
+    "distance_sq",
+    "kinetic",
+    "determinant"
+  ],
+  "correct_unencoded": 4,
+  "baseline_plans": [
+    [
+      "coef",
+      "power",
+      "*",
+      "power",
+      "1",
+      "-",
+      "*",
+      "point",
+      "power",
+      "2",
+      "-",
+      "pow",
+      "*",
+      "EOS"
+    ],
+    [
+      "xtwo",
+      "xone",
+      "-",
+      "2",
+      "pow",
+      "ytwo",
+      "yone",
+      "-",
+      "2",
+      "pow",
+      "+",
+      "EOS"
+    ],
+    [
+      "mass",
+      "velocity",
+      "2",
+      "pow",
+      "*",
+      "2",
+      "/",
+      "EOS"
+    ],
+    [
+      "aa",
+      "bb",
+      "*",
+      "ab",
+      "ba",
+      "*",
+      "-",
+      "EOS"
+    ]
+  ],
+  "panels": {
+    "1": {
+      "physical_X_weight": 1,
+      "physical_Z_weight": 3,
+      "plans": [
+        [
+          "coef",
+          "power",
+          "*",
+          "power",
+          "1",
+          "-",
+          "*",
+          "point",
+          "power",
+          "2",
+          "-",
+          "pow",
+          "*",
+          "EOS"
+        ],
+        [
+          "xtwo",
+          "xone",
+          "-",
+          "2",
+          "pow",
+          "ytwo",
+          "yone",
+          "-",
+          "2",
+          "pow",
+          "+",
+          "EOS"
+        ],
+        [
+          "mass",
+          "velocity",
+          "2",
+          "pow",
+          "*",
+          "2",
+          "/",
+          "EOS"
+        ],
+        [
+          "aa",
+          "bb",
+          "*",
+          "ab",
+          "ba",
+          "*",
+          "-",
+          "EOS"
+        ]
+      ],
+      "ideal_recovery_rounds": 21280,
+      "seconds": 1.5421643509999967
+    },
+    "5": {
+      "physical_X_weight": 5,
+      "physical_Z_weight": 3,
+      "plans": [
+        [
+          "coef",
+          "power",
+          "*",
+          "power",
+          "1",
+          "-",
+          "*",
+          "point",
+          "power",
+          "2",
+          "-",
+          "pow",
+          "*",
+          "EOS"
+        ],
+        [
+          "xtwo",
+          "xone",
+          "-",
+          "2",
+          "pow",
+          "ytwo",
+          "yone",
+          "-",
+          "2",
+          "pow",
+          "+",
+          "EOS"
+        ],
+        [
+          "mass",
+          "velocity",
+          "2",
+          "pow",
+          "*",
+          "2",
+          "/",
+          "EOS"
+        ],
+        [
+          "aa",
+          "bb",
+          "*",
+          "ab",
+          "ba",
+          "*",
+          "-",
+          "EOS"
+        ]
+      ],
+      "ideal_recovery_rounds": 21280,
+      "seconds": 1.6464671950000138
+    }
+  }
+}

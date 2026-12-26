@@ -1,0 +1,206 @@
+{
+  "source_sha256": {
+    "src/axiom_gtc/geometric_transformer_compression.py": "0cb2b53924366c44b81d496f40bf0c4b21ee5d374aa4f69ed8463fe290d54e90",
+    "src/axiom_gtc/geometric_attention_padding.py": "1719465be5c813241f7c360c1afe4c25410a28c06db1e69954dcf9cb145c2aad",
+    "src/axiom_gtc/geometric_packed_linear.py": "b794de3ca9cae8bf210a1f6141e58e3a266ba3141cce732dc24b66a947a76e37",
+    "src/axiom_gtc/geometric_packed_loading.py": "608c6320c368bffe5284a7ab39cb95e7a86736a9a5057c4214120bedb7aef985",
+    "benchmarks/compound_geometric_compression.py": "e58c975d0efcf1d4561dbdc1d7017696e230f3a1f52c8ea63b1cfe64e9df4740"
+  },
+  "rank_checkpoint": {
+    "path": "benchmarks/data/geometric-compression-checkpoints/hybrid-geometry-selected.npz",
+    "sha256": "05b50f1714bc482040ba79026a74f10cf1c1e37b7e116ac215a580fd7e84f70f",
+    "bytes": 54062,
+    "plan": {
+      "method": "geometry",
+      "requested_savings": 0.3,
+      "original_parameters": 16531,
+      "planned_parameters": 11554,
+      "normalized_tail_objective": 0.29149778102827856,
+      "ranks": {
+        "block1.attn.qk": 5,
+        "block1.attn.value": null,
+        "block1.attn.out": 12,
+        "block2.attn.qk": 3,
+        "block2.attn.value": 12,
+        "block2.attn.out": 11,
+        "block1.ffn.0": 15,
+        "block1.ffn.2": 9,
+        "block2.ffn.input": null,
+        "block2.ffn.output": 9
+      }
+    }
+  },
+  "baselines": {
+    "frozen_dense_native": {
+      "validation": {
+        "nll": 2.0615996637114953,
+        "perplexity": 7.8585307674806355,
+        "accuracy": 0.38508094277419674,
+        "targets": 20323
+      },
+      "test": {
+        "nll": 1.9959777829533671,
+        "perplexity": 7.359395402398728,
+        "accuracy": 0.40981106081480023,
+        "targets": 20324
+      },
+      "seconds": 0.29194215799998346,
+      "trials": [
+        0.29194215799998346,
+        0.29154103700011547,
+        0.3029204529998424
+      ],
+      "resident_payload_bytes": 66124
+    },
+    "continued_dense_native": {
+      "validation": {
+        "nll": 1.9759784750383766,
+        "perplexity": 7.213674602245396,
+        "accuracy": 0.4129311617379324,
+        "targets": 20323
+      },
+      "test": {
+        "nll": 1.9168937383052802,
+        "perplexity": 6.799803660472445,
+        "accuracy": 0.4319031686675851,
+        "targets": 20324
+      },
+      "seconds": 0.30751547299996673,
+      "trials": [
+        0.315819195000131,
+        0.268493319000072,
+        0.30751547299996673
+      ],
+      "resident_payload_bytes": 66124
+    },
+    "rank_torch": {
+      "validation": {
+        "nll": 2.015194810442258,
+        "perplexity": 7.502188743561051,
+        "accuracy": 0.4007774442749594,
+        "targets": 20323
+      },
+      "test": {
+        "nll": 1.9578779221326699,
+        "perplexity": 7.084277713913859,
+        "accuracy": 0.41970084629010035,
+        "targets": 20324
+      },
+      "seconds": 0.5657922630000485,
+      "trials": [
+        0.5597363710000991,
+        0.5849242680001225,
+        0.5657922630000485
+      ],
+      "resident_payload_bytes": 46216
+    },
+    "rank_padded_native": {
+      "validation": {
+        "nll": 2.015194815547462,
+        "perplexity": 7.502188781861258,
+        "accuracy": 0.4007774442749594,
+        "targets": 20323
+      },
+      "test": {
+        "nll": 1.9578779238277833,
+        "perplexity": 7.0842777259225125,
+        "accuracy": 0.41970084629010035,
+        "targets": 20324
+      },
+      "seconds": 0.3437243959999705,
+      "trials": [
+        0.3437243959999705,
+        0.36827012699995976,
+        0.311300201999984
+      ],
+      "resident_payload_bytes": 46216
+    }
+  },
+  "arms": {
+    "fixed8_direct": {
+      "checkpoint": {
+        "path": "benchmarks/data/compound-geometric-compression/fixed8_direct.npz",
+        "sha256": "7b19d2be1276fba15c24196ebfb240431eca5e3d4d47af591831e49d870afea6",
+        "bytes": 36502,
+        "metadata_path": "benchmarks/data/compound-geometric-compression/fixed8_direct.json",
+        "metadata_sha256": "2265d3bcc0fae1ff5e9b53aaeed5d2b958c9885b0a472b1fb91f696f423e30ff",
+        "metadata_bytes": 1829,
+        "total_bytes": 38331
+      },
+      "packed_payload_bytes": 22735,
+      "packed_payload_reduction_vs_original": 0.6561762748775029,
+      "serialized_reduction_vs_original": 0.4413367923978313,
+      "resident_reduction_vs_original": 0.30107071562518906,
+      "evaluation": {
+        "validation": {
+          "nll": 2.0150326274537753,
+          "perplexity": 7.500972114831369,
+          "accuracy": 0.4007774442749594,
+          "targets": 20323
+        },
+        "test": {
+          "nll": 1.9579525094034282,
+          "perplexity": 7.084806130560167,
+          "accuracy": 0.4200944695925999,
+          "targets": 20324
+        },
+        "seconds": 0.35413560699998925,
+        "trials": [
+          0.33199257699993723,
+          0.35413560699998925,
+          0.37647274099981587
+        ],
+        "resident_payload_bytes": 46216
+      },
+      "test_delta_vs_rank": 7.458557564499202e-05,
+      "validation_delta_vs_rank": -0.00016218809368684362,
+      "test_delta_vs_frozen": -0.0380252735499389,
+      "test_delta_vs_continued_dense": 0.04105877109814804,
+      "speedup_vs_frozen_dense_native": 0.8243795659892295,
+      "speedup_vs_continued_dense_native": 0.8683551354946809
+    },
+    "fixed8_orthogonal": {
+      "checkpoint": {
+        "path": "benchmarks/data/compound-geometric-compression/fixed8_orthogonal.npz",
+        "sha256": "7182cca3b4bdbde4619a8035aa2b4da0d8541648cb05b0fe9c6db8004b3c7e01",
+        "bytes": 36494,
+        "metadata_path": "benchmarks/data/compound-geometric-compression/fixed8_orthogonal.json",
+        "metadata_sha256": "4ef49dd587dadafa05c5e100869d88c4b1113fddff37c2ba6ea953ab95267780",
+        "metadata_bytes": 1811,
+        "total_bytes": 38305
+      },
+      "packed_payload_bytes": 22735,
+      "packed_payload_reduction_vs_original": 0.6561762748775029,
+      "serialized_reduction_vs_original": 0.4417157348568763,
+      "resident_reduction_vs_original": 0.30107071562518906,
+      "evaluation": {
+        "validation": {
+          "nll": 2.015259932483377,
+          "perplexity": 7.502677317313181,
+          "accuracy": 0.40122029227968314,
+          "targets": 20323
+        },
+        "test": {
+          "nll": 1.9579683593964643,
+          "perplexity": 7.084918425577933,
+          "accuracy": 0.41970084629010035,
+          "targets": 20324
+        },
+        "seconds": 0.30150800900014474,
+        "trials": [
+          0.28320624600019073,
+          0.3168137460002072,
+          0.30150800900014474
+        ],
+        "resident_payload_bytes": 46216
+      },
+      "test_delta_vs_rank": 9.043556868104652e-05,
+      "validation_delta_vs_rank": 6.511693591493284e-05,
+      "test_delta_vs_frozen": -0.038009423556902844,
+      "test_delta_vs_continued_dense": 0.041074621091184094,
+      "speedup_vs_frozen_dense_native": 0.9682733104441127,
+      "speedup_vs_continued_dense_native": 1.0199247244534029
+    }
+  },
+  "scope": "Actual validation-selected fine-tuned hybrid rank factors, fixed standard 8-bit direct/orthogonal policies (no additional fit or test-based choice), actual packed checkpoint plus config, expand only low-rank factors on load, exact padded attention layout and same native quantum circuit backend on matched dense controls. Reused test corpus exploratory. No generic/fault-tolerant/comparable continued-dense superiority claim."
+}

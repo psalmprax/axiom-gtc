@@ -1,0 +1,239 @@
+{
+  "source_GTC_commit": "5b08c3b78c4671a0a1ac918f090cc4f2beff0beb",
+  "source_sha256": {
+    "src/axiom_gtc/native_bchx.py": "defed43295f9463ada3194542e91ed26fb24ab79c7bcd32ab19634ddca030a6f",
+    "src/axiom_gtc/bch_css_decoder.py": "fc2b71f3802be269683d0751b563337aa22a775c7250d699f1cdb48bb15b6284",
+    "src/axiom_gtc/parity_highrate_css64.py": "a489a1a525b877659e7a940163c5990679801638db2b1ac2765c6cb6f197619d",
+    "native/bchx/bchx.c": "75728c843d535111de2be556338a28a0b1cdb5fafb42fa31c69c5a33848698b3",
+    "native/bchx/build.sh": "08a0749a7e0f4aad8a9bbafd9ac7a458a22a69a68279e7bf183c85403595bfb2",
+    "native/bchx/bin/linux-x86_64/libbchx.so": "232e310365111d258b1df43455ee8f4176d00d96bd2003f4763db0650a7047b7",
+    "benchmarks/native_bchx_benchmark.py": "41d37287bab082d6a1097c18406e8945891f6fc87cce668db566724f04648e6d"
+  },
+  "target_graph_mask": 5123,
+  "seed": 261226,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "native_binary_sha256": "232e310365111d258b1df43455ee8f4176d00d96bd2003f4763db0650a7047b7",
+  "native_binary_bytes": 18192,
+  "native_verified_load_seconds": 0.0006091529999139311,
+  "setup": {
+    "python_pure": {
+      "setup_seconds": 0.0049717319998308085,
+      "incremental_python_traced_retained_bytes": 78068,
+      "incremental_python_traced_peak_bytes": 81804,
+      "X_only_axis_setup": {
+        "setup_seconds": 0.0035309489999235666,
+        "incremental_python_traced_retained_bytes": 53404,
+        "incremental_python_traced_peak_bytes": 59692
+      }
+    },
+    "native_pure": {
+      "setup_seconds": 0.00415579099990282,
+      "incremental_python_traced_retained_bytes": 15136,
+      "incremental_python_traced_peak_bytes": 65648,
+      "native_context_bytes": 5920,
+      "native_cache_entries": 0,
+      "retained_python_plus_native_bytes": 21056
+    },
+    "python_hybrid2": {
+      "setup_seconds": 0.05882959900009155,
+      "incremental_python_traced_retained_bytes": 690672,
+      "incremental_python_traced_peak_bytes": 695864,
+      "X_only_axis_setup": {
+        "setup_seconds": 0.027468109999972512,
+        "incremental_python_traced_retained_bytes": 254316,
+        "incremental_python_traced_peak_bytes": 261984
+      }
+    },
+    "native_hybrid2": {
+      "setup_seconds": 0.004015488000050027,
+      "incremental_python_traced_retained_bytes": 6076,
+      "incremental_python_traced_peak_bytes": 59868,
+      "native_context_bytes": 104224,
+      "native_cache_entries": 2017,
+      "retained_python_plus_native_bytes": 110300
+    }
+  },
+  "matched_panels": {
+    "dominant_0_2": {
+      "queries": 4096,
+      "admitted": 4096,
+      "abstentions": 0,
+      "all_outputs_identical": true,
+      "trial_seconds": {
+        "python_pure": [
+          0.4074406669999462,
+          0.30868239500000527,
+          0.4152968559999408,
+          0.3933294299999943,
+          0.3621349810000538
+        ],
+        "native_pure": [
+          0.009549483999990116,
+          0.01348430199982431,
+          0.009876863000044978,
+          0.01054775000011432,
+          0.010908857999993415
+        ],
+        "python_hybrid2": [
+          0.37982377699995595,
+          0.3243491189998622,
+          0.4870609060001243,
+          0.3271916710000369,
+          0.2832858670001315
+        ],
+        "native_hybrid2": [
+          0.008451686999933372,
+          0.008624981000139087,
+          0.010759988000017984,
+          0.011360424000031344,
+          0.008963560999973197
+        ],
+        "native_pure_batch": [
+          0.0013736849998622347,
+          0.001287634000163962,
+          0.001524066000001767,
+          0.0016312379998453252,
+          0.0014781899999434245
+        ],
+        "native_hybrid2_batch": [
+          0.001039558999991641,
+          0.001101784999946176,
+          0.001208124000186217,
+          0.0024703010001303483,
+          0.0013459420001709077
+        ]
+      },
+      "medians_seconds": {
+        "python_pure": 0.3933294299999943,
+        "native_pure": 0.01054775000011432,
+        "python_hybrid2": 0.3271916710000369,
+        "native_hybrid2": 0.008963560999973197,
+        "native_pure_batch": 0.0014781899999434245,
+        "native_hybrid2_batch": 0.001208124000186217
+      },
+      "speedup_vs_python_hybrid2": {
+        "python_pure": 0.8318514864246024,
+        "native_pure": 31.02004417970569,
+        "python_hybrid2": 1.0,
+        "native_hybrid2": 36.5024202993671,
+        "native_pure_batch": 221.3461537505731,
+        "native_hybrid2_batch": 270.82623219934743
+      }
+    },
+    "mixed_0_10": {
+      "queries": 4096,
+      "admitted": 2629,
+      "abstentions": 1467,
+      "all_outputs_identical": true,
+      "trial_seconds": {
+        "python_pure": [
+          0.44108296200010955,
+          0.3895230130001437,
+          0.4193939249998948,
+          0.44934421099992505,
+          0.5227970990001722
+        ],
+        "native_pure": [
+          0.014073550000148316,
+          0.009872593999944002,
+          0.009721533999936582,
+          0.010271294000176567,
+          0.010315175999949133
+        ],
+        "python_hybrid2": [
+          0.4167752189998737,
+          0.3708194859998457,
+          0.38609597600020606,
+          0.44949893199986946,
+          0.4736539799998809
+        ],
+        "native_hybrid2": [
+          0.0124760950000109,
+          0.00994363799986786,
+          0.01010388999998213,
+          0.011065452000138976,
+          0.012732608000078471
+        ],
+        "native_pure_batch": [
+          0.0027463680000892055,
+          0.002530261999936556,
+          0.00301734699996814,
+          0.0026262829999268433,
+          0.002913251000109085
+        ],
+        "native_hybrid2_batch": [
+          0.002564937999977701,
+          0.002490207999926497,
+          0.0028651500001615204,
+          0.0027739390000078856,
+          0.0028745980000621785
+        ]
+      },
+      "medians_seconds": {
+        "python_pure": 0.44108296200010955,
+        "native_pure": 0.010271294000176567,
+        "python_hybrid2": 0.4167752189998737,
+        "native_hybrid2": 0.011065452000138976,
+        "native_pure_batch": 0.0027463680000892055,
+        "native_hybrid2_batch": 0.0027739390000078856
+      },
+      "speedup_vs_python_hybrid2": {
+        "python_pure": 0.9448907686435872,
+        "native_pure": 40.57670036440483,
+        "python_hybrid2": 1.0,
+        "native_hybrid2": 37.66454537913492,
+        "native_pure_batch": 151.7550521220522,
+        "native_hybrid2_batch": 150.24671378811462
+      }
+    }
+  },
+  "logical_ambiguity": {
+    "errors": [
+      20401356804,
+      9944247181835763712
+    ],
+    "shared_syndrome": 2909136036,
+    "chosen": 20401356804,
+    "residual_logical_X_masks": [
+      0,
+      178
+    ]
+  },
+  "exhaustive_weight_le3": {
+    "physical_masks": 43745,
+    "all_exact_logical_classes": true,
+    "python_seconds": 6.7112165619998905,
+    "native_batch_seconds": 0.06879624499993042,
+    "ratio": 97.55207659962659
+  },
+  "generic_graph_controls": [
+    {
+      "target_mask": 1,
+      "queries": 512,
+      "identical": true
+    },
+    {
+      "target_mask": 3,
+      "queries": 512,
+      "identical": true
+    },
+    {
+      "target_mask": 7,
+      "queries": 512,
+      "identical": true
+    },
+    {
+      "target_mask": 63,
+      "queries": 512,
+      "identical": true
+    },
+    {
+      "target_mask": 5123,
+      "queries": 512,
+      "identical": true
+    }
+  ],
+  "scope": "Same physical minimum-weight X syndrome-only queries, identical uint64 outputs and bool validity, includes Python conversion or native array output allocation; setup excluded from warm queries, reported separately. Native C context bytes exact allocated sizeof+hash table capacity, excludes allocator overhead and shared/library/Python/code objects. No Z, physical gate extraction or hardware claim. No whole-process RSS claimed."
+}

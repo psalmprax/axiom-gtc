@@ -1,0 +1,26 @@
+{
+  "schema": "axiom-gtc.root-css64-native.v1",
+  "source_GTC_commit": "fc92e33e0c4e0645009e5d03c9249d63c7413e76",
+  "source_APEDP_commit": "c2859609db5596bbd2c5037c6385560a8172f414",
+  "source_APEDP_family_sha256": "cb69ddfde72616985e9bdbb25b9dc65c623eb70ad9b066c5be727003317c7514",
+  "source_APEDP_tightening_sha256": "8c43bd87d4bfaf6262620b7d90f8e688e1ca0c07d6fbd38ff7c53a71b9d09124",
+  "binary_path": "native/root-css64/bin/linux-x86_64/root-css64",
+  "binary_sha256": "068557b4644ca29f7e07a614591b4d17bd1eb9770a1a00072fdc1c4fde6591dc",
+  "binary_size_bytes": 22696,
+  "git_executable_mode": "100755",
+  "target": "Linux x86_64 (ELF PIE, stripped, dynamic glibc >= 2.35; no GPU/AVX requirement)",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "compiler_flags": "-O3 -std=c11 -Wall -Wextra -Werror -Wl,--build-id=none -s -lm",
+  "source_sha256": {
+    "native/root-css64/root_css64.c": "5a465c4669c9da1a15533007519d7e592688518c20df9ebe230fc75b3bfd6bc7",
+    "native/root-css64/geometry.h": "1190fbcbf4feb0a8e161723d59c873a0fa2d595e9395caa34bee70f704841dc9",
+    "native/root-css64/generate.py": "af36ebf2e75602531fa281cb125fe285b82717f5e34ddb8836c0c88aec53d20a",
+    "native/root-css64/build.sh": "9995e00c81794830e61793b09bf68d5ecb7cfa065af851c0cf03de3ed0627cae",
+    "native/css64/css64.c": "72c6494987c00c13e6e38fec9396e65c0620d98b15efe888ec1bd1c711706368",
+    "src/axiom_gtc/root_css64.py": "27b0fb8e3e26afed7965fcc69528c3c6975dda3677b4f0f3a651d296d0a0c271",
+    "src/axiom_gtc/css_code_sector.py": "2f104c16cd194c77df856a6bd0ca5cdfaf58816b2d3a23f405a93092ff073f79"
+  },
+  "build_reproduced_byte_identical": true,
+  "windows_native_binary": false,
+  "scope": "Fixed root-family CSS sector; ideal Pauli/syndrome, numeric amplitudes and abstract logical gates, radius-three bounded decoder. No full arbitrary materialization or hardware claim."
+}

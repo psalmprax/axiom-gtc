@@ -1,0 +1,20 @@
+{
+  "schema": "axiom-gtc.native-zml32.v1",
+  "source_GTC_commit": "99d432925ba74084942c191dd85f07a0e3bee0d7",
+  "binary_path": "native/zml32/bin/linux-x86_64/libzml32.so",
+  "binary_sha256": "b584744cfd8be96fd52a8cd0a232dede9edcf4487a123ad09591e172d7c004b9",
+  "binary_size_bytes": 18272,
+  "git_executable_mode": "100755",
+  "target": "Linux x86_64, ELF shared object, stripped, glibc >= 2.2.5, no GPU/AVX requirement",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "compiler_flags": "-O3 -std=c11 -Wall -Wextra -Werror -fPIC -shared -Wl,--build-id=none -s",
+  "source_sha256": {
+    "src/axiom_gtc/native_zml32.py": "58dda18b44397ef15af0f8c9e76776a3772bcb41ae4302b56a459d723d344706",
+    "src/axiom_gtc/packed_z_ml.py": "c651d665c00b246286b4252e9bc57d2ab16a76d031dd1e79d681e6d72ed6b213",
+    "native/zml32/zml32.c": "c1af98d53dfd571102368505a251bce0b66c5136d2f4e4fa0ed11ebd0ff79406",
+    "native/zml32/build.sh": "60abec5b7ad356168bffd8a4004950b58260944252e65f1b9ed02d692d427ca0"
+  },
+  "build_reproduced_byte_identical": true,
+  "windows_native_binary": false,
+  "scope": "Native exact truncated weight<=4 independent-Z ML group/sort and uint32 packed lookup; full logical quotient and deterministic tie/first representative unchanged. No guarantee above weight4 or hardware claim."
+}

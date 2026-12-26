@@ -1,0 +1,147 @@
+{
+  "schema": "gtc-integrated-rational-1",
+  "model_id": "6b35cf8c9df4c28274ad0860542063144cfe674dd494d7cad43a3a4d60610d7a",
+  "records": {
+    "triangle": {
+      "task": "triangle",
+      "plan": [
+        "base",
+        "height",
+        "*",
+        "2",
+        "/",
+        "EOS"
+      ],
+      "expression": "x*y/2",
+      "roles": [
+        "base",
+        "height"
+      ],
+      "schema": "gtc-integrated-rational-1"
+    },
+    "variance": {
+      "task": "variance",
+      "plan": [
+        "aa",
+        "ab",
+        "-",
+        "2",
+        "pow",
+        "4",
+        "/",
+        "EOS"
+      ],
+      "expression": "x**2/4 - x*y/2 + y**2/4",
+      "roles": [
+        "aa",
+        "ab"
+      ],
+      "schema": "gtc-integrated-rational-1"
+    },
+    "tangent": {
+      "task": "tangent",
+      "plan": [
+        "opposite",
+        "adjacent",
+        "/",
+        "EOS"
+      ],
+      "expression": "x/y",
+      "roles": [
+        "opposite",
+        "adjacent"
+      ],
+      "schema": "gtc-integrated-rational-1"
+    },
+    "kinetic": {
+      "task": "kinetic",
+      "plan": [
+        "mass",
+        "velocity",
+        "2",
+        "pow",
+        "*",
+        "2",
+        "/",
+        "EOS"
+      ],
+      "expression": "x*y**2/2",
+      "roles": [
+        "mass",
+        "velocity"
+      ],
+      "schema": "gtc-integrated-rational-1"
+    },
+    "vertex": {
+      "task": "vertex",
+      "plan": [
+        "0",
+        "lin",
+        "-",
+        "2",
+        "quad",
+        "*",
+        "/",
+        "EOS"
+      ],
+      "expression": "-y/(2*x)",
+      "roles": [
+        "quad",
+        "lin"
+      ],
+      "schema": "gtc-integrated-rational-1"
+    },
+    "density": {
+      "task": "density",
+      "plan": [
+        "mass",
+        "volume",
+        "/",
+        "EOS"
+      ],
+      "expression": "x/y",
+      "roles": [
+        "mass",
+        "volume"
+      ],
+      "schema": "gtc-integrated-rational-1"
+    },
+    "complement": {
+      "task": "complement",
+      "plan": [
+        "1",
+        "numone",
+        "denone",
+        "/",
+        "-",
+        "EOS"
+      ],
+      "expression": "(-x + y)/y",
+      "roles": [
+        "numone",
+        "denone"
+      ],
+      "schema": "gtc-integrated-rational-1"
+    },
+    "spring": {
+      "task": "spring",
+      "plan": [
+        "spring",
+        "displacement",
+        "2",
+        "pow",
+        "*",
+        "2",
+        "/",
+        "EOS"
+      ],
+      "expression": "x*y**2/2",
+      "roles": [
+        "spring",
+        "displacement"
+      ],
+      "schema": "gtc-integrated-rational-1"
+    }
+  },
+  "digest": "3b243434fd39924ae4adf21f639fa54321a2f0a87f62b6281e9b65bd6d45fc83"
+}

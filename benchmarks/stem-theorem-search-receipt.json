@@ -1,0 +1,469 @@
+{
+  "scope": "Constructive propositional theorem search, explicit natural-deduction proof terms, proof-action ranking learned from training search traces. Heldout template combinations, negative controls including nonconstructive classically-valid formulas. Equal depth/node caps, independent term type checker and Lean export, no full theorem proving or quantum advantage claim.",
+  "sizes": {
+    "train": 260,
+    "validation": 65,
+    "test": 132,
+    "negative": 64
+  },
+  "train_states": 1670,
+  "validation_states": 468,
+  "data_sha256": "87e0603611d7c0374162f383dd3ff45edcf6d091c670c958293de6e75df0c1bb",
+  "baseline": {
+    "heldout": {
+      "cases": 132,
+      "proved": 126,
+      "nodes": 3165,
+      "seconds": 0.01856735799992748
+    },
+    "negative": {
+      "cases": 64,
+      "proved": 0,
+      "nodes": 236,
+      "seconds": 0.0007265829999596463
+    }
+  },
+  "seeds": {
+    "261260": {
+      "hybrid": {
+        "parameters": 18692,
+        "history": [
+          {
+            "epoch": 1,
+            "validation_nll": 1.333983319437402,
+            "validation_action_accuracy": 0.6260683760683761,
+            "seconds": 1.300223488999336,
+            "steps": 105
+          },
+          {
+            "epoch": 2,
+            "validation_nll": 0.9491100168635702,
+            "validation_action_accuracy": 0.6730769230769231,
+            "seconds": 2.611893493998423,
+            "steps": 210
+          },
+          {
+            "epoch": 3,
+            "validation_nll": 0.8223296709549732,
+            "validation_action_accuracy": 0.6752136752136753,
+            "seconds": 4.007361186998423,
+            "steps": 315
+          },
+          {
+            "epoch": 4,
+            "validation_nll": 0.7790831215361245,
+            "validation_action_accuracy": 0.7008547008547008,
+            "seconds": 5.184616273999836,
+            "steps": 420
+          },
+          {
+            "epoch": 5,
+            "validation_nll": 0.727072598078312,
+            "validation_action_accuracy": 0.7008547008547008,
+            "seconds": 6.3938735250014815,
+            "steps": 525
+          },
+          {
+            "epoch": 6,
+            "validation_nll": 0.7474489033731639,
+            "validation_action_accuracy": 0.7136752136752137,
+            "seconds": 7.599318371002028,
+            "steps": 630
+          },
+          {
+            "epoch": 7,
+            "validation_nll": 0.7790642574302151,
+            "validation_action_accuracy": 0.7029914529914529,
+            "seconds": 8.788422897002647,
+            "steps": 735
+          },
+          {
+            "epoch": 8,
+            "validation_nll": 0.7420677007772983,
+            "validation_action_accuracy": 0.7307692307692307,
+            "seconds": 9.990526251003303,
+            "steps": 840
+          },
+          {
+            "epoch": 9,
+            "validation_nll": 0.7553004230189527,
+            "validation_action_accuracy": 0.7200854700854701,
+            "seconds": 11.217183726002304,
+            "steps": 945
+          },
+          {
+            "epoch": 10,
+            "validation_nll": 0.8439440611335967,
+            "validation_action_accuracy": 0.6709401709401709,
+            "seconds": 12.436540084001763,
+            "steps": 1050
+          },
+          {
+            "epoch": 11,
+            "validation_nll": 0.7375233693000598,
+            "validation_action_accuracy": 0.7286324786324786,
+            "seconds": 13.707526583001936,
+            "steps": 1155
+          },
+          {
+            "epoch": 12,
+            "validation_nll": 0.8161285137518858,
+            "validation_action_accuracy": 0.7072649572649573,
+            "seconds": 14.882067044002497,
+            "steps": 1260
+          }
+        ],
+        "best_epoch": 5,
+        "training_seconds": 14.882067044002497,
+        "steps": 1260,
+        "checkpoint": "benchmarks/data/stem-theorem-checkpoints/stem-theorem-hybrid-261260.npz",
+        "sha256": "96687a063b612f2c48189609e0fd6e33c70f6e9ac99d7b37ae75889cebcd21f8",
+        "search": {
+          "heldout": {
+            "cases": 132,
+            "proved": 112,
+            "nodes": 4243,
+            "seconds": 1.6068707239999185
+          },
+          "negative": {
+            "cases": 64,
+            "proved": 0,
+            "nodes": 236,
+            "seconds": 0.02813191299992468
+          },
+          "scored_states": 1551
+        }
+      },
+      "classical": {
+        "parameters": 18679,
+        "history": [
+          {
+            "epoch": 1,
+            "validation_nll": 1.3177480076113317,
+            "validation_action_accuracy": 0.6303418803418803,
+            "seconds": 0.6997285079999074,
+            "steps": 105
+          },
+          {
+            "epoch": 2,
+            "validation_nll": 0.9620645932662182,
+            "validation_action_accuracy": 0.6688034188034188,
+            "seconds": 1.3842472360015563,
+            "steps": 210
+          },
+          {
+            "epoch": 3,
+            "validation_nll": 0.8432137258032448,
+            "validation_action_accuracy": 0.6752136752136753,
+            "seconds": 2.079243305002592,
+            "steps": 315
+          },
+          {
+            "epoch": 4,
+            "validation_nll": 0.8052292715789925,
+            "validation_action_accuracy": 0.6944444444444444,
+            "seconds": 2.7198130680037593,
+            "steps": 420
+          },
+          {
+            "epoch": 5,
+            "validation_nll": 0.7223533641578804,
+            "validation_action_accuracy": 0.7008547008547008,
+            "seconds": 3.358346640003674,
+            "steps": 525
+          },
+          {
+            "epoch": 6,
+            "validation_nll": 0.7838071992254665,
+            "validation_action_accuracy": 0.7136752136752137,
+            "seconds": 4.053296566003837,
+            "steps": 630
+          },
+          {
+            "epoch": 7,
+            "validation_nll": 0.7705801055472121,
+            "validation_action_accuracy": 0.6987179487179487,
+            "seconds": 4.704797296004244,
+            "steps": 735
+          },
+          {
+            "epoch": 8,
+            "validation_nll": 0.7018736249361283,
+            "validation_action_accuracy": 0.7307692307692307,
+            "seconds": 5.37462416600556,
+            "steps": 840
+          },
+          {
+            "epoch": 9,
+            "validation_nll": 0.8461848897302252,
+            "validation_action_accuracy": 0.7051282051282052,
+            "seconds": 6.071757251005465,
+            "steps": 945
+          },
+          {
+            "epoch": 10,
+            "validation_nll": 0.801431455800676,
+            "validation_action_accuracy": 0.688034188034188,
+            "seconds": 6.785291541005336,
+            "steps": 1050
+          },
+          {
+            "epoch": 11,
+            "validation_nll": 0.7406566907198001,
+            "validation_action_accuracy": 0.7264957264957265,
+            "seconds": 7.550126045003708,
+            "steps": 1155
+          },
+          {
+            "epoch": 12,
+            "validation_nll": 0.7854274261710991,
+            "validation_action_accuracy": 0.7051282051282052,
+            "seconds": 8.352609651004059,
+            "steps": 1260
+          }
+        ],
+        "best_epoch": 8,
+        "training_seconds": 8.352609651004059,
+        "steps": 1260,
+        "checkpoint": "benchmarks/data/stem-theorem-checkpoints/stem-theorem-classical-261260.npz",
+        "sha256": "f90ec09304918d9a03d20155106c252e51a35d24d543b32bc719d780771181fa",
+        "search": {
+          "heldout": {
+            "cases": 132,
+            "proved": 112,
+            "nodes": 4352,
+            "seconds": 1.0929669490001288
+          },
+          "negative": {
+            "cases": 64,
+            "proved": 0,
+            "nodes": 236,
+            "seconds": 0.020831973999975162
+          },
+          "scored_states": 1515
+        }
+      }
+    },
+    "261261": {
+      "hybrid": {
+        "parameters": 18692,
+        "history": [
+          {
+            "epoch": 1,
+            "validation_nll": 1.520643355499985,
+            "validation_action_accuracy": 0.561965811965812,
+            "seconds": 1.277889352999864,
+            "steps": 105
+          },
+          {
+            "epoch": 2,
+            "validation_nll": 0.9570293258398007,
+            "validation_action_accuracy": 0.6517094017094017,
+            "seconds": 2.4437127729997883,
+            "steps": 210
+          },
+          {
+            "epoch": 3,
+            "validation_nll": 0.8987147787697295,
+            "validation_action_accuracy": 0.6816239316239316,
+            "seconds": 3.6413935829996262,
+            "steps": 315
+          },
+          {
+            "epoch": 4,
+            "validation_nll": 0.8256149223217597,
+            "validation_action_accuracy": 0.6837606837606838,
+            "seconds": 4.879208036000591,
+            "steps": 420
+          },
+          {
+            "epoch": 5,
+            "validation_nll": 0.8242282841959571,
+            "validation_action_accuracy": 0.7243589743589743,
+            "seconds": 6.691282783001498,
+            "steps": 525
+          },
+          {
+            "epoch": 6,
+            "validation_nll": 0.7714974666253115,
+            "validation_action_accuracy": 0.7329059829059829,
+            "seconds": 8.406297391002681,
+            "steps": 630
+          },
+          {
+            "epoch": 7,
+            "validation_nll": 0.9012252629822136,
+            "validation_action_accuracy": 0.7051282051282052,
+            "seconds": 9.74229635200254,
+            "steps": 735
+          },
+          {
+            "epoch": 8,
+            "validation_nll": 0.8398317083334311,
+            "validation_action_accuracy": 0.7029914529914529,
+            "seconds": 10.987314019002042,
+            "steps": 840
+          },
+          {
+            "epoch": 9,
+            "validation_nll": 0.8109946925925393,
+            "validation_action_accuracy": 0.7414529914529915,
+            "seconds": 12.182196617002319,
+            "steps": 945
+          },
+          {
+            "epoch": 10,
+            "validation_nll": 0.8907872252484672,
+            "validation_action_accuracy": 0.717948717948718,
+            "seconds": 13.389626436002345,
+            "steps": 1050
+          },
+          {
+            "epoch": 11,
+            "validation_nll": 0.8298168424357716,
+            "validation_action_accuracy": 0.7072649572649573,
+            "seconds": 14.593942193000657,
+            "steps": 1155
+          },
+          {
+            "epoch": 12,
+            "validation_nll": 0.9023729071148441,
+            "validation_action_accuracy": 0.7158119658119658,
+            "seconds": 15.909358789001544,
+            "steps": 1260
+          }
+        ],
+        "best_epoch": 6,
+        "training_seconds": 15.909358789001544,
+        "steps": 1260,
+        "checkpoint": "benchmarks/data/stem-theorem-checkpoints/stem-theorem-hybrid-261261.npz",
+        "sha256": "2513ca77dbbfbbe9f9d859650b12863605e790eb03d89d39705742374e8fefb1",
+        "search": {
+          "heldout": {
+            "cases": 132,
+            "proved": 112,
+            "nodes": 4099,
+            "seconds": 1.6640526840001257
+          },
+          "negative": {
+            "cases": 64,
+            "proved": 0,
+            "nodes": 236,
+            "seconds": 0.029524389000016527
+          },
+          "scored_states": 1457
+        }
+      },
+      "classical": {
+        "parameters": 18679,
+        "history": [
+          {
+            "epoch": 1,
+            "validation_nll": 1.5318075209601312,
+            "validation_action_accuracy": 0.5726495726495726,
+            "seconds": 0.7712950109994381,
+            "steps": 105
+          },
+          {
+            "epoch": 2,
+            "validation_nll": 0.9634784480445405,
+            "validation_action_accuracy": 0.6666666666666666,
+            "seconds": 1.6249697780001497,
+            "steps": 210
+          },
+          {
+            "epoch": 3,
+            "validation_nll": 0.8423448189710959,
+            "validation_action_accuracy": 0.7136752136752137,
+            "seconds": 2.4333512829994106,
+            "steps": 315
+          },
+          {
+            "epoch": 4,
+            "validation_nll": 0.7991713501958766,
+            "validation_action_accuracy": 0.6944444444444444,
+            "seconds": 3.173667755000224,
+            "steps": 420
+          },
+          {
+            "epoch": 5,
+            "validation_nll": 0.8411361829847352,
+            "validation_action_accuracy": 0.7158119658119658,
+            "seconds": 3.936074119001887,
+            "steps": 525
+          },
+          {
+            "epoch": 6,
+            "validation_nll": 0.7834689772536612,
+            "validation_action_accuracy": 0.717948717948718,
+            "seconds": 4.724469576002093,
+            "steps": 630
+          },
+          {
+            "epoch": 7,
+            "validation_nll": 0.8637754843275771,
+            "validation_action_accuracy": 0.7158119658119658,
+            "seconds": 5.370475948003332,
+            "steps": 735
+          },
+          {
+            "epoch": 8,
+            "validation_nll": 0.8393091212989937,
+            "validation_action_accuracy": 0.6987179487179487,
+            "seconds": 6.1237276950018895,
+            "steps": 840
+          },
+          {
+            "epoch": 9,
+            "validation_nll": 0.7699532461726767,
+            "validation_action_accuracy": 0.7286324786324786,
+            "seconds": 6.959862341003145,
+            "steps": 945
+          },
+          {
+            "epoch": 10,
+            "validation_nll": 0.831033939989204,
+            "validation_action_accuracy": 0.717948717948718,
+            "seconds": 7.630959508004025,
+            "steps": 1050
+          },
+          {
+            "epoch": 11,
+            "validation_nll": 0.7828837829267877,
+            "validation_action_accuracy": 0.7243589743589743,
+            "seconds": 8.317588881004895,
+            "steps": 1155
+          },
+          {
+            "epoch": 12,
+            "validation_nll": 0.8738280575499575,
+            "validation_action_accuracy": 0.6987179487179487,
+            "seconds": 9.04162816500525,
+            "steps": 1260
+          }
+        ],
+        "best_epoch": 9,
+        "training_seconds": 9.04162816500525,
+        "steps": 1260,
+        "checkpoint": "benchmarks/data/stem-theorem-checkpoints/stem-theorem-classical-261261.npz",
+        "sha256": "578bf57137fc1bea266978c542489361a2eae00ee2fab3e3295597e0ebd0898c",
+        "search": {
+          "heldout": {
+            "cases": 132,
+            "proved": 113,
+            "nodes": 4254,
+            "seconds": 1.259061481000117
+          },
+          "negative": {
+            "cases": 64,
+            "proved": 0,
+            "nodes": 236,
+            "seconds": 0.01940888699982679
+          },
+          "scored_states": 1750
+        }
+      }
+    }
+  },
+  "lean_theorems_exported": 575
+}

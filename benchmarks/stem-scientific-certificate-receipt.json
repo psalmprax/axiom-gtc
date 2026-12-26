@@ -1,0 +1,288 @@
+{
+  "scope": "Rationalized clean selected equations only. Coefficient arithmetic used for representation; learned hybrid/classical carry and product models evaluate polynomial terms and reduce fractions. Independent Fraction oracle compares predictions. No claim that noisy real coefficients are exact.",
+  "points": [
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "selected_cases": [
+    0,
+    4,
+    7
+  ],
+  "seeds": {
+    "261229": {
+      "hybrid": [
+        {
+          "case": 0,
+          "features": [
+            "1",
+            "z^2",
+            "x*z"
+          ],
+          "denominator": null,
+          "coefficients": [
+            "2",
+            "3",
+            "-1"
+          ],
+          "exact": 16,
+          "points": 16
+        },
+        {
+          "case": 4,
+          "features": [
+            "1",
+            "x",
+            "x*z"
+          ],
+          "denominator": "x",
+          "coefficients": [
+            "3",
+            "3",
+            "-1",
+            "1/5"
+          ],
+          "exact": 16,
+          "points": 16
+        },
+        {
+          "case": 7,
+          "features": [
+            "x",
+            "z",
+            "x*z"
+          ],
+          "denominator": "z^2",
+          "coefficients": [
+            "-2",
+            "3",
+            "3",
+            "1/2"
+          ],
+          "exact": 16,
+          "points": 16
+        }
+      ],
+      "classical": [
+        {
+          "case": 0,
+          "features": [
+            "1",
+            "z^2",
+            "x*z"
+          ],
+          "denominator": null,
+          "coefficients": [
+            "2",
+            "3",
+            "-1"
+          ],
+          "exact": 16,
+          "points": 16
+        },
+        {
+          "case": 4,
+          "features": [
+            "1",
+            "x",
+            "x*z"
+          ],
+          "denominator": "x",
+          "coefficients": [
+            "3",
+            "3",
+            "-1",
+            "1/5"
+          ],
+          "exact": 16,
+          "points": 16
+        },
+        {
+          "case": 7,
+          "features": [
+            "x",
+            "z",
+            "x*z"
+          ],
+          "denominator": "z^2",
+          "coefficients": [
+            "-2",
+            "3",
+            "3",
+            "1/2"
+          ],
+          "exact": 16,
+          "points": 16
+        }
+      ]
+    },
+    "261230": {
+      "hybrid": [
+        {
+          "case": 0,
+          "features": [
+            "1",
+            "z^2",
+            "x*z"
+          ],
+          "denominator": null,
+          "coefficients": [
+            "2",
+            "3",
+            "-1"
+          ],
+          "exact": 16,
+          "points": 16
+        },
+        {
+          "case": 4,
+          "features": [
+            "1",
+            "x",
+            "x*z"
+          ],
+          "denominator": "x",
+          "coefficients": [
+            "3",
+            "3",
+            "-1",
+            "1/5"
+          ],
+          "exact": 16,
+          "points": 16
+        },
+        {
+          "case": 7,
+          "features": [
+            "x",
+            "z",
+            "x*z"
+          ],
+          "denominator": "z^2",
+          "coefficients": [
+            "-2",
+            "3",
+            "3",
+            "1/2"
+          ],
+          "exact": 16,
+          "points": 16
+        }
+      ],
+      "classical": [
+        {
+          "case": 0,
+          "features": [
+            "1",
+            "z^2",
+            "x*z"
+          ],
+          "denominator": null,
+          "coefficients": [
+            "2",
+            "3",
+            "-1"
+          ],
+          "exact": 16,
+          "points": 16
+        },
+        {
+          "case": 4,
+          "features": [
+            "1",
+            "x",
+            "x*z"
+          ],
+          "denominator": "x",
+          "coefficients": [
+            "3",
+            "3",
+            "-1",
+            "1/5"
+          ],
+          "exact": 16,
+          "points": 16
+        },
+        {
+          "case": 7,
+          "features": [
+            "x",
+            "z",
+            "x*z"
+          ],
+          "denominator": "z^2",
+          "coefficients": [
+            "-2",
+            "3",
+            "3",
+            "1/2"
+          ],
+          "exact": 16,
+          "points": 16
+        }
+      ]
+    }
+  }
+}

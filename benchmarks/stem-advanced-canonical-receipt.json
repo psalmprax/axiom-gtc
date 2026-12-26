@@ -1,0 +1,5449 @@
+{
+  "scope": "Controlled unordered keyword canonicalization only, generic sort of keyword tokens and role-binding pairs; no task-dependent rule lookup. De-duplicated training prompts and disjoint slot mappings, matched classical/quantum hybrid. Counterfactual audit identifies positional shortcut in raw pilot; this experiment tests representation fix, not arbitrary natural-language ordering or unseen task family.",
+  "canonicalized": true,
+  "epochs": 15,
+  "sizes": {
+    "train": 900,
+    "validation": 240,
+    "test": 360
+  },
+  "data_sha256": "0f43a08bebdf7f4af5f5da6dbe25e9fb649ae6518d2540f27ec3f83f0911890b",
+  "seeds": {
+    "261247": {
+      "hybrid": {
+        "parameters": 51881,
+        "history": [
+          {
+            "epoch": 1,
+            "steps": 38,
+            "validation_nll": 1.8951773239394365,
+            "seconds": 1.1423971159997564
+          },
+          {
+            "epoch": 2,
+            "steps": 76,
+            "validation_nll": 0.29382663157026645,
+            "seconds": 2.242465055999901
+          },
+          {
+            "epoch": 3,
+            "steps": 114,
+            "validation_nll": 0.04780881283646923,
+            "seconds": 3.6140736140000627
+          },
+          {
+            "epoch": 4,
+            "steps": 152,
+            "validation_nll": 0.021523185579453485,
+            "seconds": 4.863137791999634
+          },
+          {
+            "epoch": 5,
+            "steps": 190,
+            "validation_nll": 0.013619968130932017,
+            "seconds": 6.097510014000022
+          },
+          {
+            "epoch": 6,
+            "steps": 228,
+            "validation_nll": 0.009708648642240945,
+            "seconds": 7.496454083000231
+          },
+          {
+            "epoch": 7,
+            "steps": 266,
+            "validation_nll": 0.007388420150441639,
+            "seconds": 8.948818146000576
+          },
+          {
+            "epoch": 8,
+            "steps": 304,
+            "validation_nll": 0.00587209254124407,
+            "seconds": 10.241051975000232
+          },
+          {
+            "epoch": 9,
+            "steps": 342,
+            "validation_nll": 0.004802086848323628,
+            "seconds": 11.488095293999777
+          },
+          {
+            "epoch": 10,
+            "steps": 380,
+            "validation_nll": 0.004021213500429008,
+            "seconds": 12.5560300989996
+          },
+          {
+            "epoch": 11,
+            "steps": 418,
+            "validation_nll": 0.0034312191340377775,
+            "seconds": 13.793602781999425
+          },
+          {
+            "epoch": 12,
+            "steps": 456,
+            "validation_nll": 0.002975214272737503,
+            "seconds": 15.123879614999623
+          },
+          {
+            "epoch": 13,
+            "steps": 494,
+            "validation_nll": 0.0026072851871534928,
+            "seconds": 16.136592668999697
+          },
+          {
+            "epoch": 14,
+            "steps": 532,
+            "validation_nll": 0.0023075837989227246,
+            "seconds": 17.2079417369996
+          },
+          {
+            "epoch": 15,
+            "steps": 570,
+            "validation_nll": 0.0020612032799902607,
+            "seconds": 18.246858893999615
+          }
+        ],
+        "best_epoch": 15,
+        "training_seconds": 18.246858893999615,
+        "steps": 570,
+        "checkpoint": "benchmarks/data/stem-advanced-canonical-checkpoints/stem-advanced-hybrid-261247.npz",
+        "sha256": "99e27442590d9e334884ee4723275bf710f1b2b9945922d8aa3ab2231e3dc4ea",
+        "test": {
+          "domains": {
+            "calculus": {
+              "problems": 60,
+              "plan_exact": 60,
+              "all_three_exact": 60,
+              "individual_exact": 180,
+              "individual_total": 180
+            },
+            "geometry": {
+              "problems": 60,
+              "plan_exact": 60,
+              "all_three_exact": 60,
+              "individual_exact": 180,
+              "individual_total": 180
+            },
+            "algebra": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "linear_algebra": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "probability": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "statistics": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "number_theory": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "discrete": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "trigonometry": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "optimization": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "differential_equations": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "physics": {
+              "problems": 60,
+              "plan_exact": 60,
+              "all_three_exact": 60,
+              "individual_exact": 180,
+              "individual_total": 180
+            }
+          },
+          "tasks": {
+            "derivative": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "second_derivative": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "integral": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "chain": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "partial": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "line_slope": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "distance_sq": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "triangle": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "trapezoid": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "sphere": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "linear_root": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "discriminant": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "determinant": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "dot": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "independent_probability": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "complement": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "mean": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "variance": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "remainder": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "gcd": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "choose_two": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "permute_three": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "tangent": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "vertex": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "euler": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "kinetic": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "spring": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "heat": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "density": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "gas": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            }
+          },
+          "successful_samples": {
+            "derivative": {
+              "plan": [
+                "coef",
+                "power",
+                "*",
+                "point",
+                "power",
+                "1",
+                "-",
+                "pow",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 14,
+                "power": 4,
+                "point": 7
+              },
+              "expected": "19208",
+              "prompt": [
+                "task",
+                "calculus",
+                "derivative",
+                "first",
+                "monomial",
+                "given",
+                "slot46",
+                "coef",
+                "slot52",
+                "point",
+                "slot57",
+                "power",
+                "solve"
+              ]
+            },
+            "second_derivative": {
+              "plan": [
+                "coef",
+                "power",
+                "*",
+                "power",
+                "1",
+                "-",
+                "*",
+                "point",
+                "power",
+                "2",
+                "-",
+                "pow",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 5,
+                "power": 4,
+                "point": 8
+              },
+              "expected": "3840",
+              "prompt": [
+                "task",
+                "calculus",
+                "derivative",
+                "monomial",
+                "second",
+                "given",
+                "slot37",
+                "coef",
+                "slot53",
+                "point",
+                "slot55",
+                "power",
+                "solve"
+              ]
+            },
+            "integral": {
+              "plan": [
+                "coef",
+                "bound",
+                "power",
+                "1",
+                "+",
+                "pow",
+                "*",
+                "power",
+                "1",
+                "+",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 2,
+                "power": 4,
+                "bound": 3
+              },
+              "expected": "486/5",
+              "prompt": [
+                "task",
+                "calculus",
+                "definite",
+                "integral",
+                "monomial",
+                "given",
+                "slot8",
+                "bound",
+                "slot54",
+                "coef",
+                "slot25",
+                "power",
+                "solve"
+              ]
+            },
+            "chain": {
+              "plan": [
+                "2",
+                "slope",
+                "*",
+                "slope",
+                "point",
+                "*",
+                "offset",
+                "+",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "slope": 10,
+                "offset": 11,
+                "point": 17
+              },
+              "expected": "3620",
+              "prompt": [
+                "task",
+                "calculus",
+                "chain",
+                "derivative",
+                "square",
+                "given",
+                "slot58",
+                "offset",
+                "slot50",
+                "point",
+                "slot30",
+                "slope",
+                "solve"
+              ]
+            },
+            "partial": {
+              "plan": [
+                "2",
+                "coef",
+                "*",
+                "point",
+                "*",
+                "other",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 3,
+                "point": 17,
+                "other": 10
+              },
+              "expected": "1020",
+              "prompt": [
+                "task",
+                "calculus",
+                "derivative",
+                "partial",
+                "product",
+                "given",
+                "slot59",
+                "coef",
+                "slot37",
+                "other",
+                "slot18",
+                "point",
+                "solve"
+              ]
+            },
+            "line_slope": {
+              "plan": [
+                "ytwo",
+                "yone",
+                "-",
+                "xtwo",
+                "xone",
+                "-",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "xone": 7,
+                "yone": 16,
+                "xtwo": 16,
+                "ytwo": 5
+              },
+              "expected": "-11/9",
+              "prompt": [
+                "task",
+                "geometry",
+                "coordinate",
+                "line",
+                "slope",
+                "given",
+                "slot14",
+                "xone",
+                "slot49",
+                "xtwo",
+                "slot45",
+                "yone",
+                "slot36",
+                "ytwo",
+                "solve"
+              ]
+            },
+            "distance_sq": {
+              "plan": [
+                "xtwo",
+                "xone",
+                "-",
+                "2",
+                "pow",
+                "ytwo",
+                "yone",
+                "-",
+                "2",
+                "pow",
+                "+",
+                "EOS"
+              ],
+              "roles": {
+                "xone": 6,
+                "yone": 7,
+                "xtwo": 12,
+                "ytwo": 7
+              },
+              "expected": "36",
+              "prompt": [
+                "task",
+                "geometry",
+                "coordinate",
+                "distance",
+                "squared",
+                "given",
+                "slot58",
+                "xone",
+                "slot61",
+                "xtwo",
+                "slot7",
+                "yone",
+                "slot31",
+                "ytwo",
+                "solve"
+              ]
+            },
+            "triangle": {
+              "plan": [
+                "base",
+                "height",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "base": 4,
+                "height": 7
+              },
+              "expected": "14",
+              "prompt": [
+                "task",
+                "geometry",
+                "area",
+                "baseheight",
+                "triangle",
+                "given",
+                "slot47",
+                "base",
+                "slot17",
+                "height",
+                "solve"
+              ]
+            },
+            "trapezoid": {
+              "plan": [
+                "sideone",
+                "sidetwo",
+                "+",
+                "height",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "sideone": 7,
+                "sidetwo": 9,
+                "height": 17
+              },
+              "expected": "136",
+              "prompt": [
+                "task",
+                "geometry",
+                "area",
+                "parallels",
+                "trapezoid",
+                "given",
+                "slot5",
+                "height",
+                "slot35",
+                "sideone",
+                "slot59",
+                "sidetwo",
+                "solve"
+              ]
+            },
+            "sphere": {
+              "plan": [
+                "4",
+                "radius",
+                "3",
+                "pow",
+                "*",
+                "3",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "radius": 4
+              },
+              "expected": "256/3",
+              "prompt": [
+                "task",
+                "geometry",
+                "overpi",
+                "sphere",
+                "volume",
+                "given",
+                "slot54",
+                "radius",
+                "solve"
+              ]
+            },
+            "linear_root": {
+              "plan": [
+                "target",
+                "offset",
+                "-",
+                "coef",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 18,
+                "offset": 11,
+                "target": 8
+              },
+              "expected": "-1/6",
+              "prompt": [
+                "task",
+                "algebra",
+                "equation",
+                "linear",
+                "root",
+                "given",
+                "slot35",
+                "coef",
+                "slot31",
+                "offset",
+                "slot2",
+                "target",
+                "solve"
+              ]
+            },
+            "discriminant": {
+              "plan": [
+                "lin",
+                "2",
+                "pow",
+                "4",
+                "quad",
+                "*",
+                "constant",
+                "*",
+                "-",
+                "EOS"
+              ],
+              "roles": {
+                "quad": 16,
+                "lin": 4,
+                "constant": 17
+              },
+              "expected": "-1072",
+              "prompt": [
+                "task",
+                "algebra",
+                "compute",
+                "discriminant",
+                "quadratic",
+                "given",
+                "slot59",
+                "constant",
+                "slot17",
+                "lin",
+                "slot45",
+                "quad",
+                "solve"
+              ]
+            },
+            "determinant": {
+              "plan": [
+                "aa",
+                "bb",
+                "*",
+                "ab",
+                "ba",
+                "*",
+                "-",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 3,
+                "ab": 18,
+                "ba": 20,
+                "bb": 4
+              },
+              "expected": "-348",
+              "prompt": [
+                "task",
+                "linear_algebra",
+                "determinant",
+                "matrix",
+                "two",
+                "given",
+                "slot57",
+                "aa",
+                "slot45",
+                "ab",
+                "slot52",
+                "ba",
+                "slot42",
+                "bb",
+                "solve"
+              ]
+            },
+            "dot": {
+              "plan": [
+                "aa",
+                "ba",
+                "*",
+                "ab",
+                "bb",
+                "*",
+                "+",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 3,
+                "ab": 6,
+                "ba": 19,
+                "bb": 14
+              },
+              "expected": "141",
+              "prompt": [
+                "task",
+                "linear_algebra",
+                "inner",
+                "product",
+                "vector",
+                "given",
+                "slot4",
+                "aa",
+                "slot1",
+                "ab",
+                "slot27",
+                "ba",
+                "slot17",
+                "bb",
+                "solve"
+              ]
+            },
+            "independent_probability": {
+              "plan": [
+                "numone",
+                "denone",
+                "/",
+                "numtwo",
+                "dentwo",
+                "/",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "numone": 4,
+                "denone": 11,
+                "numtwo": 18,
+                "dentwo": 20
+              },
+              "expected": "18/55",
+              "prompt": [
+                "task",
+                "probability",
+                "independent",
+                "joint",
+                "probability",
+                "given",
+                "slot57",
+                "denone",
+                "slot39",
+                "dentwo",
+                "slot2",
+                "numone",
+                "slot40",
+                "numtwo",
+                "solve"
+              ]
+            },
+            "complement": {
+              "plan": [
+                "1",
+                "numone",
+                "denone",
+                "/",
+                "-",
+                "EOS"
+              ],
+              "roles": {
+                "numone": 16,
+                "denone": 17
+              },
+              "expected": "1/17",
+              "prompt": [
+                "task",
+                "probability",
+                "complement",
+                "event",
+                "probability",
+                "given",
+                "slot30",
+                "denone",
+                "slot8",
+                "numone",
+                "solve"
+              ]
+            },
+            "mean": {
+              "plan": [
+                "aa",
+                "ab",
+                "+",
+                "ba",
+                "+",
+                "3",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 13,
+                "ab": 2,
+                "ba": 3
+              },
+              "expected": "6",
+              "prompt": [
+                "task",
+                "statistics",
+                "mean",
+                "sample",
+                "three",
+                "given",
+                "slot8",
+                "aa",
+                "slot15",
+                "ab",
+                "slot59",
+                "ba",
+                "solve"
+              ]
+            },
+            "variance": {
+              "plan": [
+                "aa",
+                "ab",
+                "-",
+                "2",
+                "pow",
+                "4",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 14,
+                "ab": 17
+              },
+              "expected": "9/4",
+              "prompt": [
+                "task",
+                "statistics",
+                "population",
+                "two",
+                "variance",
+                "given",
+                "slot36",
+                "aa",
+                "slot47",
+                "ab",
+                "solve"
+              ]
+            },
+            "remainder": {
+              "plan": [
+                "dividend",
+                "divisor",
+                "mod",
+                "EOS"
+              ],
+              "roles": {
+                "dividend": 7,
+                "divisor": 3
+              },
+              "expected": "1",
+              "prompt": [
+                "task",
+                "number_theory",
+                "integer",
+                "modulo",
+                "remainder",
+                "given",
+                "slot34",
+                "dividend",
+                "slot12",
+                "divisor",
+                "solve"
+              ]
+            },
+            "gcd": {
+              "plan": [
+                "aa",
+                "ab",
+                "gcd",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 19,
+                "ab": 3
+              },
+              "expected": "1",
+              "prompt": [
+                "task",
+                "number_theory",
+                "common",
+                "divisor",
+                "greatest",
+                "given",
+                "slot41",
+                "aa",
+                "slot44",
+                "ab",
+                "solve"
+              ]
+            },
+            "choose_two": {
+              "plan": [
+                "count",
+                "count",
+                "1",
+                "-",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "count": 6
+              },
+              "expected": "15",
+              "prompt": [
+                "task",
+                "discrete",
+                "choose",
+                "combinations",
+                "pair",
+                "given",
+                "slot47",
+                "count",
+                "solve"
+              ]
+            },
+            "permute_three": {
+              "plan": [
+                "count",
+                "count",
+                "1",
+                "-",
+                "*",
+                "count",
+                "2",
+                "-",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "count": 4
+              },
+              "expected": "24",
+              "prompt": [
+                "task",
+                "discrete",
+                "arrangements",
+                "ordered",
+                "three",
+                "given",
+                "slot32",
+                "count",
+                "solve"
+              ]
+            },
+            "tangent": {
+              "plan": [
+                "opposite",
+                "adjacent",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "opposite": 2,
+                "adjacent": 15
+              },
+              "expected": "2/15",
+              "prompt": [
+                "task",
+                "trigonometry",
+                "ratio",
+                "righttriangle",
+                "tangent",
+                "given",
+                "slot6",
+                "adjacent",
+                "slot62",
+                "opposite",
+                "solve"
+              ]
+            },
+            "vertex": {
+              "plan": [
+                "0",
+                "lin",
+                "-",
+                "2",
+                "quad",
+                "*",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "quad": 9,
+                "lin": 10
+              },
+              "expected": "-5/9",
+              "prompt": [
+                "task",
+                "optimization",
+                "minimizer",
+                "quadratic",
+                "vertex",
+                "given",
+                "slot26",
+                "lin",
+                "slot47",
+                "quad",
+                "solve"
+              ]
+            },
+            "euler": {
+              "plan": [
+                "state",
+                "step",
+                "rate",
+                "*",
+                "+",
+                "EOS"
+              ],
+              "roles": {
+                "state": 2,
+                "step": 20,
+                "rate": 12
+              },
+              "expected": "242",
+              "prompt": [
+                "task",
+                "differential_equations",
+                "euler",
+                "explicit",
+                "step",
+                "given",
+                "slot13",
+                "rate",
+                "slot2",
+                "state",
+                "slot43",
+                "step",
+                "solve"
+              ]
+            },
+            "kinetic": {
+              "plan": [
+                "mass",
+                "velocity",
+                "2",
+                "pow",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "mass": 2,
+                "velocity": 18
+              },
+              "expected": "324",
+              "prompt": [
+                "task",
+                "physics",
+                "energy",
+                "kinetic",
+                "massspeed",
+                "given",
+                "slot28",
+                "mass",
+                "slot53",
+                "velocity",
+                "solve"
+              ]
+            },
+            "spring": {
+              "plan": [
+                "spring",
+                "displacement",
+                "2",
+                "pow",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "spring": 9,
+                "displacement": 10
+              },
+              "expected": "450",
+              "prompt": [
+                "task",
+                "physics",
+                "elastic",
+                "energy",
+                "spring",
+                "given",
+                "slot23",
+                "displacement",
+                "slot52",
+                "spring",
+                "solve"
+              ]
+            },
+            "heat": {
+              "plan": [
+                "mass",
+                "capacity",
+                "*",
+                "delta",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "mass": 14,
+                "capacity": 17,
+                "delta": 17
+              },
+              "expected": "4046",
+              "prompt": [
+                "task",
+                "physics",
+                "energy",
+                "temperaturechange",
+                "thermal",
+                "given",
+                "slot36",
+                "capacity",
+                "slot3",
+                "delta",
+                "slot60",
+                "mass",
+                "solve"
+              ]
+            },
+            "density": {
+              "plan": [
+                "mass",
+                "volume",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "mass": 19,
+                "volume": 10
+              },
+              "expected": "19/10",
+              "prompt": [
+                "task",
+                "physics",
+                "density",
+                "massvolume",
+                "material",
+                "given",
+                "slot19",
+                "mass",
+                "slot18",
+                "volume",
+                "solve"
+              ]
+            },
+            "gas": {
+              "plan": [
+                "moles",
+                "gasconstant",
+                "*",
+                "temperature",
+                "*",
+                "volume",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "moles": 10,
+                "gasconstant": 9,
+                "temperature": 4,
+                "volume": 6
+              },
+              "expected": "60",
+              "prompt": [
+                "task",
+                "physics",
+                "gas",
+                "ideal",
+                "pressure",
+                "given",
+                "slot23",
+                "gasconstant",
+                "slot32",
+                "moles",
+                "slot60",
+                "temperature",
+                "slot49",
+                "volume",
+                "solve"
+              ]
+            }
+          }
+        }
+      },
+      "classical": {
+        "parameters": 51867,
+        "history": [
+          {
+            "epoch": 1,
+            "steps": 38,
+            "validation_nll": 1.9062256893869174,
+            "seconds": 0.7627250089997233
+          },
+          {
+            "epoch": 2,
+            "steps": 76,
+            "validation_nll": 0.30113308712587517,
+            "seconds": 1.579312926999478
+          },
+          {
+            "epoch": 3,
+            "steps": 114,
+            "validation_nll": 0.04866676689204523,
+            "seconds": 2.3277868519994627
+          },
+          {
+            "epoch": 4,
+            "steps": 152,
+            "validation_nll": 0.021826452117855267,
+            "seconds": 3.2216996109996217
+          },
+          {
+            "epoch": 5,
+            "steps": 190,
+            "validation_nll": 0.013758435592813006,
+            "seconds": 4.079887423999253
+          },
+          {
+            "epoch": 6,
+            "steps": 228,
+            "validation_nll": 0.009786047672821303,
+            "seconds": 4.967961669998772
+          },
+          {
+            "epoch": 7,
+            "steps": 266,
+            "validation_nll": 0.007435632459187912,
+            "seconds": 5.665177188998655
+          },
+          {
+            "epoch": 8,
+            "steps": 304,
+            "validation_nll": 0.005900263533753864,
+            "seconds": 6.526536960999465
+          },
+          {
+            "epoch": 9,
+            "steps": 342,
+            "validation_nll": 0.004822904528197595,
+            "seconds": 7.296844531999341
+          },
+          {
+            "epoch": 10,
+            "steps": 380,
+            "validation_nll": 0.0040347665169481505,
+            "seconds": 8.09823429299945
+          },
+          {
+            "epoch": 11,
+            "steps": 418,
+            "validation_nll": 0.0034407901940709455,
+            "seconds": 8.819436923999547
+          },
+          {
+            "epoch": 12,
+            "steps": 456,
+            "validation_nll": 0.0029806925173280602,
+            "seconds": 9.595107067999606
+          },
+          {
+            "epoch": 13,
+            "steps": 494,
+            "validation_nll": 0.0026108513317875943,
+            "seconds": 10.367823105999605
+          },
+          {
+            "epoch": 14,
+            "steps": 532,
+            "validation_nll": 0.0023110021316146445,
+            "seconds": 11.152115573999595
+          },
+          {
+            "epoch": 15,
+            "steps": 570,
+            "validation_nll": 0.002065868527328564,
+            "seconds": 11.937723763999884
+          }
+        ],
+        "best_epoch": 15,
+        "training_seconds": 11.937723763999884,
+        "steps": 570,
+        "checkpoint": "benchmarks/data/stem-advanced-canonical-checkpoints/stem-advanced-classical-261247.npz",
+        "sha256": "346463aa4794a914d4125f5f380fa8d2c19e9ca584a98b1e7dc648f77fce3d47",
+        "test": {
+          "domains": {
+            "calculus": {
+              "problems": 60,
+              "plan_exact": 60,
+              "all_three_exact": 60,
+              "individual_exact": 180,
+              "individual_total": 180
+            },
+            "geometry": {
+              "problems": 60,
+              "plan_exact": 60,
+              "all_three_exact": 60,
+              "individual_exact": 180,
+              "individual_total": 180
+            },
+            "algebra": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "linear_algebra": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "probability": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "statistics": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "number_theory": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "discrete": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "trigonometry": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "optimization": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "differential_equations": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "physics": {
+              "problems": 60,
+              "plan_exact": 60,
+              "all_three_exact": 60,
+              "individual_exact": 180,
+              "individual_total": 180
+            }
+          },
+          "tasks": {
+            "derivative": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "second_derivative": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "integral": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "chain": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "partial": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "line_slope": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "distance_sq": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "triangle": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "trapezoid": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "sphere": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "linear_root": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "discriminant": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "determinant": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "dot": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "independent_probability": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "complement": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "mean": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "variance": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "remainder": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "gcd": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "choose_two": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "permute_three": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "tangent": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "vertex": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "euler": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "kinetic": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "spring": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "heat": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "density": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "gas": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            }
+          },
+          "successful_samples": {
+            "derivative": {
+              "plan": [
+                "coef",
+                "power",
+                "*",
+                "point",
+                "power",
+                "1",
+                "-",
+                "pow",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 14,
+                "power": 4,
+                "point": 7
+              },
+              "expected": "19208",
+              "prompt": [
+                "task",
+                "calculus",
+                "derivative",
+                "first",
+                "monomial",
+                "given",
+                "slot46",
+                "coef",
+                "slot52",
+                "point",
+                "slot57",
+                "power",
+                "solve"
+              ]
+            },
+            "second_derivative": {
+              "plan": [
+                "coef",
+                "power",
+                "*",
+                "power",
+                "1",
+                "-",
+                "*",
+                "point",
+                "power",
+                "2",
+                "-",
+                "pow",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 5,
+                "power": 4,
+                "point": 8
+              },
+              "expected": "3840",
+              "prompt": [
+                "task",
+                "calculus",
+                "derivative",
+                "monomial",
+                "second",
+                "given",
+                "slot37",
+                "coef",
+                "slot53",
+                "point",
+                "slot55",
+                "power",
+                "solve"
+              ]
+            },
+            "integral": {
+              "plan": [
+                "coef",
+                "bound",
+                "power",
+                "1",
+                "+",
+                "pow",
+                "*",
+                "power",
+                "1",
+                "+",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 2,
+                "power": 4,
+                "bound": 3
+              },
+              "expected": "486/5",
+              "prompt": [
+                "task",
+                "calculus",
+                "definite",
+                "integral",
+                "monomial",
+                "given",
+                "slot8",
+                "bound",
+                "slot54",
+                "coef",
+                "slot25",
+                "power",
+                "solve"
+              ]
+            },
+            "chain": {
+              "plan": [
+                "2",
+                "slope",
+                "*",
+                "slope",
+                "point",
+                "*",
+                "offset",
+                "+",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "slope": 10,
+                "offset": 11,
+                "point": 17
+              },
+              "expected": "3620",
+              "prompt": [
+                "task",
+                "calculus",
+                "chain",
+                "derivative",
+                "square",
+                "given",
+                "slot58",
+                "offset",
+                "slot50",
+                "point",
+                "slot30",
+                "slope",
+                "solve"
+              ]
+            },
+            "partial": {
+              "plan": [
+                "2",
+                "coef",
+                "*",
+                "point",
+                "*",
+                "other",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 3,
+                "point": 17,
+                "other": 10
+              },
+              "expected": "1020",
+              "prompt": [
+                "task",
+                "calculus",
+                "derivative",
+                "partial",
+                "product",
+                "given",
+                "slot59",
+                "coef",
+                "slot37",
+                "other",
+                "slot18",
+                "point",
+                "solve"
+              ]
+            },
+            "line_slope": {
+              "plan": [
+                "ytwo",
+                "yone",
+                "-",
+                "xtwo",
+                "xone",
+                "-",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "xone": 7,
+                "yone": 16,
+                "xtwo": 16,
+                "ytwo": 5
+              },
+              "expected": "-11/9",
+              "prompt": [
+                "task",
+                "geometry",
+                "coordinate",
+                "line",
+                "slope",
+                "given",
+                "slot14",
+                "xone",
+                "slot49",
+                "xtwo",
+                "slot45",
+                "yone",
+                "slot36",
+                "ytwo",
+                "solve"
+              ]
+            },
+            "distance_sq": {
+              "plan": [
+                "xtwo",
+                "xone",
+                "-",
+                "2",
+                "pow",
+                "ytwo",
+                "yone",
+                "-",
+                "2",
+                "pow",
+                "+",
+                "EOS"
+              ],
+              "roles": {
+                "xone": 6,
+                "yone": 7,
+                "xtwo": 12,
+                "ytwo": 7
+              },
+              "expected": "36",
+              "prompt": [
+                "task",
+                "geometry",
+                "coordinate",
+                "distance",
+                "squared",
+                "given",
+                "slot58",
+                "xone",
+                "slot61",
+                "xtwo",
+                "slot7",
+                "yone",
+                "slot31",
+                "ytwo",
+                "solve"
+              ]
+            },
+            "triangle": {
+              "plan": [
+                "base",
+                "height",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "base": 4,
+                "height": 7
+              },
+              "expected": "14",
+              "prompt": [
+                "task",
+                "geometry",
+                "area",
+                "baseheight",
+                "triangle",
+                "given",
+                "slot47",
+                "base",
+                "slot17",
+                "height",
+                "solve"
+              ]
+            },
+            "trapezoid": {
+              "plan": [
+                "sideone",
+                "sidetwo",
+                "+",
+                "height",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "sideone": 7,
+                "sidetwo": 9,
+                "height": 17
+              },
+              "expected": "136",
+              "prompt": [
+                "task",
+                "geometry",
+                "area",
+                "parallels",
+                "trapezoid",
+                "given",
+                "slot5",
+                "height",
+                "slot35",
+                "sideone",
+                "slot59",
+                "sidetwo",
+                "solve"
+              ]
+            },
+            "sphere": {
+              "plan": [
+                "4",
+                "radius",
+                "3",
+                "pow",
+                "*",
+                "3",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "radius": 4
+              },
+              "expected": "256/3",
+              "prompt": [
+                "task",
+                "geometry",
+                "overpi",
+                "sphere",
+                "volume",
+                "given",
+                "slot54",
+                "radius",
+                "solve"
+              ]
+            },
+            "linear_root": {
+              "plan": [
+                "target",
+                "offset",
+                "-",
+                "coef",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 18,
+                "offset": 11,
+                "target": 8
+              },
+              "expected": "-1/6",
+              "prompt": [
+                "task",
+                "algebra",
+                "equation",
+                "linear",
+                "root",
+                "given",
+                "slot35",
+                "coef",
+                "slot31",
+                "offset",
+                "slot2",
+                "target",
+                "solve"
+              ]
+            },
+            "discriminant": {
+              "plan": [
+                "lin",
+                "2",
+                "pow",
+                "4",
+                "quad",
+                "*",
+                "constant",
+                "*",
+                "-",
+                "EOS"
+              ],
+              "roles": {
+                "quad": 16,
+                "lin": 4,
+                "constant": 17
+              },
+              "expected": "-1072",
+              "prompt": [
+                "task",
+                "algebra",
+                "compute",
+                "discriminant",
+                "quadratic",
+                "given",
+                "slot59",
+                "constant",
+                "slot17",
+                "lin",
+                "slot45",
+                "quad",
+                "solve"
+              ]
+            },
+            "determinant": {
+              "plan": [
+                "aa",
+                "bb",
+                "*",
+                "ab",
+                "ba",
+                "*",
+                "-",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 3,
+                "ab": 18,
+                "ba": 20,
+                "bb": 4
+              },
+              "expected": "-348",
+              "prompt": [
+                "task",
+                "linear_algebra",
+                "determinant",
+                "matrix",
+                "two",
+                "given",
+                "slot57",
+                "aa",
+                "slot45",
+                "ab",
+                "slot52",
+                "ba",
+                "slot42",
+                "bb",
+                "solve"
+              ]
+            },
+            "dot": {
+              "plan": [
+                "aa",
+                "ba",
+                "*",
+                "ab",
+                "bb",
+                "*",
+                "+",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 3,
+                "ab": 6,
+                "ba": 19,
+                "bb": 14
+              },
+              "expected": "141",
+              "prompt": [
+                "task",
+                "linear_algebra",
+                "inner",
+                "product",
+                "vector",
+                "given",
+                "slot4",
+                "aa",
+                "slot1",
+                "ab",
+                "slot27",
+                "ba",
+                "slot17",
+                "bb",
+                "solve"
+              ]
+            },
+            "independent_probability": {
+              "plan": [
+                "numone",
+                "denone",
+                "/",
+                "numtwo",
+                "dentwo",
+                "/",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "numone": 4,
+                "denone": 11,
+                "numtwo": 18,
+                "dentwo": 20
+              },
+              "expected": "18/55",
+              "prompt": [
+                "task",
+                "probability",
+                "independent",
+                "joint",
+                "probability",
+                "given",
+                "slot57",
+                "denone",
+                "slot39",
+                "dentwo",
+                "slot2",
+                "numone",
+                "slot40",
+                "numtwo",
+                "solve"
+              ]
+            },
+            "complement": {
+              "plan": [
+                "1",
+                "numone",
+                "denone",
+                "/",
+                "-",
+                "EOS"
+              ],
+              "roles": {
+                "numone": 16,
+                "denone": 17
+              },
+              "expected": "1/17",
+              "prompt": [
+                "task",
+                "probability",
+                "complement",
+                "event",
+                "probability",
+                "given",
+                "slot30",
+                "denone",
+                "slot8",
+                "numone",
+                "solve"
+              ]
+            },
+            "mean": {
+              "plan": [
+                "aa",
+                "ab",
+                "+",
+                "ba",
+                "+",
+                "3",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 13,
+                "ab": 2,
+                "ba": 3
+              },
+              "expected": "6",
+              "prompt": [
+                "task",
+                "statistics",
+                "mean",
+                "sample",
+                "three",
+                "given",
+                "slot8",
+                "aa",
+                "slot15",
+                "ab",
+                "slot59",
+                "ba",
+                "solve"
+              ]
+            },
+            "variance": {
+              "plan": [
+                "aa",
+                "ab",
+                "-",
+                "2",
+                "pow",
+                "4",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 14,
+                "ab": 17
+              },
+              "expected": "9/4",
+              "prompt": [
+                "task",
+                "statistics",
+                "population",
+                "two",
+                "variance",
+                "given",
+                "slot36",
+                "aa",
+                "slot47",
+                "ab",
+                "solve"
+              ]
+            },
+            "remainder": {
+              "plan": [
+                "dividend",
+                "divisor",
+                "mod",
+                "EOS"
+              ],
+              "roles": {
+                "dividend": 7,
+                "divisor": 3
+              },
+              "expected": "1",
+              "prompt": [
+                "task",
+                "number_theory",
+                "integer",
+                "modulo",
+                "remainder",
+                "given",
+                "slot34",
+                "dividend",
+                "slot12",
+                "divisor",
+                "solve"
+              ]
+            },
+            "gcd": {
+              "plan": [
+                "aa",
+                "ab",
+                "gcd",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 19,
+                "ab": 3
+              },
+              "expected": "1",
+              "prompt": [
+                "task",
+                "number_theory",
+                "common",
+                "divisor",
+                "greatest",
+                "given",
+                "slot41",
+                "aa",
+                "slot44",
+                "ab",
+                "solve"
+              ]
+            },
+            "choose_two": {
+              "plan": [
+                "count",
+                "count",
+                "1",
+                "-",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "count": 6
+              },
+              "expected": "15",
+              "prompt": [
+                "task",
+                "discrete",
+                "choose",
+                "combinations",
+                "pair",
+                "given",
+                "slot47",
+                "count",
+                "solve"
+              ]
+            },
+            "permute_three": {
+              "plan": [
+                "count",
+                "count",
+                "1",
+                "-",
+                "*",
+                "count",
+                "2",
+                "-",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "count": 4
+              },
+              "expected": "24",
+              "prompt": [
+                "task",
+                "discrete",
+                "arrangements",
+                "ordered",
+                "three",
+                "given",
+                "slot32",
+                "count",
+                "solve"
+              ]
+            },
+            "tangent": {
+              "plan": [
+                "opposite",
+                "adjacent",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "opposite": 2,
+                "adjacent": 15
+              },
+              "expected": "2/15",
+              "prompt": [
+                "task",
+                "trigonometry",
+                "ratio",
+                "righttriangle",
+                "tangent",
+                "given",
+                "slot6",
+                "adjacent",
+                "slot62",
+                "opposite",
+                "solve"
+              ]
+            },
+            "vertex": {
+              "plan": [
+                "0",
+                "lin",
+                "-",
+                "2",
+                "quad",
+                "*",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "quad": 9,
+                "lin": 10
+              },
+              "expected": "-5/9",
+              "prompt": [
+                "task",
+                "optimization",
+                "minimizer",
+                "quadratic",
+                "vertex",
+                "given",
+                "slot26",
+                "lin",
+                "slot47",
+                "quad",
+                "solve"
+              ]
+            },
+            "euler": {
+              "plan": [
+                "state",
+                "step",
+                "rate",
+                "*",
+                "+",
+                "EOS"
+              ],
+              "roles": {
+                "state": 2,
+                "step": 20,
+                "rate": 12
+              },
+              "expected": "242",
+              "prompt": [
+                "task",
+                "differential_equations",
+                "euler",
+                "explicit",
+                "step",
+                "given",
+                "slot13",
+                "rate",
+                "slot2",
+                "state",
+                "slot43",
+                "step",
+                "solve"
+              ]
+            },
+            "kinetic": {
+              "plan": [
+                "mass",
+                "velocity",
+                "2",
+                "pow",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "mass": 2,
+                "velocity": 18
+              },
+              "expected": "324",
+              "prompt": [
+                "task",
+                "physics",
+                "energy",
+                "kinetic",
+                "massspeed",
+                "given",
+                "slot28",
+                "mass",
+                "slot53",
+                "velocity",
+                "solve"
+              ]
+            },
+            "spring": {
+              "plan": [
+                "spring",
+                "displacement",
+                "2",
+                "pow",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "spring": 9,
+                "displacement": 10
+              },
+              "expected": "450",
+              "prompt": [
+                "task",
+                "physics",
+                "elastic",
+                "energy",
+                "spring",
+                "given",
+                "slot23",
+                "displacement",
+                "slot52",
+                "spring",
+                "solve"
+              ]
+            },
+            "heat": {
+              "plan": [
+                "mass",
+                "capacity",
+                "*",
+                "delta",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "mass": 14,
+                "capacity": 17,
+                "delta": 17
+              },
+              "expected": "4046",
+              "prompt": [
+                "task",
+                "physics",
+                "energy",
+                "temperaturechange",
+                "thermal",
+                "given",
+                "slot36",
+                "capacity",
+                "slot3",
+                "delta",
+                "slot60",
+                "mass",
+                "solve"
+              ]
+            },
+            "density": {
+              "plan": [
+                "mass",
+                "volume",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "mass": 19,
+                "volume": 10
+              },
+              "expected": "19/10",
+              "prompt": [
+                "task",
+                "physics",
+                "density",
+                "massvolume",
+                "material",
+                "given",
+                "slot19",
+                "mass",
+                "slot18",
+                "volume",
+                "solve"
+              ]
+            },
+            "gas": {
+              "plan": [
+                "moles",
+                "gasconstant",
+                "*",
+                "temperature",
+                "*",
+                "volume",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "moles": 10,
+                "gasconstant": 9,
+                "temperature": 4,
+                "volume": 6
+              },
+              "expected": "60",
+              "prompt": [
+                "task",
+                "physics",
+                "gas",
+                "ideal",
+                "pressure",
+                "given",
+                "slot23",
+                "gasconstant",
+                "slot32",
+                "moles",
+                "slot60",
+                "temperature",
+                "slot49",
+                "volume",
+                "solve"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "261248": {
+      "hybrid": {
+        "parameters": 51881,
+        "history": [
+          {
+            "epoch": 1,
+            "steps": 38,
+            "validation_nll": 1.8850596961328538,
+            "seconds": 1.266818663999743
+          },
+          {
+            "epoch": 2,
+            "steps": 76,
+            "validation_nll": 0.30725268287173774,
+            "seconds": 2.318851165999831
+          },
+          {
+            "epoch": 3,
+            "steps": 114,
+            "validation_nll": 0.04754315291420888,
+            "seconds": 3.5039992989997018
+          },
+          {
+            "epoch": 4,
+            "steps": 152,
+            "validation_nll": 0.02073979819730177,
+            "seconds": 4.942881229999898
+          },
+          {
+            "epoch": 5,
+            "steps": 190,
+            "validation_nll": 0.013229676916942759,
+            "seconds": 6.447080911999933
+          },
+          {
+            "epoch": 6,
+            "steps": 228,
+            "validation_nll": 0.009453540383759191,
+            "seconds": 8.0191542419999
+          },
+          {
+            "epoch": 7,
+            "steps": 266,
+            "validation_nll": 0.00721798193151668,
+            "seconds": 9.3524380959999
+          },
+          {
+            "epoch": 8,
+            "steps": 304,
+            "validation_nll": 0.005728036733502049,
+            "seconds": 10.539550555000346
+          },
+          {
+            "epoch": 9,
+            "steps": 342,
+            "validation_nll": 0.004720116539274232,
+            "seconds": 11.533293704999892
+          },
+          {
+            "epoch": 10,
+            "steps": 380,
+            "validation_nll": 0.00395304444482771,
+            "seconds": 13.128601326000194
+          },
+          {
+            "epoch": 11,
+            "steps": 418,
+            "validation_nll": 0.003383188303244316,
+            "seconds": 14.34619316200019
+          },
+          {
+            "epoch": 12,
+            "steps": 456,
+            "validation_nll": 0.0029382744519892384,
+            "seconds": 15.420870922000063
+          },
+          {
+            "epoch": 13,
+            "steps": 494,
+            "validation_nll": 0.0025798411787313932,
+            "seconds": 16.608413145000554
+          },
+          {
+            "epoch": 14,
+            "steps": 532,
+            "validation_nll": 0.0022813018600819474,
+            "seconds": 17.915134325000622
+          },
+          {
+            "epoch": 15,
+            "steps": 570,
+            "validation_nll": 0.0020451887779064097,
+            "seconds": 19.39690634000067
+          }
+        ],
+        "best_epoch": 15,
+        "training_seconds": 19.39690634000067,
+        "steps": 570,
+        "checkpoint": "benchmarks/data/stem-advanced-canonical-checkpoints/stem-advanced-hybrid-261248.npz",
+        "sha256": "13292f524abefb6ea54b640cf71adc25121326fa70d22515ba3e7f53f8240e64",
+        "test": {
+          "domains": {
+            "calculus": {
+              "problems": 60,
+              "plan_exact": 60,
+              "all_three_exact": 60,
+              "individual_exact": 180,
+              "individual_total": 180
+            },
+            "geometry": {
+              "problems": 60,
+              "plan_exact": 60,
+              "all_three_exact": 60,
+              "individual_exact": 180,
+              "individual_total": 180
+            },
+            "algebra": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "linear_algebra": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "probability": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "statistics": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "number_theory": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "discrete": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "trigonometry": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "optimization": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "differential_equations": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "physics": {
+              "problems": 60,
+              "plan_exact": 60,
+              "all_three_exact": 60,
+              "individual_exact": 180,
+              "individual_total": 180
+            }
+          },
+          "tasks": {
+            "derivative": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "second_derivative": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "integral": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "chain": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "partial": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "line_slope": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "distance_sq": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "triangle": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "trapezoid": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "sphere": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "linear_root": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "discriminant": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "determinant": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "dot": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "independent_probability": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "complement": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "mean": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "variance": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "remainder": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "gcd": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "choose_two": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "permute_three": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "tangent": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "vertex": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "euler": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "kinetic": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "spring": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "heat": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "density": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "gas": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            }
+          },
+          "successful_samples": {
+            "derivative": {
+              "plan": [
+                "coef",
+                "power",
+                "*",
+                "point",
+                "power",
+                "1",
+                "-",
+                "pow",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 14,
+                "power": 4,
+                "point": 7
+              },
+              "expected": "19208",
+              "prompt": [
+                "task",
+                "calculus",
+                "derivative",
+                "first",
+                "monomial",
+                "given",
+                "slot46",
+                "coef",
+                "slot52",
+                "point",
+                "slot57",
+                "power",
+                "solve"
+              ]
+            },
+            "second_derivative": {
+              "plan": [
+                "coef",
+                "power",
+                "*",
+                "power",
+                "1",
+                "-",
+                "*",
+                "point",
+                "power",
+                "2",
+                "-",
+                "pow",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 5,
+                "power": 4,
+                "point": 8
+              },
+              "expected": "3840",
+              "prompt": [
+                "task",
+                "calculus",
+                "derivative",
+                "monomial",
+                "second",
+                "given",
+                "slot37",
+                "coef",
+                "slot53",
+                "point",
+                "slot55",
+                "power",
+                "solve"
+              ]
+            },
+            "integral": {
+              "plan": [
+                "coef",
+                "bound",
+                "power",
+                "1",
+                "+",
+                "pow",
+                "*",
+                "power",
+                "1",
+                "+",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 2,
+                "power": 4,
+                "bound": 3
+              },
+              "expected": "486/5",
+              "prompt": [
+                "task",
+                "calculus",
+                "definite",
+                "integral",
+                "monomial",
+                "given",
+                "slot8",
+                "bound",
+                "slot54",
+                "coef",
+                "slot25",
+                "power",
+                "solve"
+              ]
+            },
+            "chain": {
+              "plan": [
+                "2",
+                "slope",
+                "*",
+                "slope",
+                "point",
+                "*",
+                "offset",
+                "+",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "slope": 10,
+                "offset": 11,
+                "point": 17
+              },
+              "expected": "3620",
+              "prompt": [
+                "task",
+                "calculus",
+                "chain",
+                "derivative",
+                "square",
+                "given",
+                "slot58",
+                "offset",
+                "slot50",
+                "point",
+                "slot30",
+                "slope",
+                "solve"
+              ]
+            },
+            "partial": {
+              "plan": [
+                "2",
+                "coef",
+                "*",
+                "point",
+                "*",
+                "other",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 3,
+                "point": 17,
+                "other": 10
+              },
+              "expected": "1020",
+              "prompt": [
+                "task",
+                "calculus",
+                "derivative",
+                "partial",
+                "product",
+                "given",
+                "slot59",
+                "coef",
+                "slot37",
+                "other",
+                "slot18",
+                "point",
+                "solve"
+              ]
+            },
+            "line_slope": {
+              "plan": [
+                "ytwo",
+                "yone",
+                "-",
+                "xtwo",
+                "xone",
+                "-",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "xone": 7,
+                "yone": 16,
+                "xtwo": 16,
+                "ytwo": 5
+              },
+              "expected": "-11/9",
+              "prompt": [
+                "task",
+                "geometry",
+                "coordinate",
+                "line",
+                "slope",
+                "given",
+                "slot14",
+                "xone",
+                "slot49",
+                "xtwo",
+                "slot45",
+                "yone",
+                "slot36",
+                "ytwo",
+                "solve"
+              ]
+            },
+            "distance_sq": {
+              "plan": [
+                "xtwo",
+                "xone",
+                "-",
+                "2",
+                "pow",
+                "ytwo",
+                "yone",
+                "-",
+                "2",
+                "pow",
+                "+",
+                "EOS"
+              ],
+              "roles": {
+                "xone": 6,
+                "yone": 7,
+                "xtwo": 12,
+                "ytwo": 7
+              },
+              "expected": "36",
+              "prompt": [
+                "task",
+                "geometry",
+                "coordinate",
+                "distance",
+                "squared",
+                "given",
+                "slot58",
+                "xone",
+                "slot61",
+                "xtwo",
+                "slot7",
+                "yone",
+                "slot31",
+                "ytwo",
+                "solve"
+              ]
+            },
+            "triangle": {
+              "plan": [
+                "base",
+                "height",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "base": 4,
+                "height": 7
+              },
+              "expected": "14",
+              "prompt": [
+                "task",
+                "geometry",
+                "area",
+                "baseheight",
+                "triangle",
+                "given",
+                "slot47",
+                "base",
+                "slot17",
+                "height",
+                "solve"
+              ]
+            },
+            "trapezoid": {
+              "plan": [
+                "sideone",
+                "sidetwo",
+                "+",
+                "height",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "sideone": 7,
+                "sidetwo": 9,
+                "height": 17
+              },
+              "expected": "136",
+              "prompt": [
+                "task",
+                "geometry",
+                "area",
+                "parallels",
+                "trapezoid",
+                "given",
+                "slot5",
+                "height",
+                "slot35",
+                "sideone",
+                "slot59",
+                "sidetwo",
+                "solve"
+              ]
+            },
+            "sphere": {
+              "plan": [
+                "4",
+                "radius",
+                "3",
+                "pow",
+                "*",
+                "3",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "radius": 4
+              },
+              "expected": "256/3",
+              "prompt": [
+                "task",
+                "geometry",
+                "overpi",
+                "sphere",
+                "volume",
+                "given",
+                "slot54",
+                "radius",
+                "solve"
+              ]
+            },
+            "linear_root": {
+              "plan": [
+                "target",
+                "offset",
+                "-",
+                "coef",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 18,
+                "offset": 11,
+                "target": 8
+              },
+              "expected": "-1/6",
+              "prompt": [
+                "task",
+                "algebra",
+                "equation",
+                "linear",
+                "root",
+                "given",
+                "slot35",
+                "coef",
+                "slot31",
+                "offset",
+                "slot2",
+                "target",
+                "solve"
+              ]
+            },
+            "discriminant": {
+              "plan": [
+                "lin",
+                "2",
+                "pow",
+                "4",
+                "quad",
+                "*",
+                "constant",
+                "*",
+                "-",
+                "EOS"
+              ],
+              "roles": {
+                "quad": 16,
+                "lin": 4,
+                "constant": 17
+              },
+              "expected": "-1072",
+              "prompt": [
+                "task",
+                "algebra",
+                "compute",
+                "discriminant",
+                "quadratic",
+                "given",
+                "slot59",
+                "constant",
+                "slot17",
+                "lin",
+                "slot45",
+                "quad",
+                "solve"
+              ]
+            },
+            "determinant": {
+              "plan": [
+                "aa",
+                "bb",
+                "*",
+                "ab",
+                "ba",
+                "*",
+                "-",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 3,
+                "ab": 18,
+                "ba": 20,
+                "bb": 4
+              },
+              "expected": "-348",
+              "prompt": [
+                "task",
+                "linear_algebra",
+                "determinant",
+                "matrix",
+                "two",
+                "given",
+                "slot57",
+                "aa",
+                "slot45",
+                "ab",
+                "slot52",
+                "ba",
+                "slot42",
+                "bb",
+                "solve"
+              ]
+            },
+            "dot": {
+              "plan": [
+                "aa",
+                "ba",
+                "*",
+                "ab",
+                "bb",
+                "*",
+                "+",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 3,
+                "ab": 6,
+                "ba": 19,
+                "bb": 14
+              },
+              "expected": "141",
+              "prompt": [
+                "task",
+                "linear_algebra",
+                "inner",
+                "product",
+                "vector",
+                "given",
+                "slot4",
+                "aa",
+                "slot1",
+                "ab",
+                "slot27",
+                "ba",
+                "slot17",
+                "bb",
+                "solve"
+              ]
+            },
+            "independent_probability": {
+              "plan": [
+                "numone",
+                "denone",
+                "/",
+                "numtwo",
+                "dentwo",
+                "/",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "numone": 4,
+                "denone": 11,
+                "numtwo": 18,
+                "dentwo": 20
+              },
+              "expected": "18/55",
+              "prompt": [
+                "task",
+                "probability",
+                "independent",
+                "joint",
+                "probability",
+                "given",
+                "slot57",
+                "denone",
+                "slot39",
+                "dentwo",
+                "slot2",
+                "numone",
+                "slot40",
+                "numtwo",
+                "solve"
+              ]
+            },
+            "complement": {
+              "plan": [
+                "1",
+                "numone",
+                "denone",
+                "/",
+                "-",
+                "EOS"
+              ],
+              "roles": {
+                "numone": 16,
+                "denone": 17
+              },
+              "expected": "1/17",
+              "prompt": [
+                "task",
+                "probability",
+                "complement",
+                "event",
+                "probability",
+                "given",
+                "slot30",
+                "denone",
+                "slot8",
+                "numone",
+                "solve"
+              ]
+            },
+            "mean": {
+              "plan": [
+                "aa",
+                "ab",
+                "+",
+                "ba",
+                "+",
+                "3",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 13,
+                "ab": 2,
+                "ba": 3
+              },
+              "expected": "6",
+              "prompt": [
+                "task",
+                "statistics",
+                "mean",
+                "sample",
+                "three",
+                "given",
+                "slot8",
+                "aa",
+                "slot15",
+                "ab",
+                "slot59",
+                "ba",
+                "solve"
+              ]
+            },
+            "variance": {
+              "plan": [
+                "aa",
+                "ab",
+                "-",
+                "2",
+                "pow",
+                "4",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 14,
+                "ab": 17
+              },
+              "expected": "9/4",
+              "prompt": [
+                "task",
+                "statistics",
+                "population",
+                "two",
+                "variance",
+                "given",
+                "slot36",
+                "aa",
+                "slot47",
+                "ab",
+                "solve"
+              ]
+            },
+            "remainder": {
+              "plan": [
+                "dividend",
+                "divisor",
+                "mod",
+                "EOS"
+              ],
+              "roles": {
+                "dividend": 7,
+                "divisor": 3
+              },
+              "expected": "1",
+              "prompt": [
+                "task",
+                "number_theory",
+                "integer",
+                "modulo",
+                "remainder",
+                "given",
+                "slot34",
+                "dividend",
+                "slot12",
+                "divisor",
+                "solve"
+              ]
+            },
+            "gcd": {
+              "plan": [
+                "aa",
+                "ab",
+                "gcd",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 19,
+                "ab": 3
+              },
+              "expected": "1",
+              "prompt": [
+                "task",
+                "number_theory",
+                "common",
+                "divisor",
+                "greatest",
+                "given",
+                "slot41",
+                "aa",
+                "slot44",
+                "ab",
+                "solve"
+              ]
+            },
+            "choose_two": {
+              "plan": [
+                "count",
+                "count",
+                "1",
+                "-",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "count": 6
+              },
+              "expected": "15",
+              "prompt": [
+                "task",
+                "discrete",
+                "choose",
+                "combinations",
+                "pair",
+                "given",
+                "slot47",
+                "count",
+                "solve"
+              ]
+            },
+            "permute_three": {
+              "plan": [
+                "count",
+                "count",
+                "1",
+                "-",
+                "*",
+                "count",
+                "2",
+                "-",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "count": 4
+              },
+              "expected": "24",
+              "prompt": [
+                "task",
+                "discrete",
+                "arrangements",
+                "ordered",
+                "three",
+                "given",
+                "slot32",
+                "count",
+                "solve"
+              ]
+            },
+            "tangent": {
+              "plan": [
+                "opposite",
+                "adjacent",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "opposite": 2,
+                "adjacent": 15
+              },
+              "expected": "2/15",
+              "prompt": [
+                "task",
+                "trigonometry",
+                "ratio",
+                "righttriangle",
+                "tangent",
+                "given",
+                "slot6",
+                "adjacent",
+                "slot62",
+                "opposite",
+                "solve"
+              ]
+            },
+            "vertex": {
+              "plan": [
+                "0",
+                "lin",
+                "-",
+                "2",
+                "quad",
+                "*",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "quad": 9,
+                "lin": 10
+              },
+              "expected": "-5/9",
+              "prompt": [
+                "task",
+                "optimization",
+                "minimizer",
+                "quadratic",
+                "vertex",
+                "given",
+                "slot26",
+                "lin",
+                "slot47",
+                "quad",
+                "solve"
+              ]
+            },
+            "euler": {
+              "plan": [
+                "state",
+                "step",
+                "rate",
+                "*",
+                "+",
+                "EOS"
+              ],
+              "roles": {
+                "state": 2,
+                "step": 20,
+                "rate": 12
+              },
+              "expected": "242",
+              "prompt": [
+                "task",
+                "differential_equations",
+                "euler",
+                "explicit",
+                "step",
+                "given",
+                "slot13",
+                "rate",
+                "slot2",
+                "state",
+                "slot43",
+                "step",
+                "solve"
+              ]
+            },
+            "kinetic": {
+              "plan": [
+                "mass",
+                "velocity",
+                "2",
+                "pow",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "mass": 2,
+                "velocity": 18
+              },
+              "expected": "324",
+              "prompt": [
+                "task",
+                "physics",
+                "energy",
+                "kinetic",
+                "massspeed",
+                "given",
+                "slot28",
+                "mass",
+                "slot53",
+                "velocity",
+                "solve"
+              ]
+            },
+            "spring": {
+              "plan": [
+                "spring",
+                "displacement",
+                "2",
+                "pow",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "spring": 9,
+                "displacement": 10
+              },
+              "expected": "450",
+              "prompt": [
+                "task",
+                "physics",
+                "elastic",
+                "energy",
+                "spring",
+                "given",
+                "slot23",
+                "displacement",
+                "slot52",
+                "spring",
+                "solve"
+              ]
+            },
+            "heat": {
+              "plan": [
+                "mass",
+                "capacity",
+                "*",
+                "delta",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "mass": 14,
+                "capacity": 17,
+                "delta": 17
+              },
+              "expected": "4046",
+              "prompt": [
+                "task",
+                "physics",
+                "energy",
+                "temperaturechange",
+                "thermal",
+                "given",
+                "slot36",
+                "capacity",
+                "slot3",
+                "delta",
+                "slot60",
+                "mass",
+                "solve"
+              ]
+            },
+            "density": {
+              "plan": [
+                "mass",
+                "volume",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "mass": 19,
+                "volume": 10
+              },
+              "expected": "19/10",
+              "prompt": [
+                "task",
+                "physics",
+                "density",
+                "massvolume",
+                "material",
+                "given",
+                "slot19",
+                "mass",
+                "slot18",
+                "volume",
+                "solve"
+              ]
+            },
+            "gas": {
+              "plan": [
+                "moles",
+                "gasconstant",
+                "*",
+                "temperature",
+                "*",
+                "volume",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "moles": 10,
+                "gasconstant": 9,
+                "temperature": 4,
+                "volume": 6
+              },
+              "expected": "60",
+              "prompt": [
+                "task",
+                "physics",
+                "gas",
+                "ideal",
+                "pressure",
+                "given",
+                "slot23",
+                "gasconstant",
+                "slot32",
+                "moles",
+                "slot60",
+                "temperature",
+                "slot49",
+                "volume",
+                "solve"
+              ]
+            }
+          }
+        }
+      },
+      "classical": {
+        "parameters": 51867,
+        "history": [
+          {
+            "epoch": 1,
+            "steps": 38,
+            "validation_nll": 1.901638524006989,
+            "seconds": 0.7628755939998655
+          },
+          {
+            "epoch": 2,
+            "steps": 76,
+            "validation_nll": 0.30993442616220246,
+            "seconds": 1.591198769999778
+          },
+          {
+            "epoch": 3,
+            "steps": 114,
+            "validation_nll": 0.047677380806308685,
+            "seconds": 2.3812454009997737
+          },
+          {
+            "epoch": 4,
+            "steps": 152,
+            "validation_nll": 0.020850972351381333,
+            "seconds": 3.0784931129999222
+          },
+          {
+            "epoch": 5,
+            "steps": 190,
+            "validation_nll": 0.013111424900717655,
+            "seconds": 3.6801628549994803
+          },
+          {
+            "epoch": 6,
+            "steps": 228,
+            "validation_nll": 0.00934337098467148,
+            "seconds": 4.294071685999256
+          },
+          {
+            "epoch": 7,
+            "steps": 266,
+            "validation_nll": 0.007109704569487249,
+            "seconds": 5.113229912998804
+          },
+          {
+            "epoch": 8,
+            "steps": 304,
+            "validation_nll": 0.005651236180279215,
+            "seconds": 5.891871068998853
+          },
+          {
+            "epoch": 9,
+            "steps": 342,
+            "validation_nll": 0.004628601783918122,
+            "seconds": 6.542947451999339
+          },
+          {
+            "epoch": 10,
+            "steps": 380,
+            "validation_nll": 0.0038802806540565974,
+            "seconds": 7.229906348999066
+          },
+          {
+            "epoch": 11,
+            "steps": 418,
+            "validation_nll": 0.00331956460693125,
+            "seconds": 7.9453955769988625
+          },
+          {
+            "epoch": 12,
+            "steps": 456,
+            "validation_nll": 0.002876756270810709,
+            "seconds": 8.781353334998812
+          },
+          {
+            "epoch": 13,
+            "steps": 494,
+            "validation_nll": 0.0025290721964280486,
+            "seconds": 9.580531611999277
+          },
+          {
+            "epoch": 14,
+            "steps": 532,
+            "validation_nll": 0.0022436945651799945,
+            "seconds": 10.34951982699954
+          },
+          {
+            "epoch": 15,
+            "steps": 570,
+            "validation_nll": 0.0020011638812089372,
+            "seconds": 11.272690400999522
+          }
+        ],
+        "best_epoch": 15,
+        "training_seconds": 11.272690400999522,
+        "steps": 570,
+        "checkpoint": "benchmarks/data/stem-advanced-canonical-checkpoints/stem-advanced-classical-261248.npz",
+        "sha256": "c231c8a8027a7dff189c5648ced53b9d17e778e26fbac3ae392de8755d025e8a",
+        "test": {
+          "domains": {
+            "calculus": {
+              "problems": 60,
+              "plan_exact": 60,
+              "all_three_exact": 60,
+              "individual_exact": 180,
+              "individual_total": 180
+            },
+            "geometry": {
+              "problems": 60,
+              "plan_exact": 60,
+              "all_three_exact": 60,
+              "individual_exact": 180,
+              "individual_total": 180
+            },
+            "algebra": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "linear_algebra": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "probability": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "statistics": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "number_theory": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "discrete": {
+              "problems": 24,
+              "plan_exact": 24,
+              "all_three_exact": 24,
+              "individual_exact": 72,
+              "individual_total": 72
+            },
+            "trigonometry": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "optimization": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "differential_equations": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "physics": {
+              "problems": 60,
+              "plan_exact": 60,
+              "all_three_exact": 60,
+              "individual_exact": 180,
+              "individual_total": 180
+            }
+          },
+          "tasks": {
+            "derivative": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "second_derivative": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "integral": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "chain": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "partial": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "line_slope": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "distance_sq": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "triangle": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "trapezoid": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "sphere": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "linear_root": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "discriminant": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "determinant": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "dot": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "independent_probability": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "complement": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "mean": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "variance": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "remainder": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "gcd": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "choose_two": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "permute_three": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "tangent": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "vertex": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "euler": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "kinetic": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "spring": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "heat": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "density": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            },
+            "gas": {
+              "problems": 12,
+              "plan_exact": 12,
+              "all_three_exact": 12,
+              "individual_exact": 36,
+              "individual_total": 36
+            }
+          },
+          "successful_samples": {
+            "derivative": {
+              "plan": [
+                "coef",
+                "power",
+                "*",
+                "point",
+                "power",
+                "1",
+                "-",
+                "pow",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 14,
+                "power": 4,
+                "point": 7
+              },
+              "expected": "19208",
+              "prompt": [
+                "task",
+                "calculus",
+                "derivative",
+                "first",
+                "monomial",
+                "given",
+                "slot46",
+                "coef",
+                "slot52",
+                "point",
+                "slot57",
+                "power",
+                "solve"
+              ]
+            },
+            "second_derivative": {
+              "plan": [
+                "coef",
+                "power",
+                "*",
+                "power",
+                "1",
+                "-",
+                "*",
+                "point",
+                "power",
+                "2",
+                "-",
+                "pow",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 5,
+                "power": 4,
+                "point": 8
+              },
+              "expected": "3840",
+              "prompt": [
+                "task",
+                "calculus",
+                "derivative",
+                "monomial",
+                "second",
+                "given",
+                "slot37",
+                "coef",
+                "slot53",
+                "point",
+                "slot55",
+                "power",
+                "solve"
+              ]
+            },
+            "integral": {
+              "plan": [
+                "coef",
+                "bound",
+                "power",
+                "1",
+                "+",
+                "pow",
+                "*",
+                "power",
+                "1",
+                "+",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 2,
+                "power": 4,
+                "bound": 3
+              },
+              "expected": "486/5",
+              "prompt": [
+                "task",
+                "calculus",
+                "definite",
+                "integral",
+                "monomial",
+                "given",
+                "slot8",
+                "bound",
+                "slot54",
+                "coef",
+                "slot25",
+                "power",
+                "solve"
+              ]
+            },
+            "chain": {
+              "plan": [
+                "2",
+                "slope",
+                "*",
+                "slope",
+                "point",
+                "*",
+                "offset",
+                "+",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "slope": 10,
+                "offset": 11,
+                "point": 17
+              },
+              "expected": "3620",
+              "prompt": [
+                "task",
+                "calculus",
+                "chain",
+                "derivative",
+                "square",
+                "given",
+                "slot58",
+                "offset",
+                "slot50",
+                "point",
+                "slot30",
+                "slope",
+                "solve"
+              ]
+            },
+            "partial": {
+              "plan": [
+                "2",
+                "coef",
+                "*",
+                "point",
+                "*",
+                "other",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 3,
+                "point": 17,
+                "other": 10
+              },
+              "expected": "1020",
+              "prompt": [
+                "task",
+                "calculus",
+                "derivative",
+                "partial",
+                "product",
+                "given",
+                "slot59",
+                "coef",
+                "slot37",
+                "other",
+                "slot18",
+                "point",
+                "solve"
+              ]
+            },
+            "line_slope": {
+              "plan": [
+                "ytwo",
+                "yone",
+                "-",
+                "xtwo",
+                "xone",
+                "-",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "xone": 7,
+                "yone": 16,
+                "xtwo": 16,
+                "ytwo": 5
+              },
+              "expected": "-11/9",
+              "prompt": [
+                "task",
+                "geometry",
+                "coordinate",
+                "line",
+                "slope",
+                "given",
+                "slot14",
+                "xone",
+                "slot49",
+                "xtwo",
+                "slot45",
+                "yone",
+                "slot36",
+                "ytwo",
+                "solve"
+              ]
+            },
+            "distance_sq": {
+              "plan": [
+                "xtwo",
+                "xone",
+                "-",
+                "2",
+                "pow",
+                "ytwo",
+                "yone",
+                "-",
+                "2",
+                "pow",
+                "+",
+                "EOS"
+              ],
+              "roles": {
+                "xone": 6,
+                "yone": 7,
+                "xtwo": 12,
+                "ytwo": 7
+              },
+              "expected": "36",
+              "prompt": [
+                "task",
+                "geometry",
+                "coordinate",
+                "distance",
+                "squared",
+                "given",
+                "slot58",
+                "xone",
+                "slot61",
+                "xtwo",
+                "slot7",
+                "yone",
+                "slot31",
+                "ytwo",
+                "solve"
+              ]
+            },
+            "triangle": {
+              "plan": [
+                "base",
+                "height",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "base": 4,
+                "height": 7
+              },
+              "expected": "14",
+              "prompt": [
+                "task",
+                "geometry",
+                "area",
+                "baseheight",
+                "triangle",
+                "given",
+                "slot47",
+                "base",
+                "slot17",
+                "height",
+                "solve"
+              ]
+            },
+            "trapezoid": {
+              "plan": [
+                "sideone",
+                "sidetwo",
+                "+",
+                "height",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "sideone": 7,
+                "sidetwo": 9,
+                "height": 17
+              },
+              "expected": "136",
+              "prompt": [
+                "task",
+                "geometry",
+                "area",
+                "parallels",
+                "trapezoid",
+                "given",
+                "slot5",
+                "height",
+                "slot35",
+                "sideone",
+                "slot59",
+                "sidetwo",
+                "solve"
+              ]
+            },
+            "sphere": {
+              "plan": [
+                "4",
+                "radius",
+                "3",
+                "pow",
+                "*",
+                "3",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "radius": 4
+              },
+              "expected": "256/3",
+              "prompt": [
+                "task",
+                "geometry",
+                "overpi",
+                "sphere",
+                "volume",
+                "given",
+                "slot54",
+                "radius",
+                "solve"
+              ]
+            },
+            "linear_root": {
+              "plan": [
+                "target",
+                "offset",
+                "-",
+                "coef",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "coef": 18,
+                "offset": 11,
+                "target": 8
+              },
+              "expected": "-1/6",
+              "prompt": [
+                "task",
+                "algebra",
+                "equation",
+                "linear",
+                "root",
+                "given",
+                "slot35",
+                "coef",
+                "slot31",
+                "offset",
+                "slot2",
+                "target",
+                "solve"
+              ]
+            },
+            "discriminant": {
+              "plan": [
+                "lin",
+                "2",
+                "pow",
+                "4",
+                "quad",
+                "*",
+                "constant",
+                "*",
+                "-",
+                "EOS"
+              ],
+              "roles": {
+                "quad": 16,
+                "lin": 4,
+                "constant": 17
+              },
+              "expected": "-1072",
+              "prompt": [
+                "task",
+                "algebra",
+                "compute",
+                "discriminant",
+                "quadratic",
+                "given",
+                "slot59",
+                "constant",
+                "slot17",
+                "lin",
+                "slot45",
+                "quad",
+                "solve"
+              ]
+            },
+            "determinant": {
+              "plan": [
+                "aa",
+                "bb",
+                "*",
+                "ab",
+                "ba",
+                "*",
+                "-",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 3,
+                "ab": 18,
+                "ba": 20,
+                "bb": 4
+              },
+              "expected": "-348",
+              "prompt": [
+                "task",
+                "linear_algebra",
+                "determinant",
+                "matrix",
+                "two",
+                "given",
+                "slot57",
+                "aa",
+                "slot45",
+                "ab",
+                "slot52",
+                "ba",
+                "slot42",
+                "bb",
+                "solve"
+              ]
+            },
+            "dot": {
+              "plan": [
+                "aa",
+                "ba",
+                "*",
+                "ab",
+                "bb",
+                "*",
+                "+",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 3,
+                "ab": 6,
+                "ba": 19,
+                "bb": 14
+              },
+              "expected": "141",
+              "prompt": [
+                "task",
+                "linear_algebra",
+                "inner",
+                "product",
+                "vector",
+                "given",
+                "slot4",
+                "aa",
+                "slot1",
+                "ab",
+                "slot27",
+                "ba",
+                "slot17",
+                "bb",
+                "solve"
+              ]
+            },
+            "independent_probability": {
+              "plan": [
+                "numone",
+                "denone",
+                "/",
+                "numtwo",
+                "dentwo",
+                "/",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "numone": 4,
+                "denone": 11,
+                "numtwo": 18,
+                "dentwo": 20
+              },
+              "expected": "18/55",
+              "prompt": [
+                "task",
+                "probability",
+                "independent",
+                "joint",
+                "probability",
+                "given",
+                "slot57",
+                "denone",
+                "slot39",
+                "dentwo",
+                "slot2",
+                "numone",
+                "slot40",
+                "numtwo",
+                "solve"
+              ]
+            },
+            "complement": {
+              "plan": [
+                "1",
+                "numone",
+                "denone",
+                "/",
+                "-",
+                "EOS"
+              ],
+              "roles": {
+                "numone": 16,
+                "denone": 17
+              },
+              "expected": "1/17",
+              "prompt": [
+                "task",
+                "probability",
+                "complement",
+                "event",
+                "probability",
+                "given",
+                "slot30",
+                "denone",
+                "slot8",
+                "numone",
+                "solve"
+              ]
+            },
+            "mean": {
+              "plan": [
+                "aa",
+                "ab",
+                "+",
+                "ba",
+                "+",
+                "3",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 13,
+                "ab": 2,
+                "ba": 3
+              },
+              "expected": "6",
+              "prompt": [
+                "task",
+                "statistics",
+                "mean",
+                "sample",
+                "three",
+                "given",
+                "slot8",
+                "aa",
+                "slot15",
+                "ab",
+                "slot59",
+                "ba",
+                "solve"
+              ]
+            },
+            "variance": {
+              "plan": [
+                "aa",
+                "ab",
+                "-",
+                "2",
+                "pow",
+                "4",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 14,
+                "ab": 17
+              },
+              "expected": "9/4",
+              "prompt": [
+                "task",
+                "statistics",
+                "population",
+                "two",
+                "variance",
+                "given",
+                "slot36",
+                "aa",
+                "slot47",
+                "ab",
+                "solve"
+              ]
+            },
+            "remainder": {
+              "plan": [
+                "dividend",
+                "divisor",
+                "mod",
+                "EOS"
+              ],
+              "roles": {
+                "dividend": 7,
+                "divisor": 3
+              },
+              "expected": "1",
+              "prompt": [
+                "task",
+                "number_theory",
+                "integer",
+                "modulo",
+                "remainder",
+                "given",
+                "slot34",
+                "dividend",
+                "slot12",
+                "divisor",
+                "solve"
+              ]
+            },
+            "gcd": {
+              "plan": [
+                "aa",
+                "ab",
+                "gcd",
+                "EOS"
+              ],
+              "roles": {
+                "aa": 19,
+                "ab": 3
+              },
+              "expected": "1",
+              "prompt": [
+                "task",
+                "number_theory",
+                "common",
+                "divisor",
+                "greatest",
+                "given",
+                "slot41",
+                "aa",
+                "slot44",
+                "ab",
+                "solve"
+              ]
+            },
+            "choose_two": {
+              "plan": [
+                "count",
+                "count",
+                "1",
+                "-",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "count": 6
+              },
+              "expected": "15",
+              "prompt": [
+                "task",
+                "discrete",
+                "choose",
+                "combinations",
+                "pair",
+                "given",
+                "slot47",
+                "count",
+                "solve"
+              ]
+            },
+            "permute_three": {
+              "plan": [
+                "count",
+                "count",
+                "1",
+                "-",
+                "*",
+                "count",
+                "2",
+                "-",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "count": 4
+              },
+              "expected": "24",
+              "prompt": [
+                "task",
+                "discrete",
+                "arrangements",
+                "ordered",
+                "three",
+                "given",
+                "slot32",
+                "count",
+                "solve"
+              ]
+            },
+            "tangent": {
+              "plan": [
+                "opposite",
+                "adjacent",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "opposite": 2,
+                "adjacent": 15
+              },
+              "expected": "2/15",
+              "prompt": [
+                "task",
+                "trigonometry",
+                "ratio",
+                "righttriangle",
+                "tangent",
+                "given",
+                "slot6",
+                "adjacent",
+                "slot62",
+                "opposite",
+                "solve"
+              ]
+            },
+            "vertex": {
+              "plan": [
+                "0",
+                "lin",
+                "-",
+                "2",
+                "quad",
+                "*",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "quad": 9,
+                "lin": 10
+              },
+              "expected": "-5/9",
+              "prompt": [
+                "task",
+                "optimization",
+                "minimizer",
+                "quadratic",
+                "vertex",
+                "given",
+                "slot26",
+                "lin",
+                "slot47",
+                "quad",
+                "solve"
+              ]
+            },
+            "euler": {
+              "plan": [
+                "state",
+                "step",
+                "rate",
+                "*",
+                "+",
+                "EOS"
+              ],
+              "roles": {
+                "state": 2,
+                "step": 20,
+                "rate": 12
+              },
+              "expected": "242",
+              "prompt": [
+                "task",
+                "differential_equations",
+                "euler",
+                "explicit",
+                "step",
+                "given",
+                "slot13",
+                "rate",
+                "slot2",
+                "state",
+                "slot43",
+                "step",
+                "solve"
+              ]
+            },
+            "kinetic": {
+              "plan": [
+                "mass",
+                "velocity",
+                "2",
+                "pow",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "mass": 2,
+                "velocity": 18
+              },
+              "expected": "324",
+              "prompt": [
+                "task",
+                "physics",
+                "energy",
+                "kinetic",
+                "massspeed",
+                "given",
+                "slot28",
+                "mass",
+                "slot53",
+                "velocity",
+                "solve"
+              ]
+            },
+            "spring": {
+              "plan": [
+                "spring",
+                "displacement",
+                "2",
+                "pow",
+                "*",
+                "2",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "spring": 9,
+                "displacement": 10
+              },
+              "expected": "450",
+              "prompt": [
+                "task",
+                "physics",
+                "elastic",
+                "energy",
+                "spring",
+                "given",
+                "slot23",
+                "displacement",
+                "slot52",
+                "spring",
+                "solve"
+              ]
+            },
+            "heat": {
+              "plan": [
+                "mass",
+                "capacity",
+                "*",
+                "delta",
+                "*",
+                "EOS"
+              ],
+              "roles": {
+                "mass": 14,
+                "capacity": 17,
+                "delta": 17
+              },
+              "expected": "4046",
+              "prompt": [
+                "task",
+                "physics",
+                "energy",
+                "temperaturechange",
+                "thermal",
+                "given",
+                "slot36",
+                "capacity",
+                "slot3",
+                "delta",
+                "slot60",
+                "mass",
+                "solve"
+              ]
+            },
+            "density": {
+              "plan": [
+                "mass",
+                "volume",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "mass": 19,
+                "volume": 10
+              },
+              "expected": "19/10",
+              "prompt": [
+                "task",
+                "physics",
+                "density",
+                "massvolume",
+                "material",
+                "given",
+                "slot19",
+                "mass",
+                "slot18",
+                "volume",
+                "solve"
+              ]
+            },
+            "gas": {
+              "plan": [
+                "moles",
+                "gasconstant",
+                "*",
+                "temperature",
+                "*",
+                "volume",
+                "/",
+                "EOS"
+              ],
+              "roles": {
+                "moles": 10,
+                "gasconstant": 9,
+                "temperature": 4,
+                "volume": 6
+              },
+              "expected": "60",
+              "prompt": [
+                "task",
+                "physics",
+                "gas",
+                "ideal",
+                "pressure",
+                "given",
+                "slot23",
+                "gasconstant",
+                "slot32",
+                "moles",
+                "slot60",
+                "temperature",
+                "slot49",
+                "volume",
+                "solve"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

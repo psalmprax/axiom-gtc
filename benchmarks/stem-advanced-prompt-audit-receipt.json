@@ -1,0 +1,2636 @@
+{
+  "scope": "Diagnostic counterfactual, generic reversal restores one original training keyword order on this controlled dataset. Does not prove arbitrary natural language is order-invariant.",
+  "seeds": {
+    "261247": {
+      "hybrid": {
+        "heldout": {
+          "derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "coef power * point * other * point power 2 - pow * EOS": 5,
+              "coef power * point * other * EOS": 7
+            }
+          },
+          "second_derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "coef power * point * other * EOS": 6,
+              "2 coef * point * other * EOS": 6
+            }
+          },
+          "integral": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 coef * point * other * EOS": 8,
+              "2 coef * slope point * offset + * EOS": 4
+            }
+          },
+          "chain": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 slope * point * other * EOS": 12
+            }
+          },
+          "partial": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 coef * point * other * EOS": 12
+            }
+          },
+          "line_slope": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "distance_sq": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "triangle": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "base height * 2 / EOS": 12
+            }
+          },
+          "trapezoid": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "sideone sidetwo + height * 2 / EOS": 12
+            }
+          },
+          "sphere": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "4 radius 3 pow * 3 / EOS": 12
+            }
+          },
+          "linear_root": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "target offset - coef / EOS": 12
+            }
+          },
+          "discriminant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "lin 2 pow 4 quad * constant * - EOS": 12
+            }
+          },
+          "determinant": {
+            "n": 12,
+            "correct": 3,
+            "predictions": {
+              "aa ba * ab ba * + EOS": 9,
+              "aa bb * ab ba * - EOS": 3
+            }
+          },
+          "dot": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ba * ab bb * + EOS": 12
+            }
+          },
+          "independent_probability": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "numone denone / numtwo dentwo / * EOS": 12
+            }
+          },
+          "complement": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "1 numone denone / - EOS": 12
+            }
+          },
+          "mean": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab + ba + 3 / EOS": 12
+            }
+          },
+          "variance": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab - 2 pow 4 / EOS": 12
+            }
+          },
+          "remainder": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "dividend divisor mod EOS": 12
+            }
+          },
+          "gcd": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "choose_two": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "permute_three": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * count 2 - * EOS": 12
+            }
+          },
+          "tangent": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "opposite adjacent / EOS": 12
+            }
+          },
+          "vertex": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "0 lin - 2 quad * / EOS": 12
+            }
+          },
+          "euler": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "state step rate * + EOS": 12
+            }
+          },
+          "kinetic": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "spring": {
+            "n": 12,
+            "correct": 5,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 7,
+              "spring displacement 2 pow * 2 / EOS": 5
+            }
+          },
+          "heat": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass capacity * delta * EOS": 12
+            }
+          },
+          "density": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass volume / EOS": 12
+            }
+          },
+          "gas": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "moles gasconstant * temperature * volume / EOS": 12
+            }
+          }
+        },
+        "reverse_keywords": {
+          "derivative": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "coef power * point power 1 - pow * EOS": 12
+            }
+          },
+          "second_derivative": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "coef power * power 1 - * point power 2 - pow * EOS": 12
+            }
+          },
+          "integral": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "coef bound power 1 + pow * power 1 + / EOS": 12
+            }
+          },
+          "chain": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 slope * slope point * offset + * EOS": 12
+            }
+          },
+          "partial": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 coef * point * other * EOS": 12
+            }
+          },
+          "line_slope": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "distance_sq": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "xtwo xone - 2 pow ytwo yone - 2 pow + EOS": 12
+            }
+          },
+          "triangle": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "base height * 2 / EOS": 12
+            }
+          },
+          "trapezoid": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "sideone sidetwo + height * 2 / EOS": 12
+            }
+          },
+          "sphere": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "4 radius 3 pow * 3 / EOS": 12
+            }
+          },
+          "linear_root": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "target offset - coef / EOS": 12
+            }
+          },
+          "discriminant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "lin 2 pow 4 quad * constant * - EOS": 12
+            }
+          },
+          "determinant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa bb * ab ba * - EOS": 12
+            }
+          },
+          "dot": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ba * ab bb * + EOS": 12
+            }
+          },
+          "independent_probability": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "numone denone / numtwo dentwo / * EOS": 12
+            }
+          },
+          "complement": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "1 numone denone / - EOS": 12
+            }
+          },
+          "mean": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab + ba + 3 / EOS": 12
+            }
+          },
+          "variance": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab - 2 pow 4 / EOS": 12
+            }
+          },
+          "remainder": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "dividend divisor mod EOS": 12
+            }
+          },
+          "gcd": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "choose_two": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "permute_three": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * count 2 - * EOS": 12
+            }
+          },
+          "tangent": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "opposite adjacent / EOS": 12
+            }
+          },
+          "vertex": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "0 lin - 2 quad * / EOS": 12
+            }
+          },
+          "euler": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "state step rate * + EOS": 12
+            }
+          },
+          "kinetic": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "spring": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "spring displacement 2 pow * 2 / EOS": 12
+            }
+          },
+          "heat": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass capacity * delta * EOS": 12
+            }
+          },
+          "density": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass volume / EOS": 12
+            }
+          },
+          "gas": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "moles gasconstant * temperature * volume / EOS": 12
+            }
+          }
+        },
+        "rotate_keywords": {
+          "derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "coef power * point * other * point * EOS": 5,
+              "coef power * power 1 - * point * EOS": 1,
+              "coef power * point * other * EOS": 6
+            }
+          },
+          "second_derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "coef power * point * other * EOS": 5,
+              "2 coef * point * other * EOS": 7
+            }
+          },
+          "integral": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 coef * slope point * offset + * EOS": 11,
+              "2 coef * point * other * EOS": 1
+            }
+          },
+          "chain": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 slope * point * other * EOS": 12
+            }
+          },
+          "partial": {
+            "n": 12,
+            "correct": 11,
+            "predictions": {
+              "2 coef * point * other * EOS": 11,
+              "2 coef * power 1 - * point * EOS": 1
+            }
+          },
+          "line_slope": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "distance_sq": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "triangle": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "base height * 2 / EOS": 12
+            }
+          },
+          "trapezoid": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "sideone sidetwo + height * 2 / EOS": 12
+            }
+          },
+          "sphere": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "4 radius 3 pow * 3 / EOS": 12
+            }
+          },
+          "linear_root": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "target offset - coef / EOS": 12
+            }
+          },
+          "discriminant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "lin 2 pow 4 quad * constant * - EOS": 12
+            }
+          },
+          "determinant": {
+            "n": 12,
+            "correct": 1,
+            "predictions": {
+              "aa ba * ab ba * + EOS": 11,
+              "aa bb * ab ba * - EOS": 1
+            }
+          },
+          "dot": {
+            "n": 12,
+            "correct": 11,
+            "predictions": {
+              "aa ba * ab bb * + EOS": 11,
+              "aa ba * ab ba * + EOS": 1
+            }
+          },
+          "independent_probability": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "numone denone / numtwo dentwo / * EOS": 12
+            }
+          },
+          "complement": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "1 numone denone / - EOS": 12
+            }
+          },
+          "mean": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab + ba + 3 / EOS": 12
+            }
+          },
+          "variance": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab - 2 pow 4 / EOS": 12
+            }
+          },
+          "remainder": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "dividend divisor mod EOS": 12
+            }
+          },
+          "gcd": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "choose_two": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "permute_three": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * count 2 - * EOS": 12
+            }
+          },
+          "tangent": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "opposite adjacent / EOS": 12
+            }
+          },
+          "vertex": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "0 lin - 2 quad * / EOS": 12
+            }
+          },
+          "euler": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "state step rate * + EOS": 12
+            }
+          },
+          "kinetic": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "spring": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "heat": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass capacity * delta * EOS": 12
+            }
+          },
+          "density": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass volume / EOS": 12
+            }
+          },
+          "gas": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "moles gasconstant * temperature * volume / EOS": 12
+            }
+          }
+        }
+      },
+      "classical": {
+        "heldout": {
+          "derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 slope * point * other * EOS": 12
+            }
+          },
+          "second_derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 coef * point * other * EOS": 8,
+              "power 1 - power 1 - * point power 2 - pow * EOS": 1,
+              "2 coef * power 1 - * point power 2 - pow * EOS": 3
+            }
+          },
+          "integral": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 coef * power 1 - * point power 2 - pow * EOS": 11,
+              "2 coef * point * other * EOS": 1
+            }
+          },
+          "chain": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 slope * slope point * offset + * EOS": 12
+            }
+          },
+          "partial": {
+            "n": 12,
+            "correct": 7,
+            "predictions": {
+              "2 coef * power 1 - * point * EOS": 5,
+              "2 coef * point * other * EOS": 7
+            }
+          },
+          "line_slope": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "distance_sq": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "triangle": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "base height * 2 / EOS": 12
+            }
+          },
+          "trapezoid": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "target offset - EOS": 12
+            }
+          },
+          "sphere": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "4 radius 3 pow * 3 / EOS": 12
+            }
+          },
+          "linear_root": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "target offset - coef / EOS": 12
+            }
+          },
+          "discriminant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "lin 2 pow 4 quad * constant * - EOS": 12
+            }
+          },
+          "determinant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa bb * ab ba * - EOS": 12
+            }
+          },
+          "dot": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ba * ab bb * + EOS": 12
+            }
+          },
+          "independent_probability": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "numone denone / numtwo dentwo / * EOS": 12
+            }
+          },
+          "complement": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "1 numone denone / - EOS": 12
+            }
+          },
+          "mean": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab + ba + 3 / EOS": 12
+            }
+          },
+          "variance": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "remainder": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "dividend divisor mod EOS": 12
+            }
+          },
+          "gcd": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "choose_two": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "permute_three": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * count 2 - * EOS": 12
+            }
+          },
+          "tangent": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "opposite adjacent / EOS": 12
+            }
+          },
+          "vertex": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "0 lin - 2 quad * / EOS": 12
+            }
+          },
+          "euler": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "state step rate * + EOS": 12
+            }
+          },
+          "kinetic": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "spring": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "spring displacement 2 pow * 2 / EOS": 12
+            }
+          },
+          "heat": {
+            "n": 12,
+            "correct": 1,
+            "predictions": {
+              "mass capacity * 2 / EOS": 8,
+              "coef / * point * EOS": 3,
+              "mass capacity * delta * EOS": 1
+            }
+          },
+          "density": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass volume / EOS": 12
+            }
+          },
+          "gas": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "moles gasconstant * temperature * volume / EOS": 12
+            }
+          }
+        },
+        "reverse_keywords": {
+          "derivative": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "coef power * point power 1 - pow * EOS": 12
+            }
+          },
+          "second_derivative": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "coef power * power 1 - * point power 2 - pow * EOS": 12
+            }
+          },
+          "integral": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "coef bound power 1 + pow * power 1 + / EOS": 12
+            }
+          },
+          "chain": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 slope * slope point * offset + * EOS": 12
+            }
+          },
+          "partial": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 coef * point * other * EOS": 12
+            }
+          },
+          "line_slope": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "distance_sq": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "xtwo xone - 2 pow ytwo yone - 2 pow + EOS": 12
+            }
+          },
+          "triangle": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "base height * 2 / EOS": 12
+            }
+          },
+          "trapezoid": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "sideone sidetwo + height * 2 / EOS": 12
+            }
+          },
+          "sphere": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "4 radius 3 pow * 3 / EOS": 12
+            }
+          },
+          "linear_root": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "target offset - coef / EOS": 12
+            }
+          },
+          "discriminant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "lin 2 pow 4 quad * constant * - EOS": 12
+            }
+          },
+          "determinant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa bb * ab ba * - EOS": 12
+            }
+          },
+          "dot": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ba * ab bb * + EOS": 12
+            }
+          },
+          "independent_probability": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "numone denone / numtwo dentwo / * EOS": 12
+            }
+          },
+          "complement": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "1 numone denone / - EOS": 12
+            }
+          },
+          "mean": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab + ba + 3 / EOS": 12
+            }
+          },
+          "variance": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab - 2 pow 4 / EOS": 12
+            }
+          },
+          "remainder": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "dividend divisor mod EOS": 12
+            }
+          },
+          "gcd": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "choose_two": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "permute_three": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * count 2 - * EOS": 12
+            }
+          },
+          "tangent": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "opposite adjacent / EOS": 12
+            }
+          },
+          "vertex": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "0 lin - 2 quad * / EOS": 12
+            }
+          },
+          "euler": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "state step rate * + EOS": 12
+            }
+          },
+          "kinetic": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "spring": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "spring displacement 2 pow * 2 / EOS": 12
+            }
+          },
+          "heat": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass capacity * delta * EOS": 12
+            }
+          },
+          "density": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass volume / EOS": 12
+            }
+          },
+          "gas": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "moles gasconstant * temperature * volume / EOS": 12
+            }
+          }
+        },
+        "rotate_keywords": {
+          "derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 slope * point * other * EOS": 12
+            }
+          },
+          "second_derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 coef * point * other * EOS": 8,
+              "2 coef * power 1 - * point * EOS": 4
+            }
+          },
+          "integral": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 coef * point * other * EOS": 5,
+              "2 coef * power 1 - * point power 2 - pow * EOS": 7
+            }
+          },
+          "chain": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 slope * slope point * offset + * EOS": 12
+            }
+          },
+          "partial": {
+            "n": 12,
+            "correct": 7,
+            "predictions": {
+              "2 coef * power 1 - * point * EOS": 5,
+              "2 coef * point * other * EOS": 7
+            }
+          },
+          "line_slope": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "distance_sq": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "triangle": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "base height * 2 / EOS": 12
+            }
+          },
+          "trapezoid": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "target offset - EOS": 12
+            }
+          },
+          "sphere": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "4 radius 3 pow * 3 / EOS": 12
+            }
+          },
+          "linear_root": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "target offset - coef / EOS": 12
+            }
+          },
+          "discriminant": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "lin 2 pow * - xtwo xone - - EOS": 6,
+              "lin 2 pow * - xtwo xone * - EOS": 3,
+              "lin 2 pow * - xtwo xone - / EOS": 2,
+              "lin 2 pow * - xtwo xone - * EOS": 1
+            }
+          },
+          "determinant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa bb * ab ba * - EOS": 12
+            }
+          },
+          "dot": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ba * ab bb * + EOS": 12
+            }
+          },
+          "independent_probability": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "numone denone / numtwo dentwo / * EOS": 12
+            }
+          },
+          "complement": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "1 numone denone / - EOS": 12
+            }
+          },
+          "mean": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab + ba + 3 / EOS": 12
+            }
+          },
+          "variance": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "remainder": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "dividend divisor mod EOS": 12
+            }
+          },
+          "gcd": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "choose_two": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "permute_three": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * count 2 - * EOS": 12
+            }
+          },
+          "tangent": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "opposite adjacent / EOS": 12
+            }
+          },
+          "vertex": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "0 lin - 2 quad * / EOS": 12
+            }
+          },
+          "euler": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "state step rate * + EOS": 12
+            }
+          },
+          "kinetic": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "spring": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "spring displacement 2 pow * 2 / EOS": 12
+            }
+          },
+          "heat": {
+            "n": 12,
+            "correct": 1,
+            "predictions": {
+              "mass capacity * 2 / EOS": 10,
+              "mass capacity * delta * EOS": 1,
+              "coef power * point * EOS": 1
+            }
+          },
+          "density": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass volume / EOS": 12
+            }
+          },
+          "gas": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "moles gasconstant * temperature * volume / EOS": 12
+            }
+          }
+        }
+      }
+    },
+    "261248": {
+      "hybrid": {
+        "heldout": {
+          "derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 pow * delta * EOS": 4,
+              "2 pow * point * other * EOS": 5,
+              "2 pow * point power 1 - pow * EOS": 3
+            }
+          },
+          "second_derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 coef * point power 1 - pow * EOS": 6,
+              "2 slope * - power 1 - pow * EOS": 3,
+              "2 slope * slope point * offset + * EOS": 2,
+              "2 slope * - * EOS": 1
+            }
+          },
+          "integral": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 pow * 2 / EOS": 8,
+              "2 pow * power 1 - * point power 2 - pow * EOS": 4
+            }
+          },
+          "chain": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 slope * slope point * offset + * EOS": 12
+            }
+          },
+          "partial": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 coef * point * other * EOS": 12
+            }
+          },
+          "line_slope": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "distance_sq": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "xtwo xone - 2 pow ytwo yone - 2 pow + EOS": 12
+            }
+          },
+          "triangle": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "base height * 2 / EOS": 12
+            }
+          },
+          "trapezoid": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "sideone sidetwo + height * 2 / EOS": 12
+            }
+          },
+          "sphere": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "4 radius 3 pow * 2 / EOS": 12
+            }
+          },
+          "linear_root": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "target offset - coef / EOS": 12
+            }
+          },
+          "discriminant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "lin 2 pow 4 quad * constant * - EOS": 12
+            }
+          },
+          "determinant": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "aa ba * ab bb * - EOS": 8,
+              "aa ba * ab bb * + EOS": 4
+            }
+          },
+          "dot": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ba * ab bb * + EOS": 12
+            }
+          },
+          "independent_probability": {
+            "n": 12,
+            "correct": 3,
+            "predictions": {
+              "numone denone / numtwo dentwo / * EOS": 3,
+              "numone denone / EOS": 9
+            }
+          },
+          "complement": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "1 numone denone / - EOS": 12
+            }
+          },
+          "mean": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab + ba + 3 / EOS": 12
+            }
+          },
+          "variance": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab - 2 pow 4 / EOS": 12
+            }
+          },
+          "remainder": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "dividend divisor mod EOS": 12
+            }
+          },
+          "gcd": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "choose_two": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "permute_three": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "tangent": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "opposite adjacent / EOS": 12
+            }
+          },
+          "vertex": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "0 lin - 2 quad * / EOS": 12
+            }
+          },
+          "euler": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "state step rate * + EOS": 12
+            }
+          },
+          "kinetic": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "spring": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "spring displacement 2 pow * 2 / EOS": 12
+            }
+          },
+          "heat": {
+            "n": 12,
+            "correct": 7,
+            "predictions": {
+              "mass capacity * delta * EOS": 7,
+              "mass capacity * 2 / EOS": 5
+            }
+          },
+          "density": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass volume / EOS": 12
+            }
+          },
+          "gas": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "moles gasconstant * temperature * volume / EOS": 12
+            }
+          }
+        },
+        "reverse_keywords": {
+          "derivative": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "coef power * point power 1 - pow * EOS": 12
+            }
+          },
+          "second_derivative": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "coef power * power 1 - * point power 2 - pow * EOS": 12
+            }
+          },
+          "integral": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "coef bound power 1 + pow * power 1 + / EOS": 12
+            }
+          },
+          "chain": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 slope * slope point * offset + * EOS": 12
+            }
+          },
+          "partial": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 coef * point * other * EOS": 12
+            }
+          },
+          "line_slope": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "distance_sq": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "xtwo xone - 2 pow ytwo yone - 2 pow + EOS": 12
+            }
+          },
+          "triangle": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "base height * 2 / EOS": 12
+            }
+          },
+          "trapezoid": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "sideone sidetwo + height * 2 / EOS": 12
+            }
+          },
+          "sphere": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "4 radius 3 pow * 3 / EOS": 12
+            }
+          },
+          "linear_root": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "target offset - coef / EOS": 12
+            }
+          },
+          "discriminant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "lin 2 pow 4 quad * constant * - EOS": 12
+            }
+          },
+          "determinant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa bb * ab ba * - EOS": 12
+            }
+          },
+          "dot": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ba * ab bb * + EOS": 12
+            }
+          },
+          "independent_probability": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "numone denone / numtwo dentwo / * EOS": 12
+            }
+          },
+          "complement": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "1 numone denone / - EOS": 12
+            }
+          },
+          "mean": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab + ba + 3 / EOS": 12
+            }
+          },
+          "variance": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab - 2 pow 4 / EOS": 12
+            }
+          },
+          "remainder": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "dividend divisor mod EOS": 12
+            }
+          },
+          "gcd": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "choose_two": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "permute_three": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * count 2 - * EOS": 12
+            }
+          },
+          "tangent": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "opposite adjacent / EOS": 12
+            }
+          },
+          "vertex": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "0 lin - 2 quad * / EOS": 12
+            }
+          },
+          "euler": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "state step rate * + EOS": 12
+            }
+          },
+          "kinetic": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "spring": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "spring displacement 2 pow * 2 / EOS": 12
+            }
+          },
+          "heat": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass capacity * delta * EOS": 12
+            }
+          },
+          "density": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass volume / EOS": 12
+            }
+          },
+          "gas": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "moles gasconstant * temperature * volume / EOS": 12
+            }
+          }
+        },
+        "rotate_keywords": {
+          "derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 pow * point power 1 - pow * EOS": 6,
+              "2 pow * point * other * EOS": 5,
+              "2 pow * delta * EOS": 1
+            }
+          },
+          "second_derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 pow * 2 - * offset + * EOS": 1,
+              "2 slope * - power 1 - pow * EOS": 7,
+              "2 slope * - * EOS": 3,
+              "2 pow * 2 - 2 / EOS": 1
+            }
+          },
+          "integral": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 pow * 2 / EOS": 12
+            }
+          },
+          "chain": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 slope * slope point * offset + * EOS": 12
+            }
+          },
+          "partial": {
+            "n": 12,
+            "correct": 1,
+            "predictions": {
+              "2 coef * point * other * EOS": 1,
+              "2 coef * point power 1 - pow * EOS": 10,
+              "coef power * point power 1 - pow * EOS": 1
+            }
+          },
+          "line_slope": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "distance_sq": {
+            "n": 12,
+            "correct": 11,
+            "predictions": {
+              "xtwo xone - 2 pow ytwo yone - 2 pow + EOS": 11,
+              "xtwo xone - xtwo xone - / EOS": 1
+            }
+          },
+          "triangle": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "base height * 2 / EOS": 12
+            }
+          },
+          "trapezoid": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "sideone sidetwo + height * 2 / EOS": 12
+            }
+          },
+          "sphere": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "4 radius 3 pow * 2 / EOS": 12
+            }
+          },
+          "linear_root": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "target offset - coef / EOS": 12
+            }
+          },
+          "discriminant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "lin 2 pow 4 quad * constant * - EOS": 12
+            }
+          },
+          "determinant": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "aa ba * ab bb * - EOS": 8,
+              "aa ba * ab bb * + EOS": 4
+            }
+          },
+          "dot": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ba * ab bb * + EOS": 12
+            }
+          },
+          "independent_probability": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "numone denone / EOS": 12
+            }
+          },
+          "complement": {
+            "n": 12,
+            "correct": 1,
+            "predictions": {
+              "1 numone denone / EOS": 11,
+              "1 numone denone / - EOS": 1
+            }
+          },
+          "mean": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab + ba + 3 / EOS": 12
+            }
+          },
+          "variance": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab - 2 pow 4 / EOS": 12
+            }
+          },
+          "remainder": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "dividend divisor mod EOS": 12
+            }
+          },
+          "gcd": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "choose_two": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "permute_three": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "tangent": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "opposite adjacent / EOS": 12
+            }
+          },
+          "vertex": {
+            "n": 12,
+            "correct": 5,
+            "predictions": {
+              "0 lin - EOS": 7,
+              "0 lin - 2 quad * / EOS": 5
+            }
+          },
+          "euler": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "state step rate * + EOS": 12
+            }
+          },
+          "kinetic": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "spring": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "spring displacement 2 pow * 2 / EOS": 12
+            }
+          },
+          "heat": {
+            "n": 12,
+            "correct": 9,
+            "predictions": {
+              "mass capacity * delta * EOS": 9,
+              "mass capacity * 2 / EOS": 3
+            }
+          },
+          "density": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass volume / EOS": 12
+            }
+          },
+          "gas": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "moles gasconstant * temperature * volume / EOS": 12
+            }
+          }
+        }
+      },
+      "classical": {
+        "heldout": {
+          "derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 pow * point power 1 - pow * EOS": 6,
+              "2 pow * point * other * EOS": 6
+            }
+          },
+          "second_derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 power * point power 1 - pow * EOS": 11,
+              "2 coef * point power 1 - pow * EOS": 1
+            }
+          },
+          "integral": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 pow * power 1 - * point power 2 - pow * EOS": 5,
+              "coef bound power 1 + EOS": 6,
+              "2 coef * power 1 - * point power 2 - pow * EOS": 1
+            }
+          },
+          "chain": {
+            "n": 12,
+            "correct": 7,
+            "predictions": {
+              "2 slope * slope point * offset + * EOS": 7,
+              "2 pow * 2 / EOS": 4,
+              "2 pow * slope point * offset + * EOS": 1
+            }
+          },
+          "partial": {
+            "n": 12,
+            "correct": 11,
+            "predictions": {
+              "2 coef * point * other * EOS": 11,
+              "coef power * point power 1 - pow * EOS": 1
+            }
+          },
+          "line_slope": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "distance_sq": {
+            "n": 12,
+            "correct": 11,
+            "predictions": {
+              "xtwo xone - 2 pow ytwo yone - 2 pow + EOS": 11,
+              "xtwo xone - xtwo xone - / EOS": 1
+            }
+          },
+          "triangle": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "base height * 2 / EOS": 12
+            }
+          },
+          "trapezoid": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "sideone sidetwo + height * 2 / EOS": 12
+            }
+          },
+          "sphere": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "4 radius 3 pow * 3 / EOS": 12
+            }
+          },
+          "linear_root": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "target offset - coef / EOS": 12
+            }
+          },
+          "discriminant": {
+            "n": 12,
+            "correct": 5,
+            "predictions": {
+              "sideone sidetwo + ba + 3 / EOS": 3,
+              "lin 2 pow 4 quad * constant * - EOS": 5,
+              "sideone sidetwo + height * 2 / EOS": 4
+            }
+          },
+          "determinant": {
+            "n": 12,
+            "correct": 3,
+            "predictions": {
+              "aa ba * ab bb * - EOS": 2,
+              "aa ba * ab ba * - EOS": 3,
+              "aa bb * ab ba * - EOS": 3,
+              "aa ba * ab ba * + EOS": 4
+            }
+          },
+          "dot": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ba * ab bb * + EOS": 12
+            }
+          },
+          "independent_probability": {
+            "n": 12,
+            "correct": 1,
+            "predictions": {
+              "numone denone / numtwo dentwo / * EOS": 1,
+              "numone denone / EOS": 11
+            }
+          },
+          "complement": {
+            "n": 12,
+            "correct": 11,
+            "predictions": {
+              "1 numone denone / - EOS": 11,
+              "1 - * 2 / EOS": 1
+            }
+          },
+          "mean": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab + ba + 3 / EOS": 12
+            }
+          },
+          "variance": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab - 2 pow 4 / EOS": 12
+            }
+          },
+          "remainder": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "dividend divisor mod EOS": 12
+            }
+          },
+          "gcd": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "choose_two": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "permute_three": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "tangent": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "opposite adjacent / EOS": 12
+            }
+          },
+          "vertex": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "0 lin - 2 quad * / EOS": 12
+            }
+          },
+          "euler": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "state step rate * + EOS": 12
+            }
+          },
+          "kinetic": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "spring": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "spring displacement 2 pow * 2 / EOS": 12
+            }
+          },
+          "heat": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass capacity * delta * EOS": 12
+            }
+          },
+          "density": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass volume / EOS": 12
+            }
+          },
+          "gas": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "moles gasconstant * temperature * volume / EOS": 12
+            }
+          }
+        },
+        "reverse_keywords": {
+          "derivative": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "coef power * point power 1 - pow * EOS": 12
+            }
+          },
+          "second_derivative": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "coef power * power 1 - * point power 2 - pow * EOS": 12
+            }
+          },
+          "integral": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "coef bound power 1 + pow * power 1 + / EOS": 12
+            }
+          },
+          "chain": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 slope * slope point * offset + * EOS": 12
+            }
+          },
+          "partial": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "2 coef * point * other * EOS": 12
+            }
+          },
+          "line_slope": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "distance_sq": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "xtwo xone - 2 pow ytwo yone - 2 pow + EOS": 12
+            }
+          },
+          "triangle": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "base height * 2 / EOS": 12
+            }
+          },
+          "trapezoid": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "sideone sidetwo + height * 2 / EOS": 12
+            }
+          },
+          "sphere": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "4 radius 3 pow * 3 / EOS": 12
+            }
+          },
+          "linear_root": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "target offset - coef / EOS": 12
+            }
+          },
+          "discriminant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "lin 2 pow 4 quad * constant * - EOS": 12
+            }
+          },
+          "determinant": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa bb * ab ba * - EOS": 12
+            }
+          },
+          "dot": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ba * ab bb * + EOS": 12
+            }
+          },
+          "independent_probability": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "numone denone / numtwo dentwo / * EOS": 12
+            }
+          },
+          "complement": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "1 numone denone / - EOS": 12
+            }
+          },
+          "mean": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab + ba + 3 / EOS": 12
+            }
+          },
+          "variance": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab - 2 pow 4 / EOS": 12
+            }
+          },
+          "remainder": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "dividend divisor mod EOS": 12
+            }
+          },
+          "gcd": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "choose_two": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "permute_three": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * count 2 - * EOS": 12
+            }
+          },
+          "tangent": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "opposite adjacent / EOS": 12
+            }
+          },
+          "vertex": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "0 lin - 2 quad * / EOS": 12
+            }
+          },
+          "euler": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "state step rate * + EOS": 12
+            }
+          },
+          "kinetic": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "spring": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "spring displacement 2 pow * 2 / EOS": 12
+            }
+          },
+          "heat": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass capacity * delta * EOS": 12
+            }
+          },
+          "density": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass volume / EOS": 12
+            }
+          },
+          "gas": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "moles gasconstant * temperature * volume / EOS": 12
+            }
+          }
+        },
+        "rotate_keywords": {
+          "derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 pow * point power 1 - pow * EOS": 6,
+              "2 pow * point * other * EOS": 6
+            }
+          },
+          "second_derivative": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "2 power * point power 1 - pow * EOS": 10,
+              "2 pow * 2 - * offset + * EOS": 1,
+              "2 coef * point power 1 - pow * EOS": 1
+            }
+          },
+          "integral": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "coef bound power 1 + EOS": 7,
+              "2 pow * power 1 - * point power 2 - pow * EOS": 4,
+              "2 pow * 2 / EOS": 1
+            }
+          },
+          "chain": {
+            "n": 12,
+            "correct": 8,
+            "predictions": {
+              "2 slope * slope point * offset + * EOS": 8,
+              "2 pow * 2 / EOS": 4
+            }
+          },
+          "partial": {
+            "n": 12,
+            "correct": 1,
+            "predictions": {
+              "2 coef * point * other * EOS": 1,
+              "coef power * point power 1 - pow * EOS": 11
+            }
+          },
+          "line_slope": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "ytwo yone - xtwo xone - / EOS": 12
+            }
+          },
+          "distance_sq": {
+            "n": 12,
+            "correct": 10,
+            "predictions": {
+              "xtwo xone - 2 pow ytwo yone - 2 pow + EOS": 10,
+              "xtwo xone - xtwo xone - / EOS": 2
+            }
+          },
+          "triangle": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "base height * 2 / EOS": 12
+            }
+          },
+          "trapezoid": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "sideone sidetwo + height * 2 / EOS": 12
+            }
+          },
+          "sphere": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "4 radius 3 pow * 3 / EOS": 12
+            }
+          },
+          "linear_root": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "target offset - coef / EOS": 12
+            }
+          },
+          "discriminant": {
+            "n": 12,
+            "correct": 11,
+            "predictions": {
+              "lin 2 pow 4 quad * constant * - EOS": 11,
+              "sideone sidetwo + ba + 3 / EOS": 1
+            }
+          },
+          "determinant": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "aa ba * ab ba * - EOS": 6,
+              "aa ba * ab ba * + EOS": 5,
+              "aa ba * ab bb * - EOS": 1
+            }
+          },
+          "dot": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ba * ab bb * + EOS": 12
+            }
+          },
+          "independent_probability": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "numone denone / EOS": 12
+            }
+          },
+          "complement": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "1 numone denone / EOS": 12
+            }
+          },
+          "mean": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab + ba + 3 / EOS": 12
+            }
+          },
+          "variance": {
+            "n": 12,
+            "correct": 9,
+            "predictions": {
+              "aa ab - 2 pow 4 / EOS": 9,
+              "aa ab - 2 / EOS": 3
+            }
+          },
+          "remainder": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "dividend divisor mod EOS": 12
+            }
+          },
+          "gcd": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "aa ab gcd EOS": 12
+            }
+          },
+          "choose_two": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "permute_three": {
+            "n": 12,
+            "correct": 0,
+            "predictions": {
+              "count count 1 - * 2 / EOS": 12
+            }
+          },
+          "tangent": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "opposite adjacent / EOS": 12
+            }
+          },
+          "vertex": {
+            "n": 12,
+            "correct": 4,
+            "predictions": {
+              "0 lin - EOS": 8,
+              "0 lin - 2 quad * / EOS": 4
+            }
+          },
+          "euler": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "state step rate * + EOS": 12
+            }
+          },
+          "kinetic": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass velocity 2 pow * 2 / EOS": 12
+            }
+          },
+          "spring": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "spring displacement 2 pow * 2 / EOS": 12
+            }
+          },
+          "heat": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass capacity * delta * EOS": 12
+            }
+          },
+          "density": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "mass volume / EOS": 12
+            }
+          },
+          "gas": {
+            "n": 12,
+            "correct": 12,
+            "predictions": {
+              "moles gasconstant * temperature * volume / EOS": 12
+            }
+          }
+        }
+      }
+    }
+  }
+}

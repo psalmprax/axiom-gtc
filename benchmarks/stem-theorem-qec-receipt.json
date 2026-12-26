@@ -1,0 +1,34 @@
+{
+  "scope": "Inference-only on eight proof states; ideal syndrome with abstract circuit gates. Matching learned actions are not necessarily correct; proof kernel remains independent.",
+  "checkpoint_sha256": "96687a063b612f2c48189609e0fd6e33c70f6e9ac99d7b37ae75889cebcd21f8",
+  "target_mask": "619317511169",
+  "state_indices": [
+    907,
+    2596,
+    2835,
+    3027,
+    3045,
+    3214,
+    3677,
+    3750
+  ],
+  "reference_action_matches": 1,
+  "panels": {
+    "1": {
+      "physical_X_weight": 1,
+      "physical_Z_weight": 3,
+      "matched_action_argmaxes": 8,
+      "max_logit_error": 0.0,
+      "ideal_recovery_rounds": 4560,
+      "seconds": 0.1741155820000131
+    },
+    "5": {
+      "physical_X_weight": 5,
+      "physical_Z_weight": 3,
+      "matched_action_argmaxes": 8,
+      "max_logit_error": 0.0,
+      "ideal_recovery_rounds": 4560,
+      "seconds": 0.15902237099999184
+    }
+  }
+}

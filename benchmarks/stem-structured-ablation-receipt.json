@@ -1,0 +1,233 @@
+{
+  "scope": "Inference-only on frozen trained hybrid; First replaces circuit input with zero while retaining trained angles and readout; second replaces entire learned quantum readout (including bias) with zeros. Shows dependency on the learned branch, not quantum advantage over retrained classical models.",
+  "seeds": {
+    "261228": {
+      "aligned": {
+        "full": {
+          "answer_token_nll": 0.26610013984498526,
+          "answer_tokens": 2688,
+          "exact": 232,
+          "examples": 448,
+          "accuracy": 0.5178571428571429,
+          "family_exact": {
+            "math_add": [
+              56,
+              64
+            ],
+            "math_sub": [
+              43,
+              64
+            ],
+            "physics_force": [
+              7,
+              64
+            ],
+            "coding_mod": [
+              31,
+              64
+            ],
+            "coding_xor": [
+              9,
+              64
+            ],
+            "engineering_perimeter": [
+              29,
+              64
+            ],
+            "algebra_missing": [
+              57,
+              64
+            ]
+          }
+        },
+        "quantum_input_zeroed": {
+          "answer_token_nll": 0.9220088436490014,
+          "answer_tokens": 2688,
+          "exact": 63,
+          "examples": 448,
+          "accuracy": 0.140625,
+          "family_exact": {
+            "math_add": [
+              13,
+              64
+            ],
+            "math_sub": [
+              14,
+              64
+            ],
+            "physics_force": [
+              1,
+              64
+            ],
+            "coding_mod": [
+              8,
+              64
+            ],
+            "coding_xor": [
+              7,
+              64
+            ],
+            "engineering_perimeter": [
+              9,
+              64
+            ],
+            "algebra_missing": [
+              11,
+              64
+            ]
+          }
+        },
+        "quantum_readout_zeroed": {
+          "answer_token_nll": 0.36861633686792283,
+          "answer_tokens": 2688,
+          "exact": 180,
+          "examples": 448,
+          "accuracy": 0.4017857142857143,
+          "family_exact": {
+            "math_add": [
+              40,
+              64
+            ],
+            "math_sub": [
+              39,
+              64
+            ],
+            "physics_force": [
+              3,
+              64
+            ],
+            "coding_mod": [
+              30,
+              64
+            ],
+            "coding_xor": [
+              6,
+              64
+            ],
+            "engineering_perimeter": [
+              33,
+              64
+            ],
+            "algebra_missing": [
+              29,
+              64
+            ]
+          }
+        }
+      },
+      "raw": {
+        "full": {
+          "answer_token_nll": 1.0258416230875353,
+          "answer_tokens": 1369,
+          "exact": 62,
+          "examples": 448,
+          "accuracy": 0.13839285714285715,
+          "family_exact": {
+            "math_add": [
+              7,
+              64
+            ],
+            "math_sub": [
+              8,
+              64
+            ],
+            "physics_force": [
+              1,
+              64
+            ],
+            "coding_mod": [
+              31,
+              64
+            ],
+            "coding_xor": [
+              2,
+              64
+            ],
+            "engineering_perimeter": [
+              7,
+              64
+            ],
+            "algebra_missing": [
+              6,
+              64
+            ]
+          }
+        },
+        "quantum_input_zeroed": {
+          "answer_token_nll": 1.157397329415432,
+          "answer_tokens": 1369,
+          "exact": 43,
+          "examples": 448,
+          "accuracy": 0.09598214285714286,
+          "family_exact": {
+            "math_add": [
+              3,
+              64
+            ],
+            "math_sub": [
+              5,
+              64
+            ],
+            "physics_force": [
+              1,
+              64
+            ],
+            "coding_mod": [
+              26,
+              64
+            ],
+            "coding_xor": [
+              1,
+              64
+            ],
+            "engineering_perimeter": [
+              3,
+              64
+            ],
+            "algebra_missing": [
+              4,
+              64
+            ]
+          }
+        },
+        "quantum_readout_zeroed": {
+          "answer_token_nll": 1.1237424818419295,
+          "answer_tokens": 1369,
+          "exact": 61,
+          "examples": 448,
+          "accuracy": 0.13616071428571427,
+          "family_exact": {
+            "math_add": [
+              3,
+              64
+            ],
+            "math_sub": [
+              8,
+              64
+            ],
+            "physics_force": [
+              1,
+              64
+            ],
+            "coding_mod": [
+              35,
+              64
+            ],
+            "coding_xor": [
+              2,
+              64
+            ],
+            "engineering_perimeter": [
+              7,
+              64
+            ],
+            "algebra_missing": [
+              5,
+              64
+            ]
+          }
+        }
+      }
+    }
+  }
+}

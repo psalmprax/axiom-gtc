@@ -1,0 +1,57 @@
+{
+  "source_APEDP_commit": "c2859609db5596bbd2c5037c6385560a8172f414",
+  "source_APEDP_family_sha256": "cb69ddfde72616985e9bdbb25b9dc65c623eb70ad9b066c5be727003317c7514",
+  "source_APEDP_tightening_sha256": "8c43bd87d4bfaf6262620b7d90f8e688e1ca0c07d6fbd38ff7c53a71b9d09124",
+  "source_GTC_commit": "fc92e33e0c4e0645009e5d03c9249d63c7413e76",
+  "source_sha256": {
+    "src/axiom_gtc/root_css64.py": "27b0fb8e3e26afed7965fcc69528c3c6975dda3677b4f0f3a651d296d0a0c271",
+    "src/axiom_gtc/css_code_sector.py": "2f104c16cd194c77df856a6bd0ca5cdfaf58816b2d3a23f405a93092ff073f79",
+    "benchmarks/root_css64_batch_benchmark.py": "90bdecdac4f3956a78b100dceaa3bebcc157e86e03f03507d711667f464d4d00"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 261226,
+  "allocated_q": 64,
+  "active_q": 63,
+  "logical_q": 1,
+  "x_checks": 23,
+  "z_checks": 40,
+  "single_branch_support": 8388608,
+  "combined_support": 16777216,
+  "unchanged_sparse_cap": 1000000,
+  "materialization_refusals": 4,
+  "matched_syndrome_pairs_per_trial": 96,
+  "matched_amplitude_queries_per_trial": 12288,
+  "max_abs_error": 0.0,
+  "trials": [
+    {
+      "scalar_seconds": 0.03465746999995645,
+      "batched_seconds": 0.005342663999954311,
+      "ratio": 6.486926746704047
+    },
+    {
+      "scalar_seconds": 0.03643997199992555,
+      "batched_seconds": 0.0052660710000509425,
+      "ratio": 6.919764659377558
+    },
+    {
+      "scalar_seconds": 0.03215404800005217,
+      "batched_seconds": 0.0022252009999874645,
+      "ratio": 14.449952161729799
+    }
+  ],
+  "scalar_median_seconds": 0.03465746999995645,
+  "batched_median_seconds": 0.0052660710000509425,
+  "ratio_of_medians": 6.581276629126569,
+  "decoder_validation": {
+    "radius": 3,
+    "low_weight_cases": 80,
+    "higher_weight_cases": 100,
+    "higher_weight_abstentions": 83,
+    "higher_weight_admitted_correct_coset": 17,
+    "higher_weight_admitted_residual_logical": 0,
+    "undetected_logical_witnesses": 3
+  },
+  "scope": "Matched scalar CSSCodeSector vs bounded NumPy batched syndrome and amplitude query outputs on same root geometry, including code setup and output allocation; no full materialization or decoder latency, no comparison to different geometry or hardware improvement."
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "Actual trained equation proposal inference replay, not training, using ideal syndrome and abstract gates. Matching proposals need not be correct equation proposals; exact verifier remains independent.",
+  "target_mask": "619317511169",
+  "checkpoint_sha256": "7633849064769689596c6b875370470c4c260bf6c2573271032fa291301bdf59",
+  "rows": [
+    612,
+    205,
+    1031,
+    587
+  ],
+  "targets": [
+    "4a--!",
+    "0a*-!",
+    "?!",
+    "?!"
+  ],
+  "baseline_proposals": [
+    "2a-*!",
+    "1a*-!",
+    "0a**!",
+    "4m-*!"
+  ],
+  "panels": {
+    "1": {
+      "physical_X_weight": 1,
+      "physical_Z_weight": 3,
+      "proposals": [
+        "2a-*!",
+        "1a*-!",
+        "0a**!",
+        "4m-*!"
+      ],
+      "ideal_recovery_rounds": 4560,
+      "seconds": 0.41013530700001866
+    },
+    "5": {
+      "physical_X_weight": 5,
+      "physical_Z_weight": 3,
+      "proposals": [
+        "2a-*!",
+        "1a*-!",
+        "0a**!",
+        "4m-*!"
+      ],
+      "ideal_recovery_rounds": 4560,
+      "seconds": 0.4626811200000702
+    }
+  }
+}

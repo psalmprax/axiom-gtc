@@ -1,0 +1,33 @@
+{
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "files": {
+    "benchmarks/stem-fast-proof-execution-proofs.lean": {
+      "sha256": "c1b2980b533635544f49665122e1fc88e2096995d2a7a64989d1fe762e34cafd",
+      "declarations": 1042,
+      "exit_code": 0,
+      "axiom_free": 1042,
+      "seconds": 20.156569145999583,
+      "errors": ""
+    },
+    "benchmarks/stem-selective-routing-proofs.lean": {
+      "sha256": "221ec262f8bcd818e70e90b690de89e2b55c31910f118455e9a4dd92cc9ef4cd",
+      "declarations": 264,
+      "exit_code": 0,
+      "axiom_free": 264,
+      "seconds": 2.496008974999768,
+      "errors": ""
+    }
+  },
+  "negative_controls": {
+    "bad_proof": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmpxmkdjp8s/Negative.lean:3:49: error: type mismatch\n  h\nhas type\n  P : Prop\nbut is expected to have type\n  Q : Prop\n"
+    },
+    "sorry": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmpxmkdjp8s/Negative.lean:2:8: error: declaration uses 'sorry'\n"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "checkpoint_path": "benchmarks/data/stem-structured-checkpoints/stem-structured-hybrid-aligned-261228.npz",
+  "checkpoint_sha256": "3ab4cbdd86babadfcd957d67d72d3e90aa99a1ccc3d450f4de8d2d2469abd8d0",
+  "target_mask": "619317511169",
+  "chosen_fresh_test_rows": [
+    66,
+    73,
+    78,
+    87,
+    96,
+    100,
+    142,
+    398
+  ],
+  "targets": 48,
+  "panels": {
+    "0": {
+      "physical_X_weight": 0,
+      "physical_Z_weight": 0,
+      "circuit_calls": 32,
+      "abstract_gates_each": 38,
+      "ideal_recovery_rounds": 0,
+      "max_logit_error": 0.0,
+      "matched_answer_token_argmaxes": 48,
+      "seconds": 0.010754498000011381
+    },
+    "1": {
+      "physical_X_weight": 1,
+      "physical_Z_weight": 3,
+      "circuit_calls": 32,
+      "abstract_gates_each": 38,
+      "ideal_recovery_rounds": 1216,
+      "max_logit_error": 0.0,
+      "matched_answer_token_argmaxes": 48,
+      "seconds": 0.05848919000001729
+    },
+    "5": {
+      "physical_X_weight": 5,
+      "physical_Z_weight": 3,
+      "circuit_calls": 32,
+      "abstract_gates_each": 38,
+      "ideal_recovery_rounds": 1216,
+      "max_logit_error": 0.0,
+      "matched_answer_token_argmaxes": 48,
+      "seconds": 0.06139229199999363
+    }
+  },
+  "scope": "Inference-only replay of actual trained sparse-anchor quantum circuit on 64 data / 12 logical code; eight logical sites active. Fixed-weight data injections with ideal syndrome; no physical extraction, noisy logical gadget implementation, or training advantage claimed."
+}

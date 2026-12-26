@@ -1,0 +1,573 @@
+{
+  "expected": {
+    "historic_max_overlap_error": 6.88338275267597e-14,
+    "historic_timing_summary": {
+      "prep_chain_speedup_per_trial": [
+        1001.3172949920322,
+        823.6069345281887,
+        903.7842600367977
+      ],
+      "prep_median_chain_seconds": 0.3156863049999856,
+      "prep_median_direct_seconds": 0.00035147900007359567,
+      "prep_ratio_of_medians": 898.1654805376268,
+      "trajectory_compact_median_seconds": 0.0033644239996419856,
+      "trajectory_ratio_of_medians": 3482.27904367774,
+      "trajectory_reference_median_seconds": 11.71586318799973,
+      "trajectory_speedup_per_trial": [
+        3529.414633395339,
+        3482.27904367774,
+        3353.061292659129
+      ]
+    },
+    "logical_gate_count": 256,
+    "preparation_row_counters": {
+      "chain_coefficients": 1584,
+      "chain_steps": 167,
+      "direct_coefficients": 1424,
+      "star_coefficients": 1744,
+      "star_steps": 437
+    },
+    "trajectory_counters": {
+      "compact_amplitude_bytes": 32,
+      "compact_logical_coefficients": 2,
+      "events": 24,
+      "final_direct_MPS_coefficients": 1424,
+      "frame_sign_bytes_if_packed": 1,
+      "packed_frame_mask_bytes": 16,
+      "reference_coefficients": 1584,
+      "syndromes_matched": 24,
+      "synthetic_logical_error_controls": 2
+    }
+  },
+  "frozen_commit": "8dcb69a1fd7c0d35864100a0e993a2fcbd786802",
+  "frozen_tree": "cdbec197b670aec93c873988dfea889fdd869930",
+  "historical_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "cpu_model": "not recorded in original receipt",
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "schema": "axiom-gtc.qec64-code-sector.v1",
+  "scope": "Opt-in code sector, ideal Pauli errors/syndromes and abstract logical operations. CPU timing includes state setup and final MPS output for matched trajectory; reference actual routed encoder and 63 MPS observables per round. Excludes comparison/diagnostic materialization per round equally. Repeats use identical seeded panel; not independent scientific cases. No arbitrary physical gates, general 64-qubit speed, hardware threshold or physical advantage.",
+  "source_existing_GTC_commit": "a52430383baaf447fddb3c5de8d7a8bf6d11657c",
+  "source_qec_commit": "c81af34a702ba97c4336537f7873c98cae6c11cc",
+  "source_sha256": {
+    "benchmarks/qec-code-sector-benchmark.json": "ee92fc887c56e748faa9d9dcbbe9152166888acf271ae72cb5718de6a76dfd8b",
+    "benchmarks/qec_code_sector_benchmark.py": "2275586006de4c12cd7a348053748fef34c2374d4bd5d2bc2700c027145ec8d4",
+    "docs/QEC_CODE_SECTOR_OPTIMIZATION.md": "ce973c3d87ac2a1a224686409166de0a49ece99c25d33d12e723942af1c55db5",
+    "src/axiom_gtc/__init__.py": "d534bce9b80956252b7a1cf7e10b6d6a4806df5b00876748ce70b9f4fbe6022b",
+    "src/axiom_gtc/mps.py": "3b212611a5a90699f7f0c309d414a7ab37ffba9c771c5a9b9f0358713bcf3b7d",
+    "src/axiom_gtc/qec_code_sector.py": "023da79f1cefdecf79c25fc558550e4139176659e124ef33ecbf507b3b6dea08",
+    "tests/test_qec_code_sector.py": "e3dd6462cc3013306b84ac469fc465aef949c97bc3a1183718437aa2f7792cc9"
+  },
+  "workload": {
+    "blocks": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "dtype": "complex128",
+    "logical_gate_count": 256,
+    "logical_gate_order": [
+      "H",
+      "X",
+      "Z",
+      "S",
+      "T"
+    ],
+    "logical_gates": [
+      "Z",
+      "Z",
+      "S",
+      "T",
+      "T",
+      "T",
+      "X",
+      "T",
+      "T",
+      "H",
+      "T",
+      "T",
+      "X",
+      "X",
+      "H",
+      "X",
+      "H",
+      "X",
+      "T",
+      "H",
+      "H",
+      "T",
+      "Z",
+      "Z",
+      "T",
+      "T",
+      "Z",
+      "H",
+      "X",
+      "Z",
+      "Z",
+      "T",
+      "X",
+      "S",
+      "Z",
+      "T",
+      "T",
+      "S",
+      "Z",
+      "Z",
+      "X",
+      "S",
+      "H",
+      "H",
+      "H",
+      "Z",
+      "S",
+      "Z",
+      "H",
+      "H",
+      "X",
+      "H",
+      "T",
+      "X",
+      "H",
+      "S",
+      "H",
+      "X",
+      "S",
+      "S",
+      "T",
+      "Z",
+      "X",
+      "H",
+      "H",
+      "S",
+      "H",
+      "T",
+      "Z",
+      "H",
+      "T",
+      "X",
+      "H",
+      "X",
+      "S",
+      "Z",
+      "S",
+      "S",
+      "H",
+      "T",
+      "H",
+      "S",
+      "H",
+      "H",
+      "T",
+      "X",
+      "S",
+      "H",
+      "T",
+      "S",
+      "T",
+      "H",
+      "Z",
+      "H",
+      "T",
+      "H",
+      "T",
+      "T",
+      "X",
+      "X",
+      "T",
+      "S",
+      "S",
+      "T",
+      "Z",
+      "H",
+      "Z",
+      "H",
+      "X",
+      "S",
+      "S",
+      "H",
+      "S",
+      "Z",
+      "X",
+      "Z",
+      "Z",
+      "S",
+      "H",
+      "X",
+      "H",
+      "S",
+      "Z",
+      "S",
+      "T",
+      "H",
+      "Z",
+      "S",
+      "T",
+      "H",
+      "X",
+      "X",
+      "H",
+      "T",
+      "Z",
+      "Z",
+      "T",
+      "T",
+      "H",
+      "Z",
+      "T",
+      "X",
+      "S",
+      "H",
+      "T",
+      "X",
+      "H",
+      "X",
+      "H",
+      "H",
+      "S",
+      "Z",
+      "X",
+      "H",
+      "T",
+      "T",
+      "S",
+      "T",
+      "X",
+      "X",
+      "X",
+      "Z",
+      "X",
+      "X",
+      "H",
+      "T",
+      "T",
+      "Z",
+      "T",
+      "X",
+      "S",
+      "H",
+      "T",
+      "H",
+      "X",
+      "Z",
+      "H",
+      "H",
+      "X",
+      "Z",
+      "T",
+      "S",
+      "H",
+      "X",
+      "T",
+      "H",
+      "H",
+      "T",
+      "X",
+      "X",
+      "T",
+      "T",
+      "T",
+      "T",
+      "S",
+      "X",
+      "T",
+      "Z",
+      "S",
+      "Z",
+      "T",
+      "Z",
+      "T",
+      "Z",
+      "X",
+      "S",
+      "T",
+      "X",
+      "Z",
+      "H",
+      "S",
+      "H",
+      "H",
+      "Z",
+      "X",
+      "Z",
+      "S",
+      "S",
+      "H",
+      "Z",
+      "X",
+      "H",
+      "X",
+      "S",
+      "Z",
+      "X",
+      "S",
+      "Z",
+      "S",
+      "X",
+      "Z",
+      "X",
+      "X",
+      "X",
+      "S",
+      "X",
+      "S",
+      "T",
+      "H",
+      "Z",
+      "T",
+      "X",
+      "S",
+      "T",
+      "T",
+      "Z",
+      "X",
+      "S",
+      "S",
+      "X",
+      "X",
+      "H",
+      "Z",
+      "T",
+      "Z",
+      "Z"
+    ],
+    "logical_qubits": 1,
+    "logical_seed": 261226,
+    "logical_state_input_index": 8,
+    "maximum_mps_bond": 4,
+    "maximum_mps_steps": 4096,
+    "pauli_convention": "X^x Z^z, Z first; site zero is mask LSB",
+    "phase_sensitive_absolute_error_limit": 2e-09,
+    "physical_data_qubits": 64,
+    "preparation_inputs_hex": [
+      [
+        [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      [
+        [
+          "0x1.6a09e667f3bccp-1",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.6a09e667f3bccp-1"
+        ]
+      ],
+      [
+        [
+          "0x1.cf2fb07cadfb7p-2",
+          "0x1.f37627f8c16aap-8"
+        ],
+        [
+          "0x1.8f9d2d0bc0dc6p-1",
+          "0x1.b9d2e420195c9p-2"
+        ]
+      ],
+      [
+        [
+          "0x1.148fd4492d8bcp-3",
+          "-0x1.7877f477cee26p-3"
+        ],
+        [
+          "0x1.44b8a6bd17c01p-1",
+          "-0x1.7a3c229090818p-1"
+        ]
+      ],
+      [
+        [
+          "0x1.667fa030c8f3ep-2",
+          "-0x1.eb7ffc15ab1d5p-2"
+        ],
+        [
+          "0x1.83ee40e6b8196p-1",
+          "0x1.14a02c33b7f88p-2"
+        ]
+      ],
+      [
+        [
+          "-0x1.dac3ad3b87c5ap-2",
+          "-0x1.ac50a298fdd8ap-1"
+        ],
+        [
+          "-0x1.fd5f9c550210fp-4",
+          "0x1.0e73604ce3a4ep-2"
+        ]
+      ],
+      [
+        [
+          "-0x1.ace3d679ec270p-3",
+          "0x1.d9a8f4fef160fp-1"
+        ],
+        [
+          "0x1.3c877f34c5a90p-2",
+          "-0x1.1a5f90816ea14p-4"
+        ]
+      ],
+      [
+        [
+          "0x1.7d51acfa6a556p-2",
+          "0x1.63429a6b9b076p-2"
+        ],
+        [
+          "0x1.4b0b03891e377p-1",
+          "0x1.22f2cf6cda108p-1"
+        ]
+      ]
+    ],
+    "preparation_route_order": [
+      "star",
+      "chain",
+      "direct"
+    ],
+    "px_exact": [
+      1,
+      1000
+    ],
+    "pz_exact": [
+      1,
+      10000
+    ],
+    "repeats": 3,
+    "stabilizers": {
+      "XX": 6,
+      "ZZ": 57,
+      "total": 63
+    },
+    "state_seed": 261226,
+    "syndrome_invisible_logical_control_rounds_zero_based": [
+      8,
+      17
+    ],
+    "timing_protocol": {
+      "logical_panel": "correctness only, no timing claim",
+      "preparation": "per-state materialized MPS output for all three routes; median across nine fixed inputs per trial",
+      "repetitions": "three repeated copies of identical workload; no independent scientific sample claim",
+      "summary": "ratio of medians across the three trials; report individual ratios too; not a fixed timing threshold",
+      "trajectory": "setup plus 24 ideal Pauli/syndrome/recovery rounds and final physical MPS materialization; exclude per-round diagnostic comparisons/materializations from both routes"
+    },
+    "trajectory_pauli_masks_hex": [
+      [
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      [
+        "0000000000000000",
+        "0000000000000080"
+      ],
+      [
+        "0080000000000000",
+        "0000100000000000"
+      ],
+      [
+        "1200000000100000",
+        "1000000000100000"
+      ],
+      [
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      [
+        "0000004000000000",
+        "0000000000000000"
+      ],
+      [
+        "0010000000000000",
+        "0000040000000000"
+      ],
+      [
+        "0002000000000800",
+        "0022000000000000"
+      ],
+      [
+        "00000000000001ff",
+        "0000000000000000"
+      ],
+      [
+        "0000000008000000",
+        "0000000008000000"
+      ],
+      [
+        "0000000008000010",
+        "0000000008000000"
+      ],
+      [
+        "0040000000010000",
+        "0040020000010000"
+      ],
+      [
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      [
+        "0000000000000001",
+        "0000000000000000"
+      ],
+      [
+        "0000000000400000",
+        "0080000000000000"
+      ],
+      [
+        "0000400000000400",
+        "0000200000000000"
+      ],
+      [
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      [
+        "0000000000000000",
+        "0040201008040201"
+      ],
+      [
+        "0000020000000000",
+        "0000080000000000"
+      ],
+      [
+        "0000000001001000",
+        "0000010001001000"
+      ],
+      [
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      [
+        "0200000000000000",
+        "0200000000000000"
+      ],
+      [
+        "000000000000000c",
+        "0000000000000000"
+      ],
+      [
+        "0400000000200001",
+        "0400000000000001"
+      ]
+    ],
+    "trajectory_rounds": 24,
+    "trajectory_seed": 606,
+    "trajectory_state_input_index": 8
+  }
+}

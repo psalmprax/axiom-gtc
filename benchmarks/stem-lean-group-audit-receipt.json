@@ -1,0 +1,106 @@
+{
+  "group_source_sha256": "d00fe9d11793b79a8fe597d8a1a485664ba9c64839a2491c7afe4507f89b126b",
+  "group_declarations": 96,
+  "group_axiom_free": 96,
+  "group_all_exit_zero": true,
+  "groups": [
+    {
+      "declarations": 8,
+      "axiom_free": 8,
+      "exit_code": 0,
+      "errors": ""
+    },
+    {
+      "declarations": 8,
+      "axiom_free": 8,
+      "exit_code": 0,
+      "errors": ""
+    },
+    {
+      "declarations": 8,
+      "axiom_free": 8,
+      "exit_code": 0,
+      "errors": ""
+    },
+    {
+      "declarations": 8,
+      "axiom_free": 8,
+      "exit_code": 0,
+      "errors": ""
+    },
+    {
+      "declarations": 8,
+      "axiom_free": 8,
+      "exit_code": 0,
+      "errors": ""
+    },
+    {
+      "declarations": 8,
+      "axiom_free": 8,
+      "exit_code": 0,
+      "errors": ""
+    },
+    {
+      "declarations": 8,
+      "axiom_free": 8,
+      "exit_code": 0,
+      "errors": ""
+    },
+    {
+      "declarations": 8,
+      "axiom_free": 8,
+      "exit_code": 0,
+      "errors": ""
+    },
+    {
+      "declarations": 8,
+      "axiom_free": 8,
+      "exit_code": 0,
+      "errors": ""
+    },
+    {
+      "declarations": 8,
+      "axiom_free": 8,
+      "exit_code": 0,
+      "errors": ""
+    },
+    {
+      "declarations": 8,
+      "axiom_free": 8,
+      "exit_code": 0,
+      "errors": ""
+    },
+    {
+      "declarations": 8,
+      "axiom_free": 8,
+      "exit_code": 0,
+      "errors": ""
+    }
+  ],
+  "seconds": 20.685973811999702,
+  "bridges": {
+    "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "files": {
+      "benchmarks/stem-formal-domain-bridges.lean": {
+        "sha256": "7647aeb67965717e69815de64a4cde66f0deae2d15d06eae05d48887012422b4",
+        "declarations": 6,
+        "exit_code": 0,
+        "axiom_free": 6,
+        "seconds": 0.3041554490000635,
+        "errors": ""
+      }
+    },
+    "negative_controls": {
+      "bad_proof": {
+        "exit_code": 1,
+        "rejected": true,
+        "diagnostic": "/tmp/tmpxlxauen8/Negative.lean:3:49: error: type mismatch\n  h\nhas type\n  P : Prop\nbut is expected to have type\n  Q : Prop\n"
+      },
+      "sorry": {
+        "exit_code": 1,
+        "rejected": true,
+        "diagnostic": "/tmp/tmpxlxauen8/Negative.lean:2:8: error: declaration uses 'sorry'\n"
+      }
+    }
+  }
+}

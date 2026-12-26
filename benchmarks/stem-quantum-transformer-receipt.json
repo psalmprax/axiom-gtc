@@ -1,0 +1,1395 @@
+{
+  "scope": "Synthetic symbolic STEM exercises only, fresh training of the existing sparse quantum-hybrid and parameter-matched classical transformer. Exact CPU simulation, no QPU or broad STEM reasoning claim. Pair groups held out across all families; validation selects checkpoints; OOD uses larger operands. Equal-time classical trained separately; actual optimizer time, excluding evaluation.",
+  "vocab": "_!0123456789+-*%=^:mfpceag?",
+  "sizes": {
+    "train": 1253,
+    "validation": 259,
+    "test": 280,
+    "ood": 448
+  },
+  "data_sha256": "094dca1675d5c8d98ed7f41d060317b1ac36dde9aa38a458b75450bec1b97128",
+  "seeds": {
+    "261226": {
+      "hybrid": {
+        "parameters": 16243,
+        "curves": [
+          {
+            "epoch": 1,
+            "steps": 40,
+            "training_seconds": 0.6253153729999212,
+            "answer_token_nll": 1.6661738063978113,
+            "perplexity": 5.291881249620256,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 2,
+            "steps": 80,
+            "training_seconds": 1.2318604670001605,
+            "answer_token_nll": 1.4484555866407312,
+            "perplexity": 4.25653558576041,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 3,
+            "steps": 120,
+            "training_seconds": 1.8610950800002684,
+            "answer_token_nll": 1.3510239476742951,
+            "perplexity": 3.8613773554835173,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 4,
+            "steps": 160,
+            "training_seconds": 2.450975666000147,
+            "answer_token_nll": 1.3294788747593977,
+            "perplexity": 3.7790735037463774,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 5,
+            "steps": 200,
+            "training_seconds": 3.046370339000191,
+            "answer_token_nll": 1.2915488215460293,
+            "perplexity": 3.6384174533446028,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 6,
+            "steps": 240,
+            "training_seconds": 3.663379099000167,
+            "answer_token_nll": 1.2680902812791908,
+            "perplexity": 3.554058824683901,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 7,
+            "steps": 280,
+            "training_seconds": 4.2796983350000914,
+            "answer_token_nll": 1.280021117390066,
+            "perplexity": 3.596715678015249,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 8,
+            "steps": 320,
+            "training_seconds": 4.933311173000277,
+            "answer_token_nll": 1.2903484676195227,
+            "perplexity": 3.6340526848258063,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 9,
+            "steps": 360,
+            "training_seconds": 5.571057736000398,
+            "answer_token_nll": 1.2372439315353614,
+            "perplexity": 3.446102669687916,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 10,
+            "steps": 400,
+            "training_seconds": 6.240036793000229,
+            "answer_token_nll": 1.2203688096309053,
+            "perplexity": 3.38843719147106,
+            "answer_tokens": 690
+          }
+        ],
+        "epochs": 10,
+        "steps": 400,
+        "training_seconds": 6.240036793000229,
+        "best_epoch": 10,
+        "batch_sha256": "831d89a69c4b20926ed13064901b1592a89e10075fd0163a3bd03a62e612ff6f",
+        "checkpoint": "benchmarks/data/stem-transformer-checkpoints/stem-hybrid-261226.npz",
+        "sha256": "75265167604afba143984b66bb9f3e329c9e28da6919ddd78f89fc1f9ce66f91",
+        "metrics": {
+          "validation": {
+            "answer_token_nll": 1.2203688096309053,
+            "perplexity": 3.38843719147106,
+            "answer_tokens": 690,
+            "exact": 24,
+            "examples": 259,
+            "accuracy": 0.09266409266409266,
+            "family_exact": {
+              "math_add": [
+                1,
+                37
+              ],
+              "math_sub": [
+                1,
+                37
+              ],
+              "physics_force": [
+                1,
+                37
+              ],
+              "coding_mod": [
+                13,
+                37
+              ],
+              "coding_xor": [
+                2,
+                37
+              ],
+              "engineering_perimeter": [
+                5,
+                37
+              ],
+              "algebra_missing": [
+                1,
+                37
+              ]
+            }
+          },
+          "test": {
+            "answer_token_nll": 1.2559887349364245,
+            "perplexity": 3.511308411885609,
+            "answer_tokens": 741,
+            "exact": 28,
+            "examples": 280,
+            "accuracy": 0.1,
+            "family_exact": {
+              "math_add": [
+                2,
+                40
+              ],
+              "math_sub": [
+                5,
+                40
+              ],
+              "physics_force": [
+                0,
+                40
+              ],
+              "coding_mod": [
+                13,
+                40
+              ],
+              "coding_xor": [
+                0,
+                40
+              ],
+              "engineering_perimeter": [
+                3,
+                40
+              ],
+              "algebra_missing": [
+                5,
+                40
+              ]
+            }
+          },
+          "ood": {
+            "answer_token_nll": 2.4573055279217777,
+            "perplexity": 11.67331570348698,
+            "answer_tokens": 1284,
+            "exact": 3,
+            "examples": 448,
+            "accuracy": 0.006696428571428571,
+            "family_exact": {
+              "math_add": [
+                0,
+                64
+              ],
+              "math_sub": [
+                2,
+                64
+              ],
+              "physics_force": [
+                0,
+                64
+              ],
+              "coding_mod": [
+                1,
+                64
+              ],
+              "coding_xor": [
+                0,
+                64
+              ],
+              "engineering_perimeter": [
+                0,
+                64
+              ],
+              "algebra_missing": [
+                0,
+                64
+              ]
+            }
+          }
+        }
+      },
+      "classical": {
+        "parameters": 16230,
+        "curves": [
+          {
+            "epoch": 1,
+            "steps": 40,
+            "training_seconds": 0.38272547799999757,
+            "answer_token_nll": 1.6677444416543712,
+            "perplexity": 5.30019939556108,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 2,
+            "steps": 80,
+            "training_seconds": 0.7942416940001067,
+            "answer_token_nll": 1.4411635274472443,
+            "perplexity": 4.22560957051529,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 3,
+            "steps": 120,
+            "training_seconds": 1.1697752640002932,
+            "answer_token_nll": 1.3322205654089,
+            "perplexity": 3.789448770622346,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 4,
+            "steps": 160,
+            "training_seconds": 1.5330089050003721,
+            "answer_token_nll": 1.32503507586493,
+            "perplexity": 3.7623173192196306,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 5,
+            "steps": 200,
+            "training_seconds": 1.8825530680005045,
+            "answer_token_nll": 1.2586073557535806,
+            "perplexity": 3.520515246531788,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 6,
+            "steps": 240,
+            "training_seconds": 2.241774773000486,
+            "answer_token_nll": 1.2492650971896406,
+            "perplexity": 3.4877788369183844,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 7,
+            "steps": 280,
+            "training_seconds": 2.6166773360005777,
+            "answer_token_nll": 1.2656099789384483,
+            "perplexity": 3.545254607335904,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 8,
+            "steps": 320,
+            "training_seconds": 3.083966876000545,
+            "answer_token_nll": 1.2359546149986378,
+            "perplexity": 3.4416624155902578,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 9,
+            "steps": 360,
+            "training_seconds": 3.512324694000654,
+            "answer_token_nll": 1.277307665175286,
+            "perplexity": 3.586969390914978,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 10,
+            "steps": 400,
+            "training_seconds": 3.9033210210004086,
+            "answer_token_nll": 1.2183355469634567,
+            "perplexity": 3.3815546080497505,
+            "answer_tokens": 690
+          }
+        ],
+        "epochs": 10,
+        "steps": 400,
+        "training_seconds": 3.9033210210004086,
+        "best_epoch": 10,
+        "batch_sha256": "831d89a69c4b20926ed13064901b1592a89e10075fd0163a3bd03a62e612ff6f",
+        "checkpoint": "benchmarks/data/stem-transformer-checkpoints/stem-classical-261226.npz",
+        "sha256": "51870c02320ba034e9f30380e183e91678ad4a07c1dc3de5aafb5d51503bfe18",
+        "metrics": {
+          "validation": {
+            "answer_token_nll": 1.2183355469634567,
+            "perplexity": 3.3815546080497505,
+            "answer_tokens": 690,
+            "exact": 27,
+            "examples": 259,
+            "accuracy": 0.10424710424710425,
+            "family_exact": {
+              "math_add": [
+                2,
+                37
+              ],
+              "math_sub": [
+                2,
+                37
+              ],
+              "physics_force": [
+                0,
+                37
+              ],
+              "coding_mod": [
+                13,
+                37
+              ],
+              "coding_xor": [
+                2,
+                37
+              ],
+              "engineering_perimeter": [
+                6,
+                37
+              ],
+              "algebra_missing": [
+                2,
+                37
+              ]
+            }
+          },
+          "test": {
+            "answer_token_nll": 1.2819581746089797,
+            "perplexity": 3.6036894742242893,
+            "answer_tokens": 741,
+            "exact": 18,
+            "examples": 280,
+            "accuracy": 0.06428571428571428,
+            "family_exact": {
+              "math_add": [
+                1,
+                40
+              ],
+              "math_sub": [
+                0,
+                40
+              ],
+              "physics_force": [
+                0,
+                40
+              ],
+              "coding_mod": [
+                10,
+                40
+              ],
+              "coding_xor": [
+                3,
+                40
+              ],
+              "engineering_perimeter": [
+                1,
+                40
+              ],
+              "algebra_missing": [
+                3,
+                40
+              ]
+            }
+          },
+          "ood": {
+            "answer_token_nll": 2.462952539556866,
+            "perplexity": 11.739421527594374,
+            "answer_tokens": 1284,
+            "exact": 13,
+            "examples": 448,
+            "accuracy": 0.029017857142857144,
+            "family_exact": {
+              "math_add": [
+                0,
+                64
+              ],
+              "math_sub": [
+                4,
+                64
+              ],
+              "physics_force": [
+                0,
+                64
+              ],
+              "coding_mod": [
+                4,
+                64
+              ],
+              "coding_xor": [
+                5,
+                64
+              ],
+              "engineering_perimeter": [
+                0,
+                64
+              ],
+              "algebra_missing": [
+                0,
+                64
+              ]
+            }
+          }
+        }
+      },
+      "classical_equal_time": {
+        "parameters": 16230,
+        "curves": [
+          {
+            "epoch": 1,
+            "steps": 40,
+            "training_seconds": 0.37744585000012876,
+            "answer_token_nll": 1.6677444416543712,
+            "perplexity": 5.30019939556108,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 2,
+            "steps": 80,
+            "training_seconds": 0.7570632609998711,
+            "answer_token_nll": 1.4411635274472443,
+            "perplexity": 4.22560957051529,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 3,
+            "steps": 120,
+            "training_seconds": 1.165876135999838,
+            "answer_token_nll": 1.3322205654089,
+            "perplexity": 3.789448770622346,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 4,
+            "steps": 160,
+            "training_seconds": 1.6241701169995508,
+            "answer_token_nll": 1.32503507586493,
+            "perplexity": 3.7623173192196306,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 5,
+            "steps": 200,
+            "training_seconds": 1.9711664499994868,
+            "answer_token_nll": 1.2586073557535806,
+            "perplexity": 3.520515246531788,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 6,
+            "steps": 240,
+            "training_seconds": 2.308298716999559,
+            "answer_token_nll": 1.2492650971896406,
+            "perplexity": 3.4877788369183844,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 7,
+            "steps": 280,
+            "training_seconds": 2.657964499999821,
+            "answer_token_nll": 1.2656099789384483,
+            "perplexity": 3.545254607335904,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 8,
+            "steps": 320,
+            "training_seconds": 3.0474853779998625,
+            "answer_token_nll": 1.2359546149986378,
+            "perplexity": 3.4416624155902578,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 9,
+            "steps": 360,
+            "training_seconds": 3.4236979409998867,
+            "answer_token_nll": 1.277307665175286,
+            "perplexity": 3.586969390914978,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 10,
+            "steps": 400,
+            "training_seconds": 3.7892536229997518,
+            "answer_token_nll": 1.2183355469634567,
+            "perplexity": 3.3815546080497505,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 11,
+            "steps": 440,
+            "training_seconds": 4.259939954999709,
+            "answer_token_nll": 1.2034809969473577,
+            "perplexity": 3.3316943784628235,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 12,
+            "steps": 480,
+            "training_seconds": 4.766632129999664,
+            "answer_token_nll": 1.2436437883238862,
+            "perplexity": 3.468227957070248,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 13,
+            "steps": 520,
+            "training_seconds": 5.295249305999562,
+            "answer_token_nll": 1.227270489844723,
+            "perplexity": 3.41190398840545,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 14,
+            "steps": 560,
+            "training_seconds": 5.685128909999662,
+            "answer_token_nll": 1.2117072727369225,
+            "perplexity": 3.3592148555878643,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 15,
+            "steps": 600,
+            "training_seconds": 6.095002499999623,
+            "answer_token_nll": 1.2058545319930367,
+            "perplexity": 3.339611664092104,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 16,
+            "steps": 617,
+            "training_seconds": 6.246560154999315,
+            "answer_token_nll": 1.2620222492494444,
+            "perplexity": 3.532557981775361,
+            "answer_tokens": 690
+          }
+        ],
+        "epochs": 16,
+        "steps": 617,
+        "training_seconds": 6.246560154999315,
+        "best_epoch": 11,
+        "batch_sha256": "831d89a69c4b20926ed13064901b1592a89e10075fd0163a3bd03a62e612ff6f",
+        "checkpoint": "benchmarks/data/stem-transformer-checkpoints/stem-classical-261226-time.npz",
+        "sha256": "6416fbafc053e435d2a98613b0bbbd9d5dae83d1a6442482946ade4e83a794cd",
+        "metrics": {
+          "validation": {
+            "answer_token_nll": 1.2034809969473577,
+            "perplexity": 3.3316943784628235,
+            "answer_tokens": 690,
+            "exact": 29,
+            "examples": 259,
+            "accuracy": 0.11196911196911197,
+            "family_exact": {
+              "math_add": [
+                2,
+                37
+              ],
+              "math_sub": [
+                4,
+                37
+              ],
+              "physics_force": [
+                0,
+                37
+              ],
+              "coding_mod": [
+                15,
+                37
+              ],
+              "coding_xor": [
+                2,
+                37
+              ],
+              "engineering_perimeter": [
+                4,
+                37
+              ],
+              "algebra_missing": [
+                2,
+                37
+              ]
+            }
+          },
+          "test": {
+            "answer_token_nll": 1.3100085651021898,
+            "perplexity": 3.7062054561027216,
+            "answer_tokens": 741,
+            "exact": 21,
+            "examples": 280,
+            "accuracy": 0.075,
+            "family_exact": {
+              "math_add": [
+                2,
+                40
+              ],
+              "math_sub": [
+                1,
+                40
+              ],
+              "physics_force": [
+                0,
+                40
+              ],
+              "coding_mod": [
+                13,
+                40
+              ],
+              "coding_xor": [
+                0,
+                40
+              ],
+              "engineering_perimeter": [
+                1,
+                40
+              ],
+              "algebra_missing": [
+                4,
+                40
+              ]
+            }
+          },
+          "ood": {
+            "answer_token_nll": 2.356267103153597,
+            "perplexity": 10.551490221331914,
+            "answer_tokens": 1284,
+            "exact": 14,
+            "examples": 448,
+            "accuracy": 0.03125,
+            "family_exact": {
+              "math_add": [
+                0,
+                64
+              ],
+              "math_sub": [
+                6,
+                64
+              ],
+              "physics_force": [
+                0,
+                64
+              ],
+              "coding_mod": [
+                4,
+                64
+              ],
+              "coding_xor": [
+                4,
+                64
+              ],
+              "engineering_perimeter": [
+                0,
+                64
+              ],
+              "algebra_missing": [
+                0,
+                64
+              ]
+            }
+          }
+        }
+      },
+      "matched_batch_order": true
+    },
+    "261227": {
+      "hybrid": {
+        "parameters": 16243,
+        "curves": [
+          {
+            "epoch": 1,
+            "steps": 40,
+            "training_seconds": 0.9024974989997077,
+            "answer_token_nll": 1.6664639929066534,
+            "perplexity": 5.293417104996767,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 2,
+            "steps": 80,
+            "training_seconds": 1.6559556859997997,
+            "answer_token_nll": 1.4988607931828153,
+            "perplexity": 4.476586406643117,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 3,
+            "steps": 120,
+            "training_seconds": 2.320045716000095,
+            "answer_token_nll": 1.3932217708532362,
+            "perplexity": 4.027805838955302,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 4,
+            "steps": 160,
+            "training_seconds": 2.9508247150002944,
+            "answer_token_nll": 1.3173183441162108,
+            "perplexity": 3.733396257267821,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 5,
+            "steps": 200,
+            "training_seconds": 3.5959439880003288,
+            "answer_token_nll": 1.3283154086790223,
+            "perplexity": 3.7746792366955466,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 6,
+            "steps": 240,
+            "training_seconds": 4.226902401000416,
+            "answer_token_nll": 1.3724166151406108,
+            "perplexity": 3.9448724240876003,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 7,
+            "steps": 280,
+            "training_seconds": 4.816637285000354,
+            "answer_token_nll": 1.2888928993888524,
+            "perplexity": 3.628766921017365,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 8,
+            "steps": 320,
+            "training_seconds": 5.432479389000321,
+            "answer_token_nll": 1.2451601595118427,
+            "perplexity": 3.4734910674235726,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 9,
+            "steps": 360,
+            "training_seconds": 6.03648448800044,
+            "answer_token_nll": 1.2732151777847953,
+            "perplexity": 3.5723197610718347,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 10,
+            "steps": 400,
+            "training_seconds": 6.653265946000715,
+            "answer_token_nll": 1.2849549818730008,
+            "perplexity": 3.6145052352990357,
+            "answer_tokens": 690
+          }
+        ],
+        "epochs": 10,
+        "steps": 400,
+        "training_seconds": 6.653265946000715,
+        "best_epoch": 8,
+        "batch_sha256": "b519916d8bb2886c418470dd5fa6787e56758d24da352d829ad5b33e2bb83793",
+        "checkpoint": "benchmarks/data/stem-transformer-checkpoints/stem-hybrid-261227.npz",
+        "sha256": "7b37e33d22f0e8bdbd48903fe42d69d454e5cdcfe78138643678883bf1f28452",
+        "metrics": {
+          "validation": {
+            "answer_token_nll": 1.2451601595118427,
+            "perplexity": 3.4734910674235726,
+            "answer_tokens": 690,
+            "exact": 18,
+            "examples": 259,
+            "accuracy": 0.0694980694980695,
+            "family_exact": {
+              "math_add": [
+                2,
+                37
+              ],
+              "math_sub": [
+                2,
+                37
+              ],
+              "physics_force": [
+                0,
+                37
+              ],
+              "coding_mod": [
+                11,
+                37
+              ],
+              "coding_xor": [
+                2,
+                37
+              ],
+              "engineering_perimeter": [
+                0,
+                37
+              ],
+              "algebra_missing": [
+                1,
+                37
+              ]
+            }
+          },
+          "test": {
+            "answer_token_nll": 1.2648184154680384,
+            "perplexity": 3.54244942368236,
+            "answer_tokens": 741,
+            "exact": 21,
+            "examples": 280,
+            "accuracy": 0.075,
+            "family_exact": {
+              "math_add": [
+                3,
+                40
+              ],
+              "math_sub": [
+                1,
+                40
+              ],
+              "physics_force": [
+                1,
+                40
+              ],
+              "coding_mod": [
+                6,
+                40
+              ],
+              "coding_xor": [
+                2,
+                40
+              ],
+              "engineering_perimeter": [
+                2,
+                40
+              ],
+              "algebra_missing": [
+                6,
+                40
+              ]
+            }
+          },
+          "ood": {
+            "answer_token_nll": 2.6896751855392695,
+            "perplexity": 14.726891636117246,
+            "answer_tokens": 1284,
+            "exact": 17,
+            "examples": 448,
+            "accuracy": 0.03794642857142857,
+            "family_exact": {
+              "math_add": [
+                0,
+                64
+              ],
+              "math_sub": [
+                6,
+                64
+              ],
+              "physics_force": [
+                0,
+                64
+              ],
+              "coding_mod": [
+                5,
+                64
+              ],
+              "coding_xor": [
+                6,
+                64
+              ],
+              "engineering_perimeter": [
+                0,
+                64
+              ],
+              "algebra_missing": [
+                0,
+                64
+              ]
+            }
+          }
+        }
+      },
+      "classical": {
+        "parameters": 16230,
+        "curves": [
+          {
+            "epoch": 1,
+            "steps": 40,
+            "training_seconds": 0.34826145200008796,
+            "answer_token_nll": 1.6759997492251189,
+            "perplexity": 5.344135274334789,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 2,
+            "steps": 80,
+            "training_seconds": 0.6834988459998499,
+            "answer_token_nll": 1.5021023708841075,
+            "perplexity": 4.491121154346442,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 3,
+            "steps": 120,
+            "training_seconds": 1.020452649999811,
+            "answer_token_nll": 1.3874213163403497,
+            "perplexity": 4.00451036189242,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 4,
+            "steps": 160,
+            "training_seconds": 1.379212845999973,
+            "answer_token_nll": 1.314292245671369,
+            "perplexity": 3.72211570929232,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 5,
+            "steps": 200,
+            "training_seconds": 1.7852202699999111,
+            "answer_token_nll": 1.328190919627314,
+            "perplexity": 3.7742093597047446,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 6,
+            "steps": 240,
+            "training_seconds": 2.236048021000215,
+            "answer_token_nll": 1.2699588706527931,
+            "perplexity": 3.5607061098259,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 7,
+            "steps": 280,
+            "training_seconds": 2.6198248850002983,
+            "answer_token_nll": 1.273088416500368,
+            "perplexity": 3.571866957930096,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 8,
+            "steps": 320,
+            "training_seconds": 2.9826675850003426,
+            "answer_token_nll": 1.2423451589501422,
+            "perplexity": 3.4637269375809745,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 9,
+            "steps": 360,
+            "training_seconds": 3.367813797000281,
+            "answer_token_nll": 1.2628238705621249,
+            "perplexity": 3.535390890850276,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 10,
+            "steps": 400,
+            "training_seconds": 3.7735387180002817,
+            "answer_token_nll": 1.262622811137766,
+            "perplexity": 3.5346801386469866,
+            "answer_tokens": 690
+          }
+        ],
+        "epochs": 10,
+        "steps": 400,
+        "training_seconds": 3.7735387180002817,
+        "best_epoch": 8,
+        "batch_sha256": "b519916d8bb2886c418470dd5fa6787e56758d24da352d829ad5b33e2bb83793",
+        "checkpoint": "benchmarks/data/stem-transformer-checkpoints/stem-classical-261227.npz",
+        "sha256": "e65f82084fa47783bfb69bef0ff0e8dc2def514c062707d4e0224989c7242a80",
+        "metrics": {
+          "validation": {
+            "answer_token_nll": 1.2423451589501422,
+            "perplexity": 3.4637269375809745,
+            "answer_tokens": 690,
+            "exact": 15,
+            "examples": 259,
+            "accuracy": 0.05791505791505792,
+            "family_exact": {
+              "math_add": [
+                2,
+                37
+              ],
+              "math_sub": [
+                4,
+                37
+              ],
+              "physics_force": [
+                0,
+                37
+              ],
+              "coding_mod": [
+                7,
+                37
+              ],
+              "coding_xor": [
+                1,
+                37
+              ],
+              "engineering_perimeter": [
+                0,
+                37
+              ],
+              "algebra_missing": [
+                1,
+                37
+              ]
+            }
+          },
+          "test": {
+            "answer_token_nll": 1.2830758654636893,
+            "perplexity": 3.60771953675532,
+            "answer_tokens": 741,
+            "exact": 14,
+            "examples": 280,
+            "accuracy": 0.05,
+            "family_exact": {
+              "math_add": [
+                3,
+                40
+              ],
+              "math_sub": [
+                2,
+                40
+              ],
+              "physics_force": [
+                0,
+                40
+              ],
+              "coding_mod": [
+                6,
+                40
+              ],
+              "coding_xor": [
+                0,
+                40
+              ],
+              "engineering_perimeter": [
+                2,
+                40
+              ],
+              "algebra_missing": [
+                1,
+                40
+              ]
+            }
+          },
+          "ood": {
+            "answer_token_nll": 2.712213652898961,
+            "perplexity": 15.062581965047325,
+            "answer_tokens": 1284,
+            "exact": 14,
+            "examples": 448,
+            "accuracy": 0.03125,
+            "family_exact": {
+              "math_add": [
+                0,
+                64
+              ],
+              "math_sub": [
+                5,
+                64
+              ],
+              "physics_force": [
+                0,
+                64
+              ],
+              "coding_mod": [
+                4,
+                64
+              ],
+              "coding_xor": [
+                5,
+                64
+              ],
+              "engineering_perimeter": [
+                0,
+                64
+              ],
+              "algebra_missing": [
+                0,
+                64
+              ]
+            }
+          }
+        }
+      },
+      "classical_equal_time": {
+        "parameters": 16230,
+        "curves": [
+          {
+            "epoch": 1,
+            "steps": 40,
+            "training_seconds": 0.3536433209999359,
+            "answer_token_nll": 1.6759997492251189,
+            "perplexity": 5.344135274334789,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 2,
+            "steps": 80,
+            "training_seconds": 0.7132659709997711,
+            "answer_token_nll": 1.5021023708841075,
+            "perplexity": 4.491121154346442,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 3,
+            "steps": 120,
+            "training_seconds": 1.0596664109997391,
+            "answer_token_nll": 1.3874213163403497,
+            "perplexity": 4.00451036189242,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 4,
+            "steps": 160,
+            "training_seconds": 1.390862466999863,
+            "answer_token_nll": 1.314292245671369,
+            "perplexity": 3.72211570929232,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 5,
+            "steps": 200,
+            "training_seconds": 1.7463766729995882,
+            "answer_token_nll": 1.328190919627314,
+            "perplexity": 3.7742093597047446,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 6,
+            "steps": 240,
+            "training_seconds": 2.1063023679997173,
+            "answer_token_nll": 1.2699588706527931,
+            "perplexity": 3.5607061098259,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 7,
+            "steps": 280,
+            "training_seconds": 2.435403012999359,
+            "answer_token_nll": 1.273088416500368,
+            "perplexity": 3.571866957930096,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 8,
+            "steps": 320,
+            "training_seconds": 2.7948238379993313,
+            "answer_token_nll": 1.2423451589501422,
+            "perplexity": 3.4637269375809745,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 9,
+            "steps": 360,
+            "training_seconds": 3.1313751769993132,
+            "answer_token_nll": 1.2628238705621249,
+            "perplexity": 3.535390890850276,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 10,
+            "steps": 400,
+            "training_seconds": 3.5026746969993496,
+            "answer_token_nll": 1.262622811137766,
+            "perplexity": 3.5346801386469866,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 11,
+            "steps": 440,
+            "training_seconds": 3.852328337999211,
+            "answer_token_nll": 1.2434357283771902,
+            "perplexity": 3.467506432809123,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 12,
+            "steps": 480,
+            "training_seconds": 4.184717125999441,
+            "answer_token_nll": 1.2765377791031547,
+            "perplexity": 3.5842088959094314,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 13,
+            "steps": 520,
+            "training_seconds": 4.50589161799968,
+            "answer_token_nll": 1.2174701718316563,
+            "perplexity": 3.3786295605993217,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 14,
+            "steps": 560,
+            "training_seconds": 4.882430467999484,
+            "answer_token_nll": 1.240319788283196,
+            "perplexity": 3.4567187061721687,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 15,
+            "steps": 600,
+            "training_seconds": 5.257259748999559,
+            "answer_token_nll": 1.271607504029205,
+            "perplexity": 3.5665812504078644,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 16,
+            "steps": 640,
+            "training_seconds": 5.636680036999564,
+            "answer_token_nll": 1.2323545635610387,
+            "perplexity": 3.429294529733606,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 17,
+            "steps": 680,
+            "training_seconds": 5.952525535999712,
+            "answer_token_nll": 1.2368349420851557,
+            "perplexity": 3.44469353823128,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 18,
+            "steps": 720,
+            "training_seconds": 6.273508288999608,
+            "answer_token_nll": 1.290279163139454,
+            "perplexity": 3.6338008374211195,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 19,
+            "steps": 760,
+            "training_seconds": 6.604379882999524,
+            "answer_token_nll": 1.2513299900552501,
+            "perplexity": 3.494988167241351,
+            "answer_tokens": 690
+          },
+          {
+            "epoch": 20,
+            "steps": 766,
+            "training_seconds": 6.655316682999455,
+            "answer_token_nll": 1.2610648542210676,
+            "perplexity": 3.5291775467901916,
+            "answer_tokens": 690
+          }
+        ],
+        "epochs": 20,
+        "steps": 766,
+        "training_seconds": 6.655316682999455,
+        "best_epoch": 13,
+        "batch_sha256": "b519916d8bb2886c418470dd5fa6787e56758d24da352d829ad5b33e2bb83793",
+        "checkpoint": "benchmarks/data/stem-transformer-checkpoints/stem-classical-261227-time.npz",
+        "sha256": "6fa46f048c719b0ecaed13eda8695624559bbc11093d268c52fe93674ee6734b",
+        "metrics": {
+          "validation": {
+            "answer_token_nll": 1.2174701718316563,
+            "perplexity": 3.3786295605993217,
+            "answer_tokens": 690,
+            "exact": 23,
+            "examples": 259,
+            "accuracy": 0.0888030888030888,
+            "family_exact": {
+              "math_add": [
+                1,
+                37
+              ],
+              "math_sub": [
+                4,
+                37
+              ],
+              "physics_force": [
+                0,
+                37
+              ],
+              "coding_mod": [
+                13,
+                37
+              ],
+              "coding_xor": [
+                2,
+                37
+              ],
+              "engineering_perimeter": [
+                2,
+                37
+              ],
+              "algebra_missing": [
+                1,
+                37
+              ]
+            }
+          },
+          "test": {
+            "answer_token_nll": 1.2963550891953441,
+            "perplexity": 3.6559467529539353,
+            "answer_tokens": 741,
+            "exact": 18,
+            "examples": 280,
+            "accuracy": 0.06428571428571428,
+            "family_exact": {
+              "math_add": [
+                3,
+                40
+              ],
+              "math_sub": [
+                2,
+                40
+              ],
+              "physics_force": [
+                0,
+                40
+              ],
+              "coding_mod": [
+                7,
+                40
+              ],
+              "coding_xor": [
+                0,
+                40
+              ],
+              "engineering_perimeter": [
+                1,
+                40
+              ],
+              "algebra_missing": [
+                5,
+                40
+              ]
+            }
+          },
+          "ood": {
+            "answer_token_nll": 3.0118342010402976,
+            "perplexity": 20.3246452425466,
+            "answer_tokens": 1284,
+            "exact": 16,
+            "examples": 448,
+            "accuracy": 0.03571428571428571,
+            "family_exact": {
+              "math_add": [
+                0,
+                64
+              ],
+              "math_sub": [
+                7,
+                64
+              ],
+              "physics_force": [
+                0,
+                64
+              ],
+              "coding_mod": [
+                5,
+                64
+              ],
+              "coding_xor": [
+                4,
+                64
+              ],
+              "engineering_perimeter": [
+                0,
+                64
+              ],
+              "algebra_missing": [
+                0,
+                64
+              ]
+            }
+          }
+        }
+      },
+      "matched_batch_order": true
+    }
+  }
+}

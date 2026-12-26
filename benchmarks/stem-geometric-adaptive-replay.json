@@ -1,0 +1,245 @@
+{
+  "receipt_sha256": "fa1d3173944c05c332298dc3d041b61d5c1babe417f594a6145a96936eff2c50",
+  "source_sha256": "034158b4e67c17f42d4eda925cdef25650fed8c907d03bf6f000fa0abdfdcef6",
+  "scope": "Separate fresh CPU process per arm, three greedy plan generations per panel with exact prediction hash. Peak RSS includes PyTorch runtime, model and allocator; process startup excluded from generation. Nonpadding anchor counter distinguishes adaptive novelty from PAD removal. Local timings variable.",
+  "arms": {
+    "frozen_classical": {
+      "load_seconds": 0.013468966999994336,
+      "peak_rss_kib": 237840,
+      "panels": {
+        "test": {
+          "generation_seconds": [
+            0.708871911000017,
+            0.7663936999999805,
+            0.6939706149999552
+          ],
+          "generation_median": 0.708871911000017,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 0
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        },
+        "fresh": {
+          "generation_seconds": [
+            0.6037453609999943,
+            0.6259056789999704,
+            0.725884021000013
+          ],
+          "generation_median": 0.6259056789999704,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 0
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        }
+      }
+    },
+    "dense_continued_classical": {
+      "load_seconds": 0.00807413499995846,
+      "peak_rss_kib": 237800,
+      "panels": {
+        "test": {
+          "generation_seconds": [
+            0.5115431720000174,
+            0.47073727299999746,
+            0.46495305000001963
+          ],
+          "generation_median": 0.47073727299999746,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 0
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        },
+        "fresh": {
+          "generation_seconds": [
+            0.5006627669999943,
+            0.4772447809999676,
+            0.6213015150000274
+          ],
+          "generation_median": 0.5006627669999943,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 0
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        }
+      }
+    },
+    "geometry_classical": {
+      "load_seconds": 0.019819971999993413,
+      "peak_rss_kib": 238004,
+      "panels": {
+        "test": {
+          "generation_seconds": [
+            0.8528204660000256,
+            0.7091732719999868,
+            0.7703210829999989
+          ],
+          "generation_median": 0.7703210829999989,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 0
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        },
+        "fresh": {
+          "generation_seconds": [
+            0.7115327470000352,
+            0.6044200370000112,
+            0.6104457010000033
+          ],
+          "generation_median": 0.6104457010000033,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 0
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        }
+      }
+    },
+    "frozen_hybrid": {
+      "load_seconds": 0.015135451999981342,
+      "peak_rss_kib": 239528,
+      "panels": {
+        "test": {
+          "generation_seconds": [
+            1.207441834000008,
+            0.9981709600000386,
+            1.046685712999988
+          ],
+          "generation_median": 1.046685712999988,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 32160
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        },
+        "fresh": {
+          "generation_seconds": [
+            1.1671621200000004,
+            1.258980097999995,
+            1.1490138990000105
+          ],
+          "generation_median": 1.1671621200000004,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 32160
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        }
+      }
+    },
+    "dense_continued_hybrid": {
+      "load_seconds": 0.016780063999988215,
+      "peak_rss_kib": 239592,
+      "panels": {
+        "test": {
+          "generation_seconds": [
+            1.544117497000002,
+            1.414160584000001,
+            1.4137166400000183
+          ],
+          "generation_median": 1.414160584000001,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 32160
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        },
+        "fresh": {
+          "generation_seconds": [
+            1.3569340170000146,
+            1.3143431889999988,
+            1.230918875000043
+          ],
+          "generation_median": 1.3143431889999988,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 32160
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        }
+      }
+    },
+    "geometry_fixed_hybrid": {
+      "load_seconds": 0.01764973399997416,
+      "peak_rss_kib": 240688,
+      "panels": {
+        "test": {
+          "generation_seconds": [
+            2.137715011999944,
+            1.4866514450000068,
+            1.4156693759999825
+          ],
+          "generation_median": 1.4866514450000068,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 32160
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        },
+        "fresh": {
+          "generation_seconds": [
+            1.483270444000027,
+            1.516501016999996,
+            1.501623067999958
+          ],
+          "generation_median": 1.501623067999958,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 32160
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        }
+      }
+    },
+    "geometry_adaptive_hybrid": {
+      "load_seconds": 0.02029610700003559,
+      "peak_rss_kib": 242928,
+      "panels": {
+        "test": {
+          "generation_seconds": [
+            1.1725204910000002,
+            1.1128293489999805,
+            1.2004684910000378
+          ],
+          "generation_median": 1.1725204910000002,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 8424
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        },
+        "fresh": {
+          "generation_seconds": [
+            1.1256833679999545,
+            1.1868930470000123,
+            1.1530980919999365
+          ],
+          "generation_median": 1.1530980919999365,
+          "counts": {
+            "fixed_anchors": 32160,
+            "nonpadding_anchors": 14520,
+            "actual_circuit_rows": 8556
+          },
+          "output_sha256": "6bb45ca5486b606b17c2b1a1bb04899841f2ceee53d267af65cc99b25e1f0b3c"
+        }
+      }
+    }
+  }
+}

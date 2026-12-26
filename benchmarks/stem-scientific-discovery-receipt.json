@@ -1,0 +1,2938 @@
+{
+  "scope": "Generated sparse combinations of elementary functions and rational denominators; train-only enumeration, OLS and robust shortlist refit, validation model selection, independent test. Synthetic noisy incomplete observations and real public NIST measured data. Classical numerical symbolic regression, not pure quantum learning or new physical law certification.",
+  "synthetic": [
+    {
+      "case": 0,
+      "condition": "clean",
+      "hidden_features": [
+        "1",
+        "x*z",
+        "z^2"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        2.0,
+        -1.0,
+        3.0
+      ],
+      "train": 90,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "1",
+              "z^2",
+              "x*z"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              11,
+              12
+            ],
+            "den": null,
+            "params": [
+              1.9999999999999822,
+              3.0000000000000027,
+              -0.9999999999999987
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 1.528171347621549e-14,
+              "median_abs": 1.4210854715202004e-14
+            },
+            "scale": 12.915496758300359,
+            "selection_score": 0.006000000000001101
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 1.6426133289000005e-14,
+            "median_abs": 1.3322676295501878e-14
+          },
+          "relative_test_rmse": 1.2718158346053145e-15,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "1",
+              "z^2",
+              "x*z"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              11,
+              12
+            ],
+            "den": null,
+            "params": [
+              1.9999999999999822,
+              3.0000000000000027,
+              -0.9999999999999987
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 1.528171347621549e-14,
+              "median_abs": 1.4210854715202004e-14
+            },
+            "scale": 12.915496758300359,
+            "selection_score": 0.006000000000001183
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 1.6426133289000005e-14,
+            "median_abs": 1.3322676295501878e-14
+          },
+          "relative_test_rmse": 1.2718158346053145e-15,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 1e-07,
+          "test": {
+            "rmse": 0.0013515172448698412,
+            "median_abs": 0.0010217019317360077
+          },
+          "relative_test_rmse": 0.0001046430710457394
+        }
+      }
+    },
+    {
+      "case": 0,
+      "condition": "noisy_missing",
+      "hidden_features": [
+        "1",
+        "x*z",
+        "z^2"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        2.0,
+        -1.0,
+        3.0
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "1",
+              "z^2",
+              "x*z"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              11,
+              12
+            ],
+            "den": null,
+            "params": [
+              1.9818344518776447,
+              2.98871441453867,
+              -0.9902700668746424
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.18044387844387225,
+              "median_abs": 0.11040886377516124
+            },
+            "scale": 13.285721080808537,
+            "selection_score": 0.014310340334831266
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.050544792247968824,
+            "median_abs": 0.019444844345299694
+          },
+          "relative_test_rmse": 0.0039134996658556995,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "1",
+              "z^2",
+              "x*z"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              11,
+              12
+            ],
+            "den": null,
+            "params": [
+              1.9770553893134797,
+              2.9916434556102383,
+              -0.9925233156221325
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.1814944246070644,
+              "median_abs": 0.10822810064029564
+            },
+            "scale": 13.285721080808537,
+            "selection_score": 0.019660863682381256
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.04333299296124517,
+            "median_abs": 0.02380555339726098
+          },
+          "relative_test_rmse": 0.003355116243081901,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 1e-05,
+          "test": {
+            "rmse": 0.07351912324995628,
+            "median_abs": 0.06378416375057494
+          },
+          "relative_test_rmse": 0.005692318663833662
+        }
+      }
+    },
+    {
+      "case": 0,
+      "condition": "outliers_missing",
+      "hidden_features": [
+        "1",
+        "x*z",
+        "z^2"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        2.0,
+        -1.0,
+        3.0
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "1",
+              "z^2",
+              "x*z"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              11,
+              12
+            ],
+            "den": null,
+            "params": [
+              1.9557646722571382,
+              2.9988921292988326,
+              -0.9896851198761868
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 2.8201587504318995,
+              "median_abs": 0.15872940179782202
+            },
+            "scale": 13.139275655604028,
+            "selection_score": 0.018080529091428446
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.03461266734228342,
+            "median_abs": 0.030942457936413925
+          },
+          "relative_test_rmse": 0.002679933105944145,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "z^2"
+            ],
+            "denominator": "x^2",
+            "support": [
+              11
+            ],
+            "den": 2,
+            "params": [
+              2.9565367711446804,
+              0.032414014657880776
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 2,
+            "validation": {
+              "rmse": 2.8845277141111483,
+              "median_abs": 0.7275744150459049
+            },
+            "scale": 13.139275655604028,
+            "selection_score": 0.22353475897134933
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 1.1513099027903686,
+            "median_abs": 0.9622637004028917
+          },
+          "relative_test_rmse": 0.08914174377771882,
+          "structure_exact": false
+        },
+        "ridge": {
+          "lambda": 0.001,
+          "test": {
+            "rmse": 1.3651004991390316,
+            "median_abs": 0.6091486777429044
+          },
+          "relative_test_rmse": 0.10569477308425843
+        }
+      }
+    },
+    {
+      "case": 1,
+      "condition": "clean",
+      "hidden_features": [
+        "x",
+        "sin(x)",
+        "exp(-z)"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "train": 90,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "x",
+              "sin(x)",
+              "exp(-z)"
+            ],
+            "denominator": null,
+            "support": [
+              1,
+              4,
+              15
+            ],
+            "den": null,
+            "params": [
+              2.0000000000000018,
+              2.000000000000001,
+              3.0000000000000004
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 4.281873679303452e-15,
+              "median_abs": 4.440892098500626e-15
+            },
+            "scale": 1.885574059126544,
+            "selection_score": 0.006000000000002355
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 4.762843835962053e-15,
+            "median_abs": 5.329070518200751e-15
+          },
+          "relative_test_rmse": 2.5259383543748736e-15,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x",
+              "sin(x)",
+              "exp(-z)"
+            ],
+            "denominator": null,
+            "support": [
+              1,
+              4,
+              15
+            ],
+            "den": null,
+            "params": [
+              2.0000000000000018,
+              2.000000000000001,
+              3.0000000000000004
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 4.281873679303452e-15,
+              "median_abs": 4.440892098500626e-15
+            },
+            "scale": 1.885574059126544,
+            "selection_score": 0.006000000000002271
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 4.762843835962053e-15,
+            "median_abs": 5.329070518200751e-15
+          },
+          "relative_test_rmse": 2.5259383543748736e-15,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 1e-07,
+          "test": {
+            "rmse": 0.0002969231117073283,
+            "median_abs": 0.00018137302060550198
+          },
+          "relative_test_rmse": 0.0001574709358511605
+        }
+      }
+    },
+    {
+      "case": 1,
+      "condition": "noisy_missing",
+      "hidden_features": [
+        "x",
+        "sin(x)",
+        "exp(-z)"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "x",
+              "sin(x)",
+              "exp(-z)"
+            ],
+            "denominator": null,
+            "support": [
+              1,
+              4,
+              15
+            ],
+            "den": null,
+            "params": [
+              1.9989545178968375,
+              2.012598146065671,
+              3.0103321070965987
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.028544563483729277,
+              "median_abs": 0.020622512608473365
+            },
+            "scale": 1.7517172195288937,
+            "selection_score": 0.0177727407018466
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.008717001757821948,
+            "median_abs": 0.008335625439553684
+          },
+          "relative_test_rmse": 0.004622996225276843,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x",
+              "sin(x)",
+              "exp(-z)"
+            ],
+            "denominator": null,
+            "support": [
+              1,
+              4,
+              15
+            ],
+            "den": null,
+            "params": [
+              1.9993575857266808,
+              2.0119107877348714,
+              3.010550710050958
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.028467457947874232,
+              "median_abs": 0.0204175085872893
+            },
+            "scale": 1.7517172195288937,
+            "selection_score": 0.022251172067333028
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.00845121702315983,
+            "median_abs": 0.007548131612009623
+          },
+          "relative_test_rmse": 0.004482039293155472,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 1e-05,
+          "test": {
+            "rmse": 0.011927366418609107,
+            "median_abs": 0.00960608377127059
+          },
+          "relative_test_rmse": 0.006325588942464679
+        }
+      }
+    },
+    {
+      "case": 1,
+      "condition": "outliers_missing",
+      "hidden_features": [
+        "x",
+        "sin(x)",
+        "exp(-z)"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        2.0,
+        2.0,
+        3.0
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "x",
+              "sin(x)",
+              "exp(-z)"
+            ],
+            "denominator": null,
+            "support": [
+              1,
+              4,
+              15
+            ],
+            "den": null,
+            "params": [
+              2.000622408777259,
+              2.011649397990242,
+              3.0175261864444933
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.4135654104064496,
+              "median_abs": 0.02272011335469104
+            },
+            "scale": 1.7460046126343105,
+            "selection_score": 0.019012630774446655
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.010782540209495364,
+            "median_abs": 0.008856457463023437
+          },
+          "relative_test_rmse": 0.005718438985361397,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x",
+              "sin(x)",
+              "exp(-z)"
+            ],
+            "denominator": null,
+            "support": [
+              1,
+              4,
+              15
+            ],
+            "den": null,
+            "params": [
+              2.0345403149282055,
+              2.095471907688858,
+              3.0848012633983943
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.4360679752478591,
+              "median_abs": 0.1350652683886011
+            },
+            "scale": 1.7460046126343105,
+            "selection_score": 0.25575190334115727
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.13383221409127014,
+            "median_abs": 0.13406664489866404
+          },
+          "relative_test_rmse": 0.07097690671098082,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 0.01,
+          "test": {
+            "rmse": 0.15568131272230304,
+            "median_abs": 0.10102977847493566
+          },
+          "relative_test_rmse": 0.08256441160121784
+        }
+      }
+    },
+    {
+      "case": 2,
+      "condition": "clean",
+      "hidden_features": [
+        "1",
+        "log(1+z)",
+        "x^2"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        3.0,
+        1.0,
+        2.0
+      ],
+      "train": 90,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "1",
+              "x^2",
+              "log(1+z)"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              2,
+              16
+            ],
+            "den": null,
+            "params": [
+              2.999999999999995,
+              2.0000000000000004,
+              0.999999999999997
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 6.193943441560356e-15,
+              "median_abs": 5.773159728050814e-15
+            },
+            "scale": 9.462441742406595,
+            "selection_score": 0.00600000000000061
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 6.417050666196802e-15,
+            "median_abs": 7.105427357601002e-15
+          },
+          "relative_test_rmse": 6.781601240870356e-16,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "1",
+              "x^2",
+              "log(1+z)"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              2,
+              16
+            ],
+            "den": null,
+            "params": [
+              2.999999999999995,
+              2.0000000000000004,
+              0.999999999999997
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 6.193943441560356e-15,
+              "median_abs": 5.773159728050814e-15
+            },
+            "scale": 9.462441742406595,
+            "selection_score": 0.006000000000000655
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 6.417050666196802e-15,
+            "median_abs": 7.105427357601002e-15
+          },
+          "relative_test_rmse": 6.781601240870356e-16,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 1e-07,
+          "test": {
+            "rmse": 0.0012733845950812217,
+            "median_abs": 0.0006405635599202597
+          },
+          "relative_test_rmse": 0.00013457251624329262
+        }
+      }
+    },
+    {
+      "case": 2,
+      "condition": "noisy_missing",
+      "hidden_features": [
+        "1",
+        "log(1+z)",
+        "x^2"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        3.0,
+        1.0,
+        2.0
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "1",
+              "x^2",
+              "sqrt(z)"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              2,
+              17
+            ],
+            "den": null,
+            "params": [
+              2.756753908512764,
+              1.9990382116121423,
+              0.950772762853938
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.13863508253098558,
+              "median_abs": 0.0932350627308054
+            },
+            "scale": 9.205605194412193,
+            "selection_score": 0.01612807531517853
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.015129432704190156,
+            "median_abs": 0.011095535398385259
+          },
+          "relative_test_rmse": 0.0015988930887031563,
+          "structure_exact": false
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "1",
+              "x^2",
+              "z"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              2,
+              10
+            ],
+            "den": null,
+            "params": [
+              3.314050125469138,
+              1.9970867307318785,
+              0.3644192200089085
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.13740798172827967,
+              "median_abs": 0.0961825394900524
+            },
+            "scale": 9.205605194412193,
+            "selection_score": 0.020926556030415728
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.06506605620498233,
+            "median_abs": 0.044798503943578094
+          },
+          "relative_test_rmse": 0.006876243783185924,
+          "structure_exact": false
+        },
+        "ridge": {
+          "lambda": 1e-05,
+          "test": {
+            "rmse": 0.034173023178239184,
+            "median_abs": 0.01939119853751592
+          },
+          "relative_test_rmse": 0.0036114381581965668
+        }
+      }
+    },
+    {
+      "case": 2,
+      "condition": "outliers_missing",
+      "hidden_features": [
+        "1",
+        "log(1+z)",
+        "x^2"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        3.0,
+        1.0,
+        2.0
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "x^2",
+              "log(1+z)",
+              "1/(1+z)"
+            ],
+            "denominator": null,
+            "support": [
+              2,
+              16,
+              18
+            ],
+            "den": null,
+            "params": [
+              2.001586029952498,
+              2.5331645373740113,
+              3.715053220586366
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 2.0454057198745534,
+              "median_abs": 0.10181156542592307
+            },
+            "scale": 9.281382090193695,
+            "selection_score": 0.01696944015843209
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.10617680315062109,
+            "median_abs": 0.06594419942239327
+          },
+          "relative_test_rmse": 0.01122086730265216,
+          "structure_exact": false
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "1",
+              "x^2"
+            ],
+            "denominator": null,
+            "support": [
+              0,
+              2
+            ],
+            "den": null,
+            "params": [
+              4.1079748169525105,
+              1.9694149014561064
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 2,
+            "validation": {
+              "rmse": 2.108149136550945,
+              "median_abs": 0.46315681186500557
+            },
+            "scale": 9.281382090193695,
+            "selection_score": 0.23113741510311525
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.43449414748410825,
+            "median_abs": 0.3556193310155482
+          },
+          "relative_test_rmse": 0.04591776195956825,
+          "structure_exact": false
+        },
+        "ridge": {
+          "lambda": 0.1,
+          "test": {
+            "rmse": 1.0052826961842785,
+            "median_abs": 0.5429226563204059
+          },
+          "relative_test_rmse": 0.10623924812969085
+        }
+      }
+    },
+    {
+      "case": 3,
+      "condition": "clean",
+      "hidden_features": [
+        "z",
+        "cos(z)",
+        "x^3"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        -2.0,
+        -3.0,
+        -1.0
+      ],
+      "train": 90,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "x^3",
+              "z",
+              "cos(z)"
+            ],
+            "denominator": null,
+            "support": [
+              3,
+              10,
+              14
+            ],
+            "den": null,
+            "params": [
+              -0.9999999999999999,
+              -2.0000000000000018,
+              -3.000000000000006
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 4.378278200031445e-15,
+              "median_abs": 1.7763568394002505e-15
+            },
+            "scale": 17.62024333048684,
+            "selection_score": 0.006000000000000101
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 3.1815203111275445e-15,
+            "median_abs": 1.7763568394002505e-15
+          },
+          "relative_test_rmse": 1.8056052072917884e-16,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x^3",
+              "z",
+              "cos(z)"
+            ],
+            "denominator": null,
+            "support": [
+              3,
+              10,
+              14
+            ],
+            "den": null,
+            "params": [
+              -0.9999999999999999,
+              -2.0000000000000018,
+              -3.000000000000006
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 4.378278200031445e-15,
+              "median_abs": 1.7763568394002505e-15
+            },
+            "scale": 17.62024333048684,
+            "selection_score": 0.006000000000000248
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 3.1815203111275445e-15,
+            "median_abs": 1.7763568394002505e-15
+          },
+          "relative_test_rmse": 1.8056052072917884e-16,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 1e-07,
+          "test": {
+            "rmse": 0.0011972152945232079,
+            "median_abs": 0.000777114771045806
+          },
+          "relative_test_rmse": 6.794544615917795e-05
+        }
+      }
+    },
+    {
+      "case": 3,
+      "condition": "noisy_missing",
+      "hidden_features": [
+        "z",
+        "cos(z)",
+        "x^3"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        -2.0,
+        -3.0,
+        -1.0
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "x^3",
+              "z",
+              "cos(z)"
+            ],
+            "denominator": null,
+            "support": [
+              3,
+              10,
+              14
+            ],
+            "den": null,
+            "params": [
+              -1.0001737223199008,
+              -2.0128113049580114,
+              -3.130613602461742
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.3278674710744907,
+              "median_abs": 0.2264246963342842
+            },
+            "scale": 17.8157779144272,
+            "selection_score": 0.01870922310672304
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.07725002341863936,
+            "median_abs": 0.07244249657147606
+          },
+          "relative_test_rmse": 0.004384163258686676,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x^3",
+              "z",
+              "cos(z)"
+            ],
+            "denominator": null,
+            "support": [
+              3,
+              10,
+              14
+            ],
+            "den": null,
+            "params": [
+              -0.9997798739339369,
+              -2.017792342090413,
+              -3.139201197754612
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.3279046507892101,
+              "median_abs": 0.23193018059229953
+            },
+            "scale": 17.8157779144272,
+            "selection_score": 0.024405295147043406
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.07509040785882914,
+            "median_abs": 0.06987628840030302
+          },
+          "relative_test_rmse": 0.004261598801470946,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 1e-05,
+          "test": {
+            "rmse": 0.1412452287531765,
+            "median_abs": 0.08181779157701818
+          },
+          "relative_test_rmse": 0.008016077082703599
+        }
+      }
+    },
+    {
+      "case": 3,
+      "condition": "outliers_missing",
+      "hidden_features": [
+        "z",
+        "cos(z)",
+        "x^3"
+      ],
+      "hidden_denominator": null,
+      "hidden_params": [
+        -2.0,
+        -3.0,
+        -1.0
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "x^3",
+              "z",
+              "cos(z)"
+            ],
+            "denominator": null,
+            "support": [
+              3,
+              10,
+              14
+            ],
+            "den": null,
+            "params": [
+              -0.9967557526467313,
+              -2.0207246252179654,
+              -3.1703160761750637
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 3.91090926693566,
+              "median_abs": 0.3411195878194042
+            },
+            "scale": 18.071320231002534,
+            "selection_score": 0.02487629589088855
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.1160184111388325,
+            "median_abs": 0.10190107931128578
+          },
+          "relative_test_rmse": 0.006584381893188473,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x^3",
+              "sin(x)"
+            ],
+            "denominator": null,
+            "support": [
+              3,
+              4
+            ],
+            "den": null,
+            "params": [
+              -1.078237368614381,
+              -3.708062202597761
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 2,
+            "validation": {
+              "rmse": 3.712943432068325,
+              "median_abs": 1.0029147925141357
+            },
+            "scale": 18.071320231002534,
+            "selection_score": 0.20946055211276302
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 1.6325566133353882,
+            "median_abs": 0.9962601858154851
+          },
+          "relative_test_rmse": 0.09265233077177268,
+          "structure_exact": false
+        },
+        "ridge": {
+          "lambda": 1e-07,
+          "test": {
+            "rmse": 2.7999889242382134,
+            "median_abs": 1.1948762065142153
+          },
+          "relative_test_rmse": 0.15890750608384765
+        }
+      }
+    },
+    {
+      "case": 4,
+      "condition": "clean",
+      "hidden_features": [
+        "1",
+        "x",
+        "x*z"
+      ],
+      "hidden_denominator": "x",
+      "hidden_params": [
+        3.0,
+        3.0,
+        -1.0,
+        0.2
+      ],
+      "train": 90,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "1",
+              "x",
+              "x*z"
+            ],
+            "denominator": "x",
+            "support": [
+              0,
+              1,
+              12
+            ],
+            "den": 1,
+            "params": [
+              3.0000000000000036,
+              3.000000000000003,
+              -1.0000000000000004,
+              0.20000000000000018
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 4.560360169358705e-15,
+              "median_abs": 4.440892098500626e-15
+            },
+            "scale": 1.6775936645319918,
+            "selection_score": 0.008000000000002647
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 4.995247985223214e-15,
+            "median_abs": 5.051514762044462e-15
+          },
+          "relative_test_rmse": 2.9776268776126833e-15,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "1",
+              "x",
+              "x*z"
+            ],
+            "denominator": "x",
+            "support": [
+              0,
+              1,
+              12
+            ],
+            "den": 1,
+            "params": [
+              3.0000000000000036,
+              3.000000000000003,
+              -1.0000000000000004,
+              0.20000000000000018
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 4.560360169358705e-15,
+              "median_abs": 4.440892098500626e-15
+            },
+            "scale": 1.6775936645319918,
+            "selection_score": 0.008000000000002718
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 4.995247985223214e-15,
+            "median_abs": 5.051514762044462e-15
+          },
+          "relative_test_rmse": 2.9776268776126833e-15,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 0.001,
+          "test": {
+            "rmse": 0.08687277790523946,
+            "median_abs": 0.0563092289954088
+          },
+          "relative_test_rmse": 0.05178415950293594
+        }
+      }
+    },
+    {
+      "case": 4,
+      "condition": "noisy_missing",
+      "hidden_features": [
+        "1",
+        "x",
+        "x*z"
+      ],
+      "hidden_denominator": "x",
+      "hidden_params": [
+        3.0,
+        3.0,
+        -1.0,
+        0.2
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "1",
+              "x",
+              "x*z"
+            ],
+            "denominator": "x",
+            "support": [
+              0,
+              1,
+              12
+            ],
+            "den": 1,
+            "params": [
+              2.9958092206861027,
+              3.0368711652094063,
+              -1.0074170166178653,
+              0.20576233243908432
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.024877724185443286,
+              "median_abs": 0.014805342436066127
+            },
+            "scale": 1.6938219987458252,
+            "selection_score": 0.016740790028130823
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.006502782797496949,
+            "median_abs": 0.0038476968778253795
+          },
+          "relative_test_rmse": 0.003876256172743159,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "1",
+              "x",
+              "x*z"
+            ],
+            "denominator": "x",
+            "support": [
+              0,
+              1,
+              12
+            ],
+            "den": 1,
+            "params": [
+              2.997341581747068,
+              3.036640420732067,
+              -1.0076193963573965,
+              0.2057262144472834
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.02467887589887952,
+              "median_abs": 0.015013532529114415
+            },
+            "scale": 1.6938219987458252,
+            "selection_score": 0.02256993469039413
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.00604857202403466,
+            "median_abs": 0.0033826540863304277
+          },
+          "relative_test_rmse": 0.003605504808413822,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 0.001,
+          "test": {
+            "rmse": 0.09700395355830352,
+            "median_abs": 0.06293487175119661
+          },
+          "relative_test_rmse": 0.05782327127789034
+        }
+      }
+    },
+    {
+      "case": 4,
+      "condition": "outliers_missing",
+      "hidden_features": [
+        "1",
+        "x",
+        "x*z"
+      ],
+      "hidden_denominator": "x",
+      "hidden_params": [
+        3.0,
+        3.0,
+        -1.0,
+        0.2
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "sin(x)",
+              "sqrt(x)",
+              "x*z"
+            ],
+            "denominator": "x",
+            "support": [
+              4,
+              7,
+              12
+            ],
+            "den": 1,
+            "params": [
+              -1.0417227910177342,
+              6.822019824117446,
+              -0.9703047487834038,
+              0.18518054046418772
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.37790983673478773,
+              "median_abs": 0.04353948017996068
+            },
+            "scale": 1.7125625412067236,
+            "selection_score": 0.03342358549386549
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.05586078819384728,
+            "median_abs": 0.03576945159115641
+          },
+          "relative_test_rmse": 0.033298163539161374,
+          "structure_exact": false
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "1",
+              "x",
+              "x*z"
+            ],
+            "denominator": "x^2",
+            "support": [
+              0,
+              1,
+              12
+            ],
+            "den": 2,
+            "params": [
+              2.6003775644195377,
+              2.2564419499490564,
+              -0.7852902140132084,
+              0.02556516379326458
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.3925268231506727,
+              "median_abs": 0.06973009023099896
+            },
+            "scale": 1.7125625412067236,
+            "selection_score": 0.23720437280736412
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.11653373005569087,
+            "median_abs": 0.05028645518339969
+          },
+          "relative_test_rmse": 0.06946481291594588,
+          "structure_exact": false
+        },
+        "ridge": {
+          "lambda": 1e-07,
+          "test": {
+            "rmse": 0.23110210145316637,
+            "median_abs": 0.12805723441155847
+          },
+          "relative_test_rmse": 0.13775809144918194
+        }
+      }
+    },
+    {
+      "case": 5,
+      "condition": "clean",
+      "hidden_features": [
+        "sqrt(x)",
+        "z^2",
+        "exp(-1*x)"
+      ],
+      "hidden_denominator": "z",
+      "hidden_params": [
+        1.0,
+        -1.0,
+        3.0,
+        0.35
+      ],
+      "train": 90,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "sqrt(x)",
+              "exp(-1*x)",
+              "z^2"
+            ],
+            "denominator": "z",
+            "support": [
+              7,
+              9,
+              11
+            ],
+            "den": 10,
+            "params": [
+              0.9999999999999978,
+              3.0,
+              -0.9999999999999987,
+              0.3499999999999994
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 1.8405669501685733e-15,
+              "median_abs": 1.3322676295501878e-15
+            },
+            "scale": 2.3213706433866097,
+            "selection_score": 0.008000000000000574
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 1.872823404256679e-15,
+            "median_abs": 1.7763568394002505e-15
+          },
+          "relative_test_rmse": 8.06774829169222e-16,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "sqrt(x)",
+              "exp(-1*x)",
+              "z^2"
+            ],
+            "denominator": "z",
+            "support": [
+              7,
+              9,
+              11
+            ],
+            "den": 10,
+            "params": [
+              0.9999999999999978,
+              3.0,
+              -0.9999999999999987,
+              0.3499999999999994
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 1.8405669501685733e-15,
+              "median_abs": 1.3322676295501878e-15
+            },
+            "scale": 2.3213706433866097,
+            "selection_score": 0.008000000000000793
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 1.872823404256679e-15,
+            "median_abs": 1.7763568394002505e-15
+          },
+          "relative_test_rmse": 8.06774829169222e-16,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 1e-07,
+          "test": {
+            "rmse": 0.030578935117524558,
+            "median_abs": 0.014819067131580668
+          },
+          "relative_test_rmse": 0.013172793067165461
+        }
+      }
+    },
+    {
+      "case": 5,
+      "condition": "noisy_missing",
+      "hidden_features": [
+        "sqrt(x)",
+        "z^2",
+        "exp(-1*x)"
+      ],
+      "hidden_denominator": "z",
+      "hidden_params": [
+        1.0,
+        -1.0,
+        3.0,
+        0.35
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "log(1+x)",
+              "exp(-1*x)",
+              "z^2"
+            ],
+            "denominator": "z",
+            "support": [
+              6,
+              9,
+              11
+            ],
+            "den": 10,
+            "params": [
+              1.2457037892107092,
+              3.352528590988179,
+              -0.997436839147264,
+              0.348605298965823
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.0392036441117802,
+              "median_abs": 0.026852332033224208
+            },
+            "scale": 2.3455151871923636,
+            "selection_score": 0.01944837269860831
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.011555360901633163,
+            "median_abs": 0.008278565066490495
+          },
+          "relative_test_rmse": 0.004977818141430114,
+          "structure_exact": false
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "log(1+x)",
+              "exp(-1*x)",
+              "z^2"
+            ],
+            "denominator": "z",
+            "support": [
+              6,
+              9,
+              11
+            ],
+            "den": 10,
+            "params": [
+              1.243797494969587,
+              3.3535284038085402,
+              -0.9968962051178194,
+              0.3482692801884072
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.03900592701549604,
+              "median_abs": 0.026518402715031975
+            },
+            "scale": 2.3455151871923636,
+            "selection_score": 0.024630004030025934
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.011331028635773718,
+            "median_abs": 0.007737616117496904
+          },
+          "relative_test_rmse": 0.004881180292365146,
+          "structure_exact": false
+        },
+        "ridge": {
+          "lambda": 1e-05,
+          "test": {
+            "rmse": 0.05865042987076275,
+            "median_abs": 0.022323886547991223
+          },
+          "relative_test_rmse": 0.025265431023629468
+        }
+      }
+    },
+    {
+      "case": 5,
+      "condition": "outliers_missing",
+      "hidden_features": [
+        "sqrt(x)",
+        "z^2",
+        "exp(-1*x)"
+      ],
+      "hidden_denominator": "z",
+      "hidden_params": [
+        1.0,
+        -1.0,
+        3.0,
+        0.35
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "1/(1+x)",
+              "z",
+              "sqrt(z)"
+            ],
+            "denominator": "x^2",
+            "support": [
+              8,
+              10,
+              17
+            ],
+            "den": 2,
+            "params": [
+              1.0834632701715585,
+              -3.600801482503747,
+              3.9942266593458684,
+              0.004521711951632917
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.5284295587384759,
+              "median_abs": 0.0699573123654853
+            },
+            "scale": 2.486396315277531,
+            "selection_score": 0.03613602639918516
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.08653383703448844,
+            "median_abs": 0.03728887080080802
+          },
+          "relative_test_rmse": 0.0372770446119908,
+          "structure_exact": false
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "z^2",
+              "1/(1+z)"
+            ],
+            "denominator": null,
+            "support": [
+              11,
+              18
+            ],
+            "den": null,
+            "params": [
+              -0.4292586302930496,
+              2.2576123399904704
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 2,
+            "validation": {
+              "rmse": 0.5114383010046427,
+              "median_abs": 0.1854176197066908
+            },
+            "scale": 2.486396315277531,
+            "selection_score": 0.20969460220888242
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.2767438282062461,
+            "median_abs": 0.13592903365410902
+          },
+          "relative_test_rmse": 0.11921570085960467,
+          "structure_exact": false
+        },
+        "ridge": {
+          "lambda": 0.1,
+          "test": {
+            "rmse": 0.19853222940163479,
+            "median_abs": 0.14406113572509094
+          },
+          "relative_test_rmse": 0.08552370986823515
+        }
+      }
+    },
+    {
+      "case": 6,
+      "condition": "clean",
+      "hidden_features": [
+        "1",
+        "sin(z)",
+        "1/(1+x)"
+      ],
+      "hidden_denominator": "x^2",
+      "hidden_params": [
+        -2.0,
+        -1.0,
+        -2.0,
+        0.35
+      ],
+      "train": 90,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "1",
+              "1/(1+x)",
+              "sin(z)"
+            ],
+            "denominator": "x^2",
+            "support": [
+              0,
+              8,
+              13
+            ],
+            "den": 2,
+            "params": [
+              -2.0,
+              -1.9999999999999956,
+              -1.0000000000000007,
+              0.3500000000000003
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 1.635115172660411e-15,
+              "median_abs": 1.1102230246251565e-15
+            },
+            "scale": 1.220503410854345,
+            "selection_score": 0.00800000000000091
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 1.8261818889970782e-15,
+            "median_abs": 1.3322676295501878e-15
+          },
+          "relative_test_rmse": 1.4962529991774148e-15,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "1",
+              "1/(1+x)",
+              "sin(z)"
+            ],
+            "denominator": "x^2",
+            "support": [
+              0,
+              8,
+              13
+            ],
+            "den": 2,
+            "params": [
+              -2.0,
+              -1.9999999999999956,
+              -1.0000000000000007,
+              0.3500000000000003
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 1.635115172660411e-15,
+              "median_abs": 1.1102230246251565e-15
+            },
+            "scale": 1.220503410854345,
+            "selection_score": 0.00800000000000134
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 1.8261818889970782e-15,
+            "median_abs": 1.3322676295501878e-15
+          },
+          "relative_test_rmse": 1.4962529991774148e-15,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 0.01,
+          "test": {
+            "rmse": 0.1306869997822388,
+            "median_abs": 0.0682483059155683
+          },
+          "relative_test_rmse": 0.10707630852973912
+        }
+      }
+    },
+    {
+      "case": 6,
+      "condition": "noisy_missing",
+      "hidden_features": [
+        "1",
+        "sin(z)",
+        "1/(1+x)"
+      ],
+      "hidden_denominator": "x^2",
+      "hidden_params": [
+        -2.0,
+        -1.0,
+        -2.0,
+        0.35
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "1",
+              "1/(1+x)",
+              "sin(z)"
+            ],
+            "denominator": "x^2",
+            "support": [
+              0,
+              8,
+              13
+            ],
+            "den": 2,
+            "params": [
+              -1.9868434673065127,
+              -2.0240826139517334,
+              -0.9997390217220866,
+              0.3478943455435794
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.012675465850332964,
+              "median_abs": 0.010212573967518512
+            },
+            "scale": 1.1748068896436006,
+            "selection_score": 0.01669298099759756
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.003280770857317909,
+            "median_abs": 0.002686089621677046
+          },
+          "relative_test_rmse": 0.0026880472665138963,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "1",
+              "1/(1+x)",
+              "sin(z)"
+            ],
+            "denominator": "x^2",
+            "support": [
+              0,
+              8,
+              13
+            ],
+            "den": 2,
+            "params": [
+              -1.9852007866053947,
+              -2.028481601388042,
+              -0.9973113176032075,
+              0.3478260133570633
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.012745296530798539,
+              "median_abs": 0.01028945110761359
+            },
+            "scale": 1.1748068896436006,
+            "selection_score": 0.01884884387651579
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.0032454079746317838,
+            "median_abs": 0.002357699805403346
+          },
+          "relative_test_rmse": 0.0026590732526998984,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 0.01,
+          "test": {
+            "rmse": 0.146141177268832,
+            "median_abs": 0.06486471215053208
+          },
+          "relative_test_rmse": 0.11973844232564171
+        }
+      }
+    },
+    {
+      "case": 6,
+      "condition": "outliers_missing",
+      "hidden_features": [
+        "1",
+        "sin(z)",
+        "1/(1+x)"
+      ],
+      "hidden_denominator": "x^2",
+      "hidden_params": [
+        -2.0,
+        -1.0,
+        -2.0,
+        0.35
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "1/(1+x)",
+              "sin(z)"
+            ],
+            "denominator": "x^2",
+            "support": [
+              8,
+              13
+            ],
+            "den": 2,
+            "params": [
+              -5.07000952372207,
+              -0.71351101332366,
+              0.13251829720874755
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.2897535916820301,
+              "median_abs": 0.04137900982127646
+            },
+            "scale": 1.2308872543565401,
+            "selection_score": 0.03961722178438495
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.1428125537556583,
+            "median_abs": 0.04556454612457839
+          },
+          "relative_test_rmse": 0.1170111877489063,
+          "structure_exact": false
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "1/(1+x)",
+              "sin(z)"
+            ],
+            "denominator": "x^2",
+            "support": [
+              8,
+              13
+            ],
+            "den": 2,
+            "params": [
+              -4.664411725742936,
+              -0.975306968822959,
+              0.12741487720798106
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 3,
+            "validation": {
+              "rmse": 0.3001658664759762,
+              "median_abs": 0.09383648822248714
+            },
+            "scale": 1.2308872543565401,
+            "selection_score": 0.24986138162823956
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.12057332426373242,
+            "median_abs": 0.0782069084651219
+          },
+          "relative_test_rmse": 0.09878982982876862,
+          "structure_exact": false
+        },
+        "ridge": {
+          "lambda": 0.01,
+          "test": {
+            "rmse": 0.18600280421574986,
+            "median_abs": 0.09297719237780588
+          },
+          "relative_test_rmse": 0.15239843048496604
+        }
+      }
+    },
+    {
+      "case": 7,
+      "condition": "clean",
+      "hidden_features": [
+        "x",
+        "z",
+        "x*z"
+      ],
+      "hidden_denominator": "z^2",
+      "hidden_params": [
+        -2.0,
+        3.0,
+        3.0,
+        0.5
+      ],
+      "train": 90,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "x",
+              "z",
+              "x*z"
+            ],
+            "denominator": "z^2",
+            "support": [
+              1,
+              10,
+              12
+            ],
+            "den": 11,
+            "params": [
+              -1.9999999999999902,
+              2.9999999999999964,
+              2.9999999999999942,
+              0.4999999999999991
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 8.73118237859544e-15,
+              "median_abs": 1.7763568394002505e-15
+            },
+            "scale": 2.0030761833096786,
+            "selection_score": 0.008000000000000887
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 6.4773926042867945e-15,
+            "median_abs": 1.7763568394002505e-15
+          },
+          "relative_test_rmse": 3.233722540489804e-15,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x",
+              "z",
+              "x*z"
+            ],
+            "denominator": "z^2",
+            "support": [
+              1,
+              10,
+              12
+            ],
+            "den": 11,
+            "params": [
+              -1.9999999999999902,
+              2.9999999999999964,
+              2.9999999999999942,
+              0.4999999999999991
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 8.73118237859544e-15,
+              "median_abs": 1.7763568394002505e-15
+            },
+            "scale": 2.0030761833096786,
+            "selection_score": 0.00800000000000436
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 6.4773926042867945e-15,
+            "median_abs": 1.7763568394002505e-15
+          },
+          "relative_test_rmse": 3.233722540489804e-15,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 1e-05,
+          "test": {
+            "rmse": 0.8012600239007645,
+            "median_abs": 0.39107394054624756
+          },
+          "relative_test_rmse": 0.4000147525975992
+        }
+      }
+    },
+    {
+      "case": 7,
+      "condition": "noisy_missing",
+      "hidden_features": [
+        "x",
+        "z",
+        "x*z"
+      ],
+      "hidden_denominator": "z^2",
+      "hidden_params": [
+        -2.0,
+        3.0,
+        3.0,
+        0.5
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "x",
+              "z",
+              "x*z"
+            ],
+            "denominator": "z^2",
+            "support": [
+              1,
+              10,
+              12
+            ],
+            "den": 11,
+            "params": [
+              -2.001972769982282,
+              2.997713319483698,
+              3.008051959379278,
+              0.5010569980868501
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.02781920526952695,
+              "median_abs": 0.013517978939497022
+            },
+            "scale": 2.230680171917154,
+            "selection_score": 0.014060025596533195
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.003457013181183475,
+            "median_abs": 0.0022883146327359327
+          },
+          "relative_test_rmse": 0.0017258520719224265,
+          "structure_exact": true
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x",
+              "z",
+              "x*z"
+            ],
+            "denominator": "z^2",
+            "support": [
+              1,
+              10,
+              12
+            ],
+            "den": 11,
+            "params": [
+              -2.0030964757845515,
+              3.0029882051484322,
+              3.0096353867142303,
+              0.5018832520713118
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.027774527575214873,
+              "median_abs": 0.013933699118126475
+            },
+            "scale": 2.230680171917154,
+            "selection_score": 0.02045114737866886
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.003773156837952134,
+            "median_abs": 0.0025831076850377777
+          },
+          "relative_test_rmse": 0.0018836811447269842,
+          "structure_exact": true
+        },
+        "ridge": {
+          "lambda": 1e-05,
+          "test": {
+            "rmse": 0.8827619696765499,
+            "median_abs": 0.29963989647827516
+          },
+          "relative_test_rmse": 0.4407031430117471
+        }
+      }
+    },
+    {
+      "case": 7,
+      "condition": "outliers_missing",
+      "hidden_features": [
+        "x",
+        "z",
+        "x*z"
+      ],
+      "hidden_denominator": "z^2",
+      "hidden_params": [
+        -2.0,
+        3.0,
+        3.0,
+        0.5
+      ],
+      "train": 60,
+      "validation": 30,
+      "test": 40,
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "sin(x)",
+              "z",
+              "sin(z)"
+            ],
+            "denominator": "x",
+            "support": [
+              4,
+              10,
+              13
+            ],
+            "den": 1,
+            "params": [
+              0.9288357049695505,
+              0.453653758408154,
+              0.8846649605283198,
+              -0.22968722799437333
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 1.1611935297725278,
+              "median_abs": 0.17374336444305305
+            },
+            "scale": 2.20680114479006,
+            "selection_score": 0.08673086564833271
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.9281982648721805,
+            "median_abs": 0.12468716207849129
+          },
+          "relative_test_rmse": 0.4633864016787022,
+          "structure_exact": false
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "1",
+              "log(1+z)",
+              "1/(1+z)"
+            ],
+            "denominator": "x",
+            "support": [
+              0,
+              16,
+              18
+            ],
+            "den": 1,
+            "params": [
+              21.34413021700834,
+              -8.654399651661903,
+              -26.413340406705345,
+              -0.15503563509574408
+            ],
+            "rate_idx": null,
+            "real": false,
+            "nparams": 4,
+            "validation": {
+              "rmse": 0.6078291604359242,
+              "median_abs": 0.4275240393290032
+            },
+            "scale": 2.20680114479006,
+            "selection_score": 0.2834344957047541
+          },
+          "selection": {
+            "tested": 6954,
+            "refined": 48,
+            "admitted": false
+          },
+          "test": {
+            "rmse": 0.5636018061287887,
+            "median_abs": 0.2784421831276498
+          },
+          "relative_test_rmse": 0.28136813308695563,
+          "structure_exact": false
+        },
+        "ridge": {
+          "lambda": 0.01,
+          "test": {
+            "rmse": 0.7840918024235932,
+            "median_abs": 0.42997657901527764
+          },
+          "relative_test_rmse": 0.39144382473163847
+        }
+      }
+    }
+  ],
+  "controls": {
+    "outside_family": [
+      {
+        "case": 0,
+        "admitted": false,
+        "test": {
+          "rmse": 0.644330603465512,
+          "median_abs": 0.5184954158125035
+        }
+      },
+      {
+        "case": 1,
+        "admitted": false,
+        "test": {
+          "rmse": 0.7903136045310957,
+          "median_abs": 0.600553999202657
+        }
+      },
+      {
+        "case": 2,
+        "admitted": false,
+        "test": {
+          "rmse": 0.8610179703891144,
+          "median_abs": 0.7515980163451494
+        }
+      },
+      {
+        "case": 3,
+        "admitted": false,
+        "test": {
+          "rmse": 0.9650425768334718,
+          "median_abs": 0.5692778099759563
+        }
+      },
+      {
+        "case": 4,
+        "admitted": false,
+        "test": {
+          "rmse": 0.9354685071065423,
+          "median_abs": 0.9234386092751933
+        }
+      },
+      {
+        "case": 5,
+        "admitted": false,
+        "test": {
+          "rmse": 0.8959312073665684,
+          "median_abs": 0.7113700039407573
+        }
+      }
+    ],
+    "undersampled_abstained": true
+  },
+  "nist": {
+    "Misra1a": {
+      "source": "https://itl.nist.gov/div898/strd/nls/data/misra1a.shtml",
+      "csv_sha256": "5e6d8b86db0f87cc7bbefbbc40f9c4e924d656aa97898f845a1e4b1b0e0cdbf4",
+      "x_scale": 689.1,
+      "train": 8,
+      "validation": 3,
+      "test": 3,
+      "train_x": [
+        77.6,
+        141.1,
+        190.8,
+        239.9,
+        378.4,
+        536.8,
+        593.1,
+        689.1
+      ],
+      "validation_x": [
+        114.9,
+        332.8,
+        760.0
+      ],
+      "test_x": [
+        289.0,
+        434.8,
+        477.3
+      ],
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "x"
+            ],
+            "denominator": "x",
+            "support": [
+              1
+            ],
+            "den": 1,
+            "params": [
+              91.18238922464865,
+              0.20980614946226508
+            ],
+            "rate_idx": null,
+            "real": true,
+            "nparams": 2,
+            "validation": {
+              "rmse": 0.0722315721152573,
+              "median_abs": 0.04021072634734146
+            },
+            "scale": 22.79715877993352,
+            "selection_score": 0.005763848150355284
+          },
+          "selection": {
+            "tested": 630,
+            "refined": 36,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.06314928282586567,
+            "median_abs": 0.04725106060301698
+          }
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "x"
+            ],
+            "denominator": "x",
+            "support": [
+              1
+            ],
+            "den": 1,
+            "params": [
+              91.18092276101949,
+              0.2097781736283177
+            ],
+            "rate_idx": null,
+            "real": true,
+            "nparams": 2,
+            "validation": {
+              "rmse": 0.0719057347905151,
+              "median_abs": 0.04038077243896332
+            },
+            "scale": 22.79715877993352,
+            "selection_score": 0.007154153352382134
+          },
+          "selection": {
+            "tested": 630,
+            "refined": 36,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 0.06319718698113601,
+            "median_abs": 0.04722593673967879
+          }
+        },
+        "ridge": {
+          "lambda": 1e-05,
+          "test": {
+            "rmse": 0.029358958854764146,
+            "median_abs": 0.02731799482619124
+          }
+        }
+      }
+    },
+    "Chwirut1": {
+      "source": "https://itl.nist.gov/div898/strd/nls/data/chwirut1.shtml",
+      "csv_sha256": "37d3482cea5019fa463942e5fd397b81436230bce97a690ef0235412a4cc9cfc",
+      "x_scale": 5.25,
+      "train": 140,
+      "validation": 23,
+      "test": 51,
+      "train_x": [
+        0.5,
+        0.75,
+        0.875,
+        1.0,
+        1.75,
+        2.5,
+        2.75,
+        3.0,
+        3.25,
+        4.0,
+        4.25,
+        4.75,
+        5.25
+      ],
+      "validation_x": [
+        1.25,
+        3.75,
+        5.0,
+        5.75
+      ],
+      "test_x": [
+        0.625,
+        1.5,
+        2.0,
+        2.25,
+        6.0
+      ],
+      "arms": {
+        "robust": {
+          "model": {
+            "features": [
+              "exp(-0.7*x)",
+              "exp(-5*x)"
+            ],
+            "denominator": null,
+            "support": [
+              13,
+              18
+            ],
+            "den": null,
+            "params": [
+              11.813228679088887,
+              105.76656491256469
+            ],
+            "rate_idx": null,
+            "real": true,
+            "nparams": 2,
+            "validation": {
+              "rmse": 1.893182124522153,
+              "median_abs": 0.900655069068172
+            },
+            "scale": 25.27766202207585,
+            "selection_score": 0.039630473588957674
+          },
+          "selection": {
+            "tested": 630,
+            "refined": 36,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 3.3012426754428086,
+            "median_abs": 1.7631025715951356
+          }
+        },
+        "ols": {
+          "model": {
+            "features": [
+              "cos(x)",
+              "exp(-5*x)"
+            ],
+            "denominator": null,
+            "support": [
+              5,
+              18
+            ],
+            "den": null,
+            "params": [
+              11.684328680932373,
+              113.11667036601682,
+              5.5602603307869325
+            ],
+            "rate_idx": 1,
+            "real": true,
+            "nparams": 3,
+            "validation": {
+              "rmse": 1.7931725410106558,
+              "median_abs": 0.909682966227729
+            },
+            "scale": 25.27766202207585,
+            "selection_score": 0.07693901878443571
+          },
+          "selection": {
+            "tested": 630,
+            "refined": 36,
+            "admitted": true
+          },
+          "test": {
+            "rmse": 3.2018481200269666,
+            "median_abs": 1.5943593621607564
+          }
+        },
+        "ridge": {
+          "lambda": 1e-05,
+          "test": {
+            "rmse": 3.1556313596658896,
+            "median_abs": 1.425412078302152
+          }
+        }
+      }
+    }
+  }
+}
