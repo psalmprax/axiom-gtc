@@ -1,0 +1,445 @@
+{
+  "scope": "ASGM-inspired bounded archive search over declarative role composition and coordination; original ASGM is not reproduced. Immutable independent verifier, fixed proof budget32, no arbitrary code rewrites or permissions. Development-only selection, untouched independent authored test after frozen choice. Classical counterexample or bounded Kripke search shared among workflows.",
+  "source_reference": "https://arxiv.org/abs/2612.12732",
+  "development_count": 77,
+  "development_positive": 61,
+  "development_alpha_overlap_with_test": 0,
+  "heldout_ids": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p25",
+    "p27",
+    "p28",
+    "p29",
+    "p30",
+    "p31",
+    "p32",
+    "p33",
+    "p34",
+    "p35",
+    "p36",
+    "p37",
+    "p38",
+    "p39",
+    "n01",
+    "n02",
+    "n03",
+    "n04",
+    "n05",
+    "n06",
+    "n07",
+    "n08",
+    "n09",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16"
+  ],
+  "excluded_heldout_ids": [
+    "p26"
+  ],
+  "heldout_panel_audit": {
+    "cases": 55,
+    "constructive_proofs_checked": 39,
+    "kripke_countermodels_checked": 16,
+    "classically_valid_but_constructively_invalid": 11
+  },
+  "selected_archive_id": 3,
+  "selected_workflow": {
+    "first": "hybrid",
+    "fallback": "none",
+    "memory": true,
+    "first_budget": 32
+  },
+  "selection_metric": "lexicographic verified cases, proved, fewer nodes, fewer role invocations; no test selection",
+  "selected_workflow_sha256": "60dc94927ef126e14ce33fe6b131a52be8b6a039fd513ff6742c3e0fac0b1ddf",
+  "lean_theorem_declarations": 142,
+  "results": {
+    "seed_hybrid": {
+      "first_run": {
+        "workflow": {
+          "first": "hybrid",
+          "fallback": "none",
+          "memory": false,
+          "first_budget": 32
+        },
+        "cases": 54,
+        "proved": 35,
+        "refuted": 16,
+        "abstained": 3,
+        "nodes": 564,
+        "hits": 0,
+        "seconds": 0.32854097699998874
+      },
+      "median_seconds": 0.354826378000098
+    },
+    "seed_classical": {
+      "first_run": {
+        "workflow": {
+          "first": "classical",
+          "fallback": "none",
+          "memory": false,
+          "first_budget": 32
+        },
+        "cases": 54,
+        "proved": 35,
+        "refuted": 16,
+        "abstained": 3,
+        "nodes": 564,
+        "hits": 0,
+        "seconds": 0.3311776269999882
+      },
+      "median_seconds": 0.3532328620000271
+    },
+    "fixed_symbolic": {
+      "first_run": {
+        "workflow": {
+          "first": "symbolic",
+          "fallback": "none",
+          "memory": false,
+          "first_budget": 32
+        },
+        "cases": 54,
+        "proved": 36,
+        "refuted": 16,
+        "abstained": 2,
+        "nodes": 671,
+        "hits": 0,
+        "seconds": 0.13299616899996636
+      },
+      "median_seconds": 0.15767074600000797
+    },
+    "selected": {
+      "first_run": {
+        "workflow": {
+          "first": "hybrid",
+          "fallback": "none",
+          "memory": true,
+          "first_budget": 32
+        },
+        "cases": 54,
+        "proved": 36,
+        "refuted": 16,
+        "abstained": 2,
+        "nodes": 513,
+        "hits": 51,
+        "seconds": 0.2940443409999034
+      },
+      "median_seconds": 0.29347926400009783
+    }
+  },
+  "archive": [
+    {
+      "id": 0,
+      "parent": null,
+      "validation": {
+        "workflow": {
+          "first": "hybrid",
+          "fallback": "none",
+          "memory": false,
+          "first_budget": 32
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 267,
+        "hits": 0,
+        "seconds": 0.014231364000011126
+      }
+    },
+    {
+      "id": 1,
+      "parent": null,
+      "validation": {
+        "workflow": {
+          "first": "classical",
+          "fallback": "none",
+          "memory": false,
+          "first_budget": 32
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 267,
+        "hits": 0,
+        "seconds": 0.013796837999962008
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "validation": {
+        "workflow": {
+          "first": "symbolic",
+          "fallback": "none",
+          "memory": false,
+          "first_budget": 32
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 347,
+        "hits": 0,
+        "seconds": 0.002395639000042138
+      }
+    },
+    {
+      "id": 3,
+      "parent": null,
+      "validation": {
+        "workflow": {
+          "first": "hybrid",
+          "fallback": "none",
+          "memory": true,
+          "first_budget": 32
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 174,
+        "hits": 38,
+        "seconds": 0.013055720000011206
+      }
+    },
+    {
+      "id": 4,
+      "parent": null,
+      "validation": {
+        "workflow": {
+          "first": "symbolic",
+          "fallback": "none",
+          "memory": true,
+          "first_budget": 32
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 275,
+        "hits": 19,
+        "seconds": 0.003313168999966365
+      }
+    },
+    {
+      "id": 5,
+      "parent": 3,
+      "validation": {
+        "workflow": {
+          "first": "hybrid",
+          "fallback": "classical",
+          "memory": true,
+          "first_budget": 24
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 174,
+        "hits": 38,
+        "seconds": 0.011397901999998794
+      }
+    },
+    {
+      "id": 6,
+      "parent": 5,
+      "validation": {
+        "workflow": {
+          "first": "hybrid",
+          "fallback": "classical",
+          "memory": true,
+          "first_budget": 8
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 174,
+        "hits": 38,
+        "seconds": 0.011277477000021463
+      }
+    },
+    {
+      "id": 7,
+      "parent": 4,
+      "validation": {
+        "workflow": {
+          "first": "classical",
+          "fallback": "none",
+          "memory": true,
+          "first_budget": 32
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 174,
+        "hits": 38,
+        "seconds": 0.010692489999996724
+      }
+    },
+    {
+      "id": 8,
+      "parent": 6,
+      "validation": {
+        "workflow": {
+          "first": "symbolic",
+          "fallback": "classical",
+          "memory": true,
+          "first_budget": 8
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 288,
+        "hits": 28,
+        "seconds": 0.0041275659999655545
+      }
+    },
+    {
+      "id": 9,
+      "parent": 3,
+      "validation": {
+        "workflow": {
+          "first": "hybrid",
+          "fallback": "symbolic",
+          "memory": true,
+          "first_budget": 24
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 174,
+        "hits": 38,
+        "seconds": 0.01146757300000445
+      }
+    },
+    {
+      "id": 10,
+      "parent": 0,
+      "validation": {
+        "workflow": {
+          "first": "hybrid",
+          "fallback": "classical",
+          "memory": false,
+          "first_budget": 24
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 267,
+        "hits": 0,
+        "seconds": 0.013275030000045263
+      }
+    },
+    {
+      "id": 11,
+      "parent": 5,
+      "validation": {
+        "workflow": {
+          "first": "symbolic",
+          "fallback": "classical",
+          "memory": true,
+          "first_budget": 24
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 275,
+        "hits": 21,
+        "seconds": 0.0026726190000090355
+      }
+    },
+    {
+      "id": 12,
+      "parent": 10,
+      "validation": {
+        "workflow": {
+          "first": "hybrid",
+          "fallback": "classical",
+          "memory": false,
+          "first_budget": 8
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 299,
+        "hits": 0,
+        "seconds": 0.01523584500000652
+      }
+    },
+    {
+      "id": 13,
+      "parent": 9,
+      "validation": {
+        "workflow": {
+          "first": "hybrid",
+          "fallback": "symbolic",
+          "memory": true,
+          "first_budget": 8
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 174,
+        "hits": 38,
+        "seconds": 0.09467913399998906
+      }
+    },
+    {
+      "id": 14,
+      "parent": 9,
+      "validation": {
+        "workflow": {
+          "first": "hybrid",
+          "fallback": "symbolic",
+          "memory": false,
+          "first_budget": 24
+        },
+        "cases": 77,
+        "proved": 61,
+        "refuted": 16,
+        "abstained": 0,
+        "nodes": 267,
+        "hits": 0,
+        "seconds": 0.01286332899996978
+      }
+    }
+  ],
+  "full_receipt_gzip_sha256": "5aca1fe44403a210322b8a6676aa3acd74785e6991330d15350ff6ae9548a550",
+  "raw_receipt_sha256": "424ef6b9ea0fb2d1d9d601b9da75a8666709911b0bf48c6df06036731cbeb791"
+}

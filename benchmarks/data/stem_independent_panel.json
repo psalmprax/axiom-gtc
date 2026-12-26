@@ -1,0 +1,3814 @@
+{
+  "schema": "stem-independent-panel-v1",
+  "scope": "explicit independently authored natural deductions and Kripke controls; no current train/search selection",
+  "rows": [
+    {
+      "id": "p01",
+      "family": "disjunctive_transport",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "R",
+            "S"
+          ]
+        ],
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "R"
+          ],
+          [
+            "O",
+            "Q",
+            "S"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "R",
+            "S"
+          ]
+        ],
+        [
+          "lam",
+          "u",
+          [
+            "O",
+            "P",
+            "R"
+          ],
+          [
+            "case",
+            "u",
+            "p",
+            [
+              "inl",
+              [
+                "app",
+                [
+                  "fst",
+                  "h"
+                ],
+                "p"
+              ],
+              "S"
+            ],
+            "r",
+            [
+              "inr",
+              "Q",
+              [
+                "app",
+                [
+                  "snd",
+                  "h"
+                ],
+                "r"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p02",
+      "family": "negation_chain",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "I",
+          [
+            "I",
+            "R",
+            "F"
+          ],
+          [
+            "I",
+            "P",
+            "F"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "lam",
+          "nr",
+          [
+            "I",
+            "R",
+            "F"
+          ],
+          [
+            "lam",
+            "p",
+            "P",
+            [
+              "app",
+              "nr",
+              [
+                "app",
+                [
+                  "snd",
+                  "h"
+                ],
+                [
+                  "app",
+                  [
+                    "fst",
+                    "h"
+                  ],
+                  "p"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p03",
+      "family": "de_morgan_disjunction",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          "F"
+        ],
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          [
+            "I",
+            "Q",
+            "F"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          "F"
+        ],
+        [
+          "pair",
+          [
+            "lam",
+            "p",
+            "P",
+            [
+              "app",
+              "h",
+              [
+                "inl",
+                "p",
+                "Q"
+              ]
+            ]
+          ],
+          [
+            "lam",
+            "q",
+            "Q",
+            [
+              "app",
+              "h",
+              [
+                "inr",
+                "P",
+                "q"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p04",
+      "family": "de_morgan_disjunction",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          [
+            "I",
+            "Q",
+            "F"
+          ]
+        ],
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          "F"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          [
+            "I",
+            "Q",
+            "F"
+          ]
+        ],
+        [
+          "lam",
+          "u",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          [
+            "case",
+            "u",
+            "p",
+            [
+              "app",
+              [
+                "fst",
+                "h"
+              ],
+              "p"
+            ],
+            "q",
+            [
+              "app",
+              [
+                "snd",
+                "h"
+              ],
+              "q"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p05",
+      "family": "de_morgan_conjunction",
+      "formula": [
+        "I",
+        [
+          "O",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          [
+            "I",
+            "Q",
+            "F"
+          ]
+        ],
+        [
+          "I",
+          [
+            "A",
+            "P",
+            "Q"
+          ],
+          "F"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "O",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          [
+            "I",
+            "Q",
+            "F"
+          ]
+        ],
+        [
+          "lam",
+          "u",
+          [
+            "A",
+            "P",
+            "Q"
+          ],
+          [
+            "case",
+            "h",
+            "np",
+            [
+              "app",
+              "np",
+              [
+                "fst",
+                "u"
+              ]
+            ],
+            "nq",
+            [
+              "app",
+              "nq",
+              [
+                "snd",
+                "u"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p06",
+      "family": "negative_translation",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "O",
+            "P",
+            [
+              "I",
+              "P",
+              "F"
+            ]
+          ],
+          "F"
+        ],
+        "F"
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "O",
+            "P",
+            [
+              "I",
+              "P",
+              "F"
+            ]
+          ],
+          "F"
+        ],
+        [
+          "app",
+          "h",
+          [
+            "inr",
+            "P",
+            [
+              "lam",
+              "p",
+              "P",
+              [
+                "app",
+                "h",
+                [
+                  "inl",
+                  "p",
+                  [
+                    "I",
+                    "P",
+                    "F"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p07",
+      "family": "triple_negation",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "F"
+          ],
+          "F"
+        ],
+        [
+          "I",
+          "P",
+          "F"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "F"
+          ],
+          "F"
+        ],
+        [
+          "lam",
+          "p",
+          "P",
+          [
+            "app",
+            "h",
+            [
+              "lam",
+              "np",
+              [
+                "I",
+                "P",
+                "F"
+              ],
+              [
+                "app",
+                "np",
+                "p"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p08",
+      "family": "triple_negation",
+      "formula": [
+        "I",
+        [
+          "I",
+          "P",
+          "F"
+        ],
+        [
+          "I",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "F"
+          ],
+          "F"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          "P",
+          "F"
+        ],
+        [
+          "lam",
+          "nnp",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "F"
+          ],
+          [
+            "app",
+            "nnp",
+            "h"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p09",
+      "family": "negative_translation",
+      "formula": [
+        "I",
+        [
+          "I",
+          "P",
+          "Q"
+        ],
+        [
+          "I",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "F"
+          ],
+          [
+            "I",
+            [
+              "I",
+              "Q",
+              "F"
+            ],
+            "F"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          "P",
+          "Q"
+        ],
+        [
+          "lam",
+          "nnp",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "F"
+          ],
+          [
+            "lam",
+            "nq",
+            [
+              "I",
+              "Q",
+              "F"
+            ],
+            [
+              "app",
+              "nnp",
+              [
+                "lam",
+                "p",
+                "P",
+                [
+                  "app",
+                  "nq",
+                  [
+                    "app",
+                    "h",
+                    "p"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p10",
+      "family": "disjunctive_transport",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "Q",
+            "P"
+          ]
+        ],
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "R"
+          ],
+          [
+            "O",
+            "Q",
+            "R"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "Q",
+            "P"
+          ]
+        ],
+        [
+          "lam",
+          "u",
+          [
+            "O",
+            "P",
+            "R"
+          ],
+          [
+            "case",
+            "u",
+            "p",
+            [
+              "inl",
+              [
+                "app",
+                [
+                  "fst",
+                  "h"
+                ],
+                "p"
+              ],
+              "R"
+            ],
+            "r",
+            [
+              "inr",
+              "Q",
+              "r"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p11",
+      "family": "function_product_distribution",
+      "formula": [
+        "I",
+        [
+          "I",
+          "P",
+          [
+            "A",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "P",
+            "R"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          "P",
+          [
+            "A",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "pair",
+          [
+            "lam",
+            "p",
+            "P",
+            [
+              "fst",
+              [
+                "app",
+                "h",
+                "p"
+              ]
+            ]
+          ],
+          [
+            "lam",
+            "p",
+            "P",
+            [
+              "snd",
+              [
+                "app",
+                "h",
+                "p"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p12",
+      "family": "function_product_distribution",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "P",
+            "R"
+          ]
+        ],
+        [
+          "I",
+          "P",
+          [
+            "A",
+            "Q",
+            "R"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "P",
+            "R"
+          ]
+        ],
+        [
+          "lam",
+          "p",
+          "P",
+          [
+            "pair",
+            [
+              "app",
+              [
+                "fst",
+                "h"
+              ],
+              "p"
+            ],
+            [
+              "app",
+              [
+                "snd",
+                "h"
+              ],
+              "p"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p13",
+      "family": "shared_premise",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "A",
+            "P",
+            "Q"
+          ],
+          "R"
+        ],
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "P",
+            "R"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "A",
+            "P",
+            "Q"
+          ],
+          "R"
+        ],
+        [
+          "lam",
+          "pq",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "lam",
+            "p",
+            "P",
+            [
+              "app",
+              "h",
+              [
+                "pair",
+                "p",
+                [
+                  "app",
+                  "pq",
+                  "p"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p14",
+      "family": "distributive_lattice",
+      "formula": [
+        "I",
+        [
+          "O",
+          "P",
+          [
+            "A",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "A",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          [
+            "O",
+            "P",
+            "R"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "O",
+          "P",
+          [
+            "A",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "case",
+          "h",
+          "p",
+          [
+            "pair",
+            [
+              "inl",
+              "p",
+              "Q"
+            ],
+            [
+              "inl",
+              "p",
+              "R"
+            ]
+          ],
+          "qr",
+          [
+            "pair",
+            [
+              "inr",
+              "P",
+              [
+                "fst",
+                "qr"
+              ]
+            ],
+            [
+              "inr",
+              "P",
+              [
+                "snd",
+                "qr"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p15",
+      "family": "distributive_lattice",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          [
+            "O",
+            "P",
+            "R"
+          ]
+        ],
+        [
+          "O",
+          "P",
+          [
+            "A",
+            "Q",
+            "R"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "A",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          [
+            "O",
+            "P",
+            "R"
+          ]
+        ],
+        [
+          "case",
+          [
+            "fst",
+            "h"
+          ],
+          "p",
+          [
+            "inl",
+            "p",
+            [
+              "A",
+              "Q",
+              "R"
+            ]
+          ],
+          "q",
+          [
+            "case",
+            [
+              "snd",
+              "h"
+            ],
+            "p",
+            [
+              "inl",
+              "p",
+              [
+                "A",
+                "Q",
+                "R"
+              ]
+            ],
+            "r",
+            [
+              "inr",
+              "P",
+              [
+                "pair",
+                "q",
+                "r"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p16",
+      "family": "distributive_lattice",
+      "formula": [
+        "I",
+        [
+          "O",
+          [
+            "A",
+            "P",
+            "Q"
+          ],
+          [
+            "A",
+            "P",
+            "R"
+          ]
+        ],
+        [
+          "A",
+          "P",
+          [
+            "O",
+            "Q",
+            "R"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "O",
+          [
+            "A",
+            "P",
+            "Q"
+          ],
+          [
+            "A",
+            "P",
+            "R"
+          ]
+        ],
+        [
+          "case",
+          "h",
+          "pq",
+          [
+            "pair",
+            [
+              "fst",
+              "pq"
+            ],
+            [
+              "inl",
+              [
+                "snd",
+                "pq"
+              ],
+              "R"
+            ]
+          ],
+          "pr",
+          [
+            "pair",
+            [
+              "fst",
+              "pr"
+            ],
+            [
+              "inr",
+              "Q",
+              [
+                "snd",
+                "pr"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p17",
+      "family": "function_sum_distribution",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          "R"
+        ],
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "R"
+          ],
+          [
+            "I",
+            "Q",
+            "R"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          "R"
+        ],
+        [
+          "pair",
+          [
+            "lam",
+            "p",
+            "P",
+            [
+              "app",
+              "h",
+              [
+                "inl",
+                "p",
+                "Q"
+              ]
+            ]
+          ],
+          [
+            "lam",
+            "q",
+            "Q",
+            [
+              "app",
+              "h",
+              [
+                "inr",
+                "P",
+                "q"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p18",
+      "family": "function_sum_distribution",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "R"
+          ],
+          [
+            "I",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          "R"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "R"
+          ],
+          [
+            "I",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "lam",
+          "u",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          [
+            "case",
+            "u",
+            "p",
+            [
+              "app",
+              [
+                "fst",
+                "h"
+              ],
+              "p"
+            ],
+            "q",
+            [
+              "app",
+              [
+                "snd",
+                "h"
+              ],
+              "q"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p19",
+      "family": "continuation_negation",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          "P"
+        ],
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          "F"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          "P"
+        ],
+        [
+          "lam",
+          "np",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          [
+            "app",
+            "np",
+            [
+              "app",
+              "h",
+              "np"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p20",
+      "family": "continuation_negation",
+      "formula": [
+        "I",
+        [
+          "I",
+          "P",
+          [
+            "I",
+            "P",
+            "F"
+          ]
+        ],
+        [
+          "I",
+          "P",
+          "F"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          "P",
+          [
+            "I",
+            "P",
+            "F"
+          ]
+        ],
+        [
+          "lam",
+          "p",
+          "P",
+          [
+            "app",
+            [
+              "app",
+              "h",
+              "p"
+            ],
+            "p"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p21",
+      "family": "continuation_negation",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          "P"
+        ],
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          "F"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          "P"
+        ],
+        [
+          "lam",
+          "np",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          [
+            "app",
+            "np",
+            [
+              "app",
+              "h",
+              [
+                "lam",
+                "p",
+                "P",
+                [
+                  "absurd",
+                  "Q",
+                  [
+                    "app",
+                    "np",
+                    "p"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p22",
+      "family": "branching_conjunction",
+      "formula": [
+        "I",
+        [
+          "O",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "R",
+            "S"
+          ]
+        ],
+        [
+          "I",
+          [
+            "A",
+            "P",
+            "R"
+          ],
+          [
+            "O",
+            "Q",
+            "S"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "O",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "R",
+            "S"
+          ]
+        ],
+        [
+          "lam",
+          "u",
+          [
+            "A",
+            "P",
+            "R"
+          ],
+          [
+            "case",
+            "h",
+            "pq",
+            [
+              "inl",
+              [
+                "app",
+                "pq",
+                [
+                  "fst",
+                  "u"
+                ]
+              ],
+              "S"
+            ],
+            "rs",
+            [
+              "inr",
+              "Q",
+              [
+                "app",
+                "rs",
+                [
+                  "snd",
+                  "u"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p23",
+      "family": "branching_conjunction",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "R",
+            "S"
+          ]
+        ],
+        [
+          "I",
+          [
+            "A",
+            "P",
+            "R"
+          ],
+          [
+            "A",
+            "Q",
+            "S"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "R",
+            "S"
+          ]
+        ],
+        [
+          "lam",
+          "u",
+          [
+            "A",
+            "P",
+            "R"
+          ],
+          [
+            "pair",
+            [
+              "app",
+              [
+                "fst",
+                "h"
+              ],
+              [
+                "fst",
+                "u"
+              ]
+            ],
+            [
+              "app",
+              [
+                "snd",
+                "h"
+              ],
+              [
+                "snd",
+                "u"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p24",
+      "family": "shared_premise",
+      "formula": [
+        "I",
+        [
+          "I",
+          "P",
+          "Q"
+        ],
+        [
+          "I",
+          [
+            "I",
+            "Q",
+            "R"
+          ],
+          [
+            "I",
+            [
+              "O",
+              "P",
+              "R"
+            ],
+            "R"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "pq",
+        [
+          "I",
+          "P",
+          "Q"
+        ],
+        [
+          "lam",
+          "qr",
+          [
+            "I",
+            "Q",
+            "R"
+          ],
+          [
+            "lam",
+            "u",
+            [
+              "O",
+              "P",
+              "R"
+            ],
+            [
+              "case",
+              "u",
+              "p",
+              [
+                "app",
+                "qr",
+                [
+                  "app",
+                  "pq",
+                  "p"
+                ]
+              ],
+              "r",
+              "r"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p25",
+      "family": "shared_premise",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            [
+              "A",
+              "P",
+              "Q"
+            ],
+            "R"
+          ]
+        ],
+        [
+          "I",
+          "P",
+          "R"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            [
+              "A",
+              "P",
+              "Q"
+            ],
+            "R"
+          ]
+        ],
+        [
+          "lam",
+          "p",
+          "P",
+          [
+            "app",
+            [
+              "snd",
+              "h"
+            ],
+            [
+              "pair",
+              "p",
+              [
+                "app",
+                [
+                  "fst",
+                  "h"
+                ],
+                "p"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p26",
+      "family": "continuation_negation",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          "R"
+        ],
+        [
+          "I",
+          "Q",
+          "R"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          "R"
+        ],
+        [
+          "lam",
+          "q",
+          "Q",
+          [
+            "app",
+            "h",
+            [
+              "lam",
+              "p",
+              "P",
+              "q"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p27",
+      "family": "continuation_negation",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          "R"
+        ],
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          "R"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          "R"
+        ],
+        [
+          "lam",
+          "np",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          [
+            "app",
+            "h",
+            [
+              "lam",
+              "p",
+              "P",
+              [
+                "absurd",
+                "Q",
+                [
+                  "app",
+                  "np",
+                  "p"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p28",
+      "family": "continuation_negation",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          "R"
+        ],
+        [
+          "I",
+          [
+            "O",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "Q"
+          ],
+          "R"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          "R"
+        ],
+        [
+          "lam",
+          "u",
+          [
+            "O",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "Q"
+          ],
+          [
+            "case",
+            "u",
+            "np",
+            [
+              "app",
+              "h",
+              [
+                "lam",
+                "p",
+                "P",
+                [
+                  "absurd",
+                  "Q",
+                  [
+                    "app",
+                    "np",
+                    "p"
+                  ]
+                ]
+              ]
+            ],
+            "q",
+            [
+              "app",
+              "h",
+              [
+                "lam",
+                "p",
+                "P",
+                "q"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p29",
+      "family": "branching_contradiction",
+      "formula": [
+        "I",
+        [
+          "O",
+          "P",
+          "Q"
+        ],
+        [
+          "I",
+          [
+            "A",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            [
+              "I",
+              "Q",
+              "F"
+            ]
+          ],
+          "R"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "u",
+        [
+          "O",
+          "P",
+          "Q"
+        ],
+        [
+          "lam",
+          "h",
+          [
+            "A",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            [
+              "I",
+              "Q",
+              "F"
+            ]
+          ],
+          [
+            "case",
+            "u",
+            "p",
+            [
+              "absurd",
+              "R",
+              [
+                "app",
+                [
+                  "fst",
+                  "h"
+                ],
+                "p"
+              ]
+            ],
+            "q",
+            [
+              "absurd",
+              "R",
+              [
+                "app",
+                [
+                  "snd",
+                  "h"
+                ],
+                "q"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p30",
+      "family": "branching_contradiction",
+      "formula": [
+        "I",
+        [
+          "I",
+          "P",
+          [
+            "O",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "I",
+          [
+            "A",
+            "P",
+            [
+              "I",
+              "Q",
+              "F"
+            ]
+          ],
+          "R"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          "P",
+          [
+            "O",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "lam",
+          "u",
+          [
+            "A",
+            "P",
+            [
+              "I",
+              "Q",
+              "F"
+            ]
+          ],
+          [
+            "case",
+            [
+              "app",
+              "h",
+              [
+                "fst",
+                "u"
+              ]
+            ],
+            "q",
+            [
+              "absurd",
+              "R",
+              [
+                "app",
+                [
+                  "snd",
+                  "u"
+                ],
+                "q"
+              ]
+            ],
+            "r",
+            "r"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p31",
+      "family": "disjunctive_transport",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          "R"
+        ],
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "S"
+          ],
+          [
+            "O",
+            "R",
+            "S"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "Q"
+          ],
+          "R"
+        ],
+        [
+          "lam",
+          "u",
+          [
+            "O",
+            "P",
+            "S"
+          ],
+          [
+            "case",
+            "u",
+            "p",
+            [
+              "inl",
+              [
+                "app",
+                "h",
+                [
+                  "inl",
+                  "p",
+                  "Q"
+                ]
+              ],
+              "S"
+            ],
+            "s",
+            [
+              "inr",
+              "R",
+              "s"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p32",
+      "family": "shared_premise",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "R",
+            "Q"
+          ]
+        ],
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "R"
+          ],
+          [
+            "A",
+            "Q",
+            "Q"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "R",
+            "Q"
+          ]
+        ],
+        [
+          "lam",
+          "u",
+          [
+            "O",
+            "P",
+            "R"
+          ],
+          [
+            "case",
+            "u",
+            "p",
+            [
+              "pair",
+              [
+                "app",
+                [
+                  "fst",
+                  "h"
+                ],
+                "p"
+              ],
+              [
+                "app",
+                [
+                  "fst",
+                  "h"
+                ],
+                "p"
+              ]
+            ],
+            "r",
+            [
+              "pair",
+              [
+                "app",
+                [
+                  "snd",
+                  "h"
+                ],
+                "r"
+              ],
+              [
+                "app",
+                [
+                  "snd",
+                  "h"
+                ],
+                "r"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p33",
+      "family": "de_morgan_conjunction",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "A",
+            "P",
+            "Q"
+          ],
+          "F"
+        ],
+        [
+          "I",
+          "P",
+          [
+            "I",
+            "Q",
+            "F"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "A",
+            "P",
+            "Q"
+          ],
+          "F"
+        ],
+        [
+          "lam",
+          "p",
+          "P",
+          [
+            "lam",
+            "q",
+            "Q",
+            [
+              "app",
+              "h",
+              [
+                "pair",
+                "p",
+                "q"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p34",
+      "family": "de_morgan_conjunction",
+      "formula": [
+        "I",
+        [
+          "I",
+          "P",
+          [
+            "I",
+            "Q",
+            "F"
+          ]
+        ],
+        [
+          "I",
+          [
+            "A",
+            "P",
+            "Q"
+          ],
+          "F"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          "P",
+          [
+            "I",
+            "Q",
+            "F"
+          ]
+        ],
+        [
+          "lam",
+          "u",
+          [
+            "A",
+            "P",
+            "Q"
+          ],
+          [
+            "app",
+            [
+              "app",
+              "h",
+              [
+                "fst",
+                "u"
+              ]
+            ],
+            [
+              "snd",
+              "u"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p35",
+      "family": "negative_translation",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            [
+              "A",
+              "P",
+              "Q"
+            ],
+            "F"
+          ],
+          "F"
+        ],
+        [
+          "A",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "F"
+          ],
+          [
+            "I",
+            [
+              "I",
+              "Q",
+              "F"
+            ],
+            "F"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "I",
+            [
+              "A",
+              "P",
+              "Q"
+            ],
+            "F"
+          ],
+          "F"
+        ],
+        [
+          "pair",
+          [
+            "lam",
+            "np",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            [
+              "app",
+              "h",
+              [
+                "lam",
+                "u",
+                [
+                  "A",
+                  "P",
+                  "Q"
+                ],
+                [
+                  "app",
+                  "np",
+                  [
+                    "fst",
+                    "u"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "lam",
+            "nq",
+            [
+              "I",
+              "Q",
+              "F"
+            ],
+            [
+              "app",
+              "h",
+              [
+                "lam",
+                "u",
+                [
+                  "A",
+                  "P",
+                  "Q"
+                ],
+                [
+                  "app",
+                  "nq",
+                  [
+                    "snd",
+                    "u"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p36",
+      "family": "negative_translation",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "F"
+          ],
+          [
+            "I",
+            [
+              "I",
+              "Q",
+              "F"
+            ],
+            "F"
+          ]
+        ],
+        [
+          "I",
+          [
+            "I",
+            [
+              "A",
+              "P",
+              "Q"
+            ],
+            "F"
+          ],
+          "F"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "A",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "F"
+          ],
+          [
+            "I",
+            [
+              "I",
+              "Q",
+              "F"
+            ],
+            "F"
+          ]
+        ],
+        [
+          "lam",
+          "nu",
+          [
+            "I",
+            [
+              "A",
+              "P",
+              "Q"
+            ],
+            "F"
+          ],
+          [
+            "app",
+            [
+              "fst",
+              "h"
+            ],
+            [
+              "lam",
+              "p",
+              "P",
+              [
+                "app",
+                [
+                  "snd",
+                  "h"
+                ],
+                [
+                  "lam",
+                  "q",
+                  "Q",
+                  [
+                    "app",
+                    "nu",
+                    [
+                      "pair",
+                      "p",
+                      "q"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p37",
+      "family": "negative_translation",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "Q"
+            ],
+            "F"
+          ],
+          "F"
+        ],
+        [
+          "I",
+          "P",
+          [
+            "I",
+            [
+              "I",
+              "Q",
+              "F"
+            ],
+            "F"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "Q"
+            ],
+            "F"
+          ],
+          "F"
+        ],
+        [
+          "lam",
+          "p",
+          "P",
+          [
+            "lam",
+            "nq",
+            [
+              "I",
+              "Q",
+              "F"
+            ],
+            [
+              "app",
+              "h",
+              [
+                "lam",
+                "pq",
+                [
+                  "I",
+                  "P",
+                  "Q"
+                ],
+                [
+                  "app",
+                  "nq",
+                  [
+                    "app",
+                    "pq",
+                    "p"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p38",
+      "family": "negative_translation",
+      "formula": [
+        "I",
+        [
+          "I",
+          "P",
+          [
+            "I",
+            [
+              "I",
+              "Q",
+              "F"
+            ],
+            "F"
+          ]
+        ],
+        [
+          "I",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "Q"
+            ],
+            "F"
+          ],
+          "F"
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "h",
+        [
+          "I",
+          "P",
+          [
+            "I",
+            [
+              "I",
+              "Q",
+              "F"
+            ],
+            "F"
+          ]
+        ],
+        [
+          "lam",
+          "npq",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "Q"
+            ],
+            "F"
+          ],
+          [
+            "app",
+            "npq",
+            [
+              "lam",
+              "p",
+              "P",
+              [
+                "absurd",
+                "Q",
+                [
+                  "app",
+                  [
+                    "app",
+                    "h",
+                    "p"
+                  ],
+                  [
+                    "lam",
+                    "q",
+                    "Q",
+                    [
+                      "app",
+                      "npq",
+                      [
+                        "lam",
+                        "p2",
+                        "P",
+                        "q"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "p39",
+      "family": "branching_contradiction",
+      "formula": [
+        "I",
+        [
+          "I",
+          "P",
+          "Q"
+        ],
+        [
+          "I",
+          [
+            "I",
+            [
+              "O",
+              "Q",
+              "R"
+            ],
+            "F"
+          ],
+          [
+            "I",
+            [
+              "O",
+              "P",
+              "R"
+            ],
+            "F"
+          ]
+        ]
+      ],
+      "expected": true,
+      "certificate": [
+        "lam",
+        "pq",
+        [
+          "I",
+          "P",
+          "Q"
+        ],
+        [
+          "lam",
+          "nqr",
+          [
+            "I",
+            [
+              "O",
+              "Q",
+              "R"
+            ],
+            "F"
+          ],
+          [
+            "lam",
+            "u",
+            [
+              "O",
+              "P",
+              "R"
+            ],
+            [
+              "case",
+              "u",
+              "p",
+              [
+                "app",
+                "nqr",
+                [
+                  "inl",
+                  [
+                    "app",
+                    "pq",
+                    "p"
+                  ],
+                  "R"
+                ]
+              ],
+              "r",
+              [
+                "app",
+                "nqr",
+                [
+                  "inr",
+                  "Q",
+                  "r"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "n01",
+      "family": "branching_invalid",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "R",
+            "S"
+          ]
+        ],
+        [
+          "I",
+          [
+            "O",
+            "P",
+            "R"
+          ],
+          [
+            "A",
+            "Q",
+            "S"
+          ]
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0
+          ]
+        ],
+        "valuation": {
+          "P": 0,
+          "Q": 0,
+          "R": 1,
+          "S": 1
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n02",
+      "family": "classical_only",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            "Q",
+            "F"
+          ],
+          [
+            "I",
+            "P",
+            "F"
+          ]
+        ],
+        [
+          "I",
+          "P",
+          "Q"
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "valuation": {
+          "P": 3,
+          "Q": 2,
+          "R": 0,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n03",
+      "family": "classical_only",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "A",
+            "P",
+            "Q"
+          ],
+          "F"
+        ],
+        [
+          "O",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          [
+            "I",
+            "Q",
+            "F"
+          ]
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "valuation": {
+          "P": 2,
+          "Q": 4,
+          "R": 0,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n04",
+      "family": "classical_only",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            [
+              "O",
+              "P",
+              "Q"
+            ],
+            "F"
+          ],
+          "F"
+        ],
+        [
+          "O",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "F"
+          ],
+          [
+            "I",
+            [
+              "I",
+              "Q",
+              "F"
+            ],
+            "F"
+          ]
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "valuation": {
+          "P": 2,
+          "Q": 4,
+          "R": 0,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n05",
+      "family": "classical_only",
+      "formula": [
+        "I",
+        [
+          "I",
+          "P",
+          [
+            "O",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "O",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "P",
+            "R"
+          ]
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "valuation": {
+          "P": 6,
+          "Q": 2,
+          "R": 4,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n06",
+      "family": "classical_only",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            [
+              "A",
+              "P",
+              "Q"
+            ],
+            "F"
+          ],
+          "F"
+        ],
+        [
+          "A",
+          "P",
+          "Q"
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "valuation": {
+          "P": 2,
+          "Q": 2,
+          "R": 0,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n07",
+      "family": "classical_only",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            [
+              "A",
+              "P",
+              "Q"
+            ],
+            "R"
+          ],
+          [
+            "A",
+            "P",
+            "Q"
+          ]
+        ],
+        [
+          "A",
+          "P",
+          "Q"
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "valuation": {
+          "P": 2,
+          "Q": 2,
+          "R": 0,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n08",
+      "family": "classical_only",
+      "formula": [
+        "O",
+        [
+          "I",
+          "P",
+          "Q"
+        ],
+        [
+          "I",
+          "Q",
+          "P"
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "valuation": {
+          "P": 2,
+          "Q": 4,
+          "R": 0,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n09",
+      "family": "classical_only",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "F"
+            ],
+            "Q"
+          ],
+          [
+            "I",
+            [
+              "I",
+              [
+                "I",
+                "P",
+                "F"
+              ],
+              "F"
+            ],
+            "Q"
+          ]
+        ],
+        "Q"
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "valuation": {
+          "P": 2,
+          "Q": 6,
+          "R": 0,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n10",
+      "family": "classical_only",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            [
+              "I",
+              "P",
+              "Q"
+            ],
+            "F"
+          ],
+          "F"
+        ],
+        [
+          "I",
+          "P",
+          "Q"
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "valuation": {
+          "P": 3,
+          "Q": 2,
+          "R": 0,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n11",
+      "family": "classical_only",
+      "formula": [
+        "I",
+        [
+          "I",
+          "P",
+          [
+            "I",
+            "Q",
+            "F"
+          ]
+        ],
+        [
+          "O",
+          [
+            "I",
+            "P",
+            "F"
+          ],
+          [
+            "I",
+            "Q",
+            "F"
+          ]
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "valuation": {
+          "P": 2,
+          "Q": 4,
+          "R": 0,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n12",
+      "family": "classical_only",
+      "formula": [
+        "I",
+        [
+          "I",
+          [
+            "I",
+            [
+              "O",
+              "P",
+              [
+                "I",
+                "P",
+                "F"
+              ]
+            ],
+            "F"
+          ],
+          "F"
+        ],
+        [
+          "O",
+          "P",
+          [
+            "I",
+            "P",
+            "F"
+          ]
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "valuation": {
+          "P": 2,
+          "Q": 0,
+          "R": 0,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n13",
+      "family": "branching_invalid",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "I",
+          "R",
+          "P"
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0
+          ]
+        ],
+        "valuation": {
+          "P": 0,
+          "Q": 0,
+          "R": 1,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n14",
+      "family": "branching_invalid",
+      "formula": [
+        "I",
+        [
+          "I",
+          "P",
+          [
+            "A",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "I",
+          "Q",
+          "P"
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0
+          ]
+        ],
+        "valuation": {
+          "P": 0,
+          "Q": 1,
+          "R": 0,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n15",
+      "family": "branching_invalid",
+      "formula": [
+        "I",
+        [
+          "O",
+          "P",
+          [
+            "A",
+            "Q",
+            "R"
+          ]
+        ],
+        [
+          "A",
+          "P",
+          "Q"
+        ]
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0
+          ]
+        ],
+        "valuation": {
+          "P": 0,
+          "Q": 1,
+          "R": 1,
+          "S": 0
+        },
+        "root": 0
+      }
+    },
+    {
+      "id": "n16",
+      "family": "branching_invalid",
+      "formula": [
+        "I",
+        [
+          "A",
+          [
+            "I",
+            "P",
+            "Q"
+          ],
+          [
+            "I",
+            "Q",
+            "F"
+          ]
+        ],
+        "P"
+      ],
+      "expected": false,
+      "countermodel": {
+        "successors": [
+          [
+            0
+          ]
+        ],
+        "valuation": {
+          "P": 0,
+          "Q": 0,
+          "R": 0,
+          "S": 0
+        },
+        "root": 0
+      }
+    }
+  ]
+}

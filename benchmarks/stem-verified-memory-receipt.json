@@ -1,0 +1,1771 @@
+{
+  "scope": "constructive propositional logic, fresh bounded synthetic panels; no general theorem prover, quantum advantage or Lean kernel claim. Matched native ranker checkpoints and 128 expanded-visit cap. Every accepted proof typechecked; all invalid controls independently refuted; classical-only formulas abstained. Three interleaved timing repeats, freeze train-only memory and no test writeback. Symbolic baselines fixed and closure search with explicit typed proof certificates.",
+  "source_head": "164393113f130fb025f8f2312e7a29b3500d630f",
+  "checkpoint_sha256": {
+    "classical": "ec80a1bb53e836dc6348c76ec390d8ace0b1437f542577fc13b2bde074ea33fe",
+    "hybrid": "d5c5a443a3a3a01938023d595328e81b98b9c78ada0c295d1d4a0d245e4e797e"
+  },
+  "checker_sha256": "880a0acf8203414430662053cacbe38afacc4a725457c71c3424ee29e582d974",
+  "seed": 261274,
+  "prior_alpha_classes_excluded": 932,
+  "positive_panels_alpha_disjoint": true,
+  "holdout_root_overlap_with_memory": 0,
+  "training_roots": 260,
+  "training_counterexamples": 3,
+  "memory_entries": 628,
+  "memory_serialized_bytes": 94952,
+  "memory_sha256_file": "e2f7b42e20a41fc910a1df8267ea256ff823edd4b6d4fb8324d680de546623bc",
+  "memory_build_seconds": 0.35437514099999134,
+  "index_entries": 9260,
+  "index_build_seconds": 0.5135719570000674,
+  "panel_sha256": {
+    "fresh": "81c52d0da3a2d9f95b53ad7c1537970d1f37055d08e9e2d82096033cb13d9eab",
+    "composition": "dbb62b4592475977b7bdc173ec374a0158b55ccc31a7c6802bdf811ff90ca3a7",
+    "negative": "c5fbf60844af75fe5dcad408f540bf9516259047a59be328d9f551e311b7e08d",
+    "classical_only": "b8f3b651225d33626405a9f3892f8695a44700dc71bd62a95110ad486ff34ea0"
+  },
+  "results": {
+    "symbolic_fixed": {
+      "fresh": {
+        "runs": [
+          {
+            "proved": 113,
+            "refuted": 0,
+            "abstain": 7,
+            "nodes": 2668,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.043342361999975765,
+            "cases": 120
+          },
+          {
+            "proved": 113,
+            "refuted": 0,
+            "abstain": 7,
+            "nodes": 2668,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.04072025499999654,
+            "cases": 120
+          },
+          {
+            "proved": 113,
+            "refuted": 0,
+            "abstain": 7,
+            "nodes": 2668,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.05308958299997357,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.043342361999975765
+      },
+      "composition": {
+        "runs": [
+          {
+            "proved": 118,
+            "refuted": 0,
+            "abstain": 2,
+            "nodes": 3345,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.04888263299994833,
+            "cases": 120
+          },
+          {
+            "proved": 118,
+            "refuted": 0,
+            "abstain": 2,
+            "nodes": 3345,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.05055908700001055,
+            "cases": 120
+          },
+          {
+            "proved": 118,
+            "refuted": 0,
+            "abstain": 2,
+            "nodes": 3345,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.050126667000085945,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.050126667000085945
+      },
+      "negative": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.00109635600006186,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0008258189999423848,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0009182219999956942,
+            "cases": 48
+          }
+        ],
+        "median_seconds": 0.0009182219999956942
+      },
+      "classical_only": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.00032295500000145694,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0002469229999633171,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.00039114399999107263,
+            "cases": 4
+          }
+        ],
+        "median_seconds": 0.00032295500000145694
+      }
+    },
+    "symbolic_closure": {
+      "fresh": {
+        "runs": [
+          {
+            "proved": 108,
+            "refuted": 0,
+            "abstain": 12,
+            "nodes": 2465,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0736779580000757,
+            "cases": 120
+          },
+          {
+            "proved": 108,
+            "refuted": 0,
+            "abstain": 12,
+            "nodes": 2465,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.06754255099997408,
+            "cases": 120
+          },
+          {
+            "proved": 108,
+            "refuted": 0,
+            "abstain": 12,
+            "nodes": 2465,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.08501562300000387,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.0736779580000757
+      },
+      "composition": {
+        "runs": [
+          {
+            "proved": 112,
+            "refuted": 0,
+            "abstain": 8,
+            "nodes": 2601,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.28444063599999936,
+            "cases": 120
+          },
+          {
+            "proved": 112,
+            "refuted": 0,
+            "abstain": 8,
+            "nodes": 2601,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0773317919999954,
+            "cases": 120
+          },
+          {
+            "proved": 112,
+            "refuted": 0,
+            "abstain": 8,
+            "nodes": 2601,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0681254149999404,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.0773317919999954
+      },
+      "negative": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.001019593000023633,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.000857940000059898,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0009102269999630153,
+            "cases": 48
+          }
+        ],
+        "median_seconds": 0.0009102269999630153
+      },
+      "classical_only": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.00028532500004985195,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.00027408399989781174,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0003367619999607996,
+            "cases": 4
+          }
+        ],
+        "median_seconds": 0.00028532500004985195
+      }
+    },
+    "symbolic_fixed_memory": {
+      "fresh": {
+        "runs": [
+          {
+            "proved": 116,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 1674,
+            "memory_hits": 144,
+            "local_hits": 37,
+            "memory_hit_cases": 70,
+            "seconds": 0.057972401000029095,
+            "cases": 120
+          },
+          {
+            "proved": 116,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 1674,
+            "memory_hits": 144,
+            "local_hits": 37,
+            "memory_hit_cases": 70,
+            "seconds": 0.06250900100008039,
+            "cases": 120
+          },
+          {
+            "proved": 116,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 1674,
+            "memory_hits": 144,
+            "local_hits": 37,
+            "memory_hit_cases": 70,
+            "seconds": 0.06882829199992102,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.06250900100008039
+      },
+      "composition": {
+        "runs": [
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1974,
+            "memory_hits": 205,
+            "local_hits": 22,
+            "memory_hit_cases": 105,
+            "seconds": 0.0738697479999928,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1974,
+            "memory_hits": 205,
+            "local_hits": 22,
+            "memory_hit_cases": 105,
+            "seconds": 0.08623037100005604,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1974,
+            "memory_hits": 205,
+            "local_hits": 22,
+            "memory_hit_cases": 105,
+            "seconds": 0.07800319099999342,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.07800319099999342
+      },
+      "negative": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0008576079999329522,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.001622583999960625,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0012042990000509235,
+            "cases": 48
+          }
+        ],
+        "median_seconds": 0.0012042990000509235
+      },
+      "classical_only": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0007227959999909217,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.000654106999945725,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0005345929999975851,
+            "cases": 4
+          }
+        ],
+        "median_seconds": 0.000654106999945725
+      }
+    },
+    "symbolic_closure_memory": {
+      "fresh": {
+        "runs": [
+          {
+            "proved": 108,
+            "refuted": 0,
+            "abstain": 12,
+            "nodes": 2294,
+            "memory_hits": 534,
+            "local_hits": 15,
+            "memory_hit_cases": 66,
+            "seconds": 0.13302423699997235,
+            "cases": 120
+          },
+          {
+            "proved": 108,
+            "refuted": 0,
+            "abstain": 12,
+            "nodes": 2294,
+            "memory_hits": 534,
+            "local_hits": 15,
+            "memory_hit_cases": 66,
+            "seconds": 0.11443409999992582,
+            "cases": 120
+          },
+          {
+            "proved": 108,
+            "refuted": 0,
+            "abstain": 12,
+            "nodes": 2294,
+            "memory_hits": 534,
+            "local_hits": 15,
+            "memory_hit_cases": 66,
+            "seconds": 0.10917064800003118,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.11443409999992582
+      },
+      "composition": {
+        "runs": [
+          {
+            "proved": 112,
+            "refuted": 0,
+            "abstain": 8,
+            "nodes": 2208,
+            "memory_hits": 175,
+            "local_hits": 124,
+            "memory_hit_cases": 83,
+            "seconds": 0.10579811200000222,
+            "cases": 120
+          },
+          {
+            "proved": 112,
+            "refuted": 0,
+            "abstain": 8,
+            "nodes": 2208,
+            "memory_hits": 175,
+            "local_hits": 124,
+            "memory_hit_cases": 83,
+            "seconds": 0.12014386800001375,
+            "cases": 120
+          },
+          {
+            "proved": 112,
+            "refuted": 0,
+            "abstain": 8,
+            "nodes": 2208,
+            "memory_hits": 175,
+            "local_hits": 124,
+            "memory_hit_cases": 83,
+            "seconds": 0.11599555800000871,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.11599555800000871
+      },
+      "negative": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.001422688000047856,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0012761739999405108,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0016054719999374356,
+            "cases": 48
+          }
+        ],
+        "median_seconds": 0.001422688000047856
+      },
+      "classical_only": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0006529350000619161,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.000736420999942311,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0006650569999919753,
+            "cases": 4
+          }
+        ],
+        "median_seconds": 0.0006650569999919753
+      }
+    },
+    "classical": {
+      "fresh": {
+        "runs": [
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1433,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.07354693199999929,
+            "cases": 120
+          },
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1433,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.07357105699998101,
+            "cases": 120
+          },
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1433,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0634665860000041,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.07354693199999929
+      },
+      "composition": {
+        "runs": [
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1614,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0968959450000284,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1614,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.09616028599998572,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1614,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.08769041000005018,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.09616028599998572
+      },
+      "negative": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0012008420000029218,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0009972899999866058,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0036260609999771987,
+            "cases": 48
+          }
+        ],
+        "median_seconds": 0.0012008420000029218
+      },
+      "classical_only": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.00026777200002925383,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0003262520000362201,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0005360349999818936,
+            "cases": 4
+          }
+        ],
+        "median_seconds": 0.0003262520000362201
+      }
+    },
+    "hybrid": {
+      "fresh": {
+        "runs": [
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1433,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0692484510000213,
+            "cases": 120
+          },
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1433,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.07050181099998554,
+            "cases": 120
+          },
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1433,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.06096340099998088,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.0692484510000213
+      },
+      "composition": {
+        "runs": [
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1606,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.10690598700000464,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1606,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.10397909100004199,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1606,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.16292870400002357,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.10690598700000464
+      },
+      "negative": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0012406870000631898,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0010669920000054844,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0011095810000369966,
+            "cases": 48
+          }
+        ],
+        "median_seconds": 0.0011095810000369966
+      },
+      "classical_only": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.00031216599995786964,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0002728719999822715,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.00037738800006081874,
+            "cases": 4
+          }
+        ],
+        "median_seconds": 0.00031216599995786964
+      }
+    },
+    "classical_recurrent": {
+      "fresh": {
+        "runs": [
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1398,
+            "memory_hits": 0,
+            "local_hits": 60,
+            "memory_hit_cases": 0,
+            "seconds": 0.06752643100003297,
+            "cases": 120
+          },
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1398,
+            "memory_hits": 0,
+            "local_hits": 60,
+            "memory_hit_cases": 0,
+            "seconds": 0.09051454699999795,
+            "cases": 120
+          },
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1398,
+            "memory_hits": 0,
+            "local_hits": 60,
+            "memory_hit_cases": 0,
+            "seconds": 0.06786903300007907,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.06786903300007907
+      },
+      "composition": {
+        "runs": [
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1559,
+            "memory_hits": 0,
+            "local_hits": 52,
+            "memory_hit_cases": 0,
+            "seconds": 0.09716707299992322,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1559,
+            "memory_hits": 0,
+            "local_hits": 52,
+            "memory_hit_cases": 0,
+            "seconds": 0.12445464399991124,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1559,
+            "memory_hits": 0,
+            "local_hits": 52,
+            "memory_hit_cases": 0,
+            "seconds": 0.11031521499990049,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.11031521499990049
+      },
+      "negative": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0010194220000130372,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0014034030000402709,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0011294480000287876,
+            "cases": 48
+          }
+        ],
+        "median_seconds": 0.0011294480000287876
+      },
+      "classical_only": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.000317203999998128,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0005008589999988544,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0003576100000373117,
+            "cases": 4
+          }
+        ],
+        "median_seconds": 0.0003576100000373117
+      }
+    },
+    "hybrid_recurrent": {
+      "fresh": {
+        "runs": [
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1398,
+            "memory_hits": 0,
+            "local_hits": 60,
+            "memory_hit_cases": 0,
+            "seconds": 0.06996416300000874,
+            "cases": 120
+          },
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1398,
+            "memory_hits": 0,
+            "local_hits": 60,
+            "memory_hit_cases": 0,
+            "seconds": 0.07576463299994884,
+            "cases": 120
+          },
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1398,
+            "memory_hits": 0,
+            "local_hits": 60,
+            "memory_hit_cases": 0,
+            "seconds": 0.07009330500000033,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.07009330500000033
+      },
+      "composition": {
+        "runs": [
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1551,
+            "memory_hits": 0,
+            "local_hits": 54,
+            "memory_hit_cases": 0,
+            "seconds": 0.09446393400003217,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1551,
+            "memory_hits": 0,
+            "local_hits": 54,
+            "memory_hit_cases": 0,
+            "seconds": 0.12181072500004575,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1551,
+            "memory_hits": 0,
+            "local_hits": 54,
+            "memory_hit_cases": 0,
+            "seconds": 0.1068849709999995,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.1068849709999995
+      },
+      "negative": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0011099820000026739,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0028900499999053864,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0011685720000969013,
+            "cases": 48
+          }
+        ],
+        "median_seconds": 0.0011685720000969013
+      },
+      "classical_only": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.00027080799998202565,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0003864149999799338,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0002785530000437575,
+            "cases": 4
+          }
+        ],
+        "median_seconds": 0.0002785530000437575
+      }
+    },
+    "classical_memory": {
+      "fresh": {
+        "runs": [
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1267,
+            "memory_hits": 98,
+            "local_hits": 51,
+            "memory_hit_cases": 69,
+            "seconds": 0.07892511000000013,
+            "cases": 120
+          },
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1267,
+            "memory_hits": 98,
+            "local_hits": 51,
+            "memory_hit_cases": 69,
+            "seconds": 0.07703475400001025,
+            "cases": 120
+          },
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1267,
+            "memory_hits": 98,
+            "local_hits": 51,
+            "memory_hit_cases": 69,
+            "seconds": 0.1008661219999567,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.07892511000000013
+      },
+      "composition": {
+        "runs": [
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1300,
+            "memory_hits": 172,
+            "local_hits": 19,
+            "memory_hit_cases": 105,
+            "seconds": 0.10491739999997662,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1300,
+            "memory_hits": 172,
+            "local_hits": 19,
+            "memory_hit_cases": 105,
+            "seconds": 0.1808940350000512,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1300,
+            "memory_hits": 172,
+            "local_hits": 19,
+            "memory_hit_cases": 105,
+            "seconds": 0.2590668259999802,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.1808940350000512
+      },
+      "negative": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0011199199999509801,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0016033670000297207,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0014296209999429266,
+            "cases": 48
+          }
+        ],
+        "median_seconds": 0.0014296209999429266
+      },
+      "classical_only": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0007626300000538322,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0006850550000763178,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0006655889999365172,
+            "cases": 4
+          }
+        ],
+        "median_seconds": 0.0006850550000763178
+      }
+    },
+    "hybrid_memory": {
+      "fresh": {
+        "runs": [
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1267,
+            "memory_hits": 98,
+            "local_hits": 51,
+            "memory_hit_cases": 69,
+            "seconds": 0.08965505399999074,
+            "cases": 120
+          },
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1267,
+            "memory_hits": 98,
+            "local_hits": 51,
+            "memory_hit_cases": 69,
+            "seconds": 0.08063182099999722,
+            "cases": 120
+          },
+          {
+            "proved": 117,
+            "refuted": 0,
+            "abstain": 3,
+            "nodes": 1267,
+            "memory_hits": 98,
+            "local_hits": 51,
+            "memory_hit_cases": 69,
+            "seconds": 0.08652850099997522,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.08652850099997522
+      },
+      "composition": {
+        "runs": [
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1286,
+            "memory_hits": 175,
+            "local_hits": 21,
+            "memory_hit_cases": 106,
+            "seconds": 0.10651189899999736,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1286,
+            "memory_hits": 175,
+            "local_hits": 21,
+            "memory_hit_cases": 106,
+            "seconds": 0.09231090800005859,
+            "cases": 120
+          },
+          {
+            "proved": 119,
+            "refuted": 0,
+            "abstain": 1,
+            "nodes": 1286,
+            "memory_hits": 175,
+            "local_hits": 21,
+            "memory_hit_cases": 106,
+            "seconds": 0.13970358500000657,
+            "cases": 120
+          }
+        ],
+        "median_seconds": 0.10651189899999736
+      },
+      "negative": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.001152732000036849,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0012488920000350845,
+            "cases": 48
+          },
+          {
+            "proved": 0,
+            "refuted": 48,
+            "abstain": 0,
+            "nodes": 0,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0014605789999677654,
+            "cases": 48
+          }
+        ],
+        "median_seconds": 0.0012488920000350845
+      },
+      "classical_only": {
+        "runs": [
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.000725510999927792,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0005973309999944831,
+            "cases": 4
+          },
+          {
+            "proved": 0,
+            "refuted": 0,
+            "abstain": 4,
+            "nodes": 12,
+            "memory_hits": 0,
+            "local_hits": 0,
+            "memory_hit_cases": 0,
+            "seconds": 0.0006302620000724346,
+            "cases": 4
+          }
+        ],
+        "median_seconds": 0.0006302620000724346
+      }
+    }
+  },
+  "budget_sensitivity_single_run": {
+    "16": {
+      "symbolic_fixed_direct": {
+        "proved": 169,
+        "nodes": 2703,
+        "memory_hits": 0,
+        "seconds": 0.05448941899999227
+      },
+      "symbolic_fixed_memory": {
+        "proved": 195,
+        "nodes": 2189,
+        "memory_hits": 260,
+        "seconds": 0.08823376899999857
+      },
+      "symbolic_closure_direct": {
+        "proved": 205,
+        "nodes": 2524,
+        "memory_hits": 0,
+        "seconds": 0.09450450799999999
+      },
+      "symbolic_closure_memory": {
+        "proved": 215,
+        "nodes": 2086,
+        "memory_hits": 236,
+        "seconds": 0.1738347310000563
+      },
+      "classical_direct": {
+        "proved": 216,
+        "nodes": 2444,
+        "memory_hits": 0,
+        "seconds": 0.14014303300007214
+      },
+      "classical_memory": {
+        "proved": 229,
+        "nodes": 2024,
+        "memory_hits": 268,
+        "seconds": 0.17803114699995604
+      },
+      "hybrid_direct": {
+        "proved": 215,
+        "nodes": 2455,
+        "memory_hits": 0,
+        "seconds": 0.23072626600003332
+      },
+      "hybrid_memory": {
+        "proved": 229,
+        "nodes": 2032,
+        "memory_hits": 269,
+        "seconds": 0.1834859849999475
+      }
+    },
+    "32": {
+      "symbolic_fixed_direct": {
+        "proved": 189,
+        "nodes": 3700,
+        "memory_hits": 0,
+        "seconds": 0.07706078199998956
+      },
+      "symbolic_fixed_memory": {
+        "proved": 215,
+        "nodes": 2716,
+        "memory_hits": 321,
+        "seconds": 0.10714431599990348
+      },
+      "symbolic_closure_direct": {
+        "proved": 215,
+        "nodes": 3015,
+        "memory_hits": 0,
+        "seconds": 0.09862630899999658
+      },
+      "symbolic_closure_memory": {
+        "proved": 217,
+        "nodes": 2465,
+        "memory_hits": 300,
+        "seconds": 0.1386007440000867
+      },
+      "classical_direct": {
+        "proved": 233,
+        "nodes": 2623,
+        "memory_hits": 0,
+        "seconds": 0.2109105950000867
+      },
+      "classical_memory": {
+        "proved": 233,
+        "nodes": 2154,
+        "memory_hits": 268,
+        "seconds": 0.18199687499998163
+      },
+      "hybrid_direct": {
+        "proved": 234,
+        "nodes": 2619,
+        "memory_hits": 0,
+        "seconds": 0.14769886900000984
+      },
+      "hybrid_memory": {
+        "proved": 234,
+        "nodes": 2144,
+        "memory_hits": 271,
+        "seconds": 0.19922873599989543
+      }
+    },
+    "64": {
+      "symbolic_fixed_direct": {
+        "proved": 216,
+        "nodes": 4830,
+        "memory_hits": 0,
+        "seconds": 0.067516249999926
+      },
+      "symbolic_fixed_memory": {
+        "proved": 227,
+        "nodes": 3228,
+        "memory_hits": 334,
+        "seconds": 0.12666541300006884
+      },
+      "symbolic_closure_direct": {
+        "proved": 219,
+        "nodes": 3726,
+        "memory_hits": 0,
+        "seconds": 0.11357988399993246
+      },
+      "symbolic_closure_memory": {
+        "proved": 219,
+        "nodes": 3164,
+        "memory_hits": 434,
+        "seconds": 0.23983848500006388
+      },
+      "classical_direct": {
+        "proved": 236,
+        "nodes": 2791,
+        "memory_hits": 0,
+        "seconds": 0.16809458400007316
+      },
+      "classical_memory": {
+        "proved": 236,
+        "nodes": 2311,
+        "memory_hits": 270,
+        "seconds": 0.16340774100001454
+      },
+      "hybrid_direct": {
+        "proved": 236,
+        "nodes": 2783,
+        "memory_hits": 0,
+        "seconds": 0.14974837600004776
+      },
+      "hybrid_memory": {
+        "proved": 236,
+        "nodes": 2297,
+        "memory_hits": 273,
+        "seconds": 0.23520628900007523
+      }
+    },
+    "128": {
+      "symbolic_fixed_direct": {
+        "proved": 231,
+        "nodes": 6013,
+        "memory_hits": 0,
+        "seconds": 0.1075522410000076
+      },
+      "symbolic_fixed_memory": {
+        "proved": 235,
+        "nodes": 3648,
+        "memory_hits": 349,
+        "seconds": 0.16803126299998894
+      },
+      "symbolic_closure_direct": {
+        "proved": 220,
+        "nodes": 5066,
+        "memory_hits": 0,
+        "seconds": 0.17034751999995024
+      },
+      "symbolic_closure_memory": {
+        "proved": 220,
+        "nodes": 4502,
+        "memory_hits": 709,
+        "seconds": 0.28458178699997916
+      },
+      "classical_direct": {
+        "proved": 236,
+        "nodes": 3047,
+        "memory_hits": 0,
+        "seconds": 0.37036319799995
+      },
+      "classical_memory": {
+        "proved": 236,
+        "nodes": 2567,
+        "memory_hits": 270,
+        "seconds": 0.2077617459999601
+      },
+      "hybrid_direct": {
+        "proved": 236,
+        "nodes": 3039,
+        "memory_hits": 0,
+        "seconds": 0.24553157900004408
+      },
+      "hybrid_memory": {
+        "proved": 236,
+        "nodes": 2553,
+        "memory_hits": 273,
+        "seconds": 0.17866376400002082
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "files": {
+    "benchmarks/stem_independent_proofs.lean": {
+      "sha256": "7566ce8a10aec144a1b2eda3e6ac3d0b7b490f6586e8aa78e36c95c07a230bde",
+      "declarations": 288,
+      "axiom_free": 288,
+      "exit_code": 0,
+      "chunks": 2,
+      "chunk_size": 250,
+      "chunk_errors": []
+    }
+  },
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "negative_controls": {
+    "bad_proof": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmpej1d2im8/Negative.lean:3:49: error: type mismatch\n  h\nhas type\n  P : Prop\nbut is expected to have type\n  Q : Prop\n"
+    },
+    "sorry": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmpej1d2im8/Negative.lean:2:8: error: declaration uses 'sorry'\n"
+    }
+  }
+}
