@@ -1,0 +1,365 @@
+{
+  "source_GTC_commit": "0489402fb20371cf74e0724b807d3896e8bd1960",
+  "source_sha256": {
+    "src/axiom_gtc/hybrid_quantum_transformer.py": "ef1561433f3f3688e1c4b1d636603eba53e03d306f65fc62b19b2ab25e6f7462",
+    "src/axiom_gtc/quantum_next_token.py": "dd0f1f00356fb2011877505c73d81e104878a22cb07f715c96571c8070eab587",
+    "src/axiom_gtc/quantum_feature_adjoint.py": "4b62e04f2059c24b695cac0b795b0eda820e29270868668bccb7fed71fb8a285",
+    "src/axiom_gtc/mps.py": "3b212611a5a90699f7f0c309d414a7ab37ffba9c771c5a9b9f0358713bcf3b7d",
+    "benchmarks/hybrid_quantum_transformer.py": "d4956ead3cfcb5d15ae93945510fb49380ea8cdcd3076baee65e1635f9c379e6",
+    "benchmarks/data/qtoken_alice_normalized.txt.gz": "ab11b95e6c0150df76bad018f6f6593c6f361a2b0a72f04778403d2c7d736eed"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "torch": "2.10.0+cpu",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 261227,
+  "data": {
+    "alphabet": " abcdefghijklmnopqrstuvwxyz",
+    "source": "same pinned corpus as qtoken-alice-receipt.json",
+    "normalized_sha256": "d241af228e7dbb1a5a19c336132bf1569cba0199cfd99e73d03e23338f6277e0",
+    "gzip_sha256": "ab11b95e6c0150df76bad018f6f6593c6f361a2b0a72f04778403d2c7d736eed",
+    "normalized_chars": 135495,
+    "boundaries": [
+      0,
+      94846,
+      115170,
+      135495
+    ],
+    "partition_targets": [
+      94845,
+      20323,
+      20324
+    ],
+    "context": 24,
+    "evaluation_scope": "nonoverlapping 24-token causal blocks, all within-partition next-token targets except initial token; partial last block loss-masked, no cross-partition windows"
+  },
+  "architecture": {
+    "decoder_blocks": 2,
+    "context": 24,
+    "model_dim": 32,
+    "heads": 4,
+    "first_FFN_hidden": 64,
+    "last_classical_hidden": 16,
+    "hybrid_last_FFN": "linear32->8,tanh,trainable 8q RY/CNOT expectations,linear23->32",
+    "vocab": 27,
+    "batch": 16
+  },
+  "matched_updates": 600,
+  "optimizer": "AdamW lr0.003 weight_decay.01 max_grad_norm1; same fixed random start schedule for matched updates; validation every 100 updates and at end; classical extended to hybrid active training wall or 6000 cap; test after validation selection only",
+  "circuit_check": {
+    "contexts": 5,
+    "features_max_error_vs_GTC_QuantumFeatures": 9.992007221626409e-16,
+    "state_max_error_vs_GTC_MPS": 1.3530843112619095e-15,
+    "angle_gradient_max_error_vs_GTC_adjoint": 2.6645352591003757e-15,
+    "input_gradient_max_error_vs_independent_finite_difference": 1.738094335124174e-09
+  },
+  "arms": {
+    "hybrid": {
+      "mode": "hybrid",
+      "seed": 261227,
+      "matched_updates": 600,
+      "parameter_count": 16531,
+      "parameter_bytes": 66124,
+      "first_training_loss": 3.3980445861816406,
+      "last_training_loss": 1.9072552919387817,
+      "matched_batch_start_sha256": "af68f99d2016b64240e261081095ec9e6d27af26138f7700724573bb88121eec",
+      "matched": {
+        "selected_update": 600,
+        "validation": {
+          "nll": 2.0300652751344304,
+          "perplexity": 7.614583385512175,
+          "accuracy": 0.39201889484820157,
+          "targets": 20323
+        },
+        "test": {
+          "nll": 1.9807918698057134,
+          "perplexity": 7.24848056605022,
+          "accuracy": 0.4054812044873056,
+          "targets": 20324
+        },
+        "training_seconds": 16.4101774130001,
+        "validation_seconds": 2.37512914999985,
+        "total_fit_seconds": 18.790566802,
+        "training_examples": 230400,
+        "test_inference_seconds": 0.4824793370000293,
+        "test_inference_trials_seconds": [
+          0.46437300000002324,
+          0.48571023099998456,
+          0.43763094999997065,
+          0.4824793370000293,
+          0.5644808600000033
+        ],
+        "checkpoint_sha256_not_retained": "aee9127b09546b5c72a5ed1420814cc6e29acb97b78e53a1a33947187b92d2b6"
+      },
+      "validation_history": [
+        {
+          "step": 100,
+          "validation_nll": 2.362487462167811,
+          "training_seconds": 2.743574980000176
+        },
+        {
+          "step": 200,
+          "validation_nll": 2.2666341920286537,
+          "training_seconds": 5.562579244999824
+        },
+        {
+          "step": 300,
+          "validation_nll": 2.206158772010122,
+          "training_seconds": 8.630622210999604
+        },
+        {
+          "step": 400,
+          "validation_nll": 2.1239629432897025,
+          "training_seconds": 11.414571196999816
+        },
+        {
+          "step": 500,
+          "validation_nll": 2.082543126259723,
+          "training_seconds": 14.009668023000131
+        },
+        {
+          "step": 600,
+          "validation_nll": 2.0300652751344304,
+          "training_seconds": 16.4101774130001
+        }
+      ],
+      "total_updates": 600,
+      "trained_angles": [
+        -0.3009454011917114,
+        -0.36108067631721497,
+        0.2172546088695526,
+        0.04829246178269386,
+        0.03211395815014839,
+        0.472472608089447,
+        0.5934637784957886,
+        -0.46800497174263,
+        -0.1700618863105774,
+        0.15736359357833862,
+        0.031127654016017914,
+        0.04045964777469635,
+        0.13416339457035065,
+        0.19779452681541443,
+        0.12278739362955093,
+        -0.28685998916625977
+      ],
+      "whole_process_peak_RSS_KiB": 320664,
+      "isolated_subprocess_wall_seconds": 26.493485335000003
+    },
+    "classical": {
+      "mode": "classical",
+      "seed": 261227,
+      "matched_updates": 600,
+      "parameter_count": 16555,
+      "parameter_bytes": 66220,
+      "first_training_loss": 3.396056890487671,
+      "last_training_loss": 1.7750334739685059,
+      "matched_batch_start_sha256": "af68f99d2016b64240e261081095ec9e6d27af26138f7700724573bb88121eec",
+      "matched": {
+        "selected_update": 600,
+        "validation": {
+          "nll": 2.0351185529719498,
+          "perplexity": 7.653159376487814,
+          "accuracy": 0.38744279879938986,
+          "targets": 20323
+        },
+        "test": {
+          "nll": 1.9824217928666419,
+          "perplexity": 7.26030466524979,
+          "accuracy": 0.40434953749261954,
+          "targets": 20324
+        },
+        "training_seconds": 4.77459827700028,
+        "validation_seconds": 0.5809771710000291,
+        "total_fit_seconds": 5.359177706999958,
+        "training_examples": 230400,
+        "test_inference_seconds": 0.06564297300002409,
+        "test_inference_trials_seconds": [
+          0.06456272799999851,
+          0.06543177700001479,
+          0.0691899610000064,
+          0.06564297300002409,
+          0.07276509199999737
+        ],
+        "checkpoint_sha256_not_retained": "fffd9f2210d87c4fd2d084b7ac37e977d1d9fe67c8fd1acb4844cea8f26b681a"
+      },
+      "validation_history": [
+        {
+          "step": 100,
+          "validation_nll": 2.365210903624712,
+          "training_seconds": 0.6519932189999622
+        },
+        {
+          "step": 200,
+          "validation_nll": 2.259142078908358,
+          "training_seconds": 1.3539342599997326
+        },
+        {
+          "step": 300,
+          "validation_nll": 2.1919566083015556,
+          "training_seconds": 2.106466674000046
+        },
+        {
+          "step": 400,
+          "validation_nll": 2.1248263791676423,
+          "training_seconds": 2.9271622239999715
+        },
+        {
+          "step": 500,
+          "validation_nll": 2.07299091278882,
+          "training_seconds": 3.8374647710002705
+        },
+        {
+          "step": 600,
+          "validation_nll": 2.0351185529719498,
+          "training_seconds": 4.77459827700028
+        },
+        {
+          "step": 700,
+          "validation_nll": 1.9999319139057083,
+          "training_seconds": 5.673394739000003
+        },
+        {
+          "step": 800,
+          "validation_nll": 1.9667685607387089,
+          "training_seconds": 6.54213100000004
+        },
+        {
+          "step": 900,
+          "validation_nll": 1.9559152216540976,
+          "training_seconds": 7.454808759999878
+        },
+        {
+          "step": 1000,
+          "validation_nll": 1.931640837235139,
+          "training_seconds": 8.336071462999541
+        },
+        {
+          "step": 1100,
+          "validation_nll": 1.8957789947708141,
+          "training_seconds": 9.285924219999458
+        },
+        {
+          "step": 1200,
+          "validation_nll": 1.8931676175526246,
+          "training_seconds": 10.110706307999465
+        },
+        {
+          "step": 1300,
+          "validation_nll": 1.8668387834177376,
+          "training_seconds": 10.724228322999181
+        },
+        {
+          "step": 1400,
+          "validation_nll": 1.8671179018816266,
+          "training_seconds": 11.360738927998966
+        },
+        {
+          "step": 1500,
+          "validation_nll": 1.8455246424287153,
+          "training_seconds": 11.962186440998948
+        },
+        {
+          "step": 1600,
+          "validation_nll": 1.83250580459156,
+          "training_seconds": 12.648690486998987
+        },
+        {
+          "step": 1700,
+          "validation_nll": 1.8223945840102356,
+          "training_seconds": 13.236933396999518
+        },
+        {
+          "step": 1800,
+          "validation_nll": 1.821198276109192,
+          "training_seconds": 13.89136008999958
+        },
+        {
+          "step": 1900,
+          "validation_nll": 1.8073212349180068,
+          "training_seconds": 14.528654518999872
+        },
+        {
+          "step": 2000,
+          "validation_nll": 1.7991130757336449,
+          "training_seconds": 15.190547537999635
+        },
+        {
+          "step": 2100,
+          "validation_nll": 1.7991166829061842,
+          "training_seconds": 15.82786960500016
+        },
+        {
+          "step": 2192,
+          "validation_nll": 1.7880614371198584,
+          "training_seconds": 16.415596310999945
+        }
+      ],
+      "total_updates": 2192,
+      "wall_matched": {
+        "selected_update": 2192,
+        "validation": {
+          "nll": 1.7880614371198584,
+          "perplexity": 5.977852783149738,
+          "accuracy": 0.462234906263839,
+          "targets": 20323
+        },
+        "test": {
+          "nll": 1.719659255183423,
+          "perplexity": 5.582625889313513,
+          "accuracy": 0.48661680771501675,
+          "targets": 20324
+        },
+        "training_seconds": 16.415596310999945,
+        "validation_seconds": 1.9764011679999953,
+        "total_fit_seconds": 18.405994196999984,
+        "training_examples": 841728,
+        "test_inference_seconds": 0.07367957699995031,
+        "test_inference_trials_seconds": [
+          0.06960646199996745,
+          0.07465429399996992,
+          0.07592972399999098,
+          0.067761073999975,
+          0.07367957699995031
+        ],
+        "checkpoint_sha256_not_retained": "00f5940575cde8778ba7dd6af8b8b1ba05d13108a38dcafb7964f52fb00fe1b1"
+      },
+      "wall_target_training_seconds": 16.4101774130001,
+      "wall_target_reached": true,
+      "whole_process_peak_RSS_KiB": 301132,
+      "isolated_subprocess_wall_seconds": 23.180651455999964
+    },
+    "ngram": {
+      "validation": {
+        "nll": 1.8383907641154462,
+        "perplexity": 6.2864137942210885,
+        "accuracy": 0.42464203119618166,
+        "targets": 20323
+      },
+      "test": {
+        "nll": 1.7748659018606006,
+        "perplexity": 5.899489972644676,
+        "accuracy": 0.44243259200944696,
+        "targets": 20324
+      },
+      "alpha": 5,
+      "beta": 100,
+      "training_seconds": 0.356486934999964,
+      "test_inference_seconds": 0.010806834999982584,
+      "test_inference_trials_seconds": [
+        0.009376565000025039,
+        0.008893567999962215,
+        0.011468180000008488,
+        0.01213403299999527,
+        0.010806834999982584
+      ],
+      "stored_count_entries": 20439,
+      "stored_count_bytes": 163512,
+      "scope": "Same causal evaluation blocks; bigram fallback at position zero, smoothed trigram afterwards; validation-only smoothing choice.",
+      "whole_process_peak_RSS_KiB": 298232,
+      "isolated_subprocess_wall_seconds": 3.8520832229999655
+    }
+  },
+  "scope": "One CPU thread per isolated process, contiguous held-out public-domain character corpus, genuine causal attention, ideal numerically simulated quantum block, no physical advantage. Active optimizer wall excludes validation, total fit wall recorded; inference five matched full test-block forward repeats, no generation/hardware claim.",
+  "initial_receipt_sha256": "4d80993feb218bddb36a33d01dbdec4078c047e8d14e41c3d414115972e7d4d5",
+  "checkpoint_policy": "Initial seed checkpoints retained in repository. Second seed rerun independently using same script; checkpoint hashes recorded but files not retained; reproduce with --seed 261227."
+}

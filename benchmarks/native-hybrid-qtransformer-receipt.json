@@ -1,0 +1,355 @@
+{
+  "seed": 261226,
+  "data": {
+    "alphabet": " abcdefghijklmnopqrstuvwxyz",
+    "source": "same pinned corpus as qtoken-alice-receipt.json",
+    "normalized_sha256": "d241af228e7dbb1a5a19c336132bf1569cba0199cfd99e73d03e23338f6277e0",
+    "gzip_sha256": "ab11b95e6c0150df76bad018f6f6593c6f361a2b0a72f04778403d2c7d736eed",
+    "normalized_chars": 135495,
+    "boundaries": [
+      0,
+      94846,
+      115170,
+      135495
+    ],
+    "partition_targets": [
+      94845,
+      20323,
+      20324
+    ],
+    "context": 24,
+    "evaluation_scope": "nonoverlapping 24-token causal blocks, all within-partition next-token targets except initial token; partial last block loss-masked, no cross-partition windows"
+  },
+  "source_sha256": {
+    "src/axiom_gtc/hybrid_quantum_transformer.py": "ef1561433f3f3688e1c4b1d636603eba53e03d306f65fc62b19b2ab25e6f7462",
+    "src/axiom_gtc/native_torch_quantum_features.py": "15bab74ebdd487886b3e8aa592420ba6c8b9588b72d7db72cf7f6294eb93a9fc",
+    "src/axiom_gtc/native_qfeat8.py": "1af80cdc3bf410069924b2e01a733aa15e0e98546711befb440363f8e0647185",
+    "benchmarks/hybrid_quantum_transformer.py": "d4956ead3cfcb5d15ae93945510fb49380ea8cdcd3076baee65e1635f9c379e6",
+    "benchmarks/native_hybrid_quantum_transformer.py": "1bf2a2b3fdf276e84ac3909a716e0fa574f7f56ccf8ddf832cdfb92242e1b728"
+  },
+  "native_binary_sha256": "80b7ba2c94a9ab4f280ac4a311233493f33ae14659bca55d7cc33b3b3199615d",
+  "native_hybrid": {
+    "mode": "hybrid",
+    "seed": 261226,
+    "matched_updates": 600,
+    "parameter_count": 16531,
+    "parameter_bytes": 66124,
+    "first_training_loss": 3.4572384357452393,
+    "last_training_loss": 1.8771120309829712,
+    "matched_batch_start_sha256": "ac0b4d1e0b5ebcc41b455e3ecb5e71767ca07cb1b9bd221926fef4fba1092761",
+    "matched": {
+      "selected_update": 600,
+      "validation": {
+        "nll": 2.061599676170312,
+        "perplexity": 7.85853086538863,
+        "accuracy": 0.38508094277419674,
+        "targets": 20323
+      },
+      "test": {
+        "nll": 1.9959778035454756,
+        "perplexity": 7.359395553944197,
+        "accuracy": 0.40981106081480023,
+        "targets": 20324
+      },
+      "training_seconds": 14.803445556999066,
+      "validation_seconds": 2.2263941220000447,
+      "total_fit_seconds": 17.034026161000043,
+      "training_examples": 230400,
+      "test_inference_seconds": 0.30109220099996037,
+      "test_inference_trials_seconds": [
+        0.3087425059999873,
+        0.3519941520000316,
+        0.2901353739999877,
+        0.30109220099996037,
+        0.2857948770000007
+      ],
+      "checkpoint": {
+        "path": "benchmarks/data/qtransformer-native/hybrid-matched-seed261226.npz",
+        "sha256": "5b07efc6cfac56bbf7c1fb748e3373ab27be8d81787843232a860d12b0cc2673",
+        "bytes": 68643
+      }
+    },
+    "validation_history": [
+      {
+        "step": 100,
+        "validation_nll": 2.373707359352315,
+        "training_seconds": 3.033346968999865
+      },
+      {
+        "step": 200,
+        "validation_nll": 2.269810751903182,
+        "training_seconds": 5.709069656999532
+      },
+      {
+        "step": 300,
+        "validation_nll": 2.20716040452382,
+        "training_seconds": 7.9969087699996635
+      },
+      {
+        "step": 400,
+        "validation_nll": 2.149668400070332,
+        "training_seconds": 9.970387680999579
+      },
+      {
+        "step": 500,
+        "validation_nll": 2.096773045375545,
+        "training_seconds": 12.369032714999435
+      },
+      {
+        "step": 600,
+        "validation_nll": 2.061599676170312,
+        "training_seconds": 14.803445556999066
+      }
+    ],
+    "total_updates": 600,
+    "trained_angles": [
+      0.02348942682147026,
+      -0.10840040445327759,
+      -0.010823399759829044,
+      -0.027596697211265564,
+      -0.24097341299057007,
+      0.37637704610824585,
+      0.18102015554904938,
+      -0.11209137737751007,
+      0.07211112231016159,
+      -0.1078549325466156,
+      0.3648979961872101,
+      0.4571135342121124,
+      0.2580002248287201,
+      0.033787790685892105,
+      -0.33720698952674866,
+      0.16411295533180237
+    ]
+  },
+  "classical": {
+    "mode": "classical",
+    "seed": 261226,
+    "matched_updates": 600,
+    "parameter_count": 16555,
+    "parameter_bytes": 66220,
+    "first_training_loss": 3.461085319519043,
+    "last_training_loss": 1.8309636116027832,
+    "matched_batch_start_sha256": "ac0b4d1e0b5ebcc41b455e3ecb5e71767ca07cb1b9bd221926fef4fba1092761",
+    "matched": {
+      "selected_update": 600,
+      "validation": {
+        "nll": 2.0612758045664794,
+        "perplexity": 7.855986122500713,
+        "accuracy": 0.38906657481671014,
+        "targets": 20323
+      },
+      "test": {
+        "nll": 1.9925178244584962,
+        "perplexity": 7.333976199810479,
+        "accuracy": 0.40863019090730174,
+        "targets": 20324
+      },
+      "training_seconds": 4.026444327999229,
+      "validation_seconds": 0.5365549910000027,
+      "total_fit_seconds": 4.566618571999982,
+      "training_examples": 230400,
+      "test_inference_seconds": 0.06267309500003648,
+      "test_inference_trials_seconds": [
+        0.06264646500000026,
+        0.061687527000003683,
+        0.06402565999997023,
+        0.06520005100003345,
+        0.06267309500003648
+      ],
+      "checkpoint": {
+        "path": "benchmarks/data/qtransformer-native/classical-matched-seed261226.npz",
+        "sha256": "2dac9fde0b1cfdaa96a9e0247dfb48fe76ae71eb5005a2cc240e414c4c85c426",
+        "bytes": 68409
+      }
+    },
+    "validation_history": [
+      {
+        "step": 100,
+        "validation_nll": 2.3729445903691193,
+        "training_seconds": 0.6589445649998993
+      },
+      {
+        "step": 200,
+        "validation_nll": 2.2693596015276594,
+        "training_seconds": 1.258398747000058
+      },
+      {
+        "step": 300,
+        "validation_nll": 2.2099668137307202,
+        "training_seconds": 1.9198234829999592
+      },
+      {
+        "step": 400,
+        "validation_nll": 2.1512755075400785,
+        "training_seconds": 2.595139595999342
+      },
+      {
+        "step": 500,
+        "validation_nll": 2.098121528112156,
+        "training_seconds": 3.2824753489993554
+      },
+      {
+        "step": 600,
+        "validation_nll": 2.0612758045664794,
+        "training_seconds": 4.026444327999229
+      },
+      {
+        "step": 700,
+        "validation_nll": 2.011906519474646,
+        "training_seconds": 4.926199847999044
+      },
+      {
+        "step": 800,
+        "validation_nll": 1.9816253785925098,
+        "training_seconds": 5.715542181999297
+      },
+      {
+        "step": 900,
+        "validation_nll": 1.9512130462285036,
+        "training_seconds": 6.429676042999461
+      },
+      {
+        "step": 1000,
+        "validation_nll": 1.941664485104394,
+        "training_seconds": 7.218984446999116
+      },
+      {
+        "step": 1100,
+        "validation_nll": 1.9165461836517934,
+        "training_seconds": 7.805778848999125
+      },
+      {
+        "step": 1200,
+        "validation_nll": 1.9072445401851204,
+        "training_seconds": 8.438800291999087
+      },
+      {
+        "step": 1300,
+        "validation_nll": 1.8724767360942585,
+        "training_seconds": 9.064870198999074
+      },
+      {
+        "step": 1400,
+        "validation_nll": 1.856930841402034,
+        "training_seconds": 9.747397783998963
+      },
+      {
+        "step": 1500,
+        "validation_nll": 1.841050728366187,
+        "training_seconds": 10.426568498998563
+      },
+      {
+        "step": 1600,
+        "validation_nll": 1.8294134996360325,
+        "training_seconds": 11.083756193998966
+      },
+      {
+        "step": 1700,
+        "validation_nll": 1.8311258240218935,
+        "training_seconds": 11.725588942998968
+      },
+      {
+        "step": 1800,
+        "validation_nll": 1.8190603860301213,
+        "training_seconds": 12.488175324998963
+      },
+      {
+        "step": 1900,
+        "validation_nll": 1.810003375993598,
+        "training_seconds": 13.19260788399896
+      },
+      {
+        "step": 2000,
+        "validation_nll": 1.8038205871587094,
+        "training_seconds": 13.901005540998824
+      },
+      {
+        "step": 2100,
+        "validation_nll": 1.800627726795994,
+        "training_seconds": 14.596554275998528
+      },
+      {
+        "step": 2134,
+        "validation_nll": 1.8012636962130846,
+        "training_seconds": 14.808831695998606
+      }
+    ],
+    "total_updates": 2134,
+    "wall_matched": {
+      "selected_update": 2100,
+      "validation": {
+        "nll": 1.800627726795994,
+        "perplexity": 6.053446182386469,
+        "accuracy": 0.45967622890321314,
+        "targets": 20323
+      },
+      "test": {
+        "nll": 1.722012099459026,
+        "perplexity": 5.595776403169006,
+        "accuracy": 0.48346782129502064,
+        "targets": 20324
+      },
+      "training_seconds": 14.808831695998606,
+      "validation_seconds": 1.9078041120001217,
+      "total_fit_seconds": 16.728428530999963,
+      "training_examples": 819456,
+      "test_inference_seconds": 0.06737175099999604,
+      "test_inference_trials_seconds": [
+        0.06299584999999297,
+        0.06737175099999604,
+        0.08033284700002241,
+        0.06125916399997777,
+        0.07110800500004189
+      ],
+      "checkpoint": {
+        "path": "benchmarks/data/qtransformer-native/classical-wall-seed261226.npz",
+        "sha256": "fc5a1cfc13c4dba459e759c2b5a2730e47b0841f5dd4aba5b530c5f2a847dafc",
+        "bytes": 68416
+      }
+    },
+    "wall_target_training_seconds": 14.803445556999066,
+    "wall_target_reached": true
+  },
+  "matched_steps": {
+    "trials": {
+      "torch": {
+        "forward": [
+          0.016161222999983238,
+          0.006646237999973437,
+          0.007537367999987055,
+          0.006571646999987024,
+          0.009179685999981757
+        ],
+        "forward_backward": [
+          0.0506518419999793,
+          0.023602951999976085,
+          0.031540599999971164,
+          0.023851847999992515,
+          0.025854421000019556
+        ]
+      },
+      "native": {
+        "forward": [
+          0.005211217999999462,
+          0.005698422000023129,
+          0.0059679469999878165,
+          0.005242226000007122,
+          0.005629666999993788
+        ],
+        "forward_backward": [
+          0.017583458999979484,
+          0.016440957000043,
+          0.017767173999970964,
+          0.017233311999973466,
+          0.02574175000000878
+        ]
+      }
+    },
+    "logit_max_error": 1.9073486328125e-06,
+    "parameter_gradient_max_error": 1.1175870895385742e-08,
+    "forward_speedup": 1.3388656913446875,
+    "forward_backward_speedup": 1.4703831026676675
+  },
+  "whole_process_peak_RSS_KiB": 320792,
+  "scope": "Actual two-block causal transformer, same data, optimizer, random batches and validation protocol as original Torch pilot. Native CPU double feature/gradient bridge returns FP32 to model. Two arms serial in one process, timings active optimizer wall, setup/validation separately. Matched checkpoint forward/back test uses identical FP32 learned weights. Not physical quantum training or large language model."
+}

@@ -1,0 +1,78 @@
+{
+  "checkpoint_path": "benchmarks/data/qtransformer-native/hybrid-matched-seed261226.npz",
+  "checkpoint_sha256": "5b07efc6cfac56bbf7c1fb748e3373ab27be8d81787843232a860d12b0cc2673",
+  "source_sha256": {
+    "src/axiom_gtc/hybrid_quantum_transformer.py": "ef1561433f3f3688e1c4b1d636603eba53e03d306f65fc62b19b2ab25e6f7462",
+    "src/axiom_gtc/batched_css_sector.py": "f0c0880b03eb17c1bb00cbe184fcf7a94532dcf990492349c09920fc9401a963",
+    "src/axiom_gtc/native_bchx.py": "defed43295f9463ada3194542e91ed26fb24ab79c7bcd32ab19634ddca030a6f",
+    "src/axiom_gtc/native_zml32.py": "58dda18b44397ef15af0f8c9e76776a3772bcb41ae4302b56a459d723d344706",
+    "src/axiom_gtc/parity_adaptive_css64.py": "a6fc64f6cc78dc1dcec7bc49fc8ee497f6a0e415b2d1a140223dd60191ca46a2",
+    "benchmarks/hybrid_quantum_transformer.py": "d4956ead3cfcb5d15ae93945510fb49380ea8cdcd3076baee65e1635f9c379e6",
+    "benchmarks/encoded_hybrid_transformer.py": "6fcd2041d7f2dcd3cca099827e6215a7f0cd8f6a6f15f9f9f753beaad897cb39"
+  },
+  "target_mask": "137441055771",
+  "chosen_test_blocks": [
+    109,
+    395,
+    422,
+    634
+  ],
+  "targets": 96,
+  "baseline": {
+    "nll": 1.766696612040202,
+    "perplexity": 5.851491652300046,
+    "accuracy": 0.4895833333333333,
+    "targets": 96
+  },
+  "panels": {
+    "0": {
+      "physical_X_weight": 0,
+      "physical_Z_weight": 0,
+      "token_circuits": 96,
+      "abstract_gates_each": 38,
+      "ideal_recovery_rounds": 0,
+      "max_logit_error": 1.430511474609375e-06,
+      "argmax_matches": 96,
+      "metric": {
+        "nll": 1.766696612040202,
+        "perplexity": 5.851491652300046,
+        "accuracy": 0.4895833333333333,
+        "targets": 96
+      },
+      "seconds": 0.02431790599996475
+    },
+    "1": {
+      "physical_X_weight": 1,
+      "physical_Z_weight": 3,
+      "token_circuits": 96,
+      "abstract_gates_each": 38,
+      "ideal_recovery_rounds": 3648,
+      "max_logit_error": 1.430511474609375e-06,
+      "argmax_matches": 96,
+      "metric": {
+        "nll": 1.766696612040202,
+        "perplexity": 5.851491652300046,
+        "accuracy": 0.4895833333333333,
+        "targets": 96
+      },
+      "seconds": 0.13411423399998057
+    },
+    "5": {
+      "physical_X_weight": 5,
+      "physical_Z_weight": 3,
+      "token_circuits": 96,
+      "abstract_gates_each": 38,
+      "ideal_recovery_rounds": 3648,
+      "max_logit_error": 1.430511474609375e-06,
+      "argmax_matches": 96,
+      "metric": {
+        "nll": 1.766696612040202,
+        "perplexity": 5.851491652300046,
+        "accuracy": 0.4895833333333333,
+        "targets": 96
+      },
+      "seconds": 0.15048644200004446
+    }
+  },
+  "scope": "Actual trained hybrid Transformer with only its quantum FFN circuit replayed on the 64-data/12-logical affine sector (8 active logical sites). Identical checkpoint; ideal syndrome with two actual native decoders after each abstract gate. Conditioned fixed-weight data fault panels, no noisy extraction, hardware, logical gadget compilation, or training advantage claimed."
+}

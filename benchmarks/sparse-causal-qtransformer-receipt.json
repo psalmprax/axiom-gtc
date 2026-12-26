@@ -1,0 +1,256 @@
+{
+  "seed": 261226,
+  "data": {
+    "alphabet": " abcdefghijklmnopqrstuvwxyz",
+    "source": "same pinned corpus as qtoken-alice-receipt.json",
+    "normalized_sha256": "d241af228e7dbb1a5a19c336132bf1569cba0199cfd99e73d03e23338f6277e0",
+    "gzip_sha256": "ab11b95e6c0150df76bad018f6f6593c6f361a2b0a72f04778403d2c7d736eed",
+    "normalized_chars": 135495,
+    "boundaries": [
+      0,
+      94846,
+      115170,
+      135495
+    ],
+    "partition_targets": [
+      94845,
+      20323,
+      20324
+    ],
+    "context": 24,
+    "evaluation_scope": "nonoverlapping 24-token causal blocks, all within-partition next-token targets except initial token; partial last block loss-masked, no cross-partition windows"
+  },
+  "source_sha256": {
+    "src/axiom_gtc/sparse_causal_quantum_ffn.py": "54389e383279c214dcaadab9d9b6f90834c6b8dca4549456994ff0128165bae0",
+    "src/axiom_gtc/native_torch_quantum_features.py": "15bab74ebdd487886b3e8aa592420ba6c8b9588b72d7db72cf7f6294eb93a9fc",
+    "src/axiom_gtc/hybrid_quantum_transformer.py": "ef1561433f3f3688e1c4b1d636603eba53e03d306f65fc62b19b2ab25e6f7462",
+    "benchmarks/hybrid_quantum_transformer.py": "d4956ead3cfcb5d15ae93945510fb49380ea8cdcd3076baee65e1635f9c379e6",
+    "benchmarks/sparse_causal_qtransformer.py": "252227976517129aab0f18f8b8e19b3851d88fd85803afc75d3f41eeecc0ee61"
+  },
+  "hybrid": {
+    "mode": "hybrid",
+    "seed": 261226,
+    "matched_updates": 600,
+    "parameter_count": 16243,
+    "parameter_bytes": 64972,
+    "first_training_loss": 3.435312271118164,
+    "last_training_loss": 1.8788237571716309,
+    "matched_batch_start_sha256": "ac0b4d1e0b5ebcc41b455e3ecb5e71767ca07cb1b9bd221926fef4fba1092761",
+    "matched": {
+      "selected_update": 600,
+      "validation": {
+        "nll": 2.0573817175150237,
+        "perplexity": 7.825453715173237,
+        "accuracy": 0.3886729321458446,
+        "targets": 20323
+      },
+      "test": {
+        "nll": 1.9899167212417697,
+        "perplexity": 7.314924559109245,
+        "accuracy": 0.41059830741979925,
+        "targets": 20324
+      },
+      "training_seconds": 6.339487909999491,
+      "validation_seconds": 0.9084985000000074,
+      "total_fit_seconds": 7.25093323599998,
+      "training_examples": 230400,
+      "test_inference_seconds": 0.14456302600001436,
+      "test_inference_trials_seconds": [
+        0.1727119509999966,
+        0.30841658200000666,
+        0.12191594699999087,
+        0.13347846800002117,
+        0.14456302600001436
+      ],
+      "checkpoint": {
+        "path": "benchmarks/data/qtransformer-sparse/hybrid-matched-seed261226.npz",
+        "sha256": "f4bcae894ef90bd121d20709437ca6c4fa9806aa0f3f76826d3bdc69d8450ffc",
+        "bytes": 68038
+      }
+    },
+    "validation_history": [
+      {
+        "step": 100,
+        "validation_nll": 2.369302377902499,
+        "training_seconds": 1.05572870900005
+      },
+      {
+        "step": 200,
+        "validation_nll": 2.2681842785102613,
+        "training_seconds": 2.097810208999931
+      },
+      {
+        "step": 300,
+        "validation_nll": 2.210607470742614,
+        "training_seconds": 3.1379013440003405
+      },
+      {
+        "step": 400,
+        "validation_nll": 2.1520588988523395,
+        "training_seconds": 4.252031199000214
+      },
+      {
+        "step": 500,
+        "validation_nll": 2.092872886780411,
+        "training_seconds": 5.276838511999756
+      },
+      {
+        "step": 600,
+        "validation_nll": 2.0573817175150237,
+        "training_seconds": 6.339487909999491
+      }
+    ],
+    "total_updates": 600,
+    "trained_angles": [
+      0.16151095926761627,
+      0.23929518461227417,
+      0.3605419397354126,
+      -0.1504141092300415,
+      -0.08979908376932144,
+      0.2467837780714035,
+      0.18829742074012756,
+      -0.11500576138496399,
+      -0.028429202735424042,
+      -0.02835003472864628,
+      -0.2699234187602997,
+      0.0003058274742215872,
+      0.057858821004629135,
+      0.305380254983902,
+      0.21763673424720764,
+      -0.3831949830055237
+    ]
+  },
+  "classical": {
+    "mode": "classical",
+    "seed": 261226,
+    "matched_updates": 600,
+    "parameter_count": 16230,
+    "parameter_bytes": 64920,
+    "first_training_loss": 3.461162567138672,
+    "last_training_loss": 1.8841195106506348,
+    "matched_batch_start_sha256": "ac0b4d1e0b5ebcc41b455e3ecb5e71767ca07cb1b9bd221926fef4fba1092761",
+    "matched": {
+      "selected_update": 600,
+      "validation": {
+        "nll": 2.0662056147492773,
+        "perplexity": 7.894810262073991,
+        "accuracy": 0.38586822811592775,
+        "targets": 20323
+      },
+      "test": {
+        "nll": 1.9999520875234211,
+        "perplexity": 7.388702079434413,
+        "accuracy": 0.40779374138949026,
+        "targets": 20324
+      },
+      "training_seconds": 3.9656718280004384,
+      "validation_seconds": 0.48793098399994506,
+      "total_fit_seconds": 4.45649506999996,
+      "training_examples": 230400,
+      "test_inference_seconds": 0.055734212999993815,
+      "test_inference_trials_seconds": [
+        0.0539268160000006,
+        0.05496982099998604,
+        0.055734212999993815,
+        0.07234497799998962,
+        0.05772229999996625
+      ],
+      "checkpoint": {
+        "path": "benchmarks/data/qtransformer-sparse/classical-matched-seed261226.npz",
+        "sha256": "3dff7d63e5a8a9389d7b5954187b9f9d76b93185035adba738d9a4628471e3b3",
+        "bytes": 67217
+      }
+    },
+    "validation_history": [
+      {
+        "step": 100,
+        "validation_nll": 2.372626707773887,
+        "training_seconds": 0.6068583430000558
+      },
+      {
+        "step": 200,
+        "validation_nll": 2.2703452714380363,
+        "training_seconds": 1.2367805500001054
+      },
+      {
+        "step": 300,
+        "validation_nll": 2.2132187036933324,
+        "training_seconds": 1.8892866280002067
+      },
+      {
+        "step": 400,
+        "validation_nll": 2.155763905322916,
+        "training_seconds": 2.552720982000153
+      },
+      {
+        "step": 500,
+        "validation_nll": 2.0992301839170966,
+        "training_seconds": 3.2152062170002296
+      },
+      {
+        "step": 600,
+        "validation_nll": 2.0662056147492773,
+        "training_seconds": 3.9656718280004384
+      },
+      {
+        "step": 700,
+        "validation_nll": 2.0096130969770614,
+        "training_seconds": 4.577788332000637
+      },
+      {
+        "step": 800,
+        "validation_nll": 1.9857804851283598,
+        "training_seconds": 5.317285753000533
+      },
+      {
+        "step": 900,
+        "validation_nll": 1.9529114505840202,
+        "training_seconds": 5.962576824000735
+      },
+      {
+        "step": 949,
+        "validation_nll": 1.9391465102520047,
+        "training_seconds": 6.347915296000792
+      }
+    ],
+    "total_updates": 949,
+    "wall_matched": {
+      "selected_update": 949,
+      "validation": {
+        "nll": 1.9391465102520047,
+        "perplexity": 6.952814281836874,
+        "accuracy": 0.4215420951631157,
+        "targets": 20323
+      },
+      "test": {
+        "nll": 1.8746284970563125,
+        "perplexity": 6.518397066759529,
+        "accuracy": 0.4406612871481992,
+        "targets": 20324
+      },
+      "training_seconds": 6.347915296000792,
+      "validation_seconds": 0.7990467759999547,
+      "total_fit_seconds": 7.151642338999977,
+      "training_examples": 364416,
+      "test_inference_seconds": 0.06268959600004109,
+      "test_inference_trials_seconds": [
+        0.06268959600004109,
+        0.06272746100000859,
+        0.06047591100002592,
+        0.06547724600000038,
+        0.05988234899996314
+      ],
+      "checkpoint": {
+        "path": "benchmarks/data/qtransformer-sparse/classical-wall-seed261226.npz",
+        "sha256": "54eb0c3ee4e006efe296353561bddccbd4460095a8ed1b713beac874f54353e9",
+        "bytes": 67214
+      }
+    },
+    "wall_target_training_seconds": 6.339487909999491,
+    "wall_target_reached": true
+  },
+  "anchor_spacing": 4,
+  "quantum_evaluations_per_context": 6,
+  "whole_process_peak_RSS_KiB": 302036,
+  "scope": "Exploratory predeclared one-quantum-anchor-per-four-token variant, shared local projection/output. Same 600 updates and pinned splits, same batches, classical matched last FFN11 extended to equal active training wall. Native first-order CPU circuit. Test metrics are pilot reused corpus, not independent final unseen benchmark."
+}
