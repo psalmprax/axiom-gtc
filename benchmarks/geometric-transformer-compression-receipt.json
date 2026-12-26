@@ -1,0 +1,1440 @@
+{
+  "source_GTC_commit": "9adc9a77b28cece1ff37be8bcd34ead111ed1b1c",
+  "source_sha256": {
+    "src/axiom_gtc/geometric_transformer_compression.py": "0cb2b53924366c44b81d496f40bf0c4b21ee5d374aa4f69ed8463fe290d54e90",
+    "src/axiom_gtc/hybrid_quantum_transformer.py": "ef1561433f3f3688e1c4b1d636603eba53e03d306f65fc62b19b2ab25e6f7462",
+    "benchmarks/geometric_transformer_compression.py": "977216b75b21a8d4078b163bcbc89f9779193a3dfcad9b7c1c28593df7062d98",
+    "benchmarks/hybrid_quantum_transformer.py": "d4956ead3cfcb5d15ae93945510fb49380ea8cdcd3076baee65e1635f9c379e6",
+    "benchmarks/hybrid-quantum-transformer-receipt.json": "4d80993feb218bddb36a33d01dbdec4078c047e8d14e41c3d414115972e7d4d5",
+    "benchmarks/data/qtoken_alice_normalized.txt.gz": "ab11b95e6c0150df76bad018f6f6593c6f361a2b0a72f04778403d2c7d736eed"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "torch": "2.10.0+cpu",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 261228,
+  "data": {
+    "alphabet": " abcdefghijklmnopqrstuvwxyz",
+    "source": "same pinned corpus as qtoken-alice-receipt.json",
+    "normalized_sha256": "d241af228e7dbb1a5a19c336132bf1569cba0199cfd99e73d03e23338f6277e0",
+    "gzip_sha256": "ab11b95e6c0150df76bad018f6f6593c6f361a2b0a72f04778403d2c7d736eed",
+    "normalized_chars": 135495,
+    "boundaries": [
+      0,
+      94846,
+      115170,
+      135495
+    ],
+    "partition_targets": [
+      94845,
+      20323,
+      20324
+    ],
+    "context": 24,
+    "evaluation_scope": "nonoverlapping 24-token causal blocks, all within-partition next-token targets except initial token; partial last block loss-masked, no cross-partition windows"
+  },
+  "rank_target_savings": [
+    0.2,
+    0.25,
+    0.3
+  ],
+  "calibration_batches": 16,
+  "fine_tune_updates": 300,
+  "learning_rate": 0.0015,
+  "gate_max_NLL_delta": 0.005,
+  "methods": {
+    "svd": "strong fused-QKV plus individual attention/FFN linear unweighted SVD, normalized singular-tail global rank budget",
+    "geometry": "train-only augmented covariance metric, direct per-head affine QK score-kernel factorization with original scale and V head width, weighted value/output/FFN SVD; same global rank budget"
+  },
+  "results": {
+    "classical": {
+      "mode": "classical",
+      "original_checkpoint": {
+        "path": "benchmarks/data/qtransformer-checkpoints/classical-wall-seed261226.npz",
+        "sha256": "8b9729bc2e5069501cccabee5426ce6618e0a6c19f32ae63a2b878ab72cfc270",
+        "bytes": 68382,
+        "selection": "wall_matched",
+        "plan": null
+      },
+      "original_validation": {
+        "nll": 1.7978427157162336,
+        "perplexity": 6.036610722051292,
+        "accuracy": 0.4595778182354967,
+        "targets": 20323
+      },
+      "original_parameters": 16555,
+      "calibration_train_window_sha256": "7aee131ea7c777919198b1feaa8199c08b84bb93d4c0c21d18684fc564f253f8",
+      "calibration_tokens_per_linear": {
+        "block1.attn.qkv": 6144,
+        "block1.attn.out": 6144,
+        "block1.ffn.0": 6144,
+        "block1.ffn.2": 6144,
+        "block2.attn.qkv": 6144,
+        "block2.attn.out": 6144,
+        "block2.ffn.0": 6144,
+        "block2.ffn.2": 6144
+      },
+      "calibration_seconds": 0.053917740999963826,
+      "fine_tune_batch_start_sha256": "703c9632b615c824d51fd69729801cd8f7b12d8d20f2a7c710cb6af6d8446a9b",
+      "fine_tune_updates_per_candidate": 300,
+      "dense_continued": {
+        "validation": {
+          "nll": 1.7670235759578417,
+          "perplexity": 5.853405191746848,
+          "accuracy": 0.46986173301185846,
+          "targets": 20323
+        },
+        "selected_update": 300,
+        "checkpoint": {
+          "path": "benchmarks/data/geometric-compression-checkpoints/classical-dense-continued.npz",
+          "sha256": "017ef587d804102d3d65baeb7da97a98ce550c0d47bdab5b69e68f02205e7fda",
+          "bytes": 68425,
+          "plan": null
+        },
+        "training_seconds": 2.144201800998758,
+        "validation_seconds": 0.37479921099998137,
+        "history": [
+          {
+            "step": 0,
+            "validation": {
+              "nll": 1.7978427157162336,
+              "perplexity": 6.036610722051292,
+              "accuracy": 0.4595778182354967,
+              "targets": 20323
+            }
+          },
+          {
+            "step": 100,
+            "validation": {
+              "nll": 1.7772011273599075,
+              "perplexity": 5.9132827103701535,
+              "accuracy": 0.46533484229690497,
+              "targets": 20323
+            }
+          },
+          {
+            "step": 200,
+            "validation": {
+              "nll": 1.7713648328456426,
+              "perplexity": 5.878871565391593,
+              "accuracy": 0.46641735964178516,
+              "targets": 20323
+            }
+          },
+          {
+            "step": 300,
+            "validation": {
+              "nll": 1.7670235759578417,
+              "perplexity": 5.853405191746848,
+              "accuracy": 0.46986173301185846,
+              "targets": 20323
+            }
+          }
+        ],
+        "evaluation": {
+          "test": {
+            "nll": 1.6805495920821,
+            "perplexity": 5.368505648685239,
+            "accuracy": 0.4996555796103129,
+            "targets": 20324
+          },
+          "validation": {
+            "nll": 1.7670235759578417,
+            "perplexity": 5.853405191746848,
+            "accuracy": 0.46986173301185846,
+            "targets": 20323
+          },
+          "parameter_count": 16555,
+          "parameter_bytes": 66220,
+          "checkpoint_file_bytes": 68425,
+          "inference_seconds": 0.12962343300000612,
+          "inference_trials_seconds": [
+            0.13630096999997932,
+            0.21353340500002105,
+            0.12962343300000612,
+            0.10209820299996863,
+            0.08891205400004765
+          ],
+          "whole_process_peak_RSS_KiB": 310752
+        }
+      },
+      "methods": {
+        "svd": {
+          "candidates": [
+            {
+              "plan": {
+                "method": "svd",
+                "requested_savings": 0.2,
+                "original_parameters": 16555,
+                "planned_parameters": 13227,
+                "normalized_tail_objective": 0.6620875037541122,
+                "ranks": {
+                  "block1.attn.qkv": 13,
+                  "block1.attn.out": null,
+                  "block2.attn.qkv": 13,
+                  "block2.attn.out": null,
+                  "block1.ffn.0": 16,
+                  "block1.ffn.2": null,
+                  "block2.ffn.0": null,
+                  "block2.ffn.2": null
+                }
+              },
+              "parameters": 13227,
+              "savings": 0.2010268800966475,
+              "selected_update": 300,
+              "validation": {
+                "nll": 1.8534601376333886,
+                "perplexity": 6.3818634890589685,
+                "accuracy": 0.44393052206859224,
+                "targets": 20323
+              },
+              "validation_delta_from_frozen": 0.05561742191715502,
+              "validation_gate": false,
+              "training_seconds": 2.138387399000635,
+              "validation_seconds": 0.37833230500007176,
+              "history": [
+                {
+                  "step": 0,
+                  "validation": {
+                    "nll": 2.356954396312049,
+                    "perplexity": 10.558744681057208,
+                    "accuracy": 0.32288540077744426,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 100,
+                  "validation": {
+                    "nll": 1.9018017017704008,
+                    "perplexity": 6.697951288291533,
+                    "accuracy": 0.42971018058357524,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 200,
+                  "validation": {
+                    "nll": 1.8729685230901647,
+                    "perplexity": 6.507585673126257,
+                    "accuracy": 0.43984647935836246,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 300,
+                  "validation": {
+                    "nll": 1.8534601376333886,
+                    "perplexity": 6.3818634890589685,
+                    "accuracy": 0.44393052206859224,
+                    "targets": 20323
+                  }
+                }
+              ]
+            },
+            {
+              "plan": {
+                "method": "svd",
+                "requested_savings": 0.25,
+                "original_parameters": 16555,
+                "planned_parameters": 12395,
+                "normalized_tail_objective": 0.8760113566498762,
+                "ranks": {
+                  "block1.attn.qkv": 10,
+                  "block1.attn.out": null,
+                  "block2.attn.qkv": 11,
+                  "block2.attn.out": null,
+                  "block1.ffn.0": 14,
+                  "block1.ffn.2": null,
+                  "block2.ffn.0": null,
+                  "block2.ffn.2": null
+                }
+              },
+              "parameters": 12395,
+              "savings": 0.2512836001208094,
+              "selected_update": 300,
+              "validation": {
+                "nll": 1.9002362941490063,
+                "perplexity": 6.687474466684763,
+                "accuracy": 0.4304974659253063,
+                "targets": 20323
+              },
+              "validation_delta_from_frozen": 0.10239357843277275,
+              "validation_gate": false,
+              "training_seconds": 2.8053338270009363,
+              "validation_seconds": 0.4565535259999933,
+              "history": [
+                {
+                  "step": 0,
+                  "validation": {
+                    "nll": 2.51041989309537,
+                    "perplexity": 12.31009790057608,
+                    "accuracy": 0.3004969738719677,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 100,
+                  "validation": {
+                    "nll": 1.9615530240399102,
+                    "perplexity": 7.110361056565237,
+                    "accuracy": 0.4112089750528957,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 200,
+                  "validation": {
+                    "nll": 1.9221512771201987,
+                    "perplexity": 6.8356480361828735,
+                    "accuracy": 0.42410077252374156,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 300,
+                  "validation": {
+                    "nll": 1.9002362941490063,
+                    "perplexity": 6.687474466684763,
+                    "accuracy": 0.4304974659253063,
+                    "targets": 20323
+                  }
+                }
+              ]
+            },
+            {
+              "plan": {
+                "method": "svd",
+                "requested_savings": 0.3,
+                "original_parameters": 16555,
+                "planned_parameters": 11563,
+                "normalized_tail_objective": 1.1261720229944274,
+                "ranks": {
+                  "block1.attn.qkv": 7,
+                  "block1.attn.out": null,
+                  "block2.attn.qkv": 9,
+                  "block2.attn.out": null,
+                  "block1.ffn.0": 12,
+                  "block1.ffn.2": null,
+                  "block2.ffn.0": null,
+                  "block2.ffn.2": null
+                }
+              },
+              "parameters": 11563,
+              "savings": 0.30154032014497134,
+              "selected_update": 300,
+              "validation": {
+                "nll": 1.9573315538170675,
+                "perplexity": 7.080408146232897,
+                "accuracy": 0.4122914923977759,
+                "targets": 20323
+              },
+              "validation_delta_from_frozen": 0.15948883810083392,
+              "validation_gate": false,
+              "training_seconds": 2.8183579369992913,
+              "validation_seconds": 0.4564145979999239,
+              "history": [
+                {
+                  "step": 0,
+                  "validation": {
+                    "nll": 2.6798218832243714,
+                    "perplexity": 14.582495677437263,
+                    "accuracy": 0.27569748560743984,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 100,
+                  "validation": {
+                    "nll": 2.0387329216464507,
+                    "perplexity": 7.680870765419519,
+                    "accuracy": 0.38685233479309156,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 200,
+                  "validation": {
+                    "nll": 1.9781883576390769,
+                    "perplexity": 7.229633603500854,
+                    "accuracy": 0.40614082566550214,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 300,
+                  "validation": {
+                    "nll": 1.9573315538170675,
+                    "perplexity": 7.080408146232897,
+                    "accuracy": 0.4122914923977759,
+                    "targets": 20323
+                  }
+                }
+              ]
+            }
+          ],
+          "selected_index": 0,
+          "selected_checkpoint": {
+            "path": "benchmarks/data/geometric-compression-checkpoints/classical-svd-selected.npz",
+            "sha256": "6e7f3f3b0ad776ffc505b711e4c93388e363dea428275315804a56155e0aac10",
+            "bytes": 57063,
+            "plan": {
+              "method": "svd",
+              "requested_savings": 0.2,
+              "original_parameters": 16555,
+              "planned_parameters": 13227,
+              "normalized_tail_objective": 0.6620875037541122,
+              "ranks": {
+                "block1.attn.qkv": 13,
+                "block1.attn.out": null,
+                "block2.attn.qkv": 13,
+                "block2.attn.out": null,
+                "block1.ffn.0": 16,
+                "block1.ffn.2": null,
+                "block2.ffn.0": null,
+                "block2.ffn.2": null
+              }
+            }
+          },
+          "selection": "fewest parameters passing validation gate, then validation NLL; if none, lowest validation NLL (not admitted)",
+          "evaluation": {
+            "test": {
+              "nll": 1.7767877453417844,
+              "perplexity": 5.910838770804745,
+              "accuracy": 0.46580397559535525,
+              "targets": 20324
+            },
+            "validation": {
+              "nll": 1.8534601376333886,
+              "perplexity": 6.3818634890589685,
+              "accuracy": 0.44393052206859224,
+              "targets": 20323
+            },
+            "parameter_count": 13227,
+            "parameter_bytes": 52908,
+            "checkpoint_file_bytes": 57063,
+            "inference_seconds": 0.06762818400000015,
+            "inference_trials_seconds": [
+              0.07749143199998798,
+              0.06809289400007401,
+              0.06392101400001593,
+              0.06607002299995202,
+              0.06762818400000015
+            ],
+            "whole_process_peak_RSS_KiB": 310752
+          },
+          "admission": {
+            "savings": 0.2010268800966475,
+            "heldout_delta_from_frozen": 0.05639468013446236,
+            "heldout_delta_from_equal_update_dense": 0.09623815325968432,
+            "validation_gate": false,
+            "frozen_quality_gate": false,
+            "strict_equal_finetune_gate": false,
+            "latency_ratio_original_over_candidate": 0.9240272369296689
+          }
+        },
+        "geometry": {
+          "candidates": [
+            {
+              "plan": {
+                "method": "geometry",
+                "requested_savings": 0.2,
+                "original_parameters": 16555,
+                "planned_parameters": 13227,
+                "normalized_tail_objective": 0.19907859515236767,
+                "ranks": {
+                  "block1.attn.qk": 4,
+                  "block1.attn.value": null,
+                  "block1.attn.out": null,
+                  "block2.attn.qk": 4,
+                  "block2.attn.value": null,
+                  "block2.attn.out": null,
+                  "block1.ffn.0": 16,
+                  "block1.ffn.2": 14,
+                  "block2.ffn.0": null,
+                  "block2.ffn.2": null
+                }
+              },
+              "parameters": 13227,
+              "savings": 0.2010268800966475,
+              "selected_update": 300,
+              "validation": {
+                "nll": 1.815948694899793,
+                "perplexity": 6.1469049495197225,
+                "accuracy": 0.45943020223392217,
+                "targets": 20323
+              },
+              "validation_delta_from_frozen": 0.018105979183559384,
+              "validation_gate": false,
+              "training_seconds": 3.414405626000189,
+              "validation_seconds": 0.668765308999923,
+              "history": [
+                {
+                  "step": 0,
+                  "validation": {
+                    "nll": 1.9764119383867045,
+                    "perplexity": 7.216802143580533,
+                    "accuracy": 0.4064852630025095,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 100,
+                  "validation": {
+                    "nll": 1.844469796381889,
+                    "perplexity": 6.324745498304913,
+                    "accuracy": 0.44643999409535995,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 200,
+                  "validation": {
+                    "nll": 1.824980421003235,
+                    "perplexity": 6.202673575790125,
+                    "accuracy": 0.4526890714953501,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 300,
+                  "validation": {
+                    "nll": 1.815948694899793,
+                    "perplexity": 6.1469049495197225,
+                    "accuracy": 0.45943020223392217,
+                    "targets": 20323
+                  }
+                }
+              ]
+            },
+            {
+              "plan": {
+                "method": "geometry",
+                "requested_savings": 0.25,
+                "original_parameters": 16555,
+                "planned_parameters": 12387,
+                "normalized_tail_objective": 0.30143144436125646,
+                "ranks": {
+                  "block1.attn.qk": 4,
+                  "block1.attn.value": null,
+                  "block1.attn.out": 13,
+                  "block2.attn.qk": 3,
+                  "block2.attn.value": null,
+                  "block2.attn.out": null,
+                  "block1.ffn.0": 14,
+                  "block1.ffn.2": 12,
+                  "block2.ffn.0": null,
+                  "block2.ffn.2": null
+                }
+              },
+              "parameters": 12387,
+              "savings": 0.2517668378133494,
+              "selected_update": 300,
+              "validation": {
+                "nll": 1.843233489098927,
+                "perplexity": 6.316931000937824,
+                "accuracy": 0.4501303941347242,
+                "targets": 20323
+              },
+              "validation_delta_from_frozen": 0.04539077338269348,
+              "validation_gate": false,
+              "training_seconds": 3.0417954529992812,
+              "validation_seconds": 0.616724045000069,
+              "history": [
+                {
+                  "step": 0,
+                  "validation": {
+                    "nll": 2.0526731446466404,
+                    "perplexity": 7.788693607865427,
+                    "accuracy": 0.3837031934261674,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 100,
+                  "validation": {
+                    "nll": 1.881549510823817,
+                    "perplexity": 6.5636674604036624,
+                    "accuracy": 0.435319588643409,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 200,
+                  "validation": {
+                    "nll": 1.8602708099366037,
+                    "perplexity": 6.425476618750301,
+                    "accuracy": 0.44078138070166806,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 300,
+                  "validation": {
+                    "nll": 1.843233489098927,
+                    "perplexity": 6.316931000937824,
+                    "accuracy": 0.4501303941347242,
+                    "targets": 20323
+                  }
+                }
+              ]
+            },
+            {
+              "plan": {
+                "method": "geometry",
+                "requested_savings": 0.3,
+                "original_parameters": 16555,
+                "planned_parameters": 11579,
+                "normalized_tail_objective": 0.4322438911271501,
+                "ranks": {
+                  "block1.attn.qk": 3,
+                  "block1.attn.value": null,
+                  "block1.attn.out": 11,
+                  "block2.attn.qk": 3,
+                  "block2.attn.value": null,
+                  "block2.attn.out": null,
+                  "block1.ffn.0": 12,
+                  "block1.ffn.2": 11,
+                  "block2.ffn.0": null,
+                  "block2.ffn.2": 8
+                }
+              },
+              "parameters": 11579,
+              "savings": 0.30057384475989124,
+              "selected_update": 300,
+              "validation": {
+                "nll": 1.8733639693655617,
+                "perplexity": 6.510159582530423,
+                "accuracy": 0.44225754071741374,
+                "targets": 20323
+              },
+              "validation_delta_from_frozen": 0.07552125364932816,
+              "validation_gate": false,
+              "training_seconds": 2.5656834780004374,
+              "validation_seconds": 0.5201065940000262,
+              "history": [
+                {
+                  "step": 0,
+                  "validation": {
+                    "nll": 2.15495487430708,
+                    "perplexity": 8.627500848230465,
+                    "accuracy": 0.35969099050337056,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 100,
+                  "validation": {
+                    "nll": 1.9197116864965496,
+                    "perplexity": 6.818992178325318,
+                    "accuracy": 0.42931653791270974,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 200,
+                  "validation": {
+                    "nll": 1.894667044586611,
+                    "perplexity": 6.650333771336248,
+                    "accuracy": 0.431973625941052,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 300,
+                  "validation": {
+                    "nll": 1.8733639693655617,
+                    "perplexity": 6.510159582530423,
+                    "accuracy": 0.44225754071741374,
+                    "targets": 20323
+                  }
+                }
+              ]
+            }
+          ],
+          "selected_index": 0,
+          "selected_checkpoint": {
+            "path": "benchmarks/data/geometric-compression-checkpoints/classical-geometry-selected.npz",
+            "sha256": "0328b0a6b2c1679f45aeb532df084afed26090850518595c7aec9afe0af9bde7",
+            "bytes": 58637,
+            "plan": {
+              "method": "geometry",
+              "requested_savings": 0.2,
+              "original_parameters": 16555,
+              "planned_parameters": 13227,
+              "normalized_tail_objective": 0.19907859515236767,
+              "ranks": {
+                "block1.attn.qk": 4,
+                "block1.attn.value": null,
+                "block1.attn.out": null,
+                "block2.attn.qk": 4,
+                "block2.attn.value": null,
+                "block2.attn.out": null,
+                "block1.ffn.0": 16,
+                "block1.ffn.2": 14,
+                "block2.ffn.0": null,
+                "block2.ffn.2": null
+              }
+            }
+          },
+          "selection": "fewest parameters passing validation gate, then validation NLL; if none, lowest validation NLL (not admitted)",
+          "evaluation": {
+            "test": {
+              "nll": 1.7340907221286095,
+              "perplexity": 5.663775515984107,
+              "accuracy": 0.48179492225939774,
+              "targets": 20324
+            },
+            "validation": {
+              "nll": 1.815948694899793,
+              "perplexity": 6.1469049495197225,
+              "accuracy": 0.45943020223392217,
+              "targets": 20323
+            },
+            "parameter_count": 13227,
+            "parameter_bytes": 52908,
+            "checkpoint_file_bytes": 58637,
+            "inference_seconds": 0.1023933419999139,
+            "inference_trials_seconds": [
+              0.1023933419999139,
+              0.10225782899999558,
+              0.11396832100001575,
+              0.10337751800000206,
+              0.09777656899996146
+            ],
+            "whole_process_peak_RSS_KiB": 310752
+          },
+          "admission": {
+            "savings": 0.2010268800966475,
+            "heldout_delta_from_frozen": 0.013697656921287438,
+            "heldout_delta_from_equal_update_dense": 0.0535411300465094,
+            "validation_gate": false,
+            "frozen_quality_gate": false,
+            "strict_equal_finetune_gate": false,
+            "latency_ratio_original_over_candidate": 0.610296360872213
+          }
+        }
+      },
+      "original_evaluation": {
+        "test": {
+          "nll": 1.720393065207322,
+          "perplexity": 5.586723979576732,
+          "accuracy": 0.48450108246408186,
+          "targets": 20324
+        },
+        "validation": {
+          "nll": 1.7978427157162336,
+          "perplexity": 6.036610722051292,
+          "accuracy": 0.4595778182354967,
+          "targets": 20323
+        },
+        "parameter_count": 16555,
+        "parameter_bytes": 66220,
+        "checkpoint_file_bytes": 68382,
+        "inference_seconds": 0.06249028400009138,
+        "inference_trials_seconds": [
+          0.06482740499995998,
+          0.06157189300006394,
+          0.06249028400009138,
+          0.06705191499997909,
+          0.061625212000080865
+        ],
+        "whole_process_peak_RSS_KiB": 310752
+      }
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "original_checkpoint": {
+        "path": "benchmarks/data/qtransformer-checkpoints/hybrid-matched-seed261226.npz",
+        "sha256": "278ed3e8ed2f8f85201815e1d2301d213c612f2ade2d57bfc6e1878f7ce43884",
+        "bytes": 68612,
+        "selection": "matched",
+        "plan": null
+      },
+      "original_validation": {
+        "nll": 2.061599663777851,
+        "perplexity": 7.858530768002095,
+        "accuracy": 0.38508094277419674,
+        "targets": 20323
+      },
+      "original_parameters": 16531,
+      "calibration_train_window_sha256": "7aee131ea7c777919198b1feaa8199c08b84bb93d4c0c21d18684fc564f253f8",
+      "calibration_tokens_per_linear": {
+        "block1.attn.qkv": 6144,
+        "block1.attn.out": 6144,
+        "block1.ffn.0": 6144,
+        "block1.ffn.2": 6144,
+        "block2.attn.qkv": 6144,
+        "block2.attn.out": 6144,
+        "block2.ffn.input": 6144,
+        "block2.ffn.output": 6144
+      },
+      "calibration_seconds": 0.15695696000000225,
+      "fine_tune_batch_start_sha256": "703c9632b615c824d51fd69729801cd8f7b12d8d20f2a7c710cb6af6d8446a9b",
+      "fine_tune_updates_per_candidate": 300,
+      "dense_continued": {
+        "validation": {
+          "nll": 1.9759784695575824,
+          "perplexity": 7.2136745627087295,
+          "accuracy": 0.4129311617379324,
+          "targets": 20323
+        },
+        "selected_update": 300,
+        "checkpoint": {
+          "path": "benchmarks/data/geometric-compression-checkpoints/hybrid-dense-continued.npz",
+          "sha256": "c18f86f30295fbec7a280d5e1caa9e2c0bb0e3261c8b968f25b328483c2c45be",
+          "bytes": 68604,
+          "plan": null
+        },
+        "training_seconds": 7.953964984000891,
+        "validation_seconds": 1.5795897550001428,
+        "history": [
+          {
+            "step": 0,
+            "validation": {
+              "nll": 2.061599663777851,
+              "perplexity": 7.858530768002095,
+              "accuracy": 0.38508094277419674,
+              "targets": 20323
+            }
+          },
+          {
+            "step": 100,
+            "validation": {
+              "nll": 2.013475103420463,
+              "perplexity": 7.489298264000876,
+              "accuracy": 0.40269645229542883,
+              "targets": 20323
+            }
+          },
+          {
+            "step": 200,
+            "validation": {
+              "nll": 1.9963330198133422,
+              "perplexity": 7.362010195320707,
+              "accuracy": 0.40663287900408407,
+              "targets": 20323
+            }
+          },
+          {
+            "step": 300,
+            "validation": {
+              "nll": 1.9759784695575824,
+              "perplexity": 7.2136745627087295,
+              "accuracy": 0.4129311617379324,
+              "targets": 20323
+            }
+          }
+        ],
+        "evaluation": {
+          "test": {
+            "nll": 1.9168937351854136,
+            "perplexity": 6.7998036392579655,
+            "accuracy": 0.4319031686675851,
+            "targets": 20324
+          },
+          "validation": {
+            "nll": 1.9759784695575824,
+            "perplexity": 7.2136745627087295,
+            "accuracy": 0.4129311617379324,
+            "targets": 20323
+          },
+          "parameter_count": 16531,
+          "parameter_bytes": 66124,
+          "checkpoint_file_bytes": 68604,
+          "inference_seconds": 0.5587302190001537,
+          "inference_trials_seconds": [
+            0.5638628289998451,
+            0.5675935860001573,
+            0.5587302190001537,
+            0.49821099199994023,
+            0.47725666500014086
+          ],
+          "whole_process_peak_RSS_KiB": 332128
+        }
+      },
+      "methods": {
+        "svd": {
+          "candidates": [
+            {
+              "plan": {
+                "method": "svd",
+                "requested_savings": 0.2,
+                "original_parameters": 16531,
+                "planned_parameters": 13203,
+                "normalized_tail_objective": 0.6453731539867308,
+                "ranks": {
+                  "block1.attn.qkv": 14,
+                  "block1.attn.out": null,
+                  "block2.attn.qkv": 12,
+                  "block2.attn.out": null,
+                  "block1.ffn.0": null,
+                  "block1.ffn.2": 16,
+                  "block2.ffn.input": null,
+                  "block2.ffn.output": null
+                }
+              },
+              "parameters": 13203,
+              "savings": 0.20131873449882043,
+              "selected_update": 300,
+              "validation": {
+                "nll": 2.0086477116306276,
+                "perplexity": 7.453231611022393,
+                "accuracy": 0.40048221227181025,
+                "targets": 20323
+              },
+              "validation_delta_from_frozen": -0.05295195214722348,
+              "validation_gate": true,
+              "training_seconds": 9.742362353000772,
+              "validation_seconds": 2.2204447279999613,
+              "history": [
+                {
+                  "step": 0,
+                  "validation": {
+                    "nll": 2.1918739736753263,
+                    "perplexity": 8.951973167903578,
+                    "accuracy": 0.3363676622545884,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 100,
+                  "validation": {
+                    "nll": 2.0551623467201807,
+                    "perplexity": 7.808105390045367,
+                    "accuracy": 0.3882792894749791,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 200,
+                  "validation": {
+                    "nll": 2.0332456568090773,
+                    "perplexity": 7.638839217928696,
+                    "accuracy": 0.39502042021355116,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 300,
+                  "validation": {
+                    "nll": 2.0086477116306276,
+                    "perplexity": 7.453231611022393,
+                    "accuracy": 0.40048221227181025,
+                    "targets": 20323
+                  }
+                }
+              ]
+            },
+            {
+              "plan": {
+                "method": "svd",
+                "requested_savings": 0.25,
+                "original_parameters": 16531,
+                "planned_parameters": 12371,
+                "normalized_tail_objective": 0.8482062521782929,
+                "ranks": {
+                  "block1.attn.qkv": 11,
+                  "block1.attn.out": null,
+                  "block2.attn.qkv": 10,
+                  "block2.attn.out": null,
+                  "block1.ffn.0": null,
+                  "block1.ffn.2": 14,
+                  "block2.ffn.input": null,
+                  "block2.ffn.output": null
+                }
+              },
+              "parameters": 12371,
+              "savings": 0.25164841812352545,
+              "selected_update": 300,
+              "validation": {
+                "nll": 2.039849192131182,
+                "perplexity": 7.6894494819452195,
+                "accuracy": 0.39113319883875414,
+                "targets": 20323
+              },
+              "validation_delta_from_frozen": -0.02175047164666921,
+              "validation_gate": true,
+              "training_seconds": 10.801462680000554,
+              "validation_seconds": 2.2007150759999377,
+              "history": [
+                {
+                  "step": 0,
+                  "validation": {
+                    "nll": 2.2593418267110885,
+                    "perplexity": 9.576783908653406,
+                    "accuracy": 0.3215568567632731,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 100,
+                  "validation": {
+                    "nll": 2.0852715884835438,
+                    "perplexity": 8.046776596811553,
+                    "accuracy": 0.3822762387442799,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 200,
+                  "validation": {
+                    "nll": 2.0644723952959643,
+                    "perplexity": 7.881138674700655,
+                    "accuracy": 0.38793485213797174,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 300,
+                  "validation": {
+                    "nll": 2.039849192131182,
+                    "perplexity": 7.6894494819452195,
+                    "accuracy": 0.39113319883875414,
+                    "targets": 20323
+                  }
+                }
+              ]
+            },
+            {
+              "plan": {
+                "method": "svd",
+                "requested_savings": 0.3,
+                "original_parameters": 16531,
+                "planned_parameters": 11571,
+                "normalized_tail_objective": 1.0649993786612382,
+                "ranks": {
+                  "block1.attn.qkv": 11,
+                  "block1.attn.out": null,
+                  "block2.attn.qkv": 10,
+                  "block2.attn.out": null,
+                  "block1.ffn.0": 14,
+                  "block1.ffn.2": 13,
+                  "block2.ffn.input": null,
+                  "block2.ffn.output": null
+                }
+              },
+              "parameters": 11571,
+              "savings": 0.300042344685742,
+              "selected_update": 300,
+              "validation": {
+                "nll": 2.047424924866238,
+                "perplexity": 7.7479239097565245,
+                "accuracy": 0.39005068149387395,
+                "targets": 20323
+              },
+              "validation_delta_from_frozen": -0.014174738911612916,
+              "validation_gate": true,
+              "training_seconds": 10.875897246999784,
+              "validation_seconds": 2.1388786310000114,
+              "history": [
+                {
+                  "step": 0,
+                  "validation": {
+                    "nll": 2.2926298183264042,
+                    "perplexity": 9.900941150472745,
+                    "accuracy": 0.3093047286325838,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 100,
+                  "validation": {
+                    "nll": 2.09409006744959,
+                    "perplexity": 8.118050729807457,
+                    "accuracy": 0.37706047335531173,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 200,
+                  "validation": {
+                    "nll": 2.0741994937106725,
+                    "perplexity": 7.958173340703657,
+                    "accuracy": 0.38503173744033853,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 300,
+                  "validation": {
+                    "nll": 2.047424924866238,
+                    "perplexity": 7.7479239097565245,
+                    "accuracy": 0.39005068149387395,
+                    "targets": 20323
+                  }
+                }
+              ]
+            }
+          ],
+          "selected_index": 2,
+          "selected_checkpoint": {
+            "path": "benchmarks/data/geometric-compression-checkpoints/hybrid-svd-selected.npz",
+            "sha256": "b64df82debc2adbfb936ac88fa2c1088252bffe319aa36d7252a8bebfcaa79fe",
+            "bytes": 51539,
+            "plan": {
+              "method": "svd",
+              "requested_savings": 0.3,
+              "original_parameters": 16531,
+              "planned_parameters": 11571,
+              "normalized_tail_objective": 1.0649993786612382,
+              "ranks": {
+                "block1.attn.qkv": 11,
+                "block1.attn.out": null,
+                "block2.attn.qkv": 10,
+                "block2.attn.out": null,
+                "block1.ffn.0": 14,
+                "block1.ffn.2": 13,
+                "block2.ffn.input": null,
+                "block2.ffn.output": null
+              }
+            }
+          },
+          "selection": "fewest parameters passing validation gate, then validation NLL; if none, lowest validation NLL (not admitted)",
+          "evaluation": {
+            "test": {
+              "nll": 1.98046701280314,
+              "perplexity": 7.2461262288124955,
+              "accuracy": 0.41202519189135994,
+              "targets": 20324
+            },
+            "validation": {
+              "nll": 2.047424924866238,
+              "perplexity": 7.7479239097565245,
+              "accuracy": 0.39005068149387395,
+              "targets": 20323
+            },
+            "parameter_count": 11571,
+            "parameter_bytes": 46284,
+            "checkpoint_file_bytes": 51539,
+            "inference_seconds": 0.42129934300010063,
+            "inference_trials_seconds": [
+              0.4961262959998294,
+              0.49807733300008294,
+              0.42129934300010063,
+              0.36828020200005085,
+              0.3818776750001689
+            ],
+            "whole_process_peak_RSS_KiB": 332128
+          },
+          "admission": {
+            "savings": 0.300042344685742,
+            "heldout_delta_from_frozen": -0.015510770959658249,
+            "heldout_delta_from_equal_update_dense": 0.06357327761772646,
+            "validation_gate": true,
+            "frozen_quality_gate": true,
+            "strict_equal_finetune_gate": false,
+            "latency_ratio_original_over_candidate": 0.8766867386263651
+          }
+        },
+        "geometry": {
+          "candidates": [
+            {
+              "plan": {
+                "method": "geometry",
+                "requested_savings": 0.2,
+                "original_parameters": 16531,
+                "planned_parameters": 13208,
+                "normalized_tail_objective": 0.11741461523506873,
+                "ranks": {
+                  "block1.attn.qk": 6,
+                  "block1.attn.value": null,
+                  "block1.attn.out": null,
+                  "block2.attn.qk": 3,
+                  "block2.attn.value": null,
+                  "block2.attn.out": 12,
+                  "block1.ffn.0": null,
+                  "block1.ffn.2": 10,
+                  "block2.ffn.input": null,
+                  "block2.ffn.output": 11
+                }
+              },
+              "parameters": 13208,
+              "savings": 0.2010162724578065,
+              "selected_update": 300,
+              "validation": {
+                "nll": 2.001199915658873,
+                "perplexity": 7.397927664548861,
+                "accuracy": 0.40545195099148745,
+                "targets": 20323
+              },
+              "validation_delta_from_frozen": -0.06039974811897819,
+              "validation_gate": true,
+              "training_seconds": 10.930531410999606,
+              "validation_seconds": 2.1475464559999864,
+              "history": [
+                {
+                  "step": 0,
+                  "validation": {
+                    "nll": 2.114236880138539,
+                    "perplexity": 8.28326223169205,
+                    "accuracy": 0.3656940412340698,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 100,
+                  "validation": {
+                    "nll": 2.0379502005847248,
+                    "perplexity": 7.674861138336693,
+                    "accuracy": 0.39703783890173694,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 200,
+                  "validation": {
+                    "nll": 2.0205735234896633,
+                    "perplexity": 7.542649580108711,
+                    "accuracy": 0.3988092309206318,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 300,
+                  "validation": {
+                    "nll": 2.001199915658873,
+                    "perplexity": 7.397927664548861,
+                    "accuracy": 0.40545195099148745,
+                    "targets": 20323
+                  }
+                }
+              ]
+            },
+            {
+              "plan": {
+                "method": "geometry",
+                "requested_savings": 0.25,
+                "original_parameters": 16531,
+                "planned_parameters": 12377,
+                "normalized_tail_objective": 0.20024124150850198,
+                "ranks": {
+                  "block1.attn.qk": 5,
+                  "block1.attn.value": null,
+                  "block1.attn.out": null,
+                  "block2.attn.qk": 3,
+                  "block2.attn.value": null,
+                  "block2.attn.out": 12,
+                  "block1.ffn.0": 17,
+                  "block1.ffn.2": 9,
+                  "block2.ffn.input": null,
+                  "block2.ffn.output": 10
+                }
+              },
+              "parameters": 12377,
+              "savings": 0.25128546367430893,
+              "selected_update": 300,
+              "validation": {
+                "nll": 2.0090216235888483,
+                "perplexity": 7.456018984532811,
+                "accuracy": 0.4047138709836146,
+                "targets": 20323
+              },
+              "validation_delta_from_frozen": -0.052578040189002806,
+              "validation_gate": true,
+              "training_seconds": 9.425333852999529,
+              "validation_seconds": 1.9509376870000779,
+              "history": [
+                {
+                  "step": 0,
+                  "validation": {
+                    "nll": 2.1381409606596957,
+                    "perplexity": 8.483651518010571,
+                    "accuracy": 0.35821483048762487,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 100,
+                  "validation": {
+                    "nll": 2.048639768193369,
+                    "perplexity": 7.757342143098053,
+                    "accuracy": 0.3962505535600059,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 200,
+                  "validation": {
+                    "nll": 2.028893379542115,
+                    "perplexity": 7.6056651154667065,
+                    "accuracy": 0.39841558824976625,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 300,
+                  "validation": {
+                    "nll": 2.0090216235888483,
+                    "perplexity": 7.456018984532811,
+                    "accuracy": 0.4047138709836146,
+                    "targets": 20323
+                  }
+                }
+              ]
+            },
+            {
+              "plan": {
+                "method": "geometry",
+                "requested_savings": 0.3,
+                "original_parameters": 16531,
+                "planned_parameters": 11554,
+                "normalized_tail_objective": 0.29149778102827856,
+                "ranks": {
+                  "block1.attn.qk": 5,
+                  "block1.attn.value": null,
+                  "block1.attn.out": 12,
+                  "block2.attn.qk": 3,
+                  "block2.attn.value": 12,
+                  "block2.attn.out": 11,
+                  "block1.ffn.0": 15,
+                  "block1.ffn.2": 9,
+                  "block2.ffn.input": null,
+                  "block2.ffn.output": 9
+                }
+              },
+              "parameters": 11554,
+              "savings": 0.30107071562518906,
+              "selected_update": 300,
+              "validation": {
+                "nll": 2.015194810442258,
+                "perplexity": 7.502188743561051,
+                "accuracy": 0.4007774442749594,
+                "targets": 20323
+              },
+              "validation_delta_from_frozen": -0.04640485333559319,
+              "validation_gate": true,
+              "training_seconds": 8.235711480998589,
+              "validation_seconds": 1.8012696080002115,
+              "history": [
+                {
+                  "step": 0,
+                  "validation": {
+                    "nll": 2.147714326418183,
+                    "perplexity": 8.565258621014047,
+                    "accuracy": 0.3574275451458938,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 100,
+                  "validation": {
+                    "nll": 2.0558765307171476,
+                    "perplexity": 7.813683805732064,
+                    "accuracy": 0.3948235988781184,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 200,
+                  "validation": {
+                    "nll": 2.036021884603921,
+                    "perplexity": 7.66007584089733,
+                    "accuracy": 0.3969886335678788,
+                    "targets": 20323
+                  }
+                },
+                {
+                  "step": 300,
+                  "validation": {
+                    "nll": 2.015194810442258,
+                    "perplexity": 7.502188743561051,
+                    "accuracy": 0.4007774442749594,
+                    "targets": 20323
+                  }
+                }
+              ]
+            }
+          ],
+          "selected_index": 2,
+          "selected_checkpoint": {
+            "path": "benchmarks/data/geometric-compression-checkpoints/hybrid-geometry-selected.npz",
+            "sha256": "05b50f1714bc482040ba79026a74f10cf1c1e37b7e116ac215a580fd7e84f70f",
+            "bytes": 54062,
+            "plan": {
+              "method": "geometry",
+              "requested_savings": 0.3,
+              "original_parameters": 16531,
+              "planned_parameters": 11554,
+              "normalized_tail_objective": 0.29149778102827856,
+              "ranks": {
+                "block1.attn.qk": 5,
+                "block1.attn.value": null,
+                "block1.attn.out": 12,
+                "block2.attn.qk": 3,
+                "block2.attn.value": 12,
+                "block2.attn.out": 11,
+                "block1.ffn.0": 15,
+                "block1.ffn.2": 9,
+                "block2.ffn.input": null,
+                "block2.ffn.output": 9
+              }
+            }
+          },
+          "selection": "fewest parameters passing validation gate, then validation NLL; if none, lowest validation NLL (not admitted)",
+          "evaluation": {
+            "test": {
+              "nll": 1.9578779221326699,
+              "perplexity": 7.084277713913859,
+              "accuracy": 0.41970084629010035,
+              "targets": 20324
+            },
+            "validation": {
+              "nll": 2.015194810442258,
+              "perplexity": 7.502188743561051,
+              "accuracy": 0.4007774442749594,
+              "targets": 20323
+            },
+            "parameter_count": 11554,
+            "parameter_bytes": 46216,
+            "checkpoint_file_bytes": 54062,
+            "inference_seconds": 0.3529583999998067,
+            "inference_trials_seconds": [
+              0.3480084430000261,
+              0.35134840199998507,
+              0.3699406519999684,
+              0.3529583999998067,
+              0.37453078600015033
+            ],
+            "whole_process_peak_RSS_KiB": 332128
+          },
+          "admission": {
+            "savings": 0.30107071562518906,
+            "heldout_delta_from_frozen": -0.03809986163012846,
+            "heldout_delta_from_equal_update_dense": 0.04098418694725625,
+            "validation_gate": true,
+            "frozen_quality_gate": true,
+            "strict_equal_finetune_gate": false,
+            "latency_ratio_original_over_candidate": 1.046433650538961
+          }
+        }
+      },
+      "original_evaluation": {
+        "test": {
+          "nll": 1.9959777837627983,
+          "perplexity": 7.359395408355652,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        },
+        "validation": {
+          "nll": 2.061599663777851,
+          "perplexity": 7.858530768002095,
+          "accuracy": 0.38508094277419674,
+          "targets": 20323
+        },
+        "parameter_count": 16531,
+        "parameter_bytes": 66124,
+        "checkpoint_file_bytes": 68612,
+        "inference_seconds": 0.36934754700018857,
+        "inference_trials_seconds": [
+          0.39757836299986593,
+          0.36934754700018857,
+          0.3844046609999623,
+          0.36636867199990775,
+          0.350103861999969
+        ],
+        "whole_process_peak_RSS_KiB": 332128
+      }
+    }
+  },
+  "scope": "Same actual frozen trained checkpoints and pinned data. Train-only calibration/fine-tuning, validation-only plan and checkpoint selection, test only original/dense-control and selected per-method checkpoints. CPU matched full test-block forward repeats, isolated whole-process peak RSS includes PyTorch runtime. No generic superiority, no hardware claim."
+}

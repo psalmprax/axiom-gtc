@@ -1,0 +1,223 @@
+{
+  "initial_receipt_sha256": "77b13af59bac72d651e9cc2ad0899e715695828d46c575edfd754168f5b0fae1",
+  "source_sha256": {
+    "benchmarks/geometric_compression_inference_replay.py": "4f3c144a1e08d2190fb652d9acdf7a46f35e880439331cbb6c822700bbe2f3e8",
+    "benchmarks/geometric_transformer_compression.py": "977216b75b21a8d4078b163bcbc89f9779193a3dfcad9b7c1c28593df7062d98",
+    "src/axiom_gtc/geometric_transformer_compression.py": "0cb2b53924366c44b81d496f40bf0c4b21ee5d374aa4f69ed8463fe290d54e90"
+  },
+  "results": {
+    "classical": {
+      "original": {
+        "test": {
+          "nll": 1.720393065207322,
+          "perplexity": 5.586723979576732,
+          "accuracy": 0.48450108246408186,
+          "targets": 20324
+        },
+        "validation": {
+          "nll": 1.7978427157162336,
+          "perplexity": 6.036610722051292,
+          "accuracy": 0.4595778182354967,
+          "targets": 20323
+        },
+        "parameter_count": 16555,
+        "parameter_bytes": 66220,
+        "checkpoint_file_bytes": 68382,
+        "inference_seconds": 0.06318891099999746,
+        "inference_trials_seconds": [
+          0.0821642990001692,
+          0.06318891099999746,
+          0.060623953000003894,
+          0.062214273999870784,
+          0.08572451800000636
+        ],
+        "whole_process_peak_RSS_KiB": 293592
+      },
+      "dense_continued": {
+        "test": {
+          "nll": 1.6805495920821,
+          "perplexity": 5.368505648685239,
+          "accuracy": 0.4996555796103129,
+          "targets": 20324
+        },
+        "validation": {
+          "nll": 1.7670235759578417,
+          "perplexity": 5.853405191746848,
+          "accuracy": 0.46986173301185846,
+          "targets": 20323
+        },
+        "parameter_count": 16555,
+        "parameter_bytes": 66220,
+        "checkpoint_file_bytes": 68425,
+        "inference_seconds": 0.05606926700011172,
+        "inference_trials_seconds": [
+          0.05556928000009975,
+          0.05491288000007444,
+          0.05606926700011172,
+          0.056139588999940315,
+          0.05638275599994813
+        ],
+        "whole_process_peak_RSS_KiB": 293228
+      },
+      "svd": {
+        "test": {
+          "nll": 1.7767877453417844,
+          "perplexity": 5.910838770804745,
+          "accuracy": 0.46580397559535525,
+          "targets": 20324
+        },
+        "validation": {
+          "nll": 1.8534601376333886,
+          "perplexity": 6.3818634890589685,
+          "accuracy": 0.44393052206859224,
+          "targets": 20323
+        },
+        "parameter_count": 13227,
+        "parameter_bytes": 52908,
+        "checkpoint_file_bytes": 57063,
+        "inference_seconds": 0.07141460899993035,
+        "inference_trials_seconds": [
+          0.07141460899993035,
+          0.1480199630000243,
+          0.0676646100000653,
+          0.07734757800017178,
+          0.069027535000032
+        ],
+        "whole_process_peak_RSS_KiB": 293924
+      },
+      "geometry": {
+        "test": {
+          "nll": 1.7340907221286095,
+          "perplexity": 5.663775515984107,
+          "accuracy": 0.48179492225939774,
+          "targets": 20324
+        },
+        "validation": {
+          "nll": 1.815948694899793,
+          "perplexity": 6.1469049495197225,
+          "accuracy": 0.45943020223392217,
+          "targets": 20323
+        },
+        "parameter_count": 13227,
+        "parameter_bytes": 52908,
+        "checkpoint_file_bytes": 58637,
+        "inference_seconds": 0.10906363699996291,
+        "inference_trials_seconds": [
+          0.10550979599997845,
+          0.10906363699996291,
+          0.15293991600015033,
+          0.09979724500021803,
+          0.1400474029999259
+        ],
+        "whole_process_peak_RSS_KiB": 295048
+      }
+    },
+    "hybrid": {
+      "original": {
+        "test": {
+          "nll": 1.9959777837627983,
+          "perplexity": 7.359395408355652,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        },
+        "validation": {
+          "nll": 2.061599663777851,
+          "perplexity": 7.858530768002095,
+          "accuracy": 0.38508094277419674,
+          "targets": 20323
+        },
+        "parameter_count": 16531,
+        "parameter_bytes": 66124,
+        "checkpoint_file_bytes": 68612,
+        "inference_seconds": 0.3628887139998369,
+        "inference_trials_seconds": [
+          0.37353598999993665,
+          0.3537853819998418,
+          0.3628887139998369,
+          0.35410050200016485,
+          0.41037450199996783
+        ],
+        "whole_process_peak_RSS_KiB": 297204
+      },
+      "dense_continued": {
+        "test": {
+          "nll": 1.9168937351854136,
+          "perplexity": 6.7998036392579655,
+          "accuracy": 0.4319031686675851,
+          "targets": 20324
+        },
+        "validation": {
+          "nll": 1.9759784695575824,
+          "perplexity": 7.2136745627087295,
+          "accuracy": 0.4129311617379324,
+          "targets": 20323
+        },
+        "parameter_count": 16531,
+        "parameter_bytes": 66124,
+        "checkpoint_file_bytes": 68604,
+        "inference_seconds": 0.3804816460001348,
+        "inference_trials_seconds": [
+          0.35712837100004435,
+          0.3609174019998136,
+          0.3804816460001348,
+          0.38490452400014874,
+          0.4220175799998742
+        ],
+        "whole_process_peak_RSS_KiB": 296912
+      },
+      "svd": {
+        "test": {
+          "nll": 1.98046701280314,
+          "perplexity": 7.2461262288124955,
+          "accuracy": 0.41202519189135994,
+          "targets": 20324
+        },
+        "validation": {
+          "nll": 2.047424924866238,
+          "perplexity": 7.7479239097565245,
+          "accuracy": 0.39005068149387395,
+          "targets": 20323
+        },
+        "parameter_count": 11571,
+        "parameter_bytes": 46284,
+        "checkpoint_file_bytes": 51539,
+        "inference_seconds": 0.38322429199979524,
+        "inference_trials_seconds": [
+          0.32308166699999674,
+          0.38322429199979524,
+          0.4212833369999771,
+          0.4156433629998446,
+          0.35946446200000537
+        ],
+        "whole_process_peak_RSS_KiB": 297340
+      },
+      "geometry": {
+        "test": {
+          "nll": 1.9578779221326699,
+          "perplexity": 7.084277713913859,
+          "accuracy": 0.41970084629010035,
+          "targets": 20324
+        },
+        "validation": {
+          "nll": 2.015194810442258,
+          "perplexity": 7.502188743561051,
+          "accuracy": 0.4007774442749594,
+          "targets": 20323
+        },
+        "parameter_count": 11554,
+        "parameter_bytes": 46216,
+        "checkpoint_file_bytes": 54062,
+        "inference_seconds": 0.4424184540000624,
+        "inference_trials_seconds": [
+          0.4424184540000624,
+          0.41693430700001954,
+          0.40132799400021213,
+          0.4899059789997864,
+          0.5039875990000837
+        ],
+        "whole_process_peak_RSS_KiB": 298304
+      }
+    }
+  },
+  "scope": "Same saved checkpoints and held-out metrics in fresh evaluation subprocesses launched from lightweight standard-library-only parent; five matched test-block forward times, whole-process peak RSS includes Torch/import/model/validation/inference. No RSS reduction if measured equal or larger; no physical claim."
+}

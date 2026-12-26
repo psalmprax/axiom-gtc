@@ -1,0 +1,73 @@
+{
+  "source_sha256": {
+    "src/axiom_gtc/geometric_attention_padding.py": "1719465be5c813241f7c360c1afe4c25410a28c06db1e69954dcf9cb145c2aad",
+    "src/axiom_gtc/geometric_transformer_compression.py": "0cb2b53924366c44b81d496f40bf0c4b21ee5d374aa4f69ed8463fe290d54e90",
+    "src/axiom_gtc/geometric_packed_loading.py": "608c6320c368bffe5284a7ab39cb95e7a86736a9a5057c4214120bedb7aef985",
+    "benchmarks/compound_geometric_compression.py": "e58c975d0efcf1d4561dbdc1d7017696e230f3a1f52c8ea63b1cfe64e9df4740",
+    "benchmarks/compound_layout_timing.py": "3e2fe1895e4ea80c99cdcfdbe921b4e26221107d67d0e57c5a5b4b4ff4d98763"
+  },
+  "checkpoint": {
+    "path": "benchmarks/data/compound-geometric-compression/fixed8_orthogonal.npz",
+    "sha256": "7182cca3b4bdbde4619a8035aa2b4da0d8541648cb05b0fe9c6db8004b3c7e01",
+    "bytes": 36494,
+    "metadata_path": "benchmarks/data/compound-geometric-compression/fixed8_orthogonal.json",
+    "metadata_sha256": "4ef49dd587dadafa05c5e100869d88c4b1113fddff37c2ba6ea953ab95267780",
+    "metadata_bytes": 1811,
+    "total_bytes": 38305
+  },
+  "direct_padded_max_logit_error": 3.337860107421875e-06,
+  "models": {
+    "dense_native": {
+      "test": {
+        "nll": 1.9959777829533671,
+        "perplexity": 7.359395402398728,
+        "accuracy": 0.40981106081480023,
+        "targets": 20324
+      },
+      "seconds": 0.3059354600000006,
+      "trials": [
+        0.31729127199992035,
+        0.3059354600000006,
+        0.28893330899995817
+      ],
+      "linear_MAC_per_token": 14144,
+      "resident_payload_bytes": 66124,
+      "speedup_vs_dense_native": 1.0
+    },
+    "rank_packed_on_load_direct": {
+      "test": {
+        "nll": 1.957968360661384,
+        "perplexity": 7.084918434539786,
+        "accuracy": 0.41970084629010035,
+        "targets": 20324
+      },
+      "seconds": 0.38464205600007517,
+      "trials": [
+        0.38464205600007517,
+        0.45656034600006024,
+        0.38172069600000214
+      ],
+      "linear_MAC_per_token": 9231,
+      "resident_payload_bytes": 46216,
+      "speedup_vs_dense_native": 0.795377040101774
+    },
+    "rank_packed_on_load_padded": {
+      "test": {
+        "nll": 1.9579683593964643,
+        "perplexity": 7.084918425577933,
+        "accuracy": 0.41970084629010035,
+        "targets": 20324
+      },
+      "seconds": 0.35306288499987204,
+      "trials": [
+        0.32941003600012664,
+        0.35306288499987204,
+        0.3804960370000572
+      ],
+      "linear_MAC_per_token": 9231,
+      "resident_payload_bytes": 46216,
+      "speedup_vs_dense_native": 0.866518325765427
+    }
+  },
+  "scope": "Actual selected hybrid compound checkpoint, expands only rank factor weights, direct vs zero-padded exact score layout with identical native feature backend. MAC ledger for nn.Linear multiplications only; excludes attention score/value products, embeddings, circuit simulation, nonlinearities and runtime overhead. Latency full held-out blocks, no claim of general compute or quality advantage."
+}

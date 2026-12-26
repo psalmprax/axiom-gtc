@@ -1,0 +1,190 @@
+{
+  "source_sha256": {
+    "src/axiom_gtc/geometric_packed_linear.py": "b794de3ca9cae8bf210a1f6141e58e3a266ba3141cce732dc24b66a947a76e37",
+    "src/axiom_gtc/geometric_packed_loading.py": "608c6320c368bffe5284a7ab39cb95e7a86736a9a5057c4214120bedb7aef985",
+    "benchmarks/geometric_packed_loading.py": "04aff28996c088abc186a9720072f673f64ab530fd7bec6cfd506b87a8b8b282",
+    "benchmarks/geometric_packed_transformer.py": "c506461bd2790d7eea391decf42901f53866dd2ed13a6534333200f65179de39"
+  },
+  "models": {
+    "classical_wall": {
+      "baseline_test": {
+        "nll": 1.720393065207322,
+        "perplexity": 5.586723979576732,
+        "accuracy": 0.48450108246408186,
+        "targets": 20324
+      },
+      "baseline_resident_payload_bytes": 66220,
+      "baseline_seconds": 0.09009313499996097,
+      "baseline_trials": [
+        0.08958572500000628,
+        0.09009313499996097,
+        0.0961678920000395
+      ],
+      "arms": {
+        "orthogonal": {
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/classical_wall-orthogonal.npz",
+            "sha256": "1022f4704c1801fbd1a40680611fa37e110c11c8e14e3f326427cbcda84becf1",
+            "bytes": 33858,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/classical_wall-orthogonal.json",
+            "metadata_sha256": "74fc6641cd3769ccc0f430dc85300701f5312ea2f977b848f56f7797aca5589d",
+            "metadata_bytes": 633,
+            "total_bytes": 34491
+          },
+          "model_payload_bytes": 66220,
+          "on_disk_bytes": 34491,
+          "load_and_expand_seconds": 0.03210627199996452,
+          "test": {
+            "nll": 1.7238944817969624,
+            "perplexity": 5.606319713995181,
+            "accuracy": 0.48307419799252116,
+            "targets": 20324
+          },
+          "test_nll_delta": 0.003501416589640316,
+          "max_logit_error_vs_packed": 4.291534423828125e-06,
+          "inference_seconds": 0.09240733299998283,
+          "inference_trials": [
+            0.09143283699995663,
+            0.09240733299998283,
+            0.09652400000004491
+          ],
+          "speedup_vs_original_dense": 0.9749565545840145
+        },
+        "fixed8_direct": {
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/classical_wall-fixed8_direct.npz",
+            "sha256": "4f5440b59507c8ce88b66353bbe5b3fb4a165359e4bb599c8145e5a6b5bce636",
+            "bytes": 35639,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/classical_wall-fixed8_direct.json",
+            "metadata_sha256": "474435744465d0bdf8c16676c9a7268bfa8128f96bfd6ea45a93e343caa1c71a",
+            "metadata_bytes": 641,
+            "total_bytes": 36280
+          },
+          "model_payload_bytes": 66220,
+          "on_disk_bytes": 36280,
+          "load_and_expand_seconds": 0.028924167000013767,
+          "test": {
+            "nll": 1.720253330194867,
+            "perplexity": 5.585943373172156,
+            "accuracy": 0.48469789411533165,
+            "targets": 20324
+          },
+          "test_nll_delta": -0.0001397350124550112,
+          "max_logit_error_vs_packed": 0.0,
+          "inference_seconds": 0.09648792099983439,
+          "inference_trials": [
+            0.09648792099983439,
+            0.09542453899985048,
+            0.09744554700000663
+          ],
+          "speedup_vs_original_dense": 0.9337244917953575
+        },
+        "fixed8_orthogonal": {
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/classical_wall-fixed8_orthogonal.npz",
+            "sha256": "b3b20d63d32f74398e9b01fad7ca7607f784145669b715b0e5e35ff016588ecf",
+            "bytes": 35614,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/classical_wall-fixed8_orthogonal.json",
+            "metadata_sha256": "e1485855e7b186287cec3f1d9b4ce9294e1add1bc38c790c3064dbd1f930f41b",
+            "metadata_bytes": 633,
+            "total_bytes": 36247
+          },
+          "model_payload_bytes": 66220,
+          "on_disk_bytes": 36247,
+          "load_and_expand_seconds": 0.025901840999949854,
+          "test": {
+            "nll": 1.7202632889518896,
+            "perplexity": 5.58599900250195,
+            "accuracy": 0.4850423145050187,
+            "targets": 20324
+          },
+          "test_nll_delta": -0.00012977625543242333,
+          "max_logit_error_vs_packed": 5.7220458984375e-06,
+          "inference_seconds": 0.0944852179998179,
+          "inference_trials": [
+            0.0944852179998179,
+            0.09608295299995007,
+            0.09183774600001016
+          ],
+          "speedup_vs_original_dense": 0.9535156599854021
+        }
+      }
+    },
+    "sparse_hybrid": {
+      "baseline_test": {
+        "nll": 1.9899167212417697,
+        "perplexity": 7.314924559109245,
+        "accuracy": 0.41059830741979925,
+        "targets": 20324
+      },
+      "baseline_resident_payload_bytes": 64972,
+      "baseline_seconds": 0.17150464799988185,
+      "baseline_trials": [
+        0.17150464799988185,
+        0.17954868600008922,
+        0.13205437900001016
+      ],
+      "arms": {
+        "fixed8_direct": {
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-fixed8_direct.npz",
+            "sha256": "87bc6f2c5706977ff1f1e1a827abf5152e9ead8080d183a9b209dff9cbe92ce2",
+            "bytes": 36303,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-fixed8_direct.json",
+            "metadata_sha256": "9518d8a2d44ee9c839c27749dcf6271390dcfb41242704eacb6d018d40b38ac3",
+            "metadata_bytes": 725,
+            "total_bytes": 37028
+          },
+          "model_payload_bytes": 64972,
+          "on_disk_bytes": 37028,
+          "load_and_expand_seconds": 0.02125475100001495,
+          "test": {
+            "nll": 1.990008287773136,
+            "perplexity": 7.315594392045,
+            "accuracy": 0.4102538870301122,
+            "targets": 20324
+          },
+          "test_nll_delta": 9.15665313663272e-05,
+          "max_logit_error_vs_packed": 0.0,
+          "inference_seconds": 0.17767138199997135,
+          "inference_trials": [
+            0.17729312799997388,
+            0.17767138199997135,
+            0.1803463990002001
+          ],
+          "speedup_vs_original_dense": 0.9652913489461658
+        },
+        "fixed8_orthogonal": {
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-fixed8_orthogonal.npz",
+            "sha256": "a1304c732f955f10f3cab66dc51671cac7800a7653f1c6aaf30d2602832c475f",
+            "bytes": 36229,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-fixed8_orthogonal.json",
+            "metadata_sha256": "783d3f6fa6a1f49a49d1695e0c7a2c0d7d9128e587cdccf93b278b040344d18e",
+            "metadata_bytes": 716,
+            "total_bytes": 36945
+          },
+          "model_payload_bytes": 64972,
+          "on_disk_bytes": 36945,
+          "load_and_expand_seconds": 0.035051766999913525,
+          "test": {
+            "nll": 1.9899389307949267,
+            "perplexity": 7.315087022119188,
+            "accuracy": 0.4104506986813619,
+            "targets": 20324
+          },
+          "test_nll_delta": 2.220955315701545e-05,
+          "max_logit_error_vs_packed": 2.5033950805664062e-06,
+          "inference_seconds": 0.1891734069999984,
+          "inference_trials": [
+            0.13950488900013625,
+            0.20746522099989306,
+            0.1891734069999984
+          ],
+          "speedup_vs_original_dense": 0.9066001967173076
+        }
+      }
+    }
+  },
+  "scope": "Accepted previously evaluated packed checkpoints explicitly expanded once at load into full FP32 layers. Storage compression on disk only; resident FP32 payload equal to dense. Inference uses original BLAS backend; small timing differences are local, not reduced multiply count."
+}

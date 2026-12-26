@@ -1,0 +1,107 @@
+{
+  "initial_receipt_sha256": "77b13af59bac72d651e9cc2ad0899e715695828d46c575edfd754168f5b0fae1",
+  "source_sha256": {
+    "benchmarks/geometric_attention_padding_benchmark.py": "0d2aa406ccc65bb9401f1bd1d2457fc7f0c4923026dcb5457c7d3e6e49d1ff3f",
+    "src/axiom_gtc/geometric_attention_padding.py": "1719465be5c813241f7c360c1afe4c25410a28c06db1e69954dcf9cb145c2aad",
+    "src/axiom_gtc/geometric_transformer_compression.py": "0cb2b53924366c44b81d496f40bf0c4b21ee5d374aa4f69ed8463fe290d54e90"
+  },
+  "results": {
+    "classical": {
+      "checkpoint_sha256": "0328b0a6b2c1679f45aeb532df084afed26090850518595c7aec9afe0af9bde7",
+      "max_logit_error": 5.9604644775390625e-06,
+      "max_probability_error": 1.1920928955078125e-06,
+      "argmax_matches": 20324,
+      "targets": 20324,
+      "results": {
+        "direct": {
+          "test": {
+            "nll": 1.7340907221286095,
+            "perplexity": 5.663775515984107,
+            "accuracy": 0.48179492225939774,
+            "targets": 20324
+          },
+          "parameter_count": 13227,
+          "parameter_bytes": 52908,
+          "inference_seconds": 0.11334424400001808,
+          "inference_trials_seconds": [
+            0.11287470000002031,
+            0.1156852340000114,
+            0.1168354779999845,
+            0.11334424400001808,
+            0.11299850199998218
+          ],
+          "whole_process_peak_RSS_KiB": 294984
+        },
+        "padded": {
+          "test": {
+            "nll": 1.7340907271662014,
+            "perplexity": 5.6637755445158975,
+            "accuracy": 0.48179492225939774,
+            "targets": 20324
+          },
+          "parameter_count": 13227,
+          "parameter_bytes": 52908,
+          "inference_seconds": 0.08534348900002442,
+          "inference_trials_seconds": [
+            0.1095474710000417,
+            0.0909293180000077,
+            0.08343836300014118,
+            0.08534348900002442,
+            0.08396756499996627
+          ],
+          "whole_process_peak_RSS_KiB": 294896
+        }
+      },
+      "speedup": 1.3280948005299578
+    },
+    "hybrid": {
+      "checkpoint_sha256": "05b50f1714bc482040ba79026a74f10cf1c1e37b7e116ac215a580fd7e84f70f",
+      "max_logit_error": 5.0067901611328125e-06,
+      "max_probability_error": 8.642673492431641e-07,
+      "argmax_matches": 20324,
+      "targets": 20324,
+      "results": {
+        "direct": {
+          "test": {
+            "nll": 1.9578779221326699,
+            "perplexity": 7.084277713913859,
+            "accuracy": 0.41970084629010035,
+            "targets": 20324
+          },
+          "parameter_count": 11554,
+          "parameter_bytes": 46216,
+          "inference_seconds": 0.46006954299991776,
+          "inference_trials_seconds": [
+            0.43462542499992196,
+            0.46006954299991776,
+            0.47623370999986037,
+            0.4471686239999144,
+            0.47671101700007057
+          ],
+          "whole_process_peak_RSS_KiB": 298736
+        },
+        "padded": {
+          "test": {
+            "nll": 1.9578779229807766,
+            "perplexity": 7.084277719922082,
+            "accuracy": 0.41970084629010035,
+            "targets": 20324
+          },
+          "parameter_count": 11554,
+          "parameter_bytes": 46216,
+          "inference_seconds": 0.48149877000014385,
+          "inference_trials_seconds": [
+            0.568209632000162,
+            0.5161831719999554,
+            0.48149877000014385,
+            0.46247784500019407,
+            0.4732452450000437
+          ],
+          "whole_process_peak_RSS_KiB": 298736
+        }
+      },
+      "speedup": 0.9554947419694972
+    }
+  },
+  "scope": "Same frozen compressed geometry checkpoints, no weights changed; zero-pad Q/K to original value width, same scaled scores and causal mask; isolated full test-block inference and RSS; only execution route changes."
+}

@@ -1,0 +1,1028 @@
+{
+  "source_sha256": {
+    "src/axiom_gtc/geometric_packed_linear.py": "b794de3ca9cae8bf210a1f6141e58e3a266ba3141cce732dc24b66a947a76e37",
+    "src/axiom_gtc/native_geometric_packed.py": "6814a410a4aa93a30d7680f3fe99847369840f5852bd9b8838feed51a0d81696",
+    "native/geometric_packed/geometric_packed.c": "decee142b21c52073c72a03e2154301e0bebd670976553a47d102b66686b42dc",
+    "native/geometric_packed/build.sh": "955f8272b01dbf61428341b9a7085d9884901239bcd3b3dbf600477cf670cbb5",
+    "benchmarks/geometric_packed_transformer.py": "c506461bd2790d7eea391decf42901f53866dd2ed13a6534333200f65179de39",
+    "benchmarks/native_geometric_packed_transformer.py": "0549241f43c60932e0d06f5790a4952b99e48e9d6972f1a3ceb0fd2ca8f807b1"
+  },
+  "native_binary_sha256": "872603039eb17417ceb9d97ea2a1c2ba3548601af979b30f4f57a3f8636934af",
+  "models": {
+    "classical_wall": {
+      "baseline_test": {
+        "nll": 1.720393065207322,
+        "perplexity": 5.586723979576732,
+        "accuracy": 0.48450108246408186,
+        "targets": 20324
+      },
+      "baseline_validation": {
+        "nll": 1.7978427157162336,
+        "perplexity": 6.036610722051292,
+        "accuracy": 0.4595778182354967,
+        "targets": 20323
+      },
+      "dense_seconds": 0.0996982479999815,
+      "dense_trials": [
+        0.0996982479999815,
+        0.09280406499999572,
+        0.09992231000001084
+      ],
+      "arms": {
+        "direct": {
+          "config": {
+            "block2.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261230
+            },
+            "block1.attn.qkv": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261226
+            },
+            "block1.ffn.2": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261229
+            },
+            "block1.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261228
+            },
+            "block2.attn.out": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261231
+            },
+            "block1.attn.out": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261227
+            },
+            "block2.ffn.2": {
+              "bits": 8,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261233
+            },
+            "block2.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261232
+            }
+          },
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/classical_wall-direct.npz",
+            "sha256": "e68646cb8aef294ab0c75f16e8684f70eb1edf2643923bb7a8d0e2e68a507c35",
+            "bytes": 32736,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/classical_wall-direct.json",
+            "metadata_sha256": "c40de92b3fd5410b5bd81dc9fe47fc2c2067bc2cdd373697d47519c5aec722b9",
+            "metadata_bytes": 641,
+            "total_bytes": 33377
+          },
+          "validation": {
+            "nll": 1.8025591115745,
+            "perplexity": 6.065149013898089,
+            "accuracy": 0.45731437287801996,
+            "targets": 20323
+          },
+          "test": {
+            "nll": 1.7276361058761243,
+            "perplexity": 5.6273357473625305,
+            "accuracy": 0.48420586498720725,
+            "targets": 20324
+          },
+          "validation_nll_delta": 0.004716395858266553,
+          "test_nll_delta": 0.007243040668802214,
+          "quality_gate_pass": false,
+          "payload_bytes": 25196,
+          "payload_reduction": 0.6195107218363032,
+          "serialized_reduction": 0.5119037173525196,
+          "packed_native_max_logit_error": 5.245208740234375e-06,
+          "native_seconds": 0.42520006500001273,
+          "native_trials": [
+            0.42580410700008997,
+            0.42520006500001273,
+            0.42349305400000503
+          ],
+          "torch_packed_seconds": 0.18701694200001384,
+          "torch_packed_trials": [
+            0.18701694200001384,
+            0.18606824300002245,
+            0.18764086199996655
+          ],
+          "native_vs_torch_packed_speedup": 0.43983281611212416,
+          "native_vs_dense_speedup": 0.23447373649855516
+        },
+        "orthogonal": {
+          "config": {
+            "block2.attn.qkv": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261230
+            },
+            "block1.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261226
+            },
+            "block1.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261229
+            },
+            "block1.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261228
+            },
+            "block2.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261231
+            },
+            "block2.ffn.0": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261232
+            },
+            "block2.ffn.2": {
+              "bits": 8,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261233
+            },
+            "block1.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261227
+            }
+          },
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/classical_wall-orthogonal.npz",
+            "sha256": "1022f4704c1801fbd1a40680611fa37e110c11c8e14e3f326427cbcda84becf1",
+            "bytes": 33858,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/classical_wall-orthogonal.json",
+            "metadata_sha256": "74fc6641cd3769ccc0f430dc85300701f5312ea2f977b848f56f7797aca5589d",
+            "metadata_bytes": 633,
+            "total_bytes": 34491
+          },
+          "validation": {
+            "nll": 1.8018575614095171,
+            "perplexity": 6.060895499807954,
+            "accuracy": 0.4584953008906165,
+            "targets": 20323
+          },
+          "test": {
+            "nll": 1.7238944702695314,
+            "perplexity": 5.606319649368718,
+            "accuracy": 0.48307419799252116,
+            "targets": 20324
+          },
+          "validation_nll_delta": 0.004014845693283586,
+          "test_nll_delta": 0.0035014050622093063,
+          "quality_gate_pass": true,
+          "payload_bytes": 26284,
+          "payload_reduction": 0.6030806402899427,
+          "serialized_reduction": 0.49561288058260944,
+          "packed_native_max_logit_error": 5.841255187988281e-06,
+          "native_seconds": 0.4533093339999823,
+          "native_trials": [
+            0.4651269770000681,
+            0.4521992740000087,
+            0.4533093339999823
+          ],
+          "torch_packed_seconds": 0.41688193099992077,
+          "torch_packed_trials": [
+            0.41688193099992077,
+            0.4218995869999844,
+            0.41451441300000624
+          ],
+          "native_vs_torch_packed_speedup": 0.9196411803864093,
+          "native_vs_dense_speedup": 0.2199342491367835
+        },
+        "mixed": {
+          "config": {
+            "block2.attn.qkv": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261230
+            },
+            "block1.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261226
+            },
+            "block1.ffn.2": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261229
+            },
+            "block1.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261228
+            },
+            "block2.attn.out": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261231
+            },
+            "block1.attn.out": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261227
+            },
+            "block2.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261232
+            },
+            "block2.ffn.2": {
+              "bits": 8,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261233
+            }
+          },
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/classical_wall-mixed.npz",
+            "sha256": "9b61aa411eeae9d858872a91103b60d48ef4a717799a56336a069b5c0dfb8b58",
+            "bytes": 32354,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/classical_wall-mixed.json",
+            "metadata_sha256": "1f05df74d3a9fad583ecc1506089b6fef11a1605df737017663646f856c0a56e",
+            "metadata_bytes": 638,
+            "total_bytes": 32992
+          },
+          "validation": {
+            "nll": 1.8023628758018009,
+            "perplexity": 6.063958931467002,
+            "accuracy": 0.4566747035378635,
+            "targets": 20323
+          },
+          "test": {
+            "nll": 1.7271729274432486,
+            "perplexity": 5.624729890344774,
+            "accuracy": 0.4818441251722102,
+            "targets": 20324
+          },
+          "validation_nll_delta": 0.004520160085567326,
+          "test_nll_delta": 0.006779862235926526,
+          "quality_gate_pass": false,
+          "payload_bytes": 24812,
+          "payload_reduction": 0.6253095741467835,
+          "serialized_reduction": 0.5175338539381709,
+          "packed_native_max_logit_error": 5.7220458984375e-06,
+          "native_seconds": 0.42685328999994,
+          "native_trials": [
+            0.4353866569999809,
+            0.42685328999994,
+            0.4245438020000165
+          ],
+          "torch_packed_seconds": 0.27471057399998244,
+          "torch_packed_trials": [
+            0.27623224600006324,
+            0.24819747400010783,
+            0.27471057399998244
+          ],
+          "native_vs_torch_packed_speedup": 0.6435714106830969,
+          "native_vs_dense_speedup": 0.2335656075182073
+        },
+        "fixed8_direct": {
+          "config": {
+            "block1.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261226
+            },
+            "block1.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261227
+            },
+            "block1.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261228
+            },
+            "block1.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261229
+            },
+            "block2.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261230
+            },
+            "block2.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261231
+            },
+            "block2.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261232
+            },
+            "block2.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261233
+            }
+          },
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/classical_wall-fixed8_direct.npz",
+            "sha256": "4f5440b59507c8ce88b66353bbe5b3fb4a165359e4bb599c8145e5a6b5bce636",
+            "bytes": 35639,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/classical_wall-fixed8_direct.json",
+            "metadata_sha256": "474435744465d0bdf8c16676c9a7268bfa8128f96bfd6ea45a93e343caa1c71a",
+            "metadata_bytes": 641,
+            "total_bytes": 36280
+          },
+          "validation": {
+            "nll": 1.797481310149938,
+            "perplexity": 6.0344294515201815,
+            "accuracy": 0.4600206662402204,
+            "targets": 20323
+          },
+          "test": {
+            "nll": 1.7202533222411411,
+            "perplexity": 5.5859433287430935,
+            "accuracy": 0.48469789411533165,
+            "targets": 20324
+          },
+          "validation_nll_delta": -0.0003614055662954918,
+          "test_nll_delta": -0.0001397429661809113,
+          "quality_gate_pass": true,
+          "payload_bytes": 28012,
+          "payload_reduction": 0.5769858048927816,
+          "serialized_reduction": 0.4694510251235705,
+          "packed_native_max_logit_error": 5.245208740234375e-06,
+          "native_seconds": 0.41265238199991927,
+          "native_trials": [
+            0.41265238199991927,
+            0.4138818070000525,
+            0.37154665599996406
+          ],
+          "torch_packed_seconds": 0.18186485100000027,
+          "torch_packed_trials": [
+            0.1862858890000325,
+            0.1813825670000142,
+            0.18186485100000027
+          ],
+          "native_vs_torch_packed_speedup": 0.440721679876395,
+          "native_vs_dense_speedup": 0.24160347146621103
+        },
+        "fixed8_orthogonal": {
+          "config": {
+            "block1.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261226
+            },
+            "block1.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261227
+            },
+            "block1.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261228
+            },
+            "block1.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261229
+            },
+            "block2.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261230
+            },
+            "block2.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261231
+            },
+            "block2.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261232
+            },
+            "block2.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261233
+            }
+          },
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/classical_wall-fixed8_orthogonal.npz",
+            "sha256": "b3b20d63d32f74398e9b01fad7ca7607f784145669b715b0e5e35ff016588ecf",
+            "bytes": 35614,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/classical_wall-fixed8_orthogonal.json",
+            "metadata_sha256": "e1485855e7b186287cec3f1d9b4ce9294e1add1bc38c790c3064dbd1f930f41b",
+            "metadata_bytes": 633,
+            "total_bytes": 36247
+          },
+          "validation": {
+            "nll": 1.7975695959201112,
+            "perplexity": 6.034962229289866,
+            "accuracy": 0.4606603355803769,
+            "targets": 20323
+          },
+          "test": {
+            "nll": 1.7202632772258584,
+            "perplexity": 5.585998937000352,
+            "accuracy": 0.4850423145050187,
+            "targets": 20324
+          },
+          "validation_nll_delta": -0.00027311979612232307,
+          "test_nll_delta": -0.00012978798146368042,
+          "quality_gate_pass": true,
+          "payload_bytes": 28012,
+          "payload_reduction": 0.5769858048927816,
+          "serialized_reduction": 0.4699336082594835,
+          "packed_native_max_logit_error": 5.7220458984375e-06,
+          "native_seconds": 0.4534473459999617,
+          "native_trials": [
+            0.4468363530000943,
+            0.453516375999925,
+            0.4534473459999617
+          ],
+          "torch_packed_seconds": 0.41052401299998564,
+          "torch_packed_trials": [
+            0.39943360300003405,
+            0.4146936289999985,
+            0.41052401299998564
+          ],
+          "native_vs_torch_packed_speedup": 0.9053399840607299,
+          "native_vs_dense_speedup": 0.2198673095773063
+        }
+      }
+    },
+    "sparse_hybrid": {
+      "baseline_test": {
+        "nll": 1.9899167212417697,
+        "perplexity": 7.314924559109245,
+        "accuracy": 0.41059830741979925,
+        "targets": 20324
+      },
+      "baseline_validation": {
+        "nll": 2.0573817175150237,
+        "perplexity": 7.825453715173237,
+        "accuracy": 0.3886729321458446,
+        "targets": 20323
+      },
+      "dense_seconds": 0.21380726199993205,
+      "dense_trials": [
+        0.1959694720000016,
+        0.2158867979999286,
+        0.21380726199993205
+      ],
+      "arms": {
+        "direct": {
+          "config": {
+            "block1.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261226
+            },
+            "block1.ffn.0": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261228
+            },
+            "block2.attn.out": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261231
+            },
+            "block2.ffn.output": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261234
+            },
+            "block2.ffn.input": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261232
+            },
+            "block2.ffn.qout": {
+              "bits": 2,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261233
+            },
+            "block1.attn.out": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261227
+            },
+            "block1.ffn.2": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261229
+            },
+            "block2.attn.qkv": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261230
+            }
+          },
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-direct.npz",
+            "sha256": "78a32e42d1b236fb0f98d4523afce8d13599e186b1235b3f7c5c7a8d73db51db",
+            "bytes": 31617,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-direct.json",
+            "metadata_sha256": "802e23839ceef90b1bd1e2e3eda4b2713f0ea9ad39a5bcd371cea7366297aa8e",
+            "metadata_bytes": 725,
+            "total_bytes": 32342
+          },
+          "validation": {
+            "nll": 2.061989884517076,
+            "perplexity": 7.861597928083423,
+            "accuracy": 0.3862126654529351,
+            "targets": 20323
+          },
+          "test": {
+            "nll": 1.9955559460925738,
+            "perplexity": 7.356291592841509,
+            "accuracy": 0.40676048022042904,
+            "targets": 20324
+          },
+          "validation_nll_delta": 0.004608167002052355,
+          "test_nll_delta": 0.005639224850804148,
+          "quality_gate_pass": false,
+          "payload_bytes": 23162,
+          "payload_reduction": 0.643507972665148,
+          "serialized_reduction": 0.5246479908286545,
+          "packed_native_max_logit_error": 2.384185791015625e-06,
+          "native_seconds": 0.5272746760000473,
+          "native_trials": [
+            0.5272746760000473,
+            0.528127085000051,
+            0.4879866129999755
+          ],
+          "torch_packed_seconds": 0.32411038899999767,
+          "torch_packed_trials": [
+            0.32411038899999767,
+            0.32443018900005427,
+            0.31970435100004124
+          ],
+          "native_vs_torch_packed_speedup": 0.6146898452600227,
+          "native_vs_dense_speedup": 0.4054950327254345
+        },
+        "orthogonal": {
+          "config": {
+            "block1.ffn.2": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261229
+            },
+            "block2.attn.out": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261231
+            },
+            "block1.attn.out": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261227
+            },
+            "block2.ffn.output": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261234
+            },
+            "block2.ffn.input": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261232
+            },
+            "block1.ffn.0": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261228
+            },
+            "block2.attn.qkv": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261230
+            },
+            "block1.attn.qkv": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261226
+            },
+            "block2.ffn.qout": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261233
+            }
+          },
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-orthogonal.npz",
+            "sha256": "d477ad865ae1c410ebd79b1f33bf8c1d3e996c5e944125d654cb3b02a0c07de5",
+            "bytes": 30264,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-orthogonal.json",
+            "metadata_sha256": "a0ec33080724acdb2afae0bd362c09630b92daadffa66a04b0fce420f947c902",
+            "metadata_bytes": 716,
+            "total_bytes": 30980
+          },
+          "validation": {
+            "nll": 2.0623816549438874,
+            "perplexity": 7.864678473052935,
+            "accuracy": 0.38739359346553165,
+            "targets": 20323
+          },
+          "test": {
+            "nll": 1.9961316535504865,
+            "perplexity": 7.360527884089315,
+            "accuracy": 0.40612084235386736,
+            "targets": 20324
+          },
+          "validation_nll_delta": 0.004999937428863621,
+          "test_nll_delta": 0.006214932308716836,
+          "quality_gate_pass": false,
+          "payload_bytes": 21896,
+          "payload_reduction": 0.6629932894169797,
+          "serialized_reduction": 0.5446662159381522,
+          "packed_native_max_logit_error": 2.86102294921875e-06,
+          "native_seconds": 0.5713637860000063,
+          "native_trials": [
+            0.5713637860000063,
+            0.4845465089999834,
+            0.5739010329999701
+          ],
+          "torch_packed_seconds": 0.5804730710000285,
+          "torch_packed_trials": [
+            0.5601383960000703,
+            0.5804730710000285,
+            0.5818917409999358
+          ],
+          "native_vs_torch_packed_speedup": 1.0159430562860736,
+          "native_vs_dense_speedup": 0.37420513381982123
+        },
+        "mixed": {
+          "config": {
+            "block1.attn.qkv": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261226
+            },
+            "block1.ffn.2": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261229
+            },
+            "block1.ffn.0": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": true,
+              "seed": 261228
+            },
+            "block2.attn.out": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261231
+            },
+            "block1.attn.out": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261227
+            },
+            "block2.ffn.output": {
+              "bits": 4,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261234
+            },
+            "block2.ffn.input": {
+              "bits": 2,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261232
+            },
+            "block2.ffn.qout": {
+              "bits": 2,
+              "group_size": 16,
+              "rotation": false,
+              "seed": 261233
+            },
+            "block2.attn.qkv": {
+              "bits": 4,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261230
+            }
+          },
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-mixed.npz",
+            "sha256": "1e36edd3142ffe25acf301b1d474ddca7e215807abdc4220e49d63d343c24867",
+            "bytes": 30074,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-mixed.json",
+            "metadata_sha256": "f181b353a736665e8cf9a7f6b2970bebdae7848130c93e50a1a51202f1e9e626",
+            "metadata_bytes": 721,
+            "total_bytes": 30795
+          },
+          "validation": {
+            "nll": 2.0623432225967266,
+            "perplexity": 7.86437622080772,
+            "accuracy": 0.387492004133248,
+            "targets": 20323
+          },
+          "test": {
+            "nll": 2.0033208745114006,
+            "perplexity": 7.413635016154315,
+            "accuracy": 0.4052351899232435,
+            "targets": 20324
+          },
+          "validation_nll_delta": 0.004961505081702899,
+          "test_nll_delta": 0.013404153269630958,
+          "quality_gate_pass": false,
+          "payload_bytes": 21722,
+          "payload_reduction": 0.665671366126947,
+          "serialized_reduction": 0.5473852846938476,
+          "packed_native_max_logit_error": 2.384185791015625e-06,
+          "native_seconds": 0.5421809150000172,
+          "native_trials": [
+            0.5383768290000717,
+            0.5421809150000172,
+            0.554719283000054
+          ],
+          "torch_packed_seconds": 0.46245010100005857,
+          "torch_packed_trials": [
+            0.46245010100005857,
+            0.4512782550000338,
+            0.46526903599999514
+          ],
+          "native_vs_torch_packed_speedup": 0.852944263078762,
+          "native_vs_dense_speedup": 0.3943467135871525
+        },
+        "fixed8_direct": {
+          "config": {
+            "block1.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261226
+            },
+            "block1.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261227
+            },
+            "block1.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261228
+            },
+            "block1.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261229
+            },
+            "block2.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261230
+            },
+            "block2.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261231
+            },
+            "block2.ffn.input": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261232
+            },
+            "block2.ffn.qout": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261233
+            },
+            "block2.ffn.output": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": false,
+              "seed": 261234
+            }
+          },
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-fixed8_direct.npz",
+            "sha256": "87bc6f2c5706977ff1f1e1a827abf5152e9ead8080d183a9b209dff9cbe92ce2",
+            "bytes": 36303,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-fixed8_direct.json",
+            "metadata_sha256": "9518d8a2d44ee9c839c27749dcf6271390dcfb41242704eacb6d018d40b38ac3",
+            "metadata_bytes": 725,
+            "total_bytes": 37028
+          },
+          "validation": {
+            "nll": 2.0574416501310724,
+            "perplexity": 7.825922729140631,
+            "accuracy": 0.3883284948088373,
+            "targets": 20323
+          },
+          "test": {
+            "nll": 1.990008286080772,
+            "perplexity": 7.3155943796643506,
+            "accuracy": 0.4102538870301122,
+            "targets": 20324
+          },
+          "validation_nll_delta": 5.993261604864131e-05,
+          "test_nll_delta": 9.15648390023005e-05,
+          "quality_gate_pass": true,
+          "payload_bytes": 27748,
+          "payload_reduction": 0.5729237209875023,
+          "serialized_reduction": 0.4557747141303389,
+          "packed_native_max_logit_error": 2.86102294921875e-06,
+          "native_seconds": 0.5156976359999135,
+          "native_trials": [
+            0.515061406999962,
+            0.5156976359999135,
+            0.5198170379999283
+          ],
+          "torch_packed_seconds": 0.3104164669999818,
+          "torch_packed_trials": [
+            0.3096148960000846,
+            0.3104164669999818,
+            0.3145650410000371
+          ],
+          "native_vs_torch_packed_speedup": 0.601935020311076,
+          "native_vs_dense_speedup": 0.4145981037616545
+        },
+        "fixed8_orthogonal": {
+          "config": {
+            "block1.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261226
+            },
+            "block1.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261227
+            },
+            "block1.ffn.0": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261228
+            },
+            "block1.ffn.2": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261229
+            },
+            "block2.attn.qkv": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261230
+            },
+            "block2.attn.out": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261231
+            },
+            "block2.ffn.input": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261232
+            },
+            "block2.ffn.qout": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261233
+            },
+            "block2.ffn.output": {
+              "bits": 8,
+              "group_size": 32,
+              "rotation": true,
+              "seed": 261234
+            }
+          },
+          "checkpoint": {
+            "path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-fixed8_orthogonal.npz",
+            "sha256": "a1304c732f955f10f3cab66dc51671cac7800a7653f1c6aaf30d2602832c475f",
+            "bytes": 36229,
+            "metadata_path": "benchmarks/data/geometric-packed-transformer/sparse_hybrid-fixed8_orthogonal.json",
+            "metadata_sha256": "783d3f6fa6a1f49a49d1695e0c7a2c0d7d9128e587cdccf93b278b040344d18e",
+            "metadata_bytes": 716,
+            "total_bytes": 36945
+          },
+          "validation": {
+            "nll": 2.0577084695179706,
+            "perplexity": 7.828011115643746,
+            "accuracy": 0.3888697534812774,
+            "targets": 20323
+          },
+          "test": {
+            "nll": 1.98993893093863,
+            "perplexity": 7.31508702317039,
+            "accuracy": 0.4104506986813619,
+            "targets": 20324
+          },
+          "validation_nll_delta": 0.0003267520029468507,
+          "test_nll_delta": 2.2209696860286954e-05,
+          "quality_gate_pass": true,
+          "payload_bytes": 27748,
+          "payload_reduction": 0.5729237209875023,
+          "serialized_reduction": 0.45699462065316443,
+          "packed_native_max_logit_error": 2.5033950805664062e-06,
+          "native_seconds": 0.5630411370000274,
+          "native_trials": [
+            0.5280558270000029,
+            0.5640077699999893,
+            0.5630411370000274
+          ],
+          "torch_packed_seconds": 0.5618571080000265,
+          "torch_packed_trials": [
+            0.5596982929999967,
+            0.5635729140000194,
+            0.5618571080000265
+          ],
+          "native_vs_torch_packed_speedup": 0.9978970826069484,
+          "native_vs_dense_speedup": 0.3797364845118264
+        }
+      }
+    }
+  },
+  "scope": "Actual selected packed checkpoints plus fixed 8-bit standard tier, native classical CPU float accumulation with on-demand signed 8-bit temporary codes, no persistent FP32 weight matrix, same held-out model/targets. Fixed8 tier is a follow-up exploratory comparison on reused test data; no independent unseen quality claim. Full test-block latency incl unpack/transform/output; not quantized integer hardware or speed superiority unless measured."
+}

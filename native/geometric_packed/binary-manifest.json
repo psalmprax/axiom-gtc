@@ -1,0 +1,18 @@
+{
+  "schema": "axiom-gtc.geometric-packed.v1",
+  "source_GTC_commit": "9adc9a77b28cece1ff37be8bcd34ead111ed1b1c",
+  "binary_path": "native/geometric_packed/bin/linux-x86_64/libgeometric_packed.so",
+  "binary_bytes": 14160,
+  "binary_sha256": "872603039eb17417ceb9d97ea2a1c2ba3548601af979b30f4f57a3f8636934af",
+  "git_executable_mode": "100755",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "target": "Linux x86_64 ELF shared object",
+  "source_sha256": {
+    "src/axiom_gtc/geometric_packed_linear.py": "b794de3ca9cae8bf210a1f6141e58e3a266ba3141cce732dc24b66a947a76e37",
+    "src/axiom_gtc/native_geometric_packed.py": "6814a410a4aa93a30d7680f3fe99847369840f5852bd9b8838feed51a0d81696",
+    "native/geometric_packed/geometric_packed.c": "decee142b21c52073c72a03e2154301e0bebd670976553a47d102b66686b42dc",
+    "native/geometric_packed/build.sh": "955f8272b01dbf61428341b9a7085d9884901239bcd3b3dbf600477cf670cbb5"
+  },
+  "build_reproduced_byte_identical": true,
+  "scope": "Optional classical CPU packed groupwise inference; no persistent FP32 matrix. Does not beat dense BLAS on the tested tiny transformers."
+}
