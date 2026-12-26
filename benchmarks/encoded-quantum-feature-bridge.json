@@ -1,0 +1,302 @@
+{
+  "seed": 261227,
+  "checkpoint_sha256": "7ceeacba6e0a15a1df705b3438d8b7fbcba9656cb57df4cc4debd5542fe5ef35",
+  "source_sha256": {
+    "src/axiom_gtc/multi_css_sector.py": "290839e4d4eca465d34890f7c56a362f4cff5d8a1b9a1c713243b5c612a755ad",
+    "src/axiom_gtc/highrate_css64.py": "13941d444bdfd13777cf42820f8ec493e7f8a4bb4ad60a07ffd66e2cdf6fa3b2",
+    "src/axiom_gtc/encoded_quantum_features.py": "f1c03b9bc52fab54e77d051878fca58ee33c3b6abbcb122ea94d4e69913782f0",
+    "src/axiom_gtc/quantum_next_token.py": "dd0f1f00356fb2011877505c73d81e104878a22cb07f715c96571c8070eab587",
+    "benchmarks/encoded_quantum_feature_bridge.py": "2d459d2483622268f21f33501b492e2cac33527c7d9eb2f450eb225d8beea29c"
+  },
+  "physical_allocated": 64,
+  "logical_encoded": 12,
+  "model_logical_active": 8,
+  "logical_state_bytes": 65536,
+  "test_context_ids": [
+    [
+      0,
+      13
+    ],
+    [
+      0,
+      14
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      1,
+      22
+    ],
+    [
+      2,
+      12
+    ],
+    [
+      3,
+      15
+    ],
+    [
+      6,
+      21
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      8,
+      20
+    ],
+    [
+      9,
+      16
+    ],
+    [
+      9,
+      20
+    ],
+    [
+      9,
+      26
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      14,
+      23
+    ],
+    [
+      14,
+      24
+    ],
+    [
+      15,
+      6
+    ],
+    [
+      15,
+      22
+    ],
+    [
+      15,
+      23
+    ],
+    [
+      18,
+      25
+    ],
+    [
+      19,
+      8
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      19,
+      17
+    ],
+    [
+      20,
+      23
+    ],
+    [
+      21,
+      2
+    ],
+    [
+      23,
+      4
+    ],
+    [
+      23,
+      5
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      24,
+      1
+    ],
+    [
+      25,
+      9
+    ]
+  ],
+  "targets": 1875,
+  "baseline": {
+    "nll": 1.9269596483546094,
+    "perplexity": 6.868595517950418,
+    "accuracy": 0.5152,
+    "targets": 1875
+  },
+  "baseline_seconds": 0.0027377920000049016,
+  "panels": {
+    "0": {
+      "component_weight_per_step": 0,
+      "contexts": 32,
+      "steps_per_context": 38,
+      "data_component_error_pairs_injected": 0,
+      "feature_max_error": 1.4432899320127035e-15,
+      "probability_max_error": 3.3306690738754696e-16,
+      "argmax_matches": 32,
+      "metrics": {
+        "nll": 1.9269596483546094,
+        "perplexity": 6.868595517950418,
+        "accuracy": 0.5152,
+        "targets": 1875
+      },
+      "seconds": 0.17166839899999786
+    },
+    "1": {
+      "component_weight_per_step": 1,
+      "contexts": 32,
+      "steps_per_context": 38,
+      "data_component_error_pairs_injected": 1216,
+      "feature_max_error": 1.4432899320127035e-15,
+      "probability_max_error": 3.3306690738754696e-16,
+      "argmax_matches": 32,
+      "metrics": {
+        "nll": 1.9269596483546094,
+        "perplexity": 6.868595517950418,
+        "accuracy": 0.5152,
+        "targets": 1875
+      },
+      "seconds": 0.2968112529999871
+    },
+    "2": {
+      "component_weight_per_step": 2,
+      "contexts": 32,
+      "steps_per_context": 38,
+      "data_component_error_pairs_injected": 1216,
+      "feature_max_error": 1.4432899320127035e-15,
+      "probability_max_error": 3.3306690738754696e-16,
+      "argmax_matches": 32,
+      "metrics": {
+        "nll": 1.9269596483546094,
+        "perplexity": 6.868595517950418,
+        "accuracy": 0.5152,
+        "targets": 1875
+      },
+      "seconds": 0.3946544220000021
+    },
+    "3": {
+      "component_weight_per_step": 3,
+      "contexts": 32,
+      "steps_per_context": 38,
+      "data_component_error_pairs_injected": 1216,
+      "feature_max_error": 1.4432899320127035e-15,
+      "probability_max_error": 3.3306690738754696e-16,
+      "argmax_matches": 32,
+      "metrics": {
+        "nll": 1.9269596483546094,
+        "perplexity": 6.868595517950418,
+        "accuracy": 0.5152,
+        "targets": 1875
+      },
+      "seconds": 0.41018712600001095
+    }
+  },
+  "undetected_logical_controls": [
+    {
+      "site": 0,
+      "kind": "X",
+      "max_probability_change": 0.0665460180078308
+    },
+    {
+      "site": 0,
+      "kind": "Z",
+      "max_probability_change": 0.10663356326776781
+    },
+    {
+      "site": 1,
+      "kind": "X",
+      "max_probability_change": 0.2507872318869328
+    },
+    {
+      "site": 1,
+      "kind": "Z",
+      "max_probability_change": 0.02765375285497513
+    },
+    {
+      "site": 2,
+      "kind": "X",
+      "max_probability_change": 0.06631595363552507
+    },
+    {
+      "site": 2,
+      "kind": "Z",
+      "max_probability_change": 0.06427165753027095
+    },
+    {
+      "site": 3,
+      "kind": "X",
+      "max_probability_change": 0.19831383835506688
+    },
+    {
+      "site": 3,
+      "kind": "Z",
+      "max_probability_change": 0.0031131109510314087
+    },
+    {
+      "site": 4,
+      "kind": "X",
+      "max_probability_change": 0.044165450950855806
+    },
+    {
+      "site": 4,
+      "kind": "Z",
+      "max_probability_change": 0.0313630400705009
+    },
+    {
+      "site": 5,
+      "kind": "X",
+      "max_probability_change": 0.10320500284992273
+    },
+    {
+      "site": 5,
+      "kind": "Z",
+      "max_probability_change": 0.030992420364000774
+    },
+    {
+      "site": 6,
+      "kind": "X",
+      "max_probability_change": 0.06268660820884829
+    },
+    {
+      "site": 6,
+      "kind": "Z",
+      "max_probability_change": 0.07646486458194142
+    },
+    {
+      "site": 7,
+      "kind": "X",
+      "max_probability_change": 0.057302083714059884
+    },
+    {
+      "site": 7,
+      "kind": "Z",
+      "max_probability_change": 0.019340124321431756
+    }
+  ],
+  "scope": "Actual trained model gates executed abstractly in the CSS logical sector. At each abstract gate, independent uniform masks of fixed weight per X and Z component are injected on allocated data, followed by ideal syndrome and bounded decoder. This deliberately conditions on correctable component weights; not physical gate noise, syndrome extraction, threshold, fault-tolerant logical gadget or a speed advantage."
+}
