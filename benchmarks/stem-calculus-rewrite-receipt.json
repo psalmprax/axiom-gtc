@@ -1,0 +1,227 @@
+{
+  "scope": "Finite complete symbolic differentiation rule prompts; trained model emits local rewrite programs. Recursive host applies those predictions to unseen expression trees; SymPy diff only independent verifier. Does not learn integrals, proofs or new rules outside known local training vocabulary.",
+  "seeds": {
+    "261250": {
+      "hybrid": {
+        "parameters": 16568,
+        "history": [
+          {
+            "epoch": 10,
+            "local_exact": 0,
+            "seconds": 0.19961567099994681
+          },
+          {
+            "epoch": 20,
+            "local_exact": 2,
+            "seconds": 0.38368179700012206
+          },
+          {
+            "epoch": 30,
+            "local_exact": 17,
+            "seconds": 0.5534486359999846
+          },
+          {
+            "epoch": 40,
+            "local_exact": 24,
+            "seconds": 0.7447045170000592
+          }
+        ],
+        "best_local_exact": 24,
+        "local_cases": 24,
+        "training_seconds": 0.7447045170000592,
+        "checkpoint": "benchmarks/data/stem-calculus-rewrite-checkpoints/stem-calculus-rule-hybrid-261250.npz",
+        "sha256": "541ac1015ab150622f1e377681a4a55106189b701b829446f5e4434697e237d1",
+        "unseen_trees": {
+          "2": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          },
+          "3": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          },
+          "4": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          },
+          "5": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          }
+        }
+      },
+      "classical": {
+        "parameters": 16555,
+        "history": [
+          {
+            "epoch": 10,
+            "local_exact": 0,
+            "seconds": 0.10612592799986942
+          },
+          {
+            "epoch": 20,
+            "local_exact": 2,
+            "seconds": 0.17326974999980393
+          },
+          {
+            "epoch": 30,
+            "local_exact": 12,
+            "seconds": 0.27717774899986125
+          },
+          {
+            "epoch": 40,
+            "local_exact": 24,
+            "seconds": 0.3415166639997551
+          }
+        ],
+        "best_local_exact": 24,
+        "local_cases": 24,
+        "training_seconds": 0.3415166639997551,
+        "checkpoint": "benchmarks/data/stem-calculus-rewrite-checkpoints/stem-calculus-rule-classical-261250.npz",
+        "sha256": "f11f02c9808a4457a87c02dda49f718b0367e09fa9ab62217649b1fda1b87c88",
+        "unseen_trees": {
+          "2": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          },
+          "3": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          },
+          "4": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          },
+          "5": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          }
+        }
+      }
+    },
+    "261251": {
+      "hybrid": {
+        "parameters": 16568,
+        "history": [
+          {
+            "epoch": 10,
+            "local_exact": 0,
+            "seconds": 0.19650703399997838
+          },
+          {
+            "epoch": 20,
+            "local_exact": 0,
+            "seconds": 0.38987319199986814
+          },
+          {
+            "epoch": 30,
+            "local_exact": 7,
+            "seconds": 0.5849728809998851
+          },
+          {
+            "epoch": 40,
+            "local_exact": 22,
+            "seconds": 0.781978011000092
+          },
+          {
+            "epoch": 50,
+            "local_exact": 24,
+            "seconds": 0.9756691890000866
+          }
+        ],
+        "best_local_exact": 24,
+        "local_cases": 24,
+        "training_seconds": 0.9756691890000866,
+        "checkpoint": "benchmarks/data/stem-calculus-rewrite-checkpoints/stem-calculus-rule-hybrid-261251.npz",
+        "sha256": "fa7dafa1c51b86ac03e482d03e638f756eebff5be7ec9d165bcededdd94b628c",
+        "unseen_trees": {
+          "2": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          },
+          "3": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          },
+          "4": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          },
+          "5": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          }
+        }
+      },
+      "classical": {
+        "parameters": 16555,
+        "history": [
+          {
+            "epoch": 10,
+            "local_exact": 0,
+            "seconds": 0.09323735699979352
+          },
+          {
+            "epoch": 20,
+            "local_exact": 0,
+            "seconds": 0.19607580899980803
+          },
+          {
+            "epoch": 30,
+            "local_exact": 4,
+            "seconds": 0.3018078359997389
+          },
+          {
+            "epoch": 40,
+            "local_exact": 22,
+            "seconds": 0.40821880599980886
+          },
+          {
+            "epoch": 50,
+            "local_exact": 24,
+            "seconds": 0.515378155000235
+          }
+        ],
+        "best_local_exact": 24,
+        "local_cases": 24,
+        "training_seconds": 0.515378155000235,
+        "checkpoint": "benchmarks/data/stem-calculus-rewrite-checkpoints/stem-calculus-rule-classical-261251.npz",
+        "sha256": "acdd543cdc058144d5e0435eeb0e9cdb0e0264737e251fedad4e3692276b2af8",
+        "unseen_trees": {
+          "2": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          },
+          "3": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          },
+          "4": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          },
+          "5": {
+            "cases": 24,
+            "exact": 24,
+            "abstained": 0
+          }
+        }
+      }
+    }
+  }
+}

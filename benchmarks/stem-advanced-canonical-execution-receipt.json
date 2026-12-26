@@ -1,0 +1,2982 @@
+{
+  "scope": "Predicted plans on predetermined first test prompt per task. Arithmetic performed by separately trained carry and product hybrid/classical models, exact rational composition. Independent formula reference used only after execution; no canonical plan fallback, wrong plans counted.",
+  "tasks": 30,
+  "seeds": {
+    "261247": {
+      "hybrid": {
+        "checkpoint_sha256": "99e27442590d9e334884ee4723275bf710f1b2b9945922d8aa3ab2231e3dc4ea",
+        "exact": 30,
+        "abstained": 0,
+        "rows": [
+          {
+            "task": "derivative",
+            "domain": "calculus",
+            "plan": [
+              "coef",
+              "power",
+              "*",
+              "point",
+              "power",
+              "1",
+              "-",
+              "pow",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 11,
+              "power": 4,
+              "point": 7
+            },
+            "expected": "15092",
+            "got": [
+              "15092",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "second_derivative",
+            "domain": "calculus",
+            "plan": [
+              "coef",
+              "power",
+              "*",
+              "power",
+              "1",
+              "-",
+              "*",
+              "point",
+              "power",
+              "2",
+              "-",
+              "pow",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 9,
+              "power": 6,
+              "point": 12
+            },
+            "expected": "5598720",
+            "got": [
+              "5598720",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "integral",
+            "domain": "calculus",
+            "plan": [
+              "coef",
+              "bound",
+              "power",
+              "1",
+              "+",
+              "pow",
+              "*",
+              "power",
+              "1",
+              "+",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 19,
+              "power": 2,
+              "bound": 3
+            },
+            "expected": "171",
+            "got": [
+              "171",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "chain",
+            "domain": "calculus",
+            "plan": [
+              "2",
+              "slope",
+              "*",
+              "slope",
+              "point",
+              "*",
+              "offset",
+              "+",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "slope": 6,
+              "offset": 9,
+              "point": 4
+            },
+            "expected": "396",
+            "got": [
+              "396",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "partial",
+            "domain": "calculus",
+            "plan": [
+              "2",
+              "coef",
+              "*",
+              "point",
+              "*",
+              "other",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 7,
+              "point": 11,
+              "other": 20
+            },
+            "expected": "3080",
+            "got": [
+              "3080",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "line_slope",
+            "domain": "geometry",
+            "plan": [
+              "ytwo",
+              "yone",
+              "-",
+              "xtwo",
+              "xone",
+              "-",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "xone": 17,
+              "yone": 18,
+              "xtwo": 20,
+              "ytwo": 8
+            },
+            "expected": "-10/3",
+            "got": [
+              "-10",
+              "3"
+            ],
+            "exact": true
+          },
+          {
+            "task": "distance_sq",
+            "domain": "geometry",
+            "plan": [
+              "xtwo",
+              "xone",
+              "-",
+              "2",
+              "pow",
+              "ytwo",
+              "yone",
+              "-",
+              "2",
+              "pow",
+              "+",
+              "EOS"
+            ],
+            "roles": {
+              "xone": 19,
+              "yone": 11,
+              "xtwo": 20,
+              "ytwo": 4
+            },
+            "expected": "50",
+            "got": [
+              "50",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "triangle",
+            "domain": "geometry",
+            "plan": [
+              "base",
+              "height",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "base": 2,
+              "height": 7
+            },
+            "expected": "7",
+            "got": [
+              "7",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "trapezoid",
+            "domain": "geometry",
+            "plan": [
+              "sideone",
+              "sidetwo",
+              "+",
+              "height",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "sideone": 11,
+              "sidetwo": 10,
+              "height": 6
+            },
+            "expected": "63",
+            "got": [
+              "63",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "sphere",
+            "domain": "geometry",
+            "plan": [
+              "4",
+              "radius",
+              "3",
+              "pow",
+              "*",
+              "3",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "radius": 16
+            },
+            "expected": "16384/3",
+            "got": [
+              "16384",
+              "3"
+            ],
+            "exact": true
+          },
+          {
+            "task": "linear_root",
+            "domain": "algebra",
+            "plan": [
+              "target",
+              "offset",
+              "-",
+              "coef",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 7,
+              "offset": 19,
+              "target": 4
+            },
+            "expected": "-15/7",
+            "got": [
+              "-15",
+              "7"
+            ],
+            "exact": true
+          },
+          {
+            "task": "discriminant",
+            "domain": "algebra",
+            "plan": [
+              "lin",
+              "2",
+              "pow",
+              "4",
+              "quad",
+              "*",
+              "constant",
+              "*",
+              "-",
+              "EOS"
+            ],
+            "roles": {
+              "quad": 4,
+              "lin": 15,
+              "constant": 6
+            },
+            "expected": "129",
+            "got": [
+              "129",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "determinant",
+            "domain": "linear_algebra",
+            "plan": [
+              "aa",
+              "bb",
+              "*",
+              "ab",
+              "ba",
+              "*",
+              "-",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 3,
+              "ab": 2,
+              "ba": 12,
+              "bb": 15
+            },
+            "expected": "21",
+            "got": [
+              "21",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "dot",
+            "domain": "linear_algebra",
+            "plan": [
+              "aa",
+              "ba",
+              "*",
+              "ab",
+              "bb",
+              "*",
+              "+",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 19,
+              "ab": 11,
+              "ba": 10,
+              "bb": 16
+            },
+            "expected": "366",
+            "got": [
+              "366",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "independent_probability",
+            "domain": "probability",
+            "plan": [
+              "numone",
+              "denone",
+              "/",
+              "numtwo",
+              "dentwo",
+              "/",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "numone": 5,
+              "denone": 11,
+              "numtwo": 1,
+              "dentwo": 9
+            },
+            "expected": "5/99",
+            "got": [
+              "5",
+              "99"
+            ],
+            "exact": true
+          },
+          {
+            "task": "complement",
+            "domain": "probability",
+            "plan": [
+              "1",
+              "numone",
+              "denone",
+              "/",
+              "-",
+              "EOS"
+            ],
+            "roles": {
+              "numone": 1,
+              "denone": 8
+            },
+            "expected": "7/8",
+            "got": [
+              "7",
+              "8"
+            ],
+            "exact": true
+          },
+          {
+            "task": "mean",
+            "domain": "statistics",
+            "plan": [
+              "aa",
+              "ab",
+              "+",
+              "ba",
+              "+",
+              "3",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 19,
+              "ab": 9,
+              "ba": 20
+            },
+            "expected": "16",
+            "got": [
+              "16",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "variance",
+            "domain": "statistics",
+            "plan": [
+              "aa",
+              "ab",
+              "-",
+              "2",
+              "pow",
+              "4",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 15,
+              "ab": 7
+            },
+            "expected": "16",
+            "got": [
+              "16",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "remainder",
+            "domain": "number_theory",
+            "plan": [
+              "dividend",
+              "divisor",
+              "mod",
+              "EOS"
+            ],
+            "roles": {
+              "dividend": 6,
+              "divisor": 16
+            },
+            "expected": "6",
+            "got": [
+              "6",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "gcd",
+            "domain": "number_theory",
+            "plan": [
+              "aa",
+              "ab",
+              "gcd",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 14,
+              "ab": 6
+            },
+            "expected": "2",
+            "got": [
+              "2",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "choose_two",
+            "domain": "discrete",
+            "plan": [
+              "count",
+              "count",
+              "1",
+              "-",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "count": 11
+            },
+            "expected": "55",
+            "got": [
+              "55",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "permute_three",
+            "domain": "discrete",
+            "plan": [
+              "count",
+              "count",
+              "1",
+              "-",
+              "*",
+              "count",
+              "2",
+              "-",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "count": 13
+            },
+            "expected": "1716",
+            "got": [
+              "1716",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "tangent",
+            "domain": "trigonometry",
+            "plan": [
+              "opposite",
+              "adjacent",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "opposite": 11,
+              "adjacent": 10
+            },
+            "expected": "11/10",
+            "got": [
+              "11",
+              "10"
+            ],
+            "exact": true
+          },
+          {
+            "task": "vertex",
+            "domain": "optimization",
+            "plan": [
+              "0",
+              "lin",
+              "-",
+              "2",
+              "quad",
+              "*",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "quad": 19,
+              "lin": 17
+            },
+            "expected": "-17/38",
+            "got": [
+              "-17",
+              "38"
+            ],
+            "exact": true
+          },
+          {
+            "task": "euler",
+            "domain": "differential_equations",
+            "plan": [
+              "state",
+              "step",
+              "rate",
+              "*",
+              "+",
+              "EOS"
+            ],
+            "roles": {
+              "state": 16,
+              "step": 15,
+              "rate": 19
+            },
+            "expected": "301",
+            "got": [
+              "301",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "kinetic",
+            "domain": "physics",
+            "plan": [
+              "mass",
+              "velocity",
+              "2",
+              "pow",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "mass": 3,
+              "velocity": 11
+            },
+            "expected": "363/2",
+            "got": [
+              "363",
+              "2"
+            ],
+            "exact": true
+          },
+          {
+            "task": "spring",
+            "domain": "physics",
+            "plan": [
+              "spring",
+              "displacement",
+              "2",
+              "pow",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "spring": 17,
+              "displacement": 5
+            },
+            "expected": "425/2",
+            "got": [
+              "425",
+              "2"
+            ],
+            "exact": true
+          },
+          {
+            "task": "heat",
+            "domain": "physics",
+            "plan": [
+              "mass",
+              "capacity",
+              "*",
+              "delta",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "mass": 16,
+              "capacity": 9,
+              "delta": 12
+            },
+            "expected": "1728",
+            "got": [
+              "1728",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "density",
+            "domain": "physics",
+            "plan": [
+              "mass",
+              "volume",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "mass": 19,
+              "volume": 17
+            },
+            "expected": "19/17",
+            "got": [
+              "19",
+              "17"
+            ],
+            "exact": true
+          },
+          {
+            "task": "gas",
+            "domain": "physics",
+            "plan": [
+              "moles",
+              "gasconstant",
+              "*",
+              "temperature",
+              "*",
+              "volume",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "moles": 10,
+              "gasconstant": 19,
+              "temperature": 6,
+              "volume": 17
+            },
+            "expected": "1140/17",
+            "got": [
+              "1140",
+              "17"
+            ],
+            "exact": true
+          }
+        ]
+      },
+      "classical": {
+        "checkpoint_sha256": "346463aa4794a914d4125f5f380fa8d2c19e9ca584a98b1e7dc648f77fce3d47",
+        "exact": 30,
+        "abstained": 0,
+        "rows": [
+          {
+            "task": "derivative",
+            "domain": "calculus",
+            "plan": [
+              "coef",
+              "power",
+              "*",
+              "point",
+              "power",
+              "1",
+              "-",
+              "pow",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 11,
+              "power": 4,
+              "point": 7
+            },
+            "expected": "15092",
+            "got": [
+              "15092",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "second_derivative",
+            "domain": "calculus",
+            "plan": [
+              "coef",
+              "power",
+              "*",
+              "power",
+              "1",
+              "-",
+              "*",
+              "point",
+              "power",
+              "2",
+              "-",
+              "pow",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 9,
+              "power": 6,
+              "point": 12
+            },
+            "expected": "5598720",
+            "got": [
+              "5598720",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "integral",
+            "domain": "calculus",
+            "plan": [
+              "coef",
+              "bound",
+              "power",
+              "1",
+              "+",
+              "pow",
+              "*",
+              "power",
+              "1",
+              "+",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 19,
+              "power": 2,
+              "bound": 3
+            },
+            "expected": "171",
+            "got": [
+              "171",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "chain",
+            "domain": "calculus",
+            "plan": [
+              "2",
+              "slope",
+              "*",
+              "slope",
+              "point",
+              "*",
+              "offset",
+              "+",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "slope": 6,
+              "offset": 9,
+              "point": 4
+            },
+            "expected": "396",
+            "got": [
+              "396",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "partial",
+            "domain": "calculus",
+            "plan": [
+              "2",
+              "coef",
+              "*",
+              "point",
+              "*",
+              "other",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 7,
+              "point": 11,
+              "other": 20
+            },
+            "expected": "3080",
+            "got": [
+              "3080",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "line_slope",
+            "domain": "geometry",
+            "plan": [
+              "ytwo",
+              "yone",
+              "-",
+              "xtwo",
+              "xone",
+              "-",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "xone": 17,
+              "yone": 18,
+              "xtwo": 20,
+              "ytwo": 8
+            },
+            "expected": "-10/3",
+            "got": [
+              "-10",
+              "3"
+            ],
+            "exact": true
+          },
+          {
+            "task": "distance_sq",
+            "domain": "geometry",
+            "plan": [
+              "xtwo",
+              "xone",
+              "-",
+              "2",
+              "pow",
+              "ytwo",
+              "yone",
+              "-",
+              "2",
+              "pow",
+              "+",
+              "EOS"
+            ],
+            "roles": {
+              "xone": 19,
+              "yone": 11,
+              "xtwo": 20,
+              "ytwo": 4
+            },
+            "expected": "50",
+            "got": [
+              "50",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "triangle",
+            "domain": "geometry",
+            "plan": [
+              "base",
+              "height",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "base": 2,
+              "height": 7
+            },
+            "expected": "7",
+            "got": [
+              "7",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "trapezoid",
+            "domain": "geometry",
+            "plan": [
+              "sideone",
+              "sidetwo",
+              "+",
+              "height",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "sideone": 11,
+              "sidetwo": 10,
+              "height": 6
+            },
+            "expected": "63",
+            "got": [
+              "63",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "sphere",
+            "domain": "geometry",
+            "plan": [
+              "4",
+              "radius",
+              "3",
+              "pow",
+              "*",
+              "3",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "radius": 16
+            },
+            "expected": "16384/3",
+            "got": [
+              "16384",
+              "3"
+            ],
+            "exact": true
+          },
+          {
+            "task": "linear_root",
+            "domain": "algebra",
+            "plan": [
+              "target",
+              "offset",
+              "-",
+              "coef",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 7,
+              "offset": 19,
+              "target": 4
+            },
+            "expected": "-15/7",
+            "got": [
+              "-15",
+              "7"
+            ],
+            "exact": true
+          },
+          {
+            "task": "discriminant",
+            "domain": "algebra",
+            "plan": [
+              "lin",
+              "2",
+              "pow",
+              "4",
+              "quad",
+              "*",
+              "constant",
+              "*",
+              "-",
+              "EOS"
+            ],
+            "roles": {
+              "quad": 4,
+              "lin": 15,
+              "constant": 6
+            },
+            "expected": "129",
+            "got": [
+              "129",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "determinant",
+            "domain": "linear_algebra",
+            "plan": [
+              "aa",
+              "bb",
+              "*",
+              "ab",
+              "ba",
+              "*",
+              "-",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 3,
+              "ab": 2,
+              "ba": 12,
+              "bb": 15
+            },
+            "expected": "21",
+            "got": [
+              "21",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "dot",
+            "domain": "linear_algebra",
+            "plan": [
+              "aa",
+              "ba",
+              "*",
+              "ab",
+              "bb",
+              "*",
+              "+",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 19,
+              "ab": 11,
+              "ba": 10,
+              "bb": 16
+            },
+            "expected": "366",
+            "got": [
+              "366",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "independent_probability",
+            "domain": "probability",
+            "plan": [
+              "numone",
+              "denone",
+              "/",
+              "numtwo",
+              "dentwo",
+              "/",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "numone": 5,
+              "denone": 11,
+              "numtwo": 1,
+              "dentwo": 9
+            },
+            "expected": "5/99",
+            "got": [
+              "5",
+              "99"
+            ],
+            "exact": true
+          },
+          {
+            "task": "complement",
+            "domain": "probability",
+            "plan": [
+              "1",
+              "numone",
+              "denone",
+              "/",
+              "-",
+              "EOS"
+            ],
+            "roles": {
+              "numone": 1,
+              "denone": 8
+            },
+            "expected": "7/8",
+            "got": [
+              "7",
+              "8"
+            ],
+            "exact": true
+          },
+          {
+            "task": "mean",
+            "domain": "statistics",
+            "plan": [
+              "aa",
+              "ab",
+              "+",
+              "ba",
+              "+",
+              "3",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 19,
+              "ab": 9,
+              "ba": 20
+            },
+            "expected": "16",
+            "got": [
+              "16",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "variance",
+            "domain": "statistics",
+            "plan": [
+              "aa",
+              "ab",
+              "-",
+              "2",
+              "pow",
+              "4",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 15,
+              "ab": 7
+            },
+            "expected": "16",
+            "got": [
+              "16",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "remainder",
+            "domain": "number_theory",
+            "plan": [
+              "dividend",
+              "divisor",
+              "mod",
+              "EOS"
+            ],
+            "roles": {
+              "dividend": 6,
+              "divisor": 16
+            },
+            "expected": "6",
+            "got": [
+              "6",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "gcd",
+            "domain": "number_theory",
+            "plan": [
+              "aa",
+              "ab",
+              "gcd",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 14,
+              "ab": 6
+            },
+            "expected": "2",
+            "got": [
+              "2",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "choose_two",
+            "domain": "discrete",
+            "plan": [
+              "count",
+              "count",
+              "1",
+              "-",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "count": 11
+            },
+            "expected": "55",
+            "got": [
+              "55",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "permute_three",
+            "domain": "discrete",
+            "plan": [
+              "count",
+              "count",
+              "1",
+              "-",
+              "*",
+              "count",
+              "2",
+              "-",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "count": 13
+            },
+            "expected": "1716",
+            "got": [
+              "1716",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "tangent",
+            "domain": "trigonometry",
+            "plan": [
+              "opposite",
+              "adjacent",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "opposite": 11,
+              "adjacent": 10
+            },
+            "expected": "11/10",
+            "got": [
+              "11",
+              "10"
+            ],
+            "exact": true
+          },
+          {
+            "task": "vertex",
+            "domain": "optimization",
+            "plan": [
+              "0",
+              "lin",
+              "-",
+              "2",
+              "quad",
+              "*",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "quad": 19,
+              "lin": 17
+            },
+            "expected": "-17/38",
+            "got": [
+              "-17",
+              "38"
+            ],
+            "exact": true
+          },
+          {
+            "task": "euler",
+            "domain": "differential_equations",
+            "plan": [
+              "state",
+              "step",
+              "rate",
+              "*",
+              "+",
+              "EOS"
+            ],
+            "roles": {
+              "state": 16,
+              "step": 15,
+              "rate": 19
+            },
+            "expected": "301",
+            "got": [
+              "301",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "kinetic",
+            "domain": "physics",
+            "plan": [
+              "mass",
+              "velocity",
+              "2",
+              "pow",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "mass": 3,
+              "velocity": 11
+            },
+            "expected": "363/2",
+            "got": [
+              "363",
+              "2"
+            ],
+            "exact": true
+          },
+          {
+            "task": "spring",
+            "domain": "physics",
+            "plan": [
+              "spring",
+              "displacement",
+              "2",
+              "pow",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "spring": 17,
+              "displacement": 5
+            },
+            "expected": "425/2",
+            "got": [
+              "425",
+              "2"
+            ],
+            "exact": true
+          },
+          {
+            "task": "heat",
+            "domain": "physics",
+            "plan": [
+              "mass",
+              "capacity",
+              "*",
+              "delta",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "mass": 16,
+              "capacity": 9,
+              "delta": 12
+            },
+            "expected": "1728",
+            "got": [
+              "1728",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "density",
+            "domain": "physics",
+            "plan": [
+              "mass",
+              "volume",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "mass": 19,
+              "volume": 17
+            },
+            "expected": "19/17",
+            "got": [
+              "19",
+              "17"
+            ],
+            "exact": true
+          },
+          {
+            "task": "gas",
+            "domain": "physics",
+            "plan": [
+              "moles",
+              "gasconstant",
+              "*",
+              "temperature",
+              "*",
+              "volume",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "moles": 10,
+              "gasconstant": 19,
+              "temperature": 6,
+              "volume": 17
+            },
+            "expected": "1140/17",
+            "got": [
+              "1140",
+              "17"
+            ],
+            "exact": true
+          }
+        ]
+      }
+    },
+    "261248": {
+      "hybrid": {
+        "checkpoint_sha256": "13292f524abefb6ea54b640cf71adc25121326fa70d22515ba3e7f53f8240e64",
+        "exact": 30,
+        "abstained": 0,
+        "rows": [
+          {
+            "task": "derivative",
+            "domain": "calculus",
+            "plan": [
+              "coef",
+              "power",
+              "*",
+              "point",
+              "power",
+              "1",
+              "-",
+              "pow",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 11,
+              "power": 4,
+              "point": 7
+            },
+            "expected": "15092",
+            "got": [
+              "15092",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "second_derivative",
+            "domain": "calculus",
+            "plan": [
+              "coef",
+              "power",
+              "*",
+              "power",
+              "1",
+              "-",
+              "*",
+              "point",
+              "power",
+              "2",
+              "-",
+              "pow",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 9,
+              "power": 6,
+              "point": 12
+            },
+            "expected": "5598720",
+            "got": [
+              "5598720",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "integral",
+            "domain": "calculus",
+            "plan": [
+              "coef",
+              "bound",
+              "power",
+              "1",
+              "+",
+              "pow",
+              "*",
+              "power",
+              "1",
+              "+",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 19,
+              "power": 2,
+              "bound": 3
+            },
+            "expected": "171",
+            "got": [
+              "171",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "chain",
+            "domain": "calculus",
+            "plan": [
+              "2",
+              "slope",
+              "*",
+              "slope",
+              "point",
+              "*",
+              "offset",
+              "+",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "slope": 6,
+              "offset": 9,
+              "point": 4
+            },
+            "expected": "396",
+            "got": [
+              "396",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "partial",
+            "domain": "calculus",
+            "plan": [
+              "2",
+              "coef",
+              "*",
+              "point",
+              "*",
+              "other",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 7,
+              "point": 11,
+              "other": 20
+            },
+            "expected": "3080",
+            "got": [
+              "3080",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "line_slope",
+            "domain": "geometry",
+            "plan": [
+              "ytwo",
+              "yone",
+              "-",
+              "xtwo",
+              "xone",
+              "-",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "xone": 17,
+              "yone": 18,
+              "xtwo": 20,
+              "ytwo": 8
+            },
+            "expected": "-10/3",
+            "got": [
+              "-10",
+              "3"
+            ],
+            "exact": true
+          },
+          {
+            "task": "distance_sq",
+            "domain": "geometry",
+            "plan": [
+              "xtwo",
+              "xone",
+              "-",
+              "2",
+              "pow",
+              "ytwo",
+              "yone",
+              "-",
+              "2",
+              "pow",
+              "+",
+              "EOS"
+            ],
+            "roles": {
+              "xone": 19,
+              "yone": 11,
+              "xtwo": 20,
+              "ytwo": 4
+            },
+            "expected": "50",
+            "got": [
+              "50",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "triangle",
+            "domain": "geometry",
+            "plan": [
+              "base",
+              "height",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "base": 2,
+              "height": 7
+            },
+            "expected": "7",
+            "got": [
+              "7",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "trapezoid",
+            "domain": "geometry",
+            "plan": [
+              "sideone",
+              "sidetwo",
+              "+",
+              "height",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "sideone": 11,
+              "sidetwo": 10,
+              "height": 6
+            },
+            "expected": "63",
+            "got": [
+              "63",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "sphere",
+            "domain": "geometry",
+            "plan": [
+              "4",
+              "radius",
+              "3",
+              "pow",
+              "*",
+              "3",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "radius": 16
+            },
+            "expected": "16384/3",
+            "got": [
+              "16384",
+              "3"
+            ],
+            "exact": true
+          },
+          {
+            "task": "linear_root",
+            "domain": "algebra",
+            "plan": [
+              "target",
+              "offset",
+              "-",
+              "coef",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 7,
+              "offset": 19,
+              "target": 4
+            },
+            "expected": "-15/7",
+            "got": [
+              "-15",
+              "7"
+            ],
+            "exact": true
+          },
+          {
+            "task": "discriminant",
+            "domain": "algebra",
+            "plan": [
+              "lin",
+              "2",
+              "pow",
+              "4",
+              "quad",
+              "*",
+              "constant",
+              "*",
+              "-",
+              "EOS"
+            ],
+            "roles": {
+              "quad": 4,
+              "lin": 15,
+              "constant": 6
+            },
+            "expected": "129",
+            "got": [
+              "129",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "determinant",
+            "domain": "linear_algebra",
+            "plan": [
+              "aa",
+              "bb",
+              "*",
+              "ab",
+              "ba",
+              "*",
+              "-",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 3,
+              "ab": 2,
+              "ba": 12,
+              "bb": 15
+            },
+            "expected": "21",
+            "got": [
+              "21",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "dot",
+            "domain": "linear_algebra",
+            "plan": [
+              "aa",
+              "ba",
+              "*",
+              "ab",
+              "bb",
+              "*",
+              "+",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 19,
+              "ab": 11,
+              "ba": 10,
+              "bb": 16
+            },
+            "expected": "366",
+            "got": [
+              "366",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "independent_probability",
+            "domain": "probability",
+            "plan": [
+              "numone",
+              "denone",
+              "/",
+              "numtwo",
+              "dentwo",
+              "/",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "numone": 5,
+              "denone": 11,
+              "numtwo": 1,
+              "dentwo": 9
+            },
+            "expected": "5/99",
+            "got": [
+              "5",
+              "99"
+            ],
+            "exact": true
+          },
+          {
+            "task": "complement",
+            "domain": "probability",
+            "plan": [
+              "1",
+              "numone",
+              "denone",
+              "/",
+              "-",
+              "EOS"
+            ],
+            "roles": {
+              "numone": 1,
+              "denone": 8
+            },
+            "expected": "7/8",
+            "got": [
+              "7",
+              "8"
+            ],
+            "exact": true
+          },
+          {
+            "task": "mean",
+            "domain": "statistics",
+            "plan": [
+              "aa",
+              "ab",
+              "+",
+              "ba",
+              "+",
+              "3",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 19,
+              "ab": 9,
+              "ba": 20
+            },
+            "expected": "16",
+            "got": [
+              "16",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "variance",
+            "domain": "statistics",
+            "plan": [
+              "aa",
+              "ab",
+              "-",
+              "2",
+              "pow",
+              "4",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 15,
+              "ab": 7
+            },
+            "expected": "16",
+            "got": [
+              "16",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "remainder",
+            "domain": "number_theory",
+            "plan": [
+              "dividend",
+              "divisor",
+              "mod",
+              "EOS"
+            ],
+            "roles": {
+              "dividend": 6,
+              "divisor": 16
+            },
+            "expected": "6",
+            "got": [
+              "6",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "gcd",
+            "domain": "number_theory",
+            "plan": [
+              "aa",
+              "ab",
+              "gcd",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 14,
+              "ab": 6
+            },
+            "expected": "2",
+            "got": [
+              "2",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "choose_two",
+            "domain": "discrete",
+            "plan": [
+              "count",
+              "count",
+              "1",
+              "-",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "count": 11
+            },
+            "expected": "55",
+            "got": [
+              "55",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "permute_three",
+            "domain": "discrete",
+            "plan": [
+              "count",
+              "count",
+              "1",
+              "-",
+              "*",
+              "count",
+              "2",
+              "-",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "count": 13
+            },
+            "expected": "1716",
+            "got": [
+              "1716",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "tangent",
+            "domain": "trigonometry",
+            "plan": [
+              "opposite",
+              "adjacent",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "opposite": 11,
+              "adjacent": 10
+            },
+            "expected": "11/10",
+            "got": [
+              "11",
+              "10"
+            ],
+            "exact": true
+          },
+          {
+            "task": "vertex",
+            "domain": "optimization",
+            "plan": [
+              "0",
+              "lin",
+              "-",
+              "2",
+              "quad",
+              "*",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "quad": 19,
+              "lin": 17
+            },
+            "expected": "-17/38",
+            "got": [
+              "-17",
+              "38"
+            ],
+            "exact": true
+          },
+          {
+            "task": "euler",
+            "domain": "differential_equations",
+            "plan": [
+              "state",
+              "step",
+              "rate",
+              "*",
+              "+",
+              "EOS"
+            ],
+            "roles": {
+              "state": 16,
+              "step": 15,
+              "rate": 19
+            },
+            "expected": "301",
+            "got": [
+              "301",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "kinetic",
+            "domain": "physics",
+            "plan": [
+              "mass",
+              "velocity",
+              "2",
+              "pow",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "mass": 3,
+              "velocity": 11
+            },
+            "expected": "363/2",
+            "got": [
+              "363",
+              "2"
+            ],
+            "exact": true
+          },
+          {
+            "task": "spring",
+            "domain": "physics",
+            "plan": [
+              "spring",
+              "displacement",
+              "2",
+              "pow",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "spring": 17,
+              "displacement": 5
+            },
+            "expected": "425/2",
+            "got": [
+              "425",
+              "2"
+            ],
+            "exact": true
+          },
+          {
+            "task": "heat",
+            "domain": "physics",
+            "plan": [
+              "mass",
+              "capacity",
+              "*",
+              "delta",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "mass": 16,
+              "capacity": 9,
+              "delta": 12
+            },
+            "expected": "1728",
+            "got": [
+              "1728",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "density",
+            "domain": "physics",
+            "plan": [
+              "mass",
+              "volume",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "mass": 19,
+              "volume": 17
+            },
+            "expected": "19/17",
+            "got": [
+              "19",
+              "17"
+            ],
+            "exact": true
+          },
+          {
+            "task": "gas",
+            "domain": "physics",
+            "plan": [
+              "moles",
+              "gasconstant",
+              "*",
+              "temperature",
+              "*",
+              "volume",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "moles": 10,
+              "gasconstant": 19,
+              "temperature": 6,
+              "volume": 17
+            },
+            "expected": "1140/17",
+            "got": [
+              "1140",
+              "17"
+            ],
+            "exact": true
+          }
+        ]
+      },
+      "classical": {
+        "checkpoint_sha256": "c231c8a8027a7dff189c5648ced53b9d17e778e26fbac3ae392de8755d025e8a",
+        "exact": 30,
+        "abstained": 0,
+        "rows": [
+          {
+            "task": "derivative",
+            "domain": "calculus",
+            "plan": [
+              "coef",
+              "power",
+              "*",
+              "point",
+              "power",
+              "1",
+              "-",
+              "pow",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 11,
+              "power": 4,
+              "point": 7
+            },
+            "expected": "15092",
+            "got": [
+              "15092",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "second_derivative",
+            "domain": "calculus",
+            "plan": [
+              "coef",
+              "power",
+              "*",
+              "power",
+              "1",
+              "-",
+              "*",
+              "point",
+              "power",
+              "2",
+              "-",
+              "pow",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 9,
+              "power": 6,
+              "point": 12
+            },
+            "expected": "5598720",
+            "got": [
+              "5598720",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "integral",
+            "domain": "calculus",
+            "plan": [
+              "coef",
+              "bound",
+              "power",
+              "1",
+              "+",
+              "pow",
+              "*",
+              "power",
+              "1",
+              "+",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 19,
+              "power": 2,
+              "bound": 3
+            },
+            "expected": "171",
+            "got": [
+              "171",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "chain",
+            "domain": "calculus",
+            "plan": [
+              "2",
+              "slope",
+              "*",
+              "slope",
+              "point",
+              "*",
+              "offset",
+              "+",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "slope": 6,
+              "offset": 9,
+              "point": 4
+            },
+            "expected": "396",
+            "got": [
+              "396",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "partial",
+            "domain": "calculus",
+            "plan": [
+              "2",
+              "coef",
+              "*",
+              "point",
+              "*",
+              "other",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 7,
+              "point": 11,
+              "other": 20
+            },
+            "expected": "3080",
+            "got": [
+              "3080",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "line_slope",
+            "domain": "geometry",
+            "plan": [
+              "ytwo",
+              "yone",
+              "-",
+              "xtwo",
+              "xone",
+              "-",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "xone": 17,
+              "yone": 18,
+              "xtwo": 20,
+              "ytwo": 8
+            },
+            "expected": "-10/3",
+            "got": [
+              "-10",
+              "3"
+            ],
+            "exact": true
+          },
+          {
+            "task": "distance_sq",
+            "domain": "geometry",
+            "plan": [
+              "xtwo",
+              "xone",
+              "-",
+              "2",
+              "pow",
+              "ytwo",
+              "yone",
+              "-",
+              "2",
+              "pow",
+              "+",
+              "EOS"
+            ],
+            "roles": {
+              "xone": 19,
+              "yone": 11,
+              "xtwo": 20,
+              "ytwo": 4
+            },
+            "expected": "50",
+            "got": [
+              "50",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "triangle",
+            "domain": "geometry",
+            "plan": [
+              "base",
+              "height",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "base": 2,
+              "height": 7
+            },
+            "expected": "7",
+            "got": [
+              "7",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "trapezoid",
+            "domain": "geometry",
+            "plan": [
+              "sideone",
+              "sidetwo",
+              "+",
+              "height",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "sideone": 11,
+              "sidetwo": 10,
+              "height": 6
+            },
+            "expected": "63",
+            "got": [
+              "63",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "sphere",
+            "domain": "geometry",
+            "plan": [
+              "4",
+              "radius",
+              "3",
+              "pow",
+              "*",
+              "3",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "radius": 16
+            },
+            "expected": "16384/3",
+            "got": [
+              "16384",
+              "3"
+            ],
+            "exact": true
+          },
+          {
+            "task": "linear_root",
+            "domain": "algebra",
+            "plan": [
+              "target",
+              "offset",
+              "-",
+              "coef",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "coef": 7,
+              "offset": 19,
+              "target": 4
+            },
+            "expected": "-15/7",
+            "got": [
+              "-15",
+              "7"
+            ],
+            "exact": true
+          },
+          {
+            "task": "discriminant",
+            "domain": "algebra",
+            "plan": [
+              "lin",
+              "2",
+              "pow",
+              "4",
+              "quad",
+              "*",
+              "constant",
+              "*",
+              "-",
+              "EOS"
+            ],
+            "roles": {
+              "quad": 4,
+              "lin": 15,
+              "constant": 6
+            },
+            "expected": "129",
+            "got": [
+              "129",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "determinant",
+            "domain": "linear_algebra",
+            "plan": [
+              "aa",
+              "bb",
+              "*",
+              "ab",
+              "ba",
+              "*",
+              "-",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 3,
+              "ab": 2,
+              "ba": 12,
+              "bb": 15
+            },
+            "expected": "21",
+            "got": [
+              "21",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "dot",
+            "domain": "linear_algebra",
+            "plan": [
+              "aa",
+              "ba",
+              "*",
+              "ab",
+              "bb",
+              "*",
+              "+",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 19,
+              "ab": 11,
+              "ba": 10,
+              "bb": 16
+            },
+            "expected": "366",
+            "got": [
+              "366",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "independent_probability",
+            "domain": "probability",
+            "plan": [
+              "numone",
+              "denone",
+              "/",
+              "numtwo",
+              "dentwo",
+              "/",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "numone": 5,
+              "denone": 11,
+              "numtwo": 1,
+              "dentwo": 9
+            },
+            "expected": "5/99",
+            "got": [
+              "5",
+              "99"
+            ],
+            "exact": true
+          },
+          {
+            "task": "complement",
+            "domain": "probability",
+            "plan": [
+              "1",
+              "numone",
+              "denone",
+              "/",
+              "-",
+              "EOS"
+            ],
+            "roles": {
+              "numone": 1,
+              "denone": 8
+            },
+            "expected": "7/8",
+            "got": [
+              "7",
+              "8"
+            ],
+            "exact": true
+          },
+          {
+            "task": "mean",
+            "domain": "statistics",
+            "plan": [
+              "aa",
+              "ab",
+              "+",
+              "ba",
+              "+",
+              "3",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 19,
+              "ab": 9,
+              "ba": 20
+            },
+            "expected": "16",
+            "got": [
+              "16",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "variance",
+            "domain": "statistics",
+            "plan": [
+              "aa",
+              "ab",
+              "-",
+              "2",
+              "pow",
+              "4",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 15,
+              "ab": 7
+            },
+            "expected": "16",
+            "got": [
+              "16",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "remainder",
+            "domain": "number_theory",
+            "plan": [
+              "dividend",
+              "divisor",
+              "mod",
+              "EOS"
+            ],
+            "roles": {
+              "dividend": 6,
+              "divisor": 16
+            },
+            "expected": "6",
+            "got": [
+              "6",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "gcd",
+            "domain": "number_theory",
+            "plan": [
+              "aa",
+              "ab",
+              "gcd",
+              "EOS"
+            ],
+            "roles": {
+              "aa": 14,
+              "ab": 6
+            },
+            "expected": "2",
+            "got": [
+              "2",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "choose_two",
+            "domain": "discrete",
+            "plan": [
+              "count",
+              "count",
+              "1",
+              "-",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "count": 11
+            },
+            "expected": "55",
+            "got": [
+              "55",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "permute_three",
+            "domain": "discrete",
+            "plan": [
+              "count",
+              "count",
+              "1",
+              "-",
+              "*",
+              "count",
+              "2",
+              "-",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "count": 13
+            },
+            "expected": "1716",
+            "got": [
+              "1716",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "tangent",
+            "domain": "trigonometry",
+            "plan": [
+              "opposite",
+              "adjacent",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "opposite": 11,
+              "adjacent": 10
+            },
+            "expected": "11/10",
+            "got": [
+              "11",
+              "10"
+            ],
+            "exact": true
+          },
+          {
+            "task": "vertex",
+            "domain": "optimization",
+            "plan": [
+              "0",
+              "lin",
+              "-",
+              "2",
+              "quad",
+              "*",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "quad": 19,
+              "lin": 17
+            },
+            "expected": "-17/38",
+            "got": [
+              "-17",
+              "38"
+            ],
+            "exact": true
+          },
+          {
+            "task": "euler",
+            "domain": "differential_equations",
+            "plan": [
+              "state",
+              "step",
+              "rate",
+              "*",
+              "+",
+              "EOS"
+            ],
+            "roles": {
+              "state": 16,
+              "step": 15,
+              "rate": 19
+            },
+            "expected": "301",
+            "got": [
+              "301",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "kinetic",
+            "domain": "physics",
+            "plan": [
+              "mass",
+              "velocity",
+              "2",
+              "pow",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "mass": 3,
+              "velocity": 11
+            },
+            "expected": "363/2",
+            "got": [
+              "363",
+              "2"
+            ],
+            "exact": true
+          },
+          {
+            "task": "spring",
+            "domain": "physics",
+            "plan": [
+              "spring",
+              "displacement",
+              "2",
+              "pow",
+              "*",
+              "2",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "spring": 17,
+              "displacement": 5
+            },
+            "expected": "425/2",
+            "got": [
+              "425",
+              "2"
+            ],
+            "exact": true
+          },
+          {
+            "task": "heat",
+            "domain": "physics",
+            "plan": [
+              "mass",
+              "capacity",
+              "*",
+              "delta",
+              "*",
+              "EOS"
+            ],
+            "roles": {
+              "mass": 16,
+              "capacity": 9,
+              "delta": 12
+            },
+            "expected": "1728",
+            "got": [
+              "1728",
+              "1"
+            ],
+            "exact": true
+          },
+          {
+            "task": "density",
+            "domain": "physics",
+            "plan": [
+              "mass",
+              "volume",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "mass": 19,
+              "volume": 17
+            },
+            "expected": "19/17",
+            "got": [
+              "19",
+              "17"
+            ],
+            "exact": true
+          },
+          {
+            "task": "gas",
+            "domain": "physics",
+            "plan": [
+              "moles",
+              "gasconstant",
+              "*",
+              "temperature",
+              "*",
+              "volume",
+              "/",
+              "EOS"
+            ],
+            "roles": {
+              "moles": 10,
+              "gasconstant": 19,
+              "temperature": 6,
+              "volume": 17
+            },
+            "expected": "1140/17",
+            "got": [
+              "1140",
+              "17"
+            ],
+            "exact": true
+          }
+        ]
+      }
+    }
+  }
+}
