@@ -1,0 +1,218 @@
+{
+  "scope": "Same heldout statements and depth cap, candidate node budgets32/64/128. Strong structural order puts invertible conjunction decomposition and implication-derived facts before arbitrary applications. Guarded ranking preserves exact and invertible-rule priority; learned scores only rank non-invertible alternatives. Cache reused across caps, timings exploratory, not isolated equal-time benchmarks.",
+  "fixed": {
+    "32": {
+      "proved": 102,
+      "cases": 132,
+      "nodes": 1748,
+      "seconds": 0.010626505000118414
+    },
+    "64": {
+      "proved": 118,
+      "cases": 132,
+      "nodes": 2601,
+      "seconds": 0.015145648000043366
+    },
+    "128": {
+      "proved": 126,
+      "cases": 132,
+      "nodes": 3165,
+      "seconds": 0.017963972999950784
+    }
+  },
+  "structural": {
+    "32": {
+      "proved": 103,
+      "cases": 132,
+      "nodes": 1722,
+      "seconds": 0.011422076000144443
+    },
+    "64": {
+      "proved": 118,
+      "cases": 132,
+      "nodes": 2564,
+      "seconds": 0.01850183100009417
+    },
+    "128": {
+      "proved": 126,
+      "cases": 132,
+      "nodes": 3128,
+      "seconds": 0.025070309000057023
+    }
+  },
+  "seeds": {
+    "261260": {
+      "hybrid": {
+        "pure_learned": {
+          "32": {
+            "proved": 103,
+            "cases": 132,
+            "nodes": 1871,
+            "seconds": 1.0163883509999323
+          },
+          "64": {
+            "proved": 105,
+            "cases": 132,
+            "nodes": 2772,
+            "seconds": 0.3840060990000893
+          },
+          "128": {
+            "proved": 112,
+            "cases": 132,
+            "nodes": 4243,
+            "seconds": 0.5196711510000114
+          }
+        },
+        "guarded_learned": {
+          "32": {
+            "proved": 113,
+            "cases": 132,
+            "nodes": 1486,
+            "seconds": 0.28161085900001126
+          },
+          "64": {
+            "proved": 114,
+            "cases": 132,
+            "nodes": 2087,
+            "seconds": 0.0724714049999875
+          },
+          "128": {
+            "proved": 118,
+            "cases": 132,
+            "nodes": 3114,
+            "seconds": 0.11946617499984313
+          }
+        }
+      },
+      "classical": {
+        "pure_learned": {
+          "32": {
+            "proved": 100,
+            "cases": 132,
+            "nodes": 1906,
+            "seconds": 0.6855735970000296
+          },
+          "64": {
+            "proved": 104,
+            "cases": 132,
+            "nodes": 2862,
+            "seconds": 0.2645978960001685
+          },
+          "128": {
+            "proved": 112,
+            "cases": 132,
+            "nodes": 4352,
+            "seconds": 0.327557896999906
+          }
+        },
+        "guarded_learned": {
+          "32": {
+            "proved": 109,
+            "cases": 132,
+            "nodes": 1588,
+            "seconds": 0.16106350799987013
+          },
+          "64": {
+            "proved": 113,
+            "cases": 132,
+            "nodes": 2267,
+            "seconds": 0.052182922999918446
+          },
+          "128": {
+            "proved": 119,
+            "cases": 132,
+            "nodes": 3297,
+            "seconds": 0.14110211899992464
+          }
+        }
+      }
+    },
+    "261261": {
+      "hybrid": {
+        "pure_learned": {
+          "32": {
+            "proved": 102,
+            "cases": 132,
+            "nodes": 1930,
+            "seconds": 1.0031797319998077
+          },
+          "64": {
+            "proved": 108,
+            "cases": 132,
+            "nodes": 2773,
+            "seconds": 0.31798075000006065
+          },
+          "128": {
+            "proved": 112,
+            "cases": 132,
+            "nodes": 4099,
+            "seconds": 0.4105977679998887
+          }
+        },
+        "guarded_learned": {
+          "32": {
+            "proved": 108,
+            "cases": 132,
+            "nodes": 1591,
+            "seconds": 0.25788407400000324
+          },
+          "64": {
+            "proved": 115,
+            "cases": 132,
+            "nodes": 2261,
+            "seconds": 0.08440803700000288
+          },
+          "128": {
+            "proved": 117,
+            "cases": 132,
+            "nodes": 3232,
+            "seconds": 0.16829675000008137
+          }
+        }
+      },
+      "classical": {
+        "pure_learned": {
+          "32": {
+            "proved": 99,
+            "cases": 132,
+            "nodes": 1920,
+            "seconds": 0.7151799760001722
+          },
+          "64": {
+            "proved": 104,
+            "cases": 132,
+            "nodes": 2898,
+            "seconds": 0.3290790300000026
+          },
+          "128": {
+            "proved": 113,
+            "cases": 132,
+            "nodes": 4254,
+            "seconds": 0.3460822189999817
+          }
+        },
+        "guarded_learned": {
+          "32": {
+            "proved": 107,
+            "cases": 132,
+            "nodes": 1631,
+            "seconds": 0.22929285000009259
+          },
+          "64": {
+            "proved": 115,
+            "cases": 132,
+            "nodes": 2283,
+            "seconds": 0.06707307400006357
+          },
+          "128": {
+            "proved": 121,
+            "cases": 132,
+            "nodes": 3048,
+            "seconds": 0.09614332099999956
+          }
+        }
+      }
+    }
+  },
+  "lean_theorems_exported": 601
+}
