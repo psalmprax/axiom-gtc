@@ -1,0 +1,465 @@
+{
+  "scope": "Learned all 100 digit products, reuses independently trained 400 carry/borrow cells. Host grade-school multiplication, long division by learned subtraction, Euclidean gcd, fraction reduction, fixed multi-operation expression skeletons. No built-in integer arithmetic on result values during composition; independent Python integer and Fraction oracles only for training/evaluation. Pure algorithmic control is shared; not end-to-end STEM or quantum advantage.",
+  "seeds": {
+    "261231": {
+      "hybrid": {
+        "parameters": 16243,
+        "history": [
+          {
+            "epoch": 10,
+            "steps": 40,
+            "local_exact": 26,
+            "seconds": 0.46879971600048975
+          },
+          {
+            "epoch": 20,
+            "steps": 80,
+            "local_exact": 54,
+            "seconds": 0.827100145000486
+          },
+          {
+            "epoch": 30,
+            "steps": 120,
+            "local_exact": 83,
+            "seconds": 1.1236967900007357
+          },
+          {
+            "epoch": 40,
+            "steps": 160,
+            "local_exact": 94,
+            "seconds": 1.4220935480005892
+          },
+          {
+            "epoch": 50,
+            "steps": 200,
+            "local_exact": 98,
+            "seconds": 1.8185964790001208
+          },
+          {
+            "epoch": 60,
+            "steps": 240,
+            "local_exact": 100,
+            "seconds": 2.144690565999781
+          }
+        ],
+        "best_local_exact": 100,
+        "training_seconds": 2.144690565999781,
+        "steps": 240,
+        "checkpoint": "benchmarks/data/stem-product-checkpoints/stem-product-hybrid-261231.npz",
+        "sha256": "e8142115519c18bb81f50232362e9fb7395400207f6a408e40b02e5177eeb53e",
+        "carry_checkpoint": "benchmarks/data/stem-recurrent-checkpoints/stem-recurrent-hybrid-261229.npz",
+        "carry_sha256": "8cdefe5bd15598023c51dbba83d8c139c5c87e679cc19f703bbafae635a0cd7f",
+        "composed": {
+          "multiply_3": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_3": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "multiply_6": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_6": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "multiply_12": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_12": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "multiply_24": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_24": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "fraction_+": {
+            "exact": 18,
+            "examples": 18,
+            "abstained": 0
+          },
+          "fraction_*": {
+            "exact": 18,
+            "examples": 18,
+            "abstained": 0
+          },
+          "expression_integer": {
+            "exact": 20,
+            "examples": 20,
+            "abstained": 0
+          },
+          "expression_rational": {
+            "exact": 20,
+            "examples": 20,
+            "abstained": 0
+          },
+          "zero_divisor_rejected": true
+        }
+      },
+      "classical": {
+        "parameters": 16230,
+        "history": [
+          {
+            "epoch": 10,
+            "steps": 40,
+            "local_exact": 29,
+            "seconds": 0.22318278299951544
+          },
+          {
+            "epoch": 20,
+            "steps": 80,
+            "local_exact": 51,
+            "seconds": 0.4373752459989646
+          },
+          {
+            "epoch": 30,
+            "steps": 120,
+            "local_exact": 85,
+            "seconds": 0.6462884899988239
+          },
+          {
+            "epoch": 40,
+            "steps": 160,
+            "local_exact": 97,
+            "seconds": 0.8570580709985052
+          },
+          {
+            "epoch": 50,
+            "steps": 200,
+            "local_exact": 100,
+            "seconds": 1.0858249929982549
+          }
+        ],
+        "best_local_exact": 100,
+        "training_seconds": 1.0858249929982549,
+        "steps": 200,
+        "checkpoint": "benchmarks/data/stem-product-checkpoints/stem-product-classical-261231.npz",
+        "sha256": "1273eb104cc4bdb78450a8507236ae0b0bf3939b5b1ad7f4bc0e1feaa5385f39",
+        "carry_checkpoint": "benchmarks/data/stem-recurrent-checkpoints/stem-recurrent-classical-261229.npz",
+        "carry_sha256": "cf8349af691f3e234b16c1939fb7838f813e32bd20ad72e605d4201b013831e2",
+        "composed": {
+          "multiply_3": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_3": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "multiply_6": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_6": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "multiply_12": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_12": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "multiply_24": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_24": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "fraction_+": {
+            "exact": 18,
+            "examples": 18,
+            "abstained": 0
+          },
+          "fraction_*": {
+            "exact": 18,
+            "examples": 18,
+            "abstained": 0
+          },
+          "expression_integer": {
+            "exact": 20,
+            "examples": 20,
+            "abstained": 0
+          },
+          "expression_rational": {
+            "exact": 20,
+            "examples": 20,
+            "abstained": 0
+          },
+          "zero_divisor_rejected": true
+        }
+      }
+    },
+    "261232": {
+      "hybrid": {
+        "parameters": 16243,
+        "history": [
+          {
+            "epoch": 10,
+            "steps": 40,
+            "local_exact": 23,
+            "seconds": 0.3268081139998458
+          },
+          {
+            "epoch": 20,
+            "steps": 80,
+            "local_exact": 42,
+            "seconds": 0.6557113130003245
+          },
+          {
+            "epoch": 30,
+            "steps": 120,
+            "local_exact": 58,
+            "seconds": 0.9954860010004722
+          },
+          {
+            "epoch": 40,
+            "steps": 160,
+            "local_exact": 72,
+            "seconds": 1.3348024450001503
+          },
+          {
+            "epoch": 50,
+            "steps": 200,
+            "local_exact": 89,
+            "seconds": 1.6305918400003065
+          },
+          {
+            "epoch": 60,
+            "steps": 240,
+            "local_exact": 98,
+            "seconds": 1.9333684340000445
+          },
+          {
+            "epoch": 70,
+            "steps": 280,
+            "local_exact": 99,
+            "seconds": 2.27388220899968
+          },
+          {
+            "epoch": 80,
+            "steps": 320,
+            "local_exact": 97,
+            "seconds": 2.614563475000068
+          },
+          {
+            "epoch": 90,
+            "steps": 360,
+            "local_exact": 100,
+            "seconds": 2.9126921740003127
+          }
+        ],
+        "best_local_exact": 100,
+        "training_seconds": 2.9126921740003127,
+        "steps": 360,
+        "checkpoint": "benchmarks/data/stem-product-checkpoints/stem-product-hybrid-261232.npz",
+        "sha256": "04c82413cc819747fba889bde25287127f92fc057ed5a574a810e38ae9e06aaf",
+        "carry_checkpoint": "benchmarks/data/stem-recurrent-checkpoints/stem-recurrent-hybrid-261230.npz",
+        "carry_sha256": "7489929a500c99f4a15a80df7d828a33c700bb513c5b89f65b6870a1c14ba040",
+        "composed": {
+          "multiply_3": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_3": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "multiply_6": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_6": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "multiply_12": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_12": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "multiply_24": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_24": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "fraction_+": {
+            "exact": 18,
+            "examples": 18,
+            "abstained": 0
+          },
+          "fraction_*": {
+            "exact": 18,
+            "examples": 18,
+            "abstained": 0
+          },
+          "expression_integer": {
+            "exact": 20,
+            "examples": 20,
+            "abstained": 0
+          },
+          "expression_rational": {
+            "exact": 20,
+            "examples": 20,
+            "abstained": 0
+          },
+          "zero_divisor_rejected": true
+        }
+      },
+      "classical": {
+        "parameters": 16230,
+        "history": [
+          {
+            "epoch": 10,
+            "steps": 40,
+            "local_exact": 23,
+            "seconds": 0.18993859499971677
+          },
+          {
+            "epoch": 20,
+            "steps": 80,
+            "local_exact": 38,
+            "seconds": 0.44802429899937124
+          },
+          {
+            "epoch": 30,
+            "steps": 120,
+            "local_exact": 59,
+            "seconds": 0.7244499819992143
+          },
+          {
+            "epoch": 40,
+            "steps": 160,
+            "local_exact": 91,
+            "seconds": 0.993333613999539
+          },
+          {
+            "epoch": 50,
+            "steps": 200,
+            "local_exact": 96,
+            "seconds": 1.2115223339995964
+          },
+          {
+            "epoch": 60,
+            "steps": 240,
+            "local_exact": 100,
+            "seconds": 1.409436792999486
+          }
+        ],
+        "best_local_exact": 100,
+        "training_seconds": 1.409436792999486,
+        "steps": 240,
+        "checkpoint": "benchmarks/data/stem-product-checkpoints/stem-product-classical-261232.npz",
+        "sha256": "608d23c44d2247d55a2ddbade38839278c369f68caab00deac7d47c769ba8e08",
+        "carry_checkpoint": "benchmarks/data/stem-recurrent-checkpoints/stem-recurrent-classical-261230.npz",
+        "carry_sha256": "a805ff799c56e47fb89921f868a448e6215141a229f1765a1c51535894e530de",
+        "composed": {
+          "multiply_3": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_3": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "multiply_6": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_6": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "multiply_12": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_12": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "multiply_24": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "divide_24": {
+            "exact": 16,
+            "examples": 16,
+            "abstained": 0
+          },
+          "fraction_+": {
+            "exact": 18,
+            "examples": 18,
+            "abstained": 0
+          },
+          "fraction_*": {
+            "exact": 18,
+            "examples": 18,
+            "abstained": 0
+          },
+          "expression_integer": {
+            "exact": 20,
+            "examples": 20,
+            "abstained": 0
+          },
+          "expression_rational": {
+            "exact": 20,
+            "examples": 20,
+            "abstained": 0
+          },
+          "zero_divisor_rejected": true
+        }
+      }
+    }
+  }
+}
