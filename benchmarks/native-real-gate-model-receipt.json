@@ -1,0 +1,514 @@
+{
+  "target_mask": "619317511169",
+  "exact_masks": {
+    "sx": [
+      "56988644196659",
+      "92899407381333",
+      "170626631223193",
+      "287567464910337",
+      "575134929820674",
+      "1150269859641348",
+      "2286436965855547",
+      "4517711240078149",
+      "9035422480156298",
+      "18014960164686887",
+      "36029920329373774",
+      "72059840658747548",
+      "144119681317495096",
+      "288239362634990192",
+      "576478725269980384",
+      "1152942832935749875",
+      "2305866234065539285",
+      "4611714512749486233",
+      "9223372656172286977"
+    ],
+    "sz": [
+      "1846770855",
+      "2989852137",
+      "4470634357",
+      "9223372045796044522",
+      "9223372054737313236",
+      "35396830991",
+      "9223372105938301625",
+      "138167051634",
+      "9223372312686409283",
+      "550286528545",
+      "9223373137427832898",
+      "2199301864483",
+      "9223376435458504774",
+      "9223380833694354475",
+      "9223389629962282225",
+      "9223407221290546501",
+      "9223442405726317194",
+      "9223512774597858580",
+      "281475486165544",
+      "562950972331088",
+      "9224497937154167815",
+      "2251800598784014",
+      "9227875637346446523",
+      "9232379236262290897",
+      "18014398815030178",
+      "9259400834484836164",
+      "9295429631543497263",
+      "144115188671961337",
+      "9511602413696240981",
+      "9799832790167643661",
+      "1152921504980578493",
+      "11529215046815932794",
+      "4611686019350773331"
+    ],
+    "lx": [
+      "14978968423",
+      "29957936846",
+      "59915873692",
+      "119831747384",
+      "239663494768",
+      "479326989536",
+      "958653979072",
+      "1917307958144",
+      "3834615916288",
+      "7669231832576",
+      "15338463665152",
+      "30676927330304"
+    ],
+    "lz": [
+      "395575409",
+      "9223372037645926626",
+      "9223372037523209490",
+      "908691186",
+      "9223372037221019954",
+      "732488292",
+      "960673903",
+      "9223372037039459336",
+      "26220641",
+      "347353267",
+      "9223372037549482342",
+      "1019461227"
+    ]
+  },
+  "source_sha256": {
+    "src/axiom_gtc/parity_twelve_css64.py": "37329af00365d9946cbabbc70a669d9e3f813e9a8a9bc2a0bc75e1c15cef8678",
+    "src/axiom_gtc/native_fused_x7.py": "83c656c63f62400438cec572a1e6bbc30600d2d15ca94df12840f25f44f16bc7",
+    "src/axiom_gtc/native_physical_x7.py": "c7db9498fb0fafa58f68943dc906da6583e8fdbc1e2a171e4cca4e3b16807ada",
+    "src/axiom_gtc/native_real_gates.py": "43c73e2b4172ffb2e1cdfde167ef305a2f4ca5af7b185289e9d74b7ba20dc839",
+    "src/axiom_gtc/native_real_css_sector.py": "48914029c035931c9b145be69c7c67deac4ed8967946f76878a932f168b00c4f",
+    "benchmarks/native_real_gate_model.py": "6268a5f4d2bb075d3ee3ce3951e3d1d33ff2e78c0108a911ca16b645d6056566"
+  },
+  "checkpoint_sha256": "7ceeacba6e0a15a1df705b3438d8b7fbcba9656cb57df4cc4debd5542fe5ef35",
+  "contexts": [
+    [
+      0,
+      12
+    ],
+    [
+      0,
+      17
+    ],
+    [
+      0,
+      23
+    ],
+    [
+      1,
+      10
+    ],
+    [
+      1,
+      16
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      20
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      9,
+      24
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      14,
+      23
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      15,
+      13
+    ],
+    [
+      18,
+      0
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      21,
+      1
+    ],
+    [
+      21,
+      5
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      21,
+      19
+    ],
+    [
+      23,
+      0
+    ],
+    [
+      24,
+      3
+    ],
+    [
+      24,
+      9
+    ]
+  ],
+  "z_failure_units": 329133,
+  "baseline": {
+    "nll": 2.5740461344591785,
+    "perplexity": 13.118797619474613,
+    "accuracy": 0.2820790471034109,
+    "targets": 1847
+  },
+  "panels": {
+    "0": {
+      "physical_X_weight": 0,
+      "physical_Z_weight": 0,
+      "contexts": 32,
+      "abstract_gates_each": 38,
+      "recovery_rounds_per_arm_trial": 0,
+      "max_state_error": 1.3877787807814457e-16,
+      "max_probability_error": 0.0,
+      "argmax_matches": 32,
+      "times": {
+        "complex_batch_reference": [
+          0.008752752999953373,
+          0.00772417600001063,
+          0.009399786999892967
+        ],
+        "prior_real_native": [
+          0.005432320999716467,
+          0.004493051000281412,
+          0.004239936999965721
+        ],
+        "native_real_gates": [
+          0.002815285999986372,
+          0.002706632999888825,
+          0.002521295999940776
+        ],
+        "native_gates_fused_X7": [
+          0.002728111999658722,
+          0.0024336309998034267,
+          0.002165599000363727
+        ]
+      },
+      "storage": {
+        "complex_batch_reference": {
+          "logical_bytes": 131072,
+          "native_frame_payload_bytes": null
+        },
+        "prior_real_native": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": 33072
+        },
+        "native_real_gates": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": 33072
+        },
+        "native_gates_fused_X7": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": 33072
+        }
+      },
+      "speedup_vs_prior_real_native": {
+        "complex_batch_reference": 0.5133300345965831,
+        "prior_real_native": 1.0,
+        "native_real_gates": 1.6600148599628999,
+        "native_gates_fused_X7": 1.8462334678693408
+      },
+      "metric": {
+        "nll": 2.5740461344591785,
+        "perplexity": 13.118797619474613,
+        "accuracy": 0.2820790471034109,
+        "targets": 1847
+      }
+    },
+    "1": {
+      "physical_X_weight": 1,
+      "physical_Z_weight": 3,
+      "contexts": 32,
+      "abstract_gates_each": 38,
+      "recovery_rounds_per_arm_trial": 1216,
+      "max_state_error": 1.3877787807814457e-16,
+      "max_probability_error": 0.0,
+      "argmax_matches": 32,
+      "times": {
+        "complex_batch_reference": [
+          0.0350419240003248,
+          0.03125646999978926,
+          0.037291640999683295
+        ],
+        "prior_real_native": [
+          0.009682526000233338,
+          0.009465969999837398,
+          0.010621587000059662
+        ],
+        "native_real_gates": [
+          0.010833965000074386,
+          0.008261764000053518,
+          0.007150260000344133
+        ],
+        "native_gates_fused_X7": [
+          0.006221830999947997,
+          0.0061807330002920935,
+          0.009606754999822442
+        ]
+      },
+      "storage": {
+        "complex_batch_reference": {
+          "logical_bytes": 131072,
+          "native_frame_payload_bytes": null
+        },
+        "prior_real_native": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": 33072
+        },
+        "native_real_gates": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": 33072
+        },
+        "native_gates_fused_X7": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": 33072
+        }
+      },
+      "speedup_vs_prior_real_native": {
+        "complex_batch_reference": 0.276312624847414,
+        "prior_real_native": 1.0,
+        "native_real_gates": 1.1719683593201908,
+        "native_gates_fused_X7": 1.5562180972633726
+      },
+      "metric": {
+        "nll": 2.5740461344591785,
+        "perplexity": 13.118797619474613,
+        "accuracy": 0.2820790471034109,
+        "targets": 1847
+      }
+    },
+    "5": {
+      "physical_X_weight": 5,
+      "physical_Z_weight": 3,
+      "contexts": 32,
+      "abstract_gates_each": 38,
+      "recovery_rounds_per_arm_trial": 1216,
+      "max_state_error": 1.3877787807814457e-16,
+      "max_probability_error": 0.0,
+      "argmax_matches": 32,
+      "times": {
+        "complex_batch_reference": [
+          0.03697724099993138,
+          0.040276634999827365,
+          0.031458858999940276
+        ],
+        "prior_real_native": [
+          0.012117820999719697,
+          0.013246615999833011,
+          0.009961939000277198
+        ],
+        "native_real_gates": [
+          0.009112768999784748,
+          0.010626236000007339,
+          0.00898138500042478
+        ],
+        "native_gates_fused_X7": [
+          0.009497740000369959,
+          0.01003307400014819,
+          0.008676771999944322
+        ]
+      },
+      "storage": {
+        "complex_batch_reference": {
+          "logical_bytes": 131072,
+          "native_frame_payload_bytes": null
+        },
+        "prior_real_native": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": 33072
+        },
+        "native_real_gates": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": 33072
+        },
+        "native_gates_fused_X7": {
+          "logical_bytes": 65536,
+          "native_frame_payload_bytes": 33072
+        }
+      },
+      "speedup_vs_prior_real_native": {
+        "complex_batch_reference": 0.3277102529023781,
+        "prior_real_native": 1.0,
+        "native_real_gates": 1.3297627757277652,
+        "native_gates_fused_X7": 1.2758636264256213
+      },
+      "metric": {
+        "nll": 2.5740461344591785,
+        "perplexity": 13.118797619474613,
+        "accuracy": 0.2820790471034109,
+        "targets": 1847
+      }
+    }
+  },
+  "matched_X7_queries": {
+    "0": {
+      "queries": 512,
+      "admitted": 512,
+      "residual_logical_failures": 0,
+      "times": {
+        "old": [
+          9.399600003234809e-05,
+          5.8709999848360894e-05,
+          4.692800030170474e-05,
+          0.00027038600001105806,
+          5.649600007018307e-05
+        ],
+        "fused": [
+          4.742900000564987e-05,
+          7.861699987188331e-05,
+          3.685000001496519e-05,
+          5.0534999900264665e-05,
+          3.89330002690258e-05
+        ]
+      },
+      "speedup": 1.2378502570445762
+    },
+    "5": {
+      "queries": 512,
+      "admitted": 512,
+      "residual_logical_failures": 0,
+      "times": {
+        "old": [
+          0.00046756599977015867,
+          0.0006196310000632366,
+          0.0005227999999988242,
+          0.0005096449999655306,
+          0.0005594089998339768
+        ],
+        "fused": [
+          0.00047210399998220964,
+          0.0005168489997231518,
+          0.0004123630001231504,
+          0.0005179009999665141,
+          0.0007377520000773075
+        ]
+      },
+      "speedup": 1.0115140017275066
+    },
+    "7": {
+      "queries": 512,
+      "admitted": 512,
+      "residual_logical_failures": 21,
+      "times": {
+        "old": [
+          0.044249089999993885,
+          0.04150140999990981,
+          0.0397114759998658,
+          0.04260302500006219,
+          0.04163924899967242
+        ],
+        "fused": [
+          0.016702814000382205,
+          0.0166816240002845,
+          0.016761573000167118,
+          0.015238801000123203,
+          0.016228654000315146
+        ]
+      },
+      "speedup": 2.49611482664771
+    },
+    "10": {
+      "queries": 512,
+      "admitted": 35,
+      "residual_logical_failures": 35,
+      "times": {
+        "old": [
+          0.04063964500028305,
+          0.03484070700005759,
+          0.032473120000304334,
+          0.034181722000084847,
+          0.04164061799974661
+        ],
+        "fused": [
+          0.021488778000275488,
+          0.01871623700026248,
+          0.01731170499988366,
+          0.01714736699977948,
+          0.014558024000052683
+        ]
+      },
+      "speedup": 2.01255202767675
+    }
+  },
+  "scope": "Actual selected twelve-site 64-data/12-logical affine sector. Identical fault patterns and X7/Z4 decoder decisions per matched comparison; prior real/native vs in-place native real gates and fused X7. Three cyclic-order model trials including frame/state setup; shared decoder setup excluded. Physical weight<=5 guaranteed; weight7 query admissions not universal logical success. No physical extraction, hardware or general state speed claim."
+}
