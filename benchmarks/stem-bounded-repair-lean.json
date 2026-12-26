@@ -1,0 +1,25 @@
+{
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "files": {
+    "benchmarks/stem-bounded-repair-proofs.lean": {
+      "sha256": "d7353e3a5abfd2705dc4b365c55fe6f2a4f4c29f6fabdd6671234c9bcd5eddea",
+      "declarations": 620,
+      "exit_code": 0,
+      "axiom_free": 620,
+      "seconds": 3.4594820300001174,
+      "errors": ""
+    }
+  },
+  "negative_controls": {
+    "bad_proof": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmp2l9aj6vr/Negative.lean:3:49: error: type mismatch\n  h\nhas type\n  P : Prop\nbut is expected to have type\n  Q : Prop\n"
+    },
+    "sorry": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmp2l9aj6vr/Negative.lean:2:8: error: declaration uses 'sorry'\n"
+    }
+  }
+}
