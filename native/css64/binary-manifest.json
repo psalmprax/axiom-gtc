@@ -1,0 +1,21 @@
+{
+  "schema": "axiom-gtc.css64-native.v1",
+  "source_GTC_commit": "dc11ada12d7798e27bcbcd817ee48a290a9ca851",
+  "binary_path": "native/css64/bin/linux-x86_64/css64",
+  "binary_sha256": "659fffeb54331d2fa68482e53039226bb3c533a1936936e9040fdbb80da42a3f",
+  "binary_size_bytes": 22696,
+  "git_executable_mode": "100755",
+  "target": "Linux x86_64 (ELF PIE, stripped, dynamic glibc >= 2.35; no GPU/AVX requirement)",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "compiler_flags": "-O3 -std=c11 -Wall -Wextra -Werror -Wl,--build-id=none -s -lm",
+  "source_sha256": {
+    "native/css64/css64.c": "72c6494987c00c13e6e38fec9396e65c0620d98b15efe888ec1bd1c711706368",
+    "native/css64/geometry.h": "c9ad0fc1bbe2b57a2523652ec1399881d7e2ed307339485ae0489bd943784e96",
+    "native/css64/verify_geometry.py": "308a79bf38b3f67894ce042d33220d8cc2f0746396f51bc4cda30cecc7f217cc",
+    "native/css64/build.sh": "87eb4725fe4bee8c30fd8c19ee8dfab5e10d0a019e52e6ac9246fbe425cf0ac4",
+    "src/axiom_gtc/css_code_sector.py": "2f104c16cd194c77df856a6bd0ca5cdfaf58816b2d3a23f405a93092ff073f79"
+  },
+  "build_reproduced_byte_identical": true,
+  "windows_native_binary": false,
+  "scope": "Fixed cyclic CSS sector; ideal Pauli/syndrome, numeric amplitudes and abstract logical gates, radius-three bounded decoder. No full arbitrary materialization or hardware claim."
+}
