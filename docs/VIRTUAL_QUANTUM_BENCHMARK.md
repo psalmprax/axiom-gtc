@@ -30,3 +30,5 @@ PYTHONPATH=src OPENBLAS_NUM_THREADS=1 python benchmarks/virtual_quantum_benchmar
 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -p test_virtual_quantum_benchmark.py
 ```
 The pinned receipt is `benchmarks/virtual-quantum-benchmark.json`. This is a research sidecar, not a new execution default or production release.
+
+The subsequent [QEC code-sector optimization](QEC_CODE_SECTOR_OPTIMIZATION.md) uses APEDP’s selected unequal-block 64-data/one-logical code for a bounded, substantially cheaper simulation route.
