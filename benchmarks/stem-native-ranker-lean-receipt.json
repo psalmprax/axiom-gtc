@@ -1,0 +1,35 @@
+{
+  "files": {
+    "benchmarks/stem-native-ranker-proofs.lean": {
+      "sha256": "673b7920fa8d0eba73dbf5bfd5ac484d8926363fb9b5bfdb6108cba5c4ff1863",
+      "declarations": 1410,
+      "axiom_free": 1410,
+      "exit_code": 0,
+      "chunks": 6,
+      "chunk_size": 250,
+      "chunk_errors": []
+    },
+    "benchmarks/stem-native-ranker-fresh-proofs.lean": {
+      "sha256": "b32d44e3cd8c307d66fd7bb45b985533312ff6802e3c903085c734449eb39210",
+      "declarations": 3277,
+      "axiom_free": 3277,
+      "exit_code": 0,
+      "chunks": 14,
+      "chunk_size": 250,
+      "chunk_errors": []
+    }
+  },
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "negative_controls": {
+    "bad_proof": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmp5pt0tjbe/Negative.lean:3:49: error: type mismatch\n  h\nhas type\n  P : Prop\nbut is expected to have type\n  Q : Prop\n"
+    },
+    "sorry": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmp5pt0tjbe/Negative.lean:2:8: error: declaration uses 'sorry'\n"
+    }
+  }
+}

@@ -1,0 +1,1453 @@
+{
+  "scope": "Fourth fresh synthetic constructive formula panel alpha-disjoint from training, validation and all prior panels; no retraining. Five cold interleaved timing repeats, same 128-node cap. Both native modes use identical structural memoization and lazy tier evaluation.",
+  "alpha_distinct": 120,
+  "alpha_overlap": 0,
+  "fresh_sha256": "d3362a09f47151b77833a1d14c66b8bd9b9683fe49fbc5ee381a292b9d0ca921",
+  "results": {
+    "strict": {
+      "structural": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 113,
+            "nodes": 2503,
+            "failed_nodes": 896,
+            "seconds": 0.02408261000005041
+          },
+          {
+            "cases": 120,
+            "proved": 113,
+            "nodes": 2503,
+            "failed_nodes": 896,
+            "seconds": 0.01689527899998211
+          },
+          {
+            "cases": 120,
+            "proved": 113,
+            "nodes": 2503,
+            "failed_nodes": 896,
+            "seconds": 0.020435072999930526
+          },
+          {
+            "cases": 120,
+            "proved": 113,
+            "nodes": 2503,
+            "failed_nodes": 896,
+            "seconds": 0.01988943100002416
+          },
+          {
+            "cases": 120,
+            "proved": 113,
+            "nodes": 2503,
+            "failed_nodes": 896,
+            "seconds": 0.022530721999942216
+          }
+        ],
+        "median_seconds": 0.020435072999930526
+      },
+      "closure_heuristic": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 111,
+            "nodes": 2214,
+            "failed_nodes": 1152,
+            "seconds": 0.14728700099999514
+          },
+          {
+            "cases": 120,
+            "proved": 111,
+            "nodes": 2214,
+            "failed_nodes": 1152,
+            "seconds": 0.04862829800003965
+          },
+          {
+            "cases": 120,
+            "proved": 111,
+            "nodes": 2214,
+            "failed_nodes": 1152,
+            "seconds": 0.048233022999966124
+          },
+          {
+            "cases": 120,
+            "proved": 111,
+            "nodes": 2214,
+            "failed_nodes": 1152,
+            "seconds": 0.04135688900009882
+          },
+          {
+            "cases": 120,
+            "proved": 111,
+            "nodes": 2214,
+            "failed_nodes": 1152,
+            "seconds": 0.043868186000054266
+          }
+        ],
+        "median_seconds": 0.048233022999966124
+      },
+      "hybrid_261264_torch": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.2042526050000788,
+            "calls": 339,
+            "scores": 932,
+            "skips": 445
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.1950822920000519,
+            "calls": 339,
+            "scores": 932,
+            "skips": 445
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.21310551200008376,
+            "calls": 339,
+            "scores": 932,
+            "skips": 445
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.18351439699995353,
+            "calls": 339,
+            "scores": 932,
+            "skips": 445
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.2186805930000446,
+            "calls": 339,
+            "scores": 932,
+            "skips": 445
+          }
+        ],
+        "median_seconds": 0.2042526050000788
+      },
+      "hybrid_261264_native": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.07391724900003283,
+            "calls": 339,
+            "scores": 932,
+            "skips": 445
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.07970422699997926,
+            "calls": 339,
+            "scores": 932,
+            "skips": 445
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.09615892899989831,
+            "calls": 339,
+            "scores": 932,
+            "skips": 445
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.12154935600005956,
+            "calls": 339,
+            "scores": 932,
+            "skips": 445
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.09249260799992953,
+            "calls": 339,
+            "scores": 932,
+            "skips": 445
+          }
+        ],
+        "median_seconds": 0.09249260799992953
+      },
+      "hybrid_261264_lazy": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.05736940199994933,
+            "calls": 225,
+            "scores": 594
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.07516964700005246,
+            "calls": 225,
+            "scores": 594
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.06672423800000615,
+            "calls": 225,
+            "scores": 594
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.08029327200006264,
+            "calls": 225,
+            "scores": 594
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1452,
+            "failed_nodes": 256,
+            "seconds": 0.1256795519999514,
+            "calls": 225,
+            "scores": 594
+          }
+        ],
+        "median_seconds": 0.07516964700005246
+      },
+      "classical_261264_torch": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.1403471679999484,
+            "calls": 348,
+            "scores": 956,
+            "skips": 404
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.1451931589999731,
+            "calls": 348,
+            "scores": 956,
+            "skips": 404
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.14185029199995824,
+            "calls": 348,
+            "scores": 956,
+            "skips": 404
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.17516739400002734,
+            "calls": 348,
+            "scores": 956,
+            "skips": 404
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.2051808800000572,
+            "calls": 348,
+            "scores": 956,
+            "skips": 404
+          }
+        ],
+        "median_seconds": 0.1451931589999731
+      },
+      "classical_261264_native": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.08347147699998914,
+            "calls": 348,
+            "scores": 956,
+            "skips": 404
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.07823336000001291,
+            "calls": 348,
+            "scores": 956,
+            "skips": 404
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.08162685000002057,
+            "calls": 348,
+            "scores": 956,
+            "skips": 404
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.12294071899998471,
+            "calls": 348,
+            "scores": 956,
+            "skips": 404
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.13046555300002183,
+            "calls": 348,
+            "scores": 956,
+            "skips": 404
+          }
+        ],
+        "median_seconds": 0.08347147699998914
+      },
+      "classical_261264_lazy": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.06569282100008422,
+            "calls": 230,
+            "scores": 610
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.061449064999919756,
+            "calls": 230,
+            "scores": 610
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.05695992500000102,
+            "calls": 230,
+            "scores": 610
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.06973712499996054,
+            "calls": 230,
+            "scores": 610
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1494,
+            "failed_nodes": 384,
+            "seconds": 0.0858472710000342,
+            "calls": 230,
+            "scores": 610
+          }
+        ],
+        "median_seconds": 0.06569282100008422
+      },
+      "hybrid_261265_torch": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.18192002499995397,
+            "calls": 340,
+            "scores": 936,
+            "skips": 438
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.1857582000000093,
+            "calls": 340,
+            "scores": 936,
+            "skips": 438
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.20156234899991432,
+            "calls": 340,
+            "scores": 936,
+            "skips": 438
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.24773545300001842,
+            "calls": 340,
+            "scores": 936,
+            "skips": 438
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.20525233199998638,
+            "calls": 340,
+            "scores": 936,
+            "skips": 438
+          }
+        ],
+        "median_seconds": 0.20156234899991432
+      },
+      "hybrid_261265_native": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.07478519500000402,
+            "calls": 340,
+            "scores": 936,
+            "skips": 438
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.08583689099998537,
+            "calls": 340,
+            "scores": 936,
+            "skips": 438
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.08243272100003196,
+            "calls": 340,
+            "scores": 936,
+            "skips": 438
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.21838080700001683,
+            "calls": 340,
+            "scores": 936,
+            "skips": 438
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.08587855000007494,
+            "calls": 340,
+            "scores": 936,
+            "skips": 438
+          }
+        ],
+        "median_seconds": 0.08583689099998537
+      },
+      "hybrid_261265_lazy": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.07113612600005581,
+            "calls": 222,
+            "scores": 588
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.21754192699995656,
+            "calls": 222,
+            "scores": 588
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.06598640499998965,
+            "calls": 222,
+            "scores": 588
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.0798825440000428,
+            "calls": 222,
+            "scores": 588
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1429,
+            "failed_nodes": 256,
+            "seconds": 0.07387268599995878,
+            "calls": 222,
+            "scores": 588
+          }
+        ],
+        "median_seconds": 0.07387268599995878
+      },
+      "classical_261265_torch": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.11788030799993976,
+            "calls": 305,
+            "scores": 875,
+            "skips": 358
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.11868529999992461,
+            "calls": 305,
+            "scores": 875,
+            "skips": 358
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.12536248799995064,
+            "calls": 305,
+            "scores": 875,
+            "skips": 358
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.15459133199999542,
+            "calls": 305,
+            "scores": 875,
+            "skips": 358
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.18562450199999603,
+            "calls": 305,
+            "scores": 875,
+            "skips": 358
+          }
+        ],
+        "median_seconds": 0.12536248799995064
+      },
+      "classical_261265_native": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.07652817199993933,
+            "calls": 305,
+            "scores": 875,
+            "skips": 358
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.08670972699997037,
+            "calls": 305,
+            "scores": 875,
+            "skips": 358
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.07391235000000052,
+            "calls": 305,
+            "scores": 875,
+            "skips": 358
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.07495966400006182,
+            "calls": 305,
+            "scores": 875,
+            "skips": 358
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.07142008900007113,
+            "calls": 305,
+            "scores": 875,
+            "skips": 358
+          }
+        ],
+        "median_seconds": 0.07495966400006182
+      },
+      "classical_261265_lazy": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.04836745800002973,
+            "calls": 187,
+            "scores": 525
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.04959231399993769,
+            "calls": 187,
+            "scores": 525
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.06207036800003607,
+            "calls": 187,
+            "scores": 525
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.05112701100006234,
+            "calls": 187,
+            "scores": 525
+          },
+          {
+            "cases": 120,
+            "proved": 117,
+            "nodes": 1437,
+            "failed_nodes": 384,
+            "seconds": 0.06420555600004718,
+            "calls": 187,
+            "scores": 525
+          }
+        ],
+        "median_seconds": 0.05112701100006234
+      }
+    },
+    "fresh": {
+      "structural": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 116,
+            "nodes": 2467,
+            "failed_nodes": 512,
+            "seconds": 0.025255719000028876
+          },
+          {
+            "cases": 120,
+            "proved": 116,
+            "nodes": 2467,
+            "failed_nodes": 512,
+            "seconds": 0.03281822499991449
+          },
+          {
+            "cases": 120,
+            "proved": 116,
+            "nodes": 2467,
+            "failed_nodes": 512,
+            "seconds": 0.026076524000018253
+          },
+          {
+            "cases": 120,
+            "proved": 116,
+            "nodes": 2467,
+            "failed_nodes": 512,
+            "seconds": 0.022099881999906756
+          },
+          {
+            "cases": 120,
+            "proved": 116,
+            "nodes": 2467,
+            "failed_nodes": 512,
+            "seconds": 0.021257665000007364
+          }
+        ],
+        "median_seconds": 0.025255719000028876
+      },
+      "closure_heuristic": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 111,
+            "nodes": 2141,
+            "failed_nodes": 1152,
+            "seconds": 0.0610583369999631
+          },
+          {
+            "cases": 120,
+            "proved": 111,
+            "nodes": 2141,
+            "failed_nodes": 1152,
+            "seconds": 0.04857752700002038
+          },
+          {
+            "cases": 120,
+            "proved": 111,
+            "nodes": 2141,
+            "failed_nodes": 1152,
+            "seconds": 0.04914779600005659
+          },
+          {
+            "cases": 120,
+            "proved": 111,
+            "nodes": 2141,
+            "failed_nodes": 1152,
+            "seconds": 0.05379640900002869
+          },
+          {
+            "cases": 120,
+            "proved": 111,
+            "nodes": 2141,
+            "failed_nodes": 1152,
+            "seconds": 0.04393210500006717
+          }
+        ],
+        "median_seconds": 0.04914779600005659
+      },
+      "hybrid_261264_torch": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.19446507400004975,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.24132196799996564,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.21672030799993536,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.23438487300006727,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.18414312499999141,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          }
+        ],
+        "median_seconds": 0.21672030799993536
+      },
+      "hybrid_261264_native": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.07225272900006985,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.09100047000003997,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.09297119799998654,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.06047149999994872,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.06807603000004292,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          }
+        ],
+        "median_seconds": 0.07225272900006985
+      },
+      "hybrid_261264_lazy": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.04684836300009465,
+            "calls": 163,
+            "scores": 443
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.05697871000006671,
+            "calls": 163,
+            "scores": 443
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.07043196799997986,
+            "calls": 163,
+            "scores": 443
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.03816958099992007,
+            "calls": 163,
+            "scores": 443
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.043456278999997267,
+            "calls": 163,
+            "scores": 443
+          }
+        ],
+        "median_seconds": 0.04684836300009465
+      },
+      "classical_261264_torch": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.11700224499998058,
+            "calls": 285,
+            "scores": 811,
+            "skips": 367
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.14364015800003926,
+            "calls": 285,
+            "scores": 811,
+            "skips": 367
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.13450525899997956,
+            "calls": 285,
+            "scores": 811,
+            "skips": 367
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.13759190500002205,
+            "calls": 285,
+            "scores": 811,
+            "skips": 367
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.10939248099998622,
+            "calls": 285,
+            "scores": 811,
+            "skips": 367
+          }
+        ],
+        "median_seconds": 0.13450525899997956
+      },
+      "classical_261264_native": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.07409689700000399,
+            "calls": 285,
+            "scores": 811,
+            "skips": 367
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.0885609279999926,
+            "calls": 285,
+            "scores": 811,
+            "skips": 367
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.05790858699992896,
+            "calls": 285,
+            "scores": 811,
+            "skips": 367
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.07483652400003393,
+            "calls": 285,
+            "scores": 811,
+            "skips": 367
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.0755539190000718,
+            "calls": 285,
+            "scores": 811,
+            "skips": 367
+          }
+        ],
+        "median_seconds": 0.07483652400003393
+      },
+      "classical_261264_lazy": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.04604429400001209,
+            "calls": 162,
+            "scores": 441
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.06030114800000774,
+            "calls": 162,
+            "scores": 441
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.045342935000007856,
+            "calls": 162,
+            "scores": 441
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.05121737000001758,
+            "calls": 162,
+            "scores": 441
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1344,
+            "failed_nodes": 256,
+            "seconds": 0.057561124000017116,
+            "calls": 162,
+            "scores": 441
+          }
+        ],
+        "median_seconds": 0.05121737000001758
+      },
+      "hybrid_261265_torch": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1349,
+            "failed_nodes": 256,
+            "seconds": 0.2932865650000167,
+            "calls": 284,
+            "scores": 813,
+            "skips": 369
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1349,
+            "failed_nodes": 256,
+            "seconds": 0.19558352199999263,
+            "calls": 284,
+            "scores": 813,
+            "skips": 369
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1349,
+            "failed_nodes": 256,
+            "seconds": 0.13844635599991761,
+            "calls": 284,
+            "scores": 813,
+            "skips": 369
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1349,
+            "failed_nodes": 256,
+            "seconds": 0.15130832299996655,
+            "calls": 284,
+            "scores": 813,
+            "skips": 369
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1349,
+            "failed_nodes": 256,
+            "seconds": 0.1564779920000774,
+            "calls": 284,
+            "scores": 813,
+            "skips": 369
+          }
+        ],
+        "median_seconds": 0.1564779920000774
+      },
+      "hybrid_261265_native": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.0971739520000483,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.08840653799995835,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.05946453299998211,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.2797728900000038,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.06966576199999963,
+            "calls": 285,
+            "scores": 815,
+            "skips": 368
+          }
+        ],
+        "median_seconds": 0.08840653799995835
+      },
+      "hybrid_261265_lazy": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.050480709999987994,
+            "calls": 163,
+            "scores": 443
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.06598710299999766,
+            "calls": 163,
+            "scores": 443
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.05241876000002321,
+            "calls": 163,
+            "scores": 443
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.045256072000029235,
+            "calls": 163,
+            "scores": 443
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1351,
+            "failed_nodes": 256,
+            "seconds": 0.05616276499995365,
+            "calls": 163,
+            "scores": 443
+          }
+        ],
+        "median_seconds": 0.05241876000002321
+      },
+      "classical_261265_torch": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.12470013699999072,
+            "calls": 293,
+            "scores": 841,
+            "skips": 369
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.15276764099996853,
+            "calls": 293,
+            "scores": 841,
+            "skips": 369
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.131771988999958,
+            "calls": 293,
+            "scores": 841,
+            "skips": 369
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.1208016000000498,
+            "calls": 293,
+            "scores": 841,
+            "skips": 369
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.1328406149999637,
+            "calls": 293,
+            "scores": 841,
+            "skips": 369
+          }
+        ],
+        "median_seconds": 0.131771988999958
+      },
+      "classical_261265_native": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.07403470999997808,
+            "calls": 293,
+            "scores": 841,
+            "skips": 369
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.0873185340000191,
+            "calls": 293,
+            "scores": 841,
+            "skips": 369
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.07387723600004392,
+            "calls": 293,
+            "scores": 841,
+            "skips": 369
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.07813409900006718,
+            "calls": 293,
+            "scores": 841,
+            "skips": 369
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.08101997400001437,
+            "calls": 293,
+            "scores": 841,
+            "skips": 369
+          }
+        ],
+        "median_seconds": 0.07813409900006718
+      },
+      "classical_261265_lazy": {
+        "runs": [
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.057473218000041015,
+            "calls": 167,
+            "scores": 457
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.09044022000000496,
+            "calls": 167,
+            "scores": 457
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.04459509399998751,
+            "calls": 167,
+            "scores": 457
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.05946434199995565,
+            "calls": 167,
+            "scores": 457
+          },
+          {
+            "cases": 120,
+            "proved": 118,
+            "nodes": 1359,
+            "failed_nodes": 256,
+            "seconds": 0.0476108299999396,
+            "calls": 167,
+            "scores": 457
+          }
+        ],
+        "median_seconds": 0.057473218000041015
+      }
+    }
+  },
+  "lean_theorems_exported": 3277
+}
