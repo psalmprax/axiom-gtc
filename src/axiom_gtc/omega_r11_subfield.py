@@ -1,6 +1,7 @@
 """Experimental GF(2^24) via a GF(2^6) quartic projective tower.
-A 14-term local GF64 decomposition implies 98 terms globally; standard rank
-15 implies 105. External tensor certification required.
+A 14-term local GF64 decomposition would imply 98 terms, but the residual
+code packing bound excludes rank 14. Exact rank 15 gives 105 terms in this
+seven-evaluation architecture. External tensor certification required.
 """
 from functools import lru_cache
 from .omega_actual_tower import mul,powf,apply,invcols,horner,interp
@@ -9,7 +10,7 @@ from .omega_tower_field import tensor as small_tensor
 def tower_from_gf64(certificate,inner=None):
     if certificate['degree']!=24:raise ValueError('degree')
     terms=tuple(tuple(r) for r in (small_tensor(6) if inner is None else inner))
-    if not terms or len(terms)>64 or any(len(r)!=3 or any(type(v) is not int or not 0<v<64 for v in r) for r in terms):raise ValueError('inner terms')
+    if not 15<=len(terms)<=64 or any(len(r)!=3 or any(type(v) is not int or not 0<v<64 for v in r) for r in terms):raise ValueError('inner terms')
     for i in range(6):
         for j in range(6):
             v=0
