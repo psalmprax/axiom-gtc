@@ -1,0 +1,424 @@
+{
+  "scope": "exact ideal Fourier interferometers; translation symmetry suppression, not universal prime-index acceleration",
+  "source_sha256": {
+    "prime_photon.py": "0ab5f480717bda67244f30c2447f932bda31db6d4341609df6aaa82eca2cd7dd",
+    "benchmark.py": "61458ad3ef73e38a2698913f0724b1bc1a3d4ae2af2871d466593b9936ab52d3",
+    "test_prime_photon.py": "b1c6eddb79f03ed9e7efb2ef3181b5604f0420d28f81d71922b48f420d64cdc5"
+  },
+  "exhaustive": [
+    {
+      "modes": 6,
+      "photons": 3,
+      "period": 2,
+      "subgroup_order": 3,
+      "outputs": 56,
+      "provably_suppressed": 36,
+      "actual_zero": 36,
+      "exact_probability_mass": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "modes": 10,
+      "photons": 2,
+      "period": 5,
+      "subgroup_order": 2,
+      "outputs": 55,
+      "provably_suppressed": 25,
+      "actual_zero": 25,
+      "exact_probability_mass": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "modes": 15,
+      "photons": 3,
+      "period": 5,
+      "subgroup_order": 3,
+      "outputs": 680,
+      "provably_suppressed": 450,
+      "actual_zero": 450,
+      "exact_probability_mass": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "modes": 6,
+      "photons": 3,
+      "period": 6,
+      "subgroup_order": 1,
+      "outputs": 56,
+      "provably_suppressed": 0,
+      "actual_zero": 12,
+      "exact_probability_mass": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "modes": 7,
+      "photons": 3,
+      "period": 7,
+      "subgroup_order": 1,
+      "outputs": 84,
+      "provably_suppressed": 0,
+      "actual_zero": 0,
+      "exact_probability_mass": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "crt": [
+    {
+      "a": 2,
+      "b": 3,
+      "phase_checks": 36,
+      "all_matched": true,
+      "direct_single_photon_scalar_terms": 36,
+      "separable_scalar_terms": 30
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "phase_checks": 225,
+      "all_matched": true,
+      "direct_single_photon_scalar_terms": 225,
+      "separable_scalar_terms": 120
+    },
+    {
+      "a": 5,
+      "b": 7,
+      "phase_checks": 1225,
+      "all_matched": true,
+      "direct_single_photon_scalar_terms": 1225,
+      "separable_scalar_terms": 420
+    },
+    {
+      "a": 4,
+      "b": 9,
+      "phase_checks": 1296,
+      "all_matched": true,
+      "direct_single_photon_scalar_terms": 1296,
+      "separable_scalar_terms": 468
+    }
+  ],
+  "benchmark": [
+    {
+      "modes": 30,
+      "photons": 5,
+      "prime_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "period": 6,
+      "subgroup_order": 5,
+      "inputs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seed": 83130,
+      "queries": 384,
+      "proved_suppressed": 319,
+      "actual_zero": 319,
+      "independent_permutations": 64,
+      "raw_seconds": 0.05866719699997702,
+      "filtered_seconds": 0.010552363999977388,
+      "ratio": 5.559625975762658
+    },
+    {
+      "modes": 30,
+      "photons": 5,
+      "prime_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "period": 30,
+      "subgroup_order": 1,
+      "inputs": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "seed": 83130,
+      "queries": 384,
+      "proved_suppressed": 0,
+      "actual_zero": 0,
+      "independent_permutations": 64,
+      "raw_seconds": 0.06632625799989,
+      "filtered_seconds": 0.06884319799996774,
+      "ratio": 0.9634395252806397
+    },
+    {
+      "modes": 35,
+      "photons": 7,
+      "prime_factors": [
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "period": 5,
+      "subgroup_order": 7,
+      "inputs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seed": 83135,
+      "queries": 384,
+      "proved_suppressed": 335,
+      "actual_zero": 335,
+      "independent_permutations": 64,
+      "raw_seconds": 0.3695974980000756,
+      "filtered_seconds": 0.06647453400000813,
+      "ratio": 5.559986294902501
+    },
+    {
+      "modes": 35,
+      "photons": 7,
+      "prime_factors": [
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "period": 35,
+      "subgroup_order": 1,
+      "inputs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "seed": 83135,
+      "queries": 384,
+      "proved_suppressed": 0,
+      "actual_zero": 0,
+      "independent_permutations": 64,
+      "raw_seconds": 0.5352675530000397,
+      "filtered_seconds": 0.5369465229998696,
+      "ratio": 0.9968731150535259
+    },
+    {
+      "modes": 37,
+      "photons": 7,
+      "prime_factors": [
+        [
+          37,
+          1
+        ]
+      ],
+      "period": 37,
+      "subgroup_order": 1,
+      "inputs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "seed": 83137,
+      "queries": 384,
+      "proved_suppressed": 0,
+      "actual_zero": 0,
+      "independent_permutations": 64,
+      "raw_seconds": 0.560438922000003,
+      "filtered_seconds": 0.5620829060001142,
+      "ratio": 0.9970751930319138
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "scope": "ideal passive connected multi-layer matchings exact Gaussian integer amplitudes; bounded low-frontier output queries",
+  "source_sha256": {
+    "frontier.py": "58813e54017c5d9116fa1916403726614d844b21bd5ac20aa1b230b64e96a905",
+    "test_frontier.py": "0b4509ef0a25653f0dd7c8d8323c3eab7713733f0a9f19cb75b099a03e04f75f",
+    "benchmark.py": "9930e6a98cf0c9952b9f72172aca03475c3b70b7d7151d39d4125e6ffac80341"
+  },
+  "cases": [
+    {
+      "modes": 6,
+      "depth": 4,
+      "photons": 3,
+      "complex": true,
+      "seed": 6300,
+      "query_count": 16,
+      "nonzero": 16,
+      "reference_final_rows": 56,
+      "reference_peak_rows": 56,
+      "reference_exact_mass": "1",
+      "extra_reference_support_checks": 32,
+      "direct": {
+        "seconds": [
+          0.003893043999994461,
+          0.0028973089999908552,
+          0.0034297419999802514
+        ],
+        "median_seconds": 0.0034297419999802514,
+        "peak_python_bytes": 34144
+      },
+      "compact": {
+        "seconds": [
+          0.02137117600000238,
+          0.02037097099997709,
+          0.02315803499999447
+        ],
+        "median_seconds": 0.02137117600000238,
+        "peak_python_bytes": 84576
+      },
+      "time_ratio": 0.16048447684768818,
+      "python_peak_ratio": 0.4037079076806659,
+      "max_factor_rows": 42,
+      "max_frontier_variables": 9
+    },
+    {
+      "modes": 10,
+      "depth": 4,
+      "photons": 5,
+      "complex": true,
+      "seed": 6301,
+      "query_count": 16,
+      "nonzero": 16,
+      "reference_final_rows": 1967,
+      "reference_peak_rows": 1967,
+      "reference_exact_mass": "1",
+      "extra_reference_support_checks": 32,
+      "direct": {
+        "seconds": [
+          0.1266039120000073,
+          0.1509067250000271,
+          0.15825407699998095
+        ],
+        "median_seconds": 0.1509067250000271,
+        "peak_python_bytes": 846396
+      },
+      "compact": {
+        "seconds": [
+          0.06788941799999293,
+          0.052292329000010795,
+          0.04524228899998661
+        ],
+        "median_seconds": 0.052292329000010795,
+        "peak_python_bytes": 114208
+      },
+      "time_ratio": 2.885829105068087,
+      "python_peak_ratio": 7.411004483048473,
+      "max_factor_rows": 62,
+      "max_frontier_variables": 9
+    },
+    {
+      "modes": 10,
+      "depth": 3,
+      "photons": 10,
+      "complex": false,
+      "seed": 6302,
+      "query_count": 16,
+      "nonzero": 8,
+      "reference_final_rows": 49202,
+      "reference_peak_rows": 49202,
+      "reference_exact_mass": "1",
+      "extra_reference_support_checks": 32,
+      "direct": {
+        "seconds": [
+          0.3803336849999823,
+          0.417943068999989,
+          0.6085833689999731
+        ],
+        "median_seconds": 0.417943068999989,
+        "peak_python_bytes": 18354904
+      },
+      "compact": {
+        "seconds": [
+          0.023815431000002718,
+          0.0207878580000056,
+          0.02181375099996785
+        ],
+        "median_seconds": 0.02181375099996785,
+        "peak_python_bytes": 74332
+      },
+      "time_ratio": 19.15961491449155,
+      "python_peak_ratio": 246.93138890383685,
+      "max_factor_rows": 24,
+      "max_frontier_variables": 6
+    },
+    {
+      "modes": 12,
+      "depth": 5,
+      "photons": 6,
+      "complex": false,
+      "seed": 6303,
+      "query_count": 16,
+      "nonzero": 15,
+      "reference_final_rows": 11387,
+      "reference_peak_rows": 11387,
+      "reference_exact_mass": "1",
+      "extra_reference_support_checks": 32,
+      "direct": {
+        "seconds": [
+          0.6324486970000294,
+          0.6458336499999859,
+          0.650701631000004
+        ],
+        "median_seconds": 0.6458336499999859,
+        "peak_python_bytes": 5456424
+      },
+      "compact": {
+        "seconds": [
+          0.12627745300000015,
+          0.12736003999998502,
+          0.13272084000004725
+        ],
+        "median_seconds": 0.12736003999998502,
+        "peak_python_bytes": 589332
+      },
+      "time_ratio": 5.07092844820135,
+      "python_peak_ratio": 9.258658956241982,
+      "max_factor_rows": 1125,
+      "max_frontier_variables": 12
+    },
+    {
+      "modes": 14,
+      "depth": 4,
+      "photons": 7,
+      "complex": false,
+      "seed": 6304,
+      "query_count": 16,
+      "nonzero": 15,
+      "reference_final_rows": 64493,
+      "reference_peak_rows": 64493,
+      "reference_exact_mass": "1",
+      "extra_reference_support_checks": 32,
+      "direct": {
+        "seconds": [
+          1.9322413040000015,
+          1.6800712049999902,
+          2.0022422819999974
+        ],
+        "median_seconds": 1.9322413040000015,
+        "peak_python_bytes": 29170116
+      },
+      "compact": {
+        "seconds": [
+          0.07502360899997029,
+          0.04946299599998838,
+          0.051662054000019
+        ],
+        "median_seconds": 0.051662054000019,
+        "peak_python_bytes": 157896
+      },
+      "time_ratio": 37.40155790165236,
+      "python_peak_ratio": 184.74259005927954,
+      "max_factor_rows": 51,
+      "max_frontier_variables": 9
+    }
+  ],
+  "larger": [
+    {
+      "modes": 64,
+      "depth": 4,
+      "photons": 32,
+      "query_count": 8,
+      "nonzero": 7,
+      "max_factor_rows": 29,
+      "max_frontier_variables": 9,
+      "timing": {
+        "seconds": [
+          0.1485254609999629,
+          0.14796313200002942,
+          0.17001386600003343
+        ],
+        "median_seconds": 0.1485254609999629,
+        "peak_python_bytes": 801256
+      },
+      "coefficients": [
+        [
+          -163296,
+          0
+        ],
+        [
+          0,
+          9720
+        ],
+        [
+          -22392,
+          0
+        ],
+        [
+          0,
+          5700
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -8128
+        ],
+        [
+          0,
+          4628736
+        ],
+        [
+          -9792,
+          0
+        ]
+      ],
+      "full_reference": "not run; no measured ratio nor full support"
+    },
+    {
+      "modes": 64,
+      "depth": 5,
+      "photons": 32,
+      "query_count": 8,
+      "nonzero": 3,
+      "max_factor_rows": 452,
+      "max_frontier_variables": 14,
+      "timing": {
+        "seconds": [
+          0.6516609939999967,
+          0.48744492800000216,
+          0.589383846999965
+        ],
+        "median_seconds": 0.589383846999965,
+        "peak_python_bytes": 842564
+      },
+      "coefficients": [
+        [
+          -99138048,
+          0
+        ],
+        [
+          -10463477760,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -8349696000,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "full_reference": "not run; no measured ratio nor full support"
+    },
+    {
+      "modes": 96,
+      "depth": 4,
+      "photons": 48,
+      "query_count": 8,
+      "nonzero": 6,
+      "max_factor_rows": 28,
+      "max_frontier_variables": 9,
+      "timing": {
+        "seconds": [
+          0.27217046700002356,
+          0.24181387499999119,
+          0.24435483000002023
+        ],
+        "median_seconds": 0.24435483000002023,
+        "peak_python_bytes": 533080
+      },
+      "coefficients": [
+        [
+          -208230400,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          30979584
+        ],
+        [
+          0,
+          -329280
+        ],
+        [
+          0,
+          -16489267200
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          13280000
+        ],
+        [
+          226437120,
+          0
+        ]
+      ],
+      "full_reference": "not run; no measured ratio nor full support"
+    }
+  ]
+}

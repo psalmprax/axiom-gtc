@@ -1,0 +1,1264 @@
+{
+  "scope": "Exact optical portfolio on fixed mixed workloads; no universal speedup, hardware, physical discovery claim",
+  "fixture_sha256": "305a37747b4718be612a52c7a7f30be122a4b615ff03bfa3d046f6dcee0b913e",
+  "source_sha256": {
+    "compiler.py": "0cfce9055b3befae284459c14b9cd216f990adca88581c3b1c6df9f3752f2bc7",
+    "benchmark.py": "c2bb47a2f6a718f7b1614f6bd9787f7b8381163e17b12a49fb952718fffc2b1d",
+    "fixtures.py": "899ecf51080818030a51db64f267f54ad9db38dc0a44c2df21a6c4566f58bd1f",
+    "frontier.py": "58813e54017c5d9116fa1916403726614d844b21bd5ac20aa1b230b64e96a905",
+    "symmetry.py": "18c59271b0fe20283cc506fec49ff76e3e4aab4179d7b8f28ccb3ff2a0c09431",
+    "constants.py": "66a228a41ae4abca439cdae0566bde47eb3a00b71f0abab2ffb068d8f6c7ccc9",
+    "prime_photon.py": "0ab5f480717bda67244f30c2447f932bda31db6d4341609df6aaa82eca2cd7dd"
+  },
+  "cases": [
+    {
+      "name": "A01",
+      "kind": "paired",
+      "domain": "gaussian",
+      "modes": 64,
+      "photons": 64,
+      "queries": 192,
+      "independent_checks": 192,
+      "output_sha256": "32114975b772d356c9fdd6d929dd86d805e8ca3bf1ff9144ac2e0706ee81d00d",
+      "automatic": {
+        "seconds": [
+          0.01042880300019533,
+          0.00876511299975391,
+          0.009884209000119881
+        ],
+        "median": 0.009884209000119881,
+        "stats": {
+          "route": "factor",
+          "blocks": 32,
+          "unique_local_plans": 1,
+          "local_routes": [
+            "permanent"
+          ],
+          "cache_hits": 4653,
+          "symmetry_zeros": 0,
+          "exact_fallbacks": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "frontier": {
+          "seconds": [
+            0.020060542000010173,
+            0.025534321000122873,
+            0.02008419599997069
+          ],
+          "median": 0.02008419599997069,
+          "stats": {
+            "route": "frontier",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "frontier"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "factor": {
+          "seconds": [
+            0.011416995000217867,
+            0.010328485999707482,
+            0.011667751999993925
+          ],
+          "median": 0.011416995000217867,
+          "stats": {
+            "route": "factor",
+            "blocks": 32,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "permanent"
+            ],
+            "cache_hits": 4653,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "factor",
+      "automatic_over_best_time": 0.8657452333062478
+    },
+    {
+      "name": "A02",
+      "kind": "mixed-blocks",
+      "domain": "gaussian",
+      "modes": 18,
+      "photons": 9,
+      "queries": 128,
+      "independent_checks": 128,
+      "output_sha256": "c2f1b8c123ee1ed147ca7e751310f84dd9bdf4832b356b3e2657f2b5641b7239",
+      "automatic": {
+        "seconds": [
+          0.0035463680001157627,
+          0.003911678999884316,
+          0.003380518999620108
+        ],
+        "median": 0.0035463680001157627,
+        "stats": {
+          "route": "factor",
+          "blocks": 3,
+          "unique_local_plans": 1,
+          "local_routes": [
+            "sym-permanent"
+          ],
+          "cache_hits": 272,
+          "symmetry_zeros": 0,
+          "exact_fallbacks": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "frontier": {
+          "seconds": [
+            0.25560567399998035,
+            0.21277433200020823,
+            0.2697448029998668
+          ],
+          "median": 0.25560567399998035,
+          "stats": {
+            "route": "frontier",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "frontier"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "permanent": {
+          "seconds": [
+            0.041456491999724676,
+            0.054874152000138565,
+            0.03869609799994578
+          ],
+          "median": 0.041456491999724676,
+          "stats": {
+            "route": "permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "permanent"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "sym-permanent": {
+          "seconds": [
+            0.03521652899962646,
+            0.04441379300033077,
+            0.0452270480000152
+          ],
+          "median": 0.04441379300033077,
+          "stats": {
+            "route": "sym-permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "sym-permanent"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "factor": {
+          "seconds": [
+            0.005254000000149972,
+            0.005027098000027763,
+            0.005078101999970386
+          ],
+          "median": 0.005078101999970386,
+          "stats": {
+            "route": "factor",
+            "blocks": 3,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "sym-permanent"
+            ],
+            "cache_hits": 272,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "factor",
+      "automatic_over_best_time": 0.6983648615440265
+    },
+    {
+      "name": "B01",
+      "kind": "ring",
+      "domain": "gaussian",
+      "modes": 8,
+      "photons": 4,
+      "queries": 128,
+      "independent_checks": 128,
+      "output_sha256": "7546eaa6276ab5d74e1dc6e0e3a73e84270486a7e9288c49dedf6da24cb711c4",
+      "automatic": {
+        "seconds": [
+          0.014848588999939238,
+          0.014594534000025305,
+          0.01239241299981586
+        ],
+        "median": 0.014594534000025305,
+        "stats": {
+          "route": "sym-permanent",
+          "blocks": 1,
+          "unique_local_plans": 1,
+          "local_routes": [
+            "sym-permanent"
+          ],
+          "cache_hits": 27,
+          "symmetry_zeros": 0,
+          "exact_fallbacks": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "frontier": {
+          "seconds": [
+            0.22251056499999322,
+            0.24049416799971368,
+            0.21309453000003487
+          ],
+          "median": 0.22251056499999322,
+          "stats": {
+            "route": "frontier",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "frontier"
+            ],
+            "cache_hits": 27,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "permanent": {
+          "seconds": [
+            0.013441348000014841,
+            0.014007170999775553,
+            0.014023693000126514
+          ],
+          "median": 0.014007170999775553,
+          "stats": {
+            "route": "permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "permanent"
+            ],
+            "cache_hits": 27,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "sym-permanent": {
+          "seconds": [
+            0.015115196999886393,
+            0.015288269999928161,
+            0.015239328000006935
+          ],
+          "median": 0.015239328000006935,
+          "stats": {
+            "route": "sym-permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "sym-permanent"
+            ],
+            "cache_hits": 27,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "permanent",
+      "automatic_over_best_time": 1.0419330213259455
+    },
+    {
+      "name": "B02",
+      "kind": "ring",
+      "domain": "gaussian",
+      "modes": 10,
+      "photons": 10,
+      "queries": 16,
+      "independent_checks": 16,
+      "output_sha256": "301b834ed55454220354814d88e34c98fa99f0b364cfc4c807fb3e39e2ff046c",
+      "automatic": {
+        "seconds": [
+          0.030373830999906204,
+          0.029625365999891073,
+          0.02964761900011581
+        ],
+        "median": 0.02964761900011581,
+        "stats": {
+          "route": "frontier",
+          "blocks": 1,
+          "unique_local_plans": 1,
+          "local_routes": [
+            "frontier"
+          ],
+          "cache_hits": 0,
+          "symmetry_zeros": 0,
+          "exact_fallbacks": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "frontier": {
+          "seconds": [
+            0.02862576200004696,
+            0.027709295000022394,
+            0.02774776700016446
+          ],
+          "median": 0.02774776700016446,
+          "stats": {
+            "route": "frontier",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "frontier"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "permanent": {
+          "seconds": [
+            0.10792372100013381,
+            0.08340486899987809,
+            0.07879311399983635
+          ],
+          "median": 0.08340486899987809,
+          "stats": {
+            "route": "permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "permanent"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "sym-permanent": {
+          "seconds": [
+            0.08077824599968153,
+            0.11345497799993609,
+            0.10954923999997845
+          ],
+          "median": 0.10954923999997845,
+          "stats": {
+            "route": "sym-permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "sym-permanent"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "frontier",
+      "automatic_over_best_time": 1.0684686446999534
+    },
+    {
+      "name": "C01",
+      "kind": "cube",
+      "domain": "gaussian",
+      "modes": 16,
+      "photons": 4,
+      "queries": 256,
+      "independent_checks": 256,
+      "output_sha256": "b15e6483ca15fee4b620d8d5d2a31e82a79dd84a42fc92385b8198ef94ffe689",
+      "automatic": {
+        "seconds": [
+          0.012681201000305009,
+          0.012213688999963779,
+          0.013187184000344132
+        ],
+        "median": 0.012681201000305009,
+        "stats": {
+          "route": "sym-permanent",
+          "blocks": 1,
+          "unique_local_plans": 1,
+          "local_routes": [
+            "sym-permanent"
+          ],
+          "cache_hits": 5,
+          "symmetry_zeros": 180,
+          "exact_fallbacks": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "frontier": {
+          "seconds": [
+            1.1487563129999216,
+            2.1659681359997194,
+            1.2102842170002077
+          ],
+          "median": 1.2102842170002077,
+          "stats": {
+            "route": "frontier",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "frontier"
+            ],
+            "cache_hits": 5,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "permanent": {
+          "seconds": [
+            0.03236186499998439,
+            0.031861583000136307,
+            0.0335147330001746
+          ],
+          "median": 0.03236186499998439,
+          "stats": {
+            "route": "permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "permanent"
+            ],
+            "cache_hits": 5,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "sym-permanent": {
+          "seconds": [
+            0.0222658410002623,
+            0.022122263999790448,
+            0.022549820999756776
+          ],
+          "median": 0.0222658410002623,
+          "stats": {
+            "route": "sym-permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "sym-permanent"
+            ],
+            "cache_hits": 5,
+            "symmetry_zeros": 180,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "sym-permanent",
+      "automatic_over_best_time": 0.5695361338543475
+    },
+    {
+      "name": "C02",
+      "kind": "cube-shuffle",
+      "domain": "gaussian",
+      "modes": 16,
+      "photons": 4,
+      "queries": 256,
+      "independent_checks": 256,
+      "output_sha256": "26763d0262e6c97c8b60010cc643db2aaed996733abba210bd0fbf64f74776ac",
+      "automatic": {
+        "seconds": [
+          0.03383165400009602,
+          0.03400702999988425,
+          0.033803471000283025
+        ],
+        "median": 0.03383165400009602,
+        "stats": {
+          "route": "permanent",
+          "blocks": 1,
+          "unique_local_plans": 1,
+          "local_routes": [
+            "permanent"
+          ],
+          "cache_hits": 18,
+          "symmetry_zeros": 0,
+          "exact_fallbacks": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "frontier": {
+          "seconds": [
+            1.5178693019997809,
+            1.3850344050001695,
+            1.0909968170003594
+          ],
+          "median": 1.3850344050001695,
+          "stats": {
+            "route": "frontier",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "frontier"
+            ],
+            "cache_hits": 18,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "permanent": {
+          "seconds": [
+            0.024169258999791055,
+            0.028858466999736265,
+            0.022814122999989195
+          ],
+          "median": 0.024169258999791055,
+          "stats": {
+            "route": "permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "permanent"
+            ],
+            "cache_hits": 18,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "sym-permanent": {
+          "seconds": [
+            0.02294257400035349,
+            0.021867650999865873,
+            0.02077651700028582
+          ],
+          "median": 0.021867650999865873,
+          "stats": {
+            "route": "sym-permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "sym-permanent"
+            ],
+            "cache_hits": 18,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "sym-permanent",
+      "automatic_over_best_time": 1.5471096552758927
+    },
+    {
+      "name": "C03",
+      "kind": "cube-perturbed",
+      "domain": "gaussian",
+      "modes": 16,
+      "photons": 4,
+      "queries": 128,
+      "independent_checks": 128,
+      "output_sha256": "ba1fd91a2497b61aac6a0e8e8464d56eb9396c32508166976a7d3e309be24941",
+      "automatic": {
+        "seconds": [
+          0.013927543999670888,
+          0.014219868000054703,
+          0.016018480000184354
+        ],
+        "median": 0.014219868000054703,
+        "stats": {
+          "route": "sym-permanent",
+          "blocks": 1,
+          "unique_local_plans": 1,
+          "local_routes": [
+            "sym-permanent"
+          ],
+          "cache_hits": 0,
+          "symmetry_zeros": 0,
+          "exact_fallbacks": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "frontier": {
+          "seconds": [
+            0.7058428909999748,
+            0.5105895480000981,
+            0.6115222459998222
+          ],
+          "median": 0.6115222459998222,
+          "stats": {
+            "route": "frontier",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "frontier"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "permanent": {
+          "seconds": [
+            0.01948981899977298,
+            0.014388832999884471,
+            0.02016612899979009
+          ],
+          "median": 0.01948981899977298,
+          "stats": {
+            "route": "permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "permanent"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "sym-permanent": {
+          "seconds": [
+            0.03340758400008781,
+            0.013303742000061902,
+            0.016506148999724246
+          ],
+          "median": 0.016506148999724246,
+          "stats": {
+            "route": "sym-permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "sym-permanent"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "sym-permanent",
+      "automatic_over_best_time": 0.8614891335521242
+    },
+    {
+      "name": "C04",
+      "kind": "cube",
+      "domain": "gaussian",
+      "modes": 64,
+      "photons": 4,
+      "queries": 32,
+      "independent_checks": 32,
+      "output_sha256": "52a6f4a70e78fa6fb59292ac10a5503872345ef734e9a041c33550ec459a441f",
+      "automatic": {
+        "seconds": [
+          0.0949804420001783,
+          0.11146936899967841,
+          0.09243352900011814
+        ],
+        "median": 0.0949804420001783,
+        "stats": {
+          "route": "permanent",
+          "blocks": 1,
+          "unique_local_plans": 1,
+          "local_routes": [
+            "permanent"
+          ],
+          "cache_hits": 0,
+          "symmetry_zeros": 0,
+          "exact_fallbacks": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "frontier": {
+          "seconds": [
+            2.1640506459998505,
+            2.347093803000007,
+            2.6881699030000163
+          ],
+          "median": 2.347093803000007,
+          "stats": {
+            "route": "frontier",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "frontier"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "permanent": {
+          "seconds": [
+            0.10572363000028417,
+            0.10395867299985184,
+            0.1045675969999138
+          ],
+          "median": 0.1045675969999138,
+          "stats": {
+            "route": "permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "permanent"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "sym-permanent": {
+          "seconds": [
+            0.22012610900037544,
+            0.25156890299967927,
+            0.259548974000154
+          ],
+          "median": 0.25156890299967927,
+          "stats": {
+            "route": "sym-permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "sym-permanent"
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 23,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "permanent",
+      "automatic_over_best_time": 0.9083161966536976
+    },
+    {
+      "name": "D01",
+      "kind": "cyclotomic",
+      "domain": "cyclotomic",
+      "modes": 20,
+      "photons": 5,
+      "queries": 256,
+      "independent_checks": 64,
+      "output_sha256": "390ac613f646d397c6c6688c4af0dfc929594a7ca43a54048b1cae417b1b4ae6",
+      "automatic": {
+        "seconds": [
+          0.05322339500025919,
+          0.05018636500017237,
+          0.046582108000166045
+        ],
+        "median": 0.05018636500017237,
+        "stats": {
+          "route": "sym-permanent",
+          "blocks": 1,
+          "unique_local_plans": 1,
+          "local_routes": [
+            "sym-permanent"
+          ],
+          "cache_hits": 4,
+          "symmetry_zeros": 211,
+          "exact_fallbacks": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "permanent": {
+          "seconds": [
+            0.08403604599971004,
+            0.11088488699988375,
+            0.1397359900001902
+          ],
+          "median": 0.11088488699988375,
+          "stats": {
+            "route": "permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "permanent"
+            ],
+            "cache_hits": 4,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "sym-permanent": {
+          "seconds": [
+            0.05596550500013109,
+            0.0563965679998546,
+            0.05928880900000877
+          ],
+          "median": 0.0563965679998546,
+          "stats": {
+            "route": "sym-permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "sym-permanent"
+            ],
+            "cache_hits": 4,
+            "symmetry_zeros": 211,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "sym-permanent",
+      "automatic_over_best_time": 0.8898833170185421
+    },
+    {
+      "name": "D02",
+      "kind": "cyclotomic-perturbed",
+      "domain": "cyclotomic",
+      "modes": 20,
+      "photons": 5,
+      "queries": 256,
+      "independent_checks": 64,
+      "output_sha256": "e809f8c9ad3f92b35cf7be29bbe3dddaa1c7d43d859e6dc29ce8934d331feb08",
+      "automatic": {
+        "seconds": [
+          0.09596061499996722,
+          0.09341424200010806,
+          0.0880598540002211
+        ],
+        "median": 0.09341424200010806,
+        "stats": {
+          "route": "sym-permanent",
+          "blocks": 1,
+          "unique_local_plans": 1,
+          "local_routes": [
+            "sym-permanent"
+          ],
+          "cache_hits": 1,
+          "symmetry_zeros": 0,
+          "exact_fallbacks": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "permanent": {
+          "seconds": [
+            0.09000932700018893,
+            0.0882665399999496,
+            0.08778644500034716
+          ],
+          "median": 0.0882665399999496,
+          "stats": {
+            "route": "permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "permanent"
+            ],
+            "cache_hits": 1,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "sym-permanent": {
+          "seconds": [
+            0.09158445299999585,
+            0.08752293299994562,
+            0.07853469300016513
+          ],
+          "median": 0.08752293299994562,
+          "stats": {
+            "route": "sym-permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "sym-permanent"
+            ],
+            "cache_hits": 1,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "sym-permanent",
+      "automatic_over_best_time": 1.0673116039217527
+    },
+    {
+      "name": "D03",
+      "kind": "cyclotomic",
+      "domain": "cyclotomic",
+      "modes": 20,
+      "photons": 5,
+      "queries": 192,
+      "independent_checks": 64,
+      "output_sha256": "fe40ec906348c5165aea166462022522a4431e0c552ae26308287572e493e911",
+      "automatic": {
+        "seconds": [
+          0.03933927100024448,
+          0.04305413199972463,
+          0.04129399000021294
+        ],
+        "median": 0.04129399000021294,
+        "stats": {
+          "route": "sym-permanent",
+          "blocks": 1,
+          "unique_local_plans": 1,
+          "local_routes": [
+            "sym-permanent"
+          ],
+          "cache_hits": 1,
+          "symmetry_zeros": 147,
+          "exact_fallbacks": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "permanent": {
+          "seconds": [
+            0.0887315889999627,
+            0.07581247500002064,
+            0.08208391099969958
+          ],
+          "median": 0.08208391099969958,
+          "stats": {
+            "route": "permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "permanent"
+            ],
+            "cache_hits": 1,
+            "symmetry_zeros": 0,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        },
+        "sym-permanent": {
+          "seconds": [
+            0.04191685200021311,
+            0.04975597899965578,
+            0.0497695669996574
+          ],
+          "median": 0.04975597899965578,
+          "stats": {
+            "route": "sym-permanent",
+            "blocks": 1,
+            "unique_local_plans": 1,
+            "local_routes": [
+              "sym-permanent"
+            ],
+            "cache_hits": 1,
+            "symmetry_zeros": 147,
+            "exact_fallbacks": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "sym-permanent",
+      "automatic_over_best_time": 0.8299302079956787
+    },
+    {
+      "name": "E01",
+      "kind": "fourier",
+      "domain": "fourier",
+      "modes": 35,
+      "photons": 7,
+      "queries": 256,
+      "independent_checks": 32,
+      "output_sha256": "a54f8d09f9edaf38261bc6961b6d49212ad28ae5545364e5fcb28adda75a4aa4",
+      "automatic": {
+        "seconds": [
+          0.042171245999725215,
+          0.07237820000000283,
+          0.050440634999631584
+        ],
+        "median": 0.050440634999631584,
+        "stats": {
+          "route": "fourier-crt",
+          "crt_pair": [
+            5,
+            7
+          ],
+          "cache_hits": 0,
+          "symmetry_zeros": 216
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "fourier-raw": {
+          "seconds": [
+            0.24917377200017654,
+            0.2163493150001159,
+            0.25447115899987693
+          ],
+          "median": 0.24917377200017654,
+          "stats": {
+            "route": "fourier-raw",
+            "crt_pair": null,
+            "cache_hits": 0,
+            "symmetry_zeros": 0
+          },
+          "refusals": 0
+        },
+        "fourier-sym": {
+          "seconds": [
+            0.0768922190000012,
+            0.060238282999762305,
+            0.05717577500035986
+          ],
+          "median": 0.060238282999762305,
+          "stats": {
+            "route": "fourier-sym",
+            "crt_pair": null,
+            "cache_hits": 0,
+            "symmetry_zeros": 216
+          },
+          "refusals": 0
+        },
+        "fourier-crt": {
+          "seconds": [
+            0.05603261600026599,
+            0.05557430099997873,
+            0.055315461000191135
+          ],
+          "median": 0.05557430099997873,
+          "stats": {
+            "route": "fourier-crt",
+            "crt_pair": [
+              5,
+              7
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 216
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "fourier-crt",
+      "automatic_over_best_time": 0.9076251809204202
+    },
+    {
+      "name": "E02",
+      "kind": "fourier-shuffle",
+      "domain": "fourier",
+      "modes": 35,
+      "photons": 7,
+      "queries": 256,
+      "independent_checks": 32,
+      "output_sha256": "3ded8e1b99913ff0446b3e1bdb5d435b89f2ae5bb6b5bc76a2579eef95526b0d",
+      "automatic": {
+        "seconds": [
+          0.3604153989999759,
+          0.39354077000007237,
+          0.4435272599998825
+        ],
+        "median": 0.39354077000007237,
+        "stats": {
+          "route": "fourier-raw",
+          "crt_pair": null,
+          "cache_hits": 0,
+          "symmetry_zeros": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "fourier-raw": {
+          "seconds": [
+            0.43911329399998067,
+            0.3594225890001326,
+            0.38065273000029265
+          ],
+          "median": 0.38065273000029265,
+          "stats": {
+            "route": "fourier-raw",
+            "crt_pair": null,
+            "cache_hits": 0,
+            "symmetry_zeros": 0
+          },
+          "refusals": 0
+        },
+        "fourier-sym": {
+          "seconds": [
+            0.3925297050000154,
+            0.43685007700014467,
+            0.37379276899991964
+          ],
+          "median": 0.3925297050000154,
+          "stats": {
+            "route": "fourier-sym",
+            "crt_pair": null,
+            "cache_hits": 0,
+            "symmetry_zeros": 0
+          },
+          "refusals": 0
+        },
+        "fourier-crt": {
+          "seconds": [
+            0.3742028620004021,
+            0.37049648600032015,
+            0.41027605599992967
+          ],
+          "median": 0.3742028620004021,
+          "stats": {
+            "route": "fourier-crt",
+            "crt_pair": [
+              5,
+              7
+            ],
+            "cache_hits": 0,
+            "symmetry_zeros": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "fourier-crt",
+      "automatic_over_best_time": 1.05167760582133
+    },
+    {
+      "name": "E03",
+      "kind": "fourier-shuffle",
+      "domain": "fourier",
+      "modes": 37,
+      "photons": 7,
+      "queries": 192,
+      "independent_checks": 32,
+      "output_sha256": "83917c22a135460fa73fc932accde395c081ac8c26238606baff156c77a43b42",
+      "automatic": {
+        "seconds": [
+          0.3277754149999055,
+          0.2837465559996417,
+          0.2853993260000607
+        ],
+        "median": 0.2853993260000607,
+        "stats": {
+          "route": "fourier-raw",
+          "crt_pair": null,
+          "cache_hits": 0,
+          "symmetry_zeros": 0
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "fourier-raw": {
+          "seconds": [
+            0.2662733020001724,
+            0.228427548000127,
+            0.21208638600000995
+          ],
+          "median": 0.228427548000127,
+          "stats": {
+            "route": "fourier-raw",
+            "crt_pair": null,
+            "cache_hits": 0,
+            "symmetry_zeros": 0
+          },
+          "refusals": 0
+        },
+        "fourier-sym": {
+          "seconds": [
+            0.26749098599975696,
+            0.27102076099981787,
+            0.26076308500023515
+          ],
+          "median": 0.26749098599975696,
+          "stats": {
+            "route": "fourier-sym",
+            "crt_pair": null,
+            "cache_hits": 0,
+            "symmetry_zeros": 0
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "fourier-raw",
+      "automatic_over_best_time": 1.2494085258048737
+    },
+    {
+      "name": "E04",
+      "kind": "fourier",
+      "domain": "fourier",
+      "modes": 16,
+      "photons": 4,
+      "queries": 192,
+      "independent_checks": 32,
+      "output_sha256": "928c66471ee648bbbc2d2fece56babed6246fcd89ec26ef1850a8fb52cebeb4c",
+      "automatic": {
+        "seconds": [
+          0.006039514999883977,
+          0.0064586350003992266,
+          0.00568267000016931
+        ],
+        "median": 0.006039514999883977,
+        "stats": {
+          "route": "fourier-sym",
+          "crt_pair": null,
+          "cache_hits": 3,
+          "symmetry_zeros": 136
+        },
+        "refusals": 0
+      },
+      "forced": {
+        "fourier-raw": {
+          "seconds": [
+            0.013395261999903596,
+            0.012950925000041025,
+            0.012959640999724797
+          ],
+          "median": 0.012959640999724797,
+          "stats": {
+            "route": "fourier-raw",
+            "crt_pair": null,
+            "cache_hits": 3,
+            "symmetry_zeros": 0
+          },
+          "refusals": 0
+        },
+        "fourier-sym": {
+          "seconds": [
+            0.005641812999783724,
+            0.005762998999671254,
+            0.005595567000000301
+          ],
+          "median": 0.005641812999783724,
+          "stats": {
+            "route": "fourier-sym",
+            "crt_pair": null,
+            "cache_hits": 3,
+            "symmetry_zeros": 136
+          },
+          "refusals": 0
+        }
+      },
+      "fastest_forced": "fourier-sym",
+      "automatic_over_best_time": 1.0704918791380533
+    }
+  ]
+}
