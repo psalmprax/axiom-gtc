@@ -393,11 +393,33 @@ void panel32(const int16_t*w,const float*x,float*y,S n,S stride,const float*scal
   _mm512_storeu_ps(y+r*stride,a);_mm512_storeu_ps(y+r*stride+16,b);
  }
 }
+// Bounded AVX2 transient panel: 16 output channels for a feature.
+// A packed integer coefficient is converted once and reused over token
+// rows. No persistent duplicate model copy. As with panel32, sequential
+// FMA over features differs from the row-dot reduction order; opt-in
+// model quality validation remains required.
+template<int R> __attribute__((target("avx2,fma")))
+void panel16_stream(const int16_t*w,const float*x,float*y,S n,S stride,const float*scale,const float*bias){
+ __m256 lo[R],hi[R];
+ for(int r=0;r<R;++r)lo[r]=hi[r]=_mm256_setzero_ps();
+ for(S i=0;i<n;++i){
+  const auto a=_mm256_cvtepi32_ps(_mm256_cvtepi16_epi32(_mm_loadu_si128(reinterpret_cast<const __m128i*>(w+16*i))));
+  const auto b=_mm256_cvtepi32_ps(_mm256_cvtepi16_epi32(_mm_loadu_si128(reinterpret_cast<const __m128i*>(w+16*i+8))));
+  for(int r=0;r<R;++r){const auto v=_mm256_set1_ps(x[r*n+i]);lo[r]=_mm256_fmadd_ps(a,v,lo[r]);hi[r]=_mm256_fmadd_ps(b,v,hi[r]);}
+ }
+ const auto sa=_mm256_loadu_ps(scale),sb=_mm256_loadu_ps(scale+8);
+ const auto ba=bias?_mm256_loadu_ps(bias):_mm256_setzero_ps(),bb=bias?_mm256_loadu_ps(bias+8):_mm256_setzero_ps();
+ for(int r=0;r<R;++r){
+  _mm256_storeu_ps(y+r*stride,_mm256_add_ps(_mm256_mul_ps(lo[r],sa),ba));
+  _mm256_storeu_ps(y+r*stride+8,_mm256_add_ps(_mm256_mul_ps(hi[r],sb),bb));
+ }
+}
 #endif
 struct Engine{
  S v,d,h,l,m,rot,cap,hd,pos=0,block_rows;int threads=1;float eps;bool parallel,tied;
  std::vector<float> long_scores;
  std::vector<std::vector<int16_t>> panels;
+ std::vector<int16_t> stream_panels;S stream_min_rows=32;
  std::vector<Matrix> matrices;std::vector<std::vector<float>> norms;
  std::vector<float> keys,values,cosine,sine,x,u,qkv,query,att,attout,hidden,mlp,score,output;
  std::vector<float> bx,bu,bqkv,batt,battout,bhidden,bmlp,batch_scores;
@@ -438,7 +460,7 @@ struct Engine{
   return a.bits==32?fd(a.f.data()+j*a.n,in,a.n):(a.bits==8?qd(a.q.data()+j*a.n,in,a.n):q16d(a.q16.data()+j*a.n,in,a.n))*a.s[j];
  }
  bool set_residual(double tol,bool prefill){
-  if(!std::isfinite(tol)||tol<0||tol>0.1||pos||!ready()||(prefill&&tol>0&&(blas_prefill||!panels.empty())))return false;
+  if(!std::isfinite(tol)||tol<0||tol>0.1||pos||!ready()||(prefill&&tol>0&&(blas_prefill||!panels.empty()||!stream_panels.empty())))return false;
   if(tol&&std::any_of(matrices.begin(),matrices.end(),[](const Matrix&a){return a.grouped64;}))return false;
   // Stage all allocations and metadata before publishing the new policy.
   // A failed allocation leaves the previously usable engine unchanged.
@@ -546,7 +568,7 @@ struct Engine{
  bool prepare_panels(){
 #ifdef GTC_NEOX_AVX
   if(!avx||!__builtin_cpu_supports("avx512f")||!__builtin_cpu_supports("avx512bw")
-     ||pos||!ready()||blas_prefill||residual_prefill||!panels.empty())return false;
+     ||pos||!ready()||blas_prefill||residual_prefill||!panels.empty()||!stream_panels.empty())return false;
   // Opt-in persistent copy, capped at 128 MiB. Keep decode layout intact.
   S total=0;
   std::vector<std::vector<int16_t>> next(matrices.size());
@@ -570,8 +592,22 @@ struct Engine{
   return false;
 #endif
  }
+ bool set_stream_panels(bool enabled,S min_rows){
+  if(pos||!ready()||min_rows<8||min_rows>256||(enabled&&(!avx||blas_prefill||residual_prefill||!panels.empty())))return false;
+  if(enabled){
+#ifdef GTC_NEOX_AVX
+   const S count=S(threads)*16*std::max(d,m);
+   if(count>2097152)return false; // <= 4 MiB, no persistent model expansion
+   std::vector<int16_t> scratch(count);stream_panels.swap(scratch);stream_min_rows=min_rows;
+   return true;
+#else
+   return false;
+#endif
+  }
+  std::vector<int16_t>().swap(stream_panels);return true;
+ }
  bool set_blas(bool enabled,S tile=128){
-  if(pos||!ready()||(enabled&&(residual_prefill||!panels.empty()))||tile<32||tile>1024||tile*std::max(d,m)>2097152)return false;
+  if(pos||!ready()||(enabled&&(residual_prefill||!panels.empty()||!stream_panels.empty()))||tile<32||tile>1024||tile*std::max(d,m)>2097152)return false;
 #ifdef GTC_NEOX_BLAS
   if(enabled){
    if(openblas_get_num_threads()!=threads)return false;
@@ -589,6 +625,37 @@ struct Engine{
  }
  void mat_batch(const Matrix&a,const float*in,float*out,S rows){
 #ifdef GTC_NEOX_AVX
+  if(rows>=stream_min_rows&&!stream_panels.empty()&&!a.grouped64&&a.bits!=32&&a.o%16==0&&a.o*a.n>=65536){
+#ifdef GTC_NEOX_OPENMP
+#pragma omp parallel for schedule(static) num_threads(threads) if(threads>1 && a.o*a.n*rows>=262144)
+#endif
+   for(S j=0;j<a.o;j+=16){
+    S worker=0;
+#ifdef GTC_NEOX_OPENMP
+    worker=S(omp_get_thread_num());
+#endif
+    int16_t*w=stream_panels.data()+worker*16*std::max(d,m);
+    // Pack by output lane; all reads use the original exact quantized
+    // coefficients. FP32 rows remain on their existing row-dot path.
+    for(S k=0;k<16;++k){
+     const S row=j+k,u=a.bits==1?a.offset[row]:row;
+     const int bits=a.bits==1?a.kind[row]:a.bits;
+     if(bits==16){const auto*p=a.q16.data()+u*a.n;for(S i=0;i<a.n;++i)w[i*16+k]=p[i];}
+     else if(bits==8){const auto*p=a.q.data()+u*a.n;for(S i=0;i<a.n;++i)w[i*16+k]=p[i];}
+     else if(bits==4){const auto*p=a.q4.data()+u*((a.n+1)/2);for(S i=0;i<a.n;++i)w[i*16+k]=int16_t(nibble(p[i/2],i));}
+     else for(S i=0;i<a.n;++i)w[i*16+k]=0;
+    }
+    const float*b=a.b.empty()?nullptr:a.b.data()+j;
+    S r=0;
+    for(;r+6<=rows;r+=6)panel16_stream<6>(w,in+r*a.n,out+r*a.o+j,a.n,a.o,a.s.data()+j,b);
+    if(r+4<=rows){panel16_stream<4>(w,in+r*a.n,out+r*a.o+j,a.n,a.o,a.s.data()+j,b);r+=4;}
+    if(r+2<=rows){panel16_stream<2>(w,in+r*a.n,out+r*a.o+j,a.n,a.o,a.s.data()+j,b);r+=2;}
+    for(;r<rows;++r)panel16_stream<1>(w,in+r*a.n,out+r*a.o+j,a.n,a.o,a.s.data()+j,b);
+    if(a.bits==1)for(S k=j;k<j+16;++k)if(a.kind[k]==32)
+     for(S t=0;t<rows;++t)out[t*a.o+k]=rowdot(a,k,in+t*a.n)+(a.b.empty()?0.f:a.b[k]);
+   }
+   return;
+  }
   if(rows>=4&&!panels.empty()&&!panels[&a-matrices.data()].empty()){
    const auto&p=panels[&a-matrices.data()];
 #ifdef GTC_NEOX_OPENMP
@@ -913,11 +980,12 @@ extern "C" int gtc_neox_buffer_capacity(void*h,uint64_t*out,S count){
  const uint64_t kv=(e.keys.capacity()+e.values.capacity())*sizeof(float);
  const uint64_t scratch=(e.long_scores.capacity()+e.cosine.capacity()+e.sine.capacity()+e.x.capacity()+e.u.capacity()+e.qkv.capacity()+e.query.capacity()+e.att.capacity()+e.attout.capacity()+e.hidden.capacity()+e.mlp.capacity()+e.score.capacity()+e.output.capacity()+e.bx.capacity()+e.bu.capacity()+e.bqkv.capacity()+e.batt.capacity()+e.battout.capacity()+e.bhidden.capacity()+e.bmlp.capacity()+e.batch_scores.capacity())*sizeof(float);
  uint64_t residual=e.prepared.q0.capacity()+e.prepared.q1.capacity();for(const auto&p:e.batch_prepared)residual+=p.q0.capacity()+p.q1.capacity();
- out[0]=weights;out[1]=kv;out[2]=scratch;out[3]=residual;out[4]=e.blas_workspace.capacity()*sizeof(float);return 0;
+ out[0]=weights;out[1]=kv;out[2]=scratch+e.stream_panels.capacity()*sizeof(int16_t);out[3]=residual;out[4]=e.blas_workspace.capacity()*sizeof(float);return 0;
 }
 extern "C" int gtc_neox_threads(void*h,int requested){
  if(!h||requested<1||requested>8)return 0;
  auto&e=*static_cast<Engine*>(h);
+ if(!e.stream_panels.empty()&&requested!=e.threads)return 0;
 #ifdef GTC_NEOX_OPENMP
  e.threads=requested;
 #else
@@ -933,6 +1001,13 @@ extern "C" size_t gtc_neox_panels(void*h){
   S bytes=0;for(const auto&p:e.panels)bytes+=p.size()*sizeof(int16_t);
   return bytes;
  }catch(...){return 0;}
+}
+extern "C" int gtc_neox_stream_panels(void*h,int enabled,S min_rows){
+ if(!h||(enabled!=0&&enabled!=1))return 1;
+ try{return static_cast<Engine*>(h)->set_stream_panels(enabled!=0,min_rows)?0:1;}catch(...){return 2;}
+}
+extern "C" size_t gtc_neox_stream_panel_bytes(void*h){
+ return h?static_cast<Engine*>(h)->stream_panels.capacity()*sizeof(int16_t):0;
 }
 extern "C" int gtc_neox_blas_available(void*h){
  if(!h)return 0;

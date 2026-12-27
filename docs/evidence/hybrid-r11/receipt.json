@@ -1,0 +1,568 @@
+{
+  "mixed_hidden_cnot": [
+    {
+      "n": 8,
+      "terms": 16,
+      "global_rank": 6,
+      "groups": 2,
+      "routes": {
+        "scalar-square": 1,
+        "parity-sector": 1
+      },
+      "local_coefficients": 10,
+      "support_upper_bound": 64,
+      "setup_s": 0.0005764349998571561,
+      "query256_s": 0.0016920029997891106,
+      "cold_setup_query_s": 0.001969569999801024,
+      "sector_matrix_entries": 16,
+      "max_unitary_error": 3.775166431889533e-16,
+      "max_imaginary_error": 6.661338147750939e-16,
+      "nonzero_reference_queries": 140,
+      "max_cross_support": 8,
+      "scipy_sparse_build_s": 0.0043455979998725525,
+      "scipy_sparse_evolution_s": 0.0019524080003066047,
+      "scipy_cold_speedup": 3.1976553261957754,
+      "scipy_warm_speedup": 1.1539033917492763,
+      "scipy_max_error": 5.266250202865052e-16,
+      "r10_global_parity_cold_s": 0.0028523450000648154,
+      "r10_global_parity_speedup": 1.4482069692130637,
+      "r10_global_parity_error": 5.026748538604307e-16,
+      "r10_global_scalar_admitted": false,
+      "r10_global_parity_cap_admitted": true
+    },
+    {
+      "n": 12,
+      "terms": 21,
+      "global_rank": 9,
+      "groups": 4,
+      "routes": {
+        "scalar-square": 2,
+        "parity-sector": 2
+      },
+      "local_coefficients": 16,
+      "support_upper_bound": 512,
+      "setup_s": 0.0007948410002427408,
+      "query256_s": 0.0017024320000018633,
+      "cold_setup_query_s": 0.004074301999935415,
+      "sector_matrix_entries": 32,
+      "max_unitary_error": 4.163336342344337e-16,
+      "max_imaginary_error": 1.998401444328169e-15,
+      "nonzero_reference_queries": 132,
+      "max_cross_support": 10,
+      "scipy_sparse_build_s": 0.1305678590001662,
+      "scipy_sparse_evolution_s": 0.014490303999991738,
+      "scipy_cold_speedup": 35.60319362738879,
+      "scipy_warm_speedup": 8.511531738111055,
+      "scipy_max_error": 4.2367047432750185e-16,
+      "r10_global_parity_cold_s": 0.2616815609999321,
+      "r10_global_parity_speedup": 64.2273353826202,
+      "r10_global_parity_error": 5.653921290412733e-16,
+      "r10_global_scalar_admitted": false,
+      "r10_global_parity_cap_admitted": true
+    },
+    {
+      "n": 16,
+      "terms": 25,
+      "global_rank": 13,
+      "groups": 7,
+      "routes": {
+        "scalar-square": 5,
+        "parity-sector": 2
+      },
+      "local_coefficients": 23,
+      "support_upper_bound": 8192,
+      "setup_s": 0.0007617100000061328,
+      "query256_s": 0.002900775999933103,
+      "cold_setup_query_s": 0.004820302999632986,
+      "sector_matrix_entries": 32,
+      "max_unitary_error": 9.047210765559601e-17,
+      "max_imaginary_error": 1.5515838457795457e-17,
+      "nonzero_reference_queries": 131,
+      "max_cross_support": 15,
+      "r10_global_scalar_admitted": false,
+      "r10_global_parity_cap_admitted": false
+    },
+    {
+      "n": 64,
+      "terms": 100,
+      "global_rank": 52,
+      "groups": 28,
+      "routes": {
+        "scalar-square": 20,
+        "parity-sector": 8
+      },
+      "local_coefficients": 92,
+      "support_upper_bound": 4503599627370496,
+      "setup_s": 0.005717914999877394,
+      "query256_s": 0.006661383999926329,
+      "cold_setup_query_s": 0.014107120000062423,
+      "sector_matrix_entries": 128,
+      "max_unitary_error": 1.1683222193083197e-20,
+      "max_imaginary_error": 7.836846665132738e-26,
+      "nonzero_reference_queries": 88,
+      "max_cross_support": 46,
+      "r10_global_scalar_admitted": false,
+      "r10_global_parity_cap_admitted": false
+    }
+  ],
+  "actual_css64": {
+    "certificate": {
+      "qubits": 64,
+      "initial": 0,
+      "diagonal_energy": -32,
+      "global_x_rank": 20,
+      "support_upper_bound": 1048576,
+      "local_coefficients": 40,
+      "sector_matrix_entries": 0,
+      "groups": [
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              287567464910337,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              287567464910337,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              575134929820674,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              575134929820674,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              1150269859641348,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              1150269859641348,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              2300539719282696,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              2300539719282696,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              2675270838433955,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              2675270838433955,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              4601079438565392,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              4601079438565392,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              5350541676867910,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              5350541676867910,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              9150703254438163,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              9150703254438163,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              9202158877130784,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              9202158877130784,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              18014960164686887,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              18014960164686887,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              36029920329373774,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              36029920329373774,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              72059840658747548,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              72059840658747548,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              144119681317495096,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              144119681317495096,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              288239362634990192,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              288239362634990192,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              576478725269980384,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              576478725269980384,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              1152957450539960768,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              1152957450539960768,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              2305914901079921536,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              2305914901079921536,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              4611829802159843072,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              4611829802159843072,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              9223372656172286977,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              9223372656172286977,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        },
+        {
+          "route": "scalar-square",
+          "terms": [
+            [
+              -1,
+              9223679924003863552,
+              0
+            ]
+          ],
+          "basis": [
+            [
+              9223679924003863552,
+              0
+            ]
+          ],
+          "local_coefficients": 2,
+          "rank": 1
+        }
+      ]
+    },
+    "queries": 193,
+    "max_error": 2.168404344971009e-19,
+    "hybrid_query_s": 0.0010849519999283075,
+    "css_query_s": 0.0015644049999536946,
+    "hybrid_speedup": 1.441911715962613,
+    "power32_checks": [
+      [
+        0,
+        "756123119404096450488569572271574784400194290057216",
+        "0"
+      ],
+      [
+        7853163454409465501,
+        "0",
+        "0"
+      ],
+      [
+        11182499271089082664,
+        "0",
+        "0"
+      ],
+      [
+        13190674456164092363,
+        "0",
+        "0"
+      ],
+      [
+        18315571211080433031,
+        "0",
+        "0"
+      ],
+      [
+        11444828482909437540,
+        "0",
+        "0"
+      ],
+      [
+        4815058404924619866,
+        "0",
+        "0"
+      ],
+      [
+        10460483630786945082,
+        "0",
+        "0"
+      ],
+      [
+        11668464377931961000,
+        "0",
+        "0"
+      ],
+      [
+        8263399706343958767,
+        "0",
+        "0"
+      ],
+      [
+        5021601563225020244,
+        "0",
+        "0"
+      ],
+      [
+        3380580180169784859,
+        "0",
+        "0"
+      ],
+      [
+        4897485918681230764,
+        "0",
+        "0"
+      ],
+      [
+        9304394635164760588,
+        "0",
+        "0"
+      ],
+      [
+        9695487818185223595,
+        "0",
+        "0"
+      ],
+      [
+        8633940645617616014,
+        "0",
+        "0"
+      ]
+    ]
+  }
+}

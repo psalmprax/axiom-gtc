@@ -1,0 +1,41 @@
+{
+  "timings": {
+    "R12": [
+      1.945283035999978,
+      4.666793233000021,
+      3.722682125999995
+    ],
+    "R13": [
+      0.016565264000007573,
+      0.013865951000013865,
+      0.00914586600003986
+    ]
+  },
+  "median_s": {
+    "R12": 3.722682125999995,
+    "R13": 0.013865951000013865
+  },
+  "median_ratio": 268.4765095445868,
+  "min_r12_over_max_r13": 117.43145391459433,
+  "routes": {
+    "R13": {
+      "route": "R13-signed-Walsh",
+      "decision": "estimated bounded contraction work at least 8x lower than coherent path visits",
+      "component_term_rank": [
+        [
+          19,
+          10
+        ]
+      ],
+      "legacy_path_term_visits": 9728,
+      "walsh_table_work": 164
+    },
+    "R12": {
+      "route": "R12-hierarchical-nullspace",
+      "largest_merged_x_rank": 10,
+      "decision": "large merged sector with local dependent paths"
+    }
+  },
+  "queries": 256,
+  "scope": "same hidden Clifford 10-wire Hamiltonian, full compiler + route and numerical query wall time, interleaved, shared CPU host"
+}

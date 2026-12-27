@@ -1,0 +1,361 @@
+{
+  "scope": "No retraining; actual frozen two-block character Transformer checkpoints, same 20324 held-out targets, NumPy CPU backend common path. Exact Pauli algebra readout specialization under numeric trig. Not arbitrary LLM/QPU advantage.",
+  "source_sha256": {
+    "src/axiom_gtc/hybrid_quantum_transformer.py": "ef1561433f3f3688e1c4b1d636603eba53e03d306f65fc62b19b2ab25e6f7462",
+    "src/axiom_gtc/native_qfeat8.py": "1af80cdc3bf410069924b2e01a733aa15e0e98546711befb440363f8e0647185",
+    "native/qfeat8/bin/linux-x86_64/libqfeat8.so": "80b7ba2c94a9ab4f280ac4a311233493f33ae14659bca55d7cc33b3b3199615d"
+  },
+  "new_source_sha256": {
+    "replay.py": "f355b2ee75d30910be2e05b06736af63d9782308d98abb9c287eee3917449012",
+    "pauli_readout.py": "2af5d264d46e9787d235a293e7e02b135bc01dba4522c3db56f2cad6c5f4caf0"
+  },
+  "whole_process_peak_RSS_KiB": 87116,
+  "results": {
+    "qtransformer-checkpoints": {
+      "arms": {
+        "native": {
+          "setup_seconds": 0.00855726700001469,
+          "sha256": "278ed3e8ed2f8f85201815e1d2301d213c612f2ade2d57bfc6e1878f7ce43884",
+          "parameters": 16531,
+          "checkpoint_bytes": 68612,
+          "trials": [
+            {
+              "seconds": 0.8021900130001995,
+              "nll": 1.9959777751549947,
+              "perplexity": 7.359395345007422,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.6145197969999572,
+              "nll": 1.9959777751549947,
+              "perplexity": 7.359395345007422,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.6642621839996536,
+              "nll": 1.9959777751549947,
+              "perplexity": 7.359395345007422,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            }
+          ],
+          "median_seconds": 0.6642621839996536
+        },
+        "compiled": {
+          "setup_seconds": 0.010555059000125766,
+          "sha256": "278ed3e8ed2f8f85201815e1d2301d213c612f2ade2d57bfc6e1878f7ce43884",
+          "parameters": 16531,
+          "checkpoint_bytes": 68612,
+          "trials": [
+            {
+              "seconds": 0.32257464800022717,
+              "nll": 1.9959777751549947,
+              "perplexity": 7.359395345007422,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.30292663799991715,
+              "nll": 1.9959777751549947,
+              "perplexity": 7.359395345007422,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.3319669460001933,
+              "nll": 1.9959777751549947,
+              "perplexity": 7.359395345007422,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            }
+          ],
+          "median_seconds": 0.32257464800022717
+        },
+        "compiled-native": {
+          "setup_seconds": 0.009572498000125051,
+          "sha256": "278ed3e8ed2f8f85201815e1d2301d213c612f2ade2d57bfc6e1878f7ce43884",
+          "parameters": 16531,
+          "checkpoint_bytes": 68612,
+          "trials": [
+            {
+              "seconds": 0.29790587799971036,
+              "nll": 1.9959777751549947,
+              "perplexity": 7.359395345007422,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.591390887000216,
+              "nll": 1.9959777751549947,
+              "perplexity": 7.359395345007422,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.2933382599999277,
+              "nll": 1.9959777751549947,
+              "perplexity": 7.359395345007422,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            }
+          ],
+          "median_seconds": 0.29790587799971036
+        },
+        "classical": {
+          "setup_seconds": 0.004422841999712546,
+          "sha256": "2dac9fde0b1cfdaa96a9e0247dfb48fe76ae71eb5005a2cc240e414c4c85c426",
+          "parameters": 16555,
+          "checkpoint_bytes": 68409,
+          "trials": [
+            {
+              "seconds": 0.26284715599967967,
+              "nll": 1.9925178230066873,
+              "perplexity": 7.3339761891629465,
+              "accuracy": 0.40863019090730174,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.34454167400008373,
+              "nll": 1.9925178230066873,
+              "perplexity": 7.3339761891629465,
+              "accuracy": 0.40863019090730174,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.2753513720003866,
+              "nll": 1.9925178230066873,
+              "perplexity": 7.3339761891629465,
+              "accuracy": 0.40863019090730174,
+              "targets": 20324
+            }
+          ],
+          "median_seconds": 0.2753513720003866
+        },
+        "classical-wall": {
+          "setup_seconds": 0.005356282000320789,
+          "sha256": "8b9729bc2e5069501cccabee5426ce6618e0a6c19f32ae63a2b878ab72cfc270",
+          "parameters": 16555,
+          "checkpoint_bytes": 68382,
+          "trials": [
+            {
+              "seconds": 0.2921655599998303,
+              "nll": 1.7203930526801543,
+              "perplexity": 5.586723909590904,
+              "accuracy": 0.48450108246408186,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.28489615199987384,
+              "nll": 1.7203930526801543,
+              "perplexity": 5.586723909590904,
+              "accuracy": 0.48450108246408186,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.2751781059996574,
+              "nll": 1.7203930526801543,
+              "perplexity": 5.586723909590904,
+              "accuracy": 0.48450108246408186,
+              "targets": 20324
+            }
+          ],
+          "median_seconds": 0.28489615199987384
+        }
+      },
+      "max_logit_error_all_test": 3.9968028886505635e-15,
+      "dense_independent_actual_and_random_logit_error": 3.1086244689504383e-15,
+      "argmax_agreements": [
+        20324,
+        20324,
+        20324
+      ],
+      "compiled_admission_error": 2.6645352591003757e-15,
+      "native_to_compiled_native_speedup": 2.229771995302152,
+      "native_to_compiled_speedup": 2.0592510543456775,
+      "compiled_to_classical_time_ratio": 1.1715018728861617,
+      "readout": {
+        "terms": 68,
+        "trie_nodes": 106,
+        "Y_terms_eliminated": 33,
+        "batch384_trie_values_bytes": 328704,
+        "one_dense_state_batch384_bytes": 786432,
+        "note": "algorithm scratch arrays only; not whole process peak memory"
+      }
+    },
+    "qtransformer-native": {
+      "arms": {
+        "native": {
+          "setup_seconds": 0.00921782700015683,
+          "sha256": "5b07efc6cfac56bbf7c1fb748e3373ab27be8d81787843232a860d12b0cc2673",
+          "parameters": 16531,
+          "checkpoint_bytes": 68643,
+          "trials": [
+            {
+              "seconds": 0.6813748549998309,
+              "nll": 1.9959777955068734,
+              "perplexity": 7.359395494784945,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.704301796999971,
+              "nll": 1.9959777955068734,
+              "perplexity": 7.359395494784945,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            },
+            {
+              "seconds": 1.0912838929998543,
+              "nll": 1.9959777955068734,
+              "perplexity": 7.359395494784945,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            }
+          ],
+          "median_seconds": 0.704301796999971
+        },
+        "compiled": {
+          "setup_seconds": 0.008865681999850494,
+          "sha256": "5b07efc6cfac56bbf7c1fb748e3373ab27be8d81787843232a860d12b0cc2673",
+          "parameters": 16531,
+          "checkpoint_bytes": 68643,
+          "trials": [
+            {
+              "seconds": 0.39173129400023754,
+              "nll": 1.9959777955068734,
+              "perplexity": 7.359395494784945,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.31973628000014287,
+              "nll": 1.9959777955068734,
+              "perplexity": 7.359395494784945,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.7956359760000851,
+              "nll": 1.9959777955068734,
+              "perplexity": 7.359395494784945,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            }
+          ],
+          "median_seconds": 0.39173129400023754
+        },
+        "compiled-native": {
+          "setup_seconds": 0.010764860999643133,
+          "sha256": "5b07efc6cfac56bbf7c1fb748e3373ab27be8d81787843232a860d12b0cc2673",
+          "parameters": 16531,
+          "checkpoint_bytes": 68643,
+          "trials": [
+            {
+              "seconds": 0.5526643409998542,
+              "nll": 1.9959777955068734,
+              "perplexity": 7.359395494784945,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.6407855870002095,
+              "nll": 1.9959777955068734,
+              "perplexity": 7.359395494784945,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.3586078170001201,
+              "nll": 1.9959777955068734,
+              "perplexity": 7.359395494784945,
+              "accuracy": 0.40981106081480023,
+              "targets": 20324
+            }
+          ],
+          "median_seconds": 0.5526643409998542
+        },
+        "classical": {
+          "setup_seconds": 0.006595940999886807,
+          "sha256": "2dac9fde0b1cfdaa96a9e0247dfb48fe76ae71eb5005a2cc240e414c4c85c426",
+          "parameters": 16555,
+          "checkpoint_bytes": 68409,
+          "trials": [
+            {
+              "seconds": 0.3511191540001164,
+              "nll": 1.9925178230066873,
+              "perplexity": 7.3339761891629465,
+              "accuracy": 0.40863019090730174,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.6068463579999843,
+              "nll": 1.9925178230066873,
+              "perplexity": 7.3339761891629465,
+              "accuracy": 0.40863019090730174,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.27362911699992765,
+              "nll": 1.9925178230066873,
+              "perplexity": 7.3339761891629465,
+              "accuracy": 0.40863019090730174,
+              "targets": 20324
+            }
+          ],
+          "median_seconds": 0.3511191540001164
+        },
+        "classical-wall": {
+          "setup_seconds": 0.004561740999633912,
+          "sha256": "fc5a1cfc13c4dba459e759c2b5a2730e47b0841f5dd4aba5b530c5f2a847dafc",
+          "parameters": 16555,
+          "checkpoint_bytes": 68416,
+          "trials": [
+            {
+              "seconds": 0.4125309330001983,
+              "nll": 1.722012103483777,
+              "perplexity": 5.595776425690612,
+              "accuracy": 0.48346782129502064,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.24558173300010822,
+              "nll": 1.722012103483777,
+              "perplexity": 5.595776425690612,
+              "accuracy": 0.48346782129502064,
+              "targets": 20324
+            },
+            {
+              "seconds": 0.25540626000019984,
+              "nll": 1.722012103483777,
+              "perplexity": 5.595776425690612,
+              "accuracy": 0.48346782129502064,
+              "targets": 20324
+            }
+          ],
+          "median_seconds": 0.25540626000019984
+        }
+      },
+      "max_logit_error_all_test": 3.552713678800501e-15,
+      "dense_independent_actual_and_random_logit_error": 3.552713678800501e-15,
+      "argmax_agreements": [
+        20324,
+        20324,
+        20324
+      ],
+      "compiled_admission_error": 2.4424906541753444e-15,
+      "native_to_compiled_native_speedup": 1.2743753210597621,
+      "native_to_compiled_speedup": 1.797920686417113,
+      "compiled_to_classical_time_ratio": 1.1156648378120315,
+      "readout": {
+        "terms": 68,
+        "trie_nodes": 106,
+        "Y_terms_eliminated": 33,
+        "batch384_trie_values_bytes": 328704,
+        "one_dense_state_batch384_bytes": 786432,
+        "note": "algorithm scratch arrays only; not whole process peak memory"
+      }
+    }
+  }
+}

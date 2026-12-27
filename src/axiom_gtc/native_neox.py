@@ -221,6 +221,23 @@ class NativeNeoX:
             fn.restype = C.c_size_t
             return int(fn(self._handle))
 
+    def enable_stream_panels(self, enabled=True, *, min_rows=32):
+        """Opt-in bounded AVX2 panel prefill without a persistent weight copy.
+
+        Sequential feature FMA differs from packed row-dot rounding; callers
+        must independently confirm model quality. Unsupported CPUs refuse.
+        Returns allocated transient scratch bytes (at most 4 MiB).
+        """
+        with self._lock:
+            if not self._handle or self.position or type(enabled) is not bool or type(min_rows) is not int or not 8 <= min_rows <= 256:
+                raise ValueError('configure at reset')
+            fn=self._lib.gtc_neox_stream_panels
+            fn.argtypes=[C.c_void_p,C.c_int,C.c_size_t];fn.restype=C.c_int
+            if fn(self._handle,int(enabled),min_rows):
+                raise ValueError('stream panels unavailable or incompatible policy')
+            size=self._lib.gtc_neox_stream_panel_bytes
+            size.argtypes=[C.c_void_p];size.restype=C.c_size_t
+            return int(size(self._handle))
     def enable_blas_prefill(self,enabled=True,*,tile_rows=128):
         """Bounded tile dequantization plus OpenBLAS; never whole-model expansion.
 

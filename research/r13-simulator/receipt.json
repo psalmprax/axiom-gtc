@@ -1,0 +1,260 @@
+{
+  "chain": [
+    {
+      "n": 10,
+      "terms": 19,
+      "rank": 10,
+      "nullity": 9,
+      "width": 2,
+      "work_per_query": 164,
+      "coherent_histories": 512,
+      "chart": "input-order",
+      "elimination": "forward",
+      "queries": 256,
+      "ref_s": 0.0249329939999825,
+      "cold_s": 0.004169502000081593,
+      "cold_timings": [
+        0.0037358529999664825,
+        0.004416872999968291,
+        0.004169502000081593
+      ],
+      "warm_s": 0.002852095999969606,
+      "warm_timings": [
+        0.0024855330000264075,
+        0.002852095999969606,
+        0.0034851360001084686
+      ],
+      "r12": {
+        "route": {
+          "route": "R12-hierarchical-nullspace",
+          "largest_merged_x_rank": 10,
+          "decision": "large merged sector with local dependent paths"
+        },
+        "seconds": 1.3412833959999944,
+        "timings": [
+          1.4581241309999768,
+          1.2244426610000119
+        ],
+        "cold_speedup": 321.68911202674724
+      },
+      "max_abs_error": 2.220493844265689e-16,
+      "max_relative_among_gt_1e-8": 7.361455521258922e-14,
+      "large_expected_amplitude_queries": 256,
+      "largest_expected_amplitude": 0.9941117906114558
+    },
+    {
+      "n": 16,
+      "terms": 31,
+      "rank": 16,
+      "nullity": 15,
+      "width": 2,
+      "work_per_query": 272,
+      "coherent_histories": 32768,
+      "chart": "input-order",
+      "elimination": "forward",
+      "queries": 256,
+      "ref_s": 0.027274417000057838,
+      "cold_s": 0.006277941999996983,
+      "cold_timings": [
+        0.008192350000058468,
+        0.006218482000008407,
+        0.006277941999996983
+      ],
+      "warm_s": 0.004883111000026474,
+      "warm_timings": [
+        0.00477183399993919,
+        0.004883111000026474,
+        0.005077643999925385
+      ],
+      "r12": {
+        "refused": "nullity cap"
+      },
+      "max_abs_error": 1.2701428450667684e-16,
+      "max_relative_among_gt_1e-8": 1.7909534570874856e-14,
+      "large_expected_amplitude_queries": 256,
+      "largest_expected_amplitude": 0.9911128636231982
+    },
+    {
+      "n": 32,
+      "terms": 63,
+      "rank": 32,
+      "nullity": 31,
+      "width": 2,
+      "work_per_query": 560,
+      "coherent_histories": 2147483648,
+      "chart": "input-order",
+      "elimination": "forward",
+      "queries": 256,
+      "ref_s": 0.05500685999993493,
+      "cold_s": 0.013826240999947004,
+      "cold_timings": [
+        0.013720816000045488,
+        0.013840527999946062,
+        0.013826240999947004
+      ],
+      "warm_s": 0.00984950999998091,
+      "warm_timings": [
+        0.010566855999968539,
+        0.009627495000017916,
+        0.00984950999998091
+      ],
+      "r12": {
+        "refused": "nullity cap"
+      },
+      "max_abs_error": 5.551350250852712e-16,
+      "max_relative_among_gt_1e-8": 8.742821424028087e-14,
+      "large_expected_amplitude_queries": 256,
+      "largest_expected_amplitude": 0.9807449039374863
+    },
+    {
+      "n": 64,
+      "terms": 127,
+      "rank": 64,
+      "nullity": 63,
+      "width": 2,
+      "work_per_query": 1136,
+      "coherent_histories": 9223372036854775808,
+      "chart": "input-order",
+      "elimination": "forward",
+      "queries": 256,
+      "ref_s": 0.24308664399995905,
+      "cold_s": 0.06561037599999509,
+      "cold_timings": [
+        0.0372208359999604,
+        0.07342279900001358,
+        0.06561037599999509
+      ],
+      "warm_s": 0.024781617000030565,
+      "warm_timings": [
+        0.02697481399991375,
+        0.024781617000030565,
+        0.021323933000076067
+      ],
+      "r12": {
+        "refused": "nullity cap"
+      },
+      "max_abs_error": 4.44089217294688e-16,
+      "max_relative_among_gt_1e-8": 5.803295617385789e-14,
+      "large_expected_amplitude_queries": 256,
+      "largest_expected_amplitude": 0.9576429298168794
+    },
+    {
+      "n": 128,
+      "terms": 255,
+      "rank": 128,
+      "nullity": 127,
+      "width": 2,
+      "work_per_query": 2288,
+      "coherent_histories": 170141183460469231731687303715884105728,
+      "chart": "input-order",
+      "elimination": "forward",
+      "queries": 256,
+      "ref_s": 0.35273564300007365,
+      "cold_s": 0.09478686800002833,
+      "cold_timings": [
+        0.09527604100003373,
+        0.08338375599998926,
+        0.09478686800002833
+      ],
+      "warm_s": 0.09242843699996683,
+      "warm_timings": [
+        0.07750363700006346,
+        0.09242843699996683,
+        0.21393398299994715
+      ],
+      "r12": {
+        "refused": "nullity cap"
+      },
+      "max_abs_error": 6.664761487025848e-16,
+      "max_relative_among_gt_1e-8": 1.501032906410883e-14,
+      "large_expected_amplitude_queries": 256,
+      "largest_expected_amplitude": 0.9237129377761288
+    },
+    {
+      "n": 256,
+      "terms": 511,
+      "rank": 256,
+      "nullity": 255,
+      "width": 2,
+      "work_per_query": 4592,
+      "coherent_histories": 57896044618658097711785492504343953926634992332820282019728792003956564819968,
+      "chart": "input-order",
+      "elimination": "forward",
+      "queries": 256,
+      "ref_s": 0.4529318180000246,
+      "cold_s": 0.3947565429999713,
+      "cold_timings": [
+        0.3947565429999713,
+        0.2833620179999343,
+        0.4320083869999962
+      ],
+      "warm_s": 0.2731678090000287,
+      "warm_timings": [
+        0.2731678090000287,
+        0.18086936199995307,
+        0.38810340600002746
+      ],
+      "r12": {
+        "refused": "nullity cap"
+      },
+      "max_abs_error": 2.4425930156312334e-15,
+      "max_relative_among_gt_1e-8": 9.38673002869063e-15,
+      "large_expected_amplitude_queries": 256,
+      "largest_expected_amplitude": 0.8416447549030596
+    }
+  ],
+  "css64": {
+    "scope": "actual frozen 64/12 CSS stabilizers, synthetic adjacent redundant-product Hamiltonian; not improved code",
+    "terms": 71,
+    "queries": 150,
+    "rank": 20,
+    "nullity": 19,
+    "width": 2,
+    "work": 345,
+    "r12": "nullity cap",
+    "r13_route": {
+      "route": "R13-signed-Walsh",
+      "decision": "connected component exceeds both prior rank and nullity caps",
+      "component_term_rank": [
+        [
+          39,
+          20
+        ]
+      ],
+      "legacy_path_term_visits": 20447232,
+      "walsh_table_work": 345
+    },
+    "r12_small_case_retained": "R12-hierarchical-nullspace",
+    "cold_s": 0.00904610199995659,
+    "cold_timings": [
+      0.00904610199995659,
+      0.008863632000043253,
+      0.0095303729999614
+    ],
+    "exact_H_power_probes": 24,
+    "max_abs_error": 4.0029660424867215e-16,
+    "max_relative_among_gt_1e-8": 6.826271119280516e-15,
+    "large_expected_amplitude_queries": 149,
+    "largest_expected_amplitude": 0.9704078726423222
+  },
+  "grid": {
+    "terms": 176,
+    "rank": 64,
+    "nullity": 112,
+    "width": 11,
+    "work": 32156,
+    "elimination": "mindegree",
+    "queries": 21,
+    "cold_s": 0.2777455860000373,
+    "cold_timings": [
+      0.7163549350000267,
+      0.10234782399993492,
+      0.2777455860000373
+    ],
+    "r12": "nullity cap",
+    "max_abs_error": 2.2223531746027665e-15,
+    "max_relative_among_gt_1e-8": 2.5161885582519506e-14,
+    "large_expected_amplitude_queries": 21,
+    "largest_expected_amplitude": 0.9737152428055816
+  }
+}

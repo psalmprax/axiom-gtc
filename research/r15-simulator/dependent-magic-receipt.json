@@ -1,0 +1,114 @@
+[
+  {
+    "n": 128,
+    "magic_gadgets": 62,
+    "independent_magic_form_rank": 6,
+    "magic_phase_function_distinct_roots": 8,
+    "magic_fourier_nonzero_coefficients": 64,
+    "dense_bipartite_edges": 2029,
+    "gates": 10351,
+    "tail_CX": 384,
+    "queries": 128,
+    "exact_reference_matches": 128,
+    "nonzero_amplitudes": 128,
+    "normalized_max_amplitude": 1.3065629648763766,
+    "entanglement_min_entropy_lower_bound_bits": 58,
+    "scope": "final state, Parseval and operator norm bound on magic Walsh expansion",
+    "cold_s": 0.22862001499993312,
+    "warm_s": 0.043482253999968634,
+    "cold_runs": [
+      0.22862001499993312,
+      0.22594654300007733,
+      0.28793741300000875
+    ],
+    "warm_runs": [
+      0.04224696700009645,
+      0.05792891800001598,
+      0.043482253999968634
+    ],
+    "metrics": {
+      "qubits": 128,
+      "gates": 10351,
+      "hadamards": 256,
+      "terminal_rank": 128,
+      "free_paths": 128,
+      "magic_rank": 6,
+      "inactive_rank": 122,
+      "active_paths_per_query": 64,
+      "formal_paths_per_reachable_target": 340282366920938463463374607431768211456,
+      "gauss_events": 62,
+      "odd_eliminations": 0,
+      "pair_eliminations": 60,
+      "isolated_eliminations": 2,
+      "residual_phase_terms": 159,
+      "active_phase_terms": 132,
+      "residual_constraints": 2,
+      "gauss_work": 23388,
+      "verification_work": 59948,
+      "independent_gauss_verified": true,
+      "active_work_per_query": 21698,
+      "queries": 512,
+      "batches": 4
+    },
+    "legacy": {
+      "route": "R14-affine-path",
+      "refused_default_caps": "affine routes refused: affine phase construction cap"
+    }
+  },
+  {
+    "n": 256,
+    "magic_gadgets": 62,
+    "independent_magic_form_rank": 6,
+    "magic_phase_function_distinct_roots": 8,
+    "magic_fourier_nonzero_coefficients": 32,
+    "dense_bipartite_edges": 8237,
+    "gates": 25535,
+    "tail_CX": 768,
+    "queries": 128,
+    "exact_reference_matches": 128,
+    "nonzero_amplitudes": 36,
+    "normalized_max_amplitude": 2.613125929752753,
+    "entanglement_min_entropy_lower_bound_bits": 122,
+    "scope": "final state, Parseval and operator norm bound on magic Walsh expansion",
+    "cold_s": 1.7392024119999405,
+    "warm_s": 0.03489007399991806,
+    "cold_runs": [
+      1.7392024119999405,
+      2.0497394760000134,
+      1.3871503090000488
+    ],
+    "warm_runs": [
+      0.034518681000008655,
+      0.03489007399991806,
+      0.036155633000021226
+    ],
+    "metrics": {
+      "qubits": 256,
+      "gates": 25535,
+      "hadamards": 512,
+      "terminal_rank": 256,
+      "free_paths": 256,
+      "magic_rank": 6,
+      "inactive_rank": 250,
+      "active_paths_per_query": 64,
+      "formal_paths_per_reachable_target": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+      "gauss_events": 125,
+      "odd_eliminations": 0,
+      "pair_eliminations": 125,
+      "isolated_eliminations": 0,
+      "residual_phase_terms": 258,
+      "active_phase_terms": 193,
+      "residual_constraints": 0,
+      "gauss_work": 97137,
+      "verification_work": 373380,
+      "independent_gauss_verified": true,
+      "active_work_per_query": 33607,
+      "queries": 512,
+      "batches": 4
+    },
+    "legacy": {
+      "route": "R14-affine-path",
+      "refused_default_caps": "affine routes refused: affine phase construction cap"
+    }
+  }
+]

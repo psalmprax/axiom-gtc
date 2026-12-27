@@ -1,0 +1,69 @@
+{
+  "source_model": "EleutherAI/pythia-70m",
+  "source_revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+  "checkpoint_sha256": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+  "config_sha256": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+  "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+  "dataset_revision": "00aa25585682d4957f9e86edc73f59be7419af99",
+  "dataset_sha256": "3ee89cd6a2ab912afd5d01e98867b46a67d9ec7a9eca0910e5e4c3cdd4cc1925",
+  "prompt_offsets": [
+    1131,
+    5573,
+    10013,
+    15119,
+    20321,
+    26831,
+    33917,
+    40751,
+    47003,
+    53987,
+    61237,
+    69539,
+    77213,
+    91283,
+    106397,
+    121037
+  ],
+  "prompt_sha256": "04ee08e68b4d41adfd149907add070a7ff577afe54ba1dfed379e619d6179337",
+  "parameters": 70426624,
+  "threads": 2,
+  "torch": "2.10.0+cpu",
+  "onnxruntime": "1.32.0",
+  "native_library_sha256": {
+    "stage": "0429261d5024e8a55c90827b8227ed4a944c8fda1978af31199c4c12d650cf59",
+    "candidate": "7fe4adb1c9fe9b7872c88cc86f8fa3fa0808853e535e9226b3a76a5f3ad4b546"
+  },
+  "candidate_stream_scratch": 131072,
+  "candidate_min_rows": 32,
+  "native_capacity_bytes": {
+    "native16": {
+      "weights": 141448192,
+      "kv": 3932160,
+      "scratch": 4176000,
+      "residual": 0,
+      "blas": 0,
+      "total": 149556352
+    },
+    "stream16": {
+      "weights": 141448192,
+      "kv": 3932160,
+      "scratch": 4307072,
+      "residual": 0,
+      "blas": 0,
+      "total": 149687424
+    },
+    "native8": {
+      "weights": 122573824,
+      "kv": 3932160,
+      "scratch": 4176000,
+      "residual": 0,
+      "blas": 0,
+      "total": 130681984
+    }
+  },
+  "native_weight_bytes": {
+    "native16": 141448192,
+    "stream16": 141448192,
+    "native8": 122573824
+  }
+}

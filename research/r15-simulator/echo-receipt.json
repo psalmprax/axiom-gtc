@@ -1,0 +1,164 @@
+[
+  {
+    "n": 16,
+    "magic_gadgets": 5,
+    "dense_bipartite_edges": 24,
+    "gates": 191,
+    "queries": 40,
+    "exact_reference_matches": 40,
+    "nonzero_reference_queries": 32,
+    "zero_reference_queries": 8,
+    "largest_reference_amplitude": 0.6730955659108268,
+    "smallest_nonzero_query_amplitude": 0.008207262100359432,
+    "intermediate_entanglement_entropy_bits": 8,
+    "state_scope": "intermediate V|0> maximally entangled across halves, final state not claimed maximally entangled",
+    "cold_s": 0.012071958999968047,
+    "warm_s": 0.003402159999950527,
+    "cold_runs": [
+      0.012071958999968047,
+      0.011497357000052943,
+      0.01240443899996535
+    ],
+    "warm_runs": [
+      0.003438779000020986,
+      0.003402159999950527,
+      0.0033104090000506403
+    ],
+    "metrics": {
+      "qubits": 16,
+      "gates": 191,
+      "hadamards": 90,
+      "terminal_rank": 16,
+      "free_paths": 74,
+      "magic_rank": 5,
+      "inactive_rank": 69,
+      "active_paths_per_query": 32,
+      "formal_paths_per_reachable_target": 18889465931478580854784,
+      "gauss_events": 40,
+      "odd_eliminations": 0,
+      "pair_eliminations": 29,
+      "isolated_eliminations": 11,
+      "residual_phase_terms": 18,
+      "active_phase_terms": 10,
+      "residual_constraints": 11,
+      "gauss_work": 805,
+      "verification_work": 1076,
+      "independent_gauss_verified": true,
+      "active_work_per_query": 891,
+      "queries": 160,
+      "batches": 4
+    },
+    "legacy": {
+      "route": "R14-affine-path",
+      "refused_default_caps": "affine routes refused: separator width/work cap exceeded, separator width/work cap exceeded"
+    }
+  },
+  {
+    "n": 64,
+    "magic_gadgets": 8,
+    "dense_bipartite_edges": 503,
+    "gates": 2118,
+    "queries": 128,
+    "exact_reference_matches": 128,
+    "nonzero_reference_queries": 120,
+    "zero_reference_queries": 8,
+    "largest_reference_amplitude": 0.5307900429449554,
+    "smallest_nonzero_query_amplitude": 0.015625,
+    "intermediate_entanglement_entropy_bits": 32,
+    "state_scope": "intermediate V|0> maximally entangled across halves, final state not claimed maximally entangled",
+    "cold_s": 0.640742873000022,
+    "warm_s": 0.07312113499995121,
+    "cold_runs": [
+      0.640742873000022,
+      0.7091374190000579,
+      0.5689784469999495
+    ],
+    "warm_runs": [
+      0.07312113499995121,
+      0.07341551299998628,
+      0.0724912809999978
+    ],
+    "metrics": {
+      "qubits": 64,
+      "gates": 2118,
+      "hadamards": 624,
+      "terminal_rank": 64,
+      "free_paths": 560,
+      "magic_rank": 8,
+      "inactive_rank": 552,
+      "active_paths_per_query": 256,
+      "formal_paths_per_reachable_target": 3773962424821541352241554580988268890916921220416440428376206300245624162392148852086126725177658767541468375030763844899770584629924792632561434251432696043649395326976,
+      "gauss_events": 304,
+      "odd_eliminations": 0,
+      "pair_eliminations": 248,
+      "isolated_eliminations": 56,
+      "residual_phase_terms": 35,
+      "active_phase_terms": 16,
+      "residual_constraints": 56,
+      "gauss_work": 10910,
+      "verification_work": 18431,
+      "independent_gauss_verified": true,
+      "active_work_per_query": 10647,
+      "queries": 512,
+      "batches": 4
+    },
+    "legacy": {
+      "route": "R14-affine-path",
+      "refused_default_caps": "affine routes refused: affine phase construction cap, initial tensor entries exceed live cap"
+    }
+  },
+  {
+    "n": 128,
+    "magic_gadgets": 8,
+    "dense_bipartite_edges": 2089,
+    "gates": 6338,
+    "queries": 128,
+    "exact_reference_matches": 128,
+    "nonzero_reference_queries": 120,
+    "zero_reference_queries": 8,
+    "largest_reference_amplitude": 0.5307900429449554,
+    "smallest_nonzero_query_amplitude": 0.015625,
+    "intermediate_entanglement_entropy_bits": 64,
+    "state_scope": "intermediate V|0> maximally entangled across halves, final state not claimed maximally entangled",
+    "cold_s": 4.192150647999938,
+    "warm_s": 0.1657680179999943,
+    "cold_runs": [
+      3.3590178219999416,
+      6.195815712000012,
+      4.192150647999938
+    ],
+    "warm_runs": [
+      0.2196960549999858,
+      0.14317695300007927,
+      0.1657680179999943
+    ],
+    "metrics": {
+      "qubits": 128,
+      "gates": 6338,
+      "hadamards": 1212,
+      "terminal_rank": 128,
+      "free_paths": 1084,
+      "magic_rank": 8,
+      "inactive_rank": 1076,
+      "active_paths_per_query": 256,
+      "formal_paths_per_reachable_target": 207259907386686073192955235040171322418746009358481529197466990620088667717627235217367432910271615483071567733060415397263164147083052520311821721539316234159633842459203954037214113527903453533429522102756090950207495663026885323384937836184739385692989497868655380021589416565996034592958799368853510413627092726879738658816,
+      "gauss_events": 598,
+      "odd_eliminations": 0,
+      "pair_eliminations": 478,
+      "isolated_eliminations": 120,
+      "residual_phase_terms": 39,
+      "active_phase_terms": 16,
+      "residual_constraints": 120,
+      "gauss_work": 32900,
+      "verification_work": 66551,
+      "independent_gauss_verified": true,
+      "active_work_per_query": 10721,
+      "queries": 512,
+      "batches": 4
+    },
+    "legacy": {
+      "route": "R14-affine-path",
+      "refused_default_caps": "affine routes refused: affine phase construction cap"
+    }
+  }
+]

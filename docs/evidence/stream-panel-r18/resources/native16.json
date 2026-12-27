@@ -1,0 +1,41 @@
+{
+  "route": "native16",
+  "setup_seconds": 3.7470531810000693,
+  "before_load": {
+    "VmHWM_bytes": 706801664,
+    "VmRSS_bytes": 503668736,
+    "ru_maxrss_bytes": 706801664
+  },
+  "resident_after_load": {
+    "VmHWM_bytes": 706801664,
+    "VmRSS_bytes": 665477120,
+    "ru_maxrss_bytes": 706801664
+  },
+  "after_warm": {
+    "VmHWM_bytes": 706801664,
+    "VmRSS_bytes": 665489408,
+    "ru_maxrss_bytes": 706801664
+  },
+  "end": {
+    "VmHWM_bytes": 706801664,
+    "VmRSS_bytes": 665489408,
+    "ru_maxrss_bytes": 706801664
+  },
+  "owned_capacity": {
+    "weights": 142602496,
+    "kv": 3932160,
+    "scratch": 4176000,
+    "residual": 0,
+    "blas": 0,
+    "total": 150710656
+  },
+  "latency_ns": [
+    354297487,
+    497359993,
+    463095730,
+    1077825457,
+    402795281
+  ],
+  "median_ns": 463095730,
+  "scope": "fresh process; includes imported runtime libraries and temporary setup; 64-token all logits; input tokenization excluded"
+}

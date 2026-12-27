@@ -1,0 +1,510 @@
+[
+  {
+    "folder": "qtransformer-checkpoints",
+    "checkpoint_sha256": "278ed3e8ed2f8f85201815e1d2301d213c612f2ade2d57bfc6e1878f7ce43884",
+    "status": "admitted",
+    "calibration": {
+      "route": "compiled-native",
+      "errors": {
+        "native": 0.0,
+        "compiled": 4.440892098500626e-15,
+        "compiled-native": 4.440892098500626e-15
+      },
+      "median_seconds": {
+        "native": 0.4865661330018156,
+        "compiled": 0.25030417300149566,
+        "compiled-native": 0.22293181699933484
+      },
+      "calibration_seed": 11091,
+      "calibration_batch": 16,
+      "context": 24,
+      "min_speedup": 1.1,
+      "calibration_panel": "unlabelled separate validation",
+      "calibration_contexts": 847
+    },
+    "trials": {
+      "native": [
+        {
+          "seconds": 0.6379380109997328,
+          "nll": 1.9959777751549947,
+          "perplexity": 7.359395345007422,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.8356928270000026,
+          "nll": 1.9959777751549947,
+          "perplexity": 7.359395345007422,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.6489569410000513,
+          "nll": 1.9959777751549947,
+          "perplexity": 7.359395345007422,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        }
+      ],
+      "compiled-selected": [
+        {
+          "seconds": 0.3093092760000218,
+          "nll": 1.9959777751549947,
+          "perplexity": 7.359395345007422,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.4348380559999896,
+          "nll": 1.9959777751549947,
+          "perplexity": 7.359395345007422,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.2829593050000767,
+          "nll": 1.9959777751549947,
+          "perplexity": 7.359395345007422,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        }
+      ],
+      "classical": [
+        {
+          "seconds": 0.28638205200013545,
+          "nll": 1.9925178230066873,
+          "perplexity": 7.3339761891629465,
+          "accuracy": 0.40863019090730174,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.6004273379999177,
+          "nll": 1.9925178230066873,
+          "perplexity": 7.3339761891629465,
+          "accuracy": 0.40863019090730174,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.28950271599978805,
+          "nll": 1.9925178230066873,
+          "perplexity": 7.3339761891629465,
+          "accuracy": 0.40863019090730174,
+          "targets": 20324
+        }
+      ],
+      "classical-extended": [
+        {
+          "seconds": 0.4567901269997492,
+          "nll": 1.7203930526801543,
+          "perplexity": 5.586723909590904,
+          "accuracy": 0.48450108246408186,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.47577858300019216,
+          "nll": 1.7203930526801543,
+          "perplexity": 5.586723909590904,
+          "accuracy": 0.48450108246408186,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.2721258700003091,
+          "nll": 1.7203930526801543,
+          "perplexity": 5.586723909590904,
+          "accuracy": 0.48450108246408186,
+          "targets": 20324
+        }
+      ]
+    },
+    "median_s": {
+      "native": 0.6489569410000513,
+      "compiled-selected": 0.3093092760000218,
+      "classical": 0.28950271599978805,
+      "classical-extended": 0.4567901269997492
+    },
+    "speedup": 2.0980843167471175,
+    "max_logit_error": 3.9968028886505635e-15,
+    "predictions_agree": 20324
+  },
+  {
+    "folder": "qtransformer-native",
+    "checkpoint_sha256": "5b07efc6cfac56bbf7c1fb748e3373ab27be8d81787843232a860d12b0cc2673",
+    "status": "admitted",
+    "calibration": {
+      "route": "compiled-native",
+      "errors": {
+        "native": 0.0,
+        "compiled": 4.440892098500626e-15,
+        "compiled-native": 4.440892098500626e-15
+      },
+      "median_seconds": {
+        "native": 0.5860604839981534,
+        "compiled": 0.2589610149998407,
+        "compiled-native": 0.2518304539980818
+      },
+      "calibration_seed": 11091,
+      "calibration_batch": 16,
+      "context": 24,
+      "min_speedup": 1.1,
+      "calibration_panel": "unlabelled separate validation",
+      "calibration_contexts": 847
+    },
+    "trials": {
+      "native": [
+        {
+          "seconds": 0.6038210339997931,
+          "nll": 1.9959777955068734,
+          "perplexity": 7.359395494784945,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.5806672359994991,
+          "nll": 1.9959777955068734,
+          "perplexity": 7.359395494784945,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.6082264799997574,
+          "nll": 1.9959777955068734,
+          "perplexity": 7.359395494784945,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        }
+      ],
+      "compiled-selected": [
+        {
+          "seconds": 0.2459464220000882,
+          "nll": 1.9959777955068734,
+          "perplexity": 7.359395494784945,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.24951717899966752,
+          "nll": 1.9959777955068734,
+          "perplexity": 7.359395494784945,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.25273017000017717,
+          "nll": 1.9959777955068734,
+          "perplexity": 7.359395494784945,
+          "accuracy": 0.40981106081480023,
+          "targets": 20324
+        }
+      ],
+      "classical": [
+        {
+          "seconds": 0.24239707700007784,
+          "nll": 1.9925178230066873,
+          "perplexity": 7.3339761891629465,
+          "accuracy": 0.40863019090730174,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.23351836499978162,
+          "nll": 1.9925178230066873,
+          "perplexity": 7.3339761891629465,
+          "accuracy": 0.40863019090730174,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.2453569500003141,
+          "nll": 1.9925178230066873,
+          "perplexity": 7.3339761891629465,
+          "accuracy": 0.40863019090730174,
+          "targets": 20324
+        }
+      ],
+      "classical-extended": [
+        {
+          "seconds": 0.2438936459998331,
+          "nll": 1.722012103483777,
+          "perplexity": 5.595776425690612,
+          "accuracy": 0.48346782129502064,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.24613567400001557,
+          "nll": 1.722012103483777,
+          "perplexity": 5.595776425690612,
+          "accuracy": 0.48346782129502064,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.2856673050000609,
+          "nll": 1.722012103483777,
+          "perplexity": 5.595776425690612,
+          "accuracy": 0.48346782129502064,
+          "targets": 20324
+        }
+      ]
+    },
+    "median_s": {
+      "native": 0.6038210339997931,
+      "compiled-selected": 0.24951717899966752,
+      "classical": 0.24239707700007784,
+      "classical-extended": 0.24613567400001557
+    },
+    "speedup": 2.419957761708254,
+    "max_logit_error": 3.552713678800501e-15,
+    "predictions_agree": 20324
+  },
+  {
+    "folder": "qtransformer-sparse",
+    "checkpoint_sha256": "f4bcae894ef90bd121d20709437ca6c4fa9806aa0f3f76826d3bdc69d8450ffc",
+    "status": "admitted",
+    "calibration": {
+      "route": "compiled-native",
+      "errors": {
+        "native": 0.0,
+        "compiled": 3.552713678800501e-15,
+        "compiled-native": 3.552713678800501e-15
+      },
+      "median_seconds": {
+        "native": 0.3296207799921831,
+        "compiled": 0.25399484099853,
+        "compiled-native": 0.24505599000076472
+      },
+      "calibration_seed": 11091,
+      "calibration_batch": 16,
+      "context": 24,
+      "min_speedup": 1.1,
+      "calibration_panel": "unlabelled separate validation",
+      "calibration_contexts": 847
+    },
+    "trials": {
+      "native": [
+        {
+          "seconds": 0.32931176599959144,
+          "nll": 1.9899167153534587,
+          "perplexity": 7.314924516036694,
+          "accuracy": 0.41059830741979925,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.3385204699998212,
+          "nll": 1.9899167153534587,
+          "perplexity": 7.314924516036694,
+          "accuracy": 0.41059830741979925,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.331541143999857,
+          "nll": 1.9899167153534587,
+          "perplexity": 7.314924516036694,
+          "accuracy": 0.41059830741979925,
+          "targets": 20324
+        }
+      ],
+      "compiled-selected": [
+        {
+          "seconds": 0.24979938499927812,
+          "nll": 1.9899167153534587,
+          "perplexity": 7.314924516036694,
+          "accuracy": 0.41059830741979925,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.24677406399950996,
+          "nll": 1.9899167153534587,
+          "perplexity": 7.314924516036694,
+          "accuracy": 0.41059830741979925,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.2469924320002974,
+          "nll": 1.9899167153534587,
+          "perplexity": 7.314924516036694,
+          "accuracy": 0.41059830741979925,
+          "targets": 20324
+        }
+      ],
+      "classical": [
+        {
+          "seconds": 0.239675957000145,
+          "nll": 1.999952081732703,
+          "perplexity": 7.388702036648523,
+          "accuracy": 0.40779374138949026,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.2291475009997157,
+          "nll": 1.999952081732703,
+          "perplexity": 7.388702036648523,
+          "accuracy": 0.40779374138949026,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.22974191699995572,
+          "nll": 1.999952081732703,
+          "perplexity": 7.388702036648523,
+          "accuracy": 0.40779374138949026,
+          "targets": 20324
+        }
+      ],
+      "classical-extended": [
+        {
+          "seconds": 0.2405178370008798,
+          "nll": 1.8746284932343327,
+          "perplexity": 6.518397041846346,
+          "accuracy": 0.4406612871481992,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.2347737740001321,
+          "nll": 1.8746284932343327,
+          "perplexity": 6.518397041846346,
+          "accuracy": 0.4406612871481992,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.23751779199938028,
+          "nll": 1.8746284932343327,
+          "perplexity": 6.518397041846346,
+          "accuracy": 0.4406612871481992,
+          "targets": 20324
+        }
+      ]
+    },
+    "median_s": {
+      "native": 0.331541143999857,
+      "compiled-selected": 0.2469924320002974,
+      "classical": 0.22974191699995572,
+      "classical-extended": 0.23751779199938028
+    },
+    "speedup": 1.3423129660890087,
+    "max_logit_error": 3.552713678800501e-15,
+    "predictions_agree": 20324
+  },
+  {
+    "folder": "qtransformer-sparse-second",
+    "checkpoint_sha256": "4f4f912917cecd3b95686b8603ef78c638d1c655c49fb0b7b4bd753fb1dc5f3e",
+    "status": "admitted",
+    "calibration": {
+      "route": "compiled-native",
+      "errors": {
+        "native": 0.0,
+        "compiled": 3.552713678800501e-15,
+        "compiled-native": 3.552713678800501e-15
+      },
+      "median_seconds": {
+        "native": 0.32893002700257057,
+        "compiled": 0.2601775919993088,
+        "compiled-native": 0.24743176799438515
+      },
+      "calibration_seed": 11091,
+      "calibration_batch": 16,
+      "context": 24,
+      "min_speedup": 1.1,
+      "calibration_panel": "unlabelled separate validation",
+      "calibration_contexts": 847
+    },
+    "trials": {
+      "native": [
+        {
+          "seconds": 0.43852857100046094,
+          "nll": 1.9896910403569656,
+          "perplexity": 7.313273906729821,
+          "accuracy": 0.39731352096044087,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.3206125289998454,
+          "nll": 1.9896910403569656,
+          "perplexity": 7.313273906729821,
+          "accuracy": 0.39731352096044087,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.3229279540000789,
+          "nll": 1.9896910403569656,
+          "perplexity": 7.313273906729821,
+          "accuracy": 0.39731352096044087,
+          "targets": 20324
+        }
+      ],
+      "compiled-selected": [
+        {
+          "seconds": 0.24063972499970987,
+          "nll": 1.9896910403569656,
+          "perplexity": 7.313273906729821,
+          "accuracy": 0.39731352096044087,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.2592247190004855,
+          "nll": 1.9896910403569656,
+          "perplexity": 7.313273906729821,
+          "accuracy": 0.39731352096044087,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.24712081299912825,
+          "nll": 1.9896910403569656,
+          "perplexity": 7.313273906729821,
+          "accuracy": 0.39731352096044087,
+          "targets": 20324
+        }
+      ],
+      "classical": [
+        {
+          "seconds": 0.22840118800013443,
+          "nll": 1.9825498510858668,
+          "perplexity": 7.261234466469325,
+          "accuracy": 0.40730171226136586,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.23678905900032987,
+          "nll": 1.9825498510858668,
+          "perplexity": 7.261234466469325,
+          "accuracy": 0.40730171226136586,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.2276453800004674,
+          "nll": 1.9825498510858668,
+          "perplexity": 7.261234466469325,
+          "accuracy": 0.40730171226136586,
+          "targets": 20324
+        }
+      ],
+      "classical-extended": [
+        {
+          "seconds": 0.23020086199994694,
+          "nll": 1.8715088780740683,
+          "perplexity": 6.4980938371724255,
+          "accuracy": 0.4425802007478843,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.2469522990004407,
+          "nll": 1.8715088780740683,
+          "perplexity": 6.4980938371724255,
+          "accuracy": 0.4425802007478843,
+          "targets": 20324
+        },
+        {
+          "seconds": 0.218766684000002,
+          "nll": 1.8715088780740683,
+          "perplexity": 6.4980938371724255,
+          "accuracy": 0.4425802007478843,
+          "targets": 20324
+        }
+      ]
+    },
+    "median_s": {
+      "native": 0.3229279540000789,
+      "compiled-selected": 0.24712081299912825,
+      "classical": 0.22840118800013443,
+      "classical-extended": 0.23020086199994694
+    },
+    "speedup": 1.30676145841758,
+    "max_logit_error": 4.440892098500626e-15,
+    "predictions_agree": 20324
+  }
+]

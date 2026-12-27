@@ -1,0 +1,37 @@
+{
+  "queries": 128,
+  "exact_matches": 128,
+  "full_compiler_route": "R14-affine-path",
+  "phase_verification_products": 246,
+  "timings": {
+    "R14": [
+      0.03665255499993236,
+      0.128529063999963,
+      0.04074444200000471
+    ],
+    "R13-separator": [
+      7.8855699759999425,
+      8.406090887000005,
+      9.937732752999977
+    ],
+    "R13-parity-quotient": [
+      6.0805385300000125,
+      9.943277587000011,
+      19.358278147999954
+    ]
+  },
+  "median_s": {
+    "R14": 0.04074444200000471,
+    "R13-separator": 8.406090887000005,
+    "R13-parity-quotient": 9.943277587000011
+  },
+  "median_speedups": {
+    "R13-separator": 206.3125784615981,
+    "R13-parity-quotient": 244.0400972235394
+  },
+  "minimum_old_over_maximum_new": {
+    "R13-separator": 61.35242668539322,
+    "R13-parity-quotient": 47.30866576606955
+  },
+  "scope": "same 8-wire noncommuting circuit, 136 gates, 32 distant CX, same resource caps, all compile/routing/verification/query operations included, interleaved shared CPU host"
+}

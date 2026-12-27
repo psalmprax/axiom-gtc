@@ -1,0 +1,34 @@
+{
+  "route": "onnx_fp32",
+  "setup_seconds": 1.8307533549998425,
+  "before_load": {
+    "VmHWM_bytes": 706662400,
+    "VmRSS_bytes": 502243328,
+    "ru_maxrss_bytes": 706662400
+  },
+  "resident_after_load": {
+    "VmHWM_bytes": 941064192,
+    "VmRSS_bytes": 814952448,
+    "ru_maxrss_bytes": 941064192
+  },
+  "after_warm": {
+    "VmHWM_bytes": 941064192,
+    "VmRSS_bytes": 835928064,
+    "ru_maxrss_bytes": 941064192
+  },
+  "end": {
+    "VmHWM_bytes": 941064192,
+    "VmRSS_bytes": 849412096,
+    "ru_maxrss_bytes": 941064192
+  },
+  "owned_capacity": null,
+  "latency_ns": [
+    182482673,
+    137439313,
+    77931211,
+    90977345,
+    84313555
+  ],
+  "median_ns": 90977345,
+  "scope": "fresh process; includes imported runtime libraries and temporary setup; 64-token all logits; input tokenization excluded"
+}
