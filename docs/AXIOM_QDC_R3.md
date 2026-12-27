@@ -1,0 +1,5 @@
+# AXIOM-QDC R3 — retained parity and measurement-aware lowering
+
+Experimental lowering in `src/axiom_gtc/omega_qdc_scalable.py`: synthesize an affine Boolean map and mod-eight parity phase; retain a parity frame between rotations, use alternative elimination pivots and compare against a direct realization. Local color changes and rank-four phase identities are bounded candidate generators, not equivalence assertions. Measurement-aware lowering may replace a reset temporary with classical randomness and exact branch phase correction **only** when the declared runtime supports RANDOM. Graph-code encoder generation is available. All selected outputs must be independently replayed by APEDP. No DQI KMB RANDOM implementation or full-width improvement is claimed.
+
+Run `pytest tests/test_omega_qdc_r3_lowering.py` with the pinned research environments. The coordinated evidence, limits and baselines are in AXIOM-LOOP's `docs/AXIOM_QDC_R3.md`. This does not change established production route selection.
