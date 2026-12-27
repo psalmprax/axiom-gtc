@@ -1,0 +1,2 @@
+# AXIOM-QDC R2 (experimental)
+`src/axiom_gtc/omega_qdc_unitary.py` implements native Clifford+T lowering, disjoint-support simplification, shared parity frames, and relative-phase compute/diagonal/inverse alternatives. Clean ancilla is required for three-qubit QFT; RCCX never replaces an isolated CCX. The APEDP exact checker must accept every selected circuit, including phases. Native basis H,S,SDG,T,TDG,X,Z,CX plus explicit global phase; no hardware calibration or error model. See AXIOM-LOOP R2 for exact paired results and limits.
