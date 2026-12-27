@@ -1,0 +1,67 @@
+{
+  "scope": "exact local shortest CX templates, support<=4, dynamic partition over <=12 successive CX in bank-separated regions; no global optimality",
+  "source": "gf12-block-mul.json",
+  "source_sha256": "6ea036a29817857d0990a4a2e1a58f548795262cd5c6f22911e7b60a9f7dbb9f",
+  "source_gates": 420,
+  "source_depth": 114,
+  "max_window": 12,
+  "group_sizes": {
+    "1": 1,
+    "2": 6,
+    "3": 168,
+    "4": 20160
+  },
+  "rows": [
+    {
+      "direction": "none",
+      "packing": {
+        "direction": "none",
+        "cx_crossings": 0
+      },
+      "gates": 413,
+      "depth": 113,
+      "statistics": {
+        "checked_windows": 500,
+        "saved": 7,
+        "regions": 80,
+        "commute_canceled": 0
+      }
+    },
+    {
+      "direction": "left",
+      "packing": {
+        "direction": "left",
+        "cx_crossings": 47
+      },
+      "gates": 413,
+      "depth": 120,
+      "statistics": {
+        "checked_windows": 501,
+        "saved": 7,
+        "regions": 80,
+        "commute_canceled": 0
+      }
+    },
+    {
+      "direction": "right",
+      "packing": {
+        "direction": "right",
+        "cx_crossings": 1201
+      },
+      "gates": 416,
+      "depth": 123,
+      "statistics": {
+        "checked_windows": 396,
+        "saved": 4,
+        "regions": 129,
+        "commute_canceled": 0
+      }
+    }
+  ],
+  "best": [
+    413,
+    "none"
+  ],
+  "selected_payload": "gf12-exact-small-mul.json",
+  "selected_payload_sha256": "64c8366a2b6a37588dc7d7bdeb416a2e8ca6871df608c0e66c5eab0adc40c252"
+}

@@ -1,0 +1,107 @@
+{
+  "scope": "exact three-bank arbitrary-target kernel; separate exploratory seed101, paired fresh seeds102..105; no whole decoder claim",
+  "source_file": "reference12-second-packed-mul.json",
+  "source_canonical_sha256": "6c455bbfd12cd95ed4a86da1cd3c0076ba616fc82f35d1cb4ae540c2ccfe467e",
+  "source_gates": 426,
+  "exploratory_schema": [
+    "policy",
+    "gates",
+    "attempts"
+  ],
+  "exploratory": [
+    [
+      "identity8",
+      426,
+      6496
+    ],
+    [
+      "none12",
+      426,
+      9744
+    ],
+    [
+      "left12",
+      422,
+      9744
+    ],
+    [
+      "right12",
+      426,
+      8352
+    ]
+  ],
+  "fresh_schema": [
+    "seed",
+    "left_identity_gates",
+    "attempts",
+    "left_permuted_gates",
+    "attempts",
+    "none_permuted_gates",
+    "attempts"
+  ],
+  "fresh_seeds": [
+    [
+      102,
+      426,
+      9744,
+      422,
+      9744,
+      423,
+      9744
+    ],
+    [
+      103,
+      426,
+      9744,
+      420,
+      9744,
+      424,
+      9744
+    ],
+    [
+      104,
+      426,
+      9744,
+      423,
+      9744,
+      425,
+      9744
+    ],
+    [
+      105,
+      426,
+      9744,
+      424,
+      9744,
+      421,
+      9744
+    ]
+  ],
+  "fresh_trials_per_block_family": 12,
+  "fresh_medians": {
+    "left_identity": 426.0,
+    "left_permuted": 422.5,
+    "none_permuted": 423.5
+  },
+  "fresh_left_permuted_vs_left_identity": {
+    "wins": 4,
+    "ties": 0,
+    "losses": 0
+  },
+  "best": [
+    420,
+    "left_permuted",
+    103
+  ],
+  "packing": {
+    "direction": "left",
+    "cx_crossings": 79
+  },
+  "right_packing": {
+    "direction": "right",
+    "cx_crossings": 1163
+  },
+  "scope_limit": "candidate-count budgets match left identity/permuted; none/left distinct active regional counts. Search timings excluded; logical gate cost only.",
+  "selected_payload": "gf12-block-mul.json",
+  "selected_payload_sha256": "6ea036a29817857d0990a4a2e1a58f548795262cd5c6f22911e7b60a9f7dbb9f"
+}

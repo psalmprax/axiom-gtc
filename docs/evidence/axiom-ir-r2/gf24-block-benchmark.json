@@ -1,0 +1,107 @@
+{
+  "scope": "exact three-bank arbitrary-target kernel; separate exploratory seed101, paired fresh seeds102..105; no whole decoder claim",
+  "source_file": "actual24-second-linear-mul.json",
+  "source_canonical_sha256": "89ee4a13ca46fef4dfb20511a742a453803eabbb4919f7cdf39d0e47d20b5e2f",
+  "source_gates": 2005,
+  "exploratory_schema": [
+    "policy",
+    "gates",
+    "attempts"
+  ],
+  "exploratory": [
+    [
+      "identity8",
+      1976,
+      21408
+    ],
+    [
+      "none12",
+      1938,
+      32112
+    ],
+    [
+      "left12",
+      1911,
+      24192
+    ],
+    [
+      "right12",
+      1934,
+      33216
+    ]
+  ],
+  "fresh_schema": [
+    "seed",
+    "left_identity_gates",
+    "attempts",
+    "left_permuted_gates",
+    "attempts",
+    "none_permuted_gates",
+    "attempts"
+  ],
+  "fresh_seeds": [
+    [
+      102,
+      1971,
+      24192,
+      1925,
+      24192,
+      1937,
+      32112
+    ],
+    [
+      103,
+      1970,
+      24192,
+      1925,
+      24192,
+      1933,
+      32112
+    ],
+    [
+      104,
+      1973,
+      24192,
+      1926,
+      24192,
+      1939,
+      32112
+    ],
+    [
+      105,
+      1973,
+      24192,
+      1918,
+      24192,
+      1938,
+      32112
+    ]
+  ],
+  "fresh_trials_per_block_family": 12,
+  "fresh_medians": {
+    "left_identity": 1972.0,
+    "left_permuted": 1925.0,
+    "none_permuted": 1937.5
+  },
+  "fresh_left_permuted_vs_left_identity": {
+    "wins": 4,
+    "ties": 0,
+    "losses": 0
+  },
+  "best": [
+    1911,
+    "left12",
+    101
+  ],
+  "packing": {
+    "direction": "left",
+    "cx_crossings": 10085
+  },
+  "right_packing": {
+    "direction": "right",
+    "cx_crossings": 108
+  },
+  "scope_limit": "candidate-count budgets match left identity/permuted; none/left distinct active regional counts. Search timings excluded; logical gate cost only.",
+  "selected_payload": "gf24-block-mul.json",
+  "selected_payload_sha256": "0a829a7df8fb89c58b0618ad9049854c5e8544954369ee549492a606a95bd44c"
+}

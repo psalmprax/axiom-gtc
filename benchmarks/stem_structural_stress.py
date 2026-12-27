@@ -173,7 +173,7 @@ def run(panelpath,export):
             print(cap,key,v["proved"],v["positive_nodes"],round(v["seconds"],4),flush=True)
     # Generate independent countermodels from scratch, without labels or
     # authored countermodels; shared refutation phase (separately timed).
-    ref=[] 
+    ref=[]
     for row in rows:
         if row["expected"]:continue
         start=time.perf_counter();w,count=integrated.countermodel(row["formula"]);assert w is not None and ind.verify_model(row["formula"],w)

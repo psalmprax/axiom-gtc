@@ -1,0 +1,109 @@
+{
+  "scope": "one matched in-process wall sample; exact query coeffs and sampling support checks",
+  "rows": [
+    {
+      "family": "phase-ghz",
+      "n": 64,
+      "shots": 128,
+      "old": {
+        "build_s": 0.001651607999974658,
+        "sample_s": 0.4299481990000231,
+        "total_s": 0.4315998069999978,
+        "support_pass": 128,
+        "zero_count": 68
+      },
+      "new": {
+        "build_s": 0.0005133370000294235,
+        "sample_s": 0.002005828000051224,
+        "total_s": 0.0025191650000806476,
+        "support_pass": 128,
+        "zero_count": 69,
+        "sampling_chart": {
+          "admission": true,
+          "syndrome_count": 1,
+          "table_entries": 2,
+          "constraint_rows": 64,
+          "max_relative_character_rank": 1
+        }
+      },
+      "sample_speedup": 214.34948509495493
+    },
+    {
+      "family": "phase-ghz",
+      "n": 128,
+      "shots": 128,
+      "old": {
+        "build_s": 0.0012336389999063613,
+        "sample_s": 1.1656135750000658,
+        "total_s": 1.1668472139999722,
+        "support_pass": 128,
+        "zero_count": 68
+      },
+      "new": {
+        "build_s": 0.001601554999979271,
+        "sample_s": 0.007382097000004251,
+        "total_s": 0.008983651999983522,
+        "support_pass": 128,
+        "zero_count": 61,
+        "sampling_chart": {
+          "admission": true,
+          "syndrome_count": 1,
+          "table_entries": 2,
+          "constraint_rows": 128,
+          "max_relative_character_rank": 1
+        }
+      },
+      "sample_speedup": 157.89735287945885
+    },
+    {
+      "family": "phase-bell",
+      "n": 64,
+      "queries": 256,
+      "old": {
+        "build_s": 0.00507132100005947,
+        "query_s": 0.03559203899999375,
+        "total_s": 0.04066336000005322
+      },
+      "new": {
+        "build_s": 0.004865397000003213,
+        "query_s": 0.035719497000059164,
+        "total_s": 0.04058489400006238,
+        "chart": {
+          "component_count": 32,
+          "max_component_width": 2,
+          "predicted_local_product_terms": 64,
+          "largest_local_product": 2,
+          "global_cartesian_terms": 4294967296,
+          "admission": true,
+          "stored_chart_terms": 64
+        }
+      },
+      "query_speedup": 0.9964316966707228
+    },
+    {
+      "family": "phase-bell",
+      "n": 128,
+      "queries": 256,
+      "old": {
+        "build_s": 0.015834899999958907,
+        "query_s": 0.07191258600005312,
+        "total_s": 0.08774748600001203
+      },
+      "new": {
+        "build_s": 0.015428702000008343,
+        "query_s": 0.0716256919999978,
+        "total_s": 0.08705439400000614,
+        "chart": {
+          "component_count": 64,
+          "max_component_width": 2,
+          "predicted_local_product_terms": 128,
+          "largest_local_product": 2,
+          "global_cartesian_terms": 18446744073709551616,
+          "admission": true,
+          "stored_chart_terms": 128
+        }
+      },
+      "query_speedup": 1.0040054621748762
+    }
+  ]
+}

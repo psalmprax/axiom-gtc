@@ -1,0 +1,114 @@
+{
+  "schema": "axiom.vqc.exact-frame/v1",
+  "backend": "factored",
+  "n": 64,
+  "semantics": "exact projective state observables; absolute amplitudes/global phase not exposed",
+  "norm_squared": {
+    "coeffs": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "exp": 0
+  },
+  "metrics": {
+    "qubits": 64,
+    "frame_pauli_rows": 128,
+    "frame_mask_bits": 16640,
+    "active_support": 128,
+    "peak_active_support": 128,
+    "factor_count": 64,
+    "max_factor_support": 2,
+    "peak_factor_support": 2,
+    "cartesian_frame_support": 18446744073709551616,
+    "factor_merges": 0,
+    "coefficient_integer_count": 512,
+    "coefficient_bits": 768,
+    "denominator_exponent_max": 1,
+    "steps": 128,
+    "clifford_updates": 64,
+    "nonclifford_updates": 64
+  },
+  "basis_probabilities": [
+    {
+      "index": 0,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 64
+      }
+    },
+    {
+      "index": 18446744073709551615,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 64
+      }
+    }
+  ],
+  "pauli_expectations": [
+    {
+      "x": 1,
+      "z": 0,
+      "p": 0,
+      "value": {
+        "coeffs": [
+          0,
+          1,
+          0,
+          -1
+        ],
+        "exp": 1
+      }
+    },
+    {
+      "x": 1,
+      "z": 1,
+      "p": 1,
+      "value": {
+        "coeffs": [
+          0,
+          1,
+          0,
+          -1
+        ],
+        "exp": 1
+      }
+    },
+    {
+      "x": 9223372036854775809,
+      "z": 0,
+      "p": 0,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 1
+      }
+    }
+  ],
+  "samples": [
+    17100944805304449291,
+    1468003520070032762,
+    12086105784240895491,
+    14620176265899812619,
+    11542557466796830159,
+    14865947108963481051,
+    7355844300845455837,
+    6414857948855056843
+  ],
+  "sampling_semantics": "seeded pseudorandom draws; exact algebraic probability boundaries, finite frequency is statistical"
+}

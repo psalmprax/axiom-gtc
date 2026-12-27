@@ -1,0 +1,116 @@
+{
+  "fields": {
+    "actual24": {
+      "baseline": {
+        "width": 72,
+        "scratch": 0,
+        "cx": 2185,
+        "ccx": 99,
+        "cz": 0
+      },
+      "selected": {
+        "width": 72,
+        "scratch": 0,
+        "cx": 2098,
+        "ccx": 99,
+        "cz": 0
+      },
+      "policy": "reverse",
+      "seed": 44,
+      "trials": 256,
+      "phase_only": {
+        "width": 48,
+        "scratch": 0,
+        "cx": 350,
+        "ccx": 0,
+        "cz": 24
+      },
+      "phase_comparator": {
+        "width": 72,
+        "ccx": 198,
+        "cx": 4196,
+        "z": 1,
+        "premise": "clean target bank computed and uncomputed; valid only for scalar phase consumer"
+      }
+    },
+    "reference12": {
+      "baseline": {
+        "width": 36,
+        "scratch": 0,
+        "cx": 498,
+        "ccx": 42,
+        "cz": 0
+      },
+      "selected": {
+        "width": 36,
+        "scratch": 0,
+        "cx": 464,
+        "ccx": 42,
+        "cz": 0
+      },
+      "policy": "original",
+      "seed": 30,
+      "trials": 64,
+      "phase_only": {
+        "width": 24,
+        "scratch": 0,
+        "cx": 46,
+        "ccx": 0,
+        "cz": 12
+      },
+      "phase_comparator": {
+        "width": 36,
+        "ccx": 84,
+        "cx": 928,
+        "z": 1,
+        "premise": "clean target bank computed and uncomputed; valid only for scalar phase consumer"
+      }
+    }
+  },
+  "whole_decoder_width_reduction": false,
+  "prior_r4_workspace_audit": {
+    "receipt_sha256": "cfc5cc941b4c513698aa60c7cd66294b7eb45c538f8543b4b5812df1f5e35e7f",
+    "source_sha256": "89c87e70e977f90065561ca4fa2fd68ba0e454b5c1bb81bc04c38a62c9da7177",
+    "lifetime_sha256": "525cd0f28731e9308d0924a4c242f97ce0fdaf232c383e51fb6f8ab6f3c29803",
+    "scope": "published receipt histogram audit, no source decoder replay",
+    "windows": [
+      {
+        "witness": 112457060,
+        "source_over49": 5441,
+        "candidate_over49": 5152,
+        "candidate_peak": 60,
+        "candidate_ccx_delta": 919
+      },
+      {
+        "witness": 117696206,
+        "source_over49": 5441,
+        "candidate_over49": 5457,
+        "candidate_peak": 60,
+        "candidate_ccx_delta": 28
+      },
+      {
+        "witness": 158618161,
+        "source_over49": 3794,
+        "candidate_over49": 3794,
+        "candidate_peak": 60,
+        "candidate_ccx_delta": 0
+      },
+      {
+        "witness": 165090751,
+        "source_over49": 4375,
+        "candidate_over49": 4091,
+        "candidate_peak": 60,
+        "candidate_ccx_delta": 2430
+      },
+      {
+        "witness": 169386551,
+        "source_over49": 4375,
+        "candidate_over49": 4133,
+        "candidate_peak": 60,
+        "candidate_ccx_delta": 6487
+      }
+    ],
+    "candidate_over49_total": 22627,
+    "conclusion": "49-scratch threshold fails for every recorded whole window; no global 889 candidate."
+  }
+}

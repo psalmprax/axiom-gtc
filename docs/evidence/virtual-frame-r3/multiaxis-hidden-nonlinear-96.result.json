@@ -1,0 +1,3235 @@
+{
+  "schema": "axiom.vqc.multiaxis/v1",
+  "backend": "nonlinear",
+  "n": 96,
+  "semantics": "exact projective state observables; absolute amplitudes/global phase not exposed",
+  "norm_squared": {
+    "coeffs": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "exp": 0
+  },
+  "metrics": {
+    "qubits": 96,
+    "frame_pauli_rows": 192,
+    "frame_mask_bits": 37248,
+    "active_support": 256,
+    "peak_active_support": 256,
+    "factor_count": 32,
+    "max_factor_support": 8,
+    "peak_factor_support": 8,
+    "cartesian_frame_support": 79228162514264337593543950336,
+    "factor_merges": 32,
+    "coefficient_integer_count": 1024,
+    "coefficient_bits": 1312,
+    "denominator_exponent_max": 2,
+    "steps": 1664,
+    "clifford_updates": 1632,
+    "nonclifford_updates": 32,
+    "dormant_rebases": 0,
+    "dormant_misses": 0,
+    "nonlinear_chart_gates": 32,
+    "nonlinear_localized_generators": 96
+  },
+  "dormant_certificates": [],
+  "basis_probabilities": [
+    {
+      "index": 0,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 96
+      }
+    },
+    {
+      "index": 79228162514264337593543950335,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 96
+      }
+    },
+    {
+      "index": 41978937294997029256368049855,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 96
+      }
+    },
+    {
+      "index": 61241678252569888303385897388,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 96
+      }
+    },
+    {
+      "index": 70682259380276081402733667049,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 96
+      }
+    },
+    {
+      "index": 49183292983495055414112931781,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 96
+      }
+    },
+    {
+      "index": 33793905378081299528074948720,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 96
+      }
+    },
+    {
+      "index": 17761252367894137625612194123,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 96
+      }
+    }
+  ],
+  "pauli_expectations": [
+    {
+      "x": 31491400078307680537045876912,
+      "z": 0,
+      "p": 0,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 1
+      }
+    },
+    {
+      "x": 7505488608753653295098324349,
+      "z": 0,
+      "p": 0,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 1
+      }
+    },
+    {
+      "x": 38842136414599496489941116365,
+      "z": 0,
+      "p": 0,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 2
+      }
+    },
+    {
+      "x": 0,
+      "z": 1,
+      "p": 0,
+      "value": {
+        "coeffs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "exp": 0
+      }
+    }
+  ],
+  "localization": {
+    "factor_count": 32,
+    "restricted_rows": 3072,
+    "localized_rank": 96,
+    "required_rank": 96,
+    "admission": true,
+    "reason": "complete",
+    "local_ranks": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "localization_certificate": [
+    {
+      "factor_mask": 11,
+      "measurement_combinations": [
+        25252883481603384149605011555,
+        34614345664833151495581214243,
+        1510814856937334380617323853
+      ],
+      "localized_paulis": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 52,
+      "measurement_combinations": [
+        36809278176289056848253680690,
+        49530624325921687427381638168,
+        69476058640987664476128986466
+      ],
+      "localized_paulis": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          32,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 448,
+      "measurement_combinations": [
+        64983327770956418879361942629,
+        21248919460541926655332164478,
+        36867232149632481486517823225
+      ],
+      "localized_paulis": [
+        [
+          64,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          256,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 3584,
+      "measurement_combinations": [
+        8057307127941043690007076906,
+        64538577324244396374881442429,
+        33917418987760152066601981574
+      ],
+      "localized_paulis": [
+        [
+          512,
+          0,
+          0
+        ],
+        [
+          1024,
+          0,
+          0
+        ],
+        [
+          2048,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 28672,
+      "measurement_combinations": [
+        21556549107961175474522536311,
+        11782301009000627785136179762,
+        8764169791898140510869743630
+      ],
+      "localized_paulis": [
+        [
+          4096,
+          0,
+          0
+        ],
+        [
+          8192,
+          0,
+          0
+        ],
+        [
+          16384,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 4292608,
+      "measurement_combinations": [
+        41890239029808164388061679445,
+        7947001345741040196990593890,
+        3878462949077105646096274470
+      ],
+      "localized_paulis": [
+        [
+          32768,
+          0,
+          0
+        ],
+        [
+          65536,
+          0,
+          0
+        ],
+        [
+          4194304,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 917504,
+      "measurement_combinations": [
+        63584857524912857854722228263,
+        41478777211781974347882694502,
+        38778920252436965955594374514
+      ],
+      "localized_paulis": [
+        [
+          131072,
+          0,
+          0
+        ],
+        [
+          262144,
+          0,
+          0
+        ],
+        [
+          524288,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 44040192,
+      "measurement_combinations": [
+        179489954756957073183472233,
+        53931583439871741062995950832,
+        64725246720039135413899014404
+      ],
+      "localized_paulis": [
+        [
+          2097152,
+          0,
+          0
+        ],
+        [
+          8388608,
+          0,
+          0
+        ],
+        [
+          33554432,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 286261248,
+      "measurement_combinations": [
+        20898177025504542595125716506,
+        7330097784016890487733449987,
+        32678072671318083213651746121
+      ],
+      "localized_paulis": [
+        [
+          1048576,
+          0,
+          0
+        ],
+        [
+          16777216,
+          0,
+          0
+        ],
+        [
+          268435456,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 1275068416,
+      "measurement_combinations": [
+        58769416373515290872575935503,
+        60707819178236270697368423187,
+        71874501348934357723627505203
+      ],
+      "localized_paulis": [
+        [
+          67108864,
+          0,
+          0
+        ],
+        [
+          134217728,
+          0,
+          0
+        ],
+        [
+          1073741824,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 19864223744,
+      "measurement_combinations": [
+        36175364739736342527346068777,
+        7644145073498242894061770026,
+        5198457914164402839910499584
+      ],
+      "localized_paulis": [
+        [
+          536870912,
+          0,
+          0
+        ],
+        [
+          2147483648,
+          0,
+          0
+        ],
+        [
+          17179869184,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 47244640256,
+      "measurement_combinations": [
+        25277984769128166413962763599,
+        44285904872249390505083026809,
+        40299888853969197063184431899
+      ],
+      "localized_paulis": [
+        [
+          4294967296,
+          0,
+          0
+        ],
+        [
+          8589934592,
+          0,
+          0
+        ],
+        [
+          34359738368,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 1305670057984,
+      "measurement_combinations": [
+        347286630350977985517067885,
+        61242344315821003022139791417,
+        39772189407446667646633955883
+      ],
+      "localized_paulis": [
+        [
+          68719476736,
+          0,
+          0
+        ],
+        [
+          137438953472,
+          0,
+          0
+        ],
+        [
+          1099511627776,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 9620726743040,
+      "measurement_combinations": [
+        22841033961452443593801495781,
+        78469903171876696176985603627,
+        61435658822174198356754237434
+      ],
+      "localized_paulis": [
+        [
+          274877906944,
+          0,
+          0
+        ],
+        [
+          549755813888,
+          0,
+          0
+        ],
+        [
+          8796093022208,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 288072046477312,
+      "measurement_combinations": [
+        30453965186917163345969414415,
+        61104332368836489975287823322,
+        51292256976753620078488807551
+      ],
+      "localized_paulis": [
+        [
+          2199023255552,
+          0,
+          0
+        ],
+        [
+          4398046511104,
+          0,
+          0
+        ],
+        [
+          281474976710656,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 9059975812874240,
+      "measurement_combinations": [
+        66149235640854117553409475180,
+        54724998895597057781967028754,
+        5329083918617636433186571290
+      ],
+      "localized_paulis": [
+        [
+          17592186044416,
+          0,
+          0
+        ],
+        [
+          35184372088832,
+          0,
+          0
+        ],
+        [
+          9007199254740992,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 774056185954304,
+      "measurement_combinations": [
+        61419151910943265236921047421,
+        6214424970315759092915388641,
+        4525511688390031461569100812
+      ],
+      "localized_paulis": [
+        [
+          70368744177664,
+          0,
+          0
+        ],
+        [
+          140737488355328,
+          0,
+          0
+        ],
+        [
+          562949953421312,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 77687093572141056,
+      "measurement_combinations": [
+        10456736288371389802931038800,
+        69141191263949429558441872176,
+        52967382589137447021194458727
+      ],
+      "localized_paulis": [
+        [
+          1125899906842624,
+          0,
+          0
+        ],
+        [
+          4503599627370496,
+          0,
+          0
+        ],
+        [
+          72057594037927936,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 614741349136072704,
+      "measurement_combinations": [
+        36804477848192205769757732493,
+        39888116716037055099221186166,
+        51431233778256193317262829143
+      ],
+      "localized_paulis": [
+        [
+          2251799813685248,
+          0,
+          0
+        ],
+        [
+          36028797018963968,
+          0,
+          0
+        ],
+        [
+          576460752303423488,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 1459166279268040704,
+      "measurement_combinations": [
+        454690374064255752460142922,
+        32242490405492154791003394585,
+        27691693489956703363731543571
+      ],
+      "localized_paulis": [
+        [
+          18014398509481984,
+          0,
+          0
+        ],
+        [
+          288230376151711744,
+          0,
+          0
+        ],
+        [
+          1152921504606846976,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 592745768555995201536,
+      "measurement_combinations": [
+        38136328716060382802977027922,
+        50866457470055142500702086456,
+        45316937480039785884116636274
+      ],
+      "localized_paulis": [
+        [
+          144115188075855872,
+          0,
+          0
+        ],
+        [
+          2305843009213693952,
+          0,
+          0
+        ],
+        [
+          590295810358705651712,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 32281802128991715328,
+      "measurement_combinations": [
+        20832907081174138207690919303,
+        42147232535568807482467093789,
+        34455005272176051006480730728
+      ],
+      "localized_paulis": [
+        [
+          4611686018427387904,
+          0,
+          0
+        ],
+        [
+          9223372036854775808,
+          0,
+          0
+        ],
+        [
+          18446744073709551616,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 479615345916448342016,
+      "measurement_combinations": [
+        8761110087890796240308597779,
+        63938710837362295947637250379,
+        13887622825559351581992944748
+      ],
+      "localized_paulis": [
+        [
+          36893488147419103232,
+          0,
+          0
+        ],
+        [
+          147573952589676412928,
+          0,
+          0
+        ],
+        [
+          295147905179352825856,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 40213902080686822522880,
+      "measurement_combinations": [
+        41924173152411431531762977365,
+        2208420086239926613255498293,
+        37773485848449662735820174459
+      ],
+      "localized_paulis": [
+        [
+          73786976294838206464,
+          0,
+          0
+        ],
+        [
+          2361183241434822606848,
+          0,
+          0
+        ],
+        [
+          37778931862957161709568,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 24792424035065637371904,
+      "measurement_combinations": [
+        14436190079287150218675444501,
+        33932900337560697721849280323,
+        4047144121269341624787632226
+      ],
+      "localized_paulis": [
+        [
+          1180591620717411303424,
+          0,
+          0
+        ],
+        [
+          4722366482869645213696,
+          0,
+          0
+        ],
+        [
+          18889465931478580854784,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 236118324143482260684800,
+      "measurement_combinations": [
+        13874355679799767924419916102,
+        61509847079658644936242816580,
+        78597598865877199883509848620
+      ],
+      "localized_paulis": [
+        [
+          9444732965739290427392,
+          0,
+          0
+        ],
+        [
+          75557863725914323419136,
+          0,
+          0
+        ],
+        [
+          151115727451828646838272,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 3929008913747544817795072,
+      "measurement_combinations": [
+        494697561089545518706868555,
+        9310882800401146272310699093,
+        32973142689112974627371341172
+      ],
+      "localized_paulis": [
+        [
+          302231454903657293676544,
+          0,
+          0
+        ],
+        [
+          1208925819614629174706176,
+          0,
+          0
+        ],
+        [
+          2417851639229258349412352,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 24782979302099898081476608,
+      "measurement_combinations": [
+        21709382129135284752460870473,
+        58005664600518848582986159132,
+        50611000239778734386010461119
+      ],
+      "localized_paulis": [
+        [
+          604462909807314587353088,
+          0,
+          0
+        ],
+        [
+          4835703278458516698824704,
+          0,
+          0
+        ],
+        [
+          19342813113834066795298816,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 783383931110279705209602048,
+      "measurement_combinations": [
+        2643589849510277023913226861,
+        69572171465113874666319405319,
+        29757472794479840773718421789
+      ],
+      "localized_paulis": [
+        [
+          9671406556917033397649408,
+          0,
+          0
+        ],
+        [
+          154742504910672534362390528,
+          0,
+          0
+        ],
+        [
+          618970019642690137449562112,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 2591936957253764950570041344,
+      "measurement_combinations": [
+        38817124151784946559519220855,
+        5890537448319720633315323986,
+        59836014060986416437184186985
+      ],
+      "localized_paulis": [
+        [
+          38685626227668133590597632,
+          0,
+          0
+        ],
+        [
+          77371252455336267181195264,
+          0,
+          0
+        ],
+        [
+          2475880078570760549798248448,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 6499185206248246443220402176,
+      "measurement_combinations": [
+        39360094997537746600038596472,
+        47433907685217064041766620960,
+        4871180109613870981980332655
+      ],
+      "localized_paulis": [
+        [
+          309485009821345068724781056,
+          0,
+          0
+        ],
+        [
+          1237940039285380274899124224,
+          0,
+          0
+        ],
+        [
+          4951760157141521099596496896,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "factor_mask": 69324642199981295394350956544,
+      "measurement_combinations": [
+        4657413348765989896522028312,
+        41349893999583825722986273648,
+        36775029195493480316190385771
+      ],
+      "localized_paulis": [
+        [
+          9903520314283042199192993792,
+          0,
+          0
+        ],
+        [
+          19807040628566084398385987584,
+          0,
+          0
+        ],
+        [
+          39614081257132168796771975168,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "nonlinear_certificates": [
+    {
+      "step_before": 864,
+      "physical_wires": [
+        0,
+        1,
+        2
+      ],
+      "localizations": [
+        {
+          "physical_wire": 0,
+          "dormant_axis": 0,
+          "dormant_word": 0,
+          "source_pauli": [
+            9326793803003792158937264869,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            9326793803003792158937264868,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "e9573817856079667468b35daa8c629ccd9c53b8c44df2d347a416e5fcb4dba5",
+          "frame_after_sha256": "e8c8e13b907158f3128751bdaa3e29fc7a311d78a399fdbbf7273c4d8d3c0e14"
+        },
+        {
+          "physical_wire": 1,
+          "dormant_axis": 3,
+          "dormant_word": 0,
+          "source_pauli": [
+            28928698061229101768288572152,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            28928698061229101768288572144,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "e8c8e13b907158f3128751bdaa3e29fc7a311d78a399fdbbf7273c4d8d3c0e14",
+          "frame_after_sha256": "b93066a5f9d6d07f1875dd2222ffc0d2c1a5168812cbd56b33c2672755503128"
+        },
+        {
+          "physical_wire": 2,
+          "dormant_axis": 1,
+          "dormant_word": 0,
+          "source_pauli": [
+            60924648499663709900982176627,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            60924648499663709900982176625,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "b93066a5f9d6d07f1875dd2222ffc0d2c1a5168812cbd56b33c2672755503128",
+          "frame_after_sha256": "991bec81b81daa57082384e6a203fb30007acf4edcd894a828cc689abcf9c618"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 865,
+      "physical_wires": [
+        3,
+        4,
+        5
+      ],
+      "localizations": [
+        {
+          "physical_wire": 3,
+          "dormant_axis": 2,
+          "dormant_word": 0,
+          "source_pauli": [
+            43798295638602100574625664807,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            43798295638602100574625664803,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "991bec81b81daa57082384e6a203fb30007acf4edcd894a828cc689abcf9c618",
+          "frame_after_sha256": "d32b946274315b5588840523a685ebedb04af06734bce2997e5a29179bc6ef1d"
+        },
+        {
+          "physical_wire": 4,
+          "dormant_axis": 4,
+          "dormant_word": 0,
+          "source_pauli": [
+            69956685019161257608736890237,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            69956685019161257608736890221,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "d32b946274315b5588840523a685ebedb04af06734bce2997e5a29179bc6ef1d",
+          "frame_after_sha256": "a67c3b45b44a45b83594c6655ef8186db0c249a14f9e935ae7bbb9d688a83fec"
+        },
+        {
+          "physical_wire": 5,
+          "dormant_axis": 5,
+          "dormant_word": 0,
+          "source_pauli": [
+            71470011729719373105821319286,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            71470011729719373105821319254,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "a67c3b45b44a45b83594c6655ef8186db0c249a14f9e935ae7bbb9d688a83fec",
+          "frame_after_sha256": "aaa68504524fbe0b25c9e57005a6811a1b007f317cfca2826ef2918163a6ebff"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 866,
+      "physical_wires": [
+        6,
+        7,
+        8
+      ],
+      "localizations": [
+        {
+          "physical_wire": 6,
+          "dormant_axis": 6,
+          "dormant_word": 0,
+          "source_pauli": [
+            19609779592831317462822188156,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            19609779592831317462822188092,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "aaa68504524fbe0b25c9e57005a6811a1b007f317cfca2826ef2918163a6ebff",
+          "frame_after_sha256": "d017bdf9688628de3116cb44ccdf5fe6ba800c1a6bf9342ff53ce5c4b57fd5ae"
+        },
+        {
+          "physical_wire": 7,
+          "dormant_axis": 8,
+          "dormant_word": 0,
+          "source_pauli": [
+            16936548358557186684765009786,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            16936548358557186684765009530,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "d017bdf9688628de3116cb44ccdf5fe6ba800c1a6bf9342ff53ce5c4b57fd5ae",
+          "frame_after_sha256": "58edeb22192e5cc35dbd8564a994efda37f1bb9231964a4d1d57f37bd8b299eb"
+        },
+        {
+          "physical_wire": 8,
+          "dormant_axis": 7,
+          "dormant_word": 0,
+          "source_pauli": [
+            9572119222634125616576725481,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            9572119222634125616576725353,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "58edeb22192e5cc35dbd8564a994efda37f1bb9231964a4d1d57f37bd8b299eb",
+          "frame_after_sha256": "8369237afe48b748a79b6754a4ab53cad4989fbd42f740da97eb3d0ea762c07f"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 867,
+      "physical_wires": [
+        9,
+        10,
+        11
+      ],
+      "localizations": [
+        {
+          "physical_wire": 9,
+          "dormant_axis": 10,
+          "dormant_word": 0,
+          "source_pauli": [
+            58875763259068193430261224851,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            58875763259068193430261223827,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "8369237afe48b748a79b6754a4ab53cad4989fbd42f740da97eb3d0ea762c07f",
+          "frame_after_sha256": "21a5ccd4c04348e30a1c71cf19fb82c0edf4a5cb1667192ec351db4ebaa9612e"
+        },
+        {
+          "physical_wire": 10,
+          "dormant_axis": 11,
+          "dormant_word": 0,
+          "source_pauli": [
+            20946802391752513658641353015,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            20946802391752513658641350967,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "21a5ccd4c04348e30a1c71cf19fb82c0edf4a5cb1667192ec351db4ebaa9612e",
+          "frame_after_sha256": "5ab362f68e7d86ccf9528857ce22f0701b4b24a6813a5b361db5a5fd72c6b6ae"
+        },
+        {
+          "physical_wire": 11,
+          "dormant_axis": 9,
+          "dormant_word": 0,
+          "source_pauli": [
+            59544366437421464978961521460,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            59544366437421464978961520948,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "5ab362f68e7d86ccf9528857ce22f0701b4b24a6813a5b361db5a5fd72c6b6ae",
+          "frame_after_sha256": "68d92e30b54ad7d4297e2ca44726d92b61edd25a45d16ba2a66428cfa475be74"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 868,
+      "physical_wires": [
+        12,
+        13,
+        14
+      ],
+      "localizations": [
+        {
+          "physical_wire": 12,
+          "dormant_axis": 12,
+          "dormant_word": 0,
+          "source_pauli": [
+            44932506173469726707965761873,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            44932506173469726707965757777,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "68d92e30b54ad7d4297e2ca44726d92b61edd25a45d16ba2a66428cfa475be74",
+          "frame_after_sha256": "eac19ab1898afb0d5eb01885af4e9c416902572ac7fab1d69e29728de6f4c168"
+        },
+        {
+          "physical_wire": 13,
+          "dormant_axis": 14,
+          "dormant_word": 0,
+          "source_pauli": [
+            16013275107758564131805184854,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            16013275107758564131805168470,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "eac19ab1898afb0d5eb01885af4e9c416902572ac7fab1d69e29728de6f4c168",
+          "frame_after_sha256": "f9490ad72b4c01d1f1e3ca4bee3f5e7e88321a4f64ffd62cc97a48f68cc45bfc"
+        },
+        {
+          "physical_wire": 14,
+          "dormant_axis": 13,
+          "dormant_word": 0,
+          "source_pauli": [
+            51594747269378337401133557782,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            51594747269378337401133549590,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "f9490ad72b4c01d1f1e3ca4bee3f5e7e88321a4f64ffd62cc97a48f68cc45bfc",
+          "frame_after_sha256": "5055b2bce7f6de7a77edc3941ec615a3b73adef37f258948b38706abafb82fc6"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 869,
+      "physical_wires": [
+        15,
+        16,
+        17
+      ],
+      "localizations": [
+        {
+          "physical_wire": 15,
+          "dormant_axis": 16,
+          "dormant_word": 0,
+          "source_pauli": [
+            62115232881633180159065404800,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            62115232881633180159065339264,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "5055b2bce7f6de7a77edc3941ec615a3b73adef37f258948b38706abafb82fc6",
+          "frame_after_sha256": "83f12609d09e631e57165d3c8b52b015d5889ae7b36c69f58e062daed28ee6b1"
+        },
+        {
+          "physical_wire": 16,
+          "dormant_axis": 15,
+          "dormant_word": 0,
+          "source_pauli": [
+            22552912022305584114553760671,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            22552912022305584114553727903,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "83f12609d09e631e57165d3c8b52b015d5889ae7b36c69f58e062daed28ee6b1",
+          "frame_after_sha256": "c718fc104a995bfb50bf88d9a433565c3b91ac3f9fc402cb63f4b06d0ab466a5"
+        },
+        {
+          "physical_wire": 17,
+          "dormant_axis": 22,
+          "dormant_word": 0,
+          "source_pauli": [
+            66333576661982296083932430898,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            66333576661982296083928236594,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "c718fc104a995bfb50bf88d9a433565c3b91ac3f9fc402cb63f4b06d0ab466a5",
+          "frame_after_sha256": "f21e25b6ff62dc05b88e69d8a43271962034cae023ab95e0e61d5c3c3c5a8301"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 870,
+      "physical_wires": [
+        18,
+        19,
+        20
+      ],
+      "localizations": [
+        {
+          "physical_wire": 18,
+          "dormant_axis": 17,
+          "dormant_word": 0,
+          "source_pauli": [
+            16067691134003070021106804425,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            16067691134003070021106673353,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "f21e25b6ff62dc05b88e69d8a43271962034cae023ab95e0e61d5c3c3c5a8301",
+          "frame_after_sha256": "4c75208f5502e908bc3eee297a99d99cb531e2a5eaac2b911b84d7316cc2c399"
+        },
+        {
+          "physical_wire": 19,
+          "dormant_axis": 18,
+          "dormant_word": 0,
+          "source_pauli": [
+            66171256429668186905624521168,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            66171256429668186905624259024,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "4c75208f5502e908bc3eee297a99d99cb531e2a5eaac2b911b84d7316cc2c399",
+          "frame_after_sha256": "9f55847bcc2067d4a18c3240a0a9c1513815186258e538b89748d7686e1655c1"
+        },
+        {
+          "physical_wire": 20,
+          "dormant_axis": 19,
+          "dormant_word": 0,
+          "source_pauli": [
+            63191844801942584118570022661,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            63191844801942584118569498373,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "9f55847bcc2067d4a18c3240a0a9c1513815186258e538b89748d7686e1655c1",
+          "frame_after_sha256": "447f845fcee8a9575ac82f6ca7057c279a83176d1e0d724a40295273c41d8533"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 871,
+      "physical_wires": [
+        21,
+        22,
+        23
+      ],
+      "localizations": [
+        {
+          "physical_wire": 21,
+          "dormant_axis": 21,
+          "dormant_word": 0,
+          "source_pauli": [
+            52044785853757910061063027486,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            52044785853757910061060930334,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "447f845fcee8a9575ac82f6ca7057c279a83176d1e0d724a40295273c41d8533",
+          "frame_after_sha256": "f271e41807977ae5a8564ce1de5b730d5f2b175eb14e12e69b37bb0c3459a010"
+        },
+        {
+          "physical_wire": 22,
+          "dormant_axis": 23,
+          "dormant_word": 0,
+          "source_pauli": [
+            43605206102425406557993026592,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            43605206102425406557984637984,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "f271e41807977ae5a8564ce1de5b730d5f2b175eb14e12e69b37bb0c3459a010",
+          "frame_after_sha256": "c8176eb4e397a53774f6a0dc8966beead36f089eece4eac7903b562527e0b898"
+        },
+        {
+          "physical_wire": 23,
+          "dormant_axis": 25,
+          "dormant_word": 0,
+          "source_pauli": [
+            4335364855576521677835492221,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            4335364855576521677801937789,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "c8176eb4e397a53774f6a0dc8966beead36f089eece4eac7903b562527e0b898",
+          "frame_after_sha256": "b19541e11f8c4c7ec6bb1ea73a18dac2edda4ec2d3201a825e82905a21434bdc"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 872,
+      "physical_wires": [
+        24,
+        25,
+        26
+      ],
+      "localizations": [
+        {
+          "physical_wire": 24,
+          "dormant_axis": 28,
+          "dormant_word": 0,
+          "source_pauli": [
+            13443381899808473878590902405,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            13443381899808473878322466949,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "b19541e11f8c4c7ec6bb1ea73a18dac2edda4ec2d3201a825e82905a21434bdc",
+          "frame_after_sha256": "3a5d94d9d03174020858b68d5fdb295f5c965b34e540be4740cb0ea4d63feb35"
+        },
+        {
+          "physical_wire": 25,
+          "dormant_axis": 20,
+          "dormant_word": 0,
+          "source_pauli": [
+            49290414658742912672785806727,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            49290414658742912672784758151,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "3a5d94d9d03174020858b68d5fdb295f5c965b34e540be4740cb0ea4d63feb35",
+          "frame_after_sha256": "3964cb2a2aabeb2b26e9fd5876688de894b3f47f0b34e7efb30e79a261efa79f"
+        },
+        {
+          "physical_wire": 26,
+          "dormant_axis": 24,
+          "dormant_word": 0,
+          "source_pauli": [
+            9894484919099373545553519337,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            9894484919099373545536742121,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "3964cb2a2aabeb2b26e9fd5876688de894b3f47f0b34e7efb30e79a261efa79f",
+          "frame_after_sha256": "3c6cb48169f3f7af70306021b664e357c3e197333895050777b8c11571dd382e"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 873,
+      "physical_wires": [
+        27,
+        28,
+        29
+      ],
+      "localizations": [
+        {
+          "physical_wire": 27,
+          "dormant_axis": 27,
+          "dormant_word": 0,
+          "source_pauli": [
+            77010515032618392996922203937,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            77010515032618392996787986209,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "3c6cb48169f3f7af70306021b664e357c3e197333895050777b8c11571dd382e",
+          "frame_after_sha256": "4b4e28ea6495e5ded715d42b6fd005653040540cf6624d04194af964c08cf679"
+        },
+        {
+          "physical_wire": 28,
+          "dormant_axis": 26,
+          "dormant_word": 0,
+          "source_pauli": [
+            76801464669891623935617690134,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            76801464669891623935550581270,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "4b4e28ea6495e5ded715d42b6fd005653040540cf6624d04194af964c08cf679",
+          "frame_after_sha256": "880284f35c2de703880bdb35add0c96ca150cdca8279d922d4ddc3b9bb369fbd"
+        },
+        {
+          "physical_wire": 29,
+          "dormant_axis": 30,
+          "dormant_word": 0,
+          "source_pauli": [
+            24589620238212931848532091276,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            24589620238212931847458349452,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "880284f35c2de703880bdb35add0c96ca150cdca8279d922d4ddc3b9bb369fbd",
+          "frame_after_sha256": "5d6ca6cea757c3048bedb7f3886abc53004d6cc03711c92fece3d047e74192e5"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 874,
+      "physical_wires": [
+        30,
+        31,
+        32
+      ],
+      "localizations": [
+        {
+          "physical_wire": 30,
+          "dormant_axis": 34,
+          "dormant_word": 0,
+          "source_pauli": [
+            33972386514672520768014613921,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            33972386514672520750834744737,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "5d6ca6cea757c3048bedb7f3886abc53004d6cc03711c92fece3d047e74192e5",
+          "frame_after_sha256": "42f6df38ff6063d34b637f0592b65b6f3ea846139c5329e76be9197bce7f801c"
+        },
+        {
+          "physical_wire": 31,
+          "dormant_axis": 31,
+          "dormant_word": 0,
+          "source_pauli": [
+            13815653899776830338694884473,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            13815653899776830336547400825,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "42f6df38ff6063d34b637f0592b65b6f3ea846139c5329e76be9197bce7f801c",
+          "frame_after_sha256": "e6c4fe11dffd25dfac884a9e597d90972a6c972a3b39a59acd780cec33e03bcf"
+        },
+        {
+          "physical_wire": 32,
+          "dormant_axis": 29,
+          "dormant_word": 0,
+          "source_pauli": [
+            52861211290031382941453466698,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            52861211290031382940916595786,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "e6c4fe11dffd25dfac884a9e597d90972a6c972a3b39a59acd780cec33e03bcf",
+          "frame_after_sha256": "eaaa446b47dd4fdb7d658ff005d699f8f6e9661a7a0be284e876edc2d55f24b7"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 875,
+      "physical_wires": [
+        33,
+        34,
+        35
+      ],
+      "localizations": [
+        {
+          "physical_wire": 33,
+          "dormant_axis": 33,
+          "dormant_word": 0,
+          "source_pauli": [
+            68247889940176294996491470397,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            68247889940176294987901535805,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "eaaa446b47dd4fdb7d658ff005d699f8f6e9661a7a0be284e876edc2d55f24b7",
+          "frame_after_sha256": "97242c68b5621773963f8ebd4f719bdeb1434dd0b6f6b62456b84a210b410d68"
+        },
+        {
+          "physical_wire": 34,
+          "dormant_axis": 32,
+          "dormant_word": 0,
+          "source_pauli": [
+            407757138437870519764264695,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            407757138437870515469297399,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "97242c68b5621773963f8ebd4f719bdeb1434dd0b6f6b62456b84a210b410d68",
+          "frame_after_sha256": "285a3370489a8a91cb6f5796a6fb7610ede33e1932083f3d0276c7306d1ba5b7"
+        },
+        {
+          "physical_wire": 35,
+          "dormant_axis": 35,
+          "dormant_word": 0,
+          "source_pauli": [
+            37141780608085019660643979421,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            37141780608085019626284241053,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "285a3370489a8a91cb6f5796a6fb7610ede33e1932083f3d0276c7306d1ba5b7",
+          "frame_after_sha256": "185275a5677308b2c6fdd458948ae984d28db963132cdef566d796bdfbf26628"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 876,
+      "physical_wires": [
+        36,
+        37,
+        38
+      ],
+      "localizations": [
+        {
+          "physical_wire": 36,
+          "dormant_axis": 37,
+          "dormant_word": 0,
+          "source_pauli": [
+            75357407729339898369047089941,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            75357407729339898231608136469,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "185275a5677308b2c6fdd458948ae984d28db963132cdef566d796bdfbf26628",
+          "frame_after_sha256": "836f2adb900cb9e2d5ff9bfde926cd58db04a26a49c7ab6c442704a1264f6ffa"
+        },
+        {
+          "physical_wire": 37,
+          "dormant_axis": 40,
+          "dormant_word": 0,
+          "source_pauli": [
+            43143682026440493830136795673,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            43143682026440492730625167897,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "836f2adb900cb9e2d5ff9bfde926cd58db04a26a49c7ab6c442704a1264f6ffa",
+          "frame_after_sha256": "019915df62a637d564bf6cadbfbb26b27fc980ddd5529afc9b6564c2004815be"
+        },
+        {
+          "physical_wire": 38,
+          "dormant_axis": 36,
+          "dormant_word": 0,
+          "source_pauli": [
+            32329458600148283312234675953,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            32329458600148283243515199217,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "019915df62a637d564bf6cadbfbb26b27fc980ddd5529afc9b6564c2004815be",
+          "frame_after_sha256": "b70951df4996d7668cca617a871d598f227c615c692c122ebc294280c4bb08b3"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 877,
+      "physical_wires": [
+        39,
+        40,
+        41
+      ],
+      "localizations": [
+        {
+          "physical_wire": 39,
+          "dormant_axis": 38,
+          "dormant_word": 0,
+          "source_pauli": [
+            70439133722960745279037633148,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            70439133722960745004159726204,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "b70951df4996d7668cca617a871d598f227c615c692c122ebc294280c4bb08b3",
+          "frame_after_sha256": "7afc35187890f2ca4f87224dd229b94150ff6661dfe20dab8ab74c55d8592ea1"
+        },
+        {
+          "physical_wire": 40,
+          "dormant_axis": 39,
+          "dormant_word": 0,
+          "source_pauli": [
+            1682820871844781833173515607,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            1682820871844781283417701719,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "7afc35187890f2ca4f87224dd229b94150ff6661dfe20dab8ab74c55d8592ea1",
+          "frame_after_sha256": "bebacf685348f510c2948a40f025132a3114c213ad1500ed27b705ac32aee948"
+        },
+        {
+          "physical_wire": 41,
+          "dormant_axis": 43,
+          "dormant_word": 0,
+          "source_pauli": [
+            51255385541991526567979109215,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            51255385541991517771886087007,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "bebacf685348f510c2948a40f025132a3114c213ad1500ed27b705ac32aee948",
+          "frame_after_sha256": "c2a1e677b939fb119b08f24c49479968372ff0f4308bd4c843e40bf24ec46e9f"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 878,
+      "physical_wires": [
+        42,
+        43,
+        44
+      ],
+      "localizations": [
+        {
+          "physical_wire": 42,
+          "dormant_axis": 42,
+          "dormant_word": 0,
+          "source_pauli": [
+            48376609560713249225044295359,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            48376609560713244826997784255,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "c2a1e677b939fb119b08f24c49479968372ff0f4308bd4c843e40bf24ec46e9f",
+          "frame_after_sha256": "443e5a5f716775175faf07b77db51638f9840d3706e4fa06b5f5366b02583ebd"
+        },
+        {
+          "physical_wire": 43,
+          "dormant_axis": 48,
+          "dormant_word": 0,
+          "source_pauli": [
+            13033726251155978354802350524,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            13033726251155696879825639868,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "443e5a5f716775175faf07b77db51638f9840d3706e4fa06b5f5366b02583ebd",
+          "frame_after_sha256": "7d935321c057d4af30e141ec311d98209523c0e0eb0a97565ef8feac965328e7"
+        },
+        {
+          "physical_wire": 44,
+          "dormant_axis": 41,
+          "dormant_word": 0,
+          "source_pauli": [
+            16967805637148268862402718179,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            16967805637148266663379462627,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "7d935321c057d4af30e141ec311d98209523c0e0eb0a97565ef8feac965328e7",
+          "frame_after_sha256": "6afd7c8199116392ab09c5a67865fb10cbb4e0b04d6be174a9b998fe7b02b65a"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 879,
+      "physical_wires": [
+        45,
+        46,
+        47
+      ],
+      "localizations": [
+        {
+          "physical_wire": 45,
+          "dormant_axis": 44,
+          "dormant_word": 0,
+          "source_pauli": [
+            59203393800024336465056058611,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            59203393800024318872870014195,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "6afd7c8199116392ab09c5a67865fb10cbb4e0b04d6be174a9b998fe7b02b65a",
+          "frame_after_sha256": "99dedc5bad30096db7431da90b47fe2cfdcf21f7532320d20f3935ffefb2c842"
+        },
+        {
+          "physical_wire": 46,
+          "dormant_axis": 45,
+          "dormant_word": 0,
+          "source_pauli": [
+            36136282415638232069996522757,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            36136282415638196885624433925,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "99dedc5bad30096db7431da90b47fe2cfdcf21f7532320d20f3935ffefb2c842",
+          "frame_after_sha256": "c07ac5cf4f198b71bbae4f599129c34ad922dcf3df355daa859b139107b95d83"
+        },
+        {
+          "physical_wire": 47,
+          "dormant_axis": 53,
+          "dormant_word": 0,
+          "source_pauli": [
+            18731426500699425390951820441,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            18731426500690418191697079449,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "c07ac5cf4f198b71bbae4f599129c34ad922dcf3df355daa859b139107b95d83",
+          "frame_after_sha256": "6e838457158598518b7d3dcbf6a7cf62f206a29489da42f827c212c5d2427316"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 880,
+      "physical_wires": [
+        48,
+        49,
+        50
+      ],
+      "localizations": [
+        {
+          "physical_wire": 48,
+          "dormant_axis": 46,
+          "dormant_word": 0,
+          "source_pauli": [
+            66111181642233064610651952157,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            66111181642232994241907774493,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "6e838457158598518b7d3dcbf6a7cf62f206a29489da42f827c212c5d2427316",
+          "frame_after_sha256": "df1997b9273ec604b3101b330df2aa85a23f4e94117ffe564379f4a8b0562ced"
+        },
+        {
+          "physical_wire": 49,
+          "dormant_axis": 47,
+          "dormant_word": 0,
+          "source_pauli": [
+            10034221859255083259305634103,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            10034221859254942521817278775,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "df1997b9273ec604b3101b330df2aa85a23f4e94117ffe564379f4a8b0562ced",
+          "frame_after_sha256": "2c87677e587871e8f8b0ae83da7026289077b9f2aeed7696f3b0841655b8c3f6"
+        },
+        {
+          "physical_wire": 50,
+          "dormant_axis": 49,
+          "dormant_word": 0,
+          "source_pauli": [
+            47184265452939022114157831775,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            47184265452938459164204410463,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "2c87677e587871e8f8b0ae83da7026289077b9f2aeed7696f3b0841655b8c3f6",
+          "frame_after_sha256": "38c2aa6e18cc7051101d1dc4583bad77d00cb0f204d83efb1c6c3d8c79258cb7"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 881,
+      "physical_wires": [
+        51,
+        52,
+        53
+      ],
+      "localizations": [
+        {
+          "physical_wire": 51,
+          "dormant_axis": 52,
+          "dormant_word": 0,
+          "source_pauli": [
+            39728359461566063086709519577,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            39728359461561559487082149081,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "38c2aa6e18cc7051101d1dc4583bad77d00cb0f204d83efb1c6c3d8c79258cb7",
+          "frame_after_sha256": "4101062e05f754db34756f7b4602dd40d49957a2460c834c28080a77f1169b89"
+        },
+        {
+          "physical_wire": 52,
+          "dormant_axis": 56,
+          "dormant_word": 0,
+          "source_pauli": [
+            68418439618771188749685192168,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            68418439618699131155647264232,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "4101062e05f754db34756f7b4602dd40d49957a2460c834c28080a77f1169b89",
+          "frame_after_sha256": "d8588dd63b44cfd529e3db137a264094bf51f0acf744515ca323b94f06f26c1b"
+        },
+        {
+          "physical_wire": 53,
+          "dormant_axis": 50,
+          "dormant_word": 0,
+          "source_pauli": [
+            57907002424441222517251575809,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            57907002424440096617344733185,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "d8588dd63b44cfd529e3db137a264094bf51f0acf744515ca323b94f06f26c1b",
+          "frame_after_sha256": "168486460ff640c37fbe0860b973eca9981690578058dc80abad2a7273e633f7"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 882,
+      "physical_wires": [
+        54,
+        55,
+        56
+      ],
+      "localizations": [
+        {
+          "physical_wire": 54,
+          "dormant_axis": 59,
+          "dormant_word": 0,
+          "source_pauli": [
+            76741683148196138727669810630,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            76741683147619677975366387142,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "168486460ff640c37fbe0860b973eca9981690578058dc80abad2a7273e633f7",
+          "frame_after_sha256": "e1dee610dbc84f9eb15289fafc25e521bfd39a6310330c5c1b13876c2db43a20"
+        },
+        {
+          "physical_wire": 55,
+          "dormant_axis": 51,
+          "dormant_word": 0,
+          "source_pauli": [
+            25985139805805059070764689507,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            25985139805802807270951004259,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "e1dee610dbc84f9eb15289fafc25e521bfd39a6310330c5c1b13876c2db43a20",
+          "frame_after_sha256": "f7245da7bc967462d2e7b6767e7fdb191a02207780f054350cdc1180fe9af8c1"
+        },
+        {
+          "physical_wire": 56,
+          "dormant_axis": 55,
+          "dormant_word": 0,
+          "source_pauli": [
+            39125053996344706866426586819,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            39125053996308678069407622851,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "f7245da7bc967462d2e7b6767e7fdb191a02207780f054350cdc1180fe9af8c1",
+          "frame_after_sha256": "9153c0d147e6cf8ef8b84602e390cd992b217ece8abdce3c5bfc97309589bdbe"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 883,
+      "physical_wires": [
+        57,
+        58,
+        59
+      ],
+      "localizations": [
+        {
+          "physical_wire": 57,
+          "dormant_axis": 54,
+          "dormant_word": 0,
+          "source_pauli": [
+            62772403170039241303141831727,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            62772403170021226904632349743,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "9153c0d147e6cf8ef8b84602e390cd992b217ece8abdce3c5bfc97309589bdbe",
+          "frame_after_sha256": "2d0e81732b49eafb68c56cef18246a35a77124a0e4884c8c46252130c4915d0f"
+        },
+        {
+          "physical_wire": 58,
+          "dormant_axis": 60,
+          "dormant_word": 0,
+          "source_pauli": [
+            60146102894207565364741490791,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            60146102893054643860134643815,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "2d0e81732b49eafb68c56cef18246a35a77124a0e4884c8c46252130c4915d0f",
+          "frame_after_sha256": "6f001b4816c00bf643fb50d6c10566b13b6e3506560dc5a744c0df011775bde9"
+        },
+        {
+          "physical_wire": 59,
+          "dormant_axis": 58,
+          "dormant_word": 0,
+          "source_pauli": [
+            77833378701828737707132685240,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            77833378701540507330980973496,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "6f001b4816c00bf643fb50d6c10566b13b6e3506560dc5a744c0df011775bde9",
+          "frame_after_sha256": "2b8de0d410a04c5cac4710cddeb99d7cf706f9c384c9a84348629ab87b78b251"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 884,
+      "physical_wires": [
+        60,
+        61,
+        62
+      ],
+      "localizations": [
+        {
+          "physical_wire": 60,
+          "dormant_axis": 69,
+          "dormant_word": 0,
+          "source_pauli": [
+            28710483552460443583437954928,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            28710482962164633224732303216,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "2b8de0d410a04c5cac4710cddeb99d7cf706f9c384c9a84348629ab87b78b251",
+          "frame_after_sha256": "c6b107800bfce60dd0e001659e227dd2ba6f9a4abfd830f4b1aa15d54aab723f"
+        },
+        {
+          "physical_wire": 61,
+          "dormant_axis": 61,
+          "dormant_word": 0,
+          "source_pauli": [
+            44170421914010105397834485786,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            44170421911704262388620791834,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "c6b107800bfce60dd0e001659e227dd2ba6f9a4abfd830f4b1aa15d54aab723f",
+          "frame_after_sha256": "be24a3305a89464c417c23ba51d1bb77f464d3aba3e1b35e84686e7ccf25177a"
+        },
+        {
+          "physical_wire": 62,
+          "dormant_axis": 57,
+          "dormant_word": 0,
+          "source_pauli": [
+            23720580853182607098105500153,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            23720580853038491910029644281,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "be24a3305a89464c417c23ba51d1bb77f464d3aba3e1b35e84686e7ccf25177a",
+          "frame_after_sha256": "e3757573b9aa4b036285d817fdcc7d3a8d1258ab7e90b094f1884bdf0e862538"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 885,
+      "physical_wires": [
+        63,
+        64,
+        65
+      ],
+      "localizations": [
+        {
+          "physical_wire": 63,
+          "dormant_axis": 64,
+          "dormant_word": 0,
+          "source_pauli": [
+            20430329123837027460603009860,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            20430329105390283386893458244,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "e3757573b9aa4b036285d817fdcc7d3a8d1258ab7e90b094f1884bdf0e862538",
+          "frame_after_sha256": "87652a8812ddccc0512435961bbbeff0fd81a3f9f430c844600ee5e7a432bfaa"
+        },
+        {
+          "physical_wire": 64,
+          "dormant_axis": 62,
+          "dormant_word": 0,
+          "source_pauli": [
+            63634327997760878434267333248,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            63634327993149192415839945344,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "87652a8812ddccc0512435961bbbeff0fd81a3f9f430c844600ee5e7a432bfaa",
+          "frame_after_sha256": "aedfa49b391f1f5d66062349c6128eb6e4e34bda067d2343056cb543787aaa8b"
+        },
+        {
+          "physical_wire": 65,
+          "dormant_axis": 63,
+          "dormant_word": 0,
+          "source_pauli": [
+            13290582810902160233874097106,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            13290582801678788197019321298,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "aedfa49b391f1f5d66062349c6128eb6e4e34bda067d2343056cb543787aaa8b",
+          "frame_after_sha256": "da2db585f88fafe2187e380c0ea1ea7804faa9a8064bc84074c827cb141f5040"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 886,
+      "physical_wires": [
+        66,
+        67,
+        68
+      ],
+      "localizations": [
+        {
+          "physical_wire": 66,
+          "dormant_axis": 65,
+          "dormant_word": 0,
+          "source_pauli": [
+            8671673724037970603418319372,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            8671673687144482455999216140,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "da2db585f88fafe2187e380c0ea1ea7804faa9a8064bc84074c827cb141f5040",
+          "frame_after_sha256": "6efdc56bb781b3301c8c5a35309cce01f30bf7625dd0587d8a4fbfd874390322"
+        },
+        {
+          "physical_wire": 67,
+          "dormant_axis": 68,
+          "dormant_word": 0,
+          "source_pauli": [
+            11727751906443487870802343184,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            11727751611295582691449517328,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "6efdc56bb781b3301c8c5a35309cce01f30bf7625dd0587d8a4fbfd874390322",
+          "frame_after_sha256": "7161c04e73e0ce16f7a38a56cd30a1c312e98bc814267be70c2c965a3b67d6c2"
+        },
+        {
+          "physical_wire": 68,
+          "dormant_axis": 67,
+          "dormant_word": 0,
+          "source_pauli": [
+            17604311560826463260021676491,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            17604311413252510670345263563,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "7161c04e73e0ce16f7a38a56cd30a1c312e98bc814267be70c2c965a3b67d6c2",
+          "frame_after_sha256": "c43253cf3ec984f2e33a17a88be6985bf1ed9302f1ac13039d51c73e3a2f2da2"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 887,
+      "physical_wires": [
+        69,
+        70,
+        71
+      ],
+      "localizations": [
+        {
+          "physical_wire": 69,
+          "dormant_axis": 71,
+          "dormant_word": 0,
+          "source_pauli": [
+            43115652707340689256686095231,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            43115650346157447821863488383,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "c43253cf3ec984f2e33a17a88be6985bf1ed9302f1ac13039d51c73e3a2f2da2",
+          "frame_after_sha256": "5df0115c39af5b4eb9265473238c7bcec61aeaf0148f23401f228aa04b95c306"
+        },
+        {
+          "physical_wire": 70,
+          "dormant_axis": 66,
+          "dormant_word": 0,
+          "source_pauli": [
+            20573637396836158084767872401,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            20573637323049181789929665937,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "5df0115c39af5b4eb9265473238c7bcec61aeaf0148f23401f228aa04b95c306",
+          "frame_after_sha256": "3a142702f1d61c77b8d86bf8e5e055c7ff80412822c4ff63216c249ef42be242"
+        },
+        {
+          "physical_wire": 71,
+          "dormant_axis": 75,
+          "dormant_word": 0,
+          "source_pauli": [
+            14615800053055037191897245493,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            14615762274123174234735535925,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "3a142702f1d61c77b8d86bf8e5e055c7ff80412822c4ff63216c249ef42be242",
+          "frame_after_sha256": "61f43b4fa37c97927f02ae9c72e9539dada39c53846051865d19783fd9534ee3"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 888,
+      "physical_wires": [
+        72,
+        73,
+        74
+      ],
+      "localizations": [
+        {
+          "physical_wire": 72,
+          "dormant_axis": 70,
+          "dormant_word": 0,
+          "source_pauli": [
+            75941704566280690088039623933,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            75941703385689069370628320509,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "61f43b4fa37c97927f02ae9c72e9539dada39c53846051865d19783fd9534ee3",
+          "frame_after_sha256": "ae4787285b3974323d0a75b3976864104afb5e6161e0e612860c612527285f57"
+        },
+        {
+          "physical_wire": 73,
+          "dormant_axis": 74,
+          "dormant_word": 0,
+          "source_pauli": [
+            55632331914463392840827270371,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            55632313024997461362246415587,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "ae4787285b3974323d0a75b3976864104afb5e6161e0e612860c612527285f57",
+          "frame_after_sha256": "8a342bad3625ab5819760242ea606a9154c87b6a39c35ba4d065fac87e833f4c"
+        },
+        {
+          "physical_wire": 74,
+          "dormant_axis": 72,
+          "dormant_word": 0,
+          "source_pauli": [
+            840670993701488759964899467,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            840666271335005890319685771,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "8a342bad3625ab5819760242ea606a9154c87b6a39c35ba4d065fac87e833f4c",
+          "frame_after_sha256": "52a231ed5ee7186e0a23a0dc04087b320f87f8aea75ffef499995d91435eda3e"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 889,
+      "physical_wires": [
+        75,
+        76,
+        77
+      ],
+      "localizations": [
+        {
+          "physical_wire": 75,
+          "dormant_axis": 77,
+          "dormant_word": 0,
+          "source_pauli": [
+            13114942265775525371094792404,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            13114791150048073542447954132,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "52a231ed5ee7186e0a23a0dc04087b320f87f8aea75ffef499995d91435eda3e",
+          "frame_after_sha256": "95c419add7209701442e9846e5049049eed70519b9aef29f6a9d0340c7ae92c8"
+        },
+        {
+          "physical_wire": 76,
+          "dormant_axis": 73,
+          "dormant_word": 0,
+          "source_pauli": [
+            34003278115167822927968154834,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            34003268670434857188677727442,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "95c419add7209701442e9846e5049049eed70519b9aef29f6a9d0340c7ae92c8",
+          "frame_after_sha256": "fbfbba4cda4d17f3156a3f4685fca4a4682474ac24b6d53b523159bef2a6360e"
+        },
+        {
+          "physical_wire": 77,
+          "dormant_axis": 76,
+          "dormant_word": 0,
+          "source_pauli": [
+            20541613077969536103556655298,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            20541537520105810189233236162,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "fbfbba4cda4d17f3156a3f4685fca4a4682474ac24b6d53b523159bef2a6360e",
+          "frame_after_sha256": "1f69a8636aa4f79903d42bbf737f0446ae07822f8301ffa9f1cd6e6fc2c8822e"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 890,
+      "physical_wires": [
+        78,
+        79,
+        80
+      ],
+      "localizations": [
+        {
+          "physical_wire": 78,
+          "dormant_axis": 81,
+          "dormant_word": 0,
+          "source_pauli": [
+            69965417835667218051669287724,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            69962999984027988793319875372,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "1f69a8636aa4f79903d42bbf737f0446ae07822f8301ffa9f1cd6e6fc2c8822e",
+          "frame_after_sha256": "87493eee466a753e2c57083fcb0b40c5655c3fffc4b1a7485f0cd8f27da78314"
+        },
+        {
+          "physical_wire": 79,
+          "dormant_axis": 80,
+          "dormant_word": 0,
+          "source_pauli": [
+            11302459340675457097308679442,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            11301250414855842468133973266,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "87493eee466a753e2c57083fcb0b40c5655c3fffc4b1a7485f0cd8f27da78314",
+          "frame_after_sha256": "6c3c9c9e39b550a13478e8d1917c000819f143fa6946663fb8f28472fadf0e43"
+        },
+        {
+          "physical_wire": 80,
+          "dormant_axis": 78,
+          "dormant_word": 0,
+          "source_pauli": [
+            28057939803634350266684216873,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            28057637572179446609390540329,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "6c3c9c9e39b550a13478e8d1917c000819f143fa6946663fb8f28472fadf0e43",
+          "frame_after_sha256": "05098aa3399a604cc00e015ec1d487a8c3f8c00b6a02302f52409424c59db252"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 891,
+      "physical_wires": [
+        81,
+        82,
+        83
+      ],
+      "localizations": [
+        {
+          "physical_wire": 81,
+          "dormant_axis": 82,
+          "dormant_word": 0,
+          "source_pauli": [
+            11063372868366820326904771069,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            11058537165088361810205946365,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "05098aa3399a604cc00e015ec1d487a8c3f8c00b6a02302f52409424c59db252",
+          "frame_after_sha256": "8d001d6ade80b150fe5e95c7236fb3571c6535ab5e0fa8c6b561a8647bc304a1"
+        },
+        {
+          "physical_wire": 82,
+          "dormant_axis": 79,
+          "dormant_word": 0,
+          "source_pauli": [
+            37371253657470140642357507979,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            37370649194560333327770154891,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "8d001d6ade80b150fe5e95c7236fb3571c6535ab5e0fa8c6b561a8647bc304a1",
+          "frame_after_sha256": "2697d2b57f7d0a45edd263abe70421e2c0ecaa80f95e0f3bba684707845182b0"
+        },
+        {
+          "physical_wire": 83,
+          "dormant_axis": 84,
+          "dormant_word": 0,
+          "source_pauli": [
+            35462719368810659039612482697,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            35443376555696824972817183881,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "2697d2b57f7d0a45edd263abe70421e2c0ecaa80f95e0f3bba684707845182b0",
+          "frame_after_sha256": "28f38f57cde649bcdc6a7b2ae9c1205d50b37ea332212af37b028388408556b3"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 892,
+      "physical_wires": [
+        84,
+        85,
+        86
+      ],
+      "localizations": [
+        {
+          "physical_wire": 84,
+          "dormant_axis": 87,
+          "dormant_word": 0,
+          "source_pauli": [
+            39478834315325915519780550325,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            39324091810415242985418159797,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "28f38f57cde649bcdc6a7b2ae9c1205d50b37ea332212af37b028388408556b3",
+          "frame_after_sha256": "6d5470a9d117efbc1c874af9adf7ad55d193c1136161496ce19dfac5753908c8"
+        },
+        {
+          "physical_wire": 85,
+          "dormant_axis": 83,
+          "dormant_word": 0,
+          "source_pauli": [
+            32510912924031650428645874213,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            32501241517474733395248224805,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "6d5470a9d117efbc1c874af9adf7ad55d193c1136161496ce19dfac5753908c8",
+          "frame_after_sha256": "81b00600bb540531087ad637a4d78e70ce1445fe23f1aae57594cd3bc79e2a09"
+        },
+        {
+          "physical_wire": 86,
+          "dormant_axis": 89,
+          "dormant_word": 0,
+          "source_pauli": [
+            61280483330843386842254266983,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            60661513311200696704804704871,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "81b00600bb540531087ad637a4d78e70ce1445fe23f1aae57594cd3bc79e2a09",
+          "frame_after_sha256": "1f2a4a67304896f75a75015a17784202c7add0a6fe1cc3235f376e11c862db41"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 893,
+      "physical_wires": [
+        87,
+        88,
+        89
+      ],
+      "localizations": [
+        {
+          "physical_wire": 87,
+          "dormant_axis": 85,
+          "dormant_word": 0,
+          "source_pauli": [
+            74273427870458651635124384468,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            74234742244230983501533786836,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "1f2a4a67304896f75a75015a17784202c7add0a6fe1cc3235f376e11c862db41",
+          "frame_after_sha256": "eb04feae9c84546bbf668e52f16546eb5c9bcc8f0449b08abeb257eeef611ecc"
+        },
+        {
+          "physical_wire": 88,
+          "dormant_axis": 86,
+          "dormant_word": 0,
+          "source_pauli": [
+            65124206232453192011638359901,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            65046834979997855744457164637,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "eb04feae9c84546bbf668e52f16546eb5c9bcc8f0449b08abeb257eeef611ecc",
+          "frame_after_sha256": "1d4bd896f06ff272e86ef45ac4743e4e00499a21f87186dc8b10f344b7ab9b42"
+        },
+        {
+          "physical_wire": 89,
+          "dormant_axis": 91,
+          "dormant_word": 0,
+          "source_pauli": [
+            18146197106254396537840195101,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            15670317027683635988041946653,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "1d4bd896f06ff272e86ef45ac4743e4e00499a21f87186dc8b10f344b7ab9b42",
+          "frame_after_sha256": "51ed458511329979c2d8f1fd467b7e9e10e93c06e330857a0c951231c10b52ab"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 894,
+      "physical_wires": [
+        90,
+        91,
+        92
+      ],
+      "localizations": [
+        {
+          "physical_wire": 90,
+          "dormant_axis": 90,
+          "dormant_word": 0,
+          "source_pauli": [
+            45946277639792525177719931070,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            44708337600507144902820806846,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "51ed458511329979c2d8f1fd467b7e9e10e93c06e330857a0c951231c10b52ab",
+          "frame_after_sha256": "fecefacfeaaea1fdd3ee8a09f667666b8b96ff3d08db1d1726385403cc65cb87"
+        },
+        {
+          "physical_wire": 91,
+          "dormant_axis": 88,
+          "dormant_word": 0,
+          "source_pauli": [
+            8629759206880618764488947522,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            8320274197059273695764166466,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "fecefacfeaaea1fdd3ee8a09f667666b8b96ff3d08db1d1726385403cc65cb87",
+          "frame_after_sha256": "7a3308c70c9c3d95c23e09fca6c1b23fd66b6cb8b134f310e5d5823e290f9cd6"
+        },
+        {
+          "physical_wire": 92,
+          "dormant_axis": 92,
+          "dormant_word": 0,
+          "source_pauli": [
+            14869493402619377828016802440,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            9917733245477856728420305544,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "7a3308c70c9c3d95c23e09fca6c1b23fd66b6cb8b134f310e5d5823e290f9cd6",
+          "frame_after_sha256": "a9e54fc224bf43cf216980838fa67a9b17f6e3b5f561056cbbed8f0e9ac7f23f"
+        }
+      ],
+      "localized_generator_count": 3
+    },
+    {
+      "step_before": 895,
+      "physical_wires": [
+        93,
+        94,
+        95
+      ],
+      "localizations": [
+        {
+          "physical_wire": 93,
+          "dormant_axis": 93,
+          "dormant_word": 0,
+          "source_pauli": [
+            77319290577128089998198730752,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            67415770262845047799005736960,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "a9e54fc224bf43cf216980838fa67a9b17f6e3b5f561056cbbed8f0e9ac7f23f",
+          "frame_after_sha256": "661123ba236550d30de71f156a7c29589a3800bf76113b55eb335a180c6be874"
+        },
+        {
+          "physical_wire": 94,
+          "dormant_axis": 94,
+          "dormant_word": 0,
+          "source_pauli": [
+            20588148560804687602249484060,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            781107932238603203863496476,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "661123ba236550d30de71f156a7c29589a3800bf76113b55eb335a180c6be874",
+          "frame_after_sha256": "3cc3c9b9f60af283d2b900e95913ab21a09fcae8c2a5bce7f1c388bd3b4f2711"
+        },
+        {
+          "physical_wire": 95,
+          "dormant_axis": 95,
+          "dormant_word": 0,
+          "source_pauli": [
+            59889692209342412941560362143,
+            0,
+            0
+          ],
+          "controlled_pauli": [
+            20275610952210244144788386975,
+            0,
+            0
+          ],
+          "s_phase": 0,
+          "z_sign": 0,
+          "frame_before_sha256": "3cc3c9b9f60af283d2b900e95913ab21a09fcae8c2a5bce7f1c388bd3b4f2711",
+          "frame_after_sha256": "2d12329ab0001195a78a4621a396be130d3ddbea5a208ba23f6c5f409351b8ba"
+        }
+      ],
+      "localized_generator_count": 3
+    }
+  ],
+  "samples": [
+    1440786345292968112014300467,
+    68140858687564900451254531745,
+    74982810399451726612707427738,
+    20029756684657420090175721777,
+    9166307940879214622204087839,
+    54639013136069747981892352616,
+    5059704880674725838333965733,
+    70402347207707426490218886661,
+    12248953752757991603585572580,
+    14975726540037855378476653929,
+    62049307262003144774025739423,
+    72017363149496486745077279851,
+    57959825833113389540738296039,
+    25275767893805447001841582474,
+    11063169414008049083899403344,
+    12540698059726606070975442531
+  ],
+  "sampling_semantics": "seeded pseudorandom draws; exact algebraic probability boundaries, finite frequency is statistical"
+}

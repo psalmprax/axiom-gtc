@@ -1,0 +1,284 @@
+{
+  "source_sha256": "601ca605bd3e220adea196eb5864751a9ddfd06a3251f747b0981784c337cb6a",
+  "scope": "local one-shot CLI timing including Python process, exact simulation, queries, random seeded samples and JSON output; not benchmark of hardware or distribution proof",
+  "rows": [
+    {
+      "example": "ghz-128.json",
+      "qubits": 128,
+      "result": "ghz-128.result.json",
+      "input_sha256": "d03429ce0fb98662b448c7d2658925e81b0f37bf70affd17ae332c20fa36271b",
+      "result_sha256": "80df4eca99c7eca62d5d4ded2f784b6e7fc3d00ad6436d519d074c6087f84677",
+      "cli_wall_seconds": 0.303949217999957,
+      "shots": 64,
+      "valid_support_or_parity": true,
+      "first_bit_zero_shots": 33,
+      "distinct": 2,
+      "metrics": {
+        "qubits": 128,
+        "frame_pauli_rows": 256,
+        "frame_mask_bits": 66048,
+        "active_support": 1,
+        "peak_active_support": 1,
+        "coefficient_integer_count": 4,
+        "coefficient_bits": 5,
+        "denominator_exponent": 0,
+        "steps": 128,
+        "clifford_updates": 128,
+        "nonclifford_updates": 0
+      },
+      "exact_p0": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 1
+      },
+      "exact_first_observable": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 0
+      }
+    },
+    {
+      "example": "ghz-64.json",
+      "qubits": 64,
+      "result": "ghz-64.result.json",
+      "input_sha256": "e062d3245d20bf84869084ed9f28abce17331a4a753f2502525e6d27f6a44cb6",
+      "result_sha256": "b34deb21c3911d067c0e98af832c8adbb43015a67cf57aaeba5f09e925ff35ae",
+      "cli_wall_seconds": 0.17443503300000884,
+      "shots": 64,
+      "valid_support_or_parity": true,
+      "first_bit_zero_shots": 33,
+      "distinct": 2,
+      "metrics": {
+        "qubits": 64,
+        "frame_pauli_rows": 128,
+        "frame_mask_bits": 16640,
+        "active_support": 1,
+        "peak_active_support": 1,
+        "coefficient_integer_count": 4,
+        "coefficient_bits": 5,
+        "denominator_exponent": 0,
+        "steps": 64,
+        "clifford_updates": 64,
+        "nonclifford_updates": 0
+      },
+      "exact_p0": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 1
+      },
+      "exact_first_observable": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 0
+      }
+    },
+    {
+      "example": "magic-product-128.json",
+      "qubits": 128,
+      "result": "magic-product-128.result.json",
+      "input_sha256": "53976cb0b244148fde43b590a7d5f4209d159b61d0240d0672cd69f135a1d359",
+      "result_sha256": "d3334f4d12f764e0f044c686356bb31809e0ea62d396388fbeded6fa7a42a2b1",
+      "cli_wall_seconds": 0.26072967199991126,
+      "shots": 8,
+      "valid_support_or_parity": true,
+      "first_bit_zero_shots": 0,
+      "distinct": 8,
+      "metrics": {
+        "qubits": 128,
+        "frame_pauli_rows": 256,
+        "frame_mask_bits": 66048,
+        "active_support": 256,
+        "peak_active_support": 256,
+        "factor_count": 128,
+        "max_factor_support": 2,
+        "peak_factor_support": 2,
+        "cartesian_frame_support": 340282366920938463463374607431768211456,
+        "factor_merges": 0,
+        "coefficient_integer_count": 1024,
+        "coefficient_bits": 1536,
+        "denominator_exponent_max": 1,
+        "steps": 256,
+        "clifford_updates": 128,
+        "nonclifford_updates": 128
+      },
+      "exact_p0": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 128
+      },
+      "exact_first_observable": {
+        "coeffs": [
+          0,
+          1,
+          0,
+          -1
+        ],
+        "exp": 1
+      }
+    },
+    {
+      "example": "magic-product-64.json",
+      "qubits": 64,
+      "result": "magic-product-64.result.json",
+      "input_sha256": "5ef2022e961fba30878f44d7b990d0e331b75bd249360e6ca4cce077d3f05d43",
+      "result_sha256": "8ff96f945fe578f244c203da8d1a04c1c43f8dfcbb5bc921d42bf6f654a7f852",
+      "cli_wall_seconds": 0.1885501159999876,
+      "shots": 8,
+      "valid_support_or_parity": true,
+      "first_bit_zero_shots": 1,
+      "distinct": 8,
+      "metrics": {
+        "qubits": 64,
+        "frame_pauli_rows": 128,
+        "frame_mask_bits": 16640,
+        "active_support": 128,
+        "peak_active_support": 128,
+        "factor_count": 64,
+        "max_factor_support": 2,
+        "peak_factor_support": 2,
+        "cartesian_frame_support": 18446744073709551616,
+        "factor_merges": 0,
+        "coefficient_integer_count": 512,
+        "coefficient_bits": 768,
+        "denominator_exponent_max": 1,
+        "steps": 128,
+        "clifford_updates": 64,
+        "nonclifford_updates": 64
+      },
+      "exact_p0": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 64
+      },
+      "exact_first_observable": {
+        "coeffs": [
+          0,
+          1,
+          0,
+          -1
+        ],
+        "exp": 1
+      }
+    },
+    {
+      "example": "phase-bell-128.json",
+      "qubits": 128,
+      "result": "phase-bell-128.result.json",
+      "input_sha256": "c28b7eeba9cfdfd692865a6e95672d37d292dd148740e4f13ae9554b5ac4b4de",
+      "result_sha256": "a64b091c6ef98ac3bbb78d69a3222bcbc46e07466ed127e25670846c28a82662",
+      "cli_wall_seconds": 22.216427073999967,
+      "shots": 64,
+      "valid_support_or_parity": true,
+      "first_bit_zero_shots": 22,
+      "distinct": 64,
+      "metrics": {
+        "qubits": 128,
+        "frame_pauli_rows": 256,
+        "frame_mask_bits": 66048,
+        "active_support": 192,
+        "peak_active_support": 192,
+        "factor_count": 128,
+        "max_factor_support": 2,
+        "peak_factor_support": 2,
+        "cartesian_frame_support": 18446744073709551616,
+        "factor_merges": 0,
+        "coefficient_integer_count": 768,
+        "coefficient_bits": 1088,
+        "denominator_exponent_max": 1,
+        "steps": 192,
+        "clifford_updates": 128,
+        "nonclifford_updates": 64
+      },
+      "exact_p0": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 64
+      },
+      "exact_first_observable": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 0
+      }
+    },
+    {
+      "example": "phase-bell-64.json",
+      "qubits": 64,
+      "result": "phase-bell-64.result.json",
+      "input_sha256": "a49b3a85aaf376c85c4878e1437d6b16ee82b4ff3da7545fae4b4cd87ce77124",
+      "result_sha256": "32c096c0bb4363538c7b1a7b2fa835eed8bb552651ddf6d6d05c75f07dd297e8",
+      "cli_wall_seconds": 5.35842456499995,
+      "shots": 64,
+      "valid_support_or_parity": true,
+      "first_bit_zero_shots": 29,
+      "distinct": 64,
+      "metrics": {
+        "qubits": 64,
+        "frame_pauli_rows": 128,
+        "frame_mask_bits": 16640,
+        "active_support": 96,
+        "peak_active_support": 96,
+        "factor_count": 64,
+        "max_factor_support": 2,
+        "peak_factor_support": 2,
+        "cartesian_frame_support": 4294967296,
+        "factor_merges": 0,
+        "coefficient_integer_count": 384,
+        "coefficient_bits": 544,
+        "denominator_exponent_max": 1,
+        "steps": 96,
+        "clifford_updates": 64,
+        "nonclifford_updates": 32
+      },
+      "exact_p0": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 32
+      },
+      "exact_first_observable": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 0
+      }
+    }
+  ]
+}

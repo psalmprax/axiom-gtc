@@ -1,0 +1,289 @@
+{
+  "schema": "axiom.ff.consumer-audit/v1",
+  "receipt_sha256": {
+    "omega-r7-trace-summary.json": "7ed40dfa4a98fc44d90f44ec2e2a5e58decaf8d59b42ba2c0eb559e4b3a19601",
+    "qdc-r4-projection.json.gz": "cfc5cc941b4c513698aa60c7cd66294b7eb45c538f8543b4b5812df1f5e35e7f",
+    "qdc-r2-dqi-dirty-screen.json": "2c52ee72367716ee72b7c7df63e7f8b5213fee83bf6c82d4fa483d71df64e638",
+    "omega-r6-actual-tensor.json": "d2f73dd619fe41a6946bb22d20615d9dae3c81be6fe961fafe8312fdc1a98a6b",
+    "omega-r11-r10-rebuild.json": "f36b3c00b23551bac1bcb6c20a736f9f8ae8d57d057c8782f99665a443f67e58",
+    "omega-r11-r10-rebuilt-clean.json": "5c4dcd918103bed956b9af7299cb865cc10942a976b135e8c4e8a063ad3485de"
+  },
+  "source_chain": [
+    "a09c7289acd119a4d3832e0ae4a79a65904a2b798942966f1cbf2a56bd21f6b3",
+    "454ebbd2e6ec771fa1539ebc1cee0212b66af0413fe4b8a727b90dd2d5ab8e2e",
+    "89c87e70e977f90065561ca4fa2fd68ba0e454b5c1bb81bc04c38a62c9da7177"
+  ],
+  "arithmetic_blocks": 283,
+  "projection_matches": 156,
+  "proposed_projection_scratch_wire_histogram": {
+    "0": 150,
+    "1": 2,
+    "4": 2,
+    "12": 2
+  },
+  "width_relevant_prioritized_candidates": [
+    {
+      "source_range": [
+        112466808,
+        112471440
+      ],
+      "source_sha256": "a09c7289acd119a4d3832e0ae4a79a65904a2b798942966f1cbf2a56bd21f6b3",
+      "omitted_candidate": {
+        "kind": "normalized_half0",
+        "wires": [
+          840,
+          841,
+          842,
+          843,
+          844,
+          845,
+          846,
+          847,
+          848,
+          849,
+          850,
+          851
+        ],
+        "rows": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "beta": 4391192
+      },
+      "retained_candidate": {
+        "kind": "normalized_half1",
+        "wires": [
+          852,
+          853,
+          854,
+          855,
+          856,
+          857,
+          858,
+          859,
+          860,
+          876,
+          877,
+          880
+        ],
+        "rows": [
+          4096,
+          8192,
+          16384,
+          32768,
+          65536,
+          131072,
+          262144,
+          524288,
+          1048576,
+          2097152,
+          4194304,
+          8388608
+        ],
+        "beta": 8998629
+      },
+      "omitted_scratch_wires": [
+        840,
+        841,
+        842,
+        843,
+        844,
+        845,
+        846,
+        847,
+        848,
+        849,
+        850,
+        851
+      ],
+      "status": "BLOCKED_NO_CONSUMER_TRACE_OR_CLEAN_START_PROOF"
+    },
+    {
+      "source_range": [
+        112466808,
+        112471440
+      ],
+      "source_sha256": "a09c7289acd119a4d3832e0ae4a79a65904a2b798942966f1cbf2a56bd21f6b3",
+      "omitted_candidate": {
+        "kind": "normalized_half1",
+        "wires": [
+          852,
+          853,
+          854,
+          855,
+          856,
+          857,
+          858,
+          859,
+          860,
+          876,
+          877,
+          880
+        ],
+        "rows": [
+          4096,
+          8192,
+          16384,
+          32768,
+          65536,
+          131072,
+          262144,
+          524288,
+          1048576,
+          2097152,
+          4194304,
+          8388608
+        ],
+        "beta": 8998629
+      },
+      "retained_candidate": {
+        "kind": "normalized_half0",
+        "wires": [
+          840,
+          841,
+          842,
+          843,
+          844,
+          845,
+          846,
+          847,
+          848,
+          849,
+          850,
+          851
+        ],
+        "rows": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "beta": 4391192
+      },
+      "omitted_scratch_wires": [
+        852,
+        853,
+        854,
+        855,
+        856,
+        857,
+        858,
+        859,
+        860,
+        876,
+        877,
+        880
+      ],
+      "status": "BLOCKED_NO_CONSUMER_TRACE_OR_CLEAN_START_PROOF"
+    }
+  ],
+  "clean_state_probe_summary": {
+    "probes": 5892,
+    "regions": 283,
+    "exact_zero": 0,
+    "complete_clean_product_blocks": 0,
+    "sample_seeds": [
+      4813,
+      91241,
+      145721
+    ],
+    "shots_per_seed": 64,
+    "sample_zero": 0,
+    "sample_replay_phase_checked": false
+  },
+  "dirty_lifetime_probe_summary": {
+    "tested": 12,
+    "proved": 0,
+    "status_counts": {
+      "MEASUREMENT_EQUALITY_NOT_PROVED": 12
+    }
+  },
+  "actual24_fixture_target_wires": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "actual24_fixture_target_scratch_count": 0,
+  "fixed_data_wires": 840,
+  "required_scratch_reduction": 11,
+  "r11_pressure_windows": [
+    [
+      [
+        112439919,
+        112468755
+      ],
+      60
+    ],
+    [
+      [
+        117680659,
+        117706381
+      ],
+      60
+    ],
+    [
+      [
+        158610171,
+        158623173
+      ],
+      60
+    ],
+    [
+      [
+        165074136,
+        165105821
+      ],
+      60
+    ],
+    [
+      [
+        169376900,
+        169401621
+      ],
+      60
+    ]
+  ],
+  "offset_mapping_available": false,
+  "admitted_consumer_substitutions": 0,
+  "whole_decoder_width_reduction": false,
+  "status": "BLOCKED_SOURCE_COMPLETE_CONSUMER_TRACE_REQUIRED"
+}

@@ -1,0 +1,58 @@
+{
+  "uncompute": {
+    "license": "Apache-2.0",
+    "source_contract_sha256": "c2a257b333527bf8dabde3a3d2ec0464f0a3439efac9f1e8d2811659bc3bcf42",
+    "source_terms_sha256": "b5e93915f5636cf084456e2ede7cad3f195ddc869c4a4c9942aa98b8a58cc12e",
+    "modulus": 4331,
+    "direct_transfer_exact": false,
+    "native_reference_resources": {
+      "width": 36,
+      "scratch": 0,
+      "cx": 556,
+      "ccx": 42,
+      "cz": 0
+    },
+    "root_count": 12,
+    "frame_trials": 384,
+    "best_transferred": {
+      "root": 1583,
+      "policy": "greedy",
+      "seed": 1,
+      "gates": 533,
+      "cx": 491,
+      "ccx": 42,
+      "width": 36
+    }
+  },
+  "maricel": {
+    "license": "MIT",
+    "source_sha256": "bbd3297eee030f70af16b6afd2cbf764749c97f000b8638a781bf96280df81fe",
+    "exact_chart_count": 288,
+    "frame_trials": 9216,
+    "selected": {
+      "root": 71,
+      "generator": 4,
+      "quadratics": [
+        2,
+        3,
+        4
+      ],
+      "policy": "greedy",
+      "seed": 5,
+      "gates": 479
+    },
+    "resources": {
+      "width": 36,
+      "scratch": 0,
+      "cx": 437,
+      "ccx": 42,
+      "cz": 0
+    }
+  },
+  "incumbent": {
+    "cx": 449,
+    "ccx": 42,
+    "width": 36
+  },
+  "complete_decoder_emitted": false
+}

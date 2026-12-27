@@ -1,0 +1,61 @@
+{
+  "scope": "separate adaptive second-round experiment frozen first-round winner; seeds72..75, exact none/right/left controls at equal 8 orders/active bank; no decoder substitution",
+  "rows_schema": [
+    "seed",
+    "none_gates",
+    "right_gates",
+    "left_gates"
+  ],
+  "rows": [
+    [
+      72,
+      2055,
+      2035,
+      2041
+    ],
+    [
+      73,
+      2059,
+      2005,
+      2042
+    ],
+    [
+      74,
+      2056,
+      2015,
+      2038
+    ],
+    [
+      75,
+      2058,
+      2009,
+      2037
+    ]
+  ],
+  "trials_per_region": 8,
+  "seeds": 4,
+  "best": [
+    2005,
+    "right",
+    73
+  ],
+  "medians": [
+    2057.0,
+    2012.0,
+    2039.5
+  ],
+  "packing": {
+    "none": {
+      "direction": "none",
+      "cx_crossings": 0
+    },
+    "right": {
+      "direction": "right",
+      "cx_crossings": 9975
+    },
+    "left": {
+      "direction": "left",
+      "cx_crossings": 1866
+    }
+  }
+}

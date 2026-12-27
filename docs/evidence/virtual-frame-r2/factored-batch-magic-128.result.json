@@ -1,0 +1,123 @@
+{
+  "schema": "axiom.vqc.readout-family/v1",
+  "backend": "factored-batch",
+  "n": 128,
+  "semantics": "exact projective state observables; absolute amplitudes/global phase not exposed",
+  "norm_squared": {
+    "coeffs": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "exp": 0
+  },
+  "metrics": {
+    "qubits": 128,
+    "frame_pauli_rows": 256,
+    "frame_mask_bits": 66048,
+    "active_support": 256,
+    "peak_active_support": 256,
+    "factor_count": 128,
+    "max_factor_support": 2,
+    "peak_factor_support": 2,
+    "cartesian_frame_support": 340282366920938463463374607431768211456,
+    "factor_merges": 0,
+    "coefficient_integer_count": 1024,
+    "coefficient_bits": 1536,
+    "denominator_exponent_max": 1,
+    "steps": 256,
+    "clifford_updates": 128,
+    "nonclifford_updates": 128
+  },
+  "readout": {
+    "component_count": 128,
+    "max_component_width": 1,
+    "predicted_local_product_terms": 256,
+    "largest_local_product": 2,
+    "global_cartesian_terms": 340282366920938463463374607431768211456,
+    "admission": true,
+    "stored_chart_terms": 256
+  },
+  "basis_probabilities": [
+    {
+      "index": 0,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 128
+      }
+    },
+    {
+      "index": 340282366920938463463374607431768211455,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 128
+      }
+    }
+  ],
+  "pauli_expectations": [
+    {
+      "x": 1,
+      "z": 0,
+      "p": 0,
+      "value": {
+        "coeffs": [
+          0,
+          1,
+          0,
+          -1
+        ],
+        "exp": 1
+      }
+    },
+    {
+      "x": 1,
+      "z": 1,
+      "p": 1,
+      "value": {
+        "coeffs": [
+          0,
+          1,
+          0,
+          -1
+        ],
+        "exp": 1
+      }
+    },
+    {
+      "x": 170141183460469231731687303715884105729,
+      "z": 0,
+      "p": 0,
+      "value": {
+        "coeffs": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "exp": 1
+      }
+    }
+  ],
+  "samples": [
+    27079885234036637684399644610754492683,
+    269694649889576410149109020709149537795,
+    274228321732351736057060184254519258575,
+    118333242851730629786064736772567964125,
+    98294187072901546209529063681401814957,
+    217657227647355669506657423852330585357,
+    22761007073680134326539506112402829655,
+    281439475517873140352214691886100930719
+  ],
+  "sampling_semantics": "seeded pseudorandom draws; exact algebraic probability boundaries, finite frequency is statistical"
+}

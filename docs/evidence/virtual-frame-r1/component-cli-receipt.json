@@ -1,0 +1,49 @@
+{
+  "source_sha256": "7cdfb3ba306e76d63716923d1894496dda3b5e102e5ed0a3a6e7caa779169e23",
+  "baseline_source_sha256": "601ca605bd3e220adea196eb5864751a9ddfd06a3251f747b0981784c337cb6a",
+  "scope": "same 64 shots, seed, circuit and exact query list through CLI; backend changed only, single wall timing incl startup/JSON, not claims about general device timing; different randomized sample sequence is permitted",
+  "rows": [
+    {
+      "example": "phase-bell-components-64.json",
+      "qubits": 64,
+      "input_sha256": "02b79f59a9e4272056008f1c626078052fbb6bbec051008dd0b576dab594e184",
+      "result_sha256": "886e8585fbe2396f060f8659e0e139d6f3406733f749648a83a2f0ddc749a477",
+      "baseline_input_sha256": "a49b3a85aaf376c85c4878e1437d6b16ee82b4ff3da7545fae4b4cd87ce77124",
+      "baseline_result_sha256": "32c096c0bb4363538c7b1a7b2fa835eed8bb552651ddf6d6d05c75f07dd297e8",
+      "baseline_cli_wall_seconds": 5.35842456499995,
+      "component_cli_wall_seconds": 0.17888173699998333,
+      "ratio": 29.955123730716288,
+      "shots": 64,
+      "valid_pair_parity": true,
+      "first_bit_zero_shots": 29,
+      "exact_probabilities_and_paulis_equal": true,
+      "readout": {
+        "component_count": 32,
+        "max_measurement_component": 2,
+        "admission": true,
+        "predicted_table_entries": 128
+      }
+    },
+    {
+      "example": "phase-bell-components-128.json",
+      "qubits": 128,
+      "input_sha256": "bf76922e7eb72d6cfa50cd406af06bfe7693952202bca2a45eeed6e2db517ca9",
+      "result_sha256": "1c60894a942baea62d561b9aad924874f20f8376f67877874efbb7820cba140d",
+      "baseline_input_sha256": "c28b7eeba9cfdfd692865a6e95672d37d292dd148740e4f13ae9554b5ac4b4de",
+      "baseline_result_sha256": "a64b091c6ef98ac3bbb78d69a3222bcbc46e07466ed127e25670846c28a82662",
+      "baseline_cli_wall_seconds": 22.216427073999967,
+      "component_cli_wall_seconds": 0.19683628699999645,
+      "ratio": 112.86753785393425,
+      "shots": 64,
+      "valid_pair_parity": true,
+      "first_bit_zero_shots": 22,
+      "exact_probabilities_and_paulis_equal": true,
+      "readout": {
+        "component_count": 64,
+        "max_measurement_component": 2,
+        "admission": true,
+        "predicted_table_entries": 256
+      }
+    }
+  ]
+}

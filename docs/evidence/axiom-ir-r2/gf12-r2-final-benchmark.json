@@ -1,0 +1,66 @@
+{
+  "scope": "separate adaptive selection-only pass on exact-small winner; seed110, 8 orders/active block/duality, 12-edge bounded templates; matched directional candidates",
+  "source": "gf12-exact-small-mul.json",
+  "source_sha256": "64c8366a2b6a37588dc7d7bdeb416a2e8ca6871df608c0e66c5eab0adc40c252",
+  "source_gates": 413,
+  "source_depth": 113,
+  "rows": [
+    {
+      "direction": "left",
+      "packing": {
+        "direction": "left",
+        "cx_crossings": 74
+      },
+      "block_gates": 412,
+      "block_attempts": 6624,
+      "post_template_gates": 412,
+      "logical_depth": 120,
+      "template_statistics": {
+        "checked_windows": 461,
+        "saved": 0,
+        "regions": 80,
+        "commute_canceled": 0
+      }
+    },
+    {
+      "direction": "right",
+      "packing": {
+        "direction": "right",
+        "cx_crossings": 1174
+      },
+      "block_gates": 412,
+      "block_attempts": 4928,
+      "post_template_gates": 412,
+      "logical_depth": 119,
+      "template_statistics": {
+        "checked_windows": 368,
+        "saved": 0,
+        "regions": 129,
+        "commute_canceled": 0
+      }
+    },
+    {
+      "direction": "none",
+      "packing": {
+        "direction": "none",
+        "cx_crossings": 0
+      },
+      "block_gates": 413,
+      "block_attempts": 6496,
+      "post_template_gates": 413,
+      "logical_depth": 113,
+      "template_statistics": {
+        "checked_windows": 463,
+        "saved": 0,
+        "regions": 80,
+        "commute_canceled": 0
+      }
+    }
+  ],
+  "best": [
+    412,
+    "left"
+  ],
+  "selected_payload": "gf12-r2-final-mul.json",
+  "selected_payload_sha256": "106a8594dec62ef3d805b170e0f918b2ea1afff3799c2fb97e9d034498cf315b"
+}

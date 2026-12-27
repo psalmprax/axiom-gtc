@@ -1,0 +1,36 @@
+{
+  "scaffold": {
+    "classical_bits": 7,
+    "proof": {
+      "status": "EXACT_ALL_INPUTS_AND_ALL_HMR_OUTCOMES",
+      "degree": 12,
+      "kind": "inverse",
+      "inputs": 4096,
+      "width": 42,
+      "compute_costed": 66,
+      "cleanup_costed": 0,
+      "hmr_outcomes": 30,
+      "zero_inverse": 0,
+      "ops": 2004
+    },
+    "total_costed": 66
+  },
+  "inplace_gf8": {
+    "classical_bits": 7,
+    "proof": {
+      "status": "EXACT_ALL_INPUTS_AND_ALL_HMR_OUTCOMES",
+      "degree": 12,
+      "kind": "inverse",
+      "inputs": 4096,
+      "width": 39,
+      "compute_costed": 66,
+      "cleanup_costed": 3,
+      "hmr_outcomes": 27,
+      "zero_inverse": 0,
+      "ops": 1993
+    },
+    "total_costed": 69
+  },
+  "existing_implementation": true,
+  "scope": "Existing GTC totalized inverse with explicit scaffold lifetime and APEDP branchwise all-outcomes proof; no external inverse imported."
+}

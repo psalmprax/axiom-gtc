@@ -1,0 +1,66 @@
+{
+  "scope": "separate adaptive selection-only pass on exact-small winner; seed110, 8 orders/active block/duality, 12-edge bounded templates; matched directional candidates",
+  "source": "gf24-exact-small-mul.json",
+  "source_sha256": "0168ea155ae674ffb12ee0fe71743369d5ac676d16492f90a71f1379f2b960b2",
+  "source_gates": 1896,
+  "source_depth": 475,
+  "rows": [
+    {
+      "direction": "left",
+      "packing": {
+        "direction": "left",
+        "cx_crossings": 10734
+      },
+      "block_gates": 1873,
+      "block_attempts": 18624,
+      "post_template_gates": 1863,
+      "logical_depth": 616,
+      "template_statistics": {
+        "checked_windows": 2696,
+        "saved": 10,
+        "regions": 181,
+        "commute_canceled": 0
+      }
+    },
+    {
+      "direction": "right",
+      "packing": {
+        "direction": "right",
+        "cx_crossings": 101
+      },
+      "block_gates": 1867,
+      "block_attempts": 20672,
+      "post_template_gates": 1859,
+      "logical_depth": 445,
+      "template_statistics": {
+        "checked_windows": 2500,
+        "saved": 8,
+        "regions": 290,
+        "commute_canceled": 0
+      }
+    },
+    {
+      "direction": "none",
+      "packing": {
+        "direction": "none",
+        "cx_crossings": 0
+      },
+      "block_gates": 1867,
+      "block_attempts": 20544,
+      "post_template_gates": 1859,
+      "logical_depth": 451,
+      "template_statistics": {
+        "checked_windows": 2495,
+        "saved": 8,
+        "regions": 290,
+        "commute_canceled": 0
+      }
+    }
+  ],
+  "best": [
+    1859,
+    "right"
+  ],
+  "selected_payload": "gf24-r2-final-mul.json",
+  "selected_payload_sha256": "f8386cd3f4d4b6eec7fc70a78310ce67e16eeb159329ff4a02c8c197f48993fd"
+}
