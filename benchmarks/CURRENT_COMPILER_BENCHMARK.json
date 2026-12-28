@@ -6590,8 +6590,24 @@
     },
     "symplectic_uncompleted": "12-wire case stopped after comparison exceeded practical budget",
     "hybrid_quantum_llm": {
-      "status": "NOT_EVALUATED",
-      "note": "R31, R30 and R29 have not been integrated into or trained/evaluated with the hybrid quantum LLM; a separate matched evaluation is required."
+      "status": "TRANSFER_EVALUATED_CPU_INCUMBENT_RETAINED",
+      "note": "R31 ideal circuit transfer checked on four actual R6 trained checkpoints; no retraining, CPU deployment or physical-superiority claim. R6 single DAG remains the CPU incumbent.",
+      "preserved_test_predictions": 81296,
+      "max_logit_error": 3.552713678800501e-15,
+      "native_circuit_metrics": {
+        "phase": {
+          "conventional_native_cx": 32,
+          "r31_min_cx": 26,
+          "r31_balanced_cx": 27,
+          "balanced_max_depth": 18
+        },
+        "wide-phase": {
+          "conventional_native_cx": 168,
+          "r31_min_cx": 114,
+          "r31_balanced_cx": 134,
+          "balanced_max_depth": 22
+        }
+      }
     },
     "real_hardware_and_hosted_ci": {
       "status": "NOT_VERIFIED",
@@ -6617,6 +6633,7 @@
     "intrinsic_phase_rank_r30/symplectic.json.gz": "0b31e23149236badb7424ea3a81ef3e66f00ce3b5ee0f43dd8b8414f86787cf8",
     "open_symplectic_r31/cap.json.gz": "a8e739a8d846dcec0e5b1cd9ead176b5410bc4116a569d48088b43e2071730a3",
     "open_symplectic_r31/fresh.json.gz": "4709152f9d3d64c120123b725ba585ee9ddcc51c42c9cb24d5ae6b8d6c632f07",
+    "open_symplectic_r31/model-transfer.json.gz": "666bf06a2de8b5b384c6ea4fd828c42b265c0e135973de0c29017193c48d2305",
     "open_symplectic_r31/summary.json": "cbd9a0596cc0043aa38851268790048b2f7d07a12da251963e35655757c3d4f3",
     "open_symplectic_r31/validation.json.gz": "9003887baad9f03449e9fe7bde2cc4831cebd0884d91058ab0c43e1e99a15c68",
     "topological_modular_r29/closure-fresh.json.gz": "b84fbe8068757a42e33884a8e9cb41cc715272454c4fd58a740cb20d5aa31214",
