@@ -6712,6 +6712,96 @@
           ]
         }
       },
+      "r33_learning_memory": {
+        "revision": "R33",
+        "scope": "full-model warm learning, exact character feature-span audit and train-only predictive memory; original regression corpus not blind",
+        "checkpoint_replays": 34,
+        "trained_update_count": 800,
+        "independent_new_formal_features": [
+          288,
+          288,
+          288
+        ],
+        "original_memory_bytes": 7241164,
+        "exact_index_options": [
+          {
+            "index": "byte-64",
+            "bytes": 177959,
+            "reduction": 0.9754239787967791,
+            "lookup_speedup": 2.1693593564483162
+          },
+          {
+            "index": "byte-128",
+            "bytes": 136463,
+            "reduction": 0.9811545491857386,
+            "lookup_speedup": 1.8730532868179928
+          },
+          {
+            "index": "byte-256",
+            "bytes": 115743,
+            "reduction": 0.9840159675985795,
+            "lookup_speedup": 1.5000782672555382
+          },
+          {
+            "index": "bitplane-128",
+            "bytes": 100904,
+            "reduction": 0.9860652237678914,
+            "lookup_speedup": 1.3518808638806046
+          },
+          {
+            "index": "bitplane-256",
+            "bytes": 80184,
+            "reduction": 0.9889266421807322,
+            "lookup_speedup": 1.1112692172714127
+          },
+          {
+            "index": "bitplane-512",
+            "bytes": 69824,
+            "reduction": 0.9903573513871526,
+            "lookup_speedup": 0.9752452937546011
+          },
+          {
+            "index": "bitplane-1024",
+            "bytes": 64616,
+            "reduction": 0.9910765727720019,
+            "lookup_speedup": 0.7091830615945798
+          },
+          {
+            "index": "weighted-automaton",
+            "bytes": 1374839,
+            "reduction": 0.8101356356519477,
+            "lookup_speedup": 2.1503971415100085
+          }
+        ],
+        "exact_training_context_rows": 465661,
+        "hybrid_pair_replay": [
+          {
+            "nll": 1.3444697100405536,
+            "perplexity": 3.83615172838291,
+            "accuracy": 0.5877287935445779,
+            "targets": 20324
+          },
+          {
+            "nll": 1.3457285921644444,
+            "perplexity": 3.8409840322305895,
+            "accuracy": 0.5884668372367644,
+            "targets": 20324
+          }
+        ],
+        "matched_classical_pair_comparison": [
+          {
+            "folder": "qtransformer-checkpoints",
+            "hybrid_pair_ppl": 3.83615172838291,
+            "classical_pair_ppl": 3.8369038590602678
+          },
+          {
+            "folder": "qtransformer-sparse-second",
+            "hybrid_pair_ppl": 3.8409840322305895,
+            "classical_pair_ppl": 3.8383038641986937
+          }
+        ],
+        "status": "exact compressed memory validated; no consistent quantum predictive superiority"
+      },
       "preserved_test_predictions": 81296,
       "max_logit_error": 3.552713678800501e-15,
       "native_circuit_metrics": {
@@ -6742,6 +6832,15 @@
     "frozen_receipts": "never rewrite historical R29/R30/R31 evidence in place"
   },
   "source_sha256": {
+    "coherent_residual_r33/adaptive.json.gz": "e958abcb8f87c75ba3e52dab8078078a5bd0918d8e98a024b196f362fa949d2c",
+    "coherent_residual_r33/checkpoint-replay.json.gz": "a708d1b677f7bfbb969fd37f9b6aeb59febc93cfdf848700513eb883ae35d32f",
+    "coherent_residual_r33/coherence.json.gz": "f658cb4eb91e8c66ab5370091a9d91304cefb7eda77fe143c9e6c2bd5bdc9b62",
+    "coherent_residual_r33/compact-ensemble.json.gz": "0c6e70d95febe4a33405da1c68c3cf774f889f2f94c35c2bb4b71169a65bf2ad",
+    "coherent_residual_r33/compact-index.json.gz": "17b4a776cd77adcc59ae4fae846a698f8c841efe77e09e1cecccef7095b1bc40",
+    "coherent_residual_r33/feature-span.json.gz": "1877758cd290b915ae17e4e7deabf87a124aa81d940fb67343b9b1b1cbfb7fe6",
+    "coherent_residual_r33/memory.json.gz": "ead8d0a9f997d3ba8fada68cc7cb696ee47dd579759aaf708c8702842fe88dab",
+    "coherent_residual_r33/static.json.gz": "a7b817cd66a5c972690728d568577ecd35d3f57340845f889ff1f9db9feb18e9",
+    "coherent_residual_r33/warm.json.gz": "845263b17034e4cc12bf555869af63d127d61d3fb7fde91d76ff8206148a50ee",
     "factored_phase_r32/actual-model.json.gz": "06c1d88685b37e98bc990444cba13ef7d520adfa1c2b975dd964da2dab9c7a13",
     "factored_phase_r32/graph-manifest.json": "ace964b0da757232232d50cbdcd722237efd26cf57d761ace9e9f7a55e4e1200",
     "factored_phase_r32/head-training.json.gz": "bb84b670bec67e6459f11fd175ea01516dd1855e4b27e5da11b33c8ed2d852cf",
