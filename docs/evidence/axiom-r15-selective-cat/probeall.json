@@ -1,0 +1,1114 @@
+{
+  "schema": "axiom.r15.selective-qec/v1",
+  "arm": "probeall",
+  "profiles": [
+    {
+      "cnot": 6e-06,
+      "prep": 2e-06,
+      "readout": 8e-06,
+      "idle": 4e-06,
+      "correlated_idle": 2e-06
+    },
+    {
+      "cnot": 1e-07,
+      "prep": 1e-07,
+      "readout": 1e-07,
+      "idle": 1e-07,
+      "correlated_idle": 1e-07
+    },
+    {
+      "cnot": 1e-05,
+      "prep": 2e-06,
+      "readout": 3e-06,
+      "idle": 1e-05,
+      "correlated_idle": 5e-06
+    },
+    {
+      "cnot": 3e-05,
+      "prep": 1e-05,
+      "readout": 4e-05,
+      "idle": 5e-07,
+      "correlated_idle": 2e-07
+    }
+  ],
+  "recovery_rates": [
+    0.0001,
+    0.0001,
+    0.0005,
+    0.0001
+  ],
+  "evidence": {
+    "selected": [
+      "Z17",
+      "Z13",
+      "Z11",
+      "Z19",
+      "Z28",
+      "Z21",
+      "Z5",
+      "Z14",
+      "Z3",
+      "Z22",
+      "Z12",
+      "Z31",
+      "Z24",
+      "Z26",
+      "Z10",
+      "Z23",
+      "Z25",
+      "Z8",
+      "Z30",
+      "Z18",
+      "Z0",
+      "Z29",
+      "Z20",
+      "Z27",
+      "Z16"
+    ],
+    "development_risk": [
+      [
+        "Z17",
+        4.3930287418920124e-07,
+        0.0034681235686389073,
+        0.00012666874910734774
+      ],
+      [
+        "Z13",
+        4.2799978264887687e-07,
+        0.003378890102452663,
+        0.00012666874910734774
+      ],
+      [
+        "Z11",
+        2.2525235465382764e-07,
+        0.0017782788275814852,
+        0.00012666874910734774
+      ],
+      [
+        "Z19",
+        2.0440679440288554e-07,
+        0.0016137113206167156,
+        0.00012666874910734774
+      ],
+      [
+        "Z28",
+        9.900082488621924e-08,
+        0.000781572610323318,
+        0.00012666874910734774
+      ],
+      [
+        "Z21",
+        8.072660677516881e-08,
+        0.0006373048391498331,
+        0.00012666874910734774
+      ],
+      [
+        "Z5",
+        5.684090073170721e-08,
+        0.0004487365757716321,
+        0.00012666874910734774
+      ],
+      [
+        "Z14",
+        4.2480815154516934e-08,
+        0.00033536934290332175,
+        0.00012666874910734774
+      ],
+      [
+        "Z3",
+        3.988823922466941e-08,
+        0.00031490197468410613,
+        0.00012666874910734774
+      ],
+      [
+        "Z22",
+        3.9748952109339697e-08,
+        0.00031380235764113943,
+        0.00012666874910734774
+      ],
+      [
+        "Z12",
+        3.70804241459287e-08,
+        0.0002927353779621224,
+        0.00012666874910734774
+      ],
+      [
+        "Z31",
+        3.4160819265704074e-08,
+        0.00024400184042926441,
+        0.00014000230164496329
+      ],
+      [
+        "Z24",
+        3.3483065129103915e-08,
+        0.00026433564209849485,
+        0.00012666874910734774
+      ],
+      [
+        "Z26",
+        3.052745464981272e-08,
+        0.00024100225876503816,
+        0.00012666874910734774
+      ],
+      [
+        "Z10",
+        3.003339223423118e-08,
+        0.00023710183013474643,
+        0.00012666874910734774
+      ],
+      [
+        "Z23",
+        2.6406405239863758e-08,
+        0.00020846819303066747,
+        0.00012666874910734774
+      ],
+      [
+        "Z25",
+        2.634729219664751e-08,
+        0.00020800151878281372,
+        0.00012666874910734774
+      ],
+      [
+        "Z8",
+        2.5637952446678827e-08,
+        0.000202401560190284,
+        0.00012666874910734774
+      ],
+      [
+        "Z30",
+        2.3552097608213555e-08,
+        0.00018593455587260835,
+        0.00012666874910734774
+      ],
+      [
+        "Z18",
+        2.340008416647061e-08,
+        0.00018473446948339073,
+        0.00012666874910734774
+      ],
+      [
+        "Z0",
+        1.3553639529128878e-08,
+        0.000107000658210042,
+        0.00012666874910734774
+      ],
+      [
+        "Z29",
+        1.093580103100573e-08,
+        8.633385194116021e-05,
+        0.00012666874910734774
+      ],
+      [
+        "Z20",
+        8.275751599643657e-09,
+        6.533380694104921e-05,
+        0.00012666874910734774
+      ],
+      [
+        "Z27",
+        6.080128077980566e-09,
+        4.800022200288605e-05,
+        0.00012666874910734774
+      ],
+      [
+        "Z16",
+        5.489005982122328e-09,
+        4.333354533619472e-05,
+        0.00012666874910734774
+      ]
+    ],
+    "probe_resources": {
+      "Z17": {
+        "positions": [
+          17
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2088
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10906
+      },
+      "Z13": {
+        "positions": [
+          13
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2090
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10912
+      },
+      "Z11": {
+        "positions": [
+          11
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2087
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10903
+      },
+      "Z19": {
+        "positions": [
+          19
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2088
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10906
+      },
+      "Z28": {
+        "positions": [
+          28
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2090
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10912
+      },
+      "Z21": {
+        "positions": [
+          21
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2088
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10906
+      },
+      "Z5": {
+        "positions": [
+          5
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2088
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10906
+      },
+      "Z14": {
+        "positions": [
+          14
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2089
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10909
+      },
+      "Z3": {
+        "positions": [
+          3
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2090
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10912
+      },
+      "Z22": {
+        "positions": [
+          22
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2086
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10900
+      },
+      "Z12": {
+        "positions": [
+          12
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2094
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10924
+      },
+      "Z31": {
+        "positions": [
+          31
+        ],
+        "counts": {
+          "cnot": 43,
+          "prep": 16,
+          "readout": 16,
+          "idle": 1665,
+          "correlated_idle": 2536
+        },
+        "ticks": 23,
+        "single_rejections": 240,
+        "mechanisms": 13280
+      },
+      "Z24": {
+        "positions": [
+          24
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2088
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10906
+      },
+      "Z26": {
+        "positions": [
+          26
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2087
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10903
+      },
+      "Z10": {
+        "positions": [
+          10
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2089
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10909
+      },
+      "Z23": {
+        "positions": [
+          23
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2089
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10909
+      },
+      "Z25": {
+        "positions": [
+          25
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2087
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10903
+      },
+      "Z8": {
+        "positions": [
+          8
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2093
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10921
+      },
+      "Z30": {
+        "positions": [
+          30
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2091
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10915
+      },
+      "Z18": {
+        "positions": [
+          18
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2087
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10903
+      },
+      "Z0": {
+        "positions": [
+          0
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2091
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10915
+      },
+      "Z29": {
+        "positions": [
+          29
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2089
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10909
+      },
+      "Z20": {
+        "positions": [
+          20
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2091
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10915
+      },
+      "Z27": {
+        "positions": [
+          27
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2092
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10918
+      },
+      "Z16": {
+        "positions": [
+          16
+        ],
+        "counts": {
+          "cnot": 38,
+          "prep": 14,
+          "readout": 14,
+          "idle": 1348,
+          "correlated_idle": 2095
+        },
+        "ticks": 19,
+        "single_rejections": 167,
+        "mechanisms": 10927
+      }
+    }
+  },
+  "singleton_probe_certificate": {
+    "Z17": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z13": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z11": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z19": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z28": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z21": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z5": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z14": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z3": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z22": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z12": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z31": {
+      "ordinary": 5672,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 240
+    },
+    "Z24": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z26": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z10": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z23": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z25": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z8": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z30": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z18": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z0": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z29": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z20": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z27": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    },
+    "Z16": {
+      "ordinary": 4642,
+      "outside_radius1": 0,
+      "correlated_outside_radius2": 0,
+      "direct_rejected_singletons": 167
+    }
+  },
+  "forced": [
+    {
+      "seed": 510277,
+      "trials": 512,
+      "profile": 0,
+      "metrics": {
+        "probe_raw_outside_r1": 0,
+        "probe_raw_outside_r2": 0,
+        "direct_probes": 32,
+        "confirmed": 512,
+        "first_failures": 11,
+        "first_outside_r1": 7,
+        "probe_confirm_cnots": 379392,
+        "probe_confirm_ticks": 33792,
+        "next_failures": 5,
+        "next_outside_r1": 5
+      }
+    },
+    {
+      "seed": 510277,
+      "trials": 512,
+      "profile": 2,
+      "metrics": {
+        "probe_raw_outside_r1": 0,
+        "probe_raw_outside_r2": 0,
+        "direct_probes": 32,
+        "confirmed": 512,
+        "first_failures": 25,
+        "first_outside_r1": 15,
+        "probe_confirm_cnots": 379392,
+        "probe_confirm_ticks": 33792,
+        "next_failures": 16,
+        "next_outside_r1": 14
+      }
+    },
+    {
+      "seed": 510278,
+      "trials": 512,
+      "profile": 0,
+      "metrics": {
+        "probe_raw_outside_r1": 0,
+        "probe_raw_outside_r2": 0,
+        "direct_probes": 32,
+        "confirmed": 512,
+        "first_failures": 10,
+        "first_outside_r1": 6,
+        "probe_confirm_cnots": 379392,
+        "probe_confirm_ticks": 33792,
+        "next_failures": 7,
+        "next_outside_r1": 4
+      }
+    },
+    {
+      "seed": 510278,
+      "trials": 512,
+      "profile": 2,
+      "metrics": {
+        "probe_raw_outside_r1": 0,
+        "probe_raw_outside_r2": 0,
+        "direct_probes": 32,
+        "confirmed": 512,
+        "first_failures": 28,
+        "first_outside_r1": 19,
+        "probe_confirm_cnots": 379392,
+        "probe_confirm_ticks": 33792,
+        "next_failures": 18,
+        "next_outside_r1": 11
+      }
+    }
+  ],
+  "stochastic": [
+    {
+      "profile": 0,
+      "cycles": 3,
+      "seed": 15202803,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 285874,
+        "cnot": 4272617,
+        "recovery_gates": 190,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 30,
+        "final_failures": 9,
+        "outside_radius1": 1,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5951,
+        "Z": 24,
+        "ZX": 15,
+        "Z19": 2,
+        "Z3": 1,
+        "Z24": 1,
+        "Z13": 1,
+        "Z11": 1,
+        "Z17": 1,
+        "Z10": 1,
+        "Z28": 1,
+        "Z31": 1
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 0,
+      "cycles": 8,
+      "seed": 15202808,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 575570,
+        "cnot": 8594541,
+        "recovery_gates": 384,
+        "unknown": 6,
+        "retries": 0,
+        "cycle_failures": 57,
+        "final_failures": 8,
+        "outside_radius1": 4,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11850,
+        "ZX": 41,
+        "Z": 58,
+        "Z19": 7,
+        "Z28": 8,
+        "Z13": 6,
+        "Z26": 2,
+        "Z22": 2,
+        "Z11": 8,
+        "Z12": 3,
+        "Z17": 5,
+        "Z30": 2,
+        "Z10": 2,
+        "Z18": 1,
+        "Z24": 2,
+        "Z16": 1,
+        "Z14": 1,
+        "Z5": 1
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 1,
+      "cycles": 3,
+      "seed": 15202903,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 282066,
+        "cnot": 4218741,
+        "recovery_gates": 4,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 0,
+        "final_failures": 0,
+        "outside_radius1": 0,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5999,
+        "Z17": 1
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 1,
+      "cycles": 8,
+      "seed": 15202908,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 564292,
+        "cnot": 8439629,
+        "recovery_gates": 8,
+        "unknown": 2,
+        "retries": 0,
+        "cycle_failures": 4,
+        "final_failures": 1,
+        "outside_radius1": 1,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11996,
+        "Z13": 1,
+        "Z29": 1,
+        "ZX": 1,
+        "Z19": 1
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 2,
+      "cycles": 3,
+      "seed": 15203003,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 295226,
+        "cnot": 4393715,
+        "recovery_gates": 498,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 86,
+        "final_failures": 27,
+        "outside_radius1": 8,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5822,
+        "Z": 63,
+        "Z13": 20,
+        "ZX": 35,
+        "Z19": 11,
+        "Z11": 7,
+        "Z21": 3,
+        "Z22": 2,
+        "Z23": 2,
+        "Z17": 17,
+        "Z31": 4,
+        "Z10": 1,
+        "Z26": 2,
+        "Z27": 1,
+        "Z12": 1,
+        "Z0": 3,
+        "Z3": 1,
+        "Z14": 1,
+        "Z16": 1,
+        "Z28": 2,
+        "Z24": 1
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 2,
+      "cycles": 8,
+      "seed": 15203008,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 589426,
+        "cnot": 8780680,
+        "recovery_gates": 944,
+        "unknown": 12,
+        "retries": 0,
+        "cycle_failures": 158,
+        "final_failures": 25,
+        "outside_radius1": 12,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11667,
+        "Z17": 18,
+        "Z": 113,
+        "ZX": 92,
+        "Z13": 22,
+        "Z28": 8,
+        "Z26": 4,
+        "Z31": 6,
+        "Z20": 1,
+        "Z14": 5,
+        "Z19": 18,
+        "Z3": 3,
+        "Z25": 1,
+        "Z8": 2,
+        "Z5": 1,
+        "Z12": 2,
+        "Z11": 14,
+        "Z21": 8,
+        "Z10": 3,
+        "Z24": 4,
+        "Z18": 3,
+        "Z16": 1,
+        "Z22": 2,
+        "Z30": 1,
+        "Z27": 1
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 3,
+      "cycles": 3,
+      "seed": 15203103,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 288938,
+        "cnot": 4316419,
+        "recovery_gates": 292,
+        "unknown": 3,
+        "retries": 0,
+        "cycle_failures": 21,
+        "final_failures": 12,
+        "outside_radius1": 8,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5914,
+        "ZX": 35,
+        "Z": 34,
+        "Z17": 3,
+        "Z28": 4,
+        "Z10": 1,
+        "Z21": 1,
+        "Z13": 2,
+        "Z12": 1,
+        "Z0": 1,
+        "Z31": 1,
+        "Z20": 1,
+        "Z19": 1,
+        "Z24": 1
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 3,
+      "cycles": 8,
+      "seed": 15203108,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 577196,
+        "cnot": 8622985,
+        "recovery_gates": 727,
+        "unknown": 8,
+        "retries": 1,
+        "cycle_failures": 42,
+        "final_failures": 9,
+        "outside_radius1": 6,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11834,
+        "Z": 71,
+        "Z21": 2,
+        "ZX": 64,
+        "Z31": 4,
+        "Z17": 3,
+        "Z25": 1,
+        "Z26": 3,
+        "Z19": 4,
+        "Z13": 4,
+        "Z5": 1,
+        "Z28": 2,
+        "Z24": 1,
+        "Z3": 2,
+        "Z22": 1,
+        "Z10": 1,
+        "Z8": 1,
+        "Z30": 1
+      },
+      "direct_replays": 16
+    }
+  ],
+  "filter_stats": {
+    "updated": 7103,
+    "pruned_updates": 6026,
+    "model_miss": 89,
+    "cache_hits": 68904
+  },
+  "decoder_stats": {
+    "unseen": 81
+  }
+}
