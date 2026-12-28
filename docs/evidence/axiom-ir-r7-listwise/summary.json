@@ -1,0 +1,800 @@
+{
+  "scope": "Same sealed alpha-clean roots, matched listwise objective and proof engine; weights selected using validation top-action regret",
+  "selected": {
+    "phase": [
+      "fusion-list-phase",
+      729102
+    ],
+    "classical": [
+      "fusion-list-classical",
+      729101
+    ]
+  },
+  "fresh_exclusions": [],
+  "training": [
+    {
+      "mode": "base-list-ry",
+      "seed": 729101,
+      "params": 2224,
+      "best_epoch": 7,
+      "validation": {
+        "top_action_accuracy": 0.9111498257839721,
+        "mean_log_regret": 0.08449827565548727,
+        "pair_accuracy": 0.9057826520438684,
+        "groups": 574,
+        "pairs": 2006
+      },
+      "weights_file": "base-list-ry-729101.npz",
+      "weight_sha256": "e8ebfe6ea6dd2f1b88c84f12f5c82b0fd0eaaa2c8ed8bd599c67dec6ffff388a",
+      "train_seconds": 3.9231612680086982
+    },
+    {
+      "mode": "fusion-list-classical",
+      "seed": 729101,
+      "params": 2211,
+      "best_epoch": 18,
+      "validation": {
+        "top_action_accuracy": 0.9425087108013938,
+        "mean_log_regret": 0.038204576287950785,
+        "pair_accuracy": 0.9267198404785643,
+        "groups": 574,
+        "pairs": 2006
+      },
+      "weights_file": "fusion-list-classical-729101.npz",
+      "weight_sha256": "f896acdc4af0b2a0d5e9372ef4065a0c1ee09d08f14b4aaad9bf86cd080a74eb",
+      "train_seconds": 3.05837103101112
+    },
+    {
+      "mode": "fusion-list-trig",
+      "seed": 729101,
+      "params": 2210,
+      "best_epoch": 10,
+      "validation": {
+        "top_action_accuracy": 0.9442508710801394,
+        "mean_log_regret": 0.03920934466119427,
+        "pair_accuracy": 0.9212362911266201,
+        "groups": 574,
+        "pairs": 2006
+      },
+      "weights_file": "fusion-list-trig-729101.npz",
+      "weight_sha256": "4b091c7ac504f741b4179dab979b5ac8424ffc99d7c9302680456627dab9f334",
+      "train_seconds": 3.490157312001884
+    },
+    {
+      "mode": "fusion-list-ry",
+      "seed": 729101,
+      "params": 2210,
+      "best_epoch": 39,
+      "validation": {
+        "top_action_accuracy": 0.9390243902439024,
+        "mean_log_regret": 0.04595226319409414,
+        "pair_accuracy": 0.9361914257228315,
+        "groups": 574,
+        "pairs": 2006
+      },
+      "weights_file": "fusion-list-ry-729101.npz",
+      "weight_sha256": "cc2521cbccc44edb57932b3afb6d92cb6c5920cffab2b0822104097a22e24fa1",
+      "train_seconds": 3.5759331999961432
+    },
+    {
+      "mode": "fusion-list-phase",
+      "seed": 729101,
+      "params": 2210,
+      "best_epoch": 13,
+      "validation": {
+        "top_action_accuracy": 0.9390243902439024,
+        "mean_log_regret": 0.047105202068435194,
+        "pair_accuracy": 0.9297108673978066,
+        "groups": 574,
+        "pairs": 2006
+      },
+      "weights_file": "fusion-list-phase-729101.npz",
+      "weight_sha256": "c6ed150b70769fd79d93bd84756dce427d04589714a7e21b816f5b026ebb6af5",
+      "train_seconds": 3.55303112300453
+    },
+    {
+      "mode": "fusion-list-wide",
+      "seed": 729101,
+      "params": 2210,
+      "best_epoch": 7,
+      "validation": {
+        "top_action_accuracy": 0.9372822299651568,
+        "mean_log_regret": 0.04740886343480818,
+        "pair_accuracy": 0.9152542372881356,
+        "groups": 574,
+        "pairs": 2006
+      },
+      "weights_file": "fusion-list-wide-729101.npz",
+      "weight_sha256": "85ee770bb01cc2cac2affc90ed96826e0e5f3d72dd816255e313a3c4ea7ce898",
+      "train_seconds": 3.9960350930059576
+    },
+    {
+      "mode": "base-list-ry",
+      "seed": 729102,
+      "params": 2224,
+      "best_epoch": 14,
+      "validation": {
+        "top_action_accuracy": 0.926829268292683,
+        "mean_log_regret": 0.06810514291404432,
+        "pair_accuracy": 0.9112662013958126,
+        "groups": 574,
+        "pairs": 2006
+      },
+      "weights_file": "base-list-ry-729102.npz",
+      "weight_sha256": "aebec30844c5317574d765a1118c8ad3bfff21df4c9cb5d8eaac47c9b8b9d368",
+      "train_seconds": 3.872210181995797
+    },
+    {
+      "mode": "fusion-list-classical",
+      "seed": 729102,
+      "params": 2211,
+      "best_epoch": 20,
+      "validation": {
+        "top_action_accuracy": 0.9407665505226481,
+        "mean_log_regret": 0.03903015087705872,
+        "pair_accuracy": 0.9292123629112662,
+        "groups": 574,
+        "pairs": 2006
+      },
+      "weights_file": "fusion-list-classical-729102.npz",
+      "weight_sha256": "c6fb1b442381508888bbef302fb364544bb9dde4dc01d83586271fd6bd713b42",
+      "train_seconds": 2.896191851983531
+    },
+    {
+      "mode": "fusion-list-trig",
+      "seed": 729102,
+      "params": 2210,
+      "best_epoch": 14,
+      "validation": {
+        "top_action_accuracy": 0.945993031358885,
+        "mean_log_regret": 0.04449147027544028,
+        "pair_accuracy": 0.9262213359920239,
+        "groups": 574,
+        "pairs": 2006
+      },
+      "weights_file": "fusion-list-trig-729102.npz",
+      "weight_sha256": "1ddd7021950769bd1a51f485bf77892aece59623d364babdb670a48546e770ab",
+      "train_seconds": 3.4425599379987943
+    },
+    {
+      "mode": "fusion-list-ry",
+      "seed": 729102,
+      "params": 2210,
+      "best_epoch": 40,
+      "validation": {
+        "top_action_accuracy": 0.945993031358885,
+        "mean_log_regret": 0.04477212611806517,
+        "pair_accuracy": 0.9456630109670987,
+        "groups": 574,
+        "pairs": 2006
+      },
+      "weights_file": "fusion-list-ry-729102.npz",
+      "weight_sha256": "fa2c7a7c62022bdf2edd37200238589e8ec2b1452b58cd08b6c8bbaf97668394",
+      "train_seconds": 3.7725599120030893
+    },
+    {
+      "mode": "fusion-list-phase",
+      "seed": 729102,
+      "params": 2210,
+      "best_epoch": 40,
+      "validation": {
+        "top_action_accuracy": 0.9494773519163763,
+        "mean_log_regret": 0.04343648633890451,
+        "pair_accuracy": 0.9451645064805583,
+        "groups": 574,
+        "pairs": 2006
+      },
+      "weights_file": "fusion-list-phase-729102.npz",
+      "weight_sha256": "2595aa8f7e276c55cbdb2edac8197514fa4f151b995f6fa00e91101cb0c72c8a",
+      "train_seconds": 3.5913602009886745
+    },
+    {
+      "mode": "fusion-list-wide",
+      "seed": 729102,
+      "params": 2210,
+      "best_epoch": 34,
+      "validation": {
+        "top_action_accuracy": 0.9477351916376306,
+        "mean_log_regret": 0.04790668620465109,
+        "pair_accuracy": 0.9436689930209372,
+        "groups": 574,
+        "pairs": 2006
+      },
+      "weights_file": "fusion-list-wide-729102.npz",
+      "weight_sha256": "73393ae1d03245283fd1f6bb74debf1c3d12024ff9d66bb8e4291d9b070d3203",
+      "train_seconds": 4.310570830002689
+    }
+  ],
+  "results": {
+    "16": {
+      "base-list-ry-729101": {
+        "proved": 162,
+        "positive_nodes": 2248,
+        "total_nodes": 2745,
+        "seconds": 0.2693968369999311,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-classical-729101": {
+        "proved": 161,
+        "positive_nodes": 2226,
+        "total_nodes": 2723,
+        "seconds": 0.48038241400035986,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-trig-729101": {
+        "proved": 162,
+        "positive_nodes": 2238,
+        "total_nodes": 2735,
+        "seconds": 0.5420704050002314,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-ry-729101": {
+        "proved": 164,
+        "positive_nodes": 2243,
+        "total_nodes": 2740,
+        "seconds": 0.4887918709996484,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-phase-729101": {
+        "proved": 162,
+        "positive_nodes": 2245,
+        "total_nodes": 2742,
+        "seconds": 0.4895190239999465,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-wide-729101": {
+        "proved": 162,
+        "positive_nodes": 2239,
+        "total_nodes": 2736,
+        "seconds": 0.6169552840001415,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-list-ry-729102": {
+        "proved": 163,
+        "positive_nodes": 2250,
+        "total_nodes": 2747,
+        "seconds": 0.2670244850000927,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-classical-729102": {
+        "proved": 164,
+        "positive_nodes": 2237,
+        "total_nodes": 2734,
+        "seconds": 0.42586361900021075,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-trig-729102": {
+        "proved": 163,
+        "positive_nodes": 2233,
+        "total_nodes": 2730,
+        "seconds": 0.46832456399988587,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-ry-729102": {
+        "proved": 164,
+        "positive_nodes": 2240,
+        "total_nodes": 2737,
+        "seconds": 0.43788521100032085,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-phase-729102": {
+        "proved": 162,
+        "positive_nodes": 2227,
+        "total_nodes": 2724,
+        "seconds": 0.4519000549998964,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-wide-729102": {
+        "proved": 163,
+        "positive_nodes": 2238,
+        "total_nodes": 2735,
+        "seconds": 0.5842480890000843,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-phase-cert-priority": {
+        "proved": 165,
+        "positive_nodes": 2222,
+        "total_nodes": 2719,
+        "seconds": 0.4831023599999753,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-classical-cert-priority": {
+        "proved": 163,
+        "positive_nodes": 2220,
+        "total_nodes": 2717,
+        "seconds": 0.46440229300014835,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-phase": {
+        "proved": 168,
+        "positive_nodes": 2303,
+        "total_nodes": 2800,
+        "seconds": 0.33355834399981177,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-classical": {
+        "proved": 168,
+        "positive_nodes": 2302,
+        "total_nodes": 2799,
+        "seconds": 0.29249335399981646,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      }
+    },
+    "32": {
+      "base-list-ry-729101": {
+        "proved": 189,
+        "positive_nodes": 2440,
+        "total_nodes": 3296,
+        "seconds": 0.27357071699998414,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-classical-729101": {
+        "proved": 190,
+        "positive_nodes": 2385,
+        "total_nodes": 3241,
+        "seconds": 0.584393984000144,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-trig-729101": {
+        "proved": 189,
+        "positive_nodes": 2403,
+        "total_nodes": 3259,
+        "seconds": 0.5544206949998625,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-ry-729101": {
+        "proved": 190,
+        "positive_nodes": 2405,
+        "total_nodes": 3261,
+        "seconds": 0.5824137079998764,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-phase-729101": {
+        "proved": 191,
+        "positive_nodes": 2400,
+        "total_nodes": 3256,
+        "seconds": 0.559747396000148,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-wide-729101": {
+        "proved": 190,
+        "positive_nodes": 2394,
+        "total_nodes": 3250,
+        "seconds": 0.5518041129998892,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-list-ry-729102": {
+        "proved": 189,
+        "positive_nodes": 2434,
+        "total_nodes": 3290,
+        "seconds": 0.4227181109999947,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-classical-729102": {
+        "proved": 190,
+        "positive_nodes": 2388,
+        "total_nodes": 3244,
+        "seconds": 0.5707626540001911,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-trig-729102": {
+        "proved": 190,
+        "positive_nodes": 2386,
+        "total_nodes": 3242,
+        "seconds": 0.586532743999669,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-ry-729102": {
+        "proved": 190,
+        "positive_nodes": 2400,
+        "total_nodes": 3256,
+        "seconds": 0.5779871620002268,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-phase-729102": {
+        "proved": 188,
+        "positive_nodes": 2416,
+        "total_nodes": 3272,
+        "seconds": 0.6334943550000389,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-wide-729102": {
+        "proved": 189,
+        "positive_nodes": 2412,
+        "total_nodes": 3268,
+        "seconds": 0.7186039429998345,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-phase-cert-priority": {
+        "proved": 189,
+        "positive_nodes": 2391,
+        "total_nodes": 3247,
+        "seconds": 0.6435853560001306,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-classical-cert-priority": {
+        "proved": 190,
+        "positive_nodes": 2375,
+        "total_nodes": 3231,
+        "seconds": 0.5278721780000524,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-phase": {
+        "proved": 190,
+        "positive_nodes": 2480,
+        "total_nodes": 3336,
+        "seconds": 0.4078413039997031,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-classical": {
+        "proved": 190,
+        "positive_nodes": 2479,
+        "total_nodes": 3335,
+        "seconds": 0.34983819899980517,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      }
+    },
+    "64": {
+      "base-list-ry-729101": {
+        "proved": 190,
+        "positive_nodes": 2509,
+        "total_nodes": 4069,
+        "seconds": 0.32017460199995185,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-classical-729101": {
+        "proved": 191,
+        "positive_nodes": 2419,
+        "total_nodes": 3979,
+        "seconds": 0.629309056999773,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-trig-729101": {
+        "proved": 190,
+        "positive_nodes": 2469,
+        "total_nodes": 4029,
+        "seconds": 0.6821133650000775,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-ry-729101": {
+        "proved": 191,
+        "positive_nodes": 2439,
+        "total_nodes": 3999,
+        "seconds": 0.5607031950003147,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-phase-729101": {
+        "proved": 191,
+        "positive_nodes": 2432,
+        "total_nodes": 3992,
+        "seconds": 0.6254008099999737,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-wide-729101": {
+        "proved": 191,
+        "positive_nodes": 2428,
+        "total_nodes": 3988,
+        "seconds": 0.7129207719999613,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-list-ry-729102": {
+        "proved": 190,
+        "positive_nodes": 2500,
+        "total_nodes": 4060,
+        "seconds": 0.3447981150002306,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-classical-729102": {
+        "proved": 191,
+        "positive_nodes": 2422,
+        "total_nodes": 3982,
+        "seconds": 0.5312185120001232,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-trig-729102": {
+        "proved": 191,
+        "positive_nodes": 2420,
+        "total_nodes": 3980,
+        "seconds": 0.5923852370001441,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-ry-729102": {
+        "proved": 191,
+        "positive_nodes": 2434,
+        "total_nodes": 3994,
+        "seconds": 0.6692108019997249,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-phase-729102": {
+        "proved": 189,
+        "positive_nodes": 2514,
+        "total_nodes": 4074,
+        "seconds": 0.798032006000085,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-wide-729102": {
+        "proved": 190,
+        "positive_nodes": 2478,
+        "total_nodes": 4038,
+        "seconds": 0.7419654099999207,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-phase-cert-priority": {
+        "proved": 190,
+        "positive_nodes": 2457,
+        "total_nodes": 4017,
+        "seconds": 0.7246364490001724,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-classical-cert-priority": {
+        "proved": 191,
+        "positive_nodes": 2409,
+        "total_nodes": 3969,
+        "seconds": 0.6390974240002834,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-phase": {
+        "proved": 191,
+        "positive_nodes": 2515,
+        "total_nodes": 4075,
+        "seconds": 0.6546913610000047,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-classical": {
+        "proved": 191,
+        "positive_nodes": 2515,
+        "total_nodes": 4075,
+        "seconds": 0.4432007020000128,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      }
+    },
+    "128": {
+      "base-list-ry-729101": {
+        "proved": 191,
+        "positive_nodes": 2628,
+        "total_nodes": 5532,
+        "seconds": 0.3683240410000508,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-classical-729101": {
+        "proved": 192,
+        "positive_nodes": 2474,
+        "total_nodes": 5378,
+        "seconds": 0.8676223420002316,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-trig-729101": {
+        "proved": 191,
+        "positive_nodes": 2588,
+        "total_nodes": 5492,
+        "seconds": 0.8014282730000559,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-ry-729101": {
+        "proved": 192,
+        "positive_nodes": 2494,
+        "total_nodes": 5398,
+        "seconds": 0.9600811519999297,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-phase-729101": {
+        "proved": 192,
+        "positive_nodes": 2487,
+        "total_nodes": 5391,
+        "seconds": 0.9085988540000471,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-wide-729101": {
+        "proved": 192,
+        "positive_nodes": 2483,
+        "total_nodes": 5387,
+        "seconds": 0.7327718699998513,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-list-ry-729102": {
+        "proved": 191,
+        "positive_nodes": 2619,
+        "total_nodes": 5523,
+        "seconds": 0.4075192509999397,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-classical-729102": {
+        "proved": 192,
+        "positive_nodes": 2477,
+        "total_nodes": 5381,
+        "seconds": 0.7264507410000078,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-trig-729102": {
+        "proved": 192,
+        "positive_nodes": 2475,
+        "total_nodes": 5379,
+        "seconds": 0.6685558680001122,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-ry-729102": {
+        "proved": 192,
+        "positive_nodes": 2489,
+        "total_nodes": 5393,
+        "seconds": 0.664147727999989,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-phase-729102": {
+        "proved": 190,
+        "positive_nodes": 2697,
+        "total_nodes": 5601,
+        "seconds": 0.6980560299998615,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "fusion-list-wide-729102": {
+        "proved": 191,
+        "positive_nodes": 2597,
+        "total_nodes": 5501,
+        "seconds": 0.8348679590003485,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-phase-cert-priority": {
+        "proved": 191,
+        "positive_nodes": 2576,
+        "total_nodes": 5480,
+        "seconds": 0.6947699160000411,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-classical-cert-priority": {
+        "proved": 192,
+        "positive_nodes": 2464,
+        "total_nodes": 5368,
+        "seconds": 0.5845673600001646,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-phase": {
+        "proved": 192,
+        "positive_nodes": 2561,
+        "total_nodes": 5465,
+        "seconds": 0.5153056170001946,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-classical": {
+        "proved": 192,
+        "positive_nodes": 2561,
+        "total_nodes": 5465,
+        "seconds": 0.6191447420001168,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      }
+    }
+  },
+  "lean_exported": 3065,
+  "conflicting_feature_pairs": {
+    "base": 15,
+    "geometry": 22,
+    "fusion": 9
+  }
+}

@@ -1,0 +1,1279 @@
+{
+  "scope": "Fresh alpha-disjoint roots, immutable sealed witnesses; same 59 features and matched node caps; new templates unseen in training; no test selection",
+  "selected": {
+    "phase": [
+      "geom-wide",
+      729102
+    ],
+    "classical": [
+      "geom-trig",
+      729102
+    ]
+  },
+  "fresh_exclusions": [
+    "constructive_invalid-11",
+    "constructive_invalid-19",
+    "constructive_invalid-9"
+  ],
+  "training": [
+    {
+      "mode": "base-ry",
+      "seed": 729101,
+      "params": 2224,
+      "best_epoch": 30,
+      "validation": {
+        "pair_loss": 0.2294887826069521,
+        "pair_accuracy": 0.9351944167497508,
+        "ties": 0,
+        "pairs": 2006
+      },
+      "weights_file": "base-ry-729101.npz",
+      "weight_sha256": "a9f252e3503cab33b5a3fd52919d1d380a73fdf4461c984604af08886c1fdc86",
+      "train_seconds": 6.388547055005347
+    },
+    {
+      "mode": "base-classical",
+      "seed": 729101,
+      "params": 2225,
+      "best_epoch": 38,
+      "validation": {
+        "pair_loss": 0.22429539651005478,
+        "pair_accuracy": 0.9277168494516451,
+        "ties": 0,
+        "pairs": 2006
+      },
+      "weights_file": "base-classical-729101.npz",
+      "weight_sha256": "b118d27f4a7a8c8810bca9bb748e0715c8982f3ce5dde005bb4755802b4aa8e3",
+      "train_seconds": 4.9082953000011
+    },
+    {
+      "mode": "geom-ry",
+      "seed": 729101,
+      "params": 2224,
+      "best_epoch": 40,
+      "validation": {
+        "pair_loss": 0.20870041823458457,
+        "pair_accuracy": 0.9426719840478565,
+        "ties": 5,
+        "pairs": 2006
+      },
+      "weights_file": "geom-ry-729101.npz",
+      "weight_sha256": "f79e887aeeb2aec661b5037fc2376d1702a64d1aff0eb6bf3fc0686b757a1f5c",
+      "train_seconds": 6.032248444016659
+    },
+    {
+      "mode": "geom-classical",
+      "seed": 729101,
+      "params": 2225,
+      "best_epoch": 38,
+      "validation": {
+        "pair_loss": 0.2188303178233853,
+        "pair_accuracy": 0.93419740777667,
+        "ties": 36,
+        "pairs": 2006
+      },
+      "weights_file": "geom-classical-729101.npz",
+      "weight_sha256": "2e0c56936351f58fb107a6912b7f8dda34d544346c56acbe19cb17b4497221ea",
+      "train_seconds": 4.0946193830141056
+    },
+    {
+      "mode": "geom-trig",
+      "seed": 729101,
+      "params": 2224,
+      "best_epoch": 33,
+      "validation": {
+        "pair_loss": 0.21201044731102103,
+        "pair_accuracy": 0.9476570289132602,
+        "ties": 5,
+        "pairs": 2006
+      },
+      "weights_file": "geom-trig-729101.npz",
+      "weight_sha256": "2ee8de1811232b4f6f8bf68e51745069ddad24a4ab9df2070cd6f8b10f12c2c7",
+      "train_seconds": 5.882604763990912
+    },
+    {
+      "mode": "geom-phase",
+      "seed": 729101,
+      "params": 2224,
+      "best_epoch": 35,
+      "validation": {
+        "pair_loss": 0.21397382264598416,
+        "pair_accuracy": 0.9516450648055832,
+        "ties": 5,
+        "pairs": 2006
+      },
+      "weights_file": "geom-phase-729101.npz",
+      "weight_sha256": "799a9259bad69825d3c0f0e109b9f1d80fa0b6c98bca5f89a3f5aff88946277a",
+      "train_seconds": 6.253224910999052
+    },
+    {
+      "mode": "geom-product",
+      "seed": 729101,
+      "params": 2224,
+      "best_epoch": 40,
+      "validation": {
+        "pair_loss": 0.20833876268457202,
+        "pair_accuracy": 0.948654037886341,
+        "ties": 5,
+        "pairs": 2006
+      },
+      "weights_file": "geom-product-729101.npz",
+      "weight_sha256": "3712554434ac48f50d5468be01ebe1a4e6049c17f604252f1ce7cdb0fbf9e0d4",
+      "train_seconds": 6.063297161998435
+    },
+    {
+      "mode": "geom-wide",
+      "seed": 729101,
+      "params": 2224,
+      "best_epoch": 32,
+      "validation": {
+        "pair_loss": 0.2170004478599115,
+        "pair_accuracy": 0.9466600199401795,
+        "ties": 5,
+        "pairs": 2006
+      },
+      "weights_file": "geom-wide-729101.npz",
+      "weight_sha256": "7875581932c393427f5a9d99c24cee10cec6b32867b9e26420c6fae006e6cd89",
+      "train_seconds": 6.325075425999785
+    },
+    {
+      "mode": "base-ry",
+      "seed": 729102,
+      "params": 2224,
+      "best_epoch": 38,
+      "validation": {
+        "pair_loss": 0.22689242757567143,
+        "pair_accuracy": 0.9317048853439681,
+        "ties": 0,
+        "pairs": 2006
+      },
+      "weights_file": "base-ry-729102.npz",
+      "weight_sha256": "4be3f81a94197c8dbef915a2fb5d102c56a9fe462de6216cdeccb7462feaee38",
+      "train_seconds": 6.317263900018133
+    },
+    {
+      "mode": "base-classical",
+      "seed": 729102,
+      "params": 2225,
+      "best_epoch": 36,
+      "validation": {
+        "pair_loss": 0.23045548508435873,
+        "pair_accuracy": 0.9292123629112662,
+        "ties": 0,
+        "pairs": 2006
+      },
+      "weights_file": "base-classical-729102.npz",
+      "weight_sha256": "d4d1af9f076640473507725037d995c9590054056673bf537cbf6c04b67445ce",
+      "train_seconds": 4.243419961004747
+    },
+    {
+      "mode": "geom-ry",
+      "seed": 729102,
+      "params": 2224,
+      "best_epoch": 29,
+      "validation": {
+        "pair_loss": 0.20872277158088723,
+        "pair_accuracy": 0.9456630109670987,
+        "ties": 5,
+        "pairs": 2006
+      },
+      "weights_file": "geom-ry-729102.npz",
+      "weight_sha256": "6348499fd3536b9854c7bb52c803504bd20f401d63ce65c6024be5ed8953e1f5",
+      "train_seconds": 6.24556406398915
+    },
+    {
+      "mode": "geom-classical",
+      "seed": 729102,
+      "params": 2225,
+      "best_epoch": 36,
+      "validation": {
+        "pair_loss": 0.21507360167422537,
+        "pair_accuracy": 0.9386839481555334,
+        "ties": 11,
+        "pairs": 2006
+      },
+      "weights_file": "geom-classical-729102.npz",
+      "weight_sha256": "bad542cfd527669e697702bc9560d5caed193e11f137e564d9bf38cb5e91579c",
+      "train_seconds": 3.9233259119855575
+    },
+    {
+      "mode": "geom-trig",
+      "seed": 729102,
+      "params": 2224,
+      "best_epoch": 29,
+      "validation": {
+        "pair_loss": 0.20558940140105197,
+        "pair_accuracy": 0.9491525423728814,
+        "ties": 5,
+        "pairs": 2006
+      },
+      "weights_file": "geom-trig-729102.npz",
+      "weight_sha256": "53ba0230f3d1c26b908ffd2a411ae9253da1a6ac9c852dea4b0d3a600b6e1db3",
+      "train_seconds": 6.292851372997575
+    },
+    {
+      "mode": "geom-phase",
+      "seed": 729102,
+      "params": 2224,
+      "best_epoch": 36,
+      "validation": {
+        "pair_loss": 0.2081996664805997,
+        "pair_accuracy": 0.9496510468594217,
+        "ties": 5,
+        "pairs": 2006
+      },
+      "weights_file": "geom-phase-729102.npz",
+      "weight_sha256": "63965dbde6c3c367a6fecf43d4d31755d8798c7c4bd7165782c9f6629282a704",
+      "train_seconds": 6.334850255994297
+    },
+    {
+      "mode": "geom-product",
+      "seed": 729102,
+      "params": 2224,
+      "best_epoch": 36,
+      "validation": {
+        "pair_loss": 0.20702663994025614,
+        "pair_accuracy": 0.9501495513459621,
+        "ties": 5,
+        "pairs": 2006
+      },
+      "weights_file": "geom-product-729102.npz",
+      "weight_sha256": "fdaaefa0ce6a311312391dbeb46f59ce8e11142416b2776b12b52964ed66c3f3",
+      "train_seconds": 6.256530877007663
+    },
+    {
+      "mode": "geom-wide",
+      "seed": 729102,
+      "params": 2224,
+      "best_epoch": 36,
+      "validation": {
+        "pair_loss": 0.2024877154577527,
+        "pair_accuracy": 0.9491525423728814,
+        "ties": 5,
+        "pairs": 2006
+      },
+      "weights_file": "geom-wide-729102.npz",
+      "weight_sha256": "1a967ec62b96bc4791bf4b80c2d443863129b322ff1487b1535bc783d70ea179",
+      "train_seconds": 6.465033298997241
+    }
+  ],
+  "results": {
+    "16": {
+      "symbolic": {
+        "proved": 105,
+        "positive_nodes": 2500,
+        "total_nodes": 2959,
+        "seconds": 0.01671349599973837,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "structural": {
+        "proved": 154,
+        "positive_nodes": 2246,
+        "total_nodes": 2743,
+        "seconds": 0.07053399500000523,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geometry_order": {
+        "proved": 163,
+        "positive_nodes": 2223,
+        "total_nodes": 2720,
+        "seconds": 0.7037892929997724,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-ry-729101": {
+        "proved": 157,
+        "positive_nodes": 2265,
+        "total_nodes": 2762,
+        "seconds": 0.24741137299997717,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-classical-729101": {
+        "proved": 152,
+        "positive_nodes": 2262,
+        "total_nodes": 2759,
+        "seconds": 0.19229592400006368,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-ry-729101": {
+        "proved": 162,
+        "positive_nodes": 2230,
+        "total_nodes": 2727,
+        "seconds": 0.4136193760000424,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-classical-729101": {
+        "proved": 162,
+        "positive_nodes": 2237,
+        "total_nodes": 2734,
+        "seconds": 0.3922032800001034,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-trig-729101": {
+        "proved": 165,
+        "positive_nodes": 2225,
+        "total_nodes": 2722,
+        "seconds": 0.39742424199994275,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-phase-729101": {
+        "proved": 162,
+        "positive_nodes": 2207,
+        "total_nodes": 2704,
+        "seconds": 0.404198974999872,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-product-729101": {
+        "proved": 162,
+        "positive_nodes": 2219,
+        "total_nodes": 2716,
+        "seconds": 0.3865206440000293,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-wide-729101": {
+        "proved": 167,
+        "positive_nodes": 2209,
+        "total_nodes": 2706,
+        "seconds": 0.5140462970002773,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-ry-729102": {
+        "proved": 154,
+        "positive_nodes": 2275,
+        "total_nodes": 2772,
+        "seconds": 0.2620387599999958,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-classical-729102": {
+        "proved": 155,
+        "positive_nodes": 2249,
+        "total_nodes": 2746,
+        "seconds": 0.19539585000029547,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-ry-729102": {
+        "proved": 165,
+        "positive_nodes": 2227,
+        "total_nodes": 2724,
+        "seconds": 0.4179993289999402,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-classical-729102": {
+        "proved": 163,
+        "positive_nodes": 2226,
+        "total_nodes": 2723,
+        "seconds": 0.3432164880000528,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-trig-729102": {
+        "proved": 164,
+        "positive_nodes": 2223,
+        "total_nodes": 2720,
+        "seconds": 0.40696856300019135,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-phase-729102": {
+        "proved": 164,
+        "positive_nodes": 2234,
+        "total_nodes": 2731,
+        "seconds": 0.4073276710000755,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-product-729102": {
+        "proved": 164,
+        "positive_nodes": 2222,
+        "total_nodes": 2719,
+        "seconds": 0.5108794210000269,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-wide-729102": {
+        "proved": 162,
+        "positive_nodes": 2239,
+        "total_nodes": 2736,
+        "seconds": 0.40775075900000957,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-hybrid-261264": {
+        "proved": 161,
+        "positive_nodes": 2246,
+        "total_nodes": 2743,
+        "seconds": 0.09370912299982592,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-classical-261264": {
+        "proved": 153,
+        "positive_nodes": 2264,
+        "total_nodes": 2761,
+        "seconds": 0.09565605800025878,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-hybrid-261265": {
+        "proved": 159,
+        "positive_nodes": 2238,
+        "total_nodes": 2735,
+        "seconds": 0.08789474200011682,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-classical-261265": {
+        "proved": 162,
+        "positive_nodes": 2247,
+        "total_nodes": 2744,
+        "seconds": 0.08899870700042811,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-phase-cert-priority": {
+        "proved": 165,
+        "positive_nodes": 2233,
+        "total_nodes": 2730,
+        "seconds": 0.4066773919998923,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-classical-cert-priority": {
+        "proved": 164,
+        "positive_nodes": 2223,
+        "total_nodes": 2720,
+        "seconds": 0.43317348899972785,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-phase": {
+        "proved": 168,
+        "positive_nodes": 2303,
+        "total_nodes": 2800,
+        "seconds": 0.3373504520000097,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-classical": {
+        "proved": 168,
+        "positive_nodes": 2303,
+        "total_nodes": 2800,
+        "seconds": 0.4492025590002413,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-geometry": {
+        "proved": 168,
+        "positive_nodes": 2310,
+        "total_nodes": 2807,
+        "seconds": 0.2665559199999734,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      }
+    },
+    "32": {
+      "symbolic": {
+        "proved": 160,
+        "positive_nodes": 3418,
+        "total_nodes": 3961,
+        "seconds": 0.026433472000007896,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "structural": {
+        "proved": 182,
+        "positive_nodes": 2579,
+        "total_nodes": 3435,
+        "seconds": 0.0817778969999381,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geometry_order": {
+        "proved": 188,
+        "positive_nodes": 2424,
+        "total_nodes": 3280,
+        "seconds": 0.6972295919999851,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-ry-729101": {
+        "proved": 184,
+        "positive_nodes": 2554,
+        "total_nodes": 3410,
+        "seconds": 0.3279422099999465,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-classical-729101": {
+        "proved": 182,
+        "positive_nodes": 2600,
+        "total_nodes": 3456,
+        "seconds": 0.257759194999835,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-ry-729101": {
+        "proved": 188,
+        "positive_nodes": 2429,
+        "total_nodes": 3285,
+        "seconds": 0.5213871040000413,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-classical-729101": {
+        "proved": 188,
+        "positive_nodes": 2448,
+        "total_nodes": 3304,
+        "seconds": 0.46156443100016986,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-trig-729101": {
+        "proved": 188,
+        "positive_nodes": 2408,
+        "total_nodes": 3264,
+        "seconds": 0.48988821300008567,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-phase-729101": {
+        "proved": 189,
+        "positive_nodes": 2393,
+        "total_nodes": 3249,
+        "seconds": 0.6098152939998727,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-product-729101": {
+        "proved": 189,
+        "positive_nodes": 2409,
+        "total_nodes": 3265,
+        "seconds": 0.512617076999959,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-wide-729101": {
+        "proved": 189,
+        "positive_nodes": 2365,
+        "total_nodes": 3221,
+        "seconds": 0.5077028179998706,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-ry-729102": {
+        "proved": 183,
+        "positive_nodes": 2577,
+        "total_nodes": 3433,
+        "seconds": 0.3107999489998292,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-classical-729102": {
+        "proved": 185,
+        "positive_nodes": 2519,
+        "total_nodes": 3375,
+        "seconds": 0.233698970000205,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-ry-729102": {
+        "proved": 188,
+        "positive_nodes": 2407,
+        "total_nodes": 3263,
+        "seconds": 0.5159917800001494,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-classical-729102": {
+        "proved": 188,
+        "positive_nodes": 2424,
+        "total_nodes": 3280,
+        "seconds": 0.6158788909997384,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-trig-729102": {
+        "proved": 189,
+        "positive_nodes": 2404,
+        "total_nodes": 3260,
+        "seconds": 0.5230295139999726,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-phase-729102": {
+        "proved": 189,
+        "positive_nodes": 2406,
+        "total_nodes": 3262,
+        "seconds": 0.49385387499978606,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-product-729102": {
+        "proved": 188,
+        "positive_nodes": 2395,
+        "total_nodes": 3251,
+        "seconds": 0.640522912999586,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-wide-729102": {
+        "proved": 188,
+        "positive_nodes": 2446,
+        "total_nodes": 3302,
+        "seconds": 0.5262687869999354,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-hybrid-261264": {
+        "proved": 189,
+        "positive_nodes": 2424,
+        "total_nodes": 3280,
+        "seconds": 0.1289356370002679,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-classical-261264": {
+        "proved": 182,
+        "positive_nodes": 2599,
+        "total_nodes": 3455,
+        "seconds": 0.22287112000003617,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-hybrid-261265": {
+        "proved": 189,
+        "positive_nodes": 2428,
+        "total_nodes": 3284,
+        "seconds": 0.11297189200013236,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-classical-261265": {
+        "proved": 188,
+        "positive_nodes": 2440,
+        "total_nodes": 3296,
+        "seconds": 0.11181193999982497,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-phase-cert-priority": {
+        "proved": 188,
+        "positive_nodes": 2423,
+        "total_nodes": 3279,
+        "seconds": 0.5235727839999527,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-classical-cert-priority": {
+        "proved": 189,
+        "positive_nodes": 2404,
+        "total_nodes": 3260,
+        "seconds": 0.5229669550003564,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-phase": {
+        "proved": 190,
+        "positive_nodes": 2485,
+        "total_nodes": 3341,
+        "seconds": 0.36465775399983613,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-classical": {
+        "proved": 190,
+        "positive_nodes": 2485,
+        "total_nodes": 3341,
+        "seconds": 0.3740259530000003,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-geometry": {
+        "proved": 187,
+        "positive_nodes": 2508,
+        "total_nodes": 3364,
+        "seconds": 0.36391192199971556,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      }
+    },
+    "64": {
+      "symbolic": {
+        "proved": 180,
+        "positive_nodes": 4039,
+        "total_nodes": 4614,
+        "seconds": 0.027588579000166646,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "structural": {
+        "proved": 184,
+        "positive_nodes": 2839,
+        "total_nodes": 4399,
+        "seconds": 0.10911500800011709,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geometry_order": {
+        "proved": 189,
+        "positive_nodes": 2522,
+        "total_nodes": 4082,
+        "seconds": 0.8145998949999012,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-ry-729101": {
+        "proved": 186,
+        "positive_nodes": 2757,
+        "total_nodes": 4317,
+        "seconds": 0.4160310840002239,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-classical-729101": {
+        "proved": 184,
+        "positive_nodes": 2867,
+        "total_nodes": 4427,
+        "seconds": 0.2940278650003165,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-ry-729101": {
+        "proved": 189,
+        "positive_nodes": 2531,
+        "total_nodes": 4091,
+        "seconds": 0.6135633500002768,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-classical-729101": {
+        "proved": 189,
+        "positive_nodes": 2550,
+        "total_nodes": 4110,
+        "seconds": 0.5504057650000505,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-trig-729101": {
+        "proved": 189,
+        "positive_nodes": 2510,
+        "total_nodes": 4070,
+        "seconds": 0.6666646989997389,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-phase-729101": {
+        "proved": 190,
+        "positive_nodes": 2461,
+        "total_nodes": 4021,
+        "seconds": 0.7631413980002435,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-product-729101": {
+        "proved": 190,
+        "positive_nodes": 2479,
+        "total_nodes": 4039,
+        "seconds": 0.6161034990000189,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-wide-729101": {
+        "proved": 190,
+        "positive_nodes": 2435,
+        "total_nodes": 3995,
+        "seconds": 0.6363143650000893,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-ry-729102": {
+        "proved": 185,
+        "positive_nodes": 2814,
+        "total_nodes": 4374,
+        "seconds": 0.38355279400002473,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-classical-729102": {
+        "proved": 186,
+        "positive_nodes": 2715,
+        "total_nodes": 4275,
+        "seconds": 0.3139898020003784,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-ry-729102": {
+        "proved": 189,
+        "positive_nodes": 2505,
+        "total_nodes": 4065,
+        "seconds": 0.5966516809999121,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-classical-729102": {
+        "proved": 189,
+        "positive_nodes": 2522,
+        "total_nodes": 4082,
+        "seconds": 0.6638903060002121,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-trig-729102": {
+        "proved": 190,
+        "positive_nodes": 2474,
+        "total_nodes": 4034,
+        "seconds": 0.5918236180000349,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-phase-729102": {
+        "proved": 190,
+        "positive_nodes": 2476,
+        "total_nodes": 4036,
+        "seconds": 0.5700092199999744,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-product-729102": {
+        "proved": 189,
+        "positive_nodes": 2493,
+        "total_nodes": 4053,
+        "seconds": 0.6261720289999175,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-wide-729102": {
+        "proved": 189,
+        "positive_nodes": 2548,
+        "total_nodes": 4108,
+        "seconds": 0.7895429339996554,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-hybrid-261264": {
+        "proved": 190,
+        "positive_nodes": 2490,
+        "total_nodes": 4050,
+        "seconds": 0.15488035599992145,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-classical-261264": {
+        "proved": 183,
+        "positive_nodes": 2889,
+        "total_nodes": 4449,
+        "seconds": 0.16972788299972308,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-hybrid-261265": {
+        "proved": 190,
+        "positive_nodes": 2494,
+        "total_nodes": 4054,
+        "seconds": 0.1401376200001323,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-classical-261265": {
+        "proved": 189,
+        "positive_nodes": 2537,
+        "total_nodes": 4097,
+        "seconds": 0.19731462599975202,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-phase-cert-priority": {
+        "proved": 189,
+        "positive_nodes": 2525,
+        "total_nodes": 4085,
+        "seconds": 0.8414253930000086,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-classical-cert-priority": {
+        "proved": 190,
+        "positive_nodes": 2474,
+        "total_nodes": 4034,
+        "seconds": 0.7745633120002822,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-phase": {
+        "proved": 191,
+        "positive_nodes": 2521,
+        "total_nodes": 4081,
+        "seconds": 0.6345218960000238,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-classical": {
+        "proved": 191,
+        "positive_nodes": 2520,
+        "total_nodes": 4080,
+        "seconds": 0.4451101180002297,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-geometry": {
+        "proved": 190,
+        "positive_nodes": 2583,
+        "total_nodes": 4143,
+        "seconds": 0.28179669999963153,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      }
+    },
+    "128": {
+      "symbolic": {
+        "proved": 190,
+        "positive_nodes": 4500,
+        "total_nodes": 5075,
+        "seconds": 0.031986644999960845,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "structural": {
+        "proved": 186,
+        "positive_nodes": 3327,
+        "total_nodes": 6231,
+        "seconds": 0.12132956999994349,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geometry_order": {
+        "proved": 190,
+        "positive_nodes": 2713,
+        "total_nodes": 5617,
+        "seconds": 0.7790355479996833,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-ry-729101": {
+        "proved": 188,
+        "positive_nodes": 3131,
+        "total_nodes": 6035,
+        "seconds": 0.41620498100019176,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-classical-729101": {
+        "proved": 186,
+        "positive_nodes": 3369,
+        "total_nodes": 6273,
+        "seconds": 0.33706481099989105,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-ry-729101": {
+        "proved": 191,
+        "positive_nodes": 2659,
+        "total_nodes": 5563,
+        "seconds": 0.6589867380002943,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-classical-729101": {
+        "proved": 190,
+        "positive_nodes": 2741,
+        "total_nodes": 5645,
+        "seconds": 0.7635076820001814,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-trig-729101": {
+        "proved": 191,
+        "positive_nodes": 2638,
+        "total_nodes": 5542,
+        "seconds": 0.7338538129997687,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-phase-729101": {
+        "proved": 191,
+        "positive_nodes": 2580,
+        "total_nodes": 5484,
+        "seconds": 0.6846921490000568,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-product-729101": {
+        "proved": 191,
+        "positive_nodes": 2598,
+        "total_nodes": 5502,
+        "seconds": 0.7463451600001463,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-wide-729101": {
+        "proved": 191,
+        "positive_nodes": 2555,
+        "total_nodes": 5459,
+        "seconds": 0.6675026950001666,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-ry-729102": {
+        "proved": 187,
+        "positive_nodes": 3252,
+        "total_nodes": 6156,
+        "seconds": 0.3955231029999595,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "base-classical-729102": {
+        "proved": 188,
+        "positive_nodes": 3089,
+        "total_nodes": 5993,
+        "seconds": 0.3369656509999004,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-ry-729102": {
+        "proved": 191,
+        "positive_nodes": 2633,
+        "total_nodes": 5537,
+        "seconds": 0.6495218879999811,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-classical-729102": {
+        "proved": 190,
+        "positive_nodes": 2713,
+        "total_nodes": 5617,
+        "seconds": 0.711415020000004,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-trig-729102": {
+        "proved": 191,
+        "positive_nodes": 2593,
+        "total_nodes": 5497,
+        "seconds": 0.6873574090000147,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-phase-729102": {
+        "proved": 191,
+        "positive_nodes": 2595,
+        "total_nodes": 5499,
+        "seconds": 0.7803398519999973,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-product-729102": {
+        "proved": 191,
+        "positive_nodes": 2619,
+        "total_nodes": 5523,
+        "seconds": 0.9083162980000452,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "geom-wide-729102": {
+        "proved": 191,
+        "positive_nodes": 2684,
+        "total_nodes": 5588,
+        "seconds": 0.7442558230000031,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-hybrid-261264": {
+        "proved": 191,
+        "positive_nodes": 2609,
+        "total_nodes": 5513,
+        "seconds": 0.17720465200000035,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-classical-261264": {
+        "proved": 185,
+        "positive_nodes": 3455,
+        "total_nodes": 6359,
+        "seconds": 0.18298003300014898,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-hybrid-261265": {
+        "proved": 191,
+        "positive_nodes": 2613,
+        "total_nodes": 5517,
+        "seconds": 0.1421564209999815,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "frozen-classical-261265": {
+        "proved": 190,
+        "positive_nodes": 2720,
+        "total_nodes": 5624,
+        "seconds": 0.14709882099987226,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-phase-cert-priority": {
+        "proved": 191,
+        "positive_nodes": 2661,
+        "total_nodes": 5565,
+        "seconds": 0.7930321280000499,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "selected-classical-cert-priority": {
+        "proved": 191,
+        "positive_nodes": 2593,
+        "total_nodes": 5497,
+        "seconds": 0.6231141210000715,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-phase": {
+        "proved": 192,
+        "positive_nodes": 2576,
+        "total_nodes": 5480,
+        "seconds": 0.4751253069998711,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-classical": {
+        "proved": 192,
+        "positive_nodes": 2566,
+        "total_nodes": 5470,
+        "seconds": 0.44191030399997544,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      },
+      "chart-shortcut-geometry": {
+        "proved": 191,
+        "positive_nodes": 2702,
+        "total_nodes": 5606,
+        "seconds": 0.3902373260002605,
+        "positive": 192,
+        "negative": 45,
+        "false_proofs": 0
+      }
+    }
+  },
+  "lean_exported": 5511
+}

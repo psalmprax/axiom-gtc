@@ -1,0 +1,170 @@
+[
+  {
+    "exact_trace": true,
+    "check": {
+      "max_score_error": 1.430511474609375e-06,
+      "score_count": 797,
+      "orders_different": 0,
+      "tie_fallbacks": 37
+    },
+    "proved_original": 94,
+    "proved_optimized": 94,
+    "positive_nodes_original": 1327,
+    "positive_nodes_optimized": 1327,
+    "medians": {
+      "original": 0.41988491299980524,
+      "optimized": 0.2525938860003407
+    },
+    "speedup": 1.662292463402059,
+    "timings": {
+      "original": [
+        0.406779873999767,
+        0.3446165129998917,
+        0.44482558199979394,
+        0.3436944869999934,
+        0.41988491299980524,
+        0.47255598199990345,
+        0.42374758799996926
+      ],
+      "optimized": [
+        0.2538055230002101,
+        0.24166429700017034,
+        0.23830104300031962,
+        0.2525938860003407,
+        0.24806137399991712,
+        0.2533073339996008,
+        0.2863585529999
+      ]
+    },
+    "panel": "sealed-second-panel.json.gz",
+    "arm": "phase",
+    "targets": 120,
+    "threshold": 1e-05
+  },
+  {
+    "exact_trace": true,
+    "check": {
+      "max_score_error": 1.430511474609375e-06,
+      "score_count": 801,
+      "orders_different": 0,
+      "tie_fallbacks": 35
+    },
+    "proved_original": 94,
+    "proved_optimized": 94,
+    "positive_nodes_original": 1322,
+    "positive_nodes_optimized": 1322,
+    "medians": {
+      "original": 0.36458136200008084,
+      "optimized": 0.2432358250002835
+    },
+    "speedup": 1.4988801999033485,
+    "timings": {
+      "original": [
+        0.36458136200008084,
+        0.34317486899999494,
+        0.4107905330001813,
+        0.376762645999861,
+        0.3522408359999645,
+        0.3251850070000728,
+        0.3890286340001694
+      ],
+      "optimized": [
+        0.244534484000269,
+        0.2189346969998951,
+        0.23613250299968058,
+        0.26016355699994165,
+        0.24517175099981614,
+        0.2432358250002835,
+        0.21850878199984436
+      ]
+    },
+    "panel": "sealed-second-panel.json.gz",
+    "arm": "classical",
+    "targets": 120,
+    "threshold": 1e-05
+  },
+  {
+    "exact_trace": true,
+    "check": {
+      "max_score_error": 1.9073486328125e-06,
+      "score_count": 466,
+      "orders_different": 0,
+      "tie_fallbacks": 6
+    },
+    "proved_original": 64,
+    "proved_optimized": 64,
+    "positive_nodes_original": 902,
+    "positive_nodes_optimized": 902,
+    "medians": {
+      "original": 0.21328713599996263,
+      "optimized": 0.1418909909998547
+    },
+    "speedup": 1.5031760261663198,
+    "timings": {
+      "original": [
+        0.2037941140001749,
+        0.22265517699997872,
+        0.3062218129998655,
+        0.21328713599996263,
+        0.22841316199992434,
+        0.20413112100004582,
+        0.21015798700000232
+      ],
+      "optimized": [
+        0.13947887800031822,
+        0.1477999980002096,
+        0.14695663600014086,
+        0.1418909909998547,
+        0.13870341399979225,
+        0.13534053900002618,
+        0.14798992300029568
+      ]
+    },
+    "panel": "sealed-third-panel.json.gz",
+    "arm": "phase",
+    "targets": 80,
+    "threshold": 1e-05
+  },
+  {
+    "exact_trace": true,
+    "check": {
+      "max_score_error": 9.5367431640625e-07,
+      "score_count": 509,
+      "orders_different": 0,
+      "tie_fallbacks": 13
+    },
+    "proved_original": 64,
+    "proved_optimized": 64,
+    "positive_nodes_original": 886,
+    "positive_nodes_optimized": 886,
+    "medians": {
+      "original": 0.1970470720002595,
+      "optimized": 0.13408136399993964
+    },
+    "speedup": 1.4696081999907773,
+    "timings": {
+      "original": [
+        0.19059684000012567,
+        0.2554630259996884,
+        0.20472522899990508,
+        0.1970470720002595,
+        0.26818035000042073,
+        0.189990059000138,
+        0.19549060600002122
+      ],
+      "optimized": [
+        0.12720110700001896,
+        0.1271485400002348,
+        0.1302657060000456,
+        0.13744182299979002,
+        0.1394741580002119,
+        0.13408136399993964,
+        0.19266314900005455
+      ]
+    },
+    "panel": "sealed-third-panel.json.gz",
+    "arm": "classical",
+    "targets": 80,
+    "threshold": 1e-05
+  }
+]
