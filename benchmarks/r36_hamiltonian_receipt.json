@@ -1,0 +1,1662 @@
+{
+  "status": "audit_only",
+  "base": "d6e0701739f656cbf6621bc8d2aef46f31ce4aa4",
+  "plan_sha256": "215fa80e1bdf90438e1e1d5738d6d874abaf80deb841f5480151cf8fe9e198a7",
+  "seed": 360741,
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "rows": [
+    {
+      "name": "single_xyz",
+      "width": 1,
+      "initial": 1,
+      "terms": [
+        [
+          0.7,
+          1,
+          0
+        ],
+        [
+          -0.4,
+          1,
+          1
+        ],
+        [
+          0.2,
+          0,
+          1
+        ]
+      ],
+      "rank": 1,
+      "sector_dim": 2,
+      "ambient_dim": 2,
+      "exact_certificate": true,
+      "geometry_build_cpu_s": 0.0002463119999447372,
+      "independent_sparse_build_cpu_s": 0.00040433399999528774,
+      "matrix_error": 0.0,
+      "sparse_matrix_bytes": 92,
+      "geometry_lookup_bytes": 192,
+      "qpe": [
+        {
+          "ambient_system_qubits": 1,
+          "sector_simulated_qubits": 1,
+          "label_qubits": 2,
+          "phase_qubits": 3,
+          "uncompressed_logical_qubits": 6,
+          "select_reflection_calls": 7,
+          "joint_state_complex_elements": 64,
+          "alpha": 1.3,
+          "sector_dimension": 2,
+          "ambient_dimension": 2,
+          "l_inf_probability_error": 1.6653345369377348e-16,
+          "probability_norm_error": 6.661338147750939e-16,
+          "qpe_cpu_s": 0.00014542400003847433,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.000144890999990821,
+          "energy_grid_step_bound": 1.0210176124166828,
+          "dense_walk_joint_state_error": 4.3853864368971857e-16,
+          "dense_walk_unitarity_error": 6.624025521194634e-17
+        },
+        {
+          "ambient_system_qubits": 1,
+          "sector_simulated_qubits": 1,
+          "label_qubits": 2,
+          "phase_qubits": 5,
+          "uncompressed_logical_qubits": 8,
+          "select_reflection_calls": 31,
+          "joint_state_complex_elements": 256,
+          "alpha": 1.3,
+          "sector_dimension": 2,
+          "ambient_dimension": 2,
+          "l_inf_probability_error": 4.0245584642661925e-16,
+          "probability_norm_error": 1.2212453270876722e-15,
+          "qpe_cpu_s": 0.0003771920000872342,
+          "spectral_probability_cpu_s_excluding_eigensolve": 6.128299992269604e-05,
+          "energy_grid_step_bound": 0.2552544031041707,
+          "dense_walk_joint_state_error": 1.0091737980110118e-15,
+          "dense_walk_unitarity_error": 6.624025521194634e-17
+        },
+        {
+          "ambient_system_qubits": 1,
+          "sector_simulated_qubits": 1,
+          "label_qubits": 2,
+          "phase_qubits": 7,
+          "uncompressed_logical_qubits": 10,
+          "select_reflection_calls": 127,
+          "joint_state_complex_elements": 1024,
+          "alpha": 1.3,
+          "sector_dimension": 2,
+          "ambient_dimension": 2,
+          "l_inf_probability_error": 1.3877787807814457e-15,
+          "probability_norm_error": 3.9968028886505635e-15,
+          "qpe_cpu_s": 0.0013843399999586836,
+          "spectral_probability_cpu_s_excluding_eigensolve": 6.9624000047952e-05,
+          "energy_grid_step_bound": 0.06381360077604267,
+          "dense_walk_joint_state_error": 3.0718538955360003e-15,
+          "dense_walk_unitarity_error": 6.624025521194634e-17
+        }
+      ],
+      "evolution": [
+        {
+          "time": 0.2,
+          "tolerance": 1e-08,
+          "degree": 6,
+          "analytical_tail_bound": 2.5311517315125796e-10,
+          "z": 0.26,
+          "matrix_vector_calls": 6,
+          "state_error_vs_scipy": 2.460754452663376e-10,
+          "state_error_vs_spectral": 2.4607536883847763e-10,
+          "norm_error": 3.7742475811342047e-11,
+          "chebyshev_cpu_s": 0.0002918850000241946,
+          "scipy_expm_multiply_cpu_s": 0.0013810330000296744,
+          "spectral_per_state_cpu_s_excluding_decomposition": 7.258999971782032e-06
+        },
+        {
+          "time": 0.2,
+          "tolerance": 1e-12,
+          "degree": 8,
+          "analytical_tail_bound": 5.921612450508849e-14,
+          "z": 0.26,
+          "matrix_vector_calls": 8,
+          "state_error_vs_scipy": 2.60181689623361e-15,
+          "state_error_vs_spectral": 2.509117851996481e-15,
+          "norm_error": 3.3306690738754696e-16,
+          "chebyshev_cpu_s": 0.00012214200000926212,
+          "scipy_expm_multiply_cpu_s": 0.0013810330000296744,
+          "spectral_per_state_cpu_s_excluding_decomposition": 7.258999971782032e-06
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-08,
+          "degree": 10,
+          "analytical_tail_bound": 8.452978171978043e-09,
+          "z": 1.6900000000000002,
+          "matrix_vector_calls": 10,
+          "state_error_vs_scipy": 7.22669295921528e-09,
+          "state_error_vs_spectral": 7.226692840635395e-09,
+          "norm_error": 6.25834084555521e-09,
+          "chebyshev_cpu_s": 0.00021488200002295343,
+          "scipy_expm_multiply_cpu_s": 0.0009883310000304846,
+          "spectral_per_state_cpu_s_excluding_decomposition": 5.953000027147937e-06
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-12,
+          "degree": 14,
+          "analytical_tail_bound": 1.2910559417056235e-13,
+          "z": 1.6900000000000002,
+          "matrix_vector_calls": 14,
+          "state_error_vs_scipy": 9.679655423938449e-14,
+          "state_error_vs_spectral": 9.691656028470488e-14,
+          "norm_error": 8.504308368628699e-14,
+          "chebyshev_cpu_s": 0.0001971120000234805,
+          "scipy_expm_multiply_cpu_s": 0.0009883310000304846,
+          "spectral_per_state_cpu_s_excluding_decomposition": 5.953000027147937e-06
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-08,
+          "degree": 18,
+          "analytical_tail_bound": 1.4484707622289965e-09,
+          "z": 5.2,
+          "matrix_vector_calls": 18,
+          "state_error_vs_scipy": 5.232062413357625e-10,
+          "state_error_vs_spectral": 5.232056209741581e-10,
+          "norm_error": 1.2399059556855718e-10,
+          "chebyshev_cpu_s": 0.0003237820000094871,
+          "scipy_expm_multiply_cpu_s": 0.0008011740000029022,
+          "spectral_per_state_cpu_s_excluding_decomposition": 4.910000029667572e-06
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-12,
+          "degree": 22,
+          "analytical_tail_bound": 3.038925398740399e-13,
+          "z": 5.2,
+          "matrix_vector_calls": 22,
+          "state_error_vs_scipy": 5.110874229576018e-14,
+          "state_error_vs_spectral": 5.173124249818341e-14,
+          "norm_error": 2.19824158875781e-14,
+          "chebyshev_cpu_s": 0.00033854399998745066,
+          "scipy_expm_multiply_cpu_s": 0.0008011740000029022,
+          "spectral_per_state_cpu_s_excluding_decomposition": 4.910000029667572e-06
+        }
+      ],
+      "dense_original_matrix_error": 0.0,
+      "dense_leakage_max": 0.0,
+      "spectral_decomposition_cpu_s": 5.545599992728967e-05,
+      "old_apply_cpu_s": 2.540500008763047e-05,
+      "new_apply_cpu_s": 1.1296000025140529e-05,
+      "old_apply_error": 1.3877787807814457e-17
+    },
+    {
+      "name": "mixed_pair_y",
+      "width": 3,
+      "initial": 2,
+      "terms": [
+        [
+          0.6,
+          3,
+          1
+        ],
+        [
+          -0.7,
+          6,
+          6
+        ],
+        [
+          0.2,
+          0,
+          7
+        ],
+        [
+          0.1,
+          0,
+          0
+        ]
+      ],
+      "rank": 2,
+      "sector_dim": 4,
+      "ambient_dim": 8,
+      "exact_certificate": true,
+      "geometry_build_cpu_s": 0.0002855389999467661,
+      "independent_sparse_build_cpu_s": 0.0001360329999897658,
+      "matrix_error": 0.0,
+      "sparse_matrix_bytes": 260,
+      "geometry_lookup_bytes": 384,
+      "qpe": [
+        {
+          "ambient_system_qubits": 3,
+          "sector_simulated_qubits": 2,
+          "label_qubits": 2,
+          "phase_qubits": 3,
+          "uncompressed_logical_qubits": 8,
+          "select_reflection_calls": 7,
+          "joint_state_complex_elements": 128,
+          "alpha": 1.5999999999999999,
+          "sector_dimension": 4,
+          "ambient_dimension": 8,
+          "l_inf_probability_error": 4.440892098500626e-16,
+          "probability_norm_error": 1.1102230246251565e-16,
+          "qpe_cpu_s": 6.937699993159185e-05,
+          "spectral_probability_cpu_s_excluding_eigensolve": 7.895800001733733e-05,
+          "energy_grid_step_bound": 1.2566370614359172,
+          "dense_walk_joint_state_error": 2.7755575615628914e-16,
+          "dense_walk_unitarity_error": 5.598514331596448e-17
+        },
+        {
+          "ambient_system_qubits": 3,
+          "sector_simulated_qubits": 2,
+          "label_qubits": 2,
+          "phase_qubits": 5,
+          "uncompressed_logical_qubits": 10,
+          "select_reflection_calls": 31,
+          "joint_state_complex_elements": 512,
+          "alpha": 1.5999999999999999,
+          "sector_dimension": 4,
+          "ambient_dimension": 8,
+          "l_inf_probability_error": 1.609823385706477e-15,
+          "probability_norm_error": 5.551115123125783e-16,
+          "qpe_cpu_s": 0.00027545499995085265,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.00016460999995615566,
+          "energy_grid_step_bound": 0.3141592653589793,
+          "dense_walk_joint_state_error": 1.2588308695936154e-15,
+          "dense_walk_unitarity_error": 5.598514331596448e-17
+        },
+        {
+          "ambient_system_qubits": 3,
+          "sector_simulated_qubits": 2,
+          "label_qubits": 2,
+          "phase_qubits": 7,
+          "uncompressed_logical_qubits": 12,
+          "select_reflection_calls": 127,
+          "joint_state_complex_elements": 2048,
+          "alpha": 1.5999999999999999,
+          "sector_dimension": 4,
+          "ambient_dimension": 8,
+          "l_inf_probability_error": 9.992007221626409e-16,
+          "probability_norm_error": 1.4432899320127035e-15,
+          "qpe_cpu_s": 0.001174223000020902,
+          "spectral_probability_cpu_s_excluding_eigensolve": 8.087499998055137e-05,
+          "energy_grid_step_bound": 0.07853981633974483,
+          "dense_walk_joint_state_error": 4.026185560202612e-15,
+          "dense_walk_unitarity_error": 5.598514331596448e-17
+        }
+      ],
+      "evolution": [
+        {
+          "time": 0.2,
+          "tolerance": 1e-08,
+          "degree": 6,
+          "analytical_tail_bound": 1.0869592484623756e-09,
+          "z": 0.32,
+          "matrix_vector_calls": 6,
+          "state_error_vs_scipy": 7.145105525108742e-10,
+          "state_error_vs_spectral": 7.145104982082608e-10,
+          "norm_error": 1.251012626823922e-10,
+          "chebyshev_cpu_s": 0.00012428700006239524,
+          "scipy_expm_multiply_cpu_s": 0.000761002000103872,
+          "spectral_per_state_cpu_s_excluding_decomposition": 4.8800000058690784e-06
+        },
+        {
+          "time": 0.2,
+          "tolerance": 1e-12,
+          "degree": 8,
+          "analytical_tail_bound": 3.8490336530916915e-13,
+          "z": 0.32,
+          "matrix_vector_calls": 8,
+          "state_error_vs_scipy": 3.429711824002982e-13,
+          "state_error_vs_spectral": 3.428956248652186e-13,
+          "norm_error": 4.8183679268731794e-14,
+          "chebyshev_cpu_s": 0.00012964600000486826,
+          "scipy_expm_multiply_cpu_s": 0.000761002000103872,
+          "spectral_per_state_cpu_s_excluding_decomposition": 4.8800000058690784e-06
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-08,
+          "degree": 11,
+          "analytical_tail_bound": 7.266165338438756e-09,
+          "z": 2.08,
+          "matrix_vector_calls": 11,
+          "state_error_vs_scipy": 5.662619557904127e-09,
+          "state_error_vs_spectral": 5.662619338327498e-09,
+          "norm_error": 2.6168531785941695e-09,
+          "chebyshev_cpu_s": 0.0004092340000170225,
+          "scipy_expm_multiply_cpu_s": 0.0009026230000017677,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.5836999978091626e-05
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-12,
+          "degree": 15,
+          "analytical_tail_bound": 1.9070402748763014e-13,
+          "z": 2.08,
+          "matrix_vector_calls": 15,
+          "state_error_vs_scipy": 1.0879249292889947e-13,
+          "state_error_vs_spectral": 1.0899231193224611e-13,
+          "norm_error": 4.6407322429331543e-14,
+          "chebyshev_cpu_s": 0.0004934959999900457,
+          "scipy_expm_multiply_cpu_s": 0.0009026230000017677,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.5836999978091626e-05
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-08,
+          "degree": 20,
+          "analytical_tail_bound": 1.8582342492589541e-09,
+          "z": 6.3999999999999995,
+          "matrix_vector_calls": 20,
+          "state_error_vs_scipy": 9.420357414368301e-10,
+          "state_error_vs_spectral": 9.420357999179893e-10,
+          "norm_error": 8.563527664762205e-11,
+          "chebyshev_cpu_s": 0.00033565399996859924,
+          "scipy_expm_multiply_cpu_s": 0.0009754830000474612,
+          "spectral_per_state_cpu_s_excluding_decomposition": 5.1939999821115634e-06
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-12,
+          "degree": 24,
+          "analytical_tail_bound": 6.254207352746504e-13,
+          "z": 6.3999999999999995,
+          "matrix_vector_calls": 24,
+          "state_error_vs_scipy": 3.1190911739254575e-13,
+          "state_error_vs_spectral": 3.117999870661746e-13,
+          "norm_error": 4.3298697960381105e-15,
+          "chebyshev_cpu_s": 0.000408148000019537,
+          "scipy_expm_multiply_cpu_s": 0.0009754830000474612,
+          "spectral_per_state_cpu_s_excluding_decomposition": 5.1939999821115634e-06
+        }
+      ],
+      "dense_original_matrix_error": 0.0,
+      "dense_leakage_max": 0.0,
+      "spectral_decomposition_cpu_s": 4.538600001069426e-05,
+      "old_apply_cpu_s": 2.333200006887637e-05,
+      "new_apply_cpu_s": 9.659000056672085e-06,
+      "old_apply_error": 5.551115123125783e-17
+    },
+    {
+      "name": "commuting_pairs",
+      "width": 5,
+      "initial": 24,
+      "terms": [
+        [
+          0.75,
+          3,
+          0
+        ],
+        [
+          -0.4,
+          12,
+          0
+        ],
+        [
+          0.5,
+          0,
+          15
+        ],
+        [
+          0.1,
+          0,
+          16
+        ]
+      ],
+      "rank": 2,
+      "sector_dim": 4,
+      "ambient_dim": 32,
+      "exact_certificate": true,
+      "geometry_build_cpu_s": 0.0002279329999055335,
+      "independent_sparse_build_cpu_s": 8.447099992281437e-05,
+      "matrix_error": 0.0,
+      "sparse_matrix_bytes": 260,
+      "geometry_lookup_bytes": 384,
+      "qpe": [
+        {
+          "ambient_system_qubits": 5,
+          "sector_simulated_qubits": 2,
+          "label_qubits": 2,
+          "phase_qubits": 3,
+          "uncompressed_logical_qubits": 10,
+          "select_reflection_calls": 7,
+          "joint_state_complex_elements": 128,
+          "alpha": 1.75,
+          "sector_dimension": 4,
+          "ambient_dimension": 32,
+          "l_inf_probability_error": 2.7755575615628914e-16,
+          "probability_norm_error": 2.220446049250313e-16,
+          "qpe_cpu_s": 5.636599996705627e-05,
+          "spectral_probability_cpu_s_excluding_eigensolve": 4.0638000086801185e-05,
+          "energy_grid_step_bound": 1.3744467859455345,
+          "dense_walk_joint_state_error": 3.7816971776294395e-16,
+          "dense_walk_unitarity_error": 1.114059166110969e-16
+        },
+        {
+          "ambient_system_qubits": 5,
+          "sector_simulated_qubits": 2,
+          "label_qubits": 2,
+          "phase_qubits": 5,
+          "uncompressed_logical_qubits": 12,
+          "select_reflection_calls": 31,
+          "joint_state_complex_elements": 512,
+          "alpha": 1.75,
+          "sector_dimension": 4,
+          "ambient_dimension": 32,
+          "l_inf_probability_error": 4.85722573273506e-16,
+          "probability_norm_error": 4.440892098500626e-16,
+          "qpe_cpu_s": 0.0002021829999421243,
+          "spectral_probability_cpu_s_excluding_eigensolve": 4.682299993419292e-05,
+          "energy_grid_step_bound": 0.3436116964863836,
+          "dense_walk_joint_state_error": 6.471519848909164e-16,
+          "dense_walk_unitarity_error": 1.114059166110969e-16
+        },
+        {
+          "ambient_system_qubits": 5,
+          "sector_simulated_qubits": 2,
+          "label_qubits": 2,
+          "phase_qubits": 7,
+          "uncompressed_logical_qubits": 14,
+          "select_reflection_calls": 127,
+          "joint_state_complex_elements": 2048,
+          "alpha": 1.75,
+          "sector_dimension": 4,
+          "ambient_dimension": 32,
+          "l_inf_probability_error": 1.6653345369377348e-15,
+          "probability_norm_error": 1.3322676295501878e-15,
+          "qpe_cpu_s": 0.0009059420000312457,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.00017550999996274186,
+          "energy_grid_step_bound": 0.0859029241215959,
+          "dense_walk_joint_state_error": 2.101053075371963e-15,
+          "dense_walk_unitarity_error": 1.114059166110969e-16
+        }
+      ],
+      "evolution": [
+        {
+          "time": 0.2,
+          "tolerance": 1e-08,
+          "degree": 6,
+          "analytical_tail_bound": 2.0392545538270266e-09,
+          "z": 0.35000000000000003,
+          "matrix_vector_calls": 6,
+          "state_error_vs_scipy": 1.7328024209668545e-09,
+          "state_error_vs_spectral": 1.7328023486100987e-09,
+          "norm_error": 2.892983630431445e-10,
+          "chebyshev_cpu_s": 0.00012872700006028026,
+          "scipy_expm_multiply_cpu_s": 0.0005312010000579903,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.2190000006739865e-05
+        },
+        {
+          "time": 0.2,
+          "tolerance": 1e-12,
+          "degree": 8,
+          "analytical_tail_bound": 8.635288306001004e-13,
+          "z": 0.35000000000000003,
+          "matrix_vector_calls": 8,
+          "state_error_vs_scipy": 7.264591817832805e-13,
+          "state_error_vs_spectral": 7.268848586383467e-13,
+          "norm_error": 6.761258219967203e-14,
+          "chebyshev_cpu_s": 0.00012392399992222636,
+          "scipy_expm_multiply_cpu_s": 0.0005312010000579903,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.2190000006739865e-05
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-08,
+          "degree": 12,
+          "analytical_tail_bound": 1.8660384854758816e-09,
+          "z": 2.275,
+          "matrix_vector_calls": 12,
+          "state_error_vs_scipy": 1.474791319097095e-09,
+          "state_error_vs_spectral": 1.4747909010981047e-09,
+          "norm_error": 7.531807399985269e-10,
+          "chebyshev_cpu_s": 0.00021799099999952887,
+          "scipy_expm_multiply_cpu_s": 0.0006884800000079849,
+          "spectral_per_state_cpu_s_excluding_decomposition": 5.34599996626639e-06
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-12,
+          "degree": 15,
+          "analytical_tail_bound": 8.048411509176117e-13,
+          "z": 2.275,
+          "matrix_vector_calls": 15,
+          "state_error_vs_scipy": 6.013669662723893e-13,
+          "state_error_vs_spectral": 6.007449090014692e-13,
+          "norm_error": 2.353672812205332e-13,
+          "chebyshev_cpu_s": 0.00022910799998498987,
+          "scipy_expm_multiply_cpu_s": 0.0006884800000079849,
+          "spectral_per_state_cpu_s_excluding_decomposition": 5.34599996626639e-06
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-08,
+          "degree": 21,
+          "analytical_tail_bound": 1.9563817532247727e-09,
+          "z": 7.0,
+          "matrix_vector_calls": 21,
+          "state_error_vs_scipy": 9.243202576740306e-10,
+          "state_error_vs_spectral": 9.243195554412817e-10,
+          "norm_error": 6.831681886865226e-10,
+          "chebyshev_cpu_s": 0.0003429610000011962,
+          "scipy_expm_multiply_cpu_s": 0.0009813399999529793,
+          "spectral_per_state_cpu_s_excluding_decomposition": 5.286000032356242e-06
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-12,
+          "degree": 25,
+          "analytical_tail_bound": 7.970324875084306e-13,
+          "z": 7.0,
+          "matrix_vector_calls": 25,
+          "state_error_vs_scipy": 3.542341189376971e-13,
+          "state_error_vs_spectral": 3.542576844395832e-13,
+          "norm_error": 5.1958437552457326e-14,
+          "chebyshev_cpu_s": 0.00039864500001840497,
+          "scipy_expm_multiply_cpu_s": 0.0009813399999529793,
+          "spectral_per_state_cpu_s_excluding_decomposition": 5.286000032356242e-06
+        }
+      ],
+      "dense_original_matrix_error": 0.0,
+      "dense_leakage_max": 0.0,
+      "spectral_decomposition_cpu_s": 5.376399997203407e-05,
+      "old_apply_cpu_s": 3.12280000116516e-05,
+      "new_apply_cpu_s": 1.1306999908811122e-05,
+      "old_apply_error": 1.1102230246251565e-16
+    },
+    {
+      "name": "open_chain_even",
+      "width": 6,
+      "initial": 62,
+      "terms": [
+        [
+          0.3,
+          3,
+          0
+        ],
+        [
+          0.33999999999999997,
+          6,
+          0
+        ],
+        [
+          0.38,
+          12,
+          0
+        ],
+        [
+          0.42,
+          24,
+          0
+        ],
+        [
+          0.45999999999999996,
+          48,
+          0
+        ],
+        [
+          0.21,
+          0,
+          1
+        ],
+        [
+          0.21,
+          0,
+          2
+        ],
+        [
+          0.21,
+          0,
+          4
+        ],
+        [
+          0.21,
+          0,
+          8
+        ],
+        [
+          0.21,
+          0,
+          16
+        ],
+        [
+          0.21,
+          0,
+          32
+        ]
+      ],
+      "rank": 5,
+      "sector_dim": 32,
+      "ambient_dim": 64,
+      "exact_certificate": true,
+      "geometry_build_cpu_s": 0.0005183360000273751,
+      "independent_sparse_build_cpu_s": 0.00024114000007102732,
+      "matrix_error": 0.0,
+      "sparse_matrix_bytes": 3972,
+      "geometry_lookup_bytes": 12288,
+      "qpe": [
+        {
+          "ambient_system_qubits": 6,
+          "sector_simulated_qubits": 5,
+          "label_qubits": 4,
+          "phase_qubits": 3,
+          "uncompressed_logical_qubits": 13,
+          "select_reflection_calls": 7,
+          "joint_state_complex_elements": 4096,
+          "alpha": 3.1599999999999997,
+          "sector_dimension": 32,
+          "ambient_dimension": 64,
+          "l_inf_probability_error": 1.1102230246251565e-16,
+          "probability_norm_error": 0.0,
+          "qpe_cpu_s": 0.0001156270000137738,
+          "spectral_probability_cpu_s_excluding_eigensolve": 6.858000006104703e-05,
+          "energy_grid_step_bound": 2.4818581963359363
+        },
+        {
+          "ambient_system_qubits": 6,
+          "sector_simulated_qubits": 5,
+          "label_qubits": 4,
+          "phase_qubits": 5,
+          "uncompressed_logical_qubits": 15,
+          "select_reflection_calls": 31,
+          "joint_state_complex_elements": 16384,
+          "alpha": 3.1599999999999997,
+          "sector_dimension": 32,
+          "ambient_dimension": 64,
+          "l_inf_probability_error": 2.914335439641036e-16,
+          "probability_norm_error": 0.0,
+          "qpe_cpu_s": 0.0006419859998914035,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.00011022000001048582,
+          "energy_grid_step_bound": 0.6204645490839841
+        },
+        {
+          "ambient_system_qubits": 6,
+          "sector_simulated_qubits": 5,
+          "label_qubits": 4,
+          "phase_qubits": 7,
+          "uncompressed_logical_qubits": 17,
+          "select_reflection_calls": 127,
+          "joint_state_complex_elements": 65536,
+          "alpha": 3.1599999999999997,
+          "sector_dimension": 32,
+          "ambient_dimension": 64,
+          "l_inf_probability_error": 8.951173136040325e-16,
+          "probability_norm_error": 4.440892098500626e-16,
+          "qpe_cpu_s": 0.005985436000059963,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.0003533800000923293,
+          "energy_grid_step_bound": 0.15511613727099602
+        }
+      ],
+      "evolution": [
+        {
+          "time": 0.2,
+          "tolerance": 1e-08,
+          "degree": 7,
+          "analytical_tail_bound": 5.1112700577280816e-09,
+          "z": 0.632,
+          "matrix_vector_calls": 7,
+          "state_error_vs_scipy": 3.76176545417934e-09,
+          "state_error_vs_spectral": 3.761765745210853e-09,
+          "norm_error": 1.568662977291524e-10,
+          "chebyshev_cpu_s": 0.00029634399993483385,
+          "scipy_expm_multiply_cpu_s": 0.0006909379999342491,
+          "spectral_per_state_cpu_s_excluding_decomposition": 7.095000000845175e-06
+        },
+        {
+          "time": 0.2,
+          "tolerance": 1e-12,
+          "degree": 10,
+          "analytical_tail_bound": 1.6144399066974558e-13,
+          "z": 0.632,
+          "matrix_vector_calls": 10,
+          "state_error_vs_scipy": 1.0348120203569117e-13,
+          "state_error_vs_spectral": 1.035168962216429e-13,
+          "norm_error": 2.6645352591003757e-15,
+          "chebyshev_cpu_s": 0.0003341800000953299,
+          "scipy_expm_multiply_cpu_s": 0.0006909379999342491,
+          "spectral_per_state_cpu_s_excluding_decomposition": 7.095000000845175e-06
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-08,
+          "degree": 16,
+          "analytical_tail_bound": 1.3085481063250744e-09,
+          "z": 4.108,
+          "matrix_vector_calls": 16,
+          "state_error_vs_scipy": 6.919356248403577e-10,
+          "state_error_vs_spectral": 6.919359153831837e-10,
+          "norm_error": 4.279576693022591e-11,
+          "chebyshev_cpu_s": 0.0009374569999636151,
+          "scipy_expm_multiply_cpu_s": 0.000984238999990339,
+          "spectral_per_state_cpu_s_excluding_decomposition": 6.376999976964726e-06
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-12,
+          "degree": 20,
+          "analytical_tail_bound": 1.5843902991498883e-13,
+          "z": 4.108,
+          "matrix_vector_calls": 20,
+          "state_error_vs_scipy": 8.137454787397519e-14,
+          "state_error_vs_spectral": 8.128938568617331e-14,
+          "norm_error": 1.3322676295501878e-14,
+          "chebyshev_cpu_s": 0.0008941249999452339,
+          "scipy_expm_multiply_cpu_s": 0.000984238999990339,
+          "spectral_per_state_cpu_s_excluding_decomposition": 6.376999976964726e-06
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-08,
+          "degree": 29,
+          "analytical_tail_bound": 9.951735110059484e-09,
+          "z": 12.639999999999999,
+          "matrix_vector_calls": 29,
+          "state_error_vs_scipy": 1.5836898677953258e-09,
+          "state_error_vs_spectral": 1.583689724734042e-09,
+          "norm_error": 3.2466629384941825e-10,
+          "chebyshev_cpu_s": 0.0018946720000485584,
+          "scipy_expm_multiply_cpu_s": 0.0016436209999710627,
+          "spectral_per_state_cpu_s_excluding_decomposition": 7.5039999956061365e-06
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-12,
+          "degree": 35,
+          "analytical_tail_bound": 4.3416622304831576e-13,
+          "z": 12.639999999999999,
+          "matrix_vector_calls": 35,
+          "state_error_vs_scipy": 8.28485767738587e-14,
+          "state_error_vs_spectral": 8.301256333862718e-14,
+          "norm_error": 9.992007221626409e-16,
+          "chebyshev_cpu_s": 0.0014635830000315764,
+          "scipy_expm_multiply_cpu_s": 0.0016436209999710627,
+          "spectral_per_state_cpu_s_excluding_decomposition": 7.5039999956061365e-06
+        }
+      ],
+      "dense_original_matrix_error": 0.0,
+      "dense_leakage_max": 0.0,
+      "spectral_decomposition_cpu_s": 0.0007280899999386747,
+      "old_apply_cpu_s": 0.00014067799997974362,
+      "new_apply_cpu_s": 2.9586999971797923e-05,
+      "old_apply_error": 6.206335383118183e-17
+    },
+    {
+      "name": "open_chain_full",
+      "width": 6,
+      "initial": 43,
+      "terms": [
+        [
+          0.3,
+          3,
+          0
+        ],
+        [
+          0.33999999999999997,
+          6,
+          0
+        ],
+        [
+          0.38,
+          12,
+          0
+        ],
+        [
+          0.42,
+          24,
+          0
+        ],
+        [
+          0.45999999999999996,
+          48,
+          0
+        ],
+        [
+          0.21,
+          0,
+          1
+        ],
+        [
+          0.21,
+          0,
+          2
+        ],
+        [
+          0.21,
+          0,
+          4
+        ],
+        [
+          0.21,
+          0,
+          8
+        ],
+        [
+          0.21,
+          0,
+          16
+        ],
+        [
+          0.21,
+          0,
+          32
+        ],
+        [
+          0.11,
+          1,
+          0
+        ]
+      ],
+      "rank": 6,
+      "sector_dim": 64,
+      "ambient_dim": 64,
+      "exact_certificate": true,
+      "geometry_build_cpu_s": 0.0005912089999355885,
+      "independent_sparse_build_cpu_s": 0.0005250830000704809,
+      "matrix_error": 0.0,
+      "sparse_matrix_bytes": 9220,
+      "geometry_lookup_bytes": 24576,
+      "qpe": [
+        {
+          "ambient_system_qubits": 6,
+          "sector_simulated_qubits": 6,
+          "label_qubits": 4,
+          "phase_qubits": 3,
+          "uncompressed_logical_qubits": 13,
+          "select_reflection_calls": 7,
+          "joint_state_complex_elements": 8192,
+          "alpha": 3.27,
+          "sector_dimension": 64,
+          "ambient_dimension": 64,
+          "l_inf_probability_error": 1.3877787807814457e-17,
+          "probability_norm_error": 0.0,
+          "qpe_cpu_s": 0.00031947600007242727,
+          "spectral_probability_cpu_s_excluding_eigensolve": 9.26600000639155e-05,
+          "energy_grid_step_bound": 2.568251994309656
+        },
+        {
+          "ambient_system_qubits": 6,
+          "sector_simulated_qubits": 6,
+          "label_qubits": 4,
+          "phase_qubits": 5,
+          "uncompressed_logical_qubits": 15,
+          "select_reflection_calls": 31,
+          "joint_state_complex_elements": 32768,
+          "alpha": 3.27,
+          "sector_dimension": 64,
+          "ambient_dimension": 64,
+          "l_inf_probability_error": 1.734723475976807e-16,
+          "probability_norm_error": 4.440892098500626e-16,
+          "qpe_cpu_s": 0.001072178999947937,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.00038227700008519605,
+          "energy_grid_step_bound": 0.642062998577414
+        },
+        {
+          "ambient_system_qubits": 6,
+          "sector_simulated_qubits": 6,
+          "label_qubits": 4,
+          "phase_qubits": 7,
+          "uncompressed_logical_qubits": 17,
+          "select_reflection_calls": 127,
+          "joint_state_complex_elements": 131072,
+          "alpha": 3.27,
+          "sector_dimension": 64,
+          "ambient_dimension": 64,
+          "l_inf_probability_error": 8.534839501805891e-16,
+          "probability_norm_error": 3.1086244689504383e-15,
+          "qpe_cpu_s": 0.012337237999986428,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.0006861529999468985,
+          "energy_grid_step_bound": 0.1605157496443535
+        }
+      ],
+      "evolution": [
+        {
+          "time": 0.2,
+          "tolerance": 1e-08,
+          "degree": 7,
+          "analytical_tail_bound": 6.729218908096589e-09,
+          "z": 0.654,
+          "matrix_vector_calls": 7,
+          "state_error_vs_scipy": 4.564027762485187e-09,
+          "state_error_vs_spectral": 4.5640278807759695e-09,
+          "norm_error": 3.094526856983748e-10,
+          "chebyshev_cpu_s": 0.0004670450000503479,
+          "scipy_expm_multiply_cpu_s": 0.0008889590000080716,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.0624999958963599e-05
+        },
+        {
+          "time": 0.2,
+          "tolerance": 1e-12,
+          "degree": 10,
+          "analytical_tail_bound": 2.3544979541568523e-13,
+          "z": 0.654,
+          "matrix_vector_calls": 10,
+          "state_error_vs_scipy": 1.6199554766600885e-13,
+          "state_error_vs_spectral": 1.6202422978675922e-13,
+          "norm_error": 2.886579864025407e-15,
+          "chebyshev_cpu_s": 0.0005622869999797331,
+          "scipy_expm_multiply_cpu_s": 0.0008889590000080716,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.0624999958963599e-05
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-08,
+          "degree": 16,
+          "analytical_tail_bound": 2.3516505584971376e-09,
+          "z": 4.251,
+          "matrix_vector_calls": 16,
+          "state_error_vs_scipy": 1.1891249421292357e-09,
+          "state_error_vs_spectral": 1.189124974806854e-09,
+          "norm_error": 1.7988610601094024e-11,
+          "chebyshev_cpu_s": 0.0009404109999877619,
+          "scipy_expm_multiply_cpu_s": 0.0010709660000429722,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.1442999948485522e-05
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-12,
+          "degree": 20,
+          "analytical_tail_bound": 3.2620893223695054e-13,
+          "z": 4.251,
+          "matrix_vector_calls": 20,
+          "state_error_vs_scipy": 1.6442930462225955e-13,
+          "state_error_vs_spectral": 1.6408276850975543e-13,
+          "norm_error": 1.176836406102666e-14,
+          "chebyshev_cpu_s": 0.0008030340000004799,
+          "scipy_expm_multiply_cpu_s": 0.0010709660000429722,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.1442999948485522e-05
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-08,
+          "degree": 30,
+          "analytical_tail_bound": 5.86421661324406e-09,
+          "z": 13.08,
+          "matrix_vector_calls": 30,
+          "state_error_vs_scipy": 8.518275654835895e-10,
+          "state_error_vs_spectral": 8.518266999461973e-10,
+          "norm_error": 9.177858473208289e-11,
+          "chebyshev_cpu_s": 0.001972383999941485,
+          "scipy_expm_multiply_cpu_s": 0.00216982199992799,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.199299993004388e-05
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-12,
+          "degree": 36,
+          "analytical_tail_bound": 2.6344786829824285e-13,
+          "z": 13.08,
+          "matrix_vector_calls": 36,
+          "state_error_vs_scipy": 4.6776864220279765e-14,
+          "state_error_vs_spectral": 4.671440891969857e-14,
+          "norm_error": 2.9976021664879227e-15,
+          "chebyshev_cpu_s": 0.001392269000007218,
+          "scipy_expm_multiply_cpu_s": 0.00216982199992799,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.199299993004388e-05
+        }
+      ],
+      "dense_original_matrix_error": 0.0,
+      "dense_leakage_max": 0.0,
+      "spectral_decomposition_cpu_s": 0.000685329000020829,
+      "old_apply_cpu_s": 0.00022998300005383499,
+      "new_apply_cpu_s": 3.6982999972678954e-05,
+      "old_apply_error": 5.551115123125783e-17
+    },
+    {
+      "name": "embedded_rank4_10",
+      "width": 10,
+      "initial": 202,
+      "terms": [
+        [
+          0.25,
+          513,
+          1
+        ],
+        [
+          0.3,
+          258,
+          258
+        ],
+        [
+          0.35,
+          132,
+          4
+        ],
+        [
+          0.4,
+          72,
+          72
+        ],
+        [
+          -0.19,
+          585,
+          512
+        ],
+        [
+          0.3,
+          0,
+          1023
+        ],
+        [
+          0.13,
+          0,
+          256
+        ]
+      ],
+      "rank": 4,
+      "sector_dim": 16,
+      "ambient_dim": 1024,
+      "exact_certificate": true,
+      "geometry_build_cpu_s": 0.0003135150000161957,
+      "independent_sparse_build_cpu_s": 0.00020908400006192096,
+      "matrix_error": 0.0,
+      "sparse_matrix_bytes": 1988,
+      "geometry_lookup_bytes": 3072,
+      "qpe": [
+        {
+          "ambient_system_qubits": 10,
+          "sector_simulated_qubits": 4,
+          "label_qubits": 3,
+          "phase_qubits": 3,
+          "uncompressed_logical_qubits": 16,
+          "select_reflection_calls": 7,
+          "joint_state_complex_elements": 1024,
+          "alpha": 1.92,
+          "sector_dimension": 16,
+          "ambient_dimension": 1024,
+          "l_inf_probability_error": 3.885780586188048e-16,
+          "probability_norm_error": 8.881784197001252e-16,
+          "qpe_cpu_s": 8.349600000201463e-05,
+          "spectral_probability_cpu_s_excluding_eigensolve": 5.368600000110746e-05,
+          "energy_grid_step_bound": 1.5079644737231006,
+          "dense_walk_joint_state_error": 1.2917576169232576e-16,
+          "dense_walk_unitarity_error": 2.220446049250313e-16
+        },
+        {
+          "ambient_system_qubits": 10,
+          "sector_simulated_qubits": 4,
+          "label_qubits": 3,
+          "phase_qubits": 5,
+          "uncompressed_logical_qubits": 18,
+          "select_reflection_calls": 31,
+          "joint_state_complex_elements": 4096,
+          "alpha": 1.92,
+          "sector_dimension": 16,
+          "ambient_dimension": 1024,
+          "l_inf_probability_error": 1.4710455076283324e-15,
+          "probability_norm_error": 3.552713678800501e-15,
+          "qpe_cpu_s": 0.0003655699999853823,
+          "spectral_probability_cpu_s_excluding_eigensolve": 9.229400006915967e-05,
+          "energy_grid_step_bound": 0.37699111843077515,
+          "dense_walk_joint_state_error": 4.1401420875431796e-16,
+          "dense_walk_unitarity_error": 2.220446049250313e-16
+        },
+        {
+          "ambient_system_qubits": 10,
+          "sector_simulated_qubits": 4,
+          "label_qubits": 3,
+          "phase_qubits": 7,
+          "uncompressed_logical_qubits": 20,
+          "select_reflection_calls": 127,
+          "joint_state_complex_elements": 16384,
+          "alpha": 1.92,
+          "sector_dimension": 16,
+          "ambient_dimension": 1024,
+          "l_inf_probability_error": 3.400058012914542e-15,
+          "probability_norm_error": 1.4876988529977098e-14,
+          "qpe_cpu_s": 0.0014802819999886196,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.0002625210000815059,
+          "energy_grid_step_bound": 0.09424777960769379,
+          "dense_walk_joint_state_error": 7.528939705441752e-16,
+          "dense_walk_unitarity_error": 2.220446049250313e-16
+        }
+      ],
+      "evolution": [
+        {
+          "time": 0.2,
+          "tolerance": 1e-08,
+          "degree": 6,
+          "analytical_tail_bound": 3.910733687790332e-09,
+          "z": 0.384,
+          "matrix_vector_calls": 6,
+          "state_error_vs_scipy": 2.3590461795212336e-09,
+          "state_error_vs_spectral": 2.3590461646966963e-09,
+          "norm_error": 1.2132583826485188e-10,
+          "chebyshev_cpu_s": 0.0002673100000265549,
+          "scipy_expm_multiply_cpu_s": 0.0005936410000231263,
+          "spectral_per_state_cpu_s_excluding_decomposition": 6.010999982208887e-06
+        },
+        {
+          "time": 0.2,
+          "tolerance": 1e-12,
+          "degree": 9,
+          "analytical_tail_bound": 3.818797230825859e-14,
+          "z": 0.384,
+          "matrix_vector_calls": 9,
+          "state_error_vs_scipy": 2.805891473739915e-14,
+          "state_error_vs_spectral": 2.792174006363256e-14,
+          "norm_error": 1.2434497875801753e-14,
+          "chebyshev_cpu_s": 0.00021538399994369684,
+          "scipy_expm_multiply_cpu_s": 0.0005936410000231263,
+          "spectral_per_state_cpu_s_excluding_decomposition": 6.010999982208887e-06
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-08,
+          "degree": 12,
+          "analytical_tail_bound": 6.281871095618242e-09,
+          "z": 2.496,
+          "matrix_vector_calls": 12,
+          "state_error_vs_scipy": 3.164024652051333e-09,
+          "state_error_vs_spectral": 3.1640246404243623e-09,
+          "norm_error": 3.5773572992781055e-10,
+          "chebyshev_cpu_s": 0.0003432749999774387,
+          "scipy_expm_multiply_cpu_s": 0.000648048000016388,
+          "spectral_per_state_cpu_s_excluding_decomposition": 5.4759999557063566e-06
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-12,
+          "degree": 16,
+          "analytical_tail_bound": 2.611050503757629e-13,
+          "z": 2.496,
+          "matrix_vector_calls": 16,
+          "state_error_vs_scipy": 1.5453658132296843e-13,
+          "state_error_vs_spectral": 1.5464799168562104e-13,
+          "norm_error": 1.687538997430238e-14,
+          "chebyshev_cpu_s": 0.0007748870000341412,
+          "scipy_expm_multiply_cpu_s": 0.000648048000016388,
+          "spectral_per_state_cpu_s_excluding_decomposition": 5.4759999557063566e-06
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-08,
+          "degree": 22,
+          "analytical_tail_bound": 2.5343958082107926e-09,
+          "z": 7.68,
+          "matrix_vector_calls": 22,
+          "state_error_vs_scipy": 7.824423084000674e-10,
+          "state_error_vs_spectral": 7.824425044294274e-10,
+          "norm_error": 8.312461829973472e-12,
+          "chebyshev_cpu_s": 0.001245680000010907,
+          "scipy_expm_multiply_cpu_s": 0.0013015289999884772,
+          "spectral_per_state_cpu_s_excluding_decomposition": 6.409999969037017e-06
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-12,
+          "degree": 27,
+          "analytical_tail_bound": 1.7372039843900565e-13,
+          "z": 7.68,
+          "matrix_vector_calls": 27,
+          "state_error_vs_scipy": 6.989170375210978e-14,
+          "state_error_vs_spectral": 6.932713632721851e-14,
+          "norm_error": 4.6629367034256575e-15,
+          "chebyshev_cpu_s": 0.0012174409999943236,
+          "scipy_expm_multiply_cpu_s": 0.0013015289999884772,
+          "spectral_per_state_cpu_s_excluding_decomposition": 6.409999969037017e-06
+        }
+      ],
+      "spectral_decomposition_cpu_s": 0.00021513100000447594,
+      "old_apply_cpu_s": 0.00010069600000406354,
+      "new_apply_cpu_s": 1.8799000031322066e-05,
+      "old_apply_error": 3.925231146709438e-17
+    },
+    {
+      "name": "embedded_rank6_64",
+      "width": 64,
+      "initial": 1570314417427494002,
+      "terms": [
+        [
+          0.25,
+          9223372036854775809,
+          1
+        ],
+        [
+          0.3,
+          4611686018427387906,
+          4611686018427387906
+        ],
+        [
+          0.35,
+          2305843009213693956,
+          4
+        ],
+        [
+          0.4,
+          1152921504606846984,
+          1152921504606846984
+        ],
+        [
+          0.45,
+          576460752303423504,
+          16
+        ],
+        [
+          0.5,
+          288230376151711776,
+          288230376151711776
+        ],
+        [
+          -0.19,
+          9511602413006487585,
+          9223372036854775808
+        ],
+        [
+          0.3,
+          0,
+          18446744073709551615
+        ],
+        [
+          0.13,
+          0,
+          4611686018427387904
+        ]
+      ],
+      "rank": 6,
+      "sector_dim": 64,
+      "ambient_dim": 18446744073709551616,
+      "exact_certificate": true,
+      "geometry_build_cpu_s": 0.00031697400004304654,
+      "independent_sparse_build_cpu_s": 0.00041583500001252105,
+      "matrix_error": 0.0,
+      "sparse_matrix_bytes": 10500,
+      "geometry_lookup_bytes": 24576,
+      "qpe": [
+        {
+          "ambient_system_qubits": 64,
+          "sector_simulated_qubits": 6,
+          "label_qubits": 4,
+          "phase_qubits": 3,
+          "uncompressed_logical_qubits": 71,
+          "select_reflection_calls": 7,
+          "joint_state_complex_elements": 8192,
+          "alpha": 2.87,
+          "sector_dimension": 64,
+          "ambient_dimension": 18446744073709551616,
+          "l_inf_probability_error": 3.3306690738754696e-16,
+          "probability_norm_error": 7.771561172376096e-16,
+          "qpe_cpu_s": 0.00018338499990022683,
+          "spectral_probability_cpu_s_excluding_eigensolve": 9.081899997909204e-05,
+          "energy_grid_step_bound": 2.2540927289506767
+        },
+        {
+          "ambient_system_qubits": 64,
+          "sector_simulated_qubits": 6,
+          "label_qubits": 4,
+          "phase_qubits": 5,
+          "uncompressed_logical_qubits": 73,
+          "select_reflection_calls": 31,
+          "joint_state_complex_elements": 32768,
+          "alpha": 2.87,
+          "sector_dimension": 64,
+          "ambient_dimension": 18446744073709551616,
+          "l_inf_probability_error": 5.551115123125783e-16,
+          "probability_norm_error": 3.774758283725532e-15,
+          "qpe_cpu_s": 0.0011255619999701594,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.0003742569999758416,
+          "energy_grid_step_bound": 0.5635231822376692
+        },
+        {
+          "ambient_system_qubits": 64,
+          "sector_simulated_qubits": 6,
+          "label_qubits": 4,
+          "phase_qubits": 7,
+          "uncompressed_logical_qubits": 75,
+          "select_reflection_calls": 127,
+          "joint_state_complex_elements": 131072,
+          "alpha": 2.87,
+          "sector_dimension": 64,
+          "ambient_dimension": 18446744073709551616,
+          "l_inf_probability_error": 9.992007221626409e-16,
+          "probability_norm_error": 1.5987211554602254e-14,
+          "qpe_cpu_s": 0.005240820000040003,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.0008215589999736039,
+          "energy_grid_step_bound": 0.1408807955594173
+        }
+      ],
+      "evolution": [
+        {
+          "time": 0.2,
+          "tolerance": 1e-08,
+          "degree": 7,
+          "analytical_tail_bound": 2.3585193381916994e-09,
+          "z": 0.5740000000000001,
+          "matrix_vector_calls": 7,
+          "state_error_vs_scipy": 1.5032602964908814e-09,
+          "state_error_vs_spectral": 1.5032600865191934e-09,
+          "norm_error": 2.9706970217091566e-10,
+          "chebyshev_cpu_s": 0.0003520619999335395,
+          "scipy_expm_multiply_cpu_s": 0.0009407420000115962,
+          "spectral_per_state_cpu_s_excluding_decomposition": 9.721999958856031e-06
+        },
+        {
+          "time": 0.2,
+          "tolerance": 1e-12,
+          "degree": 10,
+          "analytical_tail_bound": 5.5858368204272936e-14,
+          "z": 0.5740000000000001,
+          "matrix_vector_calls": 10,
+          "state_error_vs_scipy": 3.105737259937565e-14,
+          "state_error_vs_spectral": 3.111223723367189e-14,
+          "norm_error": 8.881784197001252e-16,
+          "chebyshev_cpu_s": 0.00032638199991197325,
+          "scipy_expm_multiply_cpu_s": 0.0009407420000115962,
+          "spectral_per_state_cpu_s_excluding_decomposition": 9.721999958856031e-06
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-08,
+          "degree": 15,
+          "analytical_tail_bound": 2.3100176574664986e-09,
+          "z": 3.7310000000000003,
+          "matrix_vector_calls": 15,
+          "state_error_vs_scipy": 1.180223849058854e-09,
+          "state_error_vs_spectral": 1.1802239324321869e-09,
+          "norm_error": 4.4597880943797463e-11,
+          "chebyshev_cpu_s": 0.0006238529999791353,
+          "scipy_expm_multiply_cpu_s": 0.00112589000002572,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.2055000070176902e-05
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-12,
+          "degree": 19,
+          "analytical_tail_bound": 2.3507834407184596e-13,
+          "z": 3.7310000000000003,
+          "matrix_vector_calls": 19,
+          "state_error_vs_scipy": 1.2995613275191467e-13,
+          "state_error_vs_spectral": 1.3005159049782325e-13,
+          "norm_error": 1.2878587085651816e-14,
+          "chebyshev_cpu_s": 0.000696195999921656,
+          "scipy_expm_multiply_cpu_s": 0.00112589000002572,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.2055000070176902e-05
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-08,
+          "degree": 28,
+          "analytical_tail_bound": 2.8521115882411103e-09,
+          "z": 11.48,
+          "matrix_vector_calls": 28,
+          "state_error_vs_scipy": 5.589939376619749e-10,
+          "state_error_vs_spectral": 5.589935986390249e-10,
+          "norm_error": 4.090872085527053e-11,
+          "chebyshev_cpu_s": 0.0009364509999159054,
+          "scipy_expm_multiply_cpu_s": 0.0016585450000548008,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.0511000027690898e-05
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-12,
+          "degree": 33,
+          "analytical_tail_bound": 5.148295373529713e-13,
+          "z": 11.48,
+          "matrix_vector_calls": 33,
+          "state_error_vs_scipy": 1.2049115971520775e-13,
+          "state_error_vs_spectral": 1.2109807527451005e-13,
+          "norm_error": 2.7533531010703882e-14,
+          "chebyshev_cpu_s": 0.0012374069999623316,
+          "scipy_expm_multiply_cpu_s": 0.0016585450000548008,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.0511000027690898e-05
+        }
+      ],
+      "spectral_decomposition_cpu_s": 0.0009067560000630692,
+      "old_apply_cpu_s": 0.0002214490000369551,
+      "new_apply_cpu_s": 3.360000005159236e-05,
+      "old_apply_error": 5.003707553108402e-17
+    },
+    {
+      "name": "embedded_rank6_128",
+      "width": 128,
+      "initial": 88317158868762726936268372407453234468,
+      "terms": [
+        [
+          0.25,
+          170141183460469231731687303715884105729,
+          1
+        ],
+        [
+          0.3,
+          85070591730234615865843651857942052866,
+          85070591730234615865843651857942052866
+        ],
+        [
+          0.35,
+          42535295865117307932921825928971026436,
+          4
+        ],
+        [
+          0.4,
+          21267647932558653966460912964485513224,
+          21267647932558653966460912964485513224
+        ],
+        [
+          0.45,
+          10633823966279326983230456482242756624,
+          16
+        ],
+        [
+          0.5,
+          5316911983139663491615228241121378336,
+          5316911983139663491615228241121378336
+        ],
+        [
+          -0.19,
+          175458095443608895223302531957005484065,
+          170141183460469231731687303715884105728
+        ],
+        [
+          0.3,
+          0,
+          340282366920938463463374607431768211455
+        ],
+        [
+          0.13,
+          0,
+          85070591730234615865843651857942052864
+        ]
+      ],
+      "rank": 6,
+      "sector_dim": 64,
+      "ambient_dim": 340282366920938463463374607431768211456,
+      "exact_certificate": true,
+      "geometry_build_cpu_s": 0.0005193839999719785,
+      "independent_sparse_build_cpu_s": 0.0004496130000006815,
+      "matrix_error": 0.0,
+      "sparse_matrix_bytes": 10500,
+      "geometry_lookup_bytes": 24576,
+      "qpe": [
+        {
+          "ambient_system_qubits": 128,
+          "sector_simulated_qubits": 6,
+          "label_qubits": 4,
+          "phase_qubits": 3,
+          "uncompressed_logical_qubits": 135,
+          "select_reflection_calls": 7,
+          "joint_state_complex_elements": 8192,
+          "alpha": 2.87,
+          "sector_dimension": 64,
+          "ambient_dimension": 340282366920938463463374607431768211456,
+          "l_inf_probability_error": 2.7755575615628914e-16,
+          "probability_norm_error": 8.881784197001252e-16,
+          "qpe_cpu_s": 0.0003174379999109078,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.00013362499998947897,
+          "energy_grid_step_bound": 2.2540927289506767
+        },
+        {
+          "ambient_system_qubits": 128,
+          "sector_simulated_qubits": 6,
+          "label_qubits": 4,
+          "phase_qubits": 5,
+          "uncompressed_logical_qubits": 137,
+          "select_reflection_calls": 31,
+          "joint_state_complex_elements": 32768,
+          "alpha": 2.87,
+          "sector_dimension": 64,
+          "ambient_dimension": 340282366920938463463374607431768211456,
+          "l_inf_probability_error": 4.3021142204224816e-16,
+          "probability_norm_error": 3.774758283725532e-15,
+          "qpe_cpu_s": 0.002573267999991913,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.00020437999990008393,
+          "energy_grid_step_bound": 0.5635231822376692
+        },
+        {
+          "ambient_system_qubits": 128,
+          "sector_simulated_qubits": 6,
+          "label_qubits": 4,
+          "phase_qubits": 7,
+          "uncompressed_logical_qubits": 139,
+          "select_reflection_calls": 127,
+          "joint_state_complex_elements": 131072,
+          "alpha": 2.87,
+          "sector_dimension": 64,
+          "ambient_dimension": 340282366920938463463374607431768211456,
+          "l_inf_probability_error": 8.673617379884035e-16,
+          "probability_norm_error": 1.5987211554602254e-14,
+          "qpe_cpu_s": 0.010991875999934564,
+          "spectral_probability_cpu_s_excluding_eigensolve": 0.0008985209999536892,
+          "energy_grid_step_bound": 0.1408807955594173
+        }
+      ],
+      "evolution": [
+        {
+          "time": 0.2,
+          "tolerance": 1e-08,
+          "degree": 7,
+          "analytical_tail_bound": 2.3585193381916994e-09,
+          "z": 0.5740000000000001,
+          "matrix_vector_calls": 7,
+          "state_error_vs_scipy": 1.4586449804643942e-09,
+          "state_error_vs_spectral": 1.45864484558672e-09,
+          "norm_error": 1.950883898871325e-10,
+          "chebyshev_cpu_s": 0.00021685000001525623,
+          "scipy_expm_multiply_cpu_s": 0.0007924870000124429,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.0409000083200226e-05
+        },
+        {
+          "time": 0.2,
+          "tolerance": 1e-12,
+          "degree": 10,
+          "analytical_tail_bound": 5.5858368204272936e-14,
+          "z": 0.5740000000000001,
+          "matrix_vector_calls": 10,
+          "state_error_vs_scipy": 3.265673245386242e-14,
+          "state_error_vs_spectral": 3.2720798271378287e-14,
+          "norm_error": 8.881784197001252e-16,
+          "chebyshev_cpu_s": 0.00040359900003750226,
+          "scipy_expm_multiply_cpu_s": 0.0007924870000124429,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.0409000083200226e-05
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-08,
+          "degree": 15,
+          "analytical_tail_bound": 2.3100176574664986e-09,
+          "z": 3.7310000000000003,
+          "matrix_vector_calls": 15,
+          "state_error_vs_scipy": 1.2167064504015322e-09,
+          "state_error_vs_spectral": 1.2167066174240213e-09,
+          "norm_error": 1.6923207279972985e-10,
+          "chebyshev_cpu_s": 0.0008922640000719184,
+          "scipy_expm_multiply_cpu_s": 0.0009768119999762348,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.1470999993434816e-05
+        },
+        {
+          "time": 1.3,
+          "tolerance": 1e-12,
+          "degree": 19,
+          "analytical_tail_bound": 2.3507834407184596e-13,
+          "z": 3.7310000000000003,
+          "matrix_vector_calls": 19,
+          "state_error_vs_scipy": 1.2405040193592746e-13,
+          "state_error_vs_spectral": 1.238792066762461e-13,
+          "norm_error": 2.9976021664879227e-15,
+          "chebyshev_cpu_s": 0.000772463000089374,
+          "scipy_expm_multiply_cpu_s": 0.0009768119999762348,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.1470999993434816e-05
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-08,
+          "degree": 28,
+          "analytical_tail_bound": 2.8521115882411103e-09,
+          "z": 11.48,
+          "matrix_vector_calls": 28,
+          "state_error_vs_scipy": 5.432608221389766e-10,
+          "state_error_vs_spectral": 5.432604398284663e-10,
+          "norm_error": 9.717227023031683e-12,
+          "chebyshev_cpu_s": 0.001057994999996481,
+          "scipy_expm_multiply_cpu_s": 0.0016905620000216004,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.095300001452415e-05
+        },
+        {
+          "time": 4.0,
+          "tolerance": 1e-12,
+          "degree": 33,
+          "analytical_tail_bound": 5.148295373529713e-13,
+          "z": 11.48,
+          "matrix_vector_calls": 33,
+          "state_error_vs_scipy": 1.249109606547486e-13,
+          "state_error_vs_spectral": 1.2430090793674189e-13,
+          "norm_error": 2.930988785010413e-14,
+          "chebyshev_cpu_s": 0.0013073000000076718,
+          "scipy_expm_multiply_cpu_s": 0.0016905620000216004,
+          "spectral_per_state_cpu_s_excluding_decomposition": 1.095300001452415e-05
+        }
+      ],
+      "spectral_decomposition_cpu_s": 0.0011414120000381445,
+      "old_apply_cpu_s": 0.00026352800000495336,
+      "new_apply_cpu_s": 2.534899999773188e-05,
+      "old_apply_error": 6.206335383118183e-17
+    }
+  ],
+  "scale_control": {
+    "old_alpha": 200.2,
+    "new_alpha": 0.2,
+    "alpha_ratio": 1000.9999999999999,
+    "old_label_qubits": 2,
+    "new_label_qubits": 0,
+    "sector_matrix_error": 0.0,
+    "odd_sector_counterexample_error": 200.0,
+    "energy_truth": 0.2,
+    "old_energy_mean_abs_error": 0.23456246320260496,
+    "old_mass_within_1e-2": 0.0,
+    "old_qpe": {
+      "ambient_system_qubits": 2,
+      "sector_simulated_qubits": 1,
+      "label_qubits": 2,
+      "phase_qubits": 7,
+      "uncompressed_logical_qubits": 11,
+      "select_reflection_calls": 127,
+      "joint_state_complex_elements": 1024,
+      "alpha": 200.2,
+      "sector_dimension": 2,
+      "ambient_dimension": 4
+    },
+    "old_chebyshev_degree": 377,
+    "new_energy_mean_abs_error": 0.0,
+    "new_mass_within_1e-2": 0.9999999999999998,
+    "new_qpe": {
+      "ambient_system_qubits": 1,
+      "sector_simulated_qubits": 1,
+      "label_qubits": 0,
+      "phase_qubits": 7,
+      "uncompressed_logical_qubits": 8,
+      "select_reflection_calls": 127,
+      "joint_state_complex_elements": 256,
+      "alpha": 0.2,
+      "sector_dimension": 2,
+      "ambient_dimension": 2
+    },
+    "new_chebyshev_degree": 8
+  },
+  "direct_evolution_alias_error": 5.551115123125783e-17,
+  "refusals": {
+    "full_rank_cap": "sector rank exceeds cap",
+    "invalid_mask": "invalid Pauli mask",
+    "nonfinite_weight": "invalid real weight/term budget",
+    "zero_lcu": "zero Hamiltonian has no nonzero LCU normalization",
+    "degree_cap": "Chebyshev degree budget exhausted",
+    "qpe_allocation_cap": "QPE register allocation cap"
+  }
+}
