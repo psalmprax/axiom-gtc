@@ -1,0 +1,179 @@
+{
+  "scope": "implementation rating for R22 observable compiler; excludes unsupported arbitrary full-state equality and physical quantum superiority",
+  "programs": 24,
+  "line_programs": 2,
+  "algorithm_families": [
+    "GHZ",
+    "Grover",
+    "QAOA",
+    "QFT",
+    "coherent_repetition",
+    "dense_noncommuting",
+    "hardware_ansatz",
+    "mixed_radix_arithmetic",
+    "random_clifford_t",
+    "spin_dynamics"
+  ],
+  "route_group_records": 858,
+  "verified_product_expectations": 2990,
+  "product_expectations_total": 2990,
+  "maximum_route_error": 9.193867889223384e-12,
+  "single_observable_comparisons": {
+    "cx": {
+      "win": 27,
+      "tie": 53,
+      "loss": 64
+    },
+    "depth": {
+      "win": 38,
+      "tie": 42,
+      "loss": 64
+    }
+  },
+  "line_single_comparisons": {
+    "cx": {
+      "tie": 11,
+      "loss": 1
+    },
+    "depth": {
+      "win": 4,
+      "tie": 5,
+      "loss": 3
+    }
+  },
+  "joint": {
+    "cx": {
+      "conventional": {
+        "outcomes": {
+          "tie": 24
+        },
+        "cx": 3746,
+        "total_gates": 12982,
+        "max_depth": 2306,
+        "depth_sum": 5772,
+        "settings": 72
+      },
+      "r21_repeated": {
+        "outcomes": {
+          "win": 4,
+          "loss": 20
+        },
+        "cx": 9352,
+        "total_gates": 26868,
+        "max_depth": 3109,
+        "depth_sum": 13931,
+        "settings": 144
+      },
+      "r22_joint_portfolio": {
+        "outcomes": {
+          "win": 7,
+          "tie": 17
+        },
+        "cx": 3618,
+        "total_gates": 12764,
+        "max_depth": 2210,
+        "depth_sum": 5633,
+        "settings": 75
+      },
+      "r22_matched_settings": {
+        "outcomes": {
+          "win": 7,
+          "tie": 17
+        },
+        "cx": 3630,
+        "total_gates": 12758,
+        "max_depth": 2224,
+        "depth_sum": 5632,
+        "settings": 72
+      },
+      "r22_strict_pareto": {
+        "outcomes": {
+          "win": 6,
+          "tie": 18
+        },
+        "cx": 3635,
+        "total_gates": 12757,
+        "max_depth": 2224,
+        "depth_sum": 5641,
+        "settings": 72
+      }
+    },
+    "depth": {
+      "conventional": {
+        "outcomes": {
+          "tie": 24
+        },
+        "cx": 3754,
+        "total_gates": 12991,
+        "max_depth": 2296,
+        "depth_sum": 5753,
+        "settings": 72
+      },
+      "r21_repeated": {
+        "outcomes": {
+          "win": 10,
+          "loss": 10,
+          "tie": 4
+        },
+        "cx": 9352,
+        "total_gates": 26868,
+        "max_depth": 3109,
+        "depth_sum": 13931,
+        "settings": 144
+      },
+      "r22_joint_portfolio": {
+        "outcomes": {
+          "win": 10,
+          "tie": 14
+        },
+        "cx": 4059,
+        "total_gates": 14418,
+        "max_depth": 2177,
+        "depth_sum": 6444,
+        "settings": 87
+      },
+      "r22_matched_settings": {
+        "outcomes": {
+          "win": 6,
+          "tie": 18
+        },
+        "cx": 3638,
+        "total_gates": 12768,
+        "max_depth": 2214,
+        "depth_sum": 5612,
+        "settings": 72
+      },
+      "r22_strict_pareto": {
+        "outcomes": {
+          "win": 6,
+          "tie": 18
+        },
+        "cx": 3643,
+        "total_gates": 12767,
+        "max_depth": 2214,
+        "depth_sum": 5621,
+        "settings": 72
+      }
+    }
+  },
+  "certified_observables": {
+    "admitted": 113,
+    "attempted": 144,
+    "hard_admitted": 11,
+    "hard_attempted": 36
+  },
+  "score_components": {
+    "correctness": 2.0,
+    "single_observable_efficiency": 0.7736111111111111,
+    "breadth": 1.25,
+    "joint_readout": 0.6458333333333334,
+    "scalability": 0.6527777777777778,
+    "certified_robustness": 1.0,
+    "reproducibility_and_ci": 0.5,
+    "routing_and_physical_validation": 0.25
+  },
+  "R22_score": 7.072222222222222,
+  "R21_raw_score_without_joint_credit": 6.426388888888889,
+  "local_passed": true,
+  "hosted_ci_passed": false
+}

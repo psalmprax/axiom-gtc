@@ -1,0 +1,23 @@
+{
+  "scope": "Implementation readiness of AXIOM's observable-specialized quantum compiler/simulator, not universal quantum supremacy; 10 is broad independently verified production-quality behavior.",
+  "weights": {
+    "correctness": 2.0,
+    "single_observable_efficiency": 2.0,
+    "breadth": 1.5,
+    "joint_readout": 1.0,
+    "scalability": 1.0,
+    "certified_robustness": 1.0,
+    "reproducibility_and_ci": 0.75,
+    "routing_and_physical_validation": 0.75
+  },
+  "method": {
+    "correctness": "2 times fraction of independently verified candidate and baseline route/product checks; any observed mismatch is excluded from admission and materially reduces score",
+    "single_observable_efficiency": "1.2 times (CX wins + half ties)/comparisons + 0.8 times (depth wins + half ties)/comparisons, raw R21 slice versus strongest conventional comparator; no credit for fallback as a strict improvement",
+    "breadth": "1.5 times tested supported static algorithm families / (static families + unsupported dynamic measurement/reset + whole-state equivalence tasks)",
+    "joint_readout": "0.5 for exact verified joint readout, plus 0.5 times fraction of program-level CX wins over strongest grouped conventional route",
+    "scalability": "0.5 for independently verified 64-wire structured cases, plus 0.5 times marked hard-circuit bounded-observable admission rate",
+    "certified_robustness": "1 for all bounded intervals containing independently checked references, including explicit refusals on insufficient budgets; otherwise fraction protected",
+    "reproducibility_and_ci": "0.5 for reproducible source, receipts and passing local tests; 0.25 for successful hosted CI",
+    "routing_and_physical_validation": "0.25 for independently checked constrained routing, 0.25 for matched encoded real-circuit-noise advantage, 0.25 for physical hardware validation"
+  }
+}
