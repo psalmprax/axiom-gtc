@@ -1,0 +1,9 @@
+{
+  "schema": "axiom-gtc.r36-qsvt-rational-ridge-certificate.v1",
+  "target": "degree-19 retained binary64 Chebyshev coefficient polynomial versus f(x)=(8/5)*sqrt(1/10)*x/(x*x+1/10)",
+  "proof": "Exact integer evaluation at dyadic x=m/32768, m=0..32768. Bound sqrt(1/10) and sqrt(11/10) by adjacent exact rationals with denominator 10^40. Analytic Chebyshev tail derivative bound plus exact coefficient discrepancy gives global Lipschitz bound between grid points.",
+  "grid_error_upper": "37/12500",
+  "uniform_acceptance": "3/1000",
+  "negative_controls": "Mutate a retained odd coefficient by 0.01 and require rejection; reject wrong parity and invalid target degree.",
+  "scope": "A rigorous rational uniform bound for the retained classical polynomial. Actual QSP unitary realization remains numerical, verified by separate gate matrices and coefficient recurrence; no physical noise/hardware credit."
+}
