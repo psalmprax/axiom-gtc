@@ -106,6 +106,18 @@ dense vector on small instances. These are host observations, not repeatable
 hardware quantum speedups; the reversible cost of a physical marking oracle,
 state preparation, and diffusion is not modeled.
 
+A supplemental preregistered **meet-in-the-middle exact direct witness**
+baseline ([protocol](R36_AMPLIFY_MITM_PROTOCOL.md), [receipt](evidence/r36-amplify/mitm.json))
+joined forward prefixes and backward suffixes, verifying every found word.
+It reproduced all 15 reachable cases and the one empty case. On the primary
+12 nontrivial cases, the hindsight minimum of three classical direct methods
+(DP, lexicographic first, meet-in-the-middle) was **0.000808 s** total, versus
+0.462 s for the dense oracle build + k=15. No quantum advantage over these
+structured classical methods. At the two large scale probes, meet-in-the-middle
+took 71.7 ms and 19.0 ms respectively; the DP direct sampler is faster on the
+first, while meet-in-the-middle is much faster on the second. The latter
+produces a witness but does not calculate the exact marked mass.
+
 ### Larger structured-only probes
 
 | Candidate space | Exact marked words | DP states | Estimated Python table payload | Measured table build |
@@ -131,6 +143,7 @@ python -m pytest -q tests/test_amplitude_amplify_r36.py
 python benchmarks/r36_amplify.py
 python benchmarks/r36_amplify_fixed_budget.py
 python benchmarks/verify_r36_amplify.py
+python benchmarks/r36_amplify_mitm.py
 ```
 
 Receipts: [primary](evidence/r36-amplify/receipt.json),
