@@ -1,0 +1,194 @@
+{
+  "scope": "Same R23/R22 fixed-coefficient rubric; separate measured-memory sensitivity; no hardware claim",
+  "strict_fixed_cap_score": 8.838888888888889,
+  "memory_matched_sensitivity_score": 8.93611111111111,
+  "components": {
+    "correctness": 2.0,
+    "single_observable_efficiency": 1.6027777777777776,
+    "breadth": 1.5,
+    "joint_readout": 0.8333333333333333,
+    "scalability": 0.9027777777777778,
+    "certified_robustness": 1.0,
+    "reproducibility_and_ci": 0.5,
+    "routing_and_physical_validation": 0.5
+  },
+  "previous_R23": 8.5125,
+  "single_observable_comparisons": {
+    "cx": {
+      "win": 86,
+      "tie": 56,
+      "loss": 2
+    },
+    "depth": {
+      "win": 95,
+      "tie": 45,
+      "loss": 4
+    }
+  },
+  "joint": {
+    "cx": {
+      "outcomes": {
+        "win": 16,
+        "tie": 8
+      },
+      "vs_r23": {
+        "tie": 7,
+        "win": 17
+      },
+      "exact_conventional": {
+        "cx": 3622,
+        "total_gates": 12427,
+        "max_depth": 2330,
+        "depth_sum": 5633,
+        "settings": 72
+      },
+      "exact_R24": {
+        "cx": 3392,
+        "total_gates": 12038,
+        "max_depth": 2245,
+        "depth_sum": 5425,
+        "settings": 72
+      },
+      "frozen_R23": {
+        "cx": 3529,
+        "total_gates": 12616,
+        "max_depth": 2246,
+        "depth_sum": 5574,
+        "settings": 72
+      },
+      "strict_pareto": {
+        "cx": 3438,
+        "total_gates": 12046,
+        "max_depth": 2139,
+        "depth_sum": 5302,
+        "settings": 72
+      }
+    },
+    "depth": {
+      "outcomes": {
+        "win": 16,
+        "tie": 8
+      },
+      "vs_r23": {
+        "tie": 19,
+        "win": 5
+      },
+      "exact_conventional": {
+        "cx": 3782,
+        "total_gates": 12827,
+        "max_depth": 2278,
+        "depth_sum": 5698,
+        "settings": 72
+      },
+      "exact_R24": {
+        "cx": 3517,
+        "total_gates": 12434,
+        "max_depth": 2097,
+        "depth_sum": 5382,
+        "settings": 72
+      },
+      "frozen_R23": {
+        "cx": 3597,
+        "total_gates": 12603,
+        "max_depth": 2123,
+        "depth_sum": 5352,
+        "settings": 72
+      },
+      "strict_pareto": {
+        "cx": 3530,
+        "total_gates": 12340,
+        "max_depth": 2101,
+        "depth_sum": 5358,
+        "settings": 72
+      }
+    }
+  },
+  "new_route_receipts": 3986,
+  "new_product_checks": 32415,
+  "new_max_error": 9.969802761133906e-14,
+  "full_catalog_cases": 23,
+  "partial_catalog_cases": [
+    {
+      "family": "spin_dynamics",
+      "input_wires": 64,
+      "compatible_subsets": 21,
+      "verified_conventional_group_count": 8,
+      "verified_advanced_group_count": 8
+    }
+  ],
+  "line_cases": 2,
+  "memory_matched_new_admissions": 31,
+  "memory_peaks": [
+    {
+      "family": "QAOA",
+      "wires": 8,
+      "seed": 20261423,
+      "old_bytes": 625824,
+      "new_bytes": 42868
+    },
+    {
+      "family": "QAOA",
+      "wires": 8,
+      "seed": 20261424,
+      "old_bytes": 567956,
+      "new_bytes": 42740
+    },
+    {
+      "family": "hardware_ansatz",
+      "wires": 8,
+      "seed": 20261520,
+      "old_bytes": 440772,
+      "new_bytes": 80100
+    },
+    {
+      "family": "hardware_ansatz",
+      "wires": 8,
+      "seed": 20261521,
+      "old_bytes": 454720,
+      "new_bytes": 80108
+    },
+    {
+      "family": "mixed_radix_arithmetic",
+      "wires": 9,
+      "seed": 20261908,
+      "old_bytes": 598392,
+      "new_bytes": 37584
+    },
+    {
+      "family": "mixed_radix_arithmetic",
+      "wires": 8,
+      "seed": 20261909,
+      "old_bytes": 461736,
+      "new_bytes": 33392
+    },
+    {
+      "family": "dense_noncommuting",
+      "wires": 8,
+      "seed": 20262102,
+      "old_bytes": 511656,
+      "new_bytes": 60628
+    },
+    {
+      "family": "dense_noncommuting",
+      "wires": 8,
+      "seed": 20262103,
+      "old_bytes": 525336,
+      "new_bytes": 60364
+    },
+    {
+      "family": "dense_noncommuting",
+      "wires": 12,
+      "seed": 20262232,
+      "old_bytes": 622728,
+      "new_bytes": 137056
+    },
+    {
+      "family": "hardware_ansatz",
+      "wires": 12,
+      "seed": 20262233,
+      "old_bytes": 516164,
+      "new_bytes": 169188
+    }
+  ],
+  "local_tests": "84 passed, 1 optional torch skipped, 11 subtests passed"
+}
