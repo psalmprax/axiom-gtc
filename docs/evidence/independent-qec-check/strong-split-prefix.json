@@ -1,0 +1,69 @@
+{
+  "scope": "stronger default Tesseract split matched prefix; not full-panel tuning",
+  "rows": [
+    {
+      "axis": "X",
+      "rate": 0.002,
+      "shots": 128,
+      "sample_file": "parallel-shear8-64-full-cross2-X-0.002-0.0-3-291901.npz",
+      "results": {
+        "bounded": {
+          "failures": 1,
+          "logical_bit_failures": 4,
+          "shots": 128,
+          "wilson_95": [
+            0.0013804318928742412,
+            0.04292625943886061
+          ],
+          "decode_seconds": 0.4677677209999729,
+          "prediction_sha256": "511a80ccd1073ac3487a9ae646acb47e8389c2af1fc0a1d695a6d90e61161ca1",
+          "setup_seconds": 0.018956316999947376
+        },
+        "tesseract": {
+          "failures": 0,
+          "logical_bit_failures": 0,
+          "shots": 128,
+          "wilson_95": [
+            0.0,
+            0.029136956273508416
+          ],
+          "decode_seconds": 3.645720868000012,
+          "prediction_sha256": "d230b1076d8a44e49634146ab0c04da0fca8c2cd4c0c838fb5736a8937ca2830",
+          "setup_seconds": 0.029100340000013603
+        }
+      }
+    },
+    {
+      "axis": "Z",
+      "rate": 0.002,
+      "shots": 128,
+      "sample_file": "parallel-shear8-64-full-cross2-Z-0.002-0.0-3-291902.npz",
+      "results": {
+        "bounded": {
+          "failures": 0,
+          "logical_bit_failures": 0,
+          "shots": 128,
+          "wilson_95": [
+            0.0,
+            0.029136956273508416
+          ],
+          "decode_seconds": 0.4665375460000405,
+          "prediction_sha256": "48deda189c92866d4f6dbebae964115cb02c19222696860e4bdd346a38c48e9c",
+          "setup_seconds": 0.01986723700008497
+        },
+        "tesseract": {
+          "failures": 0,
+          "logical_bit_failures": 0,
+          "shots": 128,
+          "wilson_95": [
+            0.0,
+            0.029136956273508416
+          ],
+          "decode_seconds": 23.196866750000027,
+          "prediction_sha256": "48deda189c92866d4f6dbebae964115cb02c19222696860e4bdd346a38c48e9c",
+          "setup_seconds": 0.013120476000040071
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+test_deterministic_fixture (test_independent_csr_chain_r26.IndependentCSRBenchTests.test_deterministic_fixture) ... ok
+test_negative_controls (test_independent_csr_chain_r26.IndependentCSRBenchTests.test_negative_controls) ... ok
+test_receipt_complete_exact_and_threads (test_independent_csr_chain_r26.IndependentCSRBenchTests.test_receipt_complete_exact_and_threads) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.346s
+
+OK
+test_aggregate_budgets_and_recovery (test_csr_chain.CSRChainTests.test_aggregate_budgets_and_recovery) ... ok
+test_hypersparse_validation_and_zero_shortcut (test_csr_chain.CSRChainTests.test_hypersparse_validation_and_zero_shortcut) ... ok
+test_overflow_zero_and_shape_rejection (test_csr_chain.CSRChainTests.test_overflow_zero_and_shape_rejection) ... ok
+test_seeded_rectangular_chains (test_csr_chain.CSRChainTests.test_seeded_rectangular_chains) ... ok
+test_compact_stages_on_int32_prefix (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_compact_stages_on_int32_prefix) ... ok
+test_compact_stages_on_int64_kernels (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_compact_stages_on_int64_kernels) ... ok
+test_fixed_width_and_masked_tail_lane_counts (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_fixed_width_and_masked_tail_lane_counts) ... ok
+test_int32_compact_final_and_intermediate_stages (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_int32_compact_final_and_intermediate_stages) ... ok
+test_int32_prefix_stays_narrow_by_actual_magnitude (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_int32_prefix_stays_narrow_by_actual_magnitude) ... ok
+test_int32_prefix_widens_then_accepts_or_rejects (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_int32_prefix_widens_then_accepts_or_rejects) ... ok
+test_int32_whole_chain_kernel (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_int32_whole_chain_kernel) ... ok
+test_oracle_rejection_model_matches_documented_bound (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_oracle_rejection_model_matches_documented_bound) ... ok
+test_batch_late_overflow_rejects_all_lanes (test_csr_chain_plan.CSRChainPlanTests.test_batch_late_overflow_rejects_all_lanes) ... ok
+test_batch_layout_and_limits (test_csr_chain_plan.CSRChainPlanTests.test_batch_layout_and_limits) ... ok
+test_budgets_overflow_and_empty (test_csr_chain_plan.CSRChainPlanTests.test_budgets_overflow_and_empty) ... ok
+test_compact_i32_batch_certificate_and_fallback (test_csr_chain_plan.CSRChainPlanTests.test_compact_i32_batch_certificate_and_fallback) ... ok
+test_compact_intermediate_dependency_remap (test_csr_chain_plan.CSRChainPlanTests.test_compact_intermediate_dependency_remap) ... ok
+test_invalid_pattern_and_optional_symbol (test_csr_chain_plan.CSRChainPlanTests.test_invalid_pattern_and_optional_symbol) ... ok
+test_large_batch_and_adaptive_pruning_bounds (test_csr_chain_plan.CSRChainPlanTests.test_large_batch_and_adaptive_pruning_bounds) ... ok
+test_mixed_width_prefix_and_arbitrary_lanes (test_csr_chain_plan.CSRChainPlanTests.test_mixed_width_prefix_and_arbitrary_lanes) ... ok
+test_prepared_hypersparse_validation (test_csr_chain_plan.CSRChainPlanTests.test_prepared_hypersparse_validation) ... ok
+test_projected_budgets_and_empty_output (test_csr_chain_plan.CSRChainPlanTests.test_projected_budgets_and_empty_output) ... ok
+test_projected_endpoints_and_lifetime (test_csr_chain_plan.CSRChainPlanTests.test_projected_endpoints_and_lifetime) ... ok
+test_projected_propagation_preserves_output_coordinates (test_csr_chain_plan.CSRChainPlanTests.test_projected_propagation_preserves_output_coordinates) ... ok
+test_projected_structural_zero_pruning_preserves_bounds (test_csr_chain_plan.CSRChainPlanTests.test_projected_structural_zero_pruning_preserves_bounds) ... ok
+test_seeded_rectangular_repeated_vectors (test_csr_chain_plan.CSRChainPlanTests.test_seeded_rectangular_repeated_vectors) ... ok
+test_snapshot_compact_rows_and_lifetime (test_csr_chain_plan.CSRChainPlanTests.test_snapshot_compact_rows_and_lifetime) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.966s
+
+OK

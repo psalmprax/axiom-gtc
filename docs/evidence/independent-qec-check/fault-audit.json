@@ -1,0 +1,86 @@
+{
+  "scope": "deterministic independent Stim faults versus native signatures",
+  "rows": [
+    {
+      "arm": "parallel-shear8-64-full-cross2",
+      "schedule_seed": 0,
+      "rounds": 3,
+      "data": 64,
+      "logical": 12,
+      "results": [
+        {
+          "axis": "X",
+          "checks": 94,
+          "independent_physical_location_checks": 30,
+          "all_final_readout_fault_checks": 64,
+          "zero_noise_shots": 16,
+          "joint_detectors": 224,
+          "split_detectors": 128
+        },
+        {
+          "axis": "Z",
+          "checks": 94,
+          "independent_physical_location_checks": 30,
+          "all_final_readout_fault_checks": 64,
+          "zero_noise_shots": 16,
+          "joint_detectors": 224,
+          "split_detectors": 128
+        }
+      ]
+    },
+    {
+      "arm": "parallel-shear8-64-full",
+      "schedule_seed": 0,
+      "rounds": 3,
+      "data": 64,
+      "logical": 12,
+      "results": [
+        {
+          "axis": "X",
+          "checks": 94,
+          "independent_physical_location_checks": 30,
+          "all_final_readout_fault_checks": 64,
+          "zero_noise_shots": 16,
+          "joint_detectors": 224,
+          "split_detectors": 128
+        },
+        {
+          "axis": "Z",
+          "checks": 94,
+          "independent_physical_location_checks": 30,
+          "all_final_readout_fault_checks": 64,
+          "zero_noise_shots": 16,
+          "joint_detectors": 224,
+          "split_detectors": 128
+        }
+      ]
+    },
+    {
+      "arm": "bb72-native",
+      "schedule_seed": 0,
+      "rounds": 3,
+      "data": 72,
+      "logical": 12,
+      "results": [
+        {
+          "axis": "X",
+          "checks": 102,
+          "independent_physical_location_checks": 30,
+          "all_final_readout_fault_checks": 72,
+          "zero_noise_shots": 16,
+          "joint_detectors": 252,
+          "split_detectors": 144
+        },
+        {
+          "axis": "Z",
+          "checks": 102,
+          "independent_physical_location_checks": 30,
+          "all_final_readout_fault_checks": 72,
+          "zero_noise_shots": 16,
+          "joint_detectors": 252,
+          "split_detectors": 144
+        }
+      ]
+    }
+  ]
+}

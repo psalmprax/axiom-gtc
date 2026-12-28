@@ -1,0 +1,135 @@
+{
+  "scope": "independent Stim fixed CSS circuit memory, matched joint/split shots",
+  "versions": {
+    "tesseract-decoder": "0.1.1.dev20261214041958",
+    "stim": "1.15.0",
+    "pymatching": "2.3.1",
+    "ldpc": "2.4.0"
+  },
+  "rows": [
+    {
+      "arm": "parallel-shear8-64-full-cross2",
+      "axis": "X",
+      "rounds": 3,
+      "seed": 293301,
+      "schedule_seed": 0,
+      "profile": {
+        "cnot": 0.002,
+        "prep": 0.002,
+        "readout": 0.002,
+        "idle": 0.002,
+        "correlated_idle": 0.0001
+      },
+      "data": 64,
+      "logical": 12,
+      "total_wires": 128,
+      "shots": 100,
+      "joint_detectors": 224,
+      "split_detectors": 128,
+      "detector_sha256": "3811e70da58401179f74abe0c93b41ac2114bd5134d212520aee107711973ead",
+      "truth_sha256": "cb87ea4ec9318ffe3306bab88ae99672fb3df10ad097a746a888011c95de2af2",
+      "stim_circuit_sha256": "2a30c3893a66ff29b319a1cabaa88a4968e263b2eb5723c60c52926445be424d",
+      "results": {
+        "axiom_split": {
+          "failures": 0,
+          "logical_bit_failures": 0,
+          "shots": 100,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "decode_seconds": 0.9729176750001898,
+          "prediction_sha256": "cb87ea4ec9318ffe3306bab88ae99672fb3df10ad097a746a888011c95de2af2",
+          "setup_seconds": 0.6951140640001086,
+          "invalid_syndromes": 0
+        },
+        "tesseract_split": {
+          "failures": 0,
+          "logical_bit_failures": 0,
+          "shots": 100,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "decode_seconds": 0.3683893760000956,
+          "prediction_sha256": "cb87ea4ec9318ffe3306bab88ae99672fb3df10ad097a746a888011c95de2af2",
+          "setup_seconds": 0.03709086300000308,
+          "config": "bounded"
+        },
+        "pymatching_split": {
+          "status": "refused",
+          "reason": "Failed to decompose errors into graphlike components with at most two symptoms.\nThe error component that failed to decompose is 'D0, D1, D2, D8, D12, D13, D24, D25'.\n\nIn Python, you can ignore this error by passing `ignore_decomposition_failures=True` to `stim.Circuit.detector_error_model(...)`.\nFrom the command line, you can ignore this error by passing the flag `--ignore_decomposition_failures` "
+        }
+      },
+      "paired_vs_native": {
+        "tesseract_split": {
+          "rescued": 0,
+          "regressed": 0
+        }
+      },
+      "sample_file": "parallel-shear8-64-full-cross2-X-0.002-0.0001-3-293301.npz"
+    },
+    {
+      "arm": "parallel-shear8-64-full-cross2",
+      "axis": "Z",
+      "rounds": 3,
+      "seed": 293302,
+      "schedule_seed": 0,
+      "profile": {
+        "cnot": 0.002,
+        "prep": 0.002,
+        "readout": 0.002,
+        "idle": 0.002,
+        "correlated_idle": 0.0001
+      },
+      "data": 64,
+      "logical": 12,
+      "total_wires": 128,
+      "shots": 100,
+      "joint_detectors": 224,
+      "split_detectors": 128,
+      "detector_sha256": "bfd9019fffe46a08ee72531b734e41435f3d0918b868552a1f798ba8fe76f30e",
+      "truth_sha256": "1f03829026b429edac57f414e5daf1f72e1501ce724203338167a073755adbec",
+      "stim_circuit_sha256": "455ad291df0c077e8840c9d8458cba4651e0e3b86ae53444913acfa1fd3908bb",
+      "results": {
+        "axiom_split": {
+          "failures": 0,
+          "logical_bit_failures": 0,
+          "shots": 100,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "decode_seconds": 0.8578853470000922,
+          "prediction_sha256": "1f03829026b429edac57f414e5daf1f72e1501ce724203338167a073755adbec",
+          "setup_seconds": 0.6961055899998883,
+          "invalid_syndromes": 0
+        },
+        "tesseract_split": {
+          "failures": 0,
+          "logical_bit_failures": 0,
+          "shots": 100,
+          "wilson_95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ],
+          "decode_seconds": 0.4135894000000917,
+          "prediction_sha256": "1f03829026b429edac57f414e5daf1f72e1501ce724203338167a073755adbec",
+          "setup_seconds": 0.026614956000003076,
+          "config": "bounded"
+        },
+        "pymatching_split": {
+          "status": "refused",
+          "reason": "Failed to decompose errors into graphlike components with at most two symptoms.\nThe error component that failed to decompose is 'D0, D1, D2, D5, D23, D29, D38, D47'.\n\nIn Python, you can ignore this error by passing `ignore_decomposition_failures=True` to `stim.Circuit.detector_error_model(...)`.\nFrom the command line, you can ignore this error by passing the flag `--ignore_decomposition_failures` "
+        }
+      },
+      "paired_vs_native": {
+        "tesseract_split": {
+          "rescued": 0,
+          "regressed": 0
+        }
+      },
+      "sample_file": "parallel-shear8-64-full-cross2-Z-0.002-0.0001-3-293302.npz"
+    }
+  ]
+}

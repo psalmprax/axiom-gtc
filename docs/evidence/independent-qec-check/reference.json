@@ -1,0 +1,94 @@
+{
+  "scope": "upstream README public surface-code example; statistical replication on independent samples, matched shots both decoders",
+  "versions": {
+    "tesseract-decoder": "0.1.1.dev20261214041958",
+    "stim": "1.15.0",
+    "pymatching": "2.3.1"
+  },
+  "rows": [
+    {
+      "distance": 3,
+      "shots": 30000,
+      "seed": 290104,
+      "reference_reported_failures": 42,
+      "reference_shots": 10000,
+      "reference_wilson_95": [
+        0.0031088769681385277,
+        0.005671895816224385
+      ],
+      "tesseract": {
+        "failures": 130,
+        "wilson_95": [
+          0.0036508526081520934,
+          0.005142736678833308
+        ],
+        "seconds": 4.560533779000025
+      },
+      "pymatching": {
+        "failures": 193,
+        "wilson_95": [
+          0.005589680503715551,
+          0.007403371047891232
+        ],
+        "seconds": 0.008803302000046642
+      },
+      "tesseract_reference_intervals_overlap": true
+    },
+    {
+      "distance": 5,
+      "shots": 30000,
+      "seed": 290106,
+      "reference_reported_failures": 10,
+      "reference_shots": 10000,
+      "reference_wilson_95": [
+        0.0005432859864972464,
+        0.0018399443874379962
+      ],
+      "tesseract": {
+        "failures": 28,
+        "wilson_95": [
+          0.0006458498191567366,
+          0.0013486100870130984
+        ],
+        "seconds": 41.62011369199996
+      },
+      "pymatching": {
+        "failures": 58,
+        "wilson_95": [
+          0.0014959863049228278,
+          0.0024982175367809977
+        ],
+        "seconds": 0.0363003209999988
+      },
+      "tesseract_reference_intervals_overlap": true
+    },
+    {
+      "distance": 7,
+      "shots": 30000,
+      "seed": 290108,
+      "reference_reported_failures": 5,
+      "reference_shots": 10000,
+      "reference_wilson_95": [
+        0.00021358842616382576,
+        0.0011700259461420934
+      ],
+      "tesseract": {
+        "failures": 11,
+        "wilson_95": [
+          0.00020475977960757562,
+          0.0006565118964263314
+        ],
+        "seconds": 153.07183040999996
+      },
+      "pymatching": {
+        "failures": 23,
+        "wilson_95": [
+          0.0005109468673172234,
+          0.0011502223829302797
+        ],
+        "seconds": 0.05430503000002318
+      },
+      "tesseract_reference_intervals_overlap": true
+    }
+  ]
+}
