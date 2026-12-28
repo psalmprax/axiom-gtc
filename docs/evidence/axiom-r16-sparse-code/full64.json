@@ -1,0 +1,621 @@
+{
+  "schema": "axiom.r16.sparse-geometry-physical/v1",
+  "arm": "full64",
+  "profiles": [
+    {
+      "cnot": 6e-06,
+      "prep": 2e-06,
+      "readout": 8e-06,
+      "idle": 4e-06,
+      "correlated_idle": 2e-06
+    },
+    {
+      "cnot": 1e-07,
+      "prep": 1e-07,
+      "readout": 1e-07,
+      "idle": 1e-07,
+      "correlated_idle": 1e-07
+    },
+    {
+      "cnot": 1e-05,
+      "prep": 2e-06,
+      "readout": 3e-06,
+      "idle": 1e-05,
+      "correlated_idle": 5e-06
+    },
+    {
+      "cnot": 3e-05,
+      "prep": 1e-05,
+      "readout": 4e-05,
+      "idle": 5e-07,
+      "correlated_idle": 2e-07
+    }
+  ],
+  "evidence": {
+    "candidate_id": 1,
+    "distance_lower": 6,
+    "dx": {
+      "lower": 6,
+      "upper": 6,
+      "witness": 18146506309888,
+      "receipts": [
+        {
+          "half": 1,
+          "enumerated": 65,
+          "syndromes": 65,
+          "lower": 3,
+          "upper": null,
+          "witness": null
+        },
+        {
+          "half": 2,
+          "enumerated": 2081,
+          "syndromes": 2081,
+          "lower": 5,
+          "upper": null,
+          "witness": null
+        },
+        {
+          "half": 3,
+          "enumerated": 43745,
+          "syndromes": 42849,
+          "lower": null,
+          "upper": 6,
+          "witness": 18146506309888
+        }
+      ]
+    },
+    "dz": {
+      "lower": 6,
+      "upper": 6,
+      "witness": 4297203729,
+      "receipts": [
+        {
+          "half": 1,
+          "enumerated": 65,
+          "syndromes": 65,
+          "lower": 3,
+          "upper": null,
+          "witness": null
+        },
+        {
+          "half": 2,
+          "enumerated": 2081,
+          "syndromes": 2081,
+          "lower": 5,
+          "upper": null,
+          "witness": null
+        },
+        {
+          "half": 3,
+          "enumerated": 43745,
+          "syndromes": 42849,
+          "lower": null,
+          "upper": 6,
+          "witness": 4297203729
+        }
+      ]
+    },
+    "active": 64,
+    "geometry": [
+      1,
+      32
+    ],
+    "rich_probes": [],
+    "guarded_basis_probes": {
+      "Z4": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z1": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z5": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z0": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z17": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z16": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z9": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z8": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z19": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z12": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z13": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z7": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z20": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z11": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z2": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z6": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z10": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z21": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z15": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      },
+      "Z24": {
+        "ticks": 19,
+        "cnot": 38,
+        "rejected_singletons": 167
+      },
+      "Z3": {
+        "ticks": 19,
+        "cnot": 32,
+        "rejected_singletons": 155
+      }
+    },
+    "circuit_variant": {
+      "axes": "ZX",
+      "seeds": [
+        3,
+        9
+      ],
+      "ticks": 48,
+      "cnot": 536,
+      "score": 1.4567204813970882,
+      "train": [
+        {
+          "lower": 0.002174684203993909,
+          "upper": 0.0022133653691956906,
+          "known_mass": 0.9999613188347982,
+          "first_order_ticks": 48.095563251342405,
+          "first_order_cnots": 536.8815257204182
+        },
+        {
+          "lower": 0.004404530116502412,
+          "upper": 0.004734418334099575,
+          "known_mass": 0.9996701117824028,
+          "first_order_ticks": 48.32348666807243,
+          "first_order_cnots": 539.2772463937894
+        },
+        {
+          "lower": 0.010342627170375518,
+          "upper": 0.01122541393894797,
+          "known_mass": 0.9991172132314275,
+          "first_order_ticks": 48.41115758066497,
+          "first_order_cnots": 539.4124872186418
+        },
+        {
+          "lower": 0.0029285574201885073,
+          "upper": 0.00301629202560251,
+          "known_mass": 0.999912265394586,
+          "first_order_ticks": 48.17528736144643,
+          "first_order_cnots": 537.8122475018059
+        }
+      ]
+    },
+    "base_counts": {
+      "cnot": 536,
+      "prep": 52,
+      "readout": 52,
+      "idle": 2539,
+      "correlated_idle": 3718
+    },
+    "base_ticks": 48,
+    "raw_base_faults": {
+      "mechanisms": 26915,
+      "ordinary": 15761,
+      "ordinary_outside_r1": 3248,
+      "ordinary_outside_r2": 2416,
+      "correlated_outside_r2": 0
+    },
+    "training_bound": [
+      {
+        "lower": 0.002174684203993909,
+        "upper": 0.0022154554394558873,
+        "known_mass": 0.999959228764538,
+        "first_order_ticks": 48.106038431482936,
+        "first_order_cnots": 536.914454525176
+      },
+      {
+        "lower": 0.004404530116502412,
+        "upper": 0.0047410744766305,
+        "known_mass": 0.9996634556398719,
+        "first_order_ticks": 48.34239710950903,
+        "first_order_cnots": 539.3366859309712
+      },
+      {
+        "lower": 0.010342627170375518,
+        "upper": 0.011290641863272588,
+        "known_mass": 0.9990519853071029,
+        "first_order_ticks": 48.477684958161916,
+        "first_order_cnots": 539.6216262863632
+      },
+      {
+        "lower": 0.0029285574201885073,
+        "upper": 0.003018781620400715,
+        "known_mass": 0.9999097757997878,
+        "first_order_ticks": 48.183479865329176,
+        "first_order_cnots": 537.8379960499143
+      }
+    ]
+  },
+  "capacity": [
+    {
+      "weight": 2,
+      "trials": 8192,
+      "counts": {
+        "failure": 0,
+        "logical": 0
+      }
+    },
+    {
+      "weight": 3,
+      "trials": 8192,
+      "counts": {
+        "failure": 102,
+        "logical": 102
+      }
+    },
+    {
+      "weight": 4,
+      "trials": 8192,
+      "counts": {
+        "failure": 3248,
+        "logical": 122
+      }
+    },
+    {
+      "p": 0.005,
+      "trials": 12000,
+      "counts": {
+        "failure": 3,
+        "logical": 1
+      }
+    },
+    {
+      "p": 0.01,
+      "trials": 12000,
+      "counts": {
+        "failure": 18,
+        "logical": 1
+      }
+    },
+    {
+      "p": 0.02,
+      "trials": 12000,
+      "counts": {
+        "failure": 244,
+        "logical": 23
+      }
+    }
+  ],
+  "compact": {
+    "strict_success": 21,
+    "trials": 32
+  },
+  "stochastic": [
+    {
+      "profile": 0,
+      "cycles": 3,
+      "seed": 15202803,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 291876,
+        "cnot": 3257120,
+        "recovery_gates": 170,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 37,
+        "final_failures": 9,
+        "outside_radius1": 3,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5950,
+        "Z13": 3,
+        "Z": 23,
+        "ZX": 15,
+        "Z0": 4,
+        "Z7": 1,
+        "Z1": 2,
+        "Z5": 1,
+        "Z8": 1
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 0,
+      "cycles": 8,
+      "seed": 15202808,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 587851,
+        "cnot": 6555508,
+        "recovery_gates": 351,
+        "unknown": 3,
+        "retries": 0,
+        "cycle_failures": 76,
+        "final_failures": 12,
+        "outside_radius1": 8,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11846,
+        "ZX": 44,
+        "Z": 61,
+        "Z4": 11,
+        "Z13": 3,
+        "Z2": 2,
+        "Z1": 11,
+        "Z5": 5,
+        "Z16": 4,
+        "Z0": 4,
+        "Z20": 2,
+        "Z6": 1,
+        "Z12": 1,
+        "Z8": 2,
+        "Z19": 1,
+        "Z17": 2
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 1,
+      "cycles": 3,
+      "seed": 15202903,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 288067,
+        "cnot": 3216568,
+        "recovery_gates": 4,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 1,
+        "final_failures": 1,
+        "outside_radius1": 1,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5999,
+        "Z1": 1
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 1,
+      "cycles": 8,
+      "seed": 15202908,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 576374,
+        "cnot": 6435816,
+        "recovery_gates": 8,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 0,
+        "final_failures": 0,
+        "outside_radius1": 0,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11995,
+        "Z": 2,
+        "ZX": 1,
+        "Z1": 2
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 2,
+      "cycles": 3,
+      "seed": 15203003,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 301840,
+        "cnot": 3359016,
+        "recovery_gates": 451,
+        "unknown": 2,
+        "retries": 0,
+        "cycle_failures": 112,
+        "final_failures": 41,
+        "outside_radius1": 19,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5819,
+        "Z13": 5,
+        "Z": 64,
+        "ZX": 53,
+        "Z0": 10,
+        "Z4": 12,
+        "Z12": 2,
+        "Z1": 15,
+        "Z17": 3,
+        "Z6": 1,
+        "Z19": 3,
+        "Z8": 3,
+        "Z16": 5,
+        "Z10": 1,
+        "Z5": 2,
+        "Z9": 1,
+        "Z7": 1
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 2,
+      "cycles": 8,
+      "seed": 15203008,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 602353,
+        "cnot": 6701238,
+        "recovery_gates": 936,
+        "unknown": 7,
+        "retries": 0,
+        "cycle_failures": 212,
+        "final_failures": 31,
+        "outside_radius1": 16,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11654,
+        "Z": 112,
+        "Z1": 30,
+        "ZX": 95,
+        "Z17": 13,
+        "Z8": 3,
+        "Z20": 3,
+        "Z12": 3,
+        "Z5": 11,
+        "Z4": 27,
+        "Z16": 9,
+        "Z10": 4,
+        "Z0": 10,
+        "Z19": 5,
+        "Z6": 3,
+        "Z21": 1,
+        "Z13": 5,
+        "Z9": 7,
+        "Z11": 3,
+        "Z24": 1,
+        "Z7": 1
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 3,
+      "cycles": 3,
+      "seed": 15203103,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 294377,
+        "cnot": 3285228,
+        "recovery_gates": 184,
+        "unknown": 5,
+        "retries": 0,
+        "cycle_failures": 22,
+        "final_failures": 8,
+        "outside_radius1": 7,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 1
+      },
+      "probe_actions": {
+        "none": 5920,
+        "ZX": 28,
+        "Z": 41,
+        "Z1": 2,
+        "Z9": 1,
+        "Z2": 1,
+        "Z0": 1,
+        "Z13": 1,
+        "Z4": 1,
+        "Z5": 2,
+        "Z20": 1,
+        "Z8": 1
+      },
+      "direct_replays": 16
+    },
+    {
+      "profile": 3,
+      "cycles": 8,
+      "seed": 15203108,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 586742,
+        "cnot": 6548170,
+        "recovery_gates": 442,
+        "unknown": 16,
+        "retries": 1,
+        "cycle_failures": 56,
+        "final_failures": 10,
+        "outside_radius1": 7,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 1
+      },
+      "probe_actions": {
+        "none": 11866,
+        "ZX": 55,
+        "Z": 59,
+        "Z5": 6,
+        "Z13": 4,
+        "Z12": 1,
+        "Z4": 1,
+        "Z0": 4,
+        "Z16": 1,
+        "Z20": 1,
+        "Z1": 1,
+        "Z17": 1
+      },
+      "direct_replays": 16
+    }
+  ],
+  "filter_stats": {
+    "pruned_updates": 4843,
+    "updated": 4918,
+    "cache_hits": 67093,
+    "model_miss": 21
+  }
+}

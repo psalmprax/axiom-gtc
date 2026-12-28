@@ -62,7 +62,7 @@ class Run:
 
     def execute(self,initial,p,rate,seed,verify=False):
         m=self.m;ix,iz=initial;rng=Random(seed);rb=Random(rng.getrandbits(64));rp=Random(rng.getrandbits(64));rc=Random(rng.getrandbits(64));rr=Random(rng.getrandbits(64))
-        base,_=self.stage(m.base,ix,iz,quotient(self.code,ix,iz)&((1<<52)-1),p,rb,verify)
+        base,_=self.stage(m.base,ix,iz,getattr(self,'base_response',lambda j:j&((1<<52)-1))(quotient(self.code,ix,iz)),p,rb,verify)
         h=base.history;x,z=base.x,base.z;ticks=base.ticks;cnots=base.cnots;retries=base.retries;aborted=base.aborted
         a=m.actions.get(h,'none');q=r=0;b='none'
         if not aborted and a!='none':

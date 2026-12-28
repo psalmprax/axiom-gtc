@@ -49,7 +49,7 @@ class SpacetimeDecoder:
     normalized beam is conditional on the truncated channel, not a rigorous
     probability bound for unmodeled events.
     """
-    def __init__(self,model,*,beam=128,recovery_rate=1e-4,cache_size=8192,mode='stateful'):
+    def __init__(self,model,*,beam=128,recovery_rate=1e-4,cache_size=8192,mode='stateful',incoming_response=None):
         if not isinstance(beam,int) or not 1<=beam<=2048 or not 0<=recovery_rate<1:
             raise ValueError("beam/recovery domain")
         if mode not in ('stateful','static'):raise ValueError("filter mode")
@@ -59,12 +59,13 @@ class SpacetimeDecoder:
         self.one_cache=OrderedDict();self.clean_cache=OrderedDict();self.filter_cache=OrderedDict()
         self.pg={};self.cg={};self.weight_cache={};self.static_prior=None
         self.ns=len(self.code.sx)+len(self.code.sz);self.mask=(1<<self.ns)-1
+        self.incoming_response=(lambda j:j&self.mask) if incoming_response is None else incoming_response
         # The frozen R12 base has one complete Z then X measurement group,
         # so a clean incoming Pauli frame contributes its measured syndrome.
         for q in range(self.code.n):
             for x,z in [(1<<q,0),(0,1<<q)]:
                 r=model.base.execute(x,z)
-                if (r.history,r.x,r.z)!=(quotient(self.code,x,z)&self.mask,x,z):
+                if (r.history,r.x,r.z)!=(self.incoming_response(quotient(self.code,x,z)),x,z):
                     raise ValueError("unsupported base response geometry")
         self.single_paulis=tuple((quotient(self.code,x,z),x,z) for q in range(self.code.n)
                  for x,z in [(1<<q,0),(0,1<<q),(1<<q,1<<q)])
@@ -163,7 +164,7 @@ class SpacetimeDecoder:
             if j==0:
                 paths=self.clean_transition(h,q,r,a,b)
             else:
-                h0=h^(j&self.mask);q0=q^(0 if first is None else first.observe(j));r0=r^(0 if confirm is None else confirm.observe(j))
+                h0=h^self.incoming_response(j);q0=q^(0 if first is None else first.observe(j));r0=r^(0 if confirm is None else confirm.observe(j))
                 paths=self.one_transition(a,b,h0,q0,r0)
             for delta,mass,x,z in paths:
                 self._add(masses,reps,j^delta,hypothesis.x^x,hypothesis.z^z,hypothesis.probability*mass)
