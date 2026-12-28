@@ -1,0 +1,1879 @@
+{
+  "scope": "new quantum-channel and classical recurrent architectures trained from scratch on pinned character corpus",
+  "torch": "2.8.0+cpu",
+  "steps": 600,
+  "batch": 16,
+  "splits": [
+    0,
+    94846,
+    115170,
+    135495
+  ],
+  "selection": "minimum validation NLL only",
+  "ngram": [
+    {
+      "order": 2,
+      "smoothing": 0.1,
+      "targets": 20324,
+      "perplexity": 9.229395755632085,
+      "accuracy": 0.31450501869710684
+    },
+    {
+      "order": 3,
+      "smoothing": 0.1,
+      "targets": 20324,
+      "perplexity": 5.783939129746518,
+      "accuracy": 0.44710686872662864
+    }
+  ],
+  "rows": [
+    {
+      "mode": "i31",
+      "seed": 942101,
+      "params": 3472,
+      "best_update": 600,
+      "train_seconds": 22.209004377999804,
+      "steps": 600,
+      "history": [
+        {
+          "update": 100,
+          "train_seconds": 3.9209908500005213,
+          "mean_train_objective": 3.1275571513175966,
+          "validation": {
+            "nll": 3.011634661856525,
+            "perplexity": 20.320590084019404,
+            "accuracy": 0.17699158588791025,
+            "targets": 20323,
+            "group_nll": [
+              3.0103658700918223,
+              3.008550493044442,
+              3.0159908368481507
+            ],
+            "worst_group_nll": 3.0159908368481507,
+            "group_accuracy": [
+              0.18019480519480519,
+              0.17621015348288074,
+              0.1745680106335844
+            ],
+            "conditional_entropy_nats": 3.2127529663851786,
+            "marginal_entropy_nats": 3.2133716898050046,
+            "predictive_context_information_nats": 0.0006187234198260505,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.6369632060000185
+          },
+          "game_weights": null
+        },
+        {
+          "update": 200,
+          "train_seconds": 7.484484412000825,
+          "mean_train_objective": 2.943182227611542,
+          "validation": {
+            "nll": 2.905655759400237,
+            "perplexity": 18.27722518550392,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.9019139772885807,
+              2.902297433179835,
+              2.912761110760158
+            ],
+            "worst_group_nll": 2.912761110760158,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.1022343017813374,
+            "marginal_entropy_nats": 3.1029208300098663,
+            "predictive_context_information_nats": 0.0006865282285288821,
+            "max_probability_mass_error": 5.960464477539062e-07,
+            "seconds": 0.6226305779999848
+          },
+          "game_weights": null
+        },
+        {
+          "update": 300,
+          "train_seconds": 11.413270013000329,
+          "mean_train_objective": 2.8704946041107178,
+          "validation": {
+            "nll": 2.8630641461803013,
+            "perplexity": 17.515113664501673,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.85691539849976,
+              2.860106867910698,
+              2.8721768964148575
+            ],
+            "worst_group_nll": 2.8721768964148575,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.0222940748582947,
+            "marginal_entropy_nats": 3.0231870158708505,
+            "predictive_context_information_nats": 0.0008929410125557702,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.4871386209999855
+          },
+          "game_weights": null
+        },
+        {
+          "update": 400,
+          "train_seconds": 14.667938695000089,
+          "mean_train_objective": 2.8329497623443602,
+          "validation": {
+            "nll": 2.8443090019044,
+            "perplexity": 17.189676530384205,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8363473705305258,
+              2.8419003086923285,
+              2.854686984387692
+            ],
+            "worst_group_nll": 2.854686984387692,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.969577642430503,
+            "marginal_entropy_nats": 2.970782132363436,
+            "predictive_context_information_nats": 0.0012044899329328729,
+            "max_probability_mass_error": 5.960464477539062e-07,
+            "seconds": 0.6413963239999703
+          },
+          "game_weights": null
+        },
+        {
+          "update": 500,
+          "train_seconds": 18.500631546999784,
+          "mean_train_objective": 2.823068344593048,
+          "validation": {
+            "nll": 2.8347366889360845,
+            "perplexity": 17.02591659790433,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8257847845624724,
+              2.8331055534209666,
+              2.845327543800364
+            ],
+            "worst_group_nll": 2.845327543800364,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.9405963710881005,
+            "marginal_entropy_nats": 2.9421277791746947,
+            "predictive_context_information_nats": 0.0015314080865942437,
+            "max_probability_mass_error": 5.960464477539062e-07,
+            "seconds": 0.47208309099994494
+          },
+          "game_weights": null
+        },
+        {
+          "update": 600,
+          "train_seconds": 22.209004377999804,
+          "mean_train_objective": 2.810614378452301,
+          "validation": {
+            "nll": 2.827772231632956,
+            "perplexity": 16.907752281496272,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8178223764178605,
+              2.8264699978698946,
+              2.8390326296415203
+            ],
+            "worst_group_nll": 2.8390326296415203,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.9215972177079648,
+            "marginal_entropy_nats": 2.923533999727763,
+            "predictive_context_information_nats": 0.001936782019798411,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.5840639319999354
+          },
+          "game_weights": null
+        }
+      ],
+      "validation": {
+        "nll": 2.827772231632956,
+        "perplexity": 16.907752281496272,
+        "accuracy": 0.19967524479653595,
+        "targets": 20323,
+        "group_nll": [
+          2.8178223764178605,
+          2.8264699978698946,
+          2.8390326296415203
+        ],
+        "worst_group_nll": 2.8390326296415203,
+        "group_accuracy": [
+          0.20144628099173553,
+          0.19893742621015348,
+          0.1986412642150347
+        ],
+        "conditional_entropy_nats": 2.9215972177079648,
+        "marginal_entropy_nats": 2.923533999727763,
+        "predictive_context_information_nats": 0.001936782019798411,
+        "max_probability_mass_error": 7.152557373046875e-07,
+        "seconds": 0.6525089560000197
+      },
+      "test": {
+        "nll": 2.8135866804447636,
+        "perplexity": 16.669599652787408,
+        "accuracy": 0.20035426097224956,
+        "targets": 20324,
+        "group_nll": [
+          2.8004433903249404,
+          2.8137888182152544,
+          2.826535476711609
+        ],
+        "worst_group_nll": 2.826535476711609,
+        "group_accuracy": [
+          0.19967532467532467,
+          0.2020365997638725,
+          0.1993502658003544
+        ],
+        "conditional_entropy_nats": 2.921427973693809,
+        "marginal_entropy_nats": 2.9233971283547433,
+        "predictive_context_information_nats": 0.0019691546609341692,
+        "max_probability_mass_error": 7.152557373046875e-07,
+        "seconds": 0.5960768280000366
+      },
+      "weights_file": "i31-942101.npz",
+      "weights_sha256": "4543a6a2aa051c88e90a7d4803fcf5ea9bc73952fe49552130073fc169c02663",
+      "reload_error": 0.0
+    },
+    {
+      "mode": "i31-game",
+      "seed": 942101,
+      "params": 3472,
+      "best_update": 600,
+      "train_seconds": 22.691781197998694,
+      "steps": 600,
+      "history": [
+        {
+          "update": 100,
+          "train_seconds": 3.7868285999992395,
+          "mean_train_objective": 3.127623620033264,
+          "validation": {
+            "nll": 3.0116631101917894,
+            "perplexity": 20.321168179201766,
+            "accuracy": 0.1767947645524775,
+            "targets": 20323,
+            "group_nll": [
+              3.0104184967004985,
+              3.0085676704415745,
+              3.0160063683167992
+            ],
+            "worst_group_nll": 3.0160063683167992,
+            "group_accuracy": [
+              0.18019480519480519,
+              0.17576741440377805,
+              0.17442032196130558
+            ],
+            "conditional_entropy_nats": 3.212781912517499,
+            "marginal_entropy_nats": 3.2134004635301787,
+            "predictive_context_information_nats": 0.0006185510126797134,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.5292560909999793
+          },
+          "game_weights": [
+            0.30904950095120853,
+            0.34320950681053586,
+            0.3477409922382555
+          ]
+        },
+        {
+          "update": 200,
+          "train_seconds": 7.146278701999904,
+          "mean_train_objective": 2.9430867195129395,
+          "validation": {
+            "nll": 2.9056857333891632,
+            "perplexity": 18.277773035059813,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.902036993393791,
+              2.9022864935108172,
+              2.912738917796831
+            ],
+            "worst_group_nll": 2.912738917796831,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.102193018524611,
+            "marginal_entropy_nats": 3.1028771129034403,
+            "predictive_context_information_nats": 0.0006840943788293252,
+            "max_probability_mass_error": 5.960464477539062e-07,
+            "seconds": 0.4513608810000278
+          },
+          "game_weights": [
+            0.33339621324010815,
+            0.3253115409425105,
+            0.3412922458173813
+          ]
+        },
+        {
+          "update": 300,
+          "train_seconds": 10.98948721399961,
+          "mean_train_objective": 2.8707007789611816,
+          "validation": {
+            "nll": 2.863150533315663,
+            "perplexity": 17.516626810353905,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8571795493962493,
+              2.860100891401523,
+              2.8721778203704793
+            ],
+            "worst_group_nll": 2.8721778203704793,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.0223299261573895,
+            "marginal_entropy_nats": 3.023215440156335,
+            "predictive_context_information_nats": 0.0008855139989454308,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.6548176820000435
+          },
+          "game_weights": [
+            0.2984678913453699,
+            0.3288722670827546,
+            0.37265984157187554
+          ]
+        },
+        {
+          "update": 400,
+          "train_seconds": 15.180968242999484,
+          "mean_train_objective": 2.8329046773910522,
+          "validation": {
+            "nll": 2.8445802439046894,
+            "perplexity": 17.194339725029163,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8370190995361617,
+              2.8419015607417264,
+              2.8548276329688425
+            ],
+            "worst_group_nll": 2.8548276329688425,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.9695448492655308,
+            "marginal_entropy_nats": 2.9707270568631756,
+            "predictive_context_information_nats": 0.0011822075976448687,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.6012025500000391
+          },
+          "game_weights": [
+            0.3062062604854992,
+            0.324108364308122,
+            0.3696853752063786
+          ]
+        },
+        {
+          "update": 500,
+          "train_seconds": 19.33502980199887,
+          "mean_train_objective": 2.82344242811203,
+          "validation": {
+            "nll": 2.8352907624986354,
+            "perplexity": 17.0353528221092,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8268802467175047,
+              2.833304570726127,
+              2.8456951474319476
+            ],
+            "worst_group_nll": 2.8456951474319476,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.9405551662782794,
+            "marginal_entropy_nats": 2.942040181001159,
+            "predictive_context_information_nats": 0.0014850147228795407,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.48187307199998486
+          },
+          "game_weights": [
+            0.29550299344761044,
+            0.3198161440667646,
+            0.3846808624856249
+          ]
+        },
+        {
+          "update": 600,
+          "train_seconds": 22.691781197998694,
+          "mean_train_objective": 2.812364943027496,
+          "validation": {
+            "nll": 2.8287745725743116,
+            "perplexity": 16.92470811017535,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.819604542629778,
+              2.826988256245042,
+              2.8397390094892856
+            ],
+            "worst_group_nll": 2.8397390094892856,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.9218105603953437,
+            "marginal_entropy_nats": 2.923657107942961,
+            "predictive_context_information_nats": 0.001846547547617483,
+            "max_probability_mass_error": 5.960464477539062e-07,
+            "seconds": 0.6251936319999913
+          },
+          "game_weights": [
+            0.2358570899484004,
+            0.3475197791881102,
+            0.4166231308634893
+          ]
+        }
+      ],
+      "validation": {
+        "nll": 2.8287745725743116,
+        "perplexity": 16.92470811017535,
+        "accuracy": 0.19967524479653595,
+        "targets": 20323,
+        "group_nll": [
+          2.819604542629778,
+          2.826988256245042,
+          2.8397390094892856
+        ],
+        "worst_group_nll": 2.8397390094892856,
+        "group_accuracy": [
+          0.20144628099173553,
+          0.19893742621015348,
+          0.1986412642150347
+        ],
+        "conditional_entropy_nats": 2.9218105603953437,
+        "marginal_entropy_nats": 2.923657107942961,
+        "predictive_context_information_nats": 0.001846547547617483,
+        "max_probability_mass_error": 5.960464477539062e-07,
+        "seconds": 0.6259051349999254
+      },
+      "test": {
+        "nll": 2.8147843076919528,
+        "perplexity": 16.68957557900044,
+        "accuracy": 0.20035426097224956,
+        "targets": 20324,
+        "group_nll": [
+          2.802519594482998,
+          2.814424665646964,
+          2.827416119741675
+        ],
+        "worst_group_nll": 2.827416119741675,
+        "group_accuracy": [
+          0.19967532467532467,
+          0.2020365997638725,
+          0.1993502658003544
+        ],
+        "conditional_entropy_nats": 2.9216705911009853,
+        "marginal_entropy_nats": 2.923544733741747,
+        "predictive_context_information_nats": 0.0018741426407618,
+        "max_probability_mass_error": 7.152557373046875e-07,
+        "seconds": 0.6772336679999853
+      },
+      "weights_file": "i31-game-942101.npz",
+      "weights_sha256": "e081c86679fa350520a4207be4df072ae89377b11f3332e8c9a3ca55cee73993",
+      "reload_error": 0.0
+    },
+    {
+      "mode": "i31-dephased",
+      "seed": 942101,
+      "params": 3472,
+      "best_update": 600,
+      "train_seconds": 18.113588789997266,
+      "steps": 600,
+      "history": [
+        {
+          "update": 100,
+          "train_seconds": 3.151424938999753,
+          "mean_train_objective": 3.122681872844696,
+          "validation": {
+            "nll": 3.0062330955772287,
+            "perplexity": 20.211122982906453,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              3.0053379369598354,
+              3.0032834860341184,
+              3.010080702881256
+            ],
+            "worst_group_nll": 3.010080702881256,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.2057789842485453,
+            "marginal_entropy_nats": 3.205781488978581,
+            "predictive_context_information_nats": 2.5047300358238545e-06,
+            "max_probability_mass_error": 5.364418029785156e-07,
+            "seconds": 0.43688627699998506
+          },
+          "game_weights": null
+        },
+        {
+          "update": 200,
+          "train_seconds": 5.629260021999016,
+          "mean_train_objective": 2.936895570755005,
+          "validation": {
+            "nll": 2.8975986622804406,
+            "perplexity": 18.13055546663205,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8962872267613866,
+              2.8934486190994066,
+              2.9030641739732177
+            ],
+            "worst_group_nll": 2.9030641739732177,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.0940464532300105,
+            "marginal_entropy_nats": 3.094088255251561,
+            "predictive_context_information_nats": 4.180202155046331e-05,
+            "max_probability_mass_error": 8.344650268554688e-07,
+            "seconds": 0.44349122400001306
+          },
+          "game_weights": null
+        },
+        {
+          "update": 300,
+          "train_seconds": 8.069809463997672,
+          "mean_train_objective": 2.85436665058136,
+          "validation": {
+            "nll": 2.827313609030082,
+            "perplexity": 16.899999782007818,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.823901679749472,
+              2.824037725275213,
+              2.8340063606366996
+            ],
+            "worst_group_nll": 2.8340063606366996,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.0096504915529,
+            "marginal_entropy_nats": 3.011391864485435,
+            "predictive_context_information_nats": 0.001741372932535068,
+            "max_probability_mass_error": 7.748603820800781e-07,
+            "seconds": 0.4931152280000788
+          },
+          "game_weights": null
+        },
+        {
+          "update": 400,
+          "train_seconds": 11.185337997997522,
+          "mean_train_objective": 2.764861054420471,
+          "validation": {
+            "nll": 2.736543953937849,
+            "perplexity": 15.433553746269764,
+            "accuracy": 0.2159622103035969,
+            "targets": 20323,
+            "group_nll": [
+              2.7293233635011784,
+              2.7355092306486126,
+              2.7448053637453733
+            ],
+            "worst_group_nll": 2.7448053637453733,
+            "group_accuracy": [
+              0.2181227863046045,
+              0.2139905548996458,
+              0.2157731501993797
+            ],
+            "conditional_entropy_nats": 2.9315121175004397,
+            "marginal_entropy_nats": 2.9518382290036445,
+            "predictive_context_information_nats": 0.020326111503204736,
+            "max_probability_mass_error": 8.344650268554688e-07,
+            "seconds": 0.2892519929999935
+          },
+          "game_weights": null
+        },
+        {
+          "update": 500,
+          "train_seconds": 14.500074119997635,
+          "mean_train_objective": 2.6774722170829772,
+          "validation": {
+            "nll": 2.6695245353219335,
+            "perplexity": 14.433105129438484,
+            "accuracy": 0.24804408797913693,
+            "targets": 20323,
+            "group_nll": [
+              2.6611739139489328,
+              2.669010414564905,
+              2.678395823561939
+            ],
+            "worst_group_nll": 2.678395823561939,
+            "group_accuracy": [
+              0.2485242030696576,
+              0.2457201889020071,
+              0.24988923349579087
+            ],
+            "conditional_entropy_nats": 2.8656595598686896,
+            "marginal_entropy_nats": 2.919597572316576,
+            "predictive_context_information_nats": 0.05393801244788632,
+            "max_probability_mass_error": 7.748603820800781e-07,
+            "seconds": 0.5211978919999183
+          },
+          "game_weights": null
+        },
+        {
+          "update": 600,
+          "train_seconds": 18.113588789997266,
+          "mean_train_objective": 2.6238073205947874,
+          "validation": {
+            "nll": 2.6257724507624713,
+            "perplexity": 13.815241659441263,
+            "accuracy": 0.26497072282635437,
+            "targets": 20323,
+            "group_nll": [
+              2.619417845850993,
+              2.624887387614605,
+              2.633017464906633
+            ],
+            "worst_group_nll": 2.633017464906633,
+            "group_accuracy": [
+              0.26815230224321135,
+              0.26062573789846516,
+              0.26613498744646286
+            ],
+            "conditional_entropy_nats": 2.820652838684823,
+            "marginal_entropy_nats": 2.900753571113892,
+            "predictive_context_information_nats": 0.08010073242906923,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.45377111200002673
+          },
+          "game_weights": null
+        }
+      ],
+      "validation": {
+        "nll": 2.6257724507624713,
+        "perplexity": 13.815241659441263,
+        "accuracy": 0.26497072282635437,
+        "targets": 20323,
+        "group_nll": [
+          2.619417845850993,
+          2.624887387614605,
+          2.633017464906633
+        ],
+        "worst_group_nll": 2.633017464906633,
+        "group_accuracy": [
+          0.26815230224321135,
+          0.26062573789846516,
+          0.26613498744646286
+        ],
+        "conditional_entropy_nats": 2.820652838684823,
+        "marginal_entropy_nats": 2.900753571113892,
+        "predictive_context_information_nats": 0.08010073242906923,
+        "max_probability_mass_error": 7.152557373046875e-07,
+        "seconds": 0.5183609749999505
+      },
+      "test": {
+        "nll": 2.596937475746904,
+        "perplexity": 13.422568084895447,
+        "accuracy": 0.2716984845502854,
+        "targets": 20324,
+        "group_nll": [
+          2.5984706901180985,
+          2.5894144591924855,
+          2.602930815911335
+        ],
+        "worst_group_nll": 2.602930815911335,
+        "group_accuracy": [
+          0.27464580873671784,
+          0.27007083825265643,
+          0.2703780271707029
+        ],
+        "conditional_entropy_nats": 2.8130086863416497,
+        "marginal_entropy_nats": 2.897240720904384,
+        "predictive_context_information_nats": 0.08423203456273409,
+        "max_probability_mass_error": 7.152557373046875e-07,
+        "seconds": 0.3351985329999252
+      },
+      "weights_file": "i31-dephased-942101.npz",
+      "weights_sha256": "079896ae5b7b46bb4eb4a19673659244c23dce5bb173201060677f41f106837e",
+      "reload_error": 0.0
+    },
+    {
+      "mode": "cinst31",
+      "seed": 942101,
+      "params": 3472,
+      "best_update": 600,
+      "train_seconds": 24.752883941999926,
+      "steps": 600,
+      "history": [
+        {
+          "update": 100,
+          "train_seconds": 4.929860828000756,
+          "mean_train_objective": 3.1227547216415403,
+          "validation": {
+            "nll": 3.005876553619975,
+            "perplexity": 20.203918154048047,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              3.005043493673962,
+              3.0028521730317137,
+              3.0097368426556037
+            ],
+            "worst_group_nll": 3.0097368426556037,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.204665793069516,
+            "marginal_entropy_nats": 3.204665907160808,
+            "predictive_context_information_nats": 1.1409129196948697e-07,
+            "max_probability_mass_error": 5.960464477539062e-07,
+            "seconds": 0.982467528999905
+          },
+          "game_weights": null
+        },
+        {
+          "update": 200,
+          "train_seconds": 9.351229789000513,
+          "mean_train_objective": 2.9347199606895447,
+          "validation": {
+            "nll": 2.89282082706574,
+            "perplexity": 18.04413727060563,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8915169005410872,
+              2.888439002819579,
+              2.8985107764414644
+            ],
+            "worst_group_nll": 2.8985107764414644,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.0810455002622485,
+            "marginal_entropy_nats": 3.081101386332911,
+            "predictive_context_information_nats": 5.5886070662314324e-05,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.7431670260000374
+          },
+          "game_weights": null
+        },
+        {
+          "update": 300,
+          "train_seconds": 12.830068332999303,
+          "mean_train_objective": 2.8420095109939574,
+          "validation": {
+            "nll": 2.810223564061981,
+            "perplexity": 16.613632014693042,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.806584206212932,
+              2.8061116881747736,
+              2.8179805216453326
+            ],
+            "worst_group_nll": 2.8179805216453326,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.973287722030632,
+            "marginal_entropy_nats": 2.9766103768910535,
+            "predictive_context_information_nats": 0.0033226548604212702,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.6596943899999133
+          },
+          "game_weights": null
+        },
+        {
+          "update": 400,
+          "train_seconds": 16.999645919999352,
+          "mean_train_objective": 2.7490563368797303,
+          "validation": {
+            "nll": 2.7339130978424038,
+            "perplexity": 15.393003651442713,
+            "accuracy": 0.20154504748314717,
+            "targets": 20323,
+            "group_nll": [
+              2.728605051952664,
+              2.730188011700879,
+              2.7429529003300495
+            ],
+            "worst_group_nll": 2.7429529003300495,
+            "group_accuracy": [
+              0.2070543093270366,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.886594981232086,
+            "marginal_entropy_nats": 2.9064893897964614,
+            "predictive_context_information_nats": 0.01989440856437552,
+            "max_probability_mass_error": 6.556510925292969e-07,
+            "seconds": 0.5755999130000191
+          },
+          "game_weights": null
+        },
+        {
+          "update": 500,
+          "train_seconds": 21.28933609799992,
+          "mean_train_objective": 2.6889716267585753,
+          "validation": {
+            "nll": 2.6857172706925727,
+            "perplexity": 14.668719050075824,
+            "accuracy": 0.2417950105791468,
+            "targets": 20323,
+            "group_nll": [
+              2.6800795716124695,
+              2.682435442171243,
+              2.69464338485995
+            ],
+            "worst_group_nll": 2.69464338485995,
+            "group_accuracy": [
+              0.24380165289256198,
+              0.24321133412042503,
+              0.23836951705804166
+            ],
+            "conditional_entropy_nats": 2.836926233652796,
+            "marginal_entropy_nats": 2.8766063907669897,
+            "predictive_context_information_nats": 0.039680157114193815,
+            "max_probability_mass_error": 7.748603820800781e-07,
+            "seconds": 0.6015789299999597
+          },
+          "game_weights": null
+        },
+        {
+          "update": 600,
+          "train_seconds": 24.752883941999926,
+          "mean_train_objective": 2.6462496972084044,
+          "validation": {
+            "nll": 2.6534869030681834,
+            "perplexity": 14.203478552143963,
+            "accuracy": 0.24863455198543521,
+            "targets": 20323,
+            "group_nll": [
+              2.647838056580094,
+              2.6503293376323604,
+              2.662299818028518
+            ],
+            "worst_group_nll": 2.662299818028518,
+            "group_accuracy": [
+              0.2507378984651712,
+              0.25014757969303425,
+              0.24501550731058927
+            ],
+            "conditional_entropy_nats": 2.8037046846691087,
+            "marginal_entropy_nats": 2.8606707882513103,
+            "predictive_context_information_nats": 0.056966103582201555,
+            "max_probability_mass_error": 8.344650268554688e-07,
+            "seconds": 0.7099835429999075
+          },
+          "game_weights": null
+        }
+      ],
+      "validation": {
+        "nll": 2.6534869030681834,
+        "perplexity": 14.203478552143963,
+        "accuracy": 0.24863455198543521,
+        "targets": 20323,
+        "group_nll": [
+          2.647838056580094,
+          2.6503293376323604,
+          2.662299818028518
+        ],
+        "worst_group_nll": 2.662299818028518,
+        "group_accuracy": [
+          0.2507378984651712,
+          0.25014757969303425,
+          0.24501550731058927
+        ],
+        "conditional_entropy_nats": 2.8037046846691087,
+        "marginal_entropy_nats": 2.8606707882513103,
+        "predictive_context_information_nats": 0.056966103582201555,
+        "max_probability_mass_error": 8.344650268554688e-07,
+        "seconds": 0.4793623990000242
+      },
+      "test": {
+        "nll": 2.633433015579737,
+        "perplexity": 13.921480619313051,
+        "accuracy": 0.2530013776815587,
+        "targets": 20324,
+        "group_nll": [
+          2.6276494401123336,
+          2.627323258725361,
+          2.6453333729058417
+        ],
+        "worst_group_nll": 2.6453333729058417,
+        "group_accuracy": [
+          0.25413223140495866,
+          0.253099173553719,
+          0.25177200236266983
+        ],
+        "conditional_entropy_nats": 2.8005723081027862,
+        "marginal_entropy_nats": 2.858560064849385,
+        "predictive_context_information_nats": 0.05798775674659895,
+        "max_probability_mass_error": 8.344650268554688e-07,
+        "seconds": 0.48149162100003196
+      },
+      "weights_file": "cinst31-942101.npz",
+      "weights_sha256": "db456ad4cd33381ab23a0cd3dfc5cb619215e7307250cde4c489add85a022528",
+      "reload_error": 0.0
+    },
+    {
+      "mode": "i31",
+      "seed": 942102,
+      "params": 3472,
+      "best_update": 600,
+      "train_seconds": 18.436409769002466,
+      "steps": 600,
+      "history": [
+        {
+          "update": 100,
+          "train_seconds": 3.036090143999786,
+          "mean_train_objective": 3.1342021679878234,
+          "validation": {
+            "nll": 3.0152092488656823,
+            "perplexity": 20.39335778110102,
+            "accuracy": 0.19519755941544065,
+            "targets": 20323,
+            "group_nll": [
+              3.013126868706245,
+              3.012827944164434,
+              3.0196762299048214
+            ],
+            "worst_group_nll": 3.0196762299048214,
+            "group_accuracy": [
+              0.19834710743801653,
+              0.19318181818181818,
+              0.19406291537439077
+            ],
+            "conditional_entropy_nats": 3.2156875485815597,
+            "marginal_entropy_nats": 3.2162462293038967,
+            "predictive_context_information_nats": 0.0005586807223370016,
+            "max_probability_mass_error": 5.960464477539062e-07,
+            "seconds": 0.5431669509999892
+          },
+          "game_weights": null
+        },
+        {
+          "update": 200,
+          "train_seconds": 5.954835607000973,
+          "mean_train_objective": 2.944097490310669,
+          "validation": {
+            "nll": 2.9065984331681047,
+            "perplexity": 18.294462769668424,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.9024988419894204,
+              2.903744279845687,
+              2.91355731261567
+            ],
+            "worst_group_nll": 2.91355731261567,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.104583139729108,
+            "marginal_entropy_nats": 3.105209989360605,
+            "predictive_context_information_nats": 0.0006268496314967287,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.38123586599999726
+          },
+          "game_weights": null
+        },
+        {
+          "update": 300,
+          "train_seconds": 9.013503459001413,
+          "mean_train_objective": 2.86641939163208,
+          "validation": {
+            "nll": 2.8629677537001066,
+            "perplexity": 17.513425420622973,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.857422640641718,
+              2.8603564355843463,
+              2.8711302079367087
+            ],
+            "worst_group_nll": 2.8711302079367087,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.021851719377361,
+            "marginal_entropy_nats": 3.0226837635187684,
+            "predictive_context_information_nats": 0.000832044141407362,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.3416599419999784
+          },
+          "game_weights": null
+        },
+        {
+          "update": 400,
+          "train_seconds": 12.485063724001861,
+          "mean_train_objective": 2.837098059654236,
+          "validation": {
+            "nll": 2.8441175804218894,
+            "perplexity": 17.18638637193243,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8368808967022856,
+              2.8419946357519876,
+              2.853484120366845
+            ],
+            "worst_group_nll": 2.853484120366845,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.9712749564014906,
+            "marginal_entropy_nats": 2.9724347849637383,
+            "predictive_context_information_nats": 0.0011598285622476112,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.6128073920000361
+          },
+          "game_weights": null
+        },
+        {
+          "update": 500,
+          "train_seconds": 15.426045318001798,
+          "mean_train_objective": 2.822831058502197,
+          "validation": {
+            "nll": 2.8343651171879807,
+            "perplexity": 17.019591423511805,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8262913061004604,
+              2.8327698420464924,
+              2.8440413434895255
+            ],
+            "worst_group_nll": 2.8440413434895255,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.941779009382651,
+            "marginal_entropy_nats": 2.9432585050956996,
+            "predictive_context_information_nats": 0.0014794957130486175,
+            "max_probability_mass_error": 5.960464477539062e-07,
+            "seconds": 0.4200408949999428
+          },
+          "game_weights": null
+        },
+        {
+          "update": 600,
+          "train_seconds": 18.436409769002466,
+          "mean_train_objective": 2.8142545795440674,
+          "validation": {
+            "nll": 2.8278334229584785,
+            "perplexity": 16.90878692092514,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8186671044215683,
+              2.8268028223247144,
+              2.8380378719764208
+            ],
+            "worst_group_nll": 2.8380378719764208,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.9222169077954683,
+            "marginal_entropy_nats": 2.9240995496255837,
+            "predictive_context_information_nats": 0.001882641830115439,
+            "max_probability_mass_error": 5.960464477539062e-07,
+            "seconds": 0.44806205300005786
+          },
+          "game_weights": null
+        }
+      ],
+      "validation": {
+        "nll": 2.8278334229584785,
+        "perplexity": 16.90878692092514,
+        "accuracy": 0.19967524479653595,
+        "targets": 20323,
+        "group_nll": [
+          2.8186671044215683,
+          2.8268028223247144,
+          2.8380378719764208
+        ],
+        "worst_group_nll": 2.8380378719764208,
+        "group_accuracy": [
+          0.20144628099173553,
+          0.19893742621015348,
+          0.1986412642150347
+        ],
+        "conditional_entropy_nats": 2.9222169077954683,
+        "marginal_entropy_nats": 2.9240995496255837,
+        "predictive_context_information_nats": 0.001882641830115439,
+        "max_probability_mass_error": 5.960464477539062e-07,
+        "seconds": 0.3686679129999675
+      },
+      "test": {
+        "nll": 2.81629420406024,
+        "perplexity": 16.71479414247305,
+        "accuracy": 0.20035426097224956,
+        "targets": 20324,
+        "group_nll": [
+          2.8026230732130752,
+          2.8167422000745392,
+          2.8295251493684934
+        ],
+        "worst_group_nll": 2.8295251493684934,
+        "group_accuracy": [
+          0.19967532467532467,
+          0.2020365997638725,
+          0.1993502658003544
+        ],
+        "conditional_entropy_nats": 2.922260485404263,
+        "marginal_entropy_nats": 2.92414664780821,
+        "predictive_context_information_nats": 0.0018861624039470115,
+        "max_probability_mass_error": 5.960464477539062e-07,
+        "seconds": 0.329437721999966
+      },
+      "weights_file": "i31-942102.npz",
+      "weights_sha256": "c3846206a700740951db38ec619a9beb11fc972f76f238d81bd7bd9b30303acd",
+      "reload_error": 0.0
+    },
+    {
+      "mode": "i31-game",
+      "seed": 942102,
+      "params": 3472,
+      "best_update": 600,
+      "train_seconds": 20.92463365000026,
+      "steps": 600,
+      "history": [
+        {
+          "update": 100,
+          "train_seconds": 3.0511230949997525,
+          "mean_train_objective": 3.134209816455841,
+          "validation": {
+            "nll": 3.015218411797421,
+            "perplexity": 20.3935446449024,
+            "accuracy": 0.19514835408158243,
+            "targets": 20323,
+            "group_nll": [
+              3.0131576565108587,
+              3.0128273271472845,
+              3.0196735391657668
+            ],
+            "worst_group_nll": 3.0196735391657668,
+            "group_accuracy": [
+              0.198642266824085,
+              0.19318181818181818,
+              0.19361984935755427
+            ],
+            "conditional_entropy_nats": 3.215697123228646,
+            "marginal_entropy_nats": 3.2162552205364894,
+            "predictive_context_information_nats": 0.0005580973078433971,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.46094135700002425
+          },
+          "game_weights": [
+            0.32501050340901505,
+            0.3321376402672472,
+            0.34285185632373766
+          ]
+        },
+        {
+          "update": 200,
+          "train_seconds": 6.886952443999235,
+          "mean_train_objective": 2.9441685819625856,
+          "validation": {
+            "nll": 2.9066400102336525,
+            "perplexity": 18.29522341555876,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.902611877729648,
+              2.9037527379347834,
+              2.9135605216712936
+            ],
+            "worst_group_nll": 2.9135605216712936,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.1046076752278675,
+            "marginal_entropy_nats": 3.105231637106139,
+            "predictive_context_information_nats": 0.0006239618782712952,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.6608103309999933
+          },
+          "game_weights": [
+            0.3019596446820346,
+            0.34517336135196286,
+            0.35286699396600235
+          ]
+        },
+        {
+          "update": 300,
+          "train_seconds": 10.540626928999131,
+          "mean_train_objective": 2.866270225048065,
+          "validation": {
+            "nll": 2.8631098662364534,
+            "perplexity": 17.515914474788328,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8577062163189706,
+              2.860429058953187,
+              2.871200293350952
+            ],
+            "worst_group_nll": 2.871200293350952,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.021735991480526,
+            "marginal_entropy_nats": 3.0225575770495854,
+            "predictive_context_information_nats": 0.0008215855690592022,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.5855842839999923
+          },
+          "game_weights": [
+            0.326114884787327,
+            0.3227979859008204,
+            0.3510871293118526
+          ]
+        },
+        {
+          "update": 400,
+          "train_seconds": 13.933500098999389,
+          "mean_train_objective": 2.837103319168091,
+          "validation": {
+            "nll": 2.844380608519096,
+            "perplexity": 17.19090746899941,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8373371876397973,
+              2.8421468002877806,
+              2.85366468833796
+            ],
+            "worst_group_nll": 2.85366468833796,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.9711917716725664,
+            "marginal_entropy_nats": 2.9723292967312474,
+            "predictive_context_information_nats": 0.0011375250586809216,
+            "max_probability_mass_error": 5.960464477539062e-07,
+            "seconds": 0.5138032039999416
+          },
+          "game_weights": [
+            0.32223292788146013,
+            0.3427279091072185,
+            0.3350391630113212
+          ]
+        },
+        {
+          "update": 500,
+          "train_seconds": 17.754524708999725,
+          "mean_train_objective": 2.8232779812812807,
+          "validation": {
+            "nll": 2.8348263571277963,
+            "perplexity": 17.027443349507404,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.82707041410516,
+              2.833031051978029,
+              2.844384658356006
+            ],
+            "worst_group_nll": 2.844384658356006,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.9418088743143826,
+            "marginal_entropy_nats": 2.943245624144438,
+            "predictive_context_information_nats": 0.0014367498300553727,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.5708170130000099
+          },
+          "game_weights": [
+            0.281325489130944,
+            0.3554498579059942,
+            0.3632246529630617
+          ]
+        },
+        {
+          "update": 600,
+          "train_seconds": 20.92463365000026,
+          "mean_train_objective": 2.814858977794647,
+          "validation": {
+            "nll": 2.828568526740408,
+            "perplexity": 16.92122120382281,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8198773002399324,
+              2.8272623830027395,
+              2.838573279470236
+            ],
+            "worst_group_nll": 2.838573279470236,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.922296059961674,
+            "marginal_entropy_nats": 2.9241073445485073,
+            "predictive_context_information_nats": 0.0018112845868332172,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.609259202999965
+          },
+          "game_weights": [
+            0.26470985426758586,
+            0.38444422283126545,
+            0.35084592290114874
+          ]
+        }
+      ],
+      "validation": {
+        "nll": 2.828568526740408,
+        "perplexity": 16.92122120382281,
+        "accuracy": 0.19967524479653595,
+        "targets": 20323,
+        "group_nll": [
+          2.8198773002399324,
+          2.8272623830027395,
+          2.838573279470236
+        ],
+        "worst_group_nll": 2.838573279470236,
+        "group_accuracy": [
+          0.20144628099173553,
+          0.19893742621015348,
+          0.1986412642150347
+        ],
+        "conditional_entropy_nats": 2.922296059961674,
+        "marginal_entropy_nats": 2.9241073445485073,
+        "predictive_context_information_nats": 0.0018112845868332172,
+        "max_probability_mass_error": 7.152557373046875e-07,
+        "seconds": 0.4777338650000047
+      },
+      "test": {
+        "nll": 2.817004368404215,
+        "perplexity": 16.726668609202296,
+        "accuracy": 0.20035426097224956,
+        "targets": 20324,
+        "group_nll": [
+          2.8039450887524673,
+          2.817136064189384,
+          2.8299395881738456
+        ],
+        "worst_group_nll": 2.8299395881738456,
+        "group_accuracy": [
+          0.19967532467532467,
+          0.2020365997638725,
+          0.1993502658003544
+        ],
+        "conditional_entropy_nats": 2.9223195478133737,
+        "marginal_entropy_nats": 2.924135754094802,
+        "predictive_context_information_nats": 0.001816206281428201,
+        "max_probability_mass_error": 7.152557373046875e-07,
+        "seconds": 0.6125814030000356
+      },
+      "weights_file": "i31-game-942102.npz",
+      "weights_sha256": "eb1fd660d5a9cf7ad44c328faab47d601a4b4d4f50f20a7d690852fce65b0e3f",
+      "reload_error": 0.0
+    },
+    {
+      "mode": "i31-dephased",
+      "seed": 942102,
+      "params": 3472,
+      "best_update": 600,
+      "train_seconds": 17.637396371999557,
+      "steps": 600,
+      "history": [
+        {
+          "update": 100,
+          "train_seconds": 3.6115784699995856,
+          "mean_train_objective": 3.130366232395172,
+          "validation": {
+            "nll": 3.0102772220220584,
+            "perplexity": 20.293024818906687,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              3.009633952639601,
+              3.007164307721531,
+              3.0140361794339485
+            ],
+            "worst_group_nll": 3.0140361794339485,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.209226559585038,
+            "marginal_entropy_nats": 3.209231201987728,
+            "predictive_context_information_nats": 4.642402689825076e-06,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.42260820199999216
+          },
+          "game_weights": null
+        },
+        {
+          "update": 200,
+          "train_seconds": 6.236920807000047,
+          "mean_train_objective": 2.936690876483917,
+          "validation": {
+            "nll": 2.895321774352508,
+            "perplexity": 18.089321184496928,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8932658243911185,
+              2.8913509004090723,
+              2.901353048725435
+            ],
+            "worst_group_nll": 2.901353048725435,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.0967898932155484,
+            "marginal_entropy_nats": 3.0969428819664766,
+            "predictive_context_information_nats": 0.00015298875092817354,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.3463200969999889
+          },
+          "game_weights": null
+        },
+        {
+          "update": 300,
+          "train_seconds": 9.062275553999598,
+          "mean_train_objective": 2.8348343706130983,
+          "validation": {
+            "nll": 2.7953934386297044,
+            "perplexity": 16.36906770997633,
+            "accuracy": 0.22344142105004183,
+            "targets": 20323,
+            "group_nll": [
+              2.7937916887411682,
+              2.7912487448880356,
+              2.8011441256830603
+            ],
+            "worst_group_nll": 2.8011441256830603,
+            "group_accuracy": [
+              0.2224025974025974,
+              0.2238783943329398,
+              0.22404371584699453
+            ],
+            "conditional_entropy_nats": 3.0049976045796125,
+            "marginal_entropy_nats": 3.0117167357748746,
+            "predictive_context_information_nats": 0.006719131195262129,
+            "max_probability_mass_error": 5.960464477539062e-07,
+            "seconds": 0.36242992600000434
+          },
+          "game_weights": null
+        },
+        {
+          "update": 400,
+          "train_seconds": 11.846940525999344,
+          "mean_train_objective": 2.725968518257141,
+          "validation": {
+            "nll": 2.6870767872780377,
+            "perplexity": 14.688674979046448,
+            "accuracy": 0.2504059440043301,
+            "targets": 20323,
+            "group_nll": [
+              2.6865164341301675,
+              2.685704799863777,
+              2.689010554764229
+            ],
+            "worst_group_nll": 2.689010554764229,
+            "group_accuracy": [
+              0.2529515938606848,
+              0.24881936245572608,
+              0.24944616747895437
+            ],
+            "conditional_entropy_nats": 2.9133797684416565,
+            "marginal_entropy_nats": 2.953443985489243,
+            "predictive_context_information_nats": 0.04006421704758667,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.3579782690000002
+          },
+          "game_weights": null
+        },
+        {
+          "update": 500,
+          "train_seconds": 14.568012973999544,
+          "mean_train_objective": 2.645954306125641,
+          "validation": {
+            "nll": 2.627704061943557,
+            "perplexity": 13.841953124476992,
+            "accuracy": 0.2650199281602126,
+            "targets": 20323,
+            "group_nll": [
+              2.6279725138946857,
+              2.6282766853341526,
+              2.6268623655153296
+            ],
+            "worst_group_nll": 2.6282766853341526,
+            "group_accuracy": [
+              0.2662337662337662,
+              0.2612160566706021,
+              0.2676118741692512
+            ],
+            "conditional_entropy_nats": 2.84874199372895,
+            "marginal_entropy_nats": 2.9223330713476776,
+            "predictive_context_information_nats": 0.07359107761872741,
+            "max_probability_mass_error": 7.748603820800781e-07,
+            "seconds": 0.28734961800000747
+          },
+          "game_weights": null
+        },
+        {
+          "update": 600,
+          "train_seconds": 17.637396371999557,
+          "mean_train_objective": 2.601622166633606,
+          "validation": {
+            "nll": 2.5924271621707855,
+            "perplexity": 13.362164415978674,
+            "accuracy": 0.2728435762436648,
+            "targets": 20323,
+            "group_nll": [
+              2.593329149266483,
+              2.59370979029848,
+              2.590240933732785
+            ],
+            "worst_group_nll": 2.59370979029848,
+            "group_accuracy": [
+              0.2734651711924439,
+              0.26903778040141674,
+              0.2760301284891449
+            ],
+            "conditional_entropy_nats": 2.8067289936350996,
+            "marginal_entropy_nats": 2.9054080918905614,
+            "predictive_context_information_nats": 0.09867909825546173,
+            "max_probability_mass_error": 8.344650268554688e-07,
+            "seconds": 0.4249835330000451
+          },
+          "game_weights": null
+        }
+      ],
+      "validation": {
+        "nll": 2.5924271621707855,
+        "perplexity": 13.362164415978674,
+        "accuracy": 0.2728435762436648,
+        "targets": 20323,
+        "group_nll": [
+          2.593329149266483,
+          2.59370979029848,
+          2.590240933732785
+        ],
+        "worst_group_nll": 2.59370979029848,
+        "group_accuracy": [
+          0.2734651711924439,
+          0.26903778040141674,
+          0.2760301284891449
+        ],
+        "conditional_entropy_nats": 2.8067289936350996,
+        "marginal_entropy_nats": 2.9054080918905614,
+        "predictive_context_information_nats": 0.09867909825546173,
+        "max_probability_mass_error": 8.344650268554688e-07,
+        "seconds": 0.43044042699989404
+      },
+      "test": {
+        "nll": 2.5733199034167002,
+        "perplexity": 13.109273800068589,
+        "accuracy": 0.27804566030308997,
+        "targets": 20324,
+        "group_nll": [
+          2.5665494475201425,
+          2.5694125377019996,
+          2.5840040320696667
+        ],
+        "worst_group_nll": 2.5840040320696667,
+        "group_accuracy": [
+          0.2842384887839433,
+          0.27479338842975204,
+          0.27510336680448905
+        ],
+        "conditional_entropy_nats": 2.8047248856535423,
+        "marginal_entropy_nats": 2.904583301917189,
+        "predictive_context_information_nats": 0.09985841626364689,
+        "max_probability_mass_error": 7.152557373046875e-07,
+        "seconds": 0.32529273099999045
+      },
+      "weights_file": "i31-dephased-942102.npz",
+      "weights_sha256": "ebe9221a490e1f453c8f3bce74f84900578ad652c0cc9938fcd0fb0d9cf6e4d4",
+      "reload_error": 0.0
+    },
+    {
+      "mode": "cinst31",
+      "seed": 942102,
+      "params": 3472,
+      "best_update": 600,
+      "train_seconds": 24.7112415259993,
+      "steps": 600,
+      "history": [
+        {
+          "update": 100,
+          "train_seconds": 4.442377162000412,
+          "mean_train_objective": 3.1308466386795044,
+          "validation": {
+            "nll": 3.0109740297947907,
+            "perplexity": 20.30717008402575,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              3.010418456166525,
+              3.0078059244887747,
+              3.014700458455061
+            ],
+            "worst_group_nll": 3.014700458455061,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.208346232352824,
+            "marginal_entropy_nats": 3.208346235728086,
+            "predictive_context_information_nats": 3.3752622918825637e-09,
+            "max_probability_mass_error": 5.364418029785156e-07,
+            "seconds": 0.7073391000000129
+          },
+          "game_weights": null
+        },
+        {
+          "update": 200,
+          "train_seconds": 8.029954624999846,
+          "mean_train_objective": 2.9378986883163454,
+          "validation": {
+            "nll": 2.8991059510367525,
+            "perplexity": 18.157904054964625,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8973315935911788,
+              2.8948516575476635,
+              2.905139053788676
+            ],
+            "worst_group_nll": 2.905139053788676,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 3.0862873964302615,
+            "marginal_entropy_nats": 3.0862886928446827,
+            "predictive_context_information_nats": 1.2964144211480289e-06,
+            "max_probability_mass_error": 8.344650268554688e-07,
+            "seconds": 0.5748338460000468
+          },
+          "game_weights": null
+        },
+        {
+          "update": 300,
+          "train_seconds": 11.774880834999863,
+          "mean_train_objective": 2.857632989883423,
+          "validation": {
+            "nll": 2.850681914029344,
+            "perplexity": 17.299574641922327,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8486009302781072,
+              2.8460204384543677,
+              2.8574293522798864
+            ],
+            "worst_group_nll": 2.8574293522798864,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.987449300354896,
+            "marginal_entropy_nats": 2.9875137785953245,
+            "predictive_context_information_nats": 6.447824042865591e-05,
+            "max_probability_mass_error": 6.556510925292969e-07,
+            "seconds": 0.7263784860000442
+          },
+          "game_weights": null
+        },
+        {
+          "update": 400,
+          "train_seconds": 16.220330370999477,
+          "mean_train_objective": 2.8178712153434753,
+          "validation": {
+            "nll": 2.8090326652419866,
+            "perplexity": 16.593858636314366,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.8062010610821395,
+              2.804332422393835,
+              2.816570074092407
+            ],
+            "worst_group_nll": 2.816570074092407,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.924565770029259,
+            "marginal_entropy_nats": 2.9262880266629945,
+            "predictive_context_information_nats": 0.0017222566337355971,
+            "max_probability_mass_error": 8.344650268554688e-07,
+            "seconds": 0.7349347150000085
+          },
+          "game_weights": null
+        },
+        {
+          "update": 500,
+          "train_seconds": 20.63076516699948,
+          "mean_train_objective": 2.7643385338783264,
+          "validation": {
+            "nll": 2.753407520425019,
+            "perplexity": 15.696025389901708,
+            "accuracy": 0.19967524479653595,
+            "targets": 20323,
+            "group_nll": [
+              2.751464127649805,
+              2.748342876591958,
+              2.760420732071403
+            ],
+            "worst_group_nll": 2.760420732071403,
+            "group_accuracy": [
+              0.20144628099173553,
+              0.19893742621015348,
+              0.1986412642150347
+            ],
+            "conditional_entropy_nats": 2.8785194801420557,
+            "marginal_entropy_nats": 2.8902498114280366,
+            "predictive_context_information_nats": 0.011730331285980888,
+            "max_probability_mass_error": 7.152557373046875e-07,
+            "seconds": 0.4567360799999278
+          },
+          "game_weights": null
+        },
+        {
+          "update": 600,
+          "train_seconds": 24.7112415259993,
+          "mean_train_objective": 2.7134465837478636,
+          "validation": {
+            "nll": 2.7081883081399463,
+            "perplexity": 15.002071748624283,
+            "accuracy": 0.20528465285636963,
+            "targets": 20323,
+            "group_nll": [
+              2.7068772389165345,
+              2.702760779730967,
+              2.7149318818450237
+            ],
+            "worst_group_nll": 2.7149318818450237,
+            "group_accuracy": [
+              0.20631641086186542,
+              0.20498819362455725,
+              0.20454881110618817
+            ],
+            "conditional_entropy_nats": 2.8399474852902964,
+            "marginal_entropy_nats": 2.8683448347438576,
+            "predictive_context_information_nats": 0.028397349453561205,
+            "max_probability_mass_error": 6.556510925292969e-07,
+            "seconds": 0.5763179429999354
+          },
+          "game_weights": null
+        }
+      ],
+      "validation": {
+        "nll": 2.7081883081399463,
+        "perplexity": 15.002071748624283,
+        "accuracy": 0.20528465285636963,
+        "targets": 20323,
+        "group_nll": [
+          2.7068772389165345,
+          2.702760779730967,
+          2.7149318818450237
+        ],
+        "worst_group_nll": 2.7149318818450237,
+        "group_accuracy": [
+          0.20631641086186542,
+          0.20498819362455725,
+          0.20454881110618817
+        ],
+        "conditional_entropy_nats": 2.8399474852902964,
+        "marginal_entropy_nats": 2.8683448347438576,
+        "predictive_context_information_nats": 0.028397349453561205,
+        "max_probability_mass_error": 6.556510925292969e-07,
+        "seconds": 0.679647583000019
+      },
+      "test": {
+        "nll": 2.686029435330267,
+        "perplexity": 14.673298820227485,
+        "accuracy": 0.20660303089942925,
+        "targets": 20324,
+        "group_nll": [
+          2.6863313470005004,
+          2.6759461106769873,
+          2.695816625875618
+        ],
+        "worst_group_nll": 2.695816625875618,
+        "group_accuracy": [
+          0.20469303423848878,
+          0.2097107438016529,
+          0.20540460720614295
+        ],
+        "conditional_entropy_nats": 2.8375407526907264,
+        "marginal_entropy_nats": 2.8670390786717728,
+        "predictive_context_information_nats": 0.029498325981046403,
+        "max_probability_mass_error": 8.344650268554688e-07,
+        "seconds": 0.5272558599999684
+      },
+      "weights_file": "cinst31-942102.npz",
+      "weights_sha256": "f68e66c4e2b7b787a4029953e9dc6568a1cb1d15b33e354be82b65a08f42cc4e",
+      "reload_error": 0.0
+    }
+  ]
+}
