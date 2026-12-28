@@ -24,11 +24,43 @@ class SpectralQuotient:
             self.expansion.append((self.modes@w.right%q)[:,:r].copy())
             self.radices.append(np.array([q//p for p in w.pivots],np.int64))
         self.quotient_coordinates=sum(len(x) for x in self.radices)
+        self.packed_coordinates=max(map(len,self.radices))
+        strides=np.ones(self.packed_coordinates,np.int64);self.strides=[]
+        for r in self.radices:
+            self.strides.append(strides[:len(r)].copy())
+            strides[:len(r)]*=r
+        self.packed_radices=strides
+        if int(np.prod(strides,dtype=object))!=self.quotient_count:
+            raise ArithmeticError("packed quotient cardinality")
 
     def labels(self,inputs):
         inp=np.asarray(inputs)
         if inp.ndim!=2 or inp.shape[1]!=self.n or not np.issubdtype(inp.dtype,np.integer):raise ValueError("integer input batch")
         return np.concatenate([(inp%w.modulus)@p%r for w,p,r in zip(self.chart.factors,self.projectors,self.radices)],axis=1)
+
+    def packed_labels(self,inputs):
+        inp=np.asarray(inputs)
+        if inp.ndim!=2 or inp.shape[1]!=self.n or not np.issubdtype(inp.dtype,np.integer):raise ValueError("integer input batch")
+        packed=np.zeros((len(inp),self.packed_coordinates),np.int64)
+        for w,p,r,stride in zip(self.chart.factors,self.projectors,self.radices,self.strides):
+            packed[:,:len(r)]+=((inp%w.modulus)@p%r)*stride
+        return packed
+
+    def unpack(self,packed):
+        a=np.asarray(packed)
+        if a.ndim!=2 or a.shape[1]!=self.packed_coordinates or not np.issubdtype(a.dtype,np.integer) or np.any(a<0) or np.any(a>=self.packed_radices):
+            raise ValueError("invalid packed quotient label")
+        return np.concatenate([(a[:,:len(r)]//stride)%r for r,stride in zip(self.radices,self.strides)],axis=1)
+
+    def evaluate_packed(self,inputs):
+        z=self.packed_labels(inputs);unique,inv=np.unique(z,axis=0,return_inverse=True)
+        if self.packed_coordinates==0:unique=np.empty((1,0),np.int64);inv=np.zeros(len(z),np.int64)
+        unpacked=self.unpack(unique)
+        start=0;ph=np.zeros((len(unique),len(self.weights)),np.int64)
+        for w,e,r,x in zip(self.chart.factors,self.chart.crt.idempotents,self.radices,self.expansion):
+            k=len(r);ph+=e*(unpacked[:,start:start+k]@x.T%w.modulus);start+=k
+        ph%=self.m
+        return self._values_from_phases(ph,inv),len(unique)
 
     def _values_from_phases(self,phases,inv):
         # Exact cyclotomic remainders for distinct rows of phase exponents.
