@@ -1,0 +1,33 @@
+{
+  "schema": "axiom.r10.pair-fallback/v1",
+  "source_candidate": 96,
+  "panels": [
+    {
+      "seed": 487145,
+      "pair_trials": 4096,
+      "query_seconds": 6.9832175920012105,
+      "unique_queries": 2965,
+      "queries": 2971,
+      "recognized": 2971,
+      "old_failure": 4049,
+      "new_failure": 1954,
+      "new_only_failure": 3,
+      "old_only_failure": 2098,
+      "direct_replays": 32
+    },
+    {
+      "seed": 487146,
+      "pair_trials": 4096,
+      "query_seconds": 8.24545782398809,
+      "unique_queries": 3030,
+      "queries": 3036,
+      "recognized": 3036,
+      "old_failure": 4047,
+      "new_failure": 1887,
+      "new_only_failure": 3,
+      "old_only_failure": 2163,
+      "direct_replays": 32
+    }
+  ],
+  "semantics": "uniform distinct base location pairs, clean conditional probe, noiseless physical recovery; fallback uses only unrecognized base history, exact order-two mixture within cap; no full two-fault guarantee"
+}
