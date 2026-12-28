@@ -46,3 +46,22 @@ records.
 A shallow repository export cannot establish these historical object
 identities; use a full checkout. The default CLI's provenance claim is
 receipt identity/consistency, not fresh execution or timing authentication.
+
+## Fresh independent replay, 2026-12-28
+
+The full three-trial historical v1 panel was replayed twice from the exact
+pinned source commit on Python 3.12.16 and NumPy 2.5.5. All counters and
+correctness checks passed in both runs. Maximum absolute phase-sensitive
+error was 8.9262e-14 (limit 2e-9); all timing arithmetic passed. The second
+new receipt, `benchmarks/qec64-code-sector-replay-20261228.json`, embeds the
+actual measured source commit/tree and manifest digest. Timings varied under
+concurrent CPU load and are recorded as observations, not fresh speed claims.
+
+The current-source cyclic CSS tests and archived-source verifier passed
+14 focused tests plus ten subtests, and the broader R31-R33 research-compiler
+and receipt panel passed 39 tests plus ten subtests. The default live
+pytest collection is isolated from opt-in research archives (1,181 tests
+collected without collection errors). Six archived STEM modules require
+optional CPU PyTorch; they now skip explicitly when Torch is unavailable
+and are targeted by the existing Torch-installed CI evidence job. This is
+not an assertion that the unavailable local Torch tests or hosted CI ran.
