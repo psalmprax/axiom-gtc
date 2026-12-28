@@ -1,0 +1,12 @@
+{
+  "schema": "axiom-gtc.r36-qsvt-directional-gates.v1",
+  "scope": "Directional ridge-filter action only, not the full Hermitian dilation unitary or other observables",
+  "fixtures": "All four retained matrix cases and all four fixed QSP degrees; actual model activation inputs and synthetic controls unchanged.",
+  "hypothesis": "An odd response p(-s)=-p(s) makes the selected left-to-right block equal U,V isometry transfer of p(s), so the explicit sign register is unnecessary for this task.",
+  "baseline": "The strongest previous signed-chart Gray circuit with optimized CNOT runs, including branch and signal ancillas.",
+  "candidate": "Positive singular-value chart with one fewer virtual system qubit, same QSP phases and branch-real extraction.",
+  "verification": "Independent gate-matrix top block must equal (signed positive block - signed negative block)/2, and reconstructed actual matrix RHS results must match direct Chebyshev dilation action.",
+  "negative_controls": "Refuse even-degree non-odd algorithms and demonstrate sign-sector retention required for full unitary equivalence.",
+  "acceptance": {"directional_output_max_abs":1e-10,"gate_block_max_abs":1e-10,"no_cnot_regression":true},
+  "scope_limits": "No quantum data-loading, input projection success, full rectangular isometry compilation, hardware noise or end-to-end LLM benefit credit. Gate count reduction is for declared directional selected block only."
+}
