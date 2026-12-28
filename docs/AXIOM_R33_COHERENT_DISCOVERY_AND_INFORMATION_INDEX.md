@@ -127,6 +127,14 @@ not a lossy pruning of the probability model.
 | Bitplane FM, stride 256 | **80,184** | **98.89%** | **1.11x** |
 | Bitplane FM, stride 1024 | **64,616** | **99.11%** | 0.71x |
 
+The 98.89% and 99.11% figures compare against the **redundant explicit
+count table**, not the original training text or a general compression baseline.
+The 70% training split contains 94,846 symbols; with the 27-symbol alphabet, plain five-bit packing needs 59,279 bytes,
+before framing/metadata. Both admitted bitplane indexes are larger than this
+raw packed representation. Their benefit is exact indexed context counts
+without rebuilding/scanning the text for every lookup, with a measured
+space/query-time trade-off against the explicit lookup table.
+
 The balanced 80 KB index retains the *entire* count table's predictive
 information, unlike the approximate 256 KiB pruned table. For each of
 the two selected bitplane variants, exhaustively verify all **465,661**
@@ -156,7 +164,9 @@ routes give useful alternatives.
 - Checkpoints (all 34), compressed exact indexes, receipts, hashes and
   validation are in `benchmarks/coherent_residual_r33/`. The redundant
   full 7.24 MB explicit table can be regenerated; it is not shipped.
-- R31's general observable benchmark remains 9.3708/10. R32 remains the
+- R31's **bounded internal observable-compiler rubric** remains 9.3708/10;
+  this is not an overall repository implementation rating or an independent
+  assessment of general-purpose compiler superiority. R32 remains the
   separately verified CPU execution improvement. R33 adds new learning
   and exact predictive-memory benchmark evidence without inflating the
   frozen compiler rating. No claim of physical quantum advantage,

@@ -1,8 +1,8 @@
-import hashlib
 import json
 from pathlib import Path
 import random
 import unittest
+import sys
 import numpy as np
 from axiom_gtc.css_code_sector import CSSCode,CSSCodeSector,LowWeightCSSDecoder,CYCLIC64_X,CYCLIC64_Z,parity
 
@@ -71,7 +71,13 @@ class CSSCodeTests(unittest.TestCase):
     def test_retained_receipt_and_source_hashes(self):
         root=Path(__file__).resolve().parents[1]
         r=json.loads((root/'benchmarks/qec64-cyclic-css-sector-receipt.json').read_text())
-        for path,digest in r['source_sha256'].items():self.assertEqual(hashlib.sha256((root/path).read_bytes()).hexdigest(),digest)
+        sys.path.insert(0, str(root/'benchmarks'))
+        from historical_provenance import verify_historical_receipt, verify_historical_sources
+        # The receipt's source_GTC_commit is its predecessor, not the commit containing measured source.
+        commit='dc11ada12d7798e27bcbcd817ee48a290a9ca851'
+        tree='6443a046f0e8a69510e32444e91276f6d3c4260d'
+        verify_historical_receipt(root,commit,'benchmarks/qec64-cyclic-css-sector-receipt.json')
+        verify_historical_sources(root,commit,tree,r['source_sha256'])
         q=r['query_panel'];self.assertEqual((q['cases_per_trial'],q['queries_per_trial'],len(q['trials'])),(96,12288,3));self.assertLess(q['max_absolute_amplitude_error'],1e-12)
         s=r['sparse_basis'];self.assertEqual(s['signed_entries_matched'],524288);self.assertEqual(s['exact_probability_mass'],'1');self.assertTrue(s['combined_above_cap_refused'])
         a=r['recovery'];self.assertEqual(a['correctable_cases'],80);self.assertEqual(a['higher_weight_cases'],a['higher_weight_abstentions']+a['higher_weight_accepted_correct_coset']+a['higher_weight_accepted_residual_logical']);self.assertEqual(a['zero_syndrome_logical_controls'],3)

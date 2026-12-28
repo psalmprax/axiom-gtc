@@ -10,12 +10,14 @@ import random
 import statistics
 import subprocess
 import sys
-import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / 'benchmarks/qec64-code-sector-frozen-v1.json'
 MANIFEST_SHA256 = 'a43a8262dfa7f4536b86d2e1e650ea851934ca91019c37c53c04008b16b77d4a'
 HISTORICAL = ROOT / 'benchmarks/qec-code-sector-benchmark.json'
+sys.path.insert(0, str(ROOT / 'benchmarks'))
+from historical_provenance import git_bytes, historical_snapshot, verify_historical_sources
+
 
 
 def need(condition, message):
@@ -27,30 +29,57 @@ def file_sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verify_identity(root=ROOT, manifest_path=MANIFEST_PATH):
+def verify_identity(root=None, manifest_path=MANIFEST_PATH):
     need(file_sha(manifest_path) == MANIFEST_SHA256, 'frozen manifest SHA-256 mismatch')
     manifest = json.loads(manifest_path.read_text())
-    for path, digest in manifest['source_sha256'].items():
-        need(file_sha(root / path) == digest, f'frozen source SHA-256 mismatch: {path}')
+    if root is None:
+        verify_historical_sources(ROOT, manifest['frozen_commit'], manifest['frozen_tree'],
+                                  manifest['source_sha256'])
+        need(file_sha(HISTORICAL) == manifest['source_sha256']['benchmarks/qec-code-sector-benchmark.json'],
+             'frozen historical receipt SHA-256 mismatch')
+    else:
+        for path, digest in manifest['source_sha256'].items():
+            need(file_sha(root / path) == digest, f'frozen source SHA-256 mismatch: {path}')
     return manifest
 
 
-def runtime_env():
+def runtime_env(root=ROOT):
     env = os.environ.copy()
     env.pop('PYTHONOPTIMIZE', None)  # Original benchmark uses assertions.
-    env['PYTHONPATH'] = str(ROOT / 'src')
+    # Retain optional dependency locations, while preventing current checkout imports.
+    entries = [str(root / 'src')]
+    for item in env.get('PYTHONPATH', '').split(os.pathsep):
+        if item:
+            path = Path(item).resolve()
+            if path != ROOT and ROOT not in path.parents:
+                entries.append(str(path))
+    env['PYTHONPATH'] = os.pathsep.join(entries)
     for key in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):
         env[key] = '1'
     return env
 
 
 def verify_workload(manifest):
-    """Check explicit frozen workload against the pinned generator in this runtime."""
-    for key, value in runtime_env().items():
+    """Check explicit frozen workload in an isolated pinned-source process."""
+    with historical_snapshot(ROOT, manifest['frozen_commit'], manifest['frozen_tree'],
+                             ['src', 'benchmarks/qec_code_sector_benchmark.py']) as source:
+        verify_workload_snapshot(manifest, source)
+
+
+def verify_workload_snapshot(manifest, source):
+    command = ('import runpy,sys,json; m=runpy.run_path(sys.argv[1]); '
+               'm["_verify_workload_local"](json.loads(sys.argv[2]),sys.argv[3])')
+    subprocess.run([sys.executable, '-c', command, __file__, json.dumps(manifest), str(source)],
+                   cwd=source, env=runtime_env(source), check=True)
+
+
+def _verify_workload_local(manifest, source):
+    source = Path(source)
+    for key, value in runtime_env(source).items():
         if key in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):
             os.environ[key] = value
-    sys.path.insert(0, str(ROOT / 'src'))
-    spec = importlib.util.spec_from_file_location('frozen_qec64_generator', ROOT / 'benchmarks/qec_code_sector_benchmark.py')
+    sys.path.insert(0, str(source / 'src'))
+    spec = importlib.util.spec_from_file_location('frozen_qec64_generator', source / 'benchmarks/qec_code_sector_benchmark.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     work = manifest['workload']
@@ -179,20 +208,23 @@ def main():
         result = verify_receipt(json.loads(a.verify_receipt.read_text()), manifest)
         result['provenance'] = 'receipt consistency only, not authenticated replay'
     elif a.replay:
-        verify_workload(manifest)
-        with tempfile.TemporaryDirectory(prefix='qec64-frozen-') as tmp:
-            out = Path(tmp) / 'receipt.json'
-            subprocess.run([sys.executable, str(ROOT/'benchmarks/qec_code_sector_benchmark.py'), '--out', str(out), '--repeats', str(manifest['workload']['repeats'])], cwd=ROOT, env=runtime_env(), check=True)
+        with historical_snapshot(ROOT, manifest['frozen_commit'], manifest['frozen_tree'],
+                                 ['src', 'benchmarks/qec_code_sector_benchmark.py']) as source:
+            verify_workload_snapshot(manifest, source)
+            out = source / 'receipt.json'
+            subprocess.run([sys.executable, str(source/'benchmarks/qec_code_sector_benchmark.py'), '--out', str(out), '--repeats', str(manifest['workload']['repeats'])], cwd=source, env=runtime_env(source), check=True)
             receipt = json.loads(out.read_text())
             result = verify_receipt(receipt, manifest)
             with a.replay.open('x') as output:
                 output.write(out.read_text())
-        result['provenance'] = 'locally replayed pinned source and fixed workload'
+        result['provenance'] = 'locally replayed pinned Git commit/tree and fixed workload'
         result['runtime'] = {'python': receipt['python'], 'numpy': receipt['numpy']}
     else:
         result = verify_receipt(historical, manifest)
         result['provenance'] = 'hash-pinned historical receipt, not a fresh timing run'
     result['identity_sha256'] = MANIFEST_SHA256
+    result['frozen_commit'] = manifest['frozen_commit']
+    result['frozen_tree'] = manifest['frozen_tree']
     print(json.dumps(result, indent=2))
 
 

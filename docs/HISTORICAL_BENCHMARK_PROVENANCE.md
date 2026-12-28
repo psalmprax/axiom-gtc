@@ -1,0 +1,47 @@
+# Historical benchmark provenance correction
+
+The independent review reproduced two historical-source validation defects:
+the frozen v1 code-sector manifest pinned an earlier package initializer,
+and the cyclic CSS receipt pinned an earlier sparse quantum backend. Tests
+incorrectly compared these historical digests with subsequently modified
+working-tree source. The failure is a provenance regression, not evidence
+that the present numerical backend failed those historical computations.
+
+| Retained record | Source commit containing the recorded bytes | Git tree |
+|---|---|---|
+| `benchmarks/qec64-code-sector-frozen-v1.json` | `8dcb69a1fd7c0d35864100a0e993a2fcbd786802` | `cdbec197b670aec93c873988dfea889fdd869930` |
+| `benchmarks/qec64-cyclic-css-sector-receipt.json` | `dc11ada12d7798e27bcbcd817ee48a290a9ca851` | `6443a046f0e8a69510e32444e91276f6d3c4260d` |
+
+Both retained records and their listed digests are unchanged. The cyclic
+receipt's `source_GTC_commit` field identifies its earlier baseline, not
+the source commit containing measured files. Verification now checks
+the actual historical Git commit/tree and its SHA-256 digests, including
+the receipt bytes. Missing objects are hard failures, not a pass or
+a silent fallback to current source. CI uses full checkout history for
+its core regression job.
+
+Run the frozen verifier without replay:
+
+```sh
+python benchmarks/replay_qec64_code_sector_frozen.py
+```
+
+To run the historical workload from a temporary snapshot of pinned source
+and produce a **new** receipt (never overwrite retained evidence):
+
+```sh
+python benchmarks/replay_qec64_code_sector_frozen.py --replay /tmp/fresh-unique-qec64-receipt.json
+```
+
+NumPy must be installed for workload replay; the archived historical
+timings are not fixed performance acceptance thresholds. Explicit snapshot
+verification still rejects any altered source or manifest. The test suite
+continues to exercise the *current* CSS sector implementation with
+independent reference checks; historical source verification alone is
+not evidence that current runtime performance is identical. New results
+must identify their actual measured commit/tree and preserve prior
+records.
+
+A shallow repository export cannot establish these historical object
+identities; use a full checkout. The default CLI's provenance claim is
+receipt identity/consistency, not fresh execution or timing authentication.

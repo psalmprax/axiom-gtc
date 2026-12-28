@@ -42,7 +42,7 @@ class FrozenBenchmarkTests(unittest.TestCase):
             for path in self.manifest['source_sha256']:
                 dest=root/path
                 dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(ROOT/path,dest)
+                dest.write_bytes(frozen.git_bytes(ROOT, 'show', self.manifest['frozen_commit'] + ':' + path))
             frozen.verify_identity(root,manifest)
             target=root/'src/axiom_gtc/mps.py'
             target.write_bytes(target.read_bytes()+b'\n# mutation\n')
@@ -51,6 +51,14 @@ class FrozenBenchmarkTests(unittest.TestCase):
             manifest.write_bytes(manifest.read_bytes()+b'\n')
             with self.assertRaisesRegex(ValueError,'manifest SHA-256 mismatch'):
                 frozen.verify_identity(root,manifest)
+
+    def test_wrong_git_tree_or_source_rejected(self):
+        for tree, hashes in (
+            ('0' * 40, self.manifest['source_sha256']),
+            (self.manifest['frozen_tree'], {'src/axiom_gtc/__init__.py': '0' * 64}),
+        ):
+            with self.assertRaises(ValueError):
+                frozen.verify_historical_sources(ROOT, self.manifest['frozen_commit'], tree, hashes)
 
     def test_counter_and_panel_mutations_rejected(self):
         for attribute,value in [('syndromes_matched',23),('synthetic_logical_error_controls',1),('compact_logical_coefficients',3),('packed_frame_mask_bytes',17),('events',True)]:

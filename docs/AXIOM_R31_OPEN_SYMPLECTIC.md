@@ -27,6 +27,12 @@ as a full unitary. The output port carries exact signed readout masks.
 
 ## Unchanged frozen rating
 
+This 9.3708/10 score is the internal, preregistered observable-compiler
+rubric for the fixed test panel and budget. It is not a repository-wide
+quality rating, an independent general-purpose compiler rating, or a
+claim that all circuits benefit. External reviewers using broader criteria
+can legitimately assign a different rating.
+
 | Metric | R30 | R31 |
 |---|---:|---:|
 | Strict rating (same rubric) | 9.3403 | **9.3708** |
