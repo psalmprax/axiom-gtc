@@ -1,0 +1,153 @@
+{
+  "scope": "R30 independent recompile/replay on the unchanged frozen observable rubric; no new hardware/CI or memory credits",
+  "rating_revision": "R30",
+  "prior_rating": 9.340277777777779,
+  "strict_score": 9.340277777777779,
+  "components": {
+    "correctness": 2.0,
+    "single_observable_efficiency": 1.9375,
+    "breadth": 1.5,
+    "joint_readout": 1.0,
+    "scalability": 0.9027777777777778,
+    "certified_robustness": 1.0,
+    "reproducibility_and_ci": 0.5,
+    "routing_and_physical_validation": 0.5
+  },
+  "single": {
+    "cx": {
+      "win": 129,
+      "tie": 15
+    },
+    "depth": {
+      "win": 144
+    }
+  },
+  "joint": {
+    "cx": {
+      "win": 24
+    },
+    "depth": {
+      "win": 24
+    }
+  },
+  "vs_R29": {
+    "cx": {
+      "tie": 144
+    },
+    "depth": {
+      "tie": 141,
+      "win": 3
+    }
+  },
+  "vs_strengthened_conventional": {
+    "cx": {
+      "tie": 33,
+      "win": 111
+    },
+    "depth": {
+      "tie": 24,
+      "win": 118,
+      "loss": 2
+    }
+  },
+  "joint_vs_R29": {
+    "cx": {
+      "tie": 23,
+      "win": 1
+    },
+    "depth": {
+      "tie": 24
+    }
+  },
+  "joint_vs_strengthened": {
+    "cx": {
+      "win": 21,
+      "tie": 3
+    },
+    "depth": {
+      "win": 22,
+      "tie": 2
+    }
+  },
+  "joint_metrics": {
+    "cx": {
+      "exact_R29": {
+        "cx": 2989,
+        "max_depth": 1905,
+        "depth_sum": 4487,
+        "settings": 72,
+        "total_gates": 11261
+      },
+      "exact_R30": {
+        "cx": 2985,
+        "max_depth": 1905,
+        "depth_sum": 4487,
+        "settings": 72,
+        "total_gates": 11264
+      },
+      "exact_conventional": {
+        "cx": 3622,
+        "max_depth": 2330,
+        "depth_sum": 5633,
+        "settings": 72,
+        "total_gates": 12427
+      },
+      "strengthened_conventional": {
+        "cx": 3485,
+        "max_depth": 2207,
+        "depth_sum": 5444,
+        "settings": 72,
+        "total_gates": 11907
+      }
+    },
+    "depth": {
+      "exact_R29": {
+        "cx": 3195,
+        "max_depth": 1715,
+        "depth_sum": 4330,
+        "settings": 72,
+        "total_gates": 12006
+      },
+      "exact_R30": {
+        "cx": 3195,
+        "max_depth": 1715,
+        "depth_sum": 4329,
+        "settings": 72,
+        "total_gates": 12006
+      },
+      "exact_conventional": {
+        "cx": 3782,
+        "max_depth": 2278,
+        "depth_sum": 5698,
+        "settings": 72,
+        "total_gates": 12827
+      },
+      "strengthened_conventional": {
+        "cx": 3558,
+        "max_depth": 2186,
+        "depth_sum": 5497,
+        "settings": 72,
+        "total_gates": 12193
+      }
+    }
+  },
+  "replayed_incumbent_routes": 278,
+  "new_R30_route_receipts": 52,
+  "verified_product_receipts": 1339,
+  "max_error": 9.245049170658604e-12,
+  "refused_routes": 0,
+  "source_programs_recompiled": 273,
+  "sources_without_modular_component": 192,
+  "wide_cases": [
+    {
+      "case_index": 20,
+      "family": "GHZ",
+      "source_programs": 8
+    },
+    {
+      "case_index": 21,
+      "family": "spin_dynamics",
+      "source_programs": 14
+    }
+  ]
+}

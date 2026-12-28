@@ -21,7 +21,7 @@ This numeric gate refuses incomplete panels, duplicate workloads, invalid or mis
 | Suite | R30 portfolio incumbent | Provenance |
 |---|---|---|
 | Complete-unitary broad 40 programs | 2,212 aggregate CNOT; 2,818 depth | R30 rechecked 14 selected ordinary families, 1 depth improvement; other results inherited from R29 |
-| Frozen 144 singles / 24 joint readouts | 129/144 CX wins, 144/144 depth wins; joint CX 2,989 at same 72 settings | Inherited R29, not re-rated |
+| Frozen 144 singles / 24 joint readouts | 129/144 CX wins, 144/144 depth wins; joint CX 2,985 at same 72 settings | Independently recompiled and replayed by R30 |
 | 12 constrained topology programs | 1,164 CNOT; 1,288 depth | Inherited R29 |
 | 24 exact phase-grammar controls | 169 T; 382 CNOT; 489 depth | R30 re-proved all minima, one aggregate depth improvement |
 | 18 intrinsic-rank challenges | 301 T; 27,738 CNOT; 7,645 depth | R30 measured, structured cases; 17/18 exact minima including bounded extended proof, unresolved case retained as incumbent control |
@@ -29,7 +29,7 @@ This numeric gate refuses incomplete panels, duplicate workloads, invalid or mis
 
 Different objective winners may be different exact circuits. These rows are separate workloads, not a single combined score. For the new R30 intrinsic and hidden non-diagonal panels, earlier available R29 algorithms were comparison controls, not frozen prior R29 panels. Some wide comparison arms were refused or timed out; see the full [R30 results](AXIOM_R30_INTRINSIC_TENSOR_RANK.md).
 
-The **9.340278/10 general observable rubric** remains the last measured score (R29). Do not assign R30 an invented higher general rating merely because its specialized mathematical proof capability improved. R30's intrinsic exact minima, checker speed, linear-chart and ordinary replay results are the new measured performance controls. R29 topology and modeled-noise data are inherited unchanged. Real hardware, hosted CI and arbitrary dense quantum simulation are not verified by these receipts.
+The **R30 general observable rating is independently measured at 9.340278/10**, equal to R29 on the unchanged rubric. See [R30 observable rating replay](R30_OBSERVABLE_RATING.md). The rubric does not award additional points for the new intrinsic-rank T-count proofs. R30's intrinsic exact minima, checker speed, linear-chart and ordinary replay results are the new measured performance controls. R29 topology and modeled-noise data are inherited unchanged. Real hardware, hosted CI and arbitrary dense quantum simulation are not verified by these receipts.
 
 ## Hybrid quantum LLM
 

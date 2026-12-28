@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('compiler_benchmark_registry',ROOT/'scripts/compiler_benchmark_registry.py');registry=importlib.util.module_from_spec(spec);spec.loader.exec_module(registry)
 
 def test_frozen_registry_rebuild_and_provenance():
-    d=registry.generate();assert d==json.loads(registry.DEST.read_text());assert d['incumbent_revision']=='R30';assert d['historical_revision']=='R29';assert d['score']['source_revision']=='R29';assert len(d['suites']['general_full_unitary'])==40;assert sum(r['R30_replayed'] for r in d['suites']['general_full_unitary'])==14;assert sum(r['optimal_t'] is not None for r in d['suites']['intrinsic_phase_rank'])==17;assert d['other_tracks']['hybrid_quantum_llm']['status']=='NOT_EVALUATED'
+    d=registry.generate();assert d==json.loads(registry.DEST.read_text());assert d['incumbent_revision']=='R30';assert d['historical_revision']=='R29';assert d['score']['source_revision']=='R30';assert all(r['R30_replayed'] for r in d['suites']['frozen_single_observable']);assert len(d['suites']['general_full_unitary'])==40;assert sum(r['R30_replayed'] for r in d['suites']['general_full_unitary'])==14;assert sum(r['optimal_t'] is not None for r in d['suites']['intrinsic_phase_rank'])==17;assert d['other_tracks']['hybrid_quantum_llm']['status']=='NOT_EVALUATED'
 
 def test_numeric_no_regression_gate():
     d=registry.generate();s='general_full_unitary';rows=[{'id':r['id'],'metrics':{m:v['value'] for m,v in r['metrics'].items()},'verified':True,'receipt':'test-only independent receipt reference'} for r in d['suites'][s]]

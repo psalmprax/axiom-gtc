@@ -31,11 +31,13 @@ def generate():
                 values[m]=metric(before,after)
             general.append({'id':ident,'metrics':values,'R30_replayed':v is not None})
     if len(used)!=len(updated) or len(general)!=40:raise ValueError('incomplete general panel')
-    obs=read('topological_modular_r29/observable.json.gz')['cases'];single=[];joint=[]
-    for i,r in enumerate(obs):
-        for j,s in enumerate(r['single']):
-            single.append({'id':f'{i}:{r["family"]}:{j}','metrics':{m:metric(s[m]['chosen'][k],s[m]['chosen'][k]) for m,k in [('cx','cx'),('depth','max_depth')]}})
-        joint.append({'id':f'{i}:{r["family"]}','metrics':{m:metric(r['joint'][m]['exact_R29'][k],r['joint'][m]['exact_R29'][k]) for m,k in [('cx','cx'),('depth','max_depth')]},'settings_budget':r['joint']['cx']['settings_budget']})
+    obs=read('topological_modular_r29/observable.json.gz')['cases'];rated=read('intrinsic_phase_rank_r30/observable-rating.json.gz')['cases'];single=[];joint=[]
+    if len(obs)!=len(rated):raise ValueError('incomplete R30 observable replay')
+    for i,(r,z) in enumerate(zip(obs,rated)):
+        if z['case_index']!=i or z['family']!=r['family']:raise ValueError('observable identity mismatch')
+        for j,(s,v) in enumerate(zip(r['single'],z['single'])):
+            single.append({'id':f'{i}:{r["family"]}:{j}','metrics':{m:metric(s[m]['chosen'][k],v[m]['chosen'][k]) for m,k in [('cx','cx'),('depth','max_depth')]},'R30_replayed':True})
+        joint.append({'id':f'{i}:{r["family"]}','metrics':{m:metric(r['joint'][m]['exact_R29'][k],z['joint'][m]['exact_R30'][k]) for m,k in [('cx','cx'),('depth','max_depth')]},'settings_budget':r['joint']['cx']['settings_budget'],'R30_replayed':True})
     assert len(single)==144 and len(joint)==24
     topology=[]
     for r in read('topological_modular_r29/dynamic.json.gz')['panel']:
@@ -51,14 +53,15 @@ def generate():
     sym=[]
     for r in read('intrinsic_phase_rank_r30/symplectic.json.gz')['rows']:
         sym.append({'id':f'{r["wires"]}:{r["seed"]}:{r["kind"]}','R29_comparison_scope':'R29 controls evaluated on new R30 workload','metrics':{m:metric(r[m]['R29'],r[m]['R30']) for m in ('t','cx','depth')}})
-    r29s=read('topological_modular_r29/summary.json');r30s=read('intrinsic_phase_rank_r30/summary.json');read('intrinsic_phase_rank_r30/proof-witnesses.json.gz')
+    r29s=read('topological_modular_r29/summary.json');r30s=read('intrinsic_phase_rank_r30/summary.json');rating=read('intrinsic_phase_rank_r30/observable-rating-summary.json');read('intrinsic_phase_rank_r30/proof-witnesses.json.gz')
+    if rating['rating_revision']!='R30' or rating['prior_rating']!=r29s['observable']['strict_score']:raise ValueError('rating provenance')
     suites={'general_full_unitary':general,'frozen_single_observable':single,'frozen_joint_observable':joint,'constrained_topology':topology,'frozen_phase_grammar':phase,'intrinsic_phase_rank':intrinsic,'intrinsic_symplectic_completed':sym}
     expected={'general_full_unitary':40,'frozen_single_observable':144,'frozen_joint_observable':24,'constrained_topology':12,'frozen_phase_grammar':24,'intrinsic_phase_rank':18,'intrinsic_symplectic_completed':7}
     for k,rows in suites.items():
         if len(rows)!=expected[k] or len({r['id'] for r in rows})!=len(rows):raise ValueError('panel cardinality/identity')
     if sum(r['optimal_t'] is not None for r in intrinsic)!=17:raise ValueError('proof status')
     aggregates={k:{m:sum(r['metrics'][m]['value'] for r in rows) for m in rows[0]['metrics']} for k,rows in suites.items()}
-    return {'schema_version':1,'incumbent_revision':'R30','incumbent_implementation_commit':R30,'historical_revision':'R29','historical_commit':R29,'policy':'R30 portfolio is the incumbent. Keep best verified route per objective and inherit R29 records only where no better R30 route was measured. Do not select worse circuits solely because they are newer.','score':{'value':r29s['observable']['strict_score'],'source_revision':'R29','status':'inherited frozen rubric; no R30 rerating'},'suites':suites,'aggregates':aggregates,'other_tracks':{'noise':{'source_revision':'R29','status':'inherited modeled noise, not hardware','metrics':r29s['noise']},'intrinsic_checker':{'source_revision':'R30','status':'measured exact certificate checker','metrics':r30s['checker']},'intrinsic_linear':{'source_revision':'R30','status':'measured relative linear chart','metrics':r30s['linear']},'symplectic_uncompleted':r30s['symplectic']['uncompleted'],'hybrid_quantum_llm':{'status':'NOT_EVALUATED','note':'R30 and R29 have not been integrated into or trained/evaluated with the hybrid quantum LLM; a separate matched evaluation is required.'},'real_hardware_and_hosted_ci':{'status':'NOT_VERIFIED','note':'No new physical or hosted CI credit.'}},'acceptance_rule':{'correctness':'independently verify equivalent circuit, observable, layout and phase under the same grammar and inputs','performance':'compare per-case metrics and matched interfaces; retain incumbent on losses, report ties and genuine tradeoffs','noise':'use comparable profiles and report regressions; no noise or hardware claim from ideal counts','scope':'specialized proof and inherited scores remain distinct; no invented general superiority','frozen_receipts':'never rewrite historical R29/R30 evidence in place'},'source_sha256':dict(sorted(hashes.items()))}
+    return {'schema_version':1,'incumbent_revision':'R30','incumbent_implementation_commit':R30,'historical_revision':'R29','historical_commit':R29,'policy':'R30 portfolio is the incumbent. Keep best verified route per objective and inherit R29 records only where no better R30 route was measured. Do not select worse circuits solely because they are newer.','score':{'value':rating['strict_score'],'source_revision':'R30','status':'independently recompiled and replayed on unchanged frozen rubric','historical_R29':rating['prior_rating']},'suites':suites,'aggregates':aggregates,'other_tracks':{'noise':{'source_revision':'R29','status':'inherited modeled noise, not hardware','metrics':r29s['noise']},'intrinsic_checker':{'source_revision':'R30','status':'measured exact certificate checker','metrics':r30s['checker']},'intrinsic_linear':{'source_revision':'R30','status':'measured relative linear chart','metrics':r30s['linear']},'symplectic_uncompleted':r30s['symplectic']['uncompleted'],'hybrid_quantum_llm':{'status':'NOT_EVALUATED','note':'R30 and R29 have not been integrated into or trained/evaluated with the hybrid quantum LLM; a separate matched evaluation is required.'},'real_hardware_and_hosted_ci':{'status':'NOT_VERIFIED','note':'No new physical or hosted CI credit.'}},'acceptance_rule':{'correctness':'independently verify equivalent circuit, observable, layout and phase under the same grammar and inputs','performance':'compare per-case metrics and matched interfaces; retain incumbent on losses, report ties and genuine tradeoffs','noise':'use comparable profiles and report regressions; no noise or hardware claim from ideal counts','scope':'specialized proof and inherited scores remain distinct; no invented general superiority','frozen_receipts':'never rewrite historical R29/R30 evidence in place'},'source_sha256':dict(sorted(hashes.items()))}
 
 
 def check_candidate(registry,suite,records):
