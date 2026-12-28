@@ -1,0 +1,225 @@
+{
+  "scope": "unchanged R24/R23 fixed-cap rating, bounded observable circuit panel only",
+  "strict_fixed_cap_score": 9.254166666666666,
+  "memory_matched_sensitivity_score": 9.351388888888888,
+  "components": {
+    "correctness": 2.0,
+    "single_observable_efficiency": 1.8513888888888888,
+    "breadth": 1.5,
+    "joint_readout": 1.0,
+    "scalability": 0.9027777777777778,
+    "certified_robustness": 1.0,
+    "reproducibility_and_ci": 0.5,
+    "routing_and_physical_validation": 0.5
+  },
+  "previous_R24": 8.838888888888889,
+  "single_observable_comparisons": {
+    "cx": {
+      "win": 127,
+      "tie": 17
+    },
+    "depth": {
+      "win": 116,
+      "tie": 28
+    }
+  },
+  "single_vs_R24": {
+    "cx": {
+      "tie": 71,
+      "win": 73
+    },
+    "depth": {
+      "tie": 57,
+      "win": 87
+    }
+  },
+  "joint": {
+    "cx": {
+      "outcomes": {
+        "win": 24
+      },
+      "vs_r24": {
+        "tie": 8,
+        "win": 16
+      },
+      "exact_conventional": {
+        "cx": 3622,
+        "total_gates": 12427,
+        "max_depth": 2330,
+        "depth_sum": 5633,
+        "settings": 72
+      },
+      "exact_R25": {
+        "cx": 3083,
+        "total_gates": 11800,
+        "max_depth": 2122,
+        "depth_sum": 4830,
+        "settings": 72
+      },
+      "frozen_R24": {
+        "cx": 3392,
+        "total_gates": 12038,
+        "max_depth": 2245,
+        "depth_sum": 5425,
+        "settings": 72
+      },
+      "strict_pareto": {
+        "cx": 3140,
+        "total_gates": 11785,
+        "max_depth": 2008,
+        "depth_sum": 4789,
+        "settings": 72
+      }
+    },
+    "depth": {
+      "outcomes": {
+        "win": 20,
+        "tie": 4
+      },
+      "vs_r24": {
+        "tie": 9,
+        "win": 15
+      },
+      "exact_conventional": {
+        "cx": 3782,
+        "total_gates": 12827,
+        "max_depth": 2278,
+        "depth_sum": 5698,
+        "settings": 72
+      },
+      "exact_R25": {
+        "cx": 3348,
+        "total_gates": 12635,
+        "max_depth": 1835,
+        "depth_sum": 4625,
+        "settings": 72
+      },
+      "frozen_R24": {
+        "cx": 3517,
+        "total_gates": 12434,
+        "max_depth": 2097,
+        "depth_sum": 5382,
+        "settings": 72
+      },
+      "strict_pareto": {
+        "cx": 3202,
+        "total_gates": 11993,
+        "max_depth": 1905,
+        "depth_sum": 4747,
+        "settings": 72
+      }
+    }
+  },
+  "new_route_receipts": 2592,
+  "new_product_checks": 14182,
+  "new_max_error": 3.530509218307998e-14,
+  "max_chart_gate_conjugations": 83992,
+  "fresh_panel": {
+    "cases": 12,
+    "single": {
+      "cx": {
+        "win": 58,
+        "tie": 10,
+        "loss": 4
+      },
+      "depth": {
+        "win": 59,
+        "tie": 11,
+        "loss": 2
+      }
+    },
+    "rolling_only": {
+      "cx": {
+        "unavailable": 7,
+        "win": 53,
+        "loss": 5,
+        "tie": 7
+      },
+      "depth": {
+        "unavailable": 7,
+        "win": 54,
+        "tie": 3,
+        "loss": 8
+      }
+    },
+    "joint": {
+      "cx": {
+        "win": 11,
+        "tie": 1
+      },
+      "depth": {
+        "win": 9,
+        "tie": 3
+      }
+    },
+    "joint_counts": {
+      "cx": {
+        "baseline": {
+          "cx": 1607,
+          "max_depth": 1095,
+          "depth_sum": 2736,
+          "settings": 36
+        },
+        "rolling_portfolio": {
+          "cx": 1411,
+          "max_depth": 942,
+          "depth_sum": 2340,
+          "settings": 36
+        }
+      },
+      "depth": {
+        "baseline": {
+          "cx": 1661,
+          "max_depth": 1055,
+          "depth_sum": 2783,
+          "settings": 36
+        },
+        "rolling_portfolio": {
+          "cx": 1489,
+          "max_depth": 843,
+          "depth_sum": 2267,
+          "settings": 36
+        }
+      }
+    }
+  },
+  "line_frozen": {
+    "cx": {
+      "win": 10,
+      "tie": 2
+    },
+    "depth": {
+      "win": 10,
+      "loss": 1,
+      "tie": 1
+    }
+  },
+  "full_unitary": {
+    "verified_static_programs": 22,
+    "new_route_receipts": 176,
+    "max_error": 3.940454504964716e-14,
+    "outcomes": {
+      "cx": {
+        "tie": 20,
+        "win": 2
+      },
+      "depth": {
+        "tie": 9,
+        "win": 3,
+        "loss": 10
+      }
+    },
+    "vs_r23": {
+      "cx": {
+        "tie": 22
+      },
+      "depth": {
+        "tie": 20,
+        "win": 2
+      }
+    }
+  },
+  "local_tests": "88 passed, 1 optional torch skipped, 11 subtests passed",
+  "wide_cases": "64-wire cases retain frozen R24 results; no new wide circuit verification",
+  "hosted_ci": "not credited"
+}
