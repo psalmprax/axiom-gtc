@@ -1,0 +1,72 @@
+{
+  "schema": "axiom.r14.noisy-base-round/v1",
+  "arm": "4",
+  "profiles": [
+    {
+      "cnot": 1e-07,
+      "prep": 1e-07,
+      "readout": 1e-07,
+      "idle": 1e-07,
+      "correlated_idle": 1e-07
+    },
+    {
+      "cnot": 6e-06,
+      "prep": 2e-06,
+      "readout": 8e-06,
+      "idle": 4e-06,
+      "correlated_idle": 2e-06
+    }
+  ],
+  "recovery_rates": [
+    1e-06,
+    0.0001
+  ],
+  "table_histories": 5919,
+  "infeasible": 2,
+  "panels": [
+    {
+      "profile_index": 0,
+      "trials": 2400,
+      "seed": 712990,
+      "metrics": {
+        "potential_accepted_faults": 13,
+        "reject_suffix_faults": 0,
+        "raw_outside_radius1": 5,
+        "raw_outside_radius2": 0,
+        "unknown": 0,
+        "aborted": 0,
+        "strict_failure": 5,
+        "outside_radius1": 2,
+        "outside_radius2": 0,
+        "zero_syndrome_logical_failure": 0,
+        "ticks": 453620,
+        "cnot": 2685664,
+        "recovery_gates": 8,
+        "retries": 2
+      },
+      "direct_replay_trials": 16
+    },
+    {
+      "profile_index": 1,
+      "trials": 2400,
+      "seed": 712991,
+      "metrics": {
+        "potential_accepted_faults": 226,
+        "reject_suffix_faults": 0,
+        "raw_outside_radius1": 98,
+        "raw_outside_radius2": 13,
+        "unknown": 6,
+        "aborted": 0,
+        "strict_failure": 88,
+        "outside_radius1": 45,
+        "outside_radius2": 5,
+        "zero_syndrome_logical_failure": 0,
+        "ticks": 453650,
+        "cnot": 2685760,
+        "recovery_gates": 208,
+        "retries": 5
+      },
+      "direct_replay_trials": 16
+    }
+  ]
+}

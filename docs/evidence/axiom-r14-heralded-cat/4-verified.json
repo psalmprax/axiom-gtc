@@ -1,0 +1,128 @@
+{
+  "schema": "axiom.r14.heralded-cat-singleton/v1",
+  "arm": "4-verified",
+  "segments": 4,
+  "verified": true,
+  "batches": 13,
+  "width": 84,
+  "resources": {
+    "ticks": 189,
+    "cnot": 1119,
+    "prep": 260,
+    "readout": 260,
+    "idle": 12570,
+    "correlated_idle": 19186
+  },
+  "raw": {
+    "mechanisms": 112573,
+    "ordinary": 55015,
+    "outside_radius1": 63398,
+    "outside_radius2": 4168,
+    "ordinary_outside_radius1": 5840,
+    "ordinary_outside_radius2": 4168,
+    "correlated_outside_radius2": 0,
+    "rejected": 2548
+  },
+  "event_counts": {
+    "correlated_idle": 57558,
+    "idle": 37710,
+    "readout": 260,
+    "cnot": 16785,
+    "prep": 260
+  },
+  "all_basis_input_replays": 1664,
+  "direct_single_replays": 208,
+  "direct_rejection_replays": 2548,
+  "verification_plans": {
+    "4": {
+      "parities": [
+        3
+      ],
+      "dangerous_patterns": [
+        5,
+        10
+      ]
+    }
+  },
+  "radius1_constrained": {
+    "counts": {
+      "strict_failure": 46960,
+      "ordinary_outside_radius1": 1720,
+      "ordinary_outside_radius2": 1318,
+      "correlated_outside_radius2": 0
+    },
+    "by_kind": {
+      "correlated_idle": {
+        "mechanisms": 57558,
+        "strict_failure": 24780,
+        "outside_radius1": 24542,
+        "outside_radius2": 0
+      },
+      "idle": {
+        "mechanisms": 37710,
+        "strict_failure": 17549,
+        "outside_radius1": 362,
+        "outside_radius2": 358
+      },
+      "readout": {
+        "mechanisms": 260,
+        "strict_failure": 5,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      },
+      "cnot": {
+        "mechanisms": 16785,
+        "strict_failure": 4581,
+        "outside_radius1": 1318,
+        "outside_radius2": 920
+      },
+      "prep": {
+        "mechanisms": 260,
+        "strict_failure": 45,
+        "outside_radius1": 40,
+        "outside_radius2": 40
+      }
+    }
+  },
+  "radius1_constraint_infeasible_histories": 166,
+  "unconstrained": {
+    "counts": {
+      "strict_failure": 42341,
+      "ordinary_outside_radius1": 4606,
+      "ordinary_outside_radius2": 2174,
+      "correlated_outside_radius2": 3508
+    },
+    "by_kind": {
+      "correlated_idle": {
+        "mechanisms": 57558,
+        "strict_failure": 22122,
+        "outside_radius1": 21363,
+        "outside_radius2": 3508
+      },
+      "idle": {
+        "mechanisms": 37710,
+        "strict_failure": 14890,
+        "outside_radius1": 2648,
+        "outside_radius2": 1056
+      },
+      "readout": {
+        "mechanisms": 260,
+        "strict_failure": 26,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      },
+      "cnot": {
+        "mechanisms": 16785,
+        "strict_failure": 5237,
+        "outside_radius1": 1918,
+        "outside_radius2": 1078
+      },
+      "prep": {
+        "mechanisms": 260,
+        "strict_failure": 66,
+        "outside_radius1": 40,
+        "outside_radius2": 40
+      }
+    }
+  }
+}

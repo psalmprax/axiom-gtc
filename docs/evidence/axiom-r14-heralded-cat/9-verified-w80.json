@@ -1,0 +1,175 @@
+{
+  "schema": "axiom.r14.heralded-cat-singleton/v1",
+  "arm": "9-verified-w80",
+  "segments": 9,
+  "verified": true,
+  "batches": 7,
+  "width": 144,
+  "resources": {
+    "ticks": 161,
+    "cnot": 1743,
+    "prep": 572,
+    "readout": 572,
+    "idle": 16926,
+    "correlated_idle": 16337
+  },
+  "raw": {
+    "mechanisms": 127078,
+    "ordinary": 78067,
+    "outside_radius1": 54153,
+    "outside_radius2": 0,
+    "ordinary_outside_radius1": 5142,
+    "ordinary_outside_radius2": 0,
+    "correlated_outside_radius2": 0,
+    "rejected": 7748
+  },
+  "event_counts": {
+    "correlated_idle": 49011,
+    "idle": 50778,
+    "readout": 572,
+    "cnot": 26145,
+    "prep": 572
+  },
+  "all_basis_input_replays": 896,
+  "direct_single_replays": 112,
+  "direct_rejection_replays": 7748,
+  "verification_plans": {
+    "9": {
+      "parities": [
+        3,
+        12
+      ],
+      "dangerous_patterns": [
+        34,
+        68,
+        136,
+        170,
+        257,
+        273,
+        341
+      ]
+    }
+  },
+  "radius1_constrained": {
+    "counts": {
+      "strict_failure": 46053,
+      "ordinary_outside_radius1": 0,
+      "ordinary_outside_radius2": 0,
+      "correlated_outside_radius2": 0
+    },
+    "by_kind": {
+      "correlated_idle": {
+        "mechanisms": 49011,
+        "strict_failure": 22385,
+        "outside_radius1": 22198,
+        "outside_radius2": 0
+      },
+      "idle": {
+        "mechanisms": 50778,
+        "strict_failure": 18646,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      },
+      "readout": {
+        "mechanisms": 572,
+        "strict_failure": 90,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      },
+      "cnot": {
+        "mechanisms": 26145,
+        "strict_failure": 4864,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      },
+      "prep": {
+        "mechanisms": 572,
+        "strict_failure": 68,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      }
+    }
+  },
+  "radius1_constraint_infeasible_histories": 0,
+  "unconstrained": {
+    "counts": {
+      "strict_failure": 41391,
+      "ordinary_outside_radius1": 3096,
+      "ordinary_outside_radius2": 1052,
+      "correlated_outside_radius2": 2152
+    },
+    "by_kind": {
+      "correlated_idle": {
+        "mechanisms": 49011,
+        "strict_failure": 20001,
+        "outside_radius1": 19955,
+        "outside_radius2": 2152
+      },
+      "idle": {
+        "mechanisms": 50778,
+        "strict_failure": 16714,
+        "outside_radius1": 1878,
+        "outside_radius2": 892
+      },
+      "readout": {
+        "mechanisms": 572,
+        "strict_failure": 90,
+        "outside_radius1": 58,
+        "outside_radius2": 0
+      },
+      "cnot": {
+        "mechanisms": 26145,
+        "strict_failure": 4576,
+        "outside_radius1": 1160,
+        "outside_radius2": 160
+      },
+      "prep": {
+        "mechanisms": 572,
+        "strict_failure": 10,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      }
+    }
+  },
+  "radius2_constrained": {
+    "counts": {
+      "strict_failure": 43564,
+      "ordinary_outside_radius1": 2031,
+      "ordinary_outside_radius2": 0,
+      "correlated_outside_radius2": 0
+    },
+    "by_kind": {
+      "correlated_idle": {
+        "mechanisms": 49011,
+        "strict_failure": 22243,
+        "outside_radius1": 22134,
+        "outside_radius2": 0
+      },
+      "idle": {
+        "mechanisms": 50778,
+        "strict_failure": 16651,
+        "outside_radius1": 969,
+        "outside_radius2": 0
+      },
+      "readout": {
+        "mechanisms": 572,
+        "strict_failure": 90,
+        "outside_radius1": 58,
+        "outside_radius2": 0
+      },
+      "cnot": {
+        "mechanisms": 26145,
+        "strict_failure": 4570,
+        "outside_radius1": 1004,
+        "outside_radius2": 0
+      },
+      "prep": {
+        "mechanisms": 572,
+        "strict_failure": 10,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      }
+    }
+  },
+  "radius2_constraint_infeasible_histories": 0
+}

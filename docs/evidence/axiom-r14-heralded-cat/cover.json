@@ -1,0 +1,152 @@
+{
+  "schema": "axiom.r14.cat-verification-cover/v1",
+  "covers": [
+    {
+      "cat_width": 4,
+      "greedy_masks": [
+        3
+      ],
+      "greedy_cost": 4,
+      "min_cost": 4,
+      "minimum_masks": [
+        3
+      ],
+      "single_cover_cost": 4,
+      "best_two_cover_cost": 8,
+      "three_weight_two_exists": true,
+      "optimality_proved": true
+    },
+    {
+      "cat_width": 8,
+      "greedy_masks": [
+        3,
+        12
+      ],
+      "greedy_cost": 8,
+      "min_cost": 8,
+      "minimum_masks": [
+        3,
+        12
+      ],
+      "single_cover_cost": null,
+      "best_two_cover_cost": 8,
+      "three_weight_two_exists": true,
+      "optimality_proved": true
+    },
+    {
+      "cat_width": 9,
+      "greedy_masks": [
+        3,
+        12
+      ],
+      "greedy_cost": 8,
+      "min_cost": 8,
+      "minimum_masks": [
+        3,
+        12
+      ],
+      "single_cover_cost": null,
+      "best_two_cover_cost": 8,
+      "three_weight_two_exists": true,
+      "optimality_proved": true
+    },
+    {
+      "cat_width": 12,
+      "greedy_masks": [
+        3,
+        12
+      ],
+      "greedy_cost": 8,
+      "min_cost": 8,
+      "minimum_masks": [
+        3,
+        12
+      ],
+      "single_cover_cost": null,
+      "best_two_cover_cost": 8,
+      "three_weight_two_exists": true,
+      "optimality_proved": true
+    },
+    {
+      "cat_width": 13,
+      "greedy_masks": [
+        3,
+        12,
+        17
+      ],
+      "greedy_cost": 12,
+      "min_cost": 10,
+      "minimum_masks": [
+        3,
+        29
+      ],
+      "single_cover_cost": null,
+      "best_two_cover_cost": 10,
+      "three_weight_two_exists": true,
+      "optimality_proved": true
+    },
+    {
+      "cat_width": 16,
+      "greedy_masks": [
+        3,
+        60,
+        192
+      ],
+      "greedy_cost": 14,
+      "min_cost": 14,
+      "minimum_masks": [
+        3,
+        60,
+        192
+      ],
+      "single_cover_cost": null,
+      "best_two_cover_cost": 14,
+      "three_weight_two_exists": false,
+      "optimality_proved": true
+    },
+    {
+      "cat_width": 17,
+      "greedy_masks": [
+        3,
+        60,
+        192
+      ],
+      "greedy_cost": 14,
+      "min_cost": 14,
+      "minimum_masks": [
+        3,
+        60,
+        192
+      ],
+      "single_cover_cost": null,
+      "best_two_cover_cost": 14,
+      "three_weight_two_exists": false,
+      "optimality_proved": true
+    }
+  ],
+  "physical_witness": {
+    "axis": "X",
+    "check_index": 0,
+    "physical_fault": {
+      "tick": 4,
+      "wires": [
+        68,
+        76
+      ],
+      "pauli": "XX"
+    },
+    "unverified_data_masks": [
+      9223372036854906880,
+      0
+    ],
+    "unverified_physical_weight": 2,
+    "unverified_coset_outside_radius1": true,
+    "verified_rejected": true,
+    "verified_data_masks": [
+      0,
+      0
+    ],
+    "verification_history": 8,
+    "reject_cnots": 30
+  }
+}

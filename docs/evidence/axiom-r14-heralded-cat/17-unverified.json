@@ -1,0 +1,203 @@
+{
+  "schema": "axiom.r14.heralded-cat-singleton/v1",
+  "arm": "17-unverified",
+  "segments": 17,
+  "verified": false,
+  "batches": 52,
+  "width": 84,
+  "resources": {
+    "ticks": 574,
+    "cnot": 2005,
+    "prep": 703,
+    "readout": 703,
+    "idle": 39087,
+    "correlated_idle": 62074
+  },
+  "raw": {
+    "mechanisms": 334964,
+    "ordinary": 148742,
+    "outside_radius1": 191768,
+    "outside_radius2": 2868,
+    "ordinary_outside_radius1": 5546,
+    "ordinary_outside_radius2": 2868,
+    "correlated_outside_radius2": 0
+  },
+  "event_counts": {
+    "correlated_idle": 186222,
+    "idle": 117261,
+    "readout": 703,
+    "cnot": 30075,
+    "prep": 703
+  },
+  "all_basis_input_replays": 6656,
+  "direct_single_replays": 832,
+  "direct_rejection_replays": 0,
+  "verification_plans": {
+    "12": {
+      "parities": [
+        3,
+        12
+      ],
+      "dangerous_patterns": [
+        257,
+        273,
+        514,
+        546,
+        1028,
+        1092,
+        1365,
+        2056,
+        2184,
+        2730
+      ]
+    },
+    "13": {
+      "parities": [
+        3,
+        12,
+        17
+      ],
+      "dangerous_patterns": [
+        257,
+        514,
+        546,
+        1028,
+        1092,
+        2056,
+        2184,
+        2730,
+        4112,
+        4369,
+        5461
+      ]
+    },
+    "16": {
+      "parities": [
+        3,
+        60,
+        192
+      ],
+      "dangerous_patterns": [
+        257,
+        514,
+        1028,
+        2056,
+        4112,
+        4369,
+        8224,
+        8738,
+        16448,
+        17476,
+        21845,
+        32896,
+        34952,
+        43690
+      ]
+    },
+    "17": {
+      "parities": [
+        3,
+        60,
+        192
+      ],
+      "dangerous_patterns": [
+        514,
+        1028,
+        2056,
+        4112,
+        8224,
+        8738,
+        16448,
+        17476,
+        32896,
+        34952,
+        43690,
+        65537,
+        65793,
+        69905,
+        87381
+      ]
+    }
+  },
+  "radius1_constrained": {
+    "counts": {
+      "strict_failure": 144694,
+      "ordinary_outside_radius1": 2749,
+      "ordinary_outside_radius2": 1108,
+      "correlated_outside_radius2": 0
+    },
+    "by_kind": {
+      "correlated_idle": {
+        "mechanisms": 186222,
+        "strict_failure": 81051,
+        "outside_radius1": 80342,
+        "outside_radius2": 0
+      },
+      "idle": {
+        "mechanisms": 117261,
+        "strict_failure": 55890,
+        "outside_radius1": 388,
+        "outside_radius2": 80
+      },
+      "readout": {
+        "mechanisms": 703,
+        "strict_failure": 5,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      },
+      "cnot": {
+        "mechanisms": 30075,
+        "strict_failure": 7445,
+        "outside_radius1": 2224,
+        "outside_radius2": 968
+      },
+      "prep": {
+        "mechanisms": 703,
+        "strict_failure": 303,
+        "outside_radius1": 137,
+        "outside_radius2": 60
+      }
+    }
+  },
+  "radius1_constraint_infeasible_histories": 516,
+  "unconstrained": {
+    "counts": {
+      "strict_failure": 127202,
+      "ordinary_outside_radius1": 11755,
+      "ordinary_outside_radius2": 4646,
+      "correlated_outside_radius2": 14210
+    },
+    "by_kind": {
+      "correlated_idle": {
+        "mechanisms": 186222,
+        "strict_failure": 71813,
+        "outside_radius1": 69423,
+        "outside_radius2": 14210
+      },
+      "idle": {
+        "mechanisms": 117261,
+        "strict_failure": 46125,
+        "outside_radius1": 8658,
+        "outside_radius2": 3376
+      },
+      "readout": {
+        "mechanisms": 703,
+        "strict_failure": 27,
+        "outside_radius1": 1,
+        "outside_radius2": 0
+      },
+      "cnot": {
+        "mechanisms": 30075,
+        "strict_failure": 8912,
+        "outside_radius1": 2958,
+        "outside_radius2": 1210
+      },
+      "prep": {
+        "mechanisms": 703,
+        "strict_failure": 325,
+        "outside_radius1": 138,
+        "outside_radius2": 60
+      }
+    }
+  }
+}

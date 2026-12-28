@@ -1,0 +1,104 @@
+{
+  "schema": "axiom.r14.heralded-cat-singleton/v1",
+  "arm": "r13",
+  "width": 84,
+  "resources": {
+    "ticks": 47,
+    "cnot": 703,
+    "prep": 52,
+    "readout": 52,
+    "idle": 2307,
+    "correlated_idle": 3167
+  },
+  "raw": {
+    "mechanisms": 27071,
+    "ordinary": 17570,
+    "outside_radius1": 14085,
+    "outside_radius2": 3752,
+    "ordinary_outside_radius1": 4584,
+    "ordinary_outside_radius2": 3752,
+    "correlated_outside_radius2": 0
+  },
+  "direct_single_replays": 256,
+  "radius1_constrained": {
+    "counts": {
+      "strict_failure": 13053,
+      "ordinary_outside_radius1": 2526,
+      "ordinary_outside_radius2": 1834,
+      "correlated_outside_radius2": 81
+    },
+    "by_kind": {
+      "correlated_idle": {
+        "mechanisms": 9501,
+        "strict_failure": 4615,
+        "outside_radius1": 4461,
+        "outside_radius2": 81
+      },
+      "idle": {
+        "mechanisms": 6921,
+        "strict_failure": 3716,
+        "outside_radius1": 124,
+        "outside_radius2": 0
+      },
+      "readout": {
+        "mechanisms": 52,
+        "strict_failure": 8,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      },
+      "cnot": {
+        "mechanisms": 10545,
+        "strict_failure": 4706,
+        "outside_radius1": 2402,
+        "outside_radius2": 1834
+      },
+      "prep": {
+        "mechanisms": 52,
+        "strict_failure": 8,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      }
+    }
+  },
+  "radius1_constraint_infeasible_histories": 256,
+  "unconstrained": {
+    "counts": {
+      "strict_failure": 12676,
+      "ordinary_outside_radius1": 2589,
+      "ordinary_outside_radius2": 1865,
+      "correlated_outside_radius2": 161
+    },
+    "by_kind": {
+      "correlated_idle": {
+        "mechanisms": 9501,
+        "strict_failure": 4371,
+        "outside_radius1": 4191,
+        "outside_radius2": 161
+      },
+      "idle": {
+        "mechanisms": 6921,
+        "strict_failure": 3607,
+        "outside_radius1": 146,
+        "outside_radius2": 15
+      },
+      "readout": {
+        "mechanisms": 52,
+        "strict_failure": 8,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      },
+      "cnot": {
+        "mechanisms": 10545,
+        "strict_failure": 4682,
+        "outside_radius1": 2443,
+        "outside_radius2": 1850
+      },
+      "prep": {
+        "mechanisms": 52,
+        "strict_failure": 8,
+        "outside_radius1": 0,
+        "outside_radius2": 0
+      }
+    }
+  }
+}
