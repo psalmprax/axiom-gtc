@@ -18,3 +18,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 axiom_gtc = ["half_decode.c", "byte_step.c", "tile_prefill.c"]
+
+[tool.pytest.ini_options]
+# Research archives and benchmarks are individually opt-in, not the live suite.
+testpaths = ["tests"]
