@@ -29,6 +29,8 @@ ABI 10 is the reference-release interface. Compatible changes do not increment t
 
 ## Evidence and scope
 
+- **Current quantum-compiler incumbent: [R30 benchmark registry](benchmarks/CURRENT_COMPILER_BENCHMARK.json)** ([promotion and comparison policy](docs/CURRENT_QUANTUM_COMPILER_BENCHMARK.md)). R29 is the frozen historical comparator; inherited R29 rubric and separate LLM validation are explicitly labeled.
+
 - [Frozen sparse comparison](docs/SPARSE_BENCHMARK.md) — certified int64, persistent binary CSR and adaptive row kernels; all six warm-process fixture medians improved, largest 27.46 → 17.54 ms conversion-inclusive and 3.45 → 2.13 ms prepared; exact oracle agreement and remaining competitive gaps documented. Latest isolated native CSR A/B improves eight fixture medians (up to 2.70x); certified direct output adds up to 1.28x on nonempty fixtures and 3.19x on an empty fixture in isolated native A/B; reusable fixed-pattern CSR plans now improve isolated repeated native execution by up to 2.78x, excluding preparation; symbolic preparation further improves up to 4.16x and planned execution up to 1.22x in a separate native A/B; full API comparison pending.
 - [G0 release criteria](docs/G0_RELEASE_GATE.md) — finite scope; reference releases need not solve future compiler research.
 - [Architecture](docs/ARCHITECTURE.md), [mathematical scope](docs/MATHEMATICAL_SCOPE.md) and [limitations](LIMITATIONS.md).
