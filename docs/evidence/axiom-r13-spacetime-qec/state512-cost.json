@@ -1,0 +1,56 @@
+{
+  "schema": "axiom.r13.cpu-cost-replay/v1",
+  "arm": "state512",
+  "setup_seconds": 2.5438643170000432,
+  "panels": [
+    {
+      "repeat": 0,
+      "seconds": 9.468561808000004,
+      "peak_process_rss_kib": 243656,
+      "results": {
+        "seed": 428118,
+        "attempted": 64,
+        "subsequent_noise_profile": null,
+        "executed": 64,
+        "initial_failures": 20,
+        "initial_outside_radius1": 9,
+        "direct_initial_replays": 32,
+        "after1_failures": 1,
+        "after1_outside_radius1": 1,
+        "after1_cnot": 52467,
+        "after1_recovery_gates": 27,
+        "after1_logical_failure": 0,
+        "after2_failures": 1,
+        "after2_outside_radius1": 1,
+        "after2_cnot": 44992,
+        "after2_recovery_gates": 0,
+        "after2_logical_failure": 0
+      }
+    },
+    {
+      "repeat": 1,
+      "seconds": 2.7301661799999692,
+      "peak_process_rss_kib": 243656,
+      "results": {
+        "seed": 428118,
+        "attempted": 64,
+        "subsequent_noise_profile": null,
+        "executed": 64,
+        "initial_failures": 20,
+        "initial_outside_radius1": 9,
+        "direct_initial_replays": 32,
+        "after1_failures": 1,
+        "after1_outside_radius1": 1,
+        "after1_cnot": 52467,
+        "after1_recovery_gates": 27,
+        "after1_logical_failure": 0,
+        "after2_failures": 1,
+        "after2_outside_radius1": 1,
+        "after2_cnot": 44992,
+        "after2_recovery_gates": 0,
+        "after2_logical_failure": 0
+      }
+    }
+  ],
+  "semantics": "isolated process; same 64 forced cases and two clean actual cycles, direct checks included; cached repeat not hardware latency"
+}

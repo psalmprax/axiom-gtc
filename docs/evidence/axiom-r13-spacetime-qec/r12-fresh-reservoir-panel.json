@@ -1,0 +1,140 @@
+{
+  "schema": "axiom.r13.spacetime-qec/v1",
+  "arm": "r12",
+  "profiles": [
+    {
+      "cnot": 6e-06,
+      "prep": 2e-06,
+      "readout": 8e-06,
+      "idle": 4e-06,
+      "correlated_idle": 2e-06
+    },
+    {
+      "cnot": 1e-07,
+      "prep": 1e-07,
+      "readout": 1e-07,
+      "idle": 1e-07,
+      "correlated_idle": 1e-07
+    },
+    {
+      "cnot": 1e-05,
+      "prep": 2e-06,
+      "readout": 3e-06,
+      "idle": 1e-05,
+      "correlated_idle": 5e-06
+    },
+    {
+      "cnot": 3e-05,
+      "prep": 1e-05,
+      "readout": 4e-05,
+      "idle": 5e-07,
+      "correlated_idle": 2e-07
+    }
+  ],
+  "recovery_rates": [
+    0.0001,
+    0.0001,
+    0.0005,
+    0.0001
+  ],
+  "beam": null,
+  "forced": [
+    {
+      "seed": 941212,
+      "attempted": 256,
+      "subsequent_noise_profile": null,
+      "executed": 256,
+      "initial_failures": 122,
+      "initial_outside_radius1": 42,
+      "direct_initial_replays": 32,
+      "after1_failures": 8,
+      "after1_outside_radius1": 6,
+      "after1_cnot": 224197,
+      "after1_recovery_gates": 153,
+      "after1_logical_failure": 0,
+      "after2_failures": 6,
+      "after2_outside_radius1": 6,
+      "after2_cnot": 182144,
+      "after2_recovery_gates": 2,
+      "after2_logical_failure": 0
+    },
+    {
+      "seed": 941212,
+      "attempted": 256,
+      "subsequent_noise_profile": 2,
+      "executed": 256,
+      "initial_failures": 122,
+      "initial_outside_radius1": 42,
+      "direct_initial_replays": 32,
+      "after1_failures": 11,
+      "after1_outside_radius1": 9,
+      "after1_cnot": 227791,
+      "after1_recovery_gates": 175,
+      "after1_logical_failure": 0,
+      "after2_failures": 10,
+      "after2_outside_radius1": 8,
+      "after2_cnot": 186716,
+      "after2_recovery_gates": 25,
+      "after2_logical_failure": 0
+    },
+    {
+      "seed": 941213,
+      "attempted": 256,
+      "subsequent_noise_profile": null,
+      "executed": 256,
+      "initial_failures": 118,
+      "initial_outside_radius1": 74,
+      "direct_initial_replays": 32,
+      "after1_failures": 14,
+      "after1_outside_radius1": 10,
+      "after1_cnot": 207944,
+      "after1_recovery_gates": 193,
+      "after1_logical_failure": 0,
+      "after2_failures": 10,
+      "after2_outside_radius1": 10,
+      "after2_cnot": 184926,
+      "after2_recovery_gates": 4,
+      "after2_logical_failure": 0
+    },
+    {
+      "seed": 941213,
+      "attempted": 256,
+      "subsequent_noise_profile": 2,
+      "executed": 256,
+      "initial_failures": 118,
+      "initial_outside_radius1": 74,
+      "direct_initial_replays": 32,
+      "after1_failures": 21,
+      "after1_outside_radius1": 14,
+      "after1_cnot": 211208,
+      "after1_recovery_gates": 199,
+      "after1_logical_failure": 0,
+      "after2_failures": 15,
+      "after2_outside_radius1": 13,
+      "after2_cnot": 190311,
+      "after2_recovery_gates": 24,
+      "after2_logical_failure": 0
+    }
+  ],
+  "stochastic": [],
+  "witness": [
+    {
+      "base_history": 2199023255552,
+      "probe_history": 0,
+      "confirmation_history": 0,
+      "residual_first": 3221225472,
+      "residual_next": 0
+    },
+    {
+      "base_history": 2199023255552,
+      "probe_history": 0,
+      "confirmation_history": 0,
+      "residual_first": 3377707236720640,
+      "residual_next": 0
+    }
+  ],
+  "decoder_stats": {
+    "map": 695,
+    "unseen": 18
+  }
+}
