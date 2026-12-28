@@ -60,6 +60,14 @@ class FrozenBenchmarkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 frozen.verify_historical_sources(ROOT, self.manifest['frozen_commit'], tree, hashes)
 
+    def test_new_replay_provenance_binding(self):
+        item=deepcopy(self.receipt)
+        item['replay_provenance']=frozen.replay_provenance(self.manifest)
+        self.assertEqual(frozen.verify_receipt(item,self.manifest)['correctness_and_counters'], 'pass')
+        item['replay_provenance']['measured_source_commit']='0'*40
+        with self.assertRaises(ValueError):
+            frozen.verify_receipt(item,self.manifest)
+
     def test_counter_and_panel_mutations_rejected(self):
         for attribute,value in [('syndromes_matched',23),('synthetic_logical_error_controls',1),('compact_logical_coefficients',3),('packed_frame_mask_bytes',17),('events',True)]:
             item=deepcopy(self.receipt)

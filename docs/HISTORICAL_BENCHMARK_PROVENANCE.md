@@ -33,6 +33,7 @@ and produce a **new** receipt (never overwrite retained evidence):
 python benchmarks/replay_qec64_code_sector_frozen.py --replay /tmp/fresh-unique-qec64-receipt.json
 ```
 
+New replay receipts carry a measured-source commit/tree and manifest SHA-256.
 NumPy must be installed for workload replay; the archived historical
 timings are not fixed performance acceptance thresholds. Explicit snapshot
 verification still rejects any altered source or manifest. The test suite

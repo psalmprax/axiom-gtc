@@ -120,11 +120,19 @@ def same_number(actual, expected, label):
     need(type(actual) in (int, float) and math.isfinite(actual) and math.isclose(actual, expected, rel_tol=1e-12, abs_tol=0), f'inconsistent timing arithmetic: {label}')
 
 
+def replay_provenance(manifest):
+    return {'measured_source_commit': manifest['frozen_commit'],
+            'measured_source_tree': manifest['frozen_tree'],
+            'manifest_sha256': MANIFEST_SHA256}
+
+
 def verify_receipt(receipt, manifest):
     """Verify shape, counters, correctness bounds and timing arithmetic, not timing claims.
 
     This is consistency checking; only a local replay or authentic receipt proves run provenance.
     """
+    if 'replay_provenance' in receipt:
+        exact(receipt, 'replay_provenance', replay_provenance(manifest))
     work, expected = manifest['workload'], manifest['expected']
     for key in ('source_existing_GTC_commit', 'source_qec_commit', 'scope'):
         exact(receipt, key, manifest[key])
@@ -212,11 +220,12 @@ def main():
                                  ['src', 'benchmarks/qec_code_sector_benchmark.py']) as source:
             verify_workload_snapshot(manifest, source)
             out = source / 'receipt.json'
-            subprocess.run([sys.executable, str(source/'benchmarks/qec_code_sector_benchmark.py'), '--out', str(out), '--repeats', str(manifest['workload']['repeats'])], cwd=source, env=runtime_env(source), check=True)
+            subprocess.run([sys.executable, str(source/'benchmarks/qec_code_sector_benchmark.py'), '--out', str(out), '--repeats', str(manifest['workload']['repeats'])], cwd=source, env=runtime_env(source), check=True, stdout=sys.stderr)
             receipt = json.loads(out.read_text())
+            receipt['replay_provenance'] = replay_provenance(manifest)
             result = verify_receipt(receipt, manifest)
             with a.replay.open('x') as output:
-                output.write(out.read_text())
+                output.write(json.dumps(receipt, indent=2, allow_nan=False) + '\n')
         result['provenance'] = 'locally replayed pinned Git commit/tree and fixed workload'
         result['runtime'] = {'python': receipt['python'], 'numpy': receipt['numpy']}
     else:

@@ -129,7 +129,8 @@ not a lossy pruning of the probability model.
 
 The 98.89% and 99.11% figures compare against the **redundant explicit
 count table**, not the original training text or a general compression baseline.
-The 70% training split contains 94,846 symbols; with the 27-symbol alphabet, plain five-bit packing needs 59,279 bytes,
+The 70% training split contains 94,846 symbols; with the 27-symbol alphabet,
+plain five-bit packing needs 59,279 bytes,
 before framing/metadata. Both admitted bitplane indexes are larger than this
 raw packed representation. Their benefit is exact indexed context counts
 without rebuilding/scanning the text for every lookup, with a measured
