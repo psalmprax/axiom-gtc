@@ -86,9 +86,12 @@ class WarpTest(unittest.TestCase):
 
 
     def test_packed_rows(self):
-        # Launch enough complete warps to include all rows and empty tiles.
+        # Exercise all rows, partial tail tiles and one fully empty warp.
+        # Avoid redundant empty warps: they execute every barrier despite
+        # doing no work, making this host-only test timeout on busy CPUs.
         post = (POST.replace('1, 24, 31, 32, 33, 63, 64', '1, 7, 8, 9, 15, 16, 17, 24, 31, 32')
-                .replace('m = 5', 'm = 17').replace('row<8', 'row<20')
+                .replace('m = 5', 'm = 17')
+                .replace('row<8', 'row<(m*(n<=8?8:n<=16?16:32)+31)/32+1')
                 .replace('interval_masks(', 'tiled_masks('))
         with tempfile.TemporaryDirectory() as work:
             exe = Path(work)/'check'
