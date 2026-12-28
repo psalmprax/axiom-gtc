@@ -1,14 +1,17 @@
 {
   "schema_version": 1,
-  "incumbent_revision": "R30",
-  "incumbent_implementation_commit": "297dd5df8c47f64ce8800eaef71074ab50116791",
+  "incumbent_revision": "R31",
+  "incumbent_implementation_commit": "a3a346547c58dd43e2f63ba2e2b221e616402a8d",
+  "previous_incumbent_revision": "R30",
+  "previous_incumbent_commit": "297dd5df8c47f64ce8800eaef71074ab50116791",
   "historical_revision": "R29",
   "historical_commit": "6e2944869aa9b8500101250e3558d963b82c12de",
-  "policy": "R30 portfolio is the incumbent. Keep best verified route per objective and inherit R29 records only where no better R30 route was measured. Do not select worse circuits solely because they are newer.",
+  "policy": "R31 observable portfolio is the incumbent. Preserve R30 specialist and full-unitary results and R29 records where not improved. Keep best verified routes per objective. Do not select worse circuits solely because they are newer.",
   "score": {
-    "value": 9.340277777777779,
-    "source_revision": "R30",
-    "status": "independently recompiled and replayed on unchanged frozen rubric",
+    "value": 9.370833333333334,
+    "source_revision": "R31",
+    "status": "independently checked open chart and bounded contraction on unchanged frozen rubric",
+    "historical_R30": 9.340277777777779,
     "historical_R29": 9.340277777777779
   },
   "suites": {
@@ -661,15 +664,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "0:GHZ:1",
@@ -677,15 +683,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "0:GHZ:2",
@@ -693,15 +702,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "0:GHZ:3",
@@ -709,15 +721,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 1,
             "source_revision": "R29",
-            "historical_R29": 1
+            "historical_R29": 1,
+            "historical_R30": 1
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "0:GHZ:4",
@@ -725,15 +740,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "0:GHZ:5",
@@ -741,15 +759,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "1:GHZ:0",
@@ -757,15 +778,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "1:GHZ:1",
@@ -773,15 +797,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "1:GHZ:2",
@@ -789,15 +816,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "1:GHZ:3",
@@ -805,15 +835,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 1,
             "source_revision": "R29",
-            "historical_R29": 1
+            "historical_R29": 1,
+            "historical_R30": 1
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "1:GHZ:4",
@@ -821,15 +854,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "1:GHZ:5",
@@ -837,15 +873,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "2:QFT:0",
@@ -853,15 +892,18 @@
           "cx": {
             "value": 3,
             "source_revision": "R29",
-            "historical_R29": 3
+            "historical_R29": 3,
+            "historical_R30": 3
           },
           "depth": {
             "value": 14,
             "source_revision": "R29",
-            "historical_R29": 14
+            "historical_R29": 14,
+            "historical_R30": 14
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "2:QFT:1",
@@ -869,63 +911,75 @@
           "cx": {
             "value": 3,
             "source_revision": "R29",
-            "historical_R29": 3
+            "historical_R29": 3,
+            "historical_R30": 3
           },
           "depth": {
             "value": 14,
             "source_revision": "R29",
-            "historical_R29": 14
+            "historical_R29": 14,
+            "historical_R30": 14
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "2:QFT:2",
         "metrics": {
           "cx": {
-            "value": 14,
-            "source_revision": "R29",
-            "historical_R29": 14
+            "value": 13,
+            "source_revision": "R31",
+            "historical_R29": 14,
+            "historical_R30": 14
           },
           "depth": {
             "value": 26,
             "source_revision": "R29",
-            "historical_R29": 26
+            "historical_R29": 26,
+            "historical_R30": 26
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "2:QFT:3",
         "metrics": {
           "cx": {
-            "value": 14,
-            "source_revision": "R29",
-            "historical_R29": 14
+            "value": 13,
+            "source_revision": "R31",
+            "historical_R29": 14,
+            "historical_R30": 14
           },
           "depth": {
-            "value": 26,
-            "source_revision": "R29",
-            "historical_R29": 26
+            "value": 25,
+            "source_revision": "R31",
+            "historical_R29": 26,
+            "historical_R30": 26
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "2:QFT:4",
         "metrics": {
           "cx": {
-            "value": 8,
-            "source_revision": "R29",
-            "historical_R29": 8
+            "value": 7,
+            "source_revision": "R31",
+            "historical_R29": 8,
+            "historical_R30": 8
           },
           "depth": {
             "value": 24,
             "source_revision": "R29",
-            "historical_R29": 24
+            "historical_R29": 24,
+            "historical_R30": 24
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "2:QFT:5",
@@ -933,15 +987,18 @@
           "cx": {
             "value": 15,
             "source_revision": "R29",
-            "historical_R29": 15
+            "historical_R29": 15,
+            "historical_R30": 15
           },
           "depth": {
             "value": 26,
             "source_revision": "R29",
-            "historical_R29": 26
+            "historical_R29": 26,
+            "historical_R30": 26
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "3:QFT:0",
@@ -949,15 +1006,18 @@
           "cx": {
             "value": 3,
             "source_revision": "R29",
-            "historical_R29": 3
+            "historical_R29": 3,
+            "historical_R30": 3
           },
           "depth": {
             "value": 14,
             "source_revision": "R29",
-            "historical_R29": 14
+            "historical_R29": 14,
+            "historical_R30": 14
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "3:QFT:1",
@@ -965,63 +1025,75 @@
           "cx": {
             "value": 3,
             "source_revision": "R29",
-            "historical_R29": 3
+            "historical_R29": 3,
+            "historical_R30": 3
           },
           "depth": {
             "value": 14,
             "source_revision": "R29",
-            "historical_R29": 14
+            "historical_R29": 14,
+            "historical_R30": 14
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "3:QFT:2",
         "metrics": {
           "cx": {
-            "value": 14,
-            "source_revision": "R29",
-            "historical_R29": 14
+            "value": 13,
+            "source_revision": "R31",
+            "historical_R29": 14,
+            "historical_R30": 14
           },
           "depth": {
             "value": 26,
             "source_revision": "R29",
-            "historical_R29": 26
+            "historical_R29": 26,
+            "historical_R30": 26
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "3:QFT:3",
         "metrics": {
           "cx": {
-            "value": 14,
-            "source_revision": "R29",
-            "historical_R29": 14
+            "value": 13,
+            "source_revision": "R31",
+            "historical_R29": 14,
+            "historical_R30": 14
           },
           "depth": {
             "value": 26,
             "source_revision": "R29",
-            "historical_R29": 26
+            "historical_R29": 26,
+            "historical_R30": 26
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "3:QFT:4",
         "metrics": {
           "cx": {
-            "value": 8,
-            "source_revision": "R29",
-            "historical_R29": 8
+            "value": 7,
+            "source_revision": "R31",
+            "historical_R29": 8,
+            "historical_R30": 8
           },
           "depth": {
-            "value": 25,
-            "source_revision": "R29",
-            "historical_R29": 25
+            "value": 24,
+            "source_revision": "R31",
+            "historical_R29": 25,
+            "historical_R30": 25
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "3:QFT:5",
@@ -1029,15 +1101,18 @@
           "cx": {
             "value": 15,
             "source_revision": "R29",
-            "historical_R29": 15
+            "historical_R29": 15,
+            "historical_R30": 15
           },
           "depth": {
             "value": 26,
             "source_revision": "R29",
-            "historical_R29": 26
+            "historical_R29": 26,
+            "historical_R30": 26
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "4:QAOA:0",
@@ -1045,15 +1120,18 @@
           "cx": {
             "value": 8,
             "source_revision": "R29",
-            "historical_R29": 8
+            "historical_R29": 8,
+            "historical_R30": 8
           },
           "depth": {
             "value": 21,
             "source_revision": "R29",
-            "historical_R29": 21
+            "historical_R29": 21,
+            "historical_R30": 21
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "4:QAOA:1",
@@ -1061,15 +1139,18 @@
           "cx": {
             "value": 12,
             "source_revision": "R29",
-            "historical_R29": 12
+            "historical_R29": 12,
+            "historical_R30": 12
           },
           "depth": {
-            "value": 24,
-            "source_revision": "R29",
-            "historical_R29": 24
+            "value": 22,
+            "source_revision": "R31",
+            "historical_R29": 24,
+            "historical_R30": 24
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "4:QAOA:2",
@@ -1077,15 +1158,18 @@
           "cx": {
             "value": 10,
             "source_revision": "R29",
-            "historical_R29": 10
+            "historical_R29": 10,
+            "historical_R30": 10
           },
           "depth": {
-            "value": 20,
-            "source_revision": "R29",
-            "historical_R29": 20
+            "value": 17,
+            "source_revision": "R31",
+            "historical_R29": 20,
+            "historical_R30": 20
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "4:QAOA:3",
@@ -1093,15 +1177,18 @@
           "cx": {
             "value": 12,
             "source_revision": "R29",
-            "historical_R29": 12
+            "historical_R29": 12,
+            "historical_R30": 12
           },
           "depth": {
-            "value": 24,
-            "source_revision": "R29",
-            "historical_R29": 24
+            "value": 22,
+            "source_revision": "R31",
+            "historical_R29": 24,
+            "historical_R30": 24
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "4:QAOA:4",
@@ -1109,15 +1196,18 @@
           "cx": {
             "value": 8,
             "source_revision": "R29",
-            "historical_R29": 8
+            "historical_R29": 8,
+            "historical_R30": 8
           },
           "depth": {
-            "value": 19,
-            "source_revision": "R29",
-            "historical_R29": 19
+            "value": 17,
+            "source_revision": "R31",
+            "historical_R29": 19,
+            "historical_R30": 19
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "4:QAOA:5",
@@ -1125,15 +1215,18 @@
           "cx": {
             "value": 32,
             "source_revision": "R29",
-            "historical_R29": 32
+            "historical_R29": 32,
+            "historical_R30": 32
           },
           "depth": {
             "value": 34,
             "source_revision": "R29",
-            "historical_R29": 34
+            "historical_R29": 34,
+            "historical_R30": 34
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "5:QAOA:0",
@@ -1141,15 +1234,18 @@
           "cx": {
             "value": 8,
             "source_revision": "R29",
-            "historical_R29": 8
+            "historical_R29": 8,
+            "historical_R30": 8
           },
           "depth": {
             "value": 21,
             "source_revision": "R29",
-            "historical_R29": 21
+            "historical_R29": 21,
+            "historical_R30": 21
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "5:QAOA:1",
@@ -1157,15 +1253,18 @@
           "cx": {
             "value": 12,
             "source_revision": "R29",
-            "historical_R29": 12
+            "historical_R29": 12,
+            "historical_R30": 12
           },
           "depth": {
-            "value": 24,
-            "source_revision": "R29",
-            "historical_R29": 24
+            "value": 22,
+            "source_revision": "R31",
+            "historical_R29": 24,
+            "historical_R30": 24
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "5:QAOA:2",
@@ -1173,15 +1272,18 @@
           "cx": {
             "value": 10,
             "source_revision": "R29",
-            "historical_R29": 10
+            "historical_R29": 10,
+            "historical_R30": 10
           },
           "depth": {
-            "value": 20,
-            "source_revision": "R29",
-            "historical_R29": 20
+            "value": 17,
+            "source_revision": "R31",
+            "historical_R29": 20,
+            "historical_R30": 20
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "5:QAOA:3",
@@ -1189,15 +1291,18 @@
           "cx": {
             "value": 12,
             "source_revision": "R29",
-            "historical_R29": 12
+            "historical_R29": 12,
+            "historical_R30": 12
           },
           "depth": {
-            "value": 24,
-            "source_revision": "R29",
-            "historical_R29": 24
+            "value": 22,
+            "source_revision": "R31",
+            "historical_R29": 24,
+            "historical_R30": 24
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "5:QAOA:4",
@@ -1205,15 +1310,18 @@
           "cx": {
             "value": 8,
             "source_revision": "R29",
-            "historical_R29": 8
+            "historical_R29": 8,
+            "historical_R30": 8
           },
           "depth": {
-            "value": 19,
-            "source_revision": "R29",
-            "historical_R29": 19
+            "value": 17,
+            "source_revision": "R31",
+            "historical_R29": 19,
+            "historical_R30": 19
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "5:QAOA:5",
@@ -1221,15 +1329,18 @@
           "cx": {
             "value": 32,
             "source_revision": "R29",
-            "historical_R29": 32
+            "historical_R29": 32,
+            "historical_R30": 32
           },
           "depth": {
             "value": 34,
             "source_revision": "R29",
-            "historical_R29": 34
+            "historical_R29": 34,
+            "historical_R30": 34
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "6:hardware_ansatz:0",
@@ -1237,15 +1348,18 @@
           "cx": {
             "value": 9,
             "source_revision": "R29",
-            "historical_R29": 9
+            "historical_R29": 9,
+            "historical_R30": 9
           },
           "depth": {
-            "value": 21,
-            "source_revision": "R29",
-            "historical_R29": 21
+            "value": 20,
+            "source_revision": "R31",
+            "historical_R29": 21,
+            "historical_R30": 21
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "6:hardware_ansatz:1",
@@ -1253,15 +1367,18 @@
           "cx": {
             "value": 9,
             "source_revision": "R29",
-            "historical_R29": 9
+            "historical_R29": 9,
+            "historical_R30": 9
           },
           "depth": {
             "value": 20,
             "source_revision": "R29",
-            "historical_R29": 20
+            "historical_R29": 20,
+            "historical_R30": 20
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "6:hardware_ansatz:2",
@@ -1269,15 +1386,18 @@
           "cx": {
             "value": 10,
             "source_revision": "R29",
-            "historical_R29": 10
+            "historical_R29": 10,
+            "historical_R30": 10
           },
           "depth": {
             "value": 25,
             "source_revision": "R29",
-            "historical_R29": 25
+            "historical_R29": 25,
+            "historical_R30": 25
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "6:hardware_ansatz:3",
@@ -1285,15 +1405,18 @@
           "cx": {
             "value": 13,
             "source_revision": "R29",
-            "historical_R29": 13
+            "historical_R29": 13,
+            "historical_R30": 13
           },
           "depth": {
             "value": 25,
             "source_revision": "R29",
-            "historical_R29": 25
+            "historical_R29": 25,
+            "historical_R30": 25
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "6:hardware_ansatz:4",
@@ -1301,15 +1424,18 @@
           "cx": {
             "value": 6,
             "source_revision": "R29",
-            "historical_R29": 6
+            "historical_R29": 6,
+            "historical_R30": 6
           },
           "depth": {
             "value": 20,
             "source_revision": "R29",
-            "historical_R29": 20
+            "historical_R29": 20,
+            "historical_R30": 20
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "6:hardware_ansatz:5",
@@ -1317,15 +1443,18 @@
           "cx": {
             "value": 14,
             "source_revision": "R29",
-            "historical_R29": 14
+            "historical_R29": 14,
+            "historical_R30": 14
           },
           "depth": {
             "value": 26,
             "source_revision": "R29",
-            "historical_R29": 26
+            "historical_R29": 26,
+            "historical_R30": 26
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "7:hardware_ansatz:0",
@@ -1333,15 +1462,18 @@
           "cx": {
             "value": 9,
             "source_revision": "R29",
-            "historical_R29": 9
+            "historical_R29": 9,
+            "historical_R30": 9
           },
           "depth": {
             "value": 21,
             "source_revision": "R29",
-            "historical_R29": 21
+            "historical_R29": 21,
+            "historical_R30": 21
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "7:hardware_ansatz:1",
@@ -1349,15 +1481,18 @@
           "cx": {
             "value": 9,
             "source_revision": "R29",
-            "historical_R29": 9
+            "historical_R29": 9,
+            "historical_R30": 9
           },
           "depth": {
             "value": 21,
             "source_revision": "R29",
-            "historical_R29": 21
+            "historical_R29": 21,
+            "historical_R30": 21
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "7:hardware_ansatz:2",
@@ -1365,15 +1500,18 @@
           "cx": {
             "value": 10,
             "source_revision": "R29",
-            "historical_R29": 10
+            "historical_R29": 10,
+            "historical_R30": 10
           },
           "depth": {
             "value": 25,
             "source_revision": "R29",
-            "historical_R29": 25
+            "historical_R29": 25,
+            "historical_R30": 25
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "7:hardware_ansatz:3",
@@ -1381,15 +1519,18 @@
           "cx": {
             "value": 13,
             "source_revision": "R29",
-            "historical_R29": 13
+            "historical_R29": 13,
+            "historical_R30": 13
           },
           "depth": {
             "value": 25,
             "source_revision": "R29",
-            "historical_R29": 25
+            "historical_R29": 25,
+            "historical_R30": 25
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "7:hardware_ansatz:4",
@@ -1397,15 +1538,18 @@
           "cx": {
             "value": 6,
             "source_revision": "R29",
-            "historical_R29": 6
+            "historical_R29": 6,
+            "historical_R30": 6
           },
           "depth": {
             "value": 20,
             "source_revision": "R29",
-            "historical_R29": 20
+            "historical_R29": 20,
+            "historical_R30": 20
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "7:hardware_ansatz:5",
@@ -1413,15 +1557,18 @@
           "cx": {
             "value": 14,
             "source_revision": "R29",
-            "historical_R29": 14
+            "historical_R29": 14,
+            "historical_R30": 14
           },
           "depth": {
             "value": 25,
             "source_revision": "R29",
-            "historical_R29": 25
+            "historical_R29": 25,
+            "historical_R30": 25
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "8:random_clifford_t:0",
@@ -1429,15 +1576,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "8:random_clifford_t:1",
@@ -1445,15 +1595,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 1,
             "source_revision": "R29",
-            "historical_R29": 1
+            "historical_R29": 1,
+            "historical_R30": 1
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "8:random_clifford_t:2",
@@ -1461,15 +1614,18 @@
           "cx": {
             "value": 4,
             "source_revision": "R29",
-            "historical_R29": 4
+            "historical_R29": 4,
+            "historical_R30": 4
           },
           "depth": {
             "value": 6,
             "source_revision": "R29",
-            "historical_R29": 6
+            "historical_R29": 6,
+            "historical_R30": 6
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "8:random_clifford_t:3",
@@ -1477,15 +1633,18 @@
           "cx": {
             "value": 4,
             "source_revision": "R29",
-            "historical_R29": 4
+            "historical_R29": 4,
+            "historical_R30": 4
           },
           "depth": {
             "value": 6,
             "source_revision": "R29",
-            "historical_R29": 6
+            "historical_R29": 6,
+            "historical_R30": 6
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "8:random_clifford_t:4",
@@ -1493,15 +1652,18 @@
           "cx": {
             "value": 4,
             "source_revision": "R29",
-            "historical_R29": 4
+            "historical_R29": 4,
+            "historical_R30": 4
           },
           "depth": {
-            "value": 8,
-            "source_revision": "R29",
-            "historical_R29": 8
+            "value": 6,
+            "source_revision": "R31",
+            "historical_R29": 8,
+            "historical_R30": 8
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "8:random_clifford_t:5",
@@ -1509,15 +1671,18 @@
           "cx": {
             "value": 8,
             "source_revision": "R29",
-            "historical_R29": 8
+            "historical_R29": 8,
+            "historical_R30": 8
           },
           "depth": {
             "value": 11,
             "source_revision": "R29",
-            "historical_R29": 11
+            "historical_R29": 11,
+            "historical_R30": 11
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "9:random_clifford_t:0",
@@ -1525,15 +1690,18 @@
           "cx": {
             "value": 1,
             "source_revision": "R29",
-            "historical_R29": 1
+            "historical_R29": 1,
+            "historical_R30": 1
           },
           "depth": {
             "value": 3,
             "source_revision": "R29",
-            "historical_R29": 3
+            "historical_R29": 3,
+            "historical_R30": 3
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "9:random_clifford_t:1",
@@ -1541,15 +1709,18 @@
           "cx": {
             "value": 1,
             "source_revision": "R29",
-            "historical_R29": 1
+            "historical_R29": 1,
+            "historical_R30": 1
           },
           "depth": {
             "value": 3,
             "source_revision": "R29",
-            "historical_R29": 3
+            "historical_R29": 3,
+            "historical_R30": 3
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "9:random_clifford_t:2",
@@ -1557,15 +1728,18 @@
           "cx": {
             "value": 1,
             "source_revision": "R29",
-            "historical_R29": 1
+            "historical_R29": 1,
+            "historical_R30": 1
           },
           "depth": {
             "value": 3,
             "source_revision": "R29",
-            "historical_R29": 3
+            "historical_R29": 3,
+            "historical_R30": 3
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "9:random_clifford_t:3",
@@ -1573,15 +1747,18 @@
           "cx": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           },
           "depth": {
             "value": 4,
             "source_revision": "R29",
-            "historical_R29": 4
+            "historical_R29": 4,
+            "historical_R30": 4
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "9:random_clifford_t:4",
@@ -1589,15 +1766,18 @@
           "cx": {
             "value": 1,
             "source_revision": "R29",
-            "historical_R29": 1
+            "historical_R29": 1,
+            "historical_R30": 1
           },
           "depth": {
             "value": 3,
             "source_revision": "R29",
-            "historical_R29": 3
+            "historical_R29": 3,
+            "historical_R30": 3
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "9:random_clifford_t:5",
@@ -1605,207 +1785,246 @@
           "cx": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           },
           "depth": {
             "value": 4,
             "source_revision": "R29",
-            "historical_R29": 4
+            "historical_R29": 4,
+            "historical_R30": 4
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "10:Grover:0",
         "metrics": {
           "cx": {
-            "value": 50,
-            "source_revision": "R29",
-            "historical_R29": 50
+            "value": 42,
+            "source_revision": "R31",
+            "historical_R29": 50,
+            "historical_R30": 50
           },
           "depth": {
-            "value": 85,
-            "source_revision": "R29",
-            "historical_R29": 85
+            "value": 79,
+            "source_revision": "R31",
+            "historical_R29": 85,
+            "historical_R30": 85
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "10:Grover:1",
         "metrics": {
           "cx": {
-            "value": 48,
-            "source_revision": "R29",
-            "historical_R29": 48
+            "value": 43,
+            "source_revision": "R31",
+            "historical_R29": 48,
+            "historical_R30": 48
           },
           "depth": {
             "value": 83,
             "source_revision": "R29",
-            "historical_R29": 83
+            "historical_R29": 83,
+            "historical_R30": 83
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "10:Grover:2",
         "metrics": {
           "cx": {
-            "value": 34,
-            "source_revision": "R29",
-            "historical_R29": 34
+            "value": 30,
+            "source_revision": "R31",
+            "historical_R29": 34,
+            "historical_R30": 34
           },
           "depth": {
             "value": 56,
             "source_revision": "R29",
-            "historical_R29": 56
+            "historical_R29": 56,
+            "historical_R30": 56
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "10:Grover:3",
         "metrics": {
           "cx": {
-            "value": 48,
-            "source_revision": "R29",
-            "historical_R29": 48
+            "value": 43,
+            "source_revision": "R31",
+            "historical_R29": 48,
+            "historical_R30": 48
           },
           "depth": {
-            "value": 85,
-            "source_revision": "R29",
-            "historical_R29": 85
+            "value": 84,
+            "source_revision": "R31",
+            "historical_R29": 85,
+            "historical_R30": 85
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "10:Grover:4",
         "metrics": {
           "cx": {
-            "value": 36,
-            "source_revision": "R29",
-            "historical_R29": 36
+            "value": 30,
+            "source_revision": "R31",
+            "historical_R29": 36,
+            "historical_R30": 36
           },
           "depth": {
-            "value": 61,
-            "source_revision": "R29",
-            "historical_R29": 61
+            "value": 55,
+            "source_revision": "R31",
+            "historical_R29": 61,
+            "historical_R30": 61
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "10:Grover:5",
         "metrics": {
           "cx": {
-            "value": 52,
-            "source_revision": "R29",
-            "historical_R29": 52
+            "value": 43,
+            "source_revision": "R31",
+            "historical_R29": 52,
+            "historical_R30": 52
           },
           "depth": {
-            "value": 95,
-            "source_revision": "R29",
-            "historical_R29": 95
+            "value": 77,
+            "source_revision": "R31",
+            "historical_R29": 95,
+            "historical_R30": 95
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "11:Grover:0",
         "metrics": {
           "cx": {
-            "value": 50,
-            "source_revision": "R29",
-            "historical_R29": 50
+            "value": 42,
+            "source_revision": "R31",
+            "historical_R29": 50,
+            "historical_R30": 50
           },
           "depth": {
-            "value": 85,
-            "source_revision": "R29",
-            "historical_R29": 85
+            "value": 79,
+            "source_revision": "R31",
+            "historical_R29": 85,
+            "historical_R30": 85
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "11:Grover:1",
         "metrics": {
           "cx": {
-            "value": 48,
-            "source_revision": "R29",
-            "historical_R29": 48
+            "value": 43,
+            "source_revision": "R31",
+            "historical_R29": 48,
+            "historical_R30": 48
           },
           "depth": {
             "value": 83,
             "source_revision": "R29",
-            "historical_R29": 83
+            "historical_R29": 83,
+            "historical_R30": 83
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "11:Grover:2",
         "metrics": {
           "cx": {
-            "value": 34,
-            "source_revision": "R29",
-            "historical_R29": 34
+            "value": 30,
+            "source_revision": "R31",
+            "historical_R29": 34,
+            "historical_R30": 34
           },
           "depth": {
             "value": 56,
             "source_revision": "R29",
-            "historical_R29": 56
+            "historical_R29": 56,
+            "historical_R30": 56
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "11:Grover:3",
         "metrics": {
           "cx": {
-            "value": 48,
-            "source_revision": "R29",
-            "historical_R29": 48
+            "value": 43,
+            "source_revision": "R31",
+            "historical_R29": 48,
+            "historical_R30": 48
           },
           "depth": {
-            "value": 85,
-            "source_revision": "R29",
-            "historical_R29": 85
+            "value": 84,
+            "source_revision": "R31",
+            "historical_R29": 85,
+            "historical_R30": 85
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "11:Grover:4",
         "metrics": {
           "cx": {
-            "value": 36,
-            "source_revision": "R29",
-            "historical_R29": 36
+            "value": 30,
+            "source_revision": "R31",
+            "historical_R29": 36,
+            "historical_R30": 36
           },
           "depth": {
-            "value": 61,
-            "source_revision": "R29",
-            "historical_R29": 61
+            "value": 55,
+            "source_revision": "R31",
+            "historical_R29": 61,
+            "historical_R30": 61
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "11:Grover:5",
         "metrics": {
           "cx": {
-            "value": 52,
-            "source_revision": "R29",
-            "historical_R29": 52
+            "value": 43,
+            "source_revision": "R31",
+            "historical_R29": 52,
+            "historical_R30": 52
           },
           "depth": {
-            "value": 94,
-            "source_revision": "R29",
-            "historical_R29": 94
+            "value": 77,
+            "source_revision": "R31",
+            "historical_R29": 94,
+            "historical_R30": 94
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "12:coherent_repetition:0",
@@ -1813,31 +2032,37 @@
           "cx": {
             "value": 7,
             "source_revision": "R29",
-            "historical_R29": 7
+            "historical_R29": 7,
+            "historical_R30": 7
           },
           "depth": {
-            "value": 16,
-            "source_revision": "R29",
-            "historical_R29": 16
+            "value": 15,
+            "source_revision": "R31",
+            "historical_R29": 16,
+            "historical_R30": 16
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "12:coherent_repetition:1",
         "metrics": {
           "cx": {
-            "value": 13,
-            "source_revision": "R29",
-            "historical_R29": 13
+            "value": 10,
+            "source_revision": "R31",
+            "historical_R29": 13,
+            "historical_R30": 13
           },
           "depth": {
-            "value": 19,
-            "source_revision": "R29",
-            "historical_R29": 19
+            "value": 18,
+            "source_revision": "R31",
+            "historical_R29": 19,
+            "historical_R30": 19
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "12:coherent_repetition:2",
@@ -1845,31 +2070,37 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 3,
             "source_revision": "R29",
-            "historical_R29": 3
+            "historical_R29": 3,
+            "historical_R30": 3
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "12:coherent_repetition:3",
         "metrics": {
           "cx": {
-            "value": 12,
-            "source_revision": "R29",
-            "historical_R29": 12
+            "value": 10,
+            "source_revision": "R31",
+            "historical_R29": 12,
+            "historical_R30": 12
           },
           "depth": {
             "value": 18,
             "source_revision": "R29",
-            "historical_R29": 18
+            "historical_R29": 18,
+            "historical_R30": 18
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "12:coherent_repetition:4",
@@ -1877,31 +2108,37 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 3,
             "source_revision": "R29",
-            "historical_R29": 3
+            "historical_R29": 3,
+            "historical_R30": 3
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "12:coherent_repetition:5",
         "metrics": {
           "cx": {
-            "value": 34,
-            "source_revision": "R29",
-            "historical_R29": 34
+            "value": 28,
+            "source_revision": "R31",
+            "historical_R29": 34,
+            "historical_R30": 34
           },
           "depth": {
             "value": 23,
             "source_revision": "R29",
-            "historical_R29": 23
+            "historical_R29": 23,
+            "historical_R30": 23
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "13:coherent_repetition:0",
@@ -1909,31 +2146,37 @@
           "cx": {
             "value": 7,
             "source_revision": "R29",
-            "historical_R29": 7
+            "historical_R29": 7,
+            "historical_R30": 7
           },
           "depth": {
-            "value": 16,
-            "source_revision": "R29",
-            "historical_R29": 16
+            "value": 15,
+            "source_revision": "R31",
+            "historical_R29": 16,
+            "historical_R30": 16
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "13:coherent_repetition:1",
         "metrics": {
           "cx": {
-            "value": 13,
-            "source_revision": "R29",
-            "historical_R29": 13
+            "value": 10,
+            "source_revision": "R31",
+            "historical_R29": 13,
+            "historical_R30": 13
           },
           "depth": {
-            "value": 19,
-            "source_revision": "R29",
-            "historical_R29": 19
+            "value": 18,
+            "source_revision": "R31",
+            "historical_R29": 19,
+            "historical_R30": 19
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "13:coherent_repetition:2",
@@ -1941,31 +2184,37 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 3,
             "source_revision": "R29",
-            "historical_R29": 3
+            "historical_R29": 3,
+            "historical_R30": 3
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "13:coherent_repetition:3",
         "metrics": {
           "cx": {
-            "value": 12,
-            "source_revision": "R29",
-            "historical_R29": 12
+            "value": 10,
+            "source_revision": "R31",
+            "historical_R29": 12,
+            "historical_R30": 12
           },
           "depth": {
             "value": 18,
             "source_revision": "R29",
-            "historical_R29": 18
+            "historical_R29": 18,
+            "historical_R30": 18
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "13:coherent_repetition:4",
@@ -1973,303 +2222,360 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 3,
             "source_revision": "R29",
-            "historical_R29": 3
+            "historical_R29": 3,
+            "historical_R30": 3
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "13:coherent_repetition:5",
         "metrics": {
           "cx": {
-            "value": 34,
-            "source_revision": "R29",
-            "historical_R29": 34
+            "value": 28,
+            "source_revision": "R31",
+            "historical_R29": 34,
+            "historical_R30": 34
           },
           "depth": {
             "value": 23,
             "source_revision": "R29",
-            "historical_R29": 23
+            "historical_R29": 23,
+            "historical_R30": 23
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "14:mixed_radix_arithmetic:0",
         "metrics": {
           "cx": {
-            "value": 111,
-            "source_revision": "R29",
-            "historical_R29": 111
+            "value": 94,
+            "source_revision": "R31",
+            "historical_R29": 111,
+            "historical_R30": 111
           },
           "depth": {
-            "value": 172,
-            "source_revision": "R29",
-            "historical_R29": 172
+            "value": 146,
+            "source_revision": "R31",
+            "historical_R29": 172,
+            "historical_R30": 172
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "14:mixed_radix_arithmetic:1",
         "metrics": {
           "cx": {
-            "value": 111,
-            "source_revision": "R29",
-            "historical_R29": 111
+            "value": 94,
+            "source_revision": "R31",
+            "historical_R29": 111,
+            "historical_R30": 111
           },
           "depth": {
-            "value": 172,
-            "source_revision": "R29",
-            "historical_R29": 172
+            "value": 147,
+            "source_revision": "R31",
+            "historical_R29": 172,
+            "historical_R30": 172
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "14:mixed_radix_arithmetic:2",
         "metrics": {
           "cx": {
-            "value": 110,
-            "source_revision": "R29",
-            "historical_R29": 110
+            "value": 92,
+            "source_revision": "R31",
+            "historical_R29": 110,
+            "historical_R30": 110
           },
           "depth": {
-            "value": 172,
-            "source_revision": "R29",
-            "historical_R29": 172
+            "value": 145,
+            "source_revision": "R31",
+            "historical_R29": 172,
+            "historical_R30": 172
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "14:mixed_radix_arithmetic:3",
         "metrics": {
           "cx": {
-            "value": 117,
-            "source_revision": "R29",
-            "historical_R29": 117
+            "value": 101,
+            "source_revision": "R31",
+            "historical_R29": 117,
+            "historical_R30": 117
           },
           "depth": {
-            "value": 181,
-            "source_revision": "R29",
-            "historical_R29": 181
+            "value": 163,
+            "source_revision": "R31",
+            "historical_R29": 181,
+            "historical_R30": 181
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "14:mixed_radix_arithmetic:4",
         "metrics": {
           "cx": {
-            "value": 100,
-            "source_revision": "R29",
-            "historical_R29": 100
+            "value": 87,
+            "source_revision": "R31",
+            "historical_R29": 100,
+            "historical_R30": 100
           },
           "depth": {
-            "value": 157,
-            "source_revision": "R29",
-            "historical_R29": 157
+            "value": 133,
+            "source_revision": "R31",
+            "historical_R29": 157,
+            "historical_R30": 157
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "14:mixed_radix_arithmetic:5",
         "metrics": {
           "cx": {
-            "value": 118,
-            "source_revision": "R29",
-            "historical_R29": 118
+            "value": 103,
+            "source_revision": "R31",
+            "historical_R29": 118,
+            "historical_R30": 118
           },
           "depth": {
-            "value": 183,
-            "source_revision": "R29",
-            "historical_R29": 183
+            "value": 153,
+            "source_revision": "R31",
+            "historical_R29": 183,
+            "historical_R30": 183
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "15:mixed_radix_arithmetic:0",
         "metrics": {
           "cx": {
-            "value": 103,
-            "source_revision": "R29",
-            "historical_R29": 103
+            "value": 86,
+            "source_revision": "R31",
+            "historical_R29": 103,
+            "historical_R30": 103
           },
           "depth": {
             "value": 137,
             "source_revision": "R29",
-            "historical_R29": 137
+            "historical_R29": 137,
+            "historical_R30": 137
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "15:mixed_radix_arithmetic:1",
         "metrics": {
           "cx": {
-            "value": 103,
-            "source_revision": "R29",
-            "historical_R29": 103
+            "value": 86,
+            "source_revision": "R31",
+            "historical_R29": 103,
+            "historical_R30": 103
           },
           "depth": {
             "value": 137,
             "source_revision": "R29",
-            "historical_R29": 137
+            "historical_R29": 137,
+            "historical_R30": 137
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "15:mixed_radix_arithmetic:2",
         "metrics": {
           "cx": {
-            "value": 97,
-            "source_revision": "R29",
-            "historical_R29": 97
+            "value": 89,
+            "source_revision": "R31",
+            "historical_R29": 97,
+            "historical_R30": 97
           },
           "depth": {
-            "value": 140,
-            "source_revision": "R30",
-            "historical_R29": 142
+            "value": 130,
+            "source_revision": "R31",
+            "historical_R29": 142,
+            "historical_R30": 140
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "15:mixed_radix_arithmetic:3",
         "metrics": {
           "cx": {
-            "value": 110,
-            "source_revision": "R29",
-            "historical_R29": 110
+            "value": 98,
+            "source_revision": "R31",
+            "historical_R29": 110,
+            "historical_R30": 110
           },
           "depth": {
-            "value": 162,
-            "source_revision": "R29",
-            "historical_R29": 162
+            "value": 145,
+            "source_revision": "R31",
+            "historical_R29": 162,
+            "historical_R30": 162
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "15:mixed_radix_arithmetic:4",
         "metrics": {
           "cx": {
-            "value": 87,
-            "source_revision": "R29",
-            "historical_R29": 87
+            "value": 79,
+            "source_revision": "R31",
+            "historical_R29": 87,
+            "historical_R30": 87
           },
           "depth": {
             "value": 127,
             "source_revision": "R29",
-            "historical_R29": 127
+            "historical_R29": 127,
+            "historical_R30": 127
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "15:mixed_radix_arithmetic:5",
         "metrics": {
           "cx": {
-            "value": 111,
-            "source_revision": "R29",
-            "historical_R29": 111
+            "value": 89,
+            "source_revision": "R31",
+            "historical_R29": 111,
+            "historical_R30": 111
           },
           "depth": {
-            "value": 163,
-            "source_revision": "R29",
-            "historical_R29": 163
+            "value": 140,
+            "source_revision": "R31",
+            "historical_R29": 163,
+            "historical_R30": 163
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "16:spin_dynamics:0",
         "metrics": {
           "cx": {
-            "value": 26,
-            "source_revision": "R29",
-            "historical_R29": 26
+            "value": 23,
+            "source_revision": "R31",
+            "historical_R29": 26,
+            "historical_R30": 26
           },
           "depth": {
             "value": 46,
             "source_revision": "R29",
-            "historical_R29": 46
+            "historical_R29": 46,
+            "historical_R30": 46
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "16:spin_dynamics:1",
         "metrics": {
           "cx": {
-            "value": 25,
-            "source_revision": "R29",
-            "historical_R29": 25
+            "value": 21,
+            "source_revision": "R31",
+            "historical_R29": 25,
+            "historical_R30": 25
           },
           "depth": {
             "value": 44,
             "source_revision": "R29",
-            "historical_R29": 44
+            "historical_R29": 44,
+            "historical_R30": 44
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "16:spin_dynamics:2",
         "metrics": {
           "cx": {
-            "value": 26,
-            "source_revision": "R29",
-            "historical_R29": 26
+            "value": 21,
+            "source_revision": "R31",
+            "historical_R29": 26,
+            "historical_R30": 26
           },
           "depth": {
             "value": 41,
             "source_revision": "R29",
-            "historical_R29": 41
+            "historical_R29": 41,
+            "historical_R30": 41
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "16:spin_dynamics:3",
         "metrics": {
           "cx": {
-            "value": 26,
-            "source_revision": "R29",
-            "historical_R29": 26
+            "value": 22,
+            "source_revision": "R31",
+            "historical_R29": 26,
+            "historical_R30": 26
           },
           "depth": {
             "value": 42,
             "source_revision": "R29",
-            "historical_R29": 42
+            "historical_R29": 42,
+            "historical_R30": 42
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "16:spin_dynamics:4",
         "metrics": {
           "cx": {
-            "value": 27,
-            "source_revision": "R29",
-            "historical_R29": 27
+            "value": 23,
+            "source_revision": "R31",
+            "historical_R29": 27,
+            "historical_R30": 27
           },
           "depth": {
             "value": 56,
             "source_revision": "R29",
-            "historical_R29": 56
+            "historical_R29": 56,
+            "historical_R30": 56
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "16:spin_dynamics:5",
@@ -2277,95 +2583,113 @@
           "cx": {
             "value": 28,
             "source_revision": "R29",
-            "historical_R29": 28
+            "historical_R29": 28,
+            "historical_R30": 28
           },
           "depth": {
             "value": 54,
             "source_revision": "R29",
-            "historical_R29": 54
+            "historical_R29": 54,
+            "historical_R30": 54
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "17:spin_dynamics:0",
         "metrics": {
           "cx": {
-            "value": 26,
-            "source_revision": "R29",
-            "historical_R29": 26
+            "value": 23,
+            "source_revision": "R31",
+            "historical_R29": 26,
+            "historical_R30": 26
           },
           "depth": {
             "value": 45,
             "source_revision": "R29",
-            "historical_R29": 45
+            "historical_R29": 45,
+            "historical_R30": 45
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "17:spin_dynamics:1",
         "metrics": {
           "cx": {
-            "value": 25,
-            "source_revision": "R29",
-            "historical_R29": 25
+            "value": 21,
+            "source_revision": "R31",
+            "historical_R29": 25,
+            "historical_R30": 25
           },
           "depth": {
             "value": 53,
             "source_revision": "R29",
-            "historical_R29": 53
+            "historical_R29": 53,
+            "historical_R30": 53
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "17:spin_dynamics:2",
         "metrics": {
           "cx": {
-            "value": 26,
-            "source_revision": "R29",
-            "historical_R29": 26
+            "value": 21,
+            "source_revision": "R31",
+            "historical_R29": 26,
+            "historical_R30": 26
           },
           "depth": {
             "value": 41,
             "source_revision": "R29",
-            "historical_R29": 41
+            "historical_R29": 41,
+            "historical_R30": 41
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "17:spin_dynamics:3",
         "metrics": {
           "cx": {
-            "value": 26,
-            "source_revision": "R29",
-            "historical_R29": 26
+            "value": 22,
+            "source_revision": "R31",
+            "historical_R29": 26,
+            "historical_R30": 26
           },
           "depth": {
             "value": 43,
             "source_revision": "R29",
-            "historical_R29": 43
+            "historical_R29": 43,
+            "historical_R30": 43
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "17:spin_dynamics:4",
         "metrics": {
           "cx": {
-            "value": 27,
-            "source_revision": "R29",
-            "historical_R29": 27
+            "value": 23,
+            "source_revision": "R31",
+            "historical_R29": 27,
+            "historical_R30": 27
           },
           "depth": {
             "value": 56,
             "source_revision": "R29",
-            "historical_R29": 56
+            "historical_R29": 56,
+            "historical_R30": 56
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "17:spin_dynamics:5",
@@ -2373,15 +2697,18 @@
           "cx": {
             "value": 28,
             "source_revision": "R29",
-            "historical_R29": 28
+            "historical_R29": 28,
+            "historical_R30": 28
           },
           "depth": {
             "value": 35,
             "source_revision": "R29",
-            "historical_R29": 35
+            "historical_R29": 35,
+            "historical_R30": 35
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "18:dense_noncommuting:0",
@@ -2389,47 +2716,56 @@
           "cx": {
             "value": 102,
             "source_revision": "R29",
-            "historical_R29": 102
+            "historical_R29": 102,
+            "historical_R30": 102
           },
           "depth": {
             "value": 143,
             "source_revision": "R29",
-            "historical_R29": 143
+            "historical_R29": 143,
+            "historical_R30": 143
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "18:dense_noncommuting:1",
         "metrics": {
           "cx": {
-            "value": 110,
-            "source_revision": "R29",
-            "historical_R29": 110
+            "value": 104,
+            "source_revision": "R31",
+            "historical_R29": 110,
+            "historical_R30": 110
           },
           "depth": {
             "value": 144,
             "source_revision": "R29",
-            "historical_R29": 144
+            "historical_R29": 144,
+            "historical_R30": 144
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "18:dense_noncommuting:2",
         "metrics": {
           "cx": {
-            "value": 108,
-            "source_revision": "R29",
-            "historical_R29": 108
+            "value": 106,
+            "source_revision": "R31",
+            "historical_R29": 108,
+            "historical_R30": 108
           },
           "depth": {
-            "value": 157,
-            "source_revision": "R29",
-            "historical_R29": 157
+            "value": 156,
+            "source_revision": "R31",
+            "historical_R29": 157,
+            "historical_R30": 157
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "18:dense_noncommuting:3",
@@ -2437,47 +2773,56 @@
           "cx": {
             "value": 99,
             "source_revision": "R29",
-            "historical_R29": 99
+            "historical_R29": 99,
+            "historical_R30": 99
           },
           "depth": {
             "value": 129,
             "source_revision": "R29",
-            "historical_R29": 129
+            "historical_R29": 129,
+            "historical_R30": 129
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "18:dense_noncommuting:4",
         "metrics": {
           "cx": {
-            "value": 113,
-            "source_revision": "R29",
-            "historical_R29": 113
+            "value": 106,
+            "source_revision": "R31",
+            "historical_R29": 113,
+            "historical_R30": 113
           },
           "depth": {
             "value": 144,
             "source_revision": "R29",
-            "historical_R29": 144
+            "historical_R29": 144,
+            "historical_R30": 144
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "18:dense_noncommuting:5",
         "metrics": {
           "cx": {
-            "value": 118,
-            "source_revision": "R29",
-            "historical_R29": 118
+            "value": 109,
+            "source_revision": "R31",
+            "historical_R29": 118,
+            "historical_R30": 118
           },
           "depth": {
-            "value": 157,
-            "source_revision": "R29",
-            "historical_R29": 157
+            "value": 153,
+            "source_revision": "R31",
+            "historical_R29": 157,
+            "historical_R30": 157
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "19:dense_noncommuting:0",
@@ -2485,63 +2830,75 @@
           "cx": {
             "value": 68,
             "source_revision": "R29",
-            "historical_R29": 68
+            "historical_R29": 68,
+            "historical_R30": 68
           },
           "depth": {
             "value": 95,
             "source_revision": "R29",
-            "historical_R29": 95
+            "historical_R29": 95,
+            "historical_R30": 95
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "19:dense_noncommuting:1",
         "metrics": {
           "cx": {
-            "value": 85,
-            "source_revision": "R29",
-            "historical_R29": 85
+            "value": 82,
+            "source_revision": "R31",
+            "historical_R29": 85,
+            "historical_R30": 85
           },
           "depth": {
             "value": 109,
             "source_revision": "R29",
-            "historical_R29": 109
+            "historical_R29": 109,
+            "historical_R30": 109
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "19:dense_noncommuting:2",
         "metrics": {
           "cx": {
-            "value": 84,
-            "source_revision": "R29",
-            "historical_R29": 84
+            "value": 82,
+            "source_revision": "R31",
+            "historical_R29": 84,
+            "historical_R30": 84
           },
           "depth": {
             "value": 109,
             "source_revision": "R29",
-            "historical_R29": 109
+            "historical_R29": 109,
+            "historical_R30": 109
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "19:dense_noncommuting:3",
         "metrics": {
           "cx": {
-            "value": 75,
-            "source_revision": "R29",
-            "historical_R29": 75
+            "value": 66,
+            "source_revision": "R31",
+            "historical_R29": 75,
+            "historical_R30": 75
           },
           "depth": {
             "value": 95,
             "source_revision": "R29",
-            "historical_R29": 95
+            "historical_R29": 95,
+            "historical_R30": 95
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "19:dense_noncommuting:4",
@@ -2549,31 +2906,37 @@
           "cx": {
             "value": 74,
             "source_revision": "R29",
-            "historical_R29": 74
+            "historical_R29": 74,
+            "historical_R30": 74
           },
           "depth": {
-            "value": 105,
-            "source_revision": "R29",
-            "historical_R29": 105
+            "value": 104,
+            "source_revision": "R31",
+            "historical_R29": 105,
+            "historical_R30": 105
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "19:dense_noncommuting:5",
         "metrics": {
           "cx": {
-            "value": 104,
-            "source_revision": "R29",
-            "historical_R29": 104
+            "value": 97,
+            "source_revision": "R31",
+            "historical_R29": 104,
+            "historical_R30": 104
           },
           "depth": {
             "value": 128,
             "source_revision": "R29",
-            "historical_R29": 128
+            "historical_R29": 128,
+            "historical_R30": 128
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "20:GHZ:0",
@@ -2581,15 +2944,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "20:GHZ:1",
@@ -2597,15 +2963,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "20:GHZ:2",
@@ -2613,15 +2982,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "20:GHZ:3",
@@ -2629,15 +3001,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 1,
             "source_revision": "R29",
-            "historical_R29": 1
+            "historical_R29": 1,
+            "historical_R30": 1
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "20:GHZ:4",
@@ -2645,15 +3020,18 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "20:GHZ:5",
@@ -2661,95 +3039,113 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "21:spin_dynamics:0",
         "metrics": {
           "cx": {
-            "value": 28,
-            "source_revision": "R29",
-            "historical_R29": 28
+            "value": 24,
+            "source_revision": "R31",
+            "historical_R29": 28,
+            "historical_R30": 28
           },
           "depth": {
             "value": 49,
             "source_revision": "R29",
-            "historical_R29": 49
+            "historical_R29": 49,
+            "historical_R30": 49
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "21:spin_dynamics:1",
         "metrics": {
           "cx": {
-            "value": 27,
-            "source_revision": "R29",
-            "historical_R29": 27
+            "value": 22,
+            "source_revision": "R31",
+            "historical_R29": 27,
+            "historical_R30": 27
           },
           "depth": {
             "value": 43,
             "source_revision": "R29",
-            "historical_R29": 43
+            "historical_R29": 43,
+            "historical_R30": 43
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "21:spin_dynamics:2",
         "metrics": {
           "cx": {
-            "value": 28,
-            "source_revision": "R29",
-            "historical_R29": 28
+            "value": 22,
+            "source_revision": "R31",
+            "historical_R29": 28,
+            "historical_R30": 28
           },
           "depth": {
             "value": 43,
             "source_revision": "R29",
-            "historical_R29": 43
+            "historical_R29": 43,
+            "historical_R30": 43
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "21:spin_dynamics:3",
         "metrics": {
           "cx": {
-            "value": 28,
-            "source_revision": "R29",
-            "historical_R29": 28
+            "value": 23,
+            "source_revision": "R31",
+            "historical_R29": 28,
+            "historical_R30": 28
           },
           "depth": {
             "value": 48,
             "source_revision": "R29",
-            "historical_R29": 48
+            "historical_R29": 48,
+            "historical_R30": 48
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "21:spin_dynamics:4",
         "metrics": {
           "cx": {
-            "value": 29,
-            "source_revision": "R29",
-            "historical_R29": 29
+            "value": 24,
+            "source_revision": "R31",
+            "historical_R29": 29,
+            "historical_R30": 29
           },
           "depth": {
             "value": 48,
             "source_revision": "R29",
-            "historical_R29": 48
+            "historical_R29": 48,
+            "historical_R30": 48
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "21:spin_dynamics:5",
@@ -2757,15 +3153,18 @@
           "cx": {
             "value": 264,
             "source_revision": "R29",
-            "historical_R29": 264
+            "historical_R29": 264,
+            "historical_R30": 264
           },
           "depth": {
             "value": 233,
             "source_revision": "R29",
-            "historical_R29": 233
+            "historical_R29": 233,
+            "historical_R30": 233
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "22:dense_noncommuting:0",
@@ -2773,79 +3172,94 @@
           "cx": {
             "value": 171,
             "source_revision": "R29",
-            "historical_R29": 171
+            "historical_R29": 171,
+            "historical_R30": 171
           },
           "depth": {
             "value": 179,
             "source_revision": "R29",
-            "historical_R29": 179
+            "historical_R29": 179,
+            "historical_R30": 179
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "22:dense_noncommuting:1",
         "metrics": {
           "cx": {
-            "value": 170,
-            "source_revision": "R29",
-            "historical_R29": 170
+            "value": 168,
+            "source_revision": "R31",
+            "historical_R29": 170,
+            "historical_R30": 170
           },
           "depth": {
             "value": 173,
             "source_revision": "R29",
-            "historical_R29": 173
+            "historical_R29": 173,
+            "historical_R30": 173
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "22:dense_noncommuting:2",
         "metrics": {
           "cx": {
-            "value": 199,
-            "source_revision": "R29",
-            "historical_R29": 199
+            "value": 198,
+            "source_revision": "R31",
+            "historical_R29": 199,
+            "historical_R30": 199
           },
           "depth": {
             "value": 220,
             "source_revision": "R30",
-            "historical_R29": 223
+            "historical_R29": 223,
+            "historical_R30": 220
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "22:dense_noncommuting:3",
         "metrics": {
           "cx": {
-            "value": 199,
-            "source_revision": "R29",
-            "historical_R29": 199
+            "value": 197,
+            "source_revision": "R31",
+            "historical_R29": 199,
+            "historical_R30": 199
           },
           "depth": {
             "value": 221,
             "source_revision": "R29",
-            "historical_R29": 221
+            "historical_R29": 221,
+            "historical_R30": 221
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "22:dense_noncommuting:4",
         "metrics": {
           "cx": {
-            "value": 186,
-            "source_revision": "R29",
-            "historical_R29": 186
+            "value": 185,
+            "source_revision": "R31",
+            "historical_R29": 186,
+            "historical_R30": 186
           },
           "depth": {
-            "value": 206,
-            "source_revision": "R29",
-            "historical_R29": 206
+            "value": 202,
+            "source_revision": "R31",
+            "historical_R29": 206,
+            "historical_R30": 206
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "22:dense_noncommuting:5",
@@ -2853,15 +3267,18 @@
           "cx": {
             "value": 206,
             "source_revision": "R29",
-            "historical_R29": 206
+            "historical_R29": 206,
+            "historical_R30": 206
           },
           "depth": {
             "value": 214,
             "source_revision": "R30",
-            "historical_R29": 216
+            "historical_R29": 216,
+            "historical_R30": 214
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "23:hardware_ansatz:0",
@@ -2869,15 +3286,18 @@
           "cx": {
             "value": 9,
             "source_revision": "R29",
-            "historical_R29": 9
+            "historical_R29": 9,
+            "historical_R30": 9
           },
           "depth": {
             "value": 20,
             "source_revision": "R29",
-            "historical_R29": 20
+            "historical_R29": 20,
+            "historical_R30": 20
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "23:hardware_ansatz:1",
@@ -2885,15 +3305,18 @@
           "cx": {
             "value": 9,
             "source_revision": "R29",
-            "historical_R29": 9
+            "historical_R29": 9,
+            "historical_R30": 9
           },
           "depth": {
             "value": 20,
             "source_revision": "R29",
-            "historical_R29": 20
+            "historical_R29": 20,
+            "historical_R30": 20
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "23:hardware_ansatz:2",
@@ -2901,15 +3324,18 @@
           "cx": {
             "value": 9,
             "source_revision": "R29",
-            "historical_R29": 9
+            "historical_R29": 9,
+            "historical_R30": 9
           },
           "depth": {
             "value": 21,
             "source_revision": "R29",
-            "historical_R29": 21
+            "historical_R29": 21,
+            "historical_R30": 21
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "23:hardware_ansatz:3",
@@ -2917,15 +3343,18 @@
           "cx": {
             "value": 13,
             "source_revision": "R29",
-            "historical_R29": 13
+            "historical_R29": 13,
+            "historical_R30": 13
           },
           "depth": {
             "value": 22,
             "source_revision": "R29",
-            "historical_R29": 22
+            "historical_R29": 22,
+            "historical_R30": 22
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "23:hardware_ansatz:4",
@@ -2933,15 +3362,18 @@
           "cx": {
             "value": 6,
             "source_revision": "R29",
-            "historical_R29": 6
+            "historical_R29": 6,
+            "historical_R30": 6
           },
           "depth": {
             "value": 20,
             "source_revision": "R29",
-            "historical_R29": 20
+            "historical_R29": 20,
+            "historical_R30": 20
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "23:hardware_ansatz:5",
@@ -2949,15 +3381,18 @@
           "cx": {
             "value": 20,
             "source_revision": "R29",
-            "historical_R29": 20
+            "historical_R29": 20,
+            "historical_R30": 20
           },
           "depth": {
             "value": 25,
             "source_revision": "R29",
-            "historical_R29": 25
+            "historical_R29": 25,
+            "historical_R30": 25
           }
         },
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       }
     ],
     "frozen_joint_observable": [
@@ -2967,16 +3402,19 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "1:GHZ",
@@ -2984,50 +3422,59 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "2:QFT",
         "metrics": {
           "cx": {
-            "value": 34,
-            "source_revision": "R29",
-            "historical_R29": 34
+            "value": 32,
+            "source_revision": "R31",
+            "historical_R29": 34,
+            "historical_R30": 34
           },
           "depth": {
             "value": 29,
             "source_revision": "R29",
-            "historical_R29": 29
+            "historical_R29": 29,
+            "historical_R30": 29
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "3:QFT",
         "metrics": {
           "cx": {
-            "value": 34,
-            "source_revision": "R29",
-            "historical_R29": 34
+            "value": 32,
+            "source_revision": "R31",
+            "historical_R29": 34,
+            "historical_R30": 34
           },
           "depth": {
-            "value": 29,
-            "source_revision": "R29",
-            "historical_R29": 29
+            "value": 27,
+            "source_revision": "R31",
+            "historical_R29": 29,
+            "historical_R30": 29
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "4:QAOA",
@@ -3035,16 +3482,19 @@
           "cx": {
             "value": 52,
             "source_revision": "R29",
-            "historical_R29": 52
+            "historical_R29": 52,
+            "historical_R30": 52
           },
           "depth": {
             "value": 42,
             "source_revision": "R29",
-            "historical_R29": 42
+            "historical_R29": 42,
+            "historical_R30": 42
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "5:QAOA",
@@ -3052,16 +3502,19 @@
           "cx": {
             "value": 52,
             "source_revision": "R29",
-            "historical_R29": 52
+            "historical_R29": 52,
+            "historical_R30": 52
           },
           "depth": {
             "value": 42,
             "source_revision": "R29",
-            "historical_R29": 42
+            "historical_R29": 42,
+            "historical_R30": 42
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "6:hardware_ansatz",
@@ -3069,16 +3522,19 @@
           "cx": {
             "value": 32,
             "source_revision": "R29",
-            "historical_R29": 32
+            "historical_R29": 32,
+            "historical_R30": 32
           },
           "depth": {
             "value": 26,
             "source_revision": "R29",
-            "historical_R29": 26
+            "historical_R29": 26,
+            "historical_R30": 26
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "7:hardware_ansatz",
@@ -3086,33 +3542,39 @@
           "cx": {
             "value": 32,
             "source_revision": "R29",
-            "historical_R29": 32
+            "historical_R29": 32,
+            "historical_R30": 32
           },
           "depth": {
             "value": 25,
             "source_revision": "R29",
-            "historical_R29": 25
+            "historical_R29": 25,
+            "historical_R30": 25
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "8:random_clifford_t",
         "metrics": {
           "cx": {
-            "value": 15,
-            "source_revision": "R29",
-            "historical_R29": 15
+            "value": 12,
+            "source_revision": "R31",
+            "historical_R29": 15,
+            "historical_R30": 15
           },
           "depth": {
-            "value": 15,
-            "source_revision": "R29",
-            "historical_R29": 15
+            "value": 12,
+            "source_revision": "R31",
+            "historical_R29": 15,
+            "historical_R30": 15
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "9:random_clifford_t",
@@ -3120,186 +3582,219 @@
           "cx": {
             "value": 10,
             "source_revision": "R29",
-            "historical_R29": 10
+            "historical_R29": 10,
+            "historical_R30": 10
           },
           "depth": {
             "value": 8,
             "source_revision": "R29",
-            "historical_R29": 8
+            "historical_R29": 8,
+            "historical_R30": 8
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "10:Grover",
         "metrics": {
           "cx": {
-            "value": 139,
-            "source_revision": "R29",
-            "historical_R29": 139
+            "value": 118,
+            "source_revision": "R31",
+            "historical_R29": 139,
+            "historical_R30": 139
           },
           "depth": {
-            "value": 89,
-            "source_revision": "R29",
-            "historical_R29": 89
+            "value": 86,
+            "source_revision": "R31",
+            "historical_R29": 89,
+            "historical_R30": 89
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "11:Grover",
         "metrics": {
           "cx": {
-            "value": 139,
-            "source_revision": "R29",
-            "historical_R29": 139
+            "value": 118,
+            "source_revision": "R31",
+            "historical_R29": 139,
+            "historical_R30": 139
           },
           "depth": {
-            "value": 89,
-            "source_revision": "R29",
-            "historical_R29": 89
+            "value": 86,
+            "source_revision": "R31",
+            "historical_R29": 89,
+            "historical_R30": 89
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "12:coherent_repetition",
         "metrics": {
           "cx": {
-            "value": 45,
-            "source_revision": "R29",
-            "historical_R29": 45
+            "value": 38,
+            "source_revision": "R31",
+            "historical_R29": 45,
+            "historical_R30": 45
           },
           "depth": {
             "value": 24,
             "source_revision": "R29",
-            "historical_R29": 24
+            "historical_R29": 24,
+            "historical_R30": 24
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "13:coherent_repetition",
         "metrics": {
           "cx": {
-            "value": 45,
-            "source_revision": "R29",
-            "historical_R29": 45
+            "value": 38,
+            "source_revision": "R31",
+            "historical_R29": 45,
+            "historical_R30": 45
           },
           "depth": {
             "value": 24,
             "source_revision": "R29",
-            "historical_R29": 24
+            "historical_R29": 24,
+            "historical_R30": 24
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "14:mixed_radix_arithmetic",
         "metrics": {
           "cx": {
-            "value": 326,
-            "source_revision": "R29",
-            "historical_R29": 326
+            "value": 288,
+            "source_revision": "R31",
+            "historical_R29": 326,
+            "historical_R30": 326
           },
           "depth": {
-            "value": 174,
-            "source_revision": "R29",
-            "historical_R29": 174
+            "value": 163,
+            "source_revision": "R31",
+            "historical_R29": 174,
+            "historical_R30": 174
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "15:mixed_radix_arithmetic",
         "metrics": {
           "cx": {
-            "value": 295,
-            "source_revision": "R30",
-            "historical_R29": 299
+            "value": 266,
+            "source_revision": "R31",
+            "historical_R29": 299,
+            "historical_R30": 295
           },
           "depth": {
-            "value": 162,
-            "source_revision": "R29",
-            "historical_R29": 162
+            "value": 139,
+            "source_revision": "R31",
+            "historical_R29": 162,
+            "historical_R30": 162
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "16:spin_dynamics",
         "metrics": {
           "cx": {
-            "value": 86,
-            "source_revision": "R29",
-            "historical_R29": 86
+            "value": 78,
+            "source_revision": "R31",
+            "historical_R29": 86,
+            "historical_R30": 86
           },
           "depth": {
             "value": 56,
             "source_revision": "R29",
-            "historical_R29": 56
+            "historical_R29": 56,
+            "historical_R30": 56
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "17:spin_dynamics",
         "metrics": {
           "cx": {
-            "value": 86,
-            "source_revision": "R29",
-            "historical_R29": 86
+            "value": 78,
+            "source_revision": "R31",
+            "historical_R29": 86,
+            "historical_R30": 86
           },
           "depth": {
             "value": 56,
             "source_revision": "R29",
-            "historical_R29": 56
+            "historical_R29": 56,
+            "historical_R30": 56
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "18:dense_noncommuting",
         "metrics": {
           "cx": {
-            "value": 330,
-            "source_revision": "R29",
-            "historical_R29": 330
+            "value": 328,
+            "source_revision": "R31",
+            "historical_R29": 330,
+            "historical_R30": 330
           },
           "depth": {
             "value": 146,
             "source_revision": "R29",
-            "historical_R29": 146
+            "historical_R29": 146,
+            "historical_R30": 146
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "19:dense_noncommuting",
         "metrics": {
           "cx": {
-            "value": 252,
-            "source_revision": "R29",
-            "historical_R29": 252
+            "value": 243,
+            "source_revision": "R31",
+            "historical_R29": 252,
+            "historical_R30": 252
           },
           "depth": {
             "value": 126,
             "source_revision": "R29",
-            "historical_R29": 126
+            "historical_R29": 126,
+            "historical_R30": 126
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "20:GHZ",
@@ -3307,50 +3802,59 @@
           "cx": {
             "value": 0,
             "source_revision": "R29",
-            "historical_R29": 0
+            "historical_R29": 0,
+            "historical_R30": 0
           },
           "depth": {
             "value": 2,
             "source_revision": "R29",
-            "historical_R29": 2
+            "historical_R29": 2,
+            "historical_R30": 2
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "21:spin_dynamics",
         "metrics": {
           "cx": {
-            "value": 360,
-            "source_revision": "R29",
-            "historical_R29": 360
+            "value": 332,
+            "source_revision": "R31",
+            "historical_R29": 360,
+            "historical_R30": 360
           },
           "depth": {
-            "value": 308,
-            "source_revision": "R29",
-            "historical_R29": 308
+            "value": 268,
+            "source_revision": "R31",
+            "historical_R29": 308,
+            "historical_R30": 308
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "22:dense_noncommuting",
         "metrics": {
           "cx": {
-            "value": 580,
-            "source_revision": "R29",
-            "historical_R29": 580
+            "value": 568,
+            "source_revision": "R31",
+            "historical_R29": 580,
+            "historical_R30": 580
           },
           "depth": {
             "value": 214,
             "source_revision": "R29",
-            "historical_R29": 214
+            "historical_R29": 214,
+            "historical_R30": 214
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       },
       {
         "id": "23:hardware_ansatz",
@@ -3358,16 +3862,19 @@
           "cx": {
             "value": 41,
             "source_revision": "R29",
-            "historical_R29": 41
+            "historical_R29": 41,
+            "historical_R30": 41
           },
           "depth": {
             "value": 25,
             "source_revision": "R29",
-            "historical_R29": 25
+            "historical_R29": 25,
+            "historical_R30": 25
           }
         },
         "settings_budget": 3,
-        "R30_replayed": true
+        "R30_replayed": true,
+        "R31_replayed": true
       }
     ],
     "constrained_topology": [
@@ -4862,12 +5369,12 @@
       "depth": 2818
     },
     "frozen_single_observable": {
-      "cx": 5431,
-      "depth": 7766
+      "cx": 5033,
+      "depth": 7468
     },
     "frozen_joint_observable": {
-      "cx": 2985,
-      "depth": 1715
+      "cx": 2788,
+      "depth": 1630
     },
     "constrained_topology": {
       "cx": 1164,
@@ -4891,6 +5398,18 @@
     }
   },
   "other_tracks": {
+    "R31_sliced_cap": {
+      "source_revision": "R31",
+      "status": "one additional hard query admitted under logical coefficient cap; six refuse",
+      "admitted": 30,
+      "tested": 36
+    },
+    "R31_fresh": {
+      "source_revision": "R31",
+      "status": "separate restricted R30 controller comparison; no rubric credit",
+      "cases": 12,
+      "wins": 9
+    },
     "noise": {
       "source_revision": "R29",
       "status": "inherited modeled noise, not hardware",
@@ -6072,7 +6591,7 @@
     "symplectic_uncompleted": "12-wire case stopped after comparison exceeded practical budget",
     "hybrid_quantum_llm": {
       "status": "NOT_EVALUATED",
-      "note": "R30 and R29 have not been integrated into or trained/evaluated with the hybrid quantum LLM; a separate matched evaluation is required."
+      "note": "R31, R30 and R29 have not been integrated into or trained/evaluated with the hybrid quantum LLM; a separate matched evaluation is required."
     },
     "real_hardware_and_hosted_ci": {
       "status": "NOT_VERIFIED",
@@ -6084,7 +6603,7 @@
     "performance": "compare per-case metrics and matched interfaces; retain incumbent on losses, report ties and genuine tradeoffs",
     "noise": "use comparable profiles and report regressions; no noise or hardware claim from ideal counts",
     "scope": "specialized proof and inherited scores remain distinct; no invented general superiority",
-    "frozen_receipts": "never rewrite historical R29/R30 evidence in place"
+    "frozen_receipts": "never rewrite historical R29/R30/R31 evidence in place"
   },
   "source_sha256": {
     "intrinsic_phase_rank_r30/incumbents.json.gz": "0fd3358dab48e3eea548a52ef5d5f7d77b44adf0c13b9920ca04ea3dbd88b703",
@@ -6096,6 +6615,10 @@
     "intrinsic_phase_rank_r30/replay.json.gz": "8b3106a145cae52d7ba5286575ccec42bd62cc5295ed9b231e7d6b4cf8bca070",
     "intrinsic_phase_rank_r30/summary.json": "2d69f95ced9c0ee7f8b9334757ad530dce7e0318acfa767f1fed347a228dcafa",
     "intrinsic_phase_rank_r30/symplectic.json.gz": "0b31e23149236badb7424ea3a81ef3e66f00ce3b5ee0f43dd8b8414f86787cf8",
+    "open_symplectic_r31/cap.json.gz": "a8e739a8d846dcec0e5b1cd9ead176b5410bc4116a569d48088b43e2071730a3",
+    "open_symplectic_r31/fresh.json.gz": "4709152f9d3d64c120123b725ba585ee9ddcc51c42c9cb24d5ae6b8d6c632f07",
+    "open_symplectic_r31/summary.json": "cbd9a0596cc0043aa38851268790048b2f7d07a12da251963e35655757c3d4f3",
+    "open_symplectic_r31/validation.json.gz": "9003887baad9f03449e9fe7bde2cc4831cebd0884d91058ab0c43e1e99a15c68",
     "topological_modular_r29/closure-fresh.json.gz": "b84fbe8068757a42e33884a8e9cb41cc715272454c4fd58a740cb20d5aa31214",
     "topological_modular_r29/closure-frozen.json.gz": "dcf4ebe35e333f6203a5c520b146125568277ea1e0f6d9485a3bf62005c8e6b7",
     "topological_modular_r29/closure-r26fresh.json.gz": "0c6c3aa2ddb589d91a8b48b08a374228cfb1cab6ff20136928f6e59a062c688a",

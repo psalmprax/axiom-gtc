@@ -1,4 +1,4 @@
-"""Canonical R30 incumbent assembled from immutable measured receipts.
+"""Canonical R31 incumbent assembled from immutable measured receipts.
 
 The incumbent is per workload and per objective, not an assertion that one
 circuit minimizes every metric. Inherited R29 records remain explicitly
@@ -7,7 +7,7 @@ labeled; the frozen observable score is not a new R30 evaluation.
 from pathlib import Path
 import argparse,gzip,hashlib,json,math
 ROOT=Path(__file__).resolve().parents[1];B=ROOT/'benchmarks';DEST=B/'CURRENT_COMPILER_BENCHMARK.json'
-R29='6e2944869aa9b8500101250e3558d963b82c12de';R30='297dd5df8c47f64ce8800eaef71074ab50116791'
+R29='6e2944869aa9b8500101250e3558d963b82c12de';R30='297dd5df8c47f64ce8800eaef71074ab50116791';R31='a3a346547c58dd43e2f63ba2e2b221e616402a8d'
 
 
 def generate():
@@ -60,8 +60,26 @@ def generate():
     for k,rows in suites.items():
         if len(rows)!=expected[k] or len({r['id'] for r in rows})!=len(rows):raise ValueError('panel cardinality/identity')
     if sum(r['optimal_t'] is not None for r in intrinsic)!=17:raise ValueError('proof status')
+    rated31=read('open_symplectic_r31/validation.json.gz')['cases'];rating31=read('open_symplectic_r31/summary.json');cap31=read('open_symplectic_r31/cap.json.gz');fresh31=read('open_symplectic_r31/fresh.json.gz')
+    if rating31['rating_revision']!='R31' or rating31['prior_rating']!=rating['strict_score'] or len(rated31)!=24:raise ValueError('R31 rating provenance')
+    def advance(record,new):
+        old=record['value']
+        if new>old or not isinstance(new,(int,float)) or not math.isfinite(new):raise ValueError('R31 incumbent regression')
+        return {**record,'value':new,'source_revision':'R31' if new<old else record['source_revision'],'historical_R30':old}
+    for i,(r,z) in enumerate(zip(rated31,rated)):
+        if r['case_index']!=i or r['family']!=z['family']:raise ValueError('R31 observable identity mismatch')
+        for j,s in enumerate(r['single']):
+            row=single[i*6+j];row['R31_replayed']=True
+            for m,k in [('cx','cx'),('depth','max_depth')]:
+                if not s[m]['chosen']['verified']:raise ValueError('unverified R31 route')
+                row['metrics'][m]=advance(row['metrics'][m],s[m]['chosen'][k])
+        row=joint[i];row['R31_replayed']=True
+        for m,k in [('cx','cx'),('depth','max_depth')]:
+            if r['joint'][m]['settings_budget']!=row['settings_budget']:raise ValueError('R31 measurement settings')
+            row['metrics'][m]=advance(row['metrics'][m],r['joint'][m]['exact_R31'][k])
+    if len(cap31['cases'])!=7 or sum(q['admitted'] and q['reference_contained'] for q in cap31['cases'])!=1 or len(fresh31['cases'])!=12:raise ValueError('R31 control cardinality')
     aggregates={k:{m:sum(r['metrics'][m]['value'] for r in rows) for m in rows[0]['metrics']} for k,rows in suites.items()}
-    return {'schema_version':1,'incumbent_revision':'R30','incumbent_implementation_commit':R30,'historical_revision':'R29','historical_commit':R29,'policy':'R30 portfolio is the incumbent. Keep best verified route per objective and inherit R29 records only where no better R30 route was measured. Do not select worse circuits solely because they are newer.','score':{'value':rating['strict_score'],'source_revision':'R30','status':'independently recompiled and replayed on unchanged frozen rubric','historical_R29':rating['prior_rating']},'suites':suites,'aggregates':aggregates,'other_tracks':{'noise':{'source_revision':'R29','status':'inherited modeled noise, not hardware','metrics':r29s['noise']},'intrinsic_checker':{'source_revision':'R30','status':'measured exact certificate checker','metrics':r30s['checker']},'intrinsic_linear':{'source_revision':'R30','status':'measured relative linear chart','metrics':r30s['linear']},'symplectic_uncompleted':r30s['symplectic']['uncompleted'],'hybrid_quantum_llm':{'status':'NOT_EVALUATED','note':'R30 and R29 have not been integrated into or trained/evaluated with the hybrid quantum LLM; a separate matched evaluation is required.'},'real_hardware_and_hosted_ci':{'status':'NOT_VERIFIED','note':'No new physical or hosted CI credit.'}},'acceptance_rule':{'correctness':'independently verify equivalent circuit, observable, layout and phase under the same grammar and inputs','performance':'compare per-case metrics and matched interfaces; retain incumbent on losses, report ties and genuine tradeoffs','noise':'use comparable profiles and report regressions; no noise or hardware claim from ideal counts','scope':'specialized proof and inherited scores remain distinct; no invented general superiority','frozen_receipts':'never rewrite historical R29/R30 evidence in place'},'source_sha256':dict(sorted(hashes.items()))}
+    return {'schema_version':1,'incumbent_revision':'R31','incumbent_implementation_commit':R31,'previous_incumbent_revision':'R30','previous_incumbent_commit':R30,'historical_revision':'R29','historical_commit':R29,'policy':'R31 observable portfolio is the incumbent. Preserve R30 specialist and full-unitary results and R29 records where not improved. Keep best verified routes per objective. Do not select worse circuits solely because they are newer.','score':{'value':rating31['strict_score'],'source_revision':'R31','status':'independently checked open chart and bounded contraction on unchanged frozen rubric','historical_R30':rating['strict_score'],'historical_R29':rating['prior_rating']},'suites':suites,'aggregates':aggregates,'other_tracks':{'R31_sliced_cap':{'source_revision':'R31','status':'one additional hard query admitted under logical coefficient cap; six refuse','admitted':rating31['hard_cap_admitted'],'tested':36},'R31_fresh':{'source_revision':'R31','status':'separate restricted R30 controller comparison; no rubric credit','cases':12,'wins':sum(q['verdict']['cx']['outcome']=='win' for q in fresh31['cases'])},'noise':{'source_revision':'R29','status':'inherited modeled noise, not hardware','metrics':r29s['noise']},'intrinsic_checker':{'source_revision':'R30','status':'measured exact certificate checker','metrics':r30s['checker']},'intrinsic_linear':{'source_revision':'R30','status':'measured relative linear chart','metrics':r30s['linear']},'symplectic_uncompleted':r30s['symplectic']['uncompleted'],'hybrid_quantum_llm':{'status':'NOT_EVALUATED','note':'R31, R30 and R29 have not been integrated into or trained/evaluated with the hybrid quantum LLM; a separate matched evaluation is required.'},'real_hardware_and_hosted_ci':{'status':'NOT_VERIFIED','note':'No new physical or hosted CI credit.'}},'acceptance_rule':{'correctness':'independently verify equivalent circuit, observable, layout and phase under the same grammar and inputs','performance':'compare per-case metrics and matched interfaces; retain incumbent on losses, report ties and genuine tradeoffs','noise':'use comparable profiles and report regressions; no noise or hardware claim from ideal counts','scope':'specialized proof and inherited scores remain distinct; no invented general superiority','frozen_receipts':'never rewrite historical R29/R30/R31 evidence in place'},'source_sha256':dict(sorted(hashes.items()))}
 
 
 def check_candidate(registry,suite,records):
