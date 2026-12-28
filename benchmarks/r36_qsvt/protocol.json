@@ -1,0 +1,21 @@
+{
+  "schema": "axiom-gtc.r36-qsvt-precommit.v1",
+  "base_commit": "d6e0701739f656cbf6621bc8d2aef46f31ce4aa4",
+  "scope": "Actual real-polynomial QSP phase synthesis and coherent two-branch block extraction on finite Hermitian dilations; CPU simulation only.",
+  "target": "p(x) = (1.6*sqrt(lambda))*x/(x*x+lambda), lambda=0.1, odd; same normalization and polynomial for all cases",
+  "degrees": [7,11,15,19],
+  "synthesis": {"method":"Chebyshev interpolation at 2048 nodes, numerical symmetric-phase least squares with deterministic restarts", "seed": 361227, "maximum_restarts": 6, "maximum_function_evaluations": 1200, "phase_residual_tolerance": 1e-9},
+  "independent_validation": {"dense_scalar_grid_points": 32769, "max_phase_polynomial_error": 1e-8, "max_matrix_polynomial_action_error": 1e-8, "max_unitarity_error": 1e-10, "target_approximation_error_goal": 0.003},
+  "fixtures": {
+    "structured": {"seed": 361228, "matrix_shape":[64,64],"singular_values":[1.0,0.65,0.3,0.05],"right_hand_sides":8},
+    "unstructured": {"seed":361229,"matrix_shape":[16,16],"right_hand_sides":8},
+    "checkpoint_cases": [
+      {"path":"benchmarks/coherent_residual_r33/checkpoints/coherence/qtransformer-checkpoints-adaptive-entangled.npz","matrix":"block2.ffn.input.weight","rhs":"first eight token.weight vectors transformed by normalized projection"},
+      {"path":"benchmarks/coherent_residual_r33/checkpoints/coherence/qtransformer-sparse-second-adaptive-entangled.npz","matrix":"block2.ffn.input.weight","rhs":"first eight token.weight vectors transformed by normalized projection"}
+    ]
+  },
+  "comparators": ["same polynomial via matrix Chebyshev recurrence","direct thin SVD spectral ridge solution","normal-equations solve for exact regularized ridge","full dense signal+branch coherent circuit versus compact singular-sector implementation"],
+  "resource_metrics": ["signal-oracle calls per branch","phase rotations","logical system/ancilla wire count including power-of-two padding","isometry and block-encoding preparation costs separated","branch postselection probability","estimated dense and chart vector payload","wall-time measurements not quantum gate counts"],
+  "negative_controls": ["inadmissible polynomial norm","wrong parity","phase perturbation","omitting coherent real-part branch","non-Hermitian inputs and invalid dimensions","nonzero omitted singular subspace (no unjustified truncation)"],
+  "admission": "Require verified phase sequence and coherent block agree with same polynomial. Record every degree/case, never promote failed synthesis or approximate-filter performance as universal superiority. Geometry is useful only when exact rank or smaller declared rectangular chart supports it. No hardware speedup or general LLM prediction gain."
+}
