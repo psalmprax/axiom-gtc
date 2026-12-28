@@ -1,0 +1,78 @@
+{
+  "schema": "axiom.r12.noisy-confirmation-stress/v1",
+  "arm": "plain_always",
+  "panels": [
+    {
+      "seed": 882001,
+      "trials": 1536,
+      "profile": {
+        "cnot": 6e-06,
+        "prep": 2e-06,
+        "readout": 8e-06,
+        "idle": 4e-06,
+        "correlated_idle": 2e-06
+      },
+      "recovery_rate": 0.0001,
+      "metrics": {
+        "confirmed": 1536,
+        "confirmation_faults": 34,
+        "confirmation_fault_trials": 32,
+        "confirm_cnots": 1079808,
+        "confirm_ticks": 72192,
+        "physical_checks": 32,
+        "strict_failures": 40,
+        "outside_radius1": 28,
+        "unknown": 10,
+        "recovery_faults": 1
+      }
+    },
+    {
+      "seed": 882002,
+      "trials": 1536,
+      "profile": {
+        "cnot": 1e-05,
+        "prep": 2e-06,
+        "readout": 3e-06,
+        "idle": 1e-05,
+        "correlated_idle": 5e-06
+      },
+      "recovery_rate": 0.0005,
+      "metrics": {
+        "confirmed": 1536,
+        "confirmation_faults": 72,
+        "confirmation_fault_trials": 72,
+        "confirm_cnots": 1079808,
+        "confirm_ticks": 72192,
+        "physical_checks": 32,
+        "strict_failures": 88,
+        "outside_radius1": 62,
+        "unknown": 19,
+        "recovery_faults": 7
+      }
+    },
+    {
+      "seed": 882003,
+      "trials": 1536,
+      "profile": {
+        "cnot": 0.0001,
+        "prep": 1.9999999999999998e-05,
+        "readout": 3e-05,
+        "idle": 0.0001,
+        "correlated_idle": 5e-05
+      },
+      "recovery_rate": 0.005,
+      "metrics": {
+        "confirmed": 1536,
+        "confirmation_faults": 664,
+        "confirmation_fault_trials": 540,
+        "confirm_cnots": 1079808,
+        "confirm_ticks": 72192,
+        "physical_checks": 32,
+        "strict_failures": 568,
+        "outside_radius1": 456,
+        "unknown": 222,
+        "recovery_faults": 36
+      }
+    }
+  ]
+}

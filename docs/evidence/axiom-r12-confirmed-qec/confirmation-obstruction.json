@@ -1,0 +1,152 @@
+{
+  "schema": "axiom.r12.confirmation-obstruction/v1",
+  "results": {
+    "plain": {
+      "events": 27071,
+      "distinct_histories": 4211,
+      "ambiguous_history_count": 871,
+      "history_and_terminal_pairs": 8053,
+      "logical_ambiguity_count": 0,
+      "ticks": 47,
+      "counts": {
+        "cnot": 703,
+        "prep": 52,
+        "readout": 52,
+        "idle": 2307,
+        "correlated_idle": 3167
+      },
+      "strict_collision_witness": {
+        "base_location": 3049,
+        "base_pauli": "FLIP",
+        "events": [
+          {
+            "fault_location": 6280,
+            "pauli": "XX",
+            "location_kind": "correlated_idle",
+            "wires": [
+              62,
+              63
+            ],
+            "history": [
+              2199023255552,
+              0,
+              0
+            ],
+            "terminal": [
+              3221225472,
+              0
+            ],
+            "logical": [
+              0,
+              0
+            ],
+            "residual": [
+              13835058055282163712,
+              0
+            ]
+          },
+          {
+            "fault_location": 6280,
+            "pauli": "YY",
+            "location_kind": "correlated_idle",
+            "wires": [
+              62,
+              63
+            ],
+            "history": [
+              2199023255552,
+              0,
+              0
+            ],
+            "terminal": [
+              3221225472,
+              786433
+            ],
+            "logical": [
+              0,
+              0
+            ],
+            "residual": [
+              13835058055282163712,
+              13835058055282163712
+            ]
+          }
+        ]
+      }
+    },
+    "flagged": {
+      "events": 64783,
+      "distinct_histories": 5840,
+      "ambiguous_history_count": 1633,
+      "history_and_terminal_pairs": 9980,
+      "logical_ambiguity_count": 0,
+      "ticks": 112,
+      "counts": {
+        "cnot": 807,
+        "prep": 104,
+        "readout": 104,
+        "idle": 7248,
+        "correlated_idle": 10242
+      },
+      "strict_collision_witness": {
+        "base_location": 3049,
+        "base_pauli": "FLIP",
+        "events": [
+          {
+            "fault_location": 18504,
+            "pauli": "XX",
+            "location_kind": "correlated_idle",
+            "wires": [
+              62,
+              63
+            ],
+            "history": [
+              2199023255552,
+              0,
+              0
+            ],
+            "terminal": [
+              3221225472,
+              0
+            ],
+            "logical": [
+              0,
+              0
+            ],
+            "residual": [
+              13835058055282163712,
+              0
+            ]
+          },
+          {
+            "fault_location": 18504,
+            "pauli": "YY",
+            "location_kind": "correlated_idle",
+            "wires": [
+              62,
+              63
+            ],
+            "history": [
+              2199023255552,
+              0,
+              0
+            ],
+            "terminal": [
+              3221225472,
+              786433
+            ],
+            "logical": [
+              0,
+              0
+            ],
+            "residual": [
+              13835058055282163712,
+              13835058055282163712
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "semantics": "all single final-stage extraction fault mechanisms; exact observed history and terminal/logical quotient collision census. Prior fixed base mechanism; clean first probe; no decoder terminal oracle"
+}
