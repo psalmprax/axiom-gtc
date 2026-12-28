@@ -1,0 +1,277 @@
+{
+  "scope": "same R22 rubric; bounded dynamic and full-unitary tasks newly supported; no physical hardware or universal claim",
+  "strict_fixed_cap_score": 8.5125,
+  "components": {
+    "correctness": 2.0,
+    "single_observable_efficiency": 1.3180555555555555,
+    "breadth": 1.5,
+    "joint_readout": 0.7916666666666667,
+    "scalability": 0.9027777777777778,
+    "certified_robustness": 1.0,
+    "reproducibility_and_ci": 0.5,
+    "routing_and_physical_validation": 0.5
+  },
+  "frozen_R22_score": 7.072222222222222,
+  "single_observable_comparisons": {
+    "cx": {
+      "win": 62,
+      "tie": 53,
+      "loss": 29
+    },
+    "depth": {
+      "win": 83,
+      "tie": 43,
+      "loss": 18
+    }
+  },
+  "joint": {
+    "cx": {
+      "conventional": {
+        "outcomes": {
+          "tie": 24
+        },
+        "cx": 3746,
+        "total_gates": 12982,
+        "max_depth": 2306,
+        "depth_sum": 5772,
+        "settings": 72
+      },
+      "frozen_r22": {
+        "outcomes": {
+          "win": 7,
+          "tie": 17
+        },
+        "cx": 3630,
+        "total_gates": 12758,
+        "max_depth": 2224,
+        "depth_sum": 5632,
+        "settings": 72
+      },
+      "r23_matched_settings": {
+        "outcomes": {
+          "win": 14,
+          "tie": 10
+        },
+        "cx": 3529,
+        "total_gates": 12616,
+        "max_depth": 2246,
+        "depth_sum": 5574,
+        "settings": 72
+      },
+      "r23_strict_pareto": {
+        "outcomes": {
+          "win": 10,
+          "tie": 14
+        },
+        "cx": 3576,
+        "total_gates": 12613,
+        "max_depth": 2145,
+        "depth_sum": 5439,
+        "settings": 72
+      },
+      "versus_r22": {
+        "tie": 16,
+        "win": 8
+      }
+    },
+    "depth": {
+      "conventional": {
+        "outcomes": {
+          "tie": 24
+        },
+        "cx": 3754,
+        "total_gates": 12991,
+        "max_depth": 2296,
+        "depth_sum": 5753,
+        "settings": 72
+      },
+      "frozen_r22": {
+        "outcomes": {
+          "win": 6,
+          "tie": 18
+        },
+        "cx": 3638,
+        "total_gates": 12768,
+        "max_depth": 2214,
+        "depth_sum": 5612,
+        "settings": 72
+      },
+      "r23_matched_settings": {
+        "outcomes": {
+          "win": 15,
+          "tie": 9
+        },
+        "cx": 3597,
+        "total_gates": 12603,
+        "max_depth": 2123,
+        "depth_sum": 5352,
+        "settings": 72
+      },
+      "r23_strict_pareto": {
+        "outcomes": {
+          "win": 12,
+          "tie": 12
+        },
+        "cx": 3603,
+        "total_gates": 12620,
+        "max_depth": 2144,
+        "depth_sum": 5430,
+        "settings": 72
+      },
+      "versus_r22": {
+        "tie": 15,
+        "win": 9
+      }
+    }
+  },
+  "state_certification": {
+    "512": {
+      "admitted": 137,
+      "total": 144,
+      "verified": 144,
+      "hard_admitted": 29,
+      "hard_total": 36,
+      "dense_admitted": 12,
+      "dense_total": 18
+    },
+    "4096": {
+      "admitted": 144,
+      "total": 144,
+      "verified": 144,
+      "hard_admitted": 36,
+      "hard_total": 36,
+      "dense_admitted": 18,
+      "dense_total": 18
+    }
+  },
+  "new_route_receipts": 1287,
+  "new_product_checks": 4635,
+  "new_verified_products": 4635,
+  "new_max_error": 9.25193255341128e-12,
+  "full_unitary": {
+    "verified_static_programs": 22,
+    "input_route_checks": 308,
+    "max_error": 3.930207319602745e-14,
+    "cx": {
+      "tie": 20,
+      "win": 2
+    },
+    "depth": {
+      "tie": 9,
+      "win": 1,
+      "loss": 12
+    }
+  },
+  "dynamic_verified": true,
+  "full_unitary_verified": true,
+  "encoded_noise_improved": true,
+  "dynamic_joint_moments": 120,
+  "encoded_noise_means": [
+    {
+      "p_cx_and_readout_bit_flip": 0.0,
+      "p_single_qubit_bit_flip": 0.0,
+      "fidelities": [
+        {
+          "conventional": 0.9999999999999996,
+          "compact": 0.9999999999999999
+        },
+        {
+          "conventional": 1.0000000000000009,
+          "compact": 1.000000000000001
+        },
+        {
+          "conventional": 1.0,
+          "compact": 1.0000000000000009
+        },
+        {
+          "conventional": 1.0000000000000002,
+          "compact": 1.0000000000000004
+        }
+      ],
+      "mean": {
+        "conventional": 1.0000000000000002,
+        "compact": 1.0000000000000004
+      }
+    },
+    {
+      "p_cx_and_readout_bit_flip": 0.0001,
+      "p_single_qubit_bit_flip": 1e-05,
+      "fidelities": [
+        {
+          "conventional": 0.9986838639440758,
+          "compact": 0.9991435271281895
+        },
+        {
+          "conventional": 0.9984444171027289,
+          "compact": 0.9988793474654598
+        },
+        {
+          "conventional": 0.9984522392043631,
+          "compact": 0.9988830267381898
+        },
+        {
+          "conventional": 0.9988624998706741,
+          "compact": 0.9992926378932546
+        }
+      ],
+      "mean": {
+        "conventional": 0.9986107550304605,
+        "compact": 0.9990496348062735
+      }
+    },
+    {
+      "p_cx_and_readout_bit_flip": 0.001,
+      "p_single_qubit_bit_flip": 0.0001,
+      "fidelities": [
+        {
+          "conventional": 0.9869929112196096,
+          "compact": 0.9914994558242696
+        },
+        {
+          "conventional": 0.984663302258163,
+          "compact": 0.9889001482394906
+        },
+        {
+          "conventional": 0.9847415687767802,
+          "compact": 0.9889390496055501
+        },
+        {
+          "conventional": 0.9887340592151341,
+          "compact": 0.9929712066485514
+        }
+      ],
+      "mean": {
+        "conventional": 0.9862829603674217,
+        "compact": 0.9905774650794654
+      }
+    },
+    {
+      "p_cx_and_readout_bit_flip": 0.005,
+      "p_single_qubit_bit_flip": 0.0005,
+      "fidelities": [
+        {
+          "conventional": 0.9382465557253385,
+          "compact": 0.9588863124062852
+        },
+        {
+          "conventional": 0.9279391066635989,
+          "compact": 0.9467954183547994
+        },
+        {
+          "conventional": 0.9283306597187604,
+          "compact": 0.9470327905978868
+        },
+        {
+          "conventional": 0.9460186145364113,
+          "compact": 0.965829114444721
+        }
+      ],
+      "mean": {
+        "conventional": 0.9351337341610273,
+        "compact": 0.9546359089509231
+      }
+    }
+  ],
+  "local_passed": true,
+  "hosted_ci_passed": false
+}

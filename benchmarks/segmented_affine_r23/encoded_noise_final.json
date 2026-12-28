@@ -1,0 +1,179 @@
+{
+  "scope": "known repetition code; biased independent X faults on every native active gate, measurement readout flips, noisy conditional X correction and decode; ideal initial |00000>; not physical QEC or universal FT",
+  "baseline": {
+    "cx": 6,
+    "depth": 19,
+    "gates": 34,
+    "counts": {
+      "rz": 17,
+      "sx": 10,
+      "cx": 6,
+      "x": 1
+    }
+  },
+  "candidate": {
+    "cx": 4,
+    "depth": 10,
+    "gates": 17,
+    "counts": {
+      "rz": 8,
+      "cx": 4,
+      "sx": 4,
+      "x": 1
+    }
+  },
+  "chosen": "native_compaction",
+  "full_unitary_max_error": 1.4432899320127035e-15,
+  "all_candidates": {
+    "native_compaction": {
+      "cx": 4,
+      "depth": 10,
+      "gates": 17,
+      "counts": {
+        "rz": 8,
+        "cx": 4,
+        "sx": 4,
+        "x": 1
+      }
+    },
+    "window_8": {
+      "cx": 4,
+      "depth": 10,
+      "gates": 17,
+      "counts": {
+        "rz": 8,
+        "cx": 4,
+        "sx": 4,
+        "x": 1
+      }
+    },
+    "window_16": {
+      "cx": 4,
+      "depth": 10,
+      "gates": 17,
+      "counts": {
+        "rz": 8,
+        "cx": 4,
+        "sx": 4,
+        "x": 1
+      }
+    },
+    "window_32": {
+      "cx": 4,
+      "depth": 10,
+      "gates": 17,
+      "counts": {
+        "rz": 8,
+        "cx": 4,
+        "sx": 4,
+        "x": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "p_cx_and_readout_bit_flip": 0.0,
+      "p_single_qubit_bit_flip": 0.0,
+      "fidelities": [
+        {
+          "conventional": 0.9999999999999996,
+          "compact": 0.9999999999999999
+        },
+        {
+          "conventional": 1.0000000000000009,
+          "compact": 1.000000000000001
+        },
+        {
+          "conventional": 1.0,
+          "compact": 1.0000000000000009
+        },
+        {
+          "conventional": 1.0000000000000002,
+          "compact": 1.0000000000000004
+        }
+      ],
+      "mean": {
+        "conventional": 1.0000000000000002,
+        "compact": 1.0000000000000004
+      }
+    },
+    {
+      "p_cx_and_readout_bit_flip": 0.0001,
+      "p_single_qubit_bit_flip": 1e-05,
+      "fidelities": [
+        {
+          "conventional": 0.9986838639440758,
+          "compact": 0.9991435271281895
+        },
+        {
+          "conventional": 0.9984444171027289,
+          "compact": 0.9988793474654598
+        },
+        {
+          "conventional": 0.9984522392043631,
+          "compact": 0.9988830267381898
+        },
+        {
+          "conventional": 0.9988624998706741,
+          "compact": 0.9992926378932546
+        }
+      ],
+      "mean": {
+        "conventional": 0.9986107550304605,
+        "compact": 0.9990496348062735
+      }
+    },
+    {
+      "p_cx_and_readout_bit_flip": 0.001,
+      "p_single_qubit_bit_flip": 0.0001,
+      "fidelities": [
+        {
+          "conventional": 0.9869929112196096,
+          "compact": 0.9914994558242696
+        },
+        {
+          "conventional": 0.984663302258163,
+          "compact": 0.9889001482394906
+        },
+        {
+          "conventional": 0.9847415687767802,
+          "compact": 0.9889390496055501
+        },
+        {
+          "conventional": 0.9887340592151341,
+          "compact": 0.9929712066485514
+        }
+      ],
+      "mean": {
+        "conventional": 0.9862829603674217,
+        "compact": 0.9905774650794654
+      }
+    },
+    {
+      "p_cx_and_readout_bit_flip": 0.005,
+      "p_single_qubit_bit_flip": 0.0005,
+      "fidelities": [
+        {
+          "conventional": 0.9382465557253385,
+          "compact": 0.9588863124062852
+        },
+        {
+          "conventional": 0.9279391066635989,
+          "compact": 0.9467954183547994
+        },
+        {
+          "conventional": 0.9283306597187604,
+          "compact": 0.9470327905978868
+        },
+        {
+          "conventional": 0.9460186145364113,
+          "compact": 0.965829114444721
+        }
+      ],
+      "mean": {
+        "conventional": 0.9351337341610273,
+        "compact": 0.9546359089509231
+      }
+    }
+  ]
+}
