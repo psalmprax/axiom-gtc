@@ -108,3 +108,8 @@ __all__ += ['WideWorkerProfile','calibrate_wide_workers']
 # Opt-in R28 exact projective circuit portfolio; earlier interfaces unchanged.
 from .full_unitary_r28 import full_unitary_r28_candidates
 __all__ += ['full_unitary_r28_candidates']
+
+# Opt-in R29 projective full-unitary and explicit-layout topology portfolios.
+from .full_unitary_r29 import full_unitary_r29_candidates, topology_r29_candidates
+from .terminal_parity_readout import trim_terminal_readouts
+__all__ += ['full_unitary_r29_candidates', 'topology_r29_candidates', 'trim_terminal_readouts']

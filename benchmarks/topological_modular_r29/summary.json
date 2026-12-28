@@ -1,0 +1,1036 @@
+{
+  "scope": "separate exact phase grammar, constrained placement, full-unitary and observable metrics; synthetic noise only",
+  "phase": {
+    "cases": 24,
+    "all_exact_t": true,
+    "enumerated_coset_members": 33554960,
+    "max_search_seconds": 0.5452921809992404,
+    "metrics": {
+      "t": {
+        "r28": 317,
+        "r29": 169,
+        "external": 172,
+        "vs_r28": {
+          "win": 15,
+          "tie": 9
+        },
+        "vs_external": {
+          "tie": 22,
+          "win": 2
+        }
+      },
+      "cx": {
+        "r28": 643,
+        "r29": 382,
+        "external": 500,
+        "vs_r28": {
+          "win": 23,
+          "tie": 1
+        },
+        "vs_external": {
+          "win": 22,
+          "tie": 2
+        }
+      },
+      "depth": {
+        "r28": 900,
+        "r29": 490,
+        "external": 630,
+        "vs_r28": {
+          "win": 22,
+          "tie": 2
+        },
+        "vs_external": {
+          "tie": 1,
+          "win": 22,
+          "loss": 1
+        }
+      }
+    },
+    "refused": 0,
+    "route_receipts": 501,
+    "max_matrix_error": 3.231588236524781e-15
+  },
+  "topology": {
+    "cases": 12,
+    "metrics": {
+      "cx": {
+        "external": 1427,
+        "r28": 1226,
+        "fixed_r29": 1226,
+        "r29": 1164,
+        "vs_r28": {
+          "tie": 5,
+          "win": 7
+        }
+      },
+      "depth": {
+        "external": 1792,
+        "r28": 1423,
+        "fixed_r29": 1408,
+        "r29": 1288,
+        "vs_r28": {
+          "tie": 3,
+          "win": 9
+        }
+      },
+      "risk_proxy": {
+        "external": 6362.95,
+        "r28": 5537.55,
+        "fixed_r29": 5522.349999999999,
+        "r29": 4877.5,
+        "vs_r28": {
+          "tie": 3,
+          "win": 9
+        }
+      }
+    },
+    "route_receipts": 2072,
+    "input_replay_receipts": 6216,
+    "max_error": 1.7431933447423894e-14,
+    "refused": 0
+  },
+  "full_unitary": {
+    "frozen": {
+      "cases": 22,
+      "metrics": {
+        "cx": {
+          "r28": 1269,
+          "r29": 1256,
+          "external": 1369,
+          "vs_r28": {
+            "tie": 18,
+            "win": 4
+          }
+        },
+        "depth": {
+          "r28": 1656,
+          "r29": 1643,
+          "external": 1998,
+          "vs_r28": {
+            "tie": 20,
+            "win": 2
+          }
+        }
+      },
+      "new_routes": 276,
+      "refused": 0,
+      "max_error": 2.1247187544796857e-14
+    },
+    "r26fresh": {
+      "cases": 10,
+      "metrics": {
+        "cx": {
+          "r28": 561,
+          "r29": 556,
+          "external": 602,
+          "vs_r28": {
+            "tie": 8,
+            "win": 2
+          }
+        },
+        "depth": {
+          "r28": 739,
+          "r29": 729,
+          "external": 846,
+          "vs_r28": {
+            "tie": 9,
+            "win": 1
+          }
+        }
+      },
+      "new_routes": 156,
+      "refused": 0,
+      "max_error": 1.4600145504677176e-14
+    },
+    "fresh": {
+      "cases": 8,
+      "metrics": {
+        "cx": {
+          "r28": 400,
+          "r29": 400,
+          "external": 480,
+          "vs_r28": {
+            "tie": 8
+          }
+        },
+        "depth": {
+          "r28": 447,
+          "r29": 447,
+          "external": 623,
+          "vs_r28": {
+            "tie": 8
+          }
+        }
+      },
+      "new_routes": 38,
+      "refused": 0,
+      "max_error": 1.8401246605086204e-15
+    }
+  },
+  "observable": {
+    "strict_score": 9.340277777777779,
+    "prior_score": 9.315277777777778,
+    "components": {
+      "correctness": 2.0,
+      "single_observable_efficiency": 1.9375,
+      "breadth": 1.5,
+      "joint_readout": 1.0,
+      "scalability": 0.9027777777777778,
+      "certified_robustness": 1.0,
+      "reproducibility_and_ci": 0.5,
+      "routing_and_physical_validation": 0.5
+    },
+    "single": {
+      "cx": {
+        "win": 129,
+        "tie": 15
+      },
+      "depth": {
+        "win": 144
+      }
+    },
+    "vs_r28": {
+      "cx": {
+        "tie": 134,
+        "win": 10
+      },
+      "depth": {
+        "win": 130,
+        "tie": 14
+      }
+    },
+    "vs_strengthened_conventional": {
+      "cx": {
+        "tie": 33,
+        "win": 111
+      },
+      "depth": {
+        "tie": 24,
+        "win": 118,
+        "loss": 2
+      }
+    },
+    "joint": {
+      "cx": {
+        "win": 24
+      },
+      "depth": {
+        "win": 24
+      }
+    },
+    "joint_vs_strengthened": {
+      "cx": {
+        "win": 21,
+        "tie": 3
+      },
+      "depth": {
+        "win": 22,
+        "tie": 2
+      }
+    },
+    "joint_metrics": {
+      "cx": {
+        "exact_R28": {
+          "cx": 3046,
+          "max_depth": 1961,
+          "depth_sum": 4590,
+          "settings": 72,
+          "total_gates": 11665
+        },
+        "exact_R29": {
+          "cx": 2989,
+          "max_depth": 1905,
+          "depth_sum": 4487,
+          "settings": 72,
+          "total_gates": 11261
+        },
+        "strengthened_conventional": {
+          "cx": 3485,
+          "max_depth": 2207,
+          "depth_sum": 5444,
+          "settings": 72,
+          "total_gates": 11907
+        }
+      },
+      "depth": {
+        "exact_R28": {
+          "cx": 3265,
+          "max_depth": 1759,
+          "depth_sum": 4428,
+          "settings": 72,
+          "total_gates": 12411
+        },
+        "exact_R29": {
+          "cx": 3195,
+          "max_depth": 1715,
+          "depth_sum": 4330,
+          "settings": 72,
+          "total_gates": 12006
+        },
+        "strengthened_conventional": {
+          "cx": 3558,
+          "max_depth": 2186,
+          "depth_sum": 5497,
+          "settings": 72,
+          "total_gates": 12193
+        }
+      }
+    },
+    "route_receipts": 509,
+    "product_checks": 2448,
+    "max_error": 9.245049170658604e-12,
+    "removed_gate_occurrences": 2887,
+    "refused": 0
+  },
+  "noise": {
+    "calibrated": {
+      "R28": 0.8102590782627425,
+      "R29": 0.8330262492345949,
+      "outcomes": {
+        "tie": 3,
+        "win": 5
+      }
+    },
+    "shifted": {
+      "R28": 0.799215156107675,
+      "R29": 0.8006579438191622,
+      "outcomes": {
+        "tie": 3,
+        "win": 4,
+        "loss": 1
+      }
+    },
+    "uniform": {
+      "R28": 0.8250390611074773,
+      "R29": 0.8364855856318801,
+      "outcomes": {
+        "tie": 3,
+        "win": 4,
+        "loss": 1
+      }
+    }
+  },
+  "wide_phase": [
+    {
+      "wires": 64,
+      "factor_count": 16,
+      "exact_factor_minima": [
+        {
+          "wires": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "optimal_t": 1,
+          "original_t": 14,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "optimal_t": 1,
+          "original_t": 14,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "optimal_t": 2,
+          "original_t": 13,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            28,
+            29,
+            30,
+            31
+          ],
+          "optimal_t": 2,
+          "original_t": 13,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            36,
+            37,
+            38,
+            39
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            40,
+            41,
+            42,
+            43
+          ],
+          "optimal_t": 2,
+          "original_t": 13,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            44,
+            45,
+            46,
+            47
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            52,
+            53,
+            54,
+            55
+          ],
+          "optimal_t": 2,
+          "original_t": 13,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            56,
+            57,
+            58,
+            59
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            60,
+            61,
+            62,
+            63
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        }
+      ],
+      "original_t": 194,
+      "factor_minimum_t": 46,
+      "r28": {
+        "literal": {
+          "t": 286,
+          "cx": 751,
+          "depth": 73,
+          "gates": 1097
+        },
+        "factor_cx": {
+          "t": 194,
+          "cx": 257,
+          "depth": 29,
+          "gates": 507
+        },
+        "factor_depth": {
+          "t": 194,
+          "cx": 257,
+          "depth": 29,
+          "gates": 507
+        },
+        "R23_diagonal_walk": {
+          "t": 194,
+          "cx": 253,
+          "depth": 32,
+          "gates": 503
+        }
+      },
+      "r29": {
+        "t": 46,
+        "cx": 141,
+        "depth": 21,
+        "gates": 271
+      },
+      "external": {},
+      "external_refused": [
+        {
+          "route": "pyzx_phase_block",
+          "reason": "TimeoutError: wide external optimization capped at 30 s"
+        }
+      ],
+      "basis_phase_checks_per_route": 706
+    },
+    {
+      "wires": 128,
+      "factor_count": 32,
+      "exact_factor_minima": [
+        {
+          "wires": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "optimal_t": 5,
+          "original_t": 10,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            28,
+            29,
+            30,
+            31
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            36,
+            37,
+            38,
+            39
+          ],
+          "optimal_t": 1,
+          "original_t": 14,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            40,
+            41,
+            42,
+            43
+          ],
+          "optimal_t": 2,
+          "original_t": 13,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            44,
+            45,
+            46,
+            47
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            52,
+            53,
+            54,
+            55
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            56,
+            57,
+            58,
+            59
+          ],
+          "optimal_t": 2,
+          "original_t": 13,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            60,
+            61,
+            62,
+            63
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            64,
+            65,
+            66,
+            67
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            68,
+            69,
+            70,
+            71
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            72,
+            73,
+            74,
+            75
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            76,
+            77,
+            78,
+            79
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            80,
+            81,
+            82,
+            83
+          ],
+          "optimal_t": 2,
+          "original_t": 13,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            84,
+            85,
+            86,
+            87
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            88,
+            89,
+            90,
+            91
+          ],
+          "optimal_t": 2,
+          "original_t": 13,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            92,
+            93,
+            94,
+            95
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            96,
+            97,
+            98,
+            99
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            100,
+            101,
+            102,
+            103
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            104,
+            105,
+            106,
+            107
+          ],
+          "optimal_t": 2,
+          "original_t": 13,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            108,
+            109,
+            110,
+            111
+          ],
+          "optimal_t": 2,
+          "original_t": 13,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            112,
+            113,
+            114,
+            115
+          ],
+          "optimal_t": 3,
+          "original_t": 12,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            116,
+            117,
+            118,
+            119
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            120,
+            121,
+            122,
+            123
+          ],
+          "optimal_t": 2,
+          "original_t": 13,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        },
+        {
+          "wires": [
+            124,
+            125,
+            126,
+            127
+          ],
+          "optimal_t": 4,
+          "original_t": 11,
+          "kernel_dimension": 1,
+          "enumerated": 2,
+          "active_bits": 4
+        }
+      ],
+      "original_t": 384,
+      "factor_minimum_t": 96,
+      "r28": {
+        "literal": {
+          "t": 576,
+          "cx": 1473,
+          "depth": 70,
+          "gates": 2168
+        },
+        "factor_cx": {
+          "t": 384,
+          "cx": 509,
+          "depth": 29,
+          "gates": 1009
+        },
+        "factor_depth": {
+          "t": 384,
+          "cx": 509,
+          "depth": 29,
+          "gates": 1009
+        },
+        "R23_diagonal_walk": {
+          "t": 384,
+          "cx": 521,
+          "depth": 33,
+          "gates": 1021
+        }
+      },
+      "r29": {
+        "t": 96,
+        "cx": 270,
+        "depth": 18,
+        "gates": 544
+      },
+      "external": {},
+      "external_refused": [
+        {
+          "route": "pyzx_phase_block",
+          "reason": "TimeoutError: wide external optimization capped at 30 s"
+        }
+      ],
+      "basis_phase_checks_per_route": 1026
+    }
+  ]
+}
