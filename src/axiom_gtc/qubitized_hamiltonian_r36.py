@@ -61,16 +61,29 @@ def _parity(indices: np.ndarray, mask: int) -> np.ndarray:
 def _validate(n: int, terms: Iterable[Term], initial: int) -> tuple[Term, ...]:
     if type(n) is not int or not 1 <= n <= 256 or type(initial) is not int or not 0 <= initial < 1 << n:
         raise ValueError("invalid width/initial word")
-    combined: dict[tuple[int,int], float] = {}
+    combined: dict[tuple[int,int], list[float]] = {}
+    count=0
     for w, x, z in terms:
-        if type(w) not in (int,float) or not math.isfinite(w) or abs(w) > 2**53:
-            raise ValueError("invalid real weight")
+        count+=1
+        if count>512 or type(w) not in (int,float) or not math.isfinite(w) or abs(w) > 2**53:
+            raise ValueError("invalid real weight/term budget")
         if any(type(m) is not int or not 0 <= m < 1 << n for m in (x,z)):
             raise ValueError("invalid Pauli mask")
-        combined[(x,z)] = combined.get((x,z), 0.0) + w
-    if len(combined) > 512 or any(not math.isfinite(w) for w in combined.values()):
-        raise ValueError("term budget/weight")
-    return tuple((w,x,z) for (x,z),w in sorted(combined.items()) if w)
+        if w:
+            combined.setdefault((x,z),[]).append(w)
+    result=[]
+    for (x,z),weights in sorted(combined.items()):
+        exact=sum((Fraction(w) for w in weights),Fraction(0))
+        if not exact:
+            continue
+        merged=float(exact)
+        if Fraction(merged)==exact and abs(merged)<=2**53:
+            result.append((merged,x,z))
+        else:
+            # Keep original signed summands when a merged IEEE value would
+            # lose exactness. This is safe even if it increases LCU width.
+            result.extend((w,x,z) for w in sorted(weights))
+    return tuple(result)
 
 
 @dataclass(frozen=True)
@@ -118,7 +131,17 @@ def verify_certificate(cert: GeometryCertificate, n: int, terms: Iterable[Term],
         if tuple(sorted((b.bit_length() for b in cert.basis),reverse=True))!=tuple(b.bit_length() for b in cert.basis):
             return False
         # All original X masks map into span; equal rank proves no inflated basis.
-        independent_rank = len(_basis(x for _,x,_ in original))
+        # Independently eliminate original columns by a highest-bit pivot map.
+        check_pivots={}
+        for _, x, _ in original:
+            v=x
+            while v:
+                i=v.bit_length()-1
+                if i not in check_pivots:
+                    check_pivots[i]=v
+                    break
+                v^=check_pivots[i]
+        independent_rank=len(check_pivots)
         if independent_rank != len(cert.basis):
             return False
         for (w,x,z),(rw,xx,zz,s) in zip(original,cert.reduced,strict=True):

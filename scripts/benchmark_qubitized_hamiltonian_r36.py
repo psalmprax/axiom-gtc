@@ -116,9 +116,14 @@ def run():
             row['dense_leakage_max']=float(np.max(abs(full[np.ix_(mask,w)]))) if mask.any() else 0.
         eig_start=time.perf_counter();eig,vec=np.linalg.eigh(h.toarray());row['spectral_decomposition_cpu_s']=time.perf_counter()-eig_start
         old=ParitySectorHamiltonian(n,terms,initial,max_dimension=4096)
-        _,old_t=timed(lambda:old.apply(v));_,new_t=timed(lambda:e.h_apply(v));row['old_apply_cpu_s']=old_t;row['new_apply_cpu_s']=new_t
-        # Original engine uses the same deterministic basis order; compare its action.
-        row['old_apply_error']=float(np.max(abs(old.apply(v)-e.h_apply(v))))
+        # Coordinate ordering may differ; compare identical physical state and include
+        # the permutation overhead in the old path. Initial receipt retained.
+        index={word:i for i,word in enumerate(w)}
+        old_to_new=np.array([index[word] for word in old.words])
+        def old_apply_in_new_coordinates():
+            value=np.empty_like(v);value[old_to_new]=old.apply(v[old_to_new]);return value
+        _,old_t=timed(old_apply_in_new_coordinates);_,new_t=timed(lambda:e.h_apply(v));row['old_apply_cpu_s']=old_t;row['new_apply_cpu_s']=new_t
+        row['old_apply_error']=float(np.max(abs(old_apply_in_new_coordinates()-e.h_apply(v))))
         for t in (.2,1.3,4.0):
             inc,inc_t=timed(lambda:expm_multiply(-1j*t*h,v));spectral,spec_t=timed(lambda:vec@(np.exp(-1j*t*eig)*(vec.conj().T@v)))
             for tol in (1e-8,1e-12):
