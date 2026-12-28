@@ -913,6 +913,19 @@ class NativeEngine:
         from .csr_chain_plan import CSRChainPlanI64
         return CSRChainPlanI64(self,matrices,max_multiplications=max_multiplications)
 
+    def prepare_csr_chain_buffers_i64(self,matrices,*,max_multiplications=1_000_000,projected=False):
+        """Prepare immutable chain directly from typed canonical CSR descriptors.
+
+        Each item is (shape, row_offsets, columns, signed_int64_values).
+        Offsets/columns use native signed or unsigned 32-bit 1-D buffers; values
+        use native signed 64-bit 1-D buffers. Native creation independently
+        validates all CSR offsets/order/range/nonzero and arithmetic contracts,
+        then owns a snapshot. Writable buffers are borrowed for this operation,
+        read-only buffers copied. No concurrent mutation during creation.
+        """
+        from .csr_chain_plan import CSRChainPlanI64
+        return CSRChainPlanI64(self,matrices,max_multiplications=max_multiplications,projected=projected,buffers=True)
+
     def csr_chain_apply_i64(self,matrices,vector,*,max_multiplications=1_000_000):
         """Apply a right-associated CSR chain to a dense exact int64 vector."""
         from .csr_chain import chain_apply

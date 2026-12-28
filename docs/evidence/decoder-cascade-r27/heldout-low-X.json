@@ -1,0 +1,79 @@
+{
+  "scope": "fresh fixed-policy heldout physical Stim memory; actual sequential elapsed time",
+  "rows": [
+    {
+      "arm": "parallel-shear8-64-full-cross2",
+      "axis": "X",
+      "rate": 0.002,
+      "shots": 500,
+      "seed": 314901,
+      "resources": {
+        "data": 64,
+        "logical": 12,
+        "wires": 128
+      },
+      "results": {
+        "baseline": {
+          "failures": 1,
+          "invalid": 0,
+          "wilson95": [
+            0.00035313639455927456,
+            0.011240706705146758
+          ],
+          "decode_seconds": 18.231827235000083,
+          "setup_seconds": 0.7020847840001352,
+          "prediction_sha256": "cce67238fb732bad9025c017373b563870e66579ea31966664fd120a6db156d4",
+          "stats": {}
+        },
+        "accurate": {
+          "failures": 0,
+          "invalid": 0,
+          "wilson95": [
+            4.336808689942018e-19,
+            0.007624340461552241
+          ],
+          "decode_seconds": 7.268598191003548,
+          "setup_seconds": 2.0290498870001556,
+          "prediction_sha256": "5d18829f46b4f7efb63fb418765c233971fa446d4b506917e91e1a446406d0c1",
+          "stats": {
+            "shots": 500,
+            "early_consensus": 476,
+            "zero": 19,
+            "fallback": 5,
+            "local_move_checks": 699
+          }
+        },
+        "fast": {
+          "failures": 0,
+          "invalid": 0,
+          "wilson95": [
+            4.336808689942018e-19,
+            0.007624340461552241
+          ],
+          "decode_seconds": 6.779100345002917,
+          "setup_seconds": 1.901800584000057,
+          "prediction_sha256": "5d18829f46b4f7efb63fb418765c233971fa446d4b506917e91e1a446406d0c1",
+          "stats": {
+            "shots": 500,
+            "early_consensus": 476,
+            "zero": 19,
+            "fallback": 5
+          }
+        }
+      },
+      "paired": {
+        "accurate": {
+          "rescued": 1,
+          "regressed": 0
+        },
+        "fast": {
+          "rescued": 1,
+          "regressed": 0
+        }
+      },
+      "detector_sha256": "b972b96fa30f7a94cc2e0b6367ee146f9712872426d1a3612c8fb37dc76f08df",
+      "truth_sha256": "5fdd4f34fec33b0b2cb774402a6c0e6d6840cc5d4ca6eb5721685995173de833",
+      "sample_file": "parallel-shear8-64-full-cross2-X-0.002-314901.npz"
+    }
+  ]
+}

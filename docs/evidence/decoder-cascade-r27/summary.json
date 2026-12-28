@@ -1,0 +1,303 @@
+{
+  "scope": "R27 fixed policies fresh matched Stim samples; no physical hardware or universal threshold claim",
+  "development": {
+    "shots": 1080,
+    "variants": {
+      "baseline": {
+        "failures": 94,
+        "simulated_path_time": 167.26019930599875
+      },
+      "first2": {
+        "failures": 123,
+        "simulated_path_time": 28.630654473998106
+      },
+      "cascade_strict": {
+        "failures": 93,
+        "simulated_path_time": 155.85089306699956
+      },
+      "cascade_path": {
+        "failures": 93,
+        "simulated_path_time": 146.02665827999954
+      },
+      "cascade_logical": {
+        "failures": 93,
+        "simulated_path_time": 129.23950392799838
+      },
+      "cascade3": {
+        "failures": 93,
+        "simulated_path_time": 160.32779581899956
+      },
+      "refined_full": {
+        "failures": 90,
+        "simulated_path_time": 192.57568141399997
+      },
+      "conditional": {
+        "failures": 85,
+        "simulated_path_time": 178.47432181900012
+      },
+      "combined025": {
+        "failures": 76,
+        "simulated_path_time": 204.04942192700105
+      },
+      "combined05": {
+        "failures": 77,
+        "simulated_path_time": 204.04942192700105
+      },
+      "combined1": {
+        "failures": 78,
+        "simulated_path_time": 204.04942192700105
+      },
+      "cascade_conditional": {
+        "failures": 84,
+        "simulated_path_time": 142.6516544479997
+      },
+      "cascade_cond025": {
+        "failures": 77,
+        "simulated_path_time": 156.72546796699942
+      }
+    }
+  },
+  "heldout_high": {
+    "shots": 1320,
+    "modes": {
+      "baseline": {
+        "failures": 99,
+        "invalid": 0,
+        "decode_seconds": 195.6733044900027,
+        "setup_seconds": 3.7787329060001866
+      },
+      "accurate": {
+        "failures": 84,
+        "invalid": 0,
+        "decode_seconds": 181.21813536800232,
+        "setup_seconds": 10.9989759099999
+      },
+      "fast": {
+        "failures": 92,
+        "invalid": 0,
+        "decode_seconds": 165.71866913400027,
+        "setup_seconds": 11.216499240000076
+      }
+    },
+    "paired": {
+      "accurate": {
+        "rescued": 16,
+        "regressed": 1,
+        "descriptive_exact_p_two_sided": 0.000274658203125
+      },
+      "fast": {
+        "rescued": 7,
+        "regressed": 0,
+        "descriptive_exact_p_two_sided": 0.015625
+      }
+    }
+  },
+  "heldout_low": {
+    "shots": 1000,
+    "modes": {
+      "baseline": {
+        "failures": 1,
+        "invalid": 0,
+        "decode_seconds": 35.98594180599957,
+        "setup_seconds": 1.3684548330002144
+      },
+      "accurate": {
+        "failures": 0,
+        "invalid": 0,
+        "decode_seconds": 14.269095701007018,
+        "setup_seconds": 4.069737216000249
+      },
+      "fast": {
+        "failures": 0,
+        "invalid": 0,
+        "decode_seconds": 13.558118611003692,
+        "setup_seconds": 3.7019440340000074
+      }
+    },
+    "paired": {
+      "accurate": {
+        "rescued": 1,
+        "regressed": 0,
+        "descriptive_exact_p_two_sided": 1.0
+      },
+      "fast": {
+        "rescued": 1,
+        "regressed": 0,
+        "descriptive_exact_p_two_sided": 1.0
+      }
+    }
+  },
+  "heldout_high_by_geometry": {
+    "bb72-native": {
+      "shots": 440,
+      "modes": {
+        "baseline": {
+          "failures": 18,
+          "invalid": 0,
+          "decode_seconds": 17.688428455001258,
+          "setup_seconds": 1.2726376810001057
+        },
+        "accurate": {
+          "failures": 11,
+          "invalid": 0,
+          "decode_seconds": 16.657204968998485,
+          "setup_seconds": 3.7463731370000914
+        },
+        "fast": {
+          "failures": 17,
+          "invalid": 0,
+          "decode_seconds": 14.723736978002307,
+          "setup_seconds": 3.488238589000048
+        }
+      },
+      "paired": {
+        "accurate": {
+          "rescued": 7,
+          "regressed": 0,
+          "descriptive_exact_p_two_sided": 0.015625
+        },
+        "fast": {
+          "rescued": 1,
+          "regressed": 0,
+          "descriptive_exact_p_two_sided": 1.0
+        }
+      }
+    },
+    "parallel-shear8-64-full": {
+      "shots": 440,
+      "modes": {
+        "baseline": {
+          "failures": 45,
+          "invalid": 0,
+          "decode_seconds": 91.65642864400024,
+          "setup_seconds": 1.349843963000012
+        },
+        "accurate": {
+          "failures": 42,
+          "invalid": 0,
+          "decode_seconds": 83.84361171100159,
+          "setup_seconds": 4.014292580999836
+        },
+        "fast": {
+          "failures": 42,
+          "invalid": 0,
+          "decode_seconds": 77.87297719999879,
+          "setup_seconds": 4.261390559999882
+        }
+      },
+      "paired": {
+        "accurate": {
+          "rescued": 4,
+          "regressed": 1,
+          "descriptive_exact_p_two_sided": 0.375
+        },
+        "fast": {
+          "rescued": 3,
+          "regressed": 0,
+          "descriptive_exact_p_two_sided": 0.25
+        }
+      }
+    },
+    "parallel-shear8-64-full-cross2": {
+      "shots": 440,
+      "modes": {
+        "baseline": {
+          "failures": 36,
+          "invalid": 0,
+          "decode_seconds": 86.32844739100119,
+          "setup_seconds": 1.156251262000069
+        },
+        "accurate": {
+          "failures": 31,
+          "invalid": 0,
+          "decode_seconds": 80.71731868800225,
+          "setup_seconds": 3.2383101919999717
+        },
+        "fast": {
+          "failures": 33,
+          "invalid": 0,
+          "decode_seconds": 73.12195495599917,
+          "setup_seconds": 3.466870091000146
+        }
+      },
+      "paired": {
+        "accurate": {
+          "rescued": 5,
+          "regressed": 0,
+          "descriptive_exact_p_two_sided": 0.0625
+        },
+        "fast": {
+          "rescued": 3,
+          "regressed": 0,
+          "descriptive_exact_p_two_sided": 0.25
+        }
+      }
+    }
+  },
+  "geometry_development": {
+    "parallel-shear8-64-full-cross0": {
+      "failures": 17,
+      "shots": 200
+    },
+    "parallel-shear8-64-full-cross1": {
+      "failures": 18,
+      "shots": 200
+    },
+    "parallel-shear8-64-full-cross2": {
+      "failures": 15,
+      "shots": 200
+    },
+    "parallel-shear8-64-full-cross3": {
+      "failures": 14,
+      "shots": 200
+    },
+    "parallel-shearalt5-64-full-cross0": {
+      "failures": 20,
+      "shots": 200
+    },
+    "parallel-shearalt5-64-full-cross1": {
+      "failures": 17,
+      "shots": 200
+    },
+    "parallel-shearalt5-64-full-cross2": {
+      "failures": 15,
+      "shots": 200
+    },
+    "parallel-shearalt5-64-full-cross3": {
+      "failures": 16,
+      "shots": 200
+    }
+  },
+  "geometry_holdout": {
+    "bb72-native": {
+      "failures": 25,
+      "shots": 640
+    },
+    "parallel-shear8-64-full-cross2": {
+      "failures": 45,
+      "shots": 640
+    },
+    "parallel-shear8-64-full-cross3": {
+      "failures": 44,
+      "shots": 640
+    }
+  },
+  "cross3_fault_distance_audit": {
+    "X": {
+      "lower": 5,
+      "upper": null,
+      "witness": null,
+      "columns": 1408,
+      "conflicts": 0,
+      "pair_count": 990528
+    },
+    "Z": {
+      "lower": 5,
+      "upper": null,
+      "witness": null,
+      "columns": 1408,
+      "conflicts": 0,
+      "pair_count": 990528
+    }
+  }
+}

@@ -3088,6 +3088,72 @@ uint64_t batch_stage_simd4(const PreparedChainStage& s,const int64_t* current,in
     return *std::max_element(lanes,lanes+4);
 }
 
+// AVX2 supports packed 32-bit exact products and additions. A checked whole-
+// chain certificate below ensures every signed product and partial sum fits
+// int32. The wide checked scalar route remains available otherwise.
+__attribute__((target("avx2")))
+uint64_t batch_magnitude_max_avx2(const int64_t* x,size_t count){
+    const auto zero=_mm256_setzero_si256();
+    const auto signbit=_mm256_set1_epi64x(std::numeric_limits<int64_t>::min());
+    auto maximum=zero;
+    size_t i=0;
+    for(;i+4<=count;i+=4){
+        const auto v=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(x+i));
+        const auto sign=_mm256_cmpgt_epi64(zero,v);
+        const auto mag=_mm256_sub_epi64(_mm256_xor_si256(v,sign),sign);
+        const auto take=_mm256_cmpgt_epi64(_mm256_xor_si256(mag,signbit),_mm256_xor_si256(maximum,signbit));
+        maximum=_mm256_blendv_epi8(maximum,mag,take);
+    }
+    alignas(32) uint64_t lanes[4];_mm256_storeu_si256(reinterpret_cast<__m256i*>(lanes),maximum);
+    uint64_t result=*std::max_element(lanes,lanes+4);
+    for(;i<count;++i)result=std::max(result,chain_magnitude(x[i]));
+    return result;
+}
+// AVX2 has no native 64x64 -> low64 multiply. Split each unsigned word
+// into 32-bit halves, form low-low and two cross products, and discard the
+// high-high term modulo 2^64. The already checked signed partial-sum bound
+// makes modular low-half computation exactly equal to signed integer math.
+__attribute__((target("avx2"),always_inline))
+inline __m256i mullo_epi64_avx2(__m256i a,__m256i b){
+    const auto lo=_mm256_mul_epu32(a,b);
+    const auto cross=_mm256_add_epi64(_mm256_mul_epu32(_mm256_srli_epi64(a,32),b),
+                                     _mm256_mul_epu32(a,_mm256_srli_epi64(b,32)));
+    return _mm256_add_epi64(lo,_mm256_slli_epi64(cross,32));
+}
+__attribute__((target("avx2")))
+uint64_t batch_stage_i64_avx2(const PreparedChainStage& s,const int64_t* current,int64_t* next,
+                             size_t stride,bool need_max,bool projected_final){
+    constexpr size_t max_groups=(max_batch_lanes+3)/4;
+    assert(stride>=8&&stride<=max_batch_lanes);
+    const auto* rp=s.offsets.data();const auto* ci=s.columns.data();const auto* v=s.coefficients.data();
+    const auto rows=stage_rows(s,next,stride,!need_max,projected_final);
+    const size_t groups=stride/4,tail=stride%4;
+    const auto mask=_mm256_setr_epi64x(tail>0?-1:0,tail>1?-1:0,tail>2?-1:0,0);
+    const auto zero=_mm256_setzero_si256();
+    const auto signbit=_mm256_set1_epi64x(std::numeric_limits<int64_t>::min());
+    auto maximum=zero;
+    for(size_t q=0;q<rows.count;++q){
+        const size_t row=rows.row(q);
+        __m256i sums[max_groups];for(size_t t=0;t<groups+size_t(tail!=0);++t)sums[t]=zero;
+        for(size_t j=rp[row];j<rp[row+1];++j){
+            const auto* x=current+ci[j]*stride;
+            const auto a=_mm256_set1_epi64x(v[j]);
+            for(size_t t=0;t<groups;++t)sums[t]=_mm256_add_epi64(sums[t],mullo_epi64_avx2(a,_mm256_loadu_si256(reinterpret_cast<const __m256i*>(x+4*t))));
+            if(tail)sums[groups]=_mm256_add_epi64(sums[groups],mullo_epi64_avx2(a,_mm256_maskload_epi64(reinterpret_cast<const long long*>(x+4*groups),mask)));
+        }
+        auto* dst=next+rows.destination(row)*stride;
+        for(size_t t=0;t<groups;++t)_mm256_storeu_si256(reinterpret_cast<__m256i*>(dst+4*t),sums[t]);
+        if(tail)_mm256_maskstore_epi64(reinterpret_cast<long long*>(dst+4*groups),mask,sums[groups]);
+        if(need_max)for(size_t t=0;t<groups+size_t(tail!=0);++t){
+            const auto sign=_mm256_cmpgt_epi64(zero,sums[t]);
+            const auto mag=_mm256_sub_epi64(_mm256_xor_si256(sums[t],sign),sign);
+            const auto take=_mm256_cmpgt_epi64(_mm256_xor_si256(mag,signbit),_mm256_xor_si256(maximum,signbit));
+            maximum=_mm256_blendv_epi8(maximum,mag,take);
+        }
+    }
+    alignas(32) uint64_t lanes[4];_mm256_storeu_si256(reinterpret_cast<__m256i*>(lanes),maximum);
+    return *std::max_element(lanes,lanes+4);
+}
 // A whole-chain certificate permits compact int32 working storage without
 // changing any original stage rejection. The original int64 path remains
 // available whenever the propagated conservative bound is insufficient.
@@ -3101,6 +3167,56 @@ bool chain_fits_i32(const PreparedChain& p,uint64_t bound){
         bound*=s.max_row_width*s.max_coefficient;
     }
     return true;
+}
+template<size_t Lanes>
+__attribute__((target("avx2")))
+void chain_execute_i32_avx2(const PreparedChain& p,const int64_t* vectors,size_t input_length,
+                           int64_t* out,size_t output_length,bool projected){
+    static_assert((Lanes==4||(Lanes>=8&&Lanes%8==0))&&Lanes<=max_batch_lanes,"AVX2 fixed narrow lanes");
+    // Allocate before any output publication and use the exact same stage
+    // layout rules as scalar/AVX512. All original bounds have been certified.
+    std::unique_ptr<int32_t[]> storage(new int32_t[input_length+2*p.scratch_width*Lanes]);
+    auto* first=storage.get();
+    for(size_t j=0;j<input_length;++j)first[j]=static_cast<int32_t>(vectors[j]);
+    auto* scratch=first+input_length;
+    const int32_t* current=first;int32_t* next=scratch;
+    for(size_t i=p.stages.size();i-->0;){
+        const auto& s=p.stages[i];
+        if(!s.max_coefficient){if(output_length)std::fill_n(out,output_length,int64_t(0));return;}
+        const auto* rp=s.offsets.data();const auto* ci=s.columns.data();const auto* v=s.coefficients.data();
+        const auto rows=i?stage_rows(s,next,Lanes,false,projected):stage_rows(s,out,Lanes,true,projected);
+        assert(!i||!rows.scatter);
+        for(size_t q=0;q<rows.count;++q){
+            const size_t row=rows.row(q);
+            if constexpr(Lanes==4){
+                auto sum=_mm_setzero_si128();
+                for(size_t j=rp[row];j<rp[row+1];++j){
+                    const auto a=_mm_set1_epi32(static_cast<int32_t>(v[j]));
+                    const auto x=_mm_loadu_si128(reinterpret_cast<const __m128i*>(current+ci[j]*4));
+                    sum=_mm_add_epi32(sum,_mm_mullo_epi32(a,x));
+                }
+                if(i)_mm_storeu_si128(reinterpret_cast<__m128i*>(next+row*4),sum);
+                else _mm256_storeu_si256(reinterpret_cast<__m256i*>(out+rows.destination(row)*4),_mm256_cvtepi32_epi64(sum));
+            }else{
+                __m256i sums[Lanes/8];for(auto& sum:sums)sum=_mm256_setzero_si256();
+                for(size_t j=rp[row];j<rp[row+1];++j){
+                    const auto* x=current+ci[j]*Lanes;
+                    const auto a=_mm256_set1_epi32(static_cast<int32_t>(v[j]));
+                    for(size_t t=0;t<Lanes/8;++t)sums[t]=_mm256_add_epi32(sums[t],_mm256_mullo_epi32(a,_mm256_loadu_si256(reinterpret_cast<const __m256i*>(x+8*t))));
+                }
+                if(i){auto* dst=next+row*Lanes;for(size_t t=0;t<Lanes/8;++t)_mm256_storeu_si256(reinterpret_cast<__m256i*>(dst+8*t),sums[t]);}
+                else{
+                    auto* dst=out+rows.destination(row)*Lanes;
+                    for(size_t t=0;t<Lanes/8;++t){
+                        _mm256_storeu_si256(reinterpret_cast<__m256i*>(dst+8*t),_mm256_cvtepi32_epi64(_mm256_castsi256_si128(sums[t])));
+                        _mm256_storeu_si256(reinterpret_cast<__m256i*>(dst+8*t+4),_mm256_cvtepi32_epi64(_mm256_extracti128_si256(sums[t],1)));
+                    }
+                }
+            }
+        }
+        if(!i)return;
+        current=next;next=(next==scratch?scratch+p.scratch_width*Lanes:scratch);
+    }
 }
 template<size_t Lanes>
 __attribute__((target("avx512f,avx512dq")))
@@ -3256,7 +3372,9 @@ static int chain_execute_batch_impl(const void* handle,
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__)) && !defined(GTC_DISABLE_BATCH_SIMD)
         const bool simd=batch_simd_available();
         const bool simd4=simd&&__builtin_cpu_supports("avx512vl");
+        const bool avx2=__builtin_cpu_supports("avx2");
         if(simd&&input_length)current_max=batch_magnitude_max(vectors,input_length);
+        else if(avx2&&input_length>=16)current_max=batch_magnitude_max_avx2(vectors,input_length);
         else
 #endif
         for(size_t j=0;j<input_length;++j)current_max=std::max(current_max,chain_magnitude(vectors[j]));
@@ -3272,6 +3390,24 @@ static int chain_execute_batch_impl(const void* handle,
             else if(lanes==64)chain_execute_i32<64>(p,vectors,input_length,out,output_length,projected);
             else chain_execute_i32<128>(p,vectors,input_length,out,output_length,projected);
             return;
+        }
+        // A whole-chain narrow certificate is the same proof already used
+        // for AVX512. Prefer AVX2 on hosts lacking AVX512, or on its formerly
+        // scalar 4-lane route when AVX512VL is not available. No wider-domain
+        // arithmetic or failure behavior is weakened.
+        if(avx2&&(!simd||(lanes==4&&!simd4))&&p.work>=128&&p.work>=ni/2&&chain_fits_i32(p,current_max)){
+            switch(lanes){
+                case 4:chain_execute_i32_avx2<4>(p,vectors,input_length,out,output_length,projected);return;
+                case 8:chain_execute_i32_avx2<8>(p,vectors,input_length,out,output_length,projected);return;
+                case 16:chain_execute_i32_avx2<16>(p,vectors,input_length,out,output_length,projected);return;
+                case 24:chain_execute_i32_avx2<24>(p,vectors,input_length,out,output_length,projected);return;
+                case 32:chain_execute_i32_avx2<32>(p,vectors,input_length,out,output_length,projected);return;
+                case 48:chain_execute_i32_avx2<48>(p,vectors,input_length,out,output_length,projected);return;
+                case 64:chain_execute_i32_avx2<64>(p,vectors,input_length,out,output_length,projected);return;
+                case 96:chain_execute_i32_avx2<96>(p,vectors,input_length,out,output_length,projected);return;
+                case 128:chain_execute_i32_avx2<128>(p,vectors,input_length,out,output_length,projected);return;
+                default:break;
+            }
         }
         const auto& first_stage=p.stages.back();
         if(simd&&(lanes==32||lanes==48||lanes==64||lanes==96||lanes==128)&&p.work>=512&&p.work>=3*ni&&length>1&&
@@ -3307,6 +3443,7 @@ static int chain_execute_batch_impl(const void* handle,
                 else if(simd&&stride==48)current_max=batch_stage_simd<48>(s,current,next,i!=0,projected&&!i);
                 else if(simd&&stride==96)current_max=batch_stage_simd<96>(s,current,next,i!=0,projected&&!i);
                 else if(simd&&stride>=5)current_max=batch_stage_simd_dynamic(s,current,next,stride,i!=0,projected&&!i);
+                else if(avx2&&stride>=8&&p.work>=128)current_max=batch_stage_i64_avx2(s,current,next,stride,i!=0,projected&&!i);
                 else
 #endif
                 {
@@ -3336,6 +3473,9 @@ static int chain_execute_batch_impl(const void* handle,
             }
         };
         switch(lanes){
+            case 1:execute(std::integral_constant<size_t,1>{});break;
+            case 2:execute(std::integral_constant<size_t,2>{});break;
+            case 3:execute(std::integral_constant<size_t,3>{});break;
             case 4:execute(std::integral_constant<size_t,4>{});break;
             case 8:execute(std::integral_constant<size_t,8>{});break;
             case 16:execute(std::integral_constant<size_t,16>{});break;
@@ -3344,6 +3484,18 @@ static int chain_execute_batch_impl(const void* handle,
     });
 }
 
+// Atomically scope the two relevant logical byte budgets without the generic
+// planner's unrelated candidate/state limit exchanges. This optional ABI-10
+// entry keeps existing create/execute and failure semantics.
+extern "C" int gtc_csr_chain_execute_batch_bounded(const void* handle,
+    const int64_t* vectors,size_t vector_count,size_t input_length,
+    uint64_t work,int64_t* out,size_t output_length,int projected,
+    size_t in_cap,size_t out_cap){
+    if((projected!=0&&projected!=1)||!in_cap||in_cap>input_ceiling||!out_cap||out_cap>output_ceiling)return 1;
+    struct Restore{size_t in=input_limit,out=output_limit;~Restore(){input_limit=in;output_limit=out;}} restore;
+    input_limit=in_cap;output_limit=out_cap;
+    return chain_execute_batch_impl(handle,vectors,vector_count,input_length,work,out,output_length,projected==1);
+}
 extern "C" int gtc_csr_chain_plan_execute_batch(const void* handle,
     const int64_t* vectors,size_t vector_count,size_t input_length,
     uint64_t work,int64_t* out,size_t output_length){

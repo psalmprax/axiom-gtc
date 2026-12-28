@@ -1,0 +1,63 @@
+{
+  "scope": "finite-schedule screening; selection only on development budget",
+  "rows": [
+    {
+      "arm": "parallel-shearalt5-64-full-cross0",
+      "axis": "X",
+      "rate": 0.005,
+      "shots": 100,
+      "seed": 315901,
+      "policy": "accurate",
+      "resources": {
+        "data": 64,
+        "logical": 12,
+        "wires": 128,
+        "cnot": 512,
+        "ticks": 10
+      },
+      "failures": 12,
+      "invalid": 0,
+      "wilson95": [
+        0.06999406437019488,
+        0.19812099426711421
+      ],
+      "setup_seconds": 2.095257103000222,
+      "decode_seconds": 25.109783344000107,
+      "stats": {
+        "shots": 100,
+        "early_consensus": 64,
+        "fallback": 36,
+        "local_move_checks": 9470
+      }
+    },
+    {
+      "arm": "parallel-shearalt5-64-full-cross0",
+      "axis": "Z",
+      "rate": 0.005,
+      "shots": 100,
+      "seed": 315902,
+      "policy": "accurate",
+      "resources": {
+        "data": 64,
+        "logical": 12,
+        "wires": 128,
+        "cnot": 512,
+        "ticks": 10
+      },
+      "failures": 8,
+      "invalid": 0,
+      "wilson95": [
+        0.041093461484380624,
+        0.14998107700948735
+      ],
+      "setup_seconds": 1.6932459590000235,
+      "decode_seconds": 21.509463549999964,
+      "stats": {
+        "shots": 100,
+        "early_consensus": 64,
+        "fallback": 36,
+        "local_move_checks": 8434
+      }
+    }
+  ]
+}

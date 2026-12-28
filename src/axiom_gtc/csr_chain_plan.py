@@ -6,7 +6,7 @@ from threading import RLock
 from weakref import finalize
 from .bounds import budget, MAX_ENTRIES
 from .csr import CSRMatrixI64, CSR_INDEX_BYTES, csr_bytes
-from .native import NativeOutputLimit
+from .native import NativeOutputLimit, NativeInputLimit
 
 
 class CSRChainPlanI64:
@@ -19,9 +19,9 @@ class CSRChainPlanI64:
     vector during execution. After creation, the original matrices are no
     longer needed. No automatic arbitrary-precision fallback.
     """
-    def __init__(self, engine, matrices, *, max_multiplications=1_000_000, projected=False):
-        if type(projected) is not bool:
-            raise TypeError('projected must be bool')
+    def __init__(self, engine, matrices, *, max_multiplications=1_000_000, projected=False, buffers=False):
+        if type(projected) is not bool or type(buffers) is not bool:
+            raise TypeError('projected and buffers must be bool')
         self._projected = projected
         mats = tuple(islice(iter(matrices), 129))
         if not 1 <= len(mats) <= 128:
@@ -47,22 +47,47 @@ class CSRChainPlanI64:
         execute.restype = C.c_int
         free.argtypes = [C.c_void_p]
         free.restype = None
+        self._bounded_batch=getattr(lib,'gtc_csr_chain_execute_batch_bounded',None)
+        if self._bounded_batch is not None:
+            self._bounded_batch.argtypes=[C.c_void_p,pi,size,size,C.c_uint64,pi,size,C.c_int,size,size]
+            self._bounded_batch.restype=C.c_int
+        self._legacy_batch=(projected_execute if projected else getattr(lib,'gtc_csr_chain_plan_execute_batch',None))
+        if self._legacy_batch is not None:
+            self._legacy_batch.argtypes=[C.c_void_p,pi,size,size,C.c_uint64,pi,size]
+            self._legacy_batch.restype=C.c_int
         dims, rr, cc, vv, counts = [], [], [], [], []
+        direct_bytes=0
         for x in mats:
-            if type(x) is not CSRMatrixI64 or len(x.shape) != 2:
-                raise ValueError('CSRMatrixI64 operands required')
-            m, n = x.shape
-            if (not all(type(d) is int and 1 <= d <= MAX_ENTRIES for d in (m,n))
-                    or len(x._rows) != m+1 or len(x._cols) != x.nnz or x.nnz > MAX_ENTRIES
-                    or (dims and dims[-1] != m)):
-                raise ValueError('invalid or incompatible CSR chain dimensions')
-            if not dims:
-                dims.append(m)
+            if buffers:
+                if type(x) is not tuple or len(x)!=4:
+                    raise ValueError('typed descriptor must be (shape, offsets, columns, values)')
+                shape,rb,cb,vb=x
+                if type(shape) is not tuple or len(shape)!=2:
+                    raise ValueError('invalid typed CSR shape')
+                m,n=shape
+                r=self._typed_view(rb,4,('i','I'));c=self._typed_view(cb,4,('i','I'));v=self._typed_view(vb,8,('q','l'))
+                nnz=len(c)
+                if (not all(type(d) is int and 1<=d<=MAX_ENTRIES for d in (m,n))
+                        or len(r)!=m+1 or len(v)!=nnz or nnz>MAX_ENTRIES or (dims and dims[-1]!=m)):
+                    raise ValueError('invalid or incompatible typed CSR chain dimensions')
+                direct_bytes+=r.nbytes+c.nbytes+v.nbytes
+                # Reject before copying a read-only buffer or admitting a
+                # larger cumulative snapshot. The C plan repeats all checks.
+                if direct_bytes>engine._max_input_bytes:
+                    raise NativeInputLimit('native chain input byte budget exceeded')
+                rr.append(self._typed_ptr(r,u32));cc.append(self._typed_ptr(c,u32));vv.append(self._typed_ptr(v,i64));counts.append(nnz)
+            else:
+                if type(x) is not CSRMatrixI64 or len(x.shape) != 2:
+                    raise ValueError('CSRMatrixI64 operands required')
+                m,n=x.shape
+                if (not all(type(d) is int and 1 <= d <= MAX_ENTRIES for d in (m,n))
+                        or len(x._rows) != m+1 or len(x._cols) != x.nnz or x.nnz > MAX_ENTRIES
+                        or (dims and dims[-1] != m)):
+                    raise ValueError('invalid or incompatible CSR chain dimensions')
+                rr.append(self._ptr(x._rows,u32,'I'));cc.append(self._ptr(x._cols,u32,'I'))
+                vv.append(self._ptr(x._values,i64,'q'));counts.append(x.nnz)
+            if not dims:dims.append(m)
             dims.append(n)
-            rr.append(self._ptr(x._rows, u32, 'I'))
-            cc.append(self._ptr(x._cols, u32, 'I'))
-            vv.append(self._ptr(x._values, i64, 'q'))
-            counts.append(x.nnz)
         total = sum(counts)
         if total > work:
             raise ValueError('chain exceeds work budget')
@@ -71,7 +96,8 @@ class CSRChainPlanI64:
         self._engine, self._execute, self._lock = engine, execute, RLock()
         self._dims, self._work = tuple(dims), total
         try:
-            engine._call(create, length, (size*len(dims))(*dims), (pu*length)(*rr),
+            create_call=engine._legacy_scalar_call if buffers else engine._call
+            create_call(create, length, (size*len(dims))(*dims), (pu*length)(*rr),
                          (pu*length)(*cc), (pi*length)(*vv), (size*length)(*counts),
                          work, C.byref(handle), C.byref(payload))
             original_bytes = sum(csr_bytes(m,nnz) for m,nnz in zip(dims,counts))
@@ -114,6 +140,20 @@ class CSRChainPlanI64:
         if type(buf) is not array or buf.typecode != code or buf.itemsize != C.sizeof(ctype):
             raise ValueError('invalid typed CSR array or dense vector')
         return (ctype*len(buf)).from_buffer(buf) if buf else None
+
+    @staticmethod
+    def _typed_view(buffer,size,formats):
+        v=memoryview(buffer)
+        if v.ndim!=1 or not v.c_contiguous or v.itemsize!=size or v.format.lstrip('@=') not in formats:
+            raise ValueError('native contiguous typed CSR buffers required')
+        return v
+
+    @staticmethod
+    def _typed_ptr(view,ctype):
+        n=view.nbytes//C.sizeof(ctype)
+        if not n:return None
+        ty=ctype*n;raw=view.cast('B')
+        return ty.from_buffer_copy(raw) if raw.readonly else ty.from_buffer(raw)
 
     @property
     def shape(self):
@@ -176,8 +216,40 @@ class CSRChainPlanI64:
                 lib.gtc_exchange_output_limit(previous)
             return output
 
+    def _batch_limits(self, length, vector_count, work):
+        if not self._finalizer.alive:
+            raise ValueError('CSR chain plan is closed')
+        if type(vector_count) is not int or not 1 <= vector_count <= 128:
+            raise ValueError('batch must contain 1..128 vectors')
+        if length!=len(self._input_coordinates)*vector_count:
+            raise ValueError('incorrectly sized batch')
+        work=budget(work)
+        if self._work*vector_count>work:
+            raise ValueError('batch exceeds work budget')
+        if 8*length>self._engine._max_input_bytes:
+            raise NativeInputLimit('native chain batch input byte budget exceeded')
+        if 8*(len(self._output_coordinates) if self._projected else max(self._dims))*vector_count>self._engine._max_output_bytes:
+            raise NativeOutputLimit('native chain batch output byte budget exceeded')
+        return work,len(self._output_coordinates)*vector_count
+
+    def _call_batch(self, v, count, length, work, o, olen):
+        if self._bounded_batch is not None:
+            self._engine._check(self._bounded_batch(self._handle,v,count,length,work,o,olen,
+                int(self._projected),self._engine._max_input_bytes,self._engine._max_output_bytes))
+            return
+        if self._legacy_batch is None:
+            raise NotImplementedError('native library lacks the optional CSR chain batch extension')
+        lib=self._engine._lib
+        previous=lib.gtc_exchange_output_limit(self._engine._max_output_bytes)
+        if not previous:
+            raise RuntimeError('native output budget configuration failed')
+        try:
+            self._engine._call(self._legacy_batch,self._handle,v,count,length,work,o,olen)
+        finally:
+            lib.gtc_exchange_output_limit(previous)
+
     def execute_batch(self, vectors, vector_count, *, max_multiplications=1_000_000):
-        """Apply the chain to 1..128 dense vectors in row-major block order.
+        """Apply a chain to 1..128 dense vectors in row-major block order.
 
         Input element (i,j) is vectors[i*vector_count+j]. Return a flat
         array('q') with the same layout for output coordinates. Aggregate
@@ -189,36 +261,86 @@ class CSRChainPlanI64:
         Any invalid lane rejects the whole batch. No implicit fallback.
         """
         with self._lock:
-            if not self._finalizer.alive:
-                raise ValueError('CSR chain plan is closed')
-            if type(vector_count) is not int or not 1 <= vector_count <= 128:
-                raise ValueError('batch must contain 1..128 vectors')
-            if (type(vectors) is not array or vectors.typecode != 'q'
-                    or vectors.itemsize != 8 or len(vectors) != len(self._input_coordinates)*vector_count):
+            if (type(vectors) is not array or vectors.typecode != 'q' or vectors.itemsize != 8):
                 raise ValueError("batch must be a correctly sized array('q')")
-            work = budget(max_multiplications)
-            if self._work*vector_count > work:
-                raise ValueError('batch exceeds work budget')
-            from .native import NativeInputLimit
-            if 8*len(vectors) > self._engine._max_input_bytes:
-                raise NativeInputLimit('native chain batch input byte budget exceeded')
-            if 8*(len(self._output_coordinates) if self._projected else max(self._dims))*vector_count > self._engine._max_output_bytes:
-                raise NativeOutputLimit('native chain batch output byte budget exceeded')
-            lib = self._engine._lib
-            try:
-                fn = self._projected_execute if self._projected else lib.gtc_csr_chain_plan_execute_batch
-            except AttributeError as exc:
-                raise NotImplementedError('native library lacks the optional CSR chain batch extension') from exc
-            size, pi = C.c_size_t, C.POINTER(C.c_int64)
-            fn.argtypes = [C.c_void_p, pi, size, size, C.c_uint64, pi, size]
-            fn.restype = C.c_int
-            output = array('q', [0])*(len(self._output_coordinates)*vector_count)
-            previous = lib.gtc_exchange_output_limit(self._engine._max_output_bytes)
-            if not previous:
-                raise RuntimeError('native output budget configuration failed')
-            try:
-                self._engine._call(fn, self._handle, self._ptr(vectors,C.c_int64,'q'),
-                                   vector_count,len(vectors),work,self._ptr(output,C.c_int64,'q'),len(output))
-            finally:
-                lib.gtc_exchange_output_limit(previous)
+            work,olen=self._batch_limits(len(vectors),vector_count,max_multiplications)
+            output=array('q',[0])*olen
+            self._call_batch(self._ptr(vectors,C.c_int64,'q'),vector_count,len(vectors),work,
+                             self._ptr(output,C.c_int64,'q'),olen)
+            return output
+
+    @staticmethod
+    def _i64_view(buffer, writable=False):
+        v=memoryview(buffer)
+        if not v.c_contiguous or v.itemsize!=8 or v.format.lstrip('@=') not in ('q','l'):
+            raise ValueError('contiguous native signed-int64 buffer required')
+        if writable and v.readonly:
+            raise ValueError('buffer must be writable')
+        return v
+
+    @staticmethod
+    def _i64_view_ptr(view):
+        n=view.nbytes//8
+        if not n:return None
+        ty=C.c_int64*n
+        # Writable contiguous inputs borrow storage; read-only inputs are
+        # copied, with the same checked bounds and no writable alias.
+        raw=view.cast('B')
+        return ty.from_buffer_copy(raw) if raw.readonly else ty.from_buffer(raw)
+
+    def bind_batch_buffers(self, vectors, vector_count, out, *, max_multiplications=1_000_000):
+        """Bind fixed writable input/output buffers for repeated checked calls.
+
+        Return a callable. Change the input contents between calls without
+        reallocating or changing shape, type or overlap. Each call rechecks
+        native arithmetic, work and byte limits and returns the *same* output
+        object (not an immutable snapshot). The output is not published on
+        rejection. Bound callables retain their plan and exported buffers;
+        close the plan to invalidate them. No concurrent mutation or resize.
+        Both buffers must be writable and disjoint.
+        """
+        with self._lock:
+            v=self._i64_view(vectors,writable=True);o=self._i64_view(out,writable=True)
+            length=v.nbytes//8;work,olen=self._batch_limits(length,vector_count,max_multiplications)
+            if o.nbytes!=olen*8:
+                raise ValueError('incorrectly sized output buffer')
+            vp=self._i64_view_ptr(v);op=self._i64_view_ptr(o)
+            if vp is not None and op is not None:
+                va,oa=C.addressof(vp),C.addressof(op)
+                if va<oa+o.nbytes and oa<va+v.nbytes:
+                    raise ValueError('input and output buffers overlap')
+        # A closure keeps raw pointers and admitted extents private, so callers
+        # cannot accidentally modify a public pointer/count field. ctypes
+        # exporters keep the actual underlying buffers alive.
+        def run():
+            with self._lock:
+                if not self._finalizer.alive:
+                    raise ValueError('CSR chain plan is closed')
+                self._call_batch(vp,vector_count,length,work,op,olen)
+                return out
+        return run
+
+    def execute_batch_buffer(self, vectors, vector_count, *, max_multiplications=1_000_000, out=None):
+        """Checked batch over native contiguous signed-int64 PEP 3118 buffers.
+
+        Input uses row-major flattened layout; writable input is borrowed,
+        read-only input copied. Optional writable output is published only on
+        success and is returned unchanged as an object; otherwise return a
+        fresh array('q'). Buffers must not be mutated concurrently. Borrowed input/output overlap is
+        rejected even if a particular chain could happen to tolerate it.
+        No dtype coercion or unvalidated external-pointer path is provided.
+        """
+        with self._lock:
+            v=self._i64_view(vectors);length=v.nbytes//8
+            work,olen=self._batch_limits(length,vector_count,max_multiplications)
+            output=array('q',[0])*olen if out is None else out
+            o=self._i64_view(output,writable=True)
+            if o.nbytes!=olen*8:
+                raise ValueError('incorrectly sized output buffer')
+            vp=self._i64_view_ptr(v);op=self._i64_view_ptr(o)
+            if vp is not None and op is not None:
+                va,oa=C.addressof(vp),C.addressof(op)
+                if va<oa+o.nbytes and oa<va+v.nbytes:
+                    raise ValueError('input and output buffers overlap')
+            self._call_batch(vp,vector_count,length,work,op,olen)
             return output

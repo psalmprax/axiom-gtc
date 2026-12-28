@@ -2,7 +2,8 @@
 import ctypes as C
 from array import array
 from itertools import islice, repeat
-from operator import lt
+from operator import lt, le
+from .bounds import MAX_DIM, MAX_ENTRIES
 from .sparse import SparseTensor
 
 I64_MAX = (1 << 63) - 1
@@ -48,6 +49,48 @@ class CSRMatrixI64:
         for i in range(m):
             rows[i+1] += rows[i]
         return cls._from_buffers((m,n), rows, cols, values, largest)
+
+    @classmethod
+    def from_csr_buffers(cls, shape, row_offsets, columns, values):
+        """Snapshot canonical native-endian typed CSR buffers without COO objects.
+
+        Offsets/columns accept contiguous 1-D signed or unsigned 32-bit
+        buffers; negative signed indices are rejected after the owned copy.
+        Coefficients require contiguous 1-D signed 64-bit buffers. No float,
+        byte-string reinterpretation, non-native byte order or implicit cast.
+        Source buffers may be read-only but must not be modified concurrently
+        with copying. Construction validates every offset, row ordering and
+        coefficient; the native plan independently validates again.
+        """
+        if type(shape) is not tuple or len(shape)!=2 or any(type(d) is not int or not 1<=d<=MAX_DIM for d in shape):
+            raise ValueError('invalid CSR shape')
+        m,n=shape
+        def view(x, size, formats):
+            v=memoryview(x)
+            if v.ndim!=1 or not v.c_contiguous or v.itemsize!=size or v.format.lstrip('@=') not in formats:
+                raise ValueError('native contiguous typed CSR buffers required')
+            return v
+        r=view(row_offsets,4,('i','I'));c=view(columns,4,('i','I'));v=view(values,8,('q','l'))
+        nnz=len(c)
+        if len(r)!=m+1 or len(v)!=nnz or nnz>MAX_ENTRIES:
+            raise ValueError('invalid CSR buffer lengths')
+        rows,cols,data=array('I'),array('I'),array('q')
+        if rows.itemsize!=4 or data.itemsize!=8:
+            raise RuntimeError('unsupported CSR buffer widths')
+        rows.frombytes(r.cast('B'));cols.frombytes(c.cast('B'));data.frombytes(v.cast('B'))
+        if rows[0]!=0 or rows[-1]!=nnz or not all(map(le,rows,islice(rows,1,None))):
+            raise ValueError('invalid CSR row offsets')
+        if nnz:
+            if max(cols)>=n or 0 in data or min(data)<-I64_MAX:
+                raise ValueError('invalid CSR column or coefficient')
+            for lo,hi in zip(rows,islice(rows,1,None)):
+                if hi-lo>1:
+                    row=cols[lo:hi]
+                    if not all(map(lt,row,islice(row,1,None))):
+                        raise ValueError('CSR row columns must be strictly increasing')
+            largest=max(abs(min(data)),abs(max(data)))
+        else:largest=0
+        return cls._from_buffers(shape,rows,cols,data,largest)
 
     @classmethod
     def _from_buffers(cls, shape, rows, cols, values, largest=None):

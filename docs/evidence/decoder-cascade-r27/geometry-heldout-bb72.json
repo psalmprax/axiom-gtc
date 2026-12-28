@@ -1,0 +1,63 @@
+{
+  "scope": "independent finalist holdout",
+  "rows": [
+    {
+      "arm": "bb72-native",
+      "axis": "X",
+      "rate": 0.005,
+      "shots": 320,
+      "seed": 316901,
+      "policy": "accurate",
+      "resources": {
+        "data": 72,
+        "logical": 12,
+        "wires": 144,
+        "cnot": 432,
+        "ticks": 9
+      },
+      "failures": 13,
+      "invalid": 0,
+      "wilson95": [
+        0.023892732892134286,
+        0.06825562553413154
+      ],
+      "setup_seconds": 2.0730135630001314,
+      "decode_seconds": 9.712554239999918,
+      "stats": {
+        "shots": 320,
+        "early_consensus": 289,
+        "fallback": 31,
+        "local_move_checks": 6007
+      }
+    },
+    {
+      "arm": "bb72-native",
+      "axis": "Z",
+      "rate": 0.005,
+      "shots": 320,
+      "seed": 316902,
+      "policy": "accurate",
+      "resources": {
+        "data": 72,
+        "logical": 12,
+        "wires": 144,
+        "cnot": 432,
+        "ticks": 9
+      },
+      "failures": 12,
+      "invalid": 0,
+      "wilson95": [
+        0.021579503786907556,
+        0.06439299313205395
+      ],
+      "setup_seconds": 1.4172543360000418,
+      "decode_seconds": 11.977684226000065,
+      "stats": {
+        "shots": 320,
+        "fallback": 44,
+        "local_move_checks": 10299,
+        "early_consensus": 276
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "scope": "independent finalist holdout",
+  "rows": [
+    {
+      "arm": "parallel-shear8-64-full-cross3",
+      "axis": "X",
+      "rate": 0.005,
+      "shots": 320,
+      "seed": 316901,
+      "policy": "accurate",
+      "resources": {
+        "data": 64,
+        "logical": 12,
+        "wires": 128,
+        "cnot": 512,
+        "ticks": 10
+      },
+      "failures": 25,
+      "invalid": 0,
+      "wilson95": [
+        0.053475110981320274,
+        0.11278358553259732
+      ],
+      "setup_seconds": 2.1914217339999595,
+      "decode_seconds": 56.362828046000004,
+      "stats": {
+        "shots": 320,
+        "fallback": 94,
+        "local_move_checks": 23333,
+        "early_consensus": 226
+      }
+    },
+    {
+      "arm": "parallel-shear8-64-full-cross3",
+      "axis": "Z",
+      "rate": 0.005,
+      "shots": 320,
+      "seed": 316902,
+      "policy": "accurate",
+      "resources": {
+        "data": 64,
+        "logical": 12,
+        "wires": 128,
+        "cnot": 512,
+        "ticks": 10
+      },
+      "failures": 19,
+      "invalid": 0,
+      "wilson95": [
+        0.03833741534764347,
+        0.09086611212244823
+      ],
+      "setup_seconds": 1.8793634240000756,
+      "decode_seconds": 58.19882511900005,
+      "stats": {
+        "shots": 320,
+        "early_consensus": 230,
+        "fallback": 90,
+        "local_move_checks": 20286
+      }
+    }
+  ]
+}

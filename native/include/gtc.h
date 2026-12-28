@@ -472,6 +472,15 @@ int gtc_csr_chain_projected_coordinates(const void *handle,
 int gtc_csr_chain_projected_execute(const void *handle,
     const int64_t *vectors,size_t vector_count,size_t input_length,
     uint64_t work,int64_t *out,size_t output_length);
+/* Optional ABI 10: checked batch execution with explicit scoped logical byte
+   limits. `projected` is 0 for ordinary or 1 for projected plans. Caller
+   buffers must be aligned, nonoverlapping and writable for output; any failure
+   leaves output unchanged. Equivalent to the existing checked execution with
+   the two byte limits configured for this call. */
+int gtc_csr_chain_execute_batch_bounded(const void *handle,
+    const int64_t *vectors,size_t vector_count,size_t input_length,
+    uint64_t work,int64_t *out,size_t output_length,int projected,
+    size_t input_cap,size_t output_cap);
 void gtc_free(char *p);
 #ifdef __cplusplus
 }

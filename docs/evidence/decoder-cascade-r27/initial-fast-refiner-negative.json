@@ -1,0 +1,55 @@
+{
+  "scope": "development or independent fresh validation, same physical circuit and matched observations",
+  "rows": [
+    {
+      "arm": "parallel-shear8-64-full-cross2",
+      "axis": "X",
+      "rate": 0.005,
+      "shots": 40,
+      "seed": 310301,
+      "archived": true,
+      "failures": {
+        "baseline": 4,
+        "fast": 5,
+        "refined": 5,
+        "extra025": 5,
+        "extra05": 5,
+        "extra1": 5
+      },
+      "elapsed_components": {
+        "fast": 4.147385490999909,
+        "refine": 1.474515790000055,
+        "extra": 0.018533594999894376,
+        "baseline": 6.5522727359996225
+      },
+      "paired": {
+        "fast": {
+          "rescued": 0,
+          "regressed": 1
+        },
+        "refined": {
+          "rescued": 0,
+          "regressed": 1
+        },
+        "extra025": {
+          "rescued": 0,
+          "regressed": 1
+        },
+        "extra05": {
+          "rescued": 0,
+          "regressed": 1
+        },
+        "extra1": {
+          "rescued": 0,
+          "regressed": 1
+        }
+      },
+      "cache": {
+        "hits": 894,
+        "misses": 4564,
+        "maxsize": 8192,
+        "currsize": 4564
+      }
+    }
+  ]
+}

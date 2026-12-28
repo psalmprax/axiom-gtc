@@ -1,0 +1,93 @@
+{
+  "scope": "development or independent fresh validation; same raw samples",
+  "rows": [
+    {
+      "arm": "parallel-shear8-64-full-cross2",
+      "axis": "X",
+      "rate": 0.005,
+      "shots": 40,
+      "seed": 311301,
+      "archived": true,
+      "failures": {
+        "baseline": 4,
+        "first2": 5,
+        "cascade_strict": 4,
+        "cascade_path": 4,
+        "cascade_logical": 4,
+        "cascade3": 4,
+        "refined_full": 4,
+        "conditional": 3,
+        "combined025": 3,
+        "combined05": 3,
+        "combined1": 3
+      },
+      "elapsed": {
+        "baseline": 6.957118212000182,
+        "first2": 1.3665657110002485,
+        "cascade_strict": 6.613642921000178,
+        "cascade_path": 6.042945729000394,
+        "cascade_logical": 4.508818838000138,
+        "cascade3": 6.626721494000208,
+        "refined_full": 8.273820093999802,
+        "conditional": 7.452276680000409,
+        "combined025": 8.78031361499984,
+        "combined05": 8.78031361499984,
+        "combined1": 8.78031361499984
+      },
+      "skips": {
+        "skip_strict": 13,
+        "skip_path": 15,
+        "skip_logical": 31,
+        "skip3": 33
+      },
+      "paired": {
+        "first2": {
+          "rescued": 0,
+          "regressed": 1
+        },
+        "cascade_strict": {
+          "rescued": 0,
+          "regressed": 0
+        },
+        "cascade_path": {
+          "rescued": 0,
+          "regressed": 0
+        },
+        "cascade_logical": {
+          "rescued": 0,
+          "regressed": 0
+        },
+        "cascade3": {
+          "rescued": 0,
+          "regressed": 0
+        },
+        "refined_full": {
+          "rescued": 0,
+          "regressed": 0
+        },
+        "conditional": {
+          "rescued": 1,
+          "regressed": 0
+        },
+        "combined025": {
+          "rescued": 1,
+          "regressed": 0
+        },
+        "combined05": {
+          "rescued": 1,
+          "regressed": 0
+        },
+        "combined1": {
+          "rescued": 1,
+          "regressed": 0
+        }
+      },
+      "cache": {
+        "hits": 775,
+        "misses": 3144,
+        "maxsize": 8192,
+        "currsize": 3144
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "scope": "development or independent fresh validation; same raw samples",
+  "rows": [
+    {
+      "arm": "parallel-shear8-64-full",
+      "axis": "Z",
+      "rate": 0.005,
+      "shots": 180,
+      "seed": 311302,
+      "archived": true,
+      "failures": {
+        "baseline": 26,
+        "first2": 32,
+        "cascade_strict": 25,
+        "cascade_path": 25,
+        "cascade_logical": 25,
+        "cascade3": 25,
+        "refined_full": 23,
+        "conditional": 21,
+        "combined025": 17,
+        "combined05": 17,
+        "combined1": 17,
+        "cascade_conditional": 20,
+        "cascade_cond025": 17
+      },
+      "elapsed": {
+        "baseline": 41.455536962999986,
+        "first2": 6.75790934199938,
+        "cascade_strict": 39.359946505999574,
+        "cascade_path": 36.478980791999334,
+        "cascade_logical": 33.047402048999174,
+        "cascade3": 39.97041687799947,
+        "refined_full": 46.361004773000104,
+        "conditional": 43.77499024400106,
+        "combined025": 48.73311794400138,
+        "combined05": 48.73311794400138,
+        "combined1": 48.73311794400138,
+        "cascade_conditional": 36.23584805300038,
+        "cascade_cond025": 39.62414583900056
+      },
+      "skips": {
+        "skip_strict": 48,
+        "skip_path": 60,
+        "skip_logical": 118,
+        "skip3": 128,
+        "skip_cond": 114
+      },
+      "paired": {
+        "first2": {
+          "rescued": 3,
+          "regressed": 9
+        },
+        "cascade_strict": {
+          "rescued": 1,
+          "regressed": 0
+        },
+        "cascade_path": {
+          "rescued": 1,
+          "regressed": 0
+        },
+        "cascade_logical": {
+          "rescued": 1,
+          "regressed": 0
+        },
+        "cascade3": {
+          "rescued": 1,
+          "regressed": 0
+        },
+        "refined_full": {
+          "rescued": 3,
+          "regressed": 0
+        },
+        "conditional": {
+          "rescued": 5,
+          "regressed": 0
+        },
+        "combined025": {
+          "rescued": 9,
+          "regressed": 0
+        },
+        "combined05": {
+          "rescued": 9,
+          "regressed": 0
+        },
+        "combined1": {
+          "rescued": 9,
+          "regressed": 0
+        },
+        "cascade_conditional": {
+          "rescued": 6,
+          "regressed": 0
+        },
+        "cascade_cond025": {
+          "rescued": 9,
+          "regressed": 0
+        }
+      },
+      "cache": {
+        "hits": 4502,
+        "misses": 11978,
+        "maxsize": 8192,
+        "currsize": 8192
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+test_aggregate_budgets_and_recovery (test_csr_chain.CSRChainTests.test_aggregate_budgets_and_recovery) ... ok
+test_hypersparse_validation_and_zero_shortcut (test_csr_chain.CSRChainTests.test_hypersparse_validation_and_zero_shortcut) ... ok
+test_overflow_zero_and_shape_rejection (test_csr_chain.CSRChainTests.test_overflow_zero_and_shape_rejection) ... ok
+test_seeded_rectangular_chains (test_csr_chain.CSRChainTests.test_seeded_rectangular_chains) ... ok
+test_compact_stages_on_int32_prefix (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_compact_stages_on_int32_prefix) ... ok
+test_compact_stages_on_int64_kernels (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_compact_stages_on_int64_kernels) ... ok
+test_fixed_width_and_masked_tail_lane_counts (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_fixed_width_and_masked_tail_lane_counts) ... ok
+test_int32_compact_final_and_intermediate_stages (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_int32_compact_final_and_intermediate_stages) ... ok
+test_int32_prefix_stays_narrow_by_actual_magnitude (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_int32_prefix_stays_narrow_by_actual_magnitude) ... ok
+test_int32_prefix_widens_then_accepts_or_rejects (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_int32_prefix_widens_then_accepts_or_rejects) ... ok
+test_int32_whole_chain_kernel (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_int32_whole_chain_kernel) ... ok
+test_oracle_rejection_model_matches_documented_bound (test_csr_chain_batch_paths.CSRChainBatchPathTests.test_oracle_rejection_model_matches_documented_bound) ... ok
+test_bound_batch_reuse_exact_and_close (test_csr_chain_buffer_avx2.NativeBufferTests.test_bound_batch_reuse_exact_and_close) ... ok
+test_bounded_native_scope_restored_and_wide_magnitude (test_csr_chain_buffer_avx2.NativeBufferTests.test_bounded_native_scope_restored_and_wide_magnitude) ... ok
+test_certified_avx2_lanes_projected_and_wide_fallback (test_csr_chain_buffer_avx2.NativeBufferTests.test_certified_avx2_lanes_projected_and_wide_fallback) ... ok
+test_direct_native_buffers_checked_snapshot_and_rejection (test_csr_chain_buffer_avx2.NativeBufferTests.test_direct_native_buffers_checked_snapshot_and_rejection) ... ok
+test_finite_unsafe_bound_and_transactional_output (test_csr_chain_buffer_avx2.NativeBufferTests.test_finite_unsafe_bound_and_transactional_output) ... ok
+test_numpy_or_array_writable_readonly_alias_and_limits (test_csr_chain_buffer_avx2.NativeBufferTests.test_numpy_or_array_writable_readonly_alias_and_limits) ... ok
+test_projected_empty_and_structural_scatter (test_csr_chain_buffer_avx2.NativeBufferTests.test_projected_empty_and_structural_scatter) ... ok
+test_owned_snapshot_and_malformed_buffers (test_csr_chain_buffer_avx2.TypedCSRTests.test_owned_snapshot_and_malformed_buffers) ... ok
+test_batch_late_overflow_rejects_all_lanes (test_csr_chain_plan.CSRChainPlanTests.test_batch_late_overflow_rejects_all_lanes) ... ok
+test_batch_layout_and_limits (test_csr_chain_plan.CSRChainPlanTests.test_batch_layout_and_limits) ... ok
+test_budgets_overflow_and_empty (test_csr_chain_plan.CSRChainPlanTests.test_budgets_overflow_and_empty) ... ok
+test_compact_i32_batch_certificate_and_fallback (test_csr_chain_plan.CSRChainPlanTests.test_compact_i32_batch_certificate_and_fallback) ... ok
+test_compact_intermediate_dependency_remap (test_csr_chain_plan.CSRChainPlanTests.test_compact_intermediate_dependency_remap) ... ok
+test_invalid_pattern_and_optional_symbol (test_csr_chain_plan.CSRChainPlanTests.test_invalid_pattern_and_optional_symbol) ... ok
+test_large_batch_and_adaptive_pruning_bounds (test_csr_chain_plan.CSRChainPlanTests.test_large_batch_and_adaptive_pruning_bounds) ... ok
+test_mixed_width_prefix_and_arbitrary_lanes (test_csr_chain_plan.CSRChainPlanTests.test_mixed_width_prefix_and_arbitrary_lanes) ... ok
+test_prepared_hypersparse_validation (test_csr_chain_plan.CSRChainPlanTests.test_prepared_hypersparse_validation) ... ok
+test_projected_budgets_and_empty_output (test_csr_chain_plan.CSRChainPlanTests.test_projected_budgets_and_empty_output) ... ok
+test_projected_endpoints_and_lifetime (test_csr_chain_plan.CSRChainPlanTests.test_projected_endpoints_and_lifetime) ... ok
+test_projected_propagation_preserves_output_coordinates (test_csr_chain_plan.CSRChainPlanTests.test_projected_propagation_preserves_output_coordinates) ... ok
+test_projected_structural_zero_pruning_preserves_bounds (test_csr_chain_plan.CSRChainPlanTests.test_projected_structural_zero_pruning_preserves_bounds) ... ok
+test_seeded_rectangular_repeated_vectors (test_csr_chain_plan.CSRChainPlanTests.test_seeded_rectangular_repeated_vectors) ... ok
+test_snapshot_compact_rows_and_lifetime (test_csr_chain_plan.CSRChainPlanTests.test_snapshot_compact_rows_and_lifetime) ... ok
+test_adaptive_row_emission_and_reused_result_bounds (test_csr_i64.CSRIntegerTests.test_adaptive_row_emission_and_reused_result_bounds) ... ok
+test_binary_byte_constants_match_native_budget (test_csr_i64.CSRIntegerTests.test_binary_byte_constants_match_native_budget) ... ok
+test_binary_byte_exact_boundaries (test_csr_i64.CSRIntegerTests.test_binary_byte_exact_boundaries) ... ok
+test_bulk_materialization_rejects_malformed_rows (test_csr_i64.CSRIntegerTests.test_bulk_materialization_rejects_malformed_rows) ... ok
+test_cancellation_caps_and_empty (test_csr_i64.CSRIntegerTests.test_cancellation_caps_and_empty) ... ok
+test_chained_native_result_bound_is_checked (test_csr_i64.CSRIntegerTests.test_chained_native_result_bound_is_checked) ... ok
+test_direct_abi_invalid_and_no_partial_publication (test_csr_i64.CSRIntegerTests.test_direct_abi_invalid_and_no_partial_publication) ... ok
+test_direct_and_staged_publication_agree (test_csr_i64.CSRIntegerTests.test_direct_and_staged_publication_agree) ... ok
+test_empty_offsets_are_still_validated (test_csr_i64.CSRIntegerTests.test_empty_offsets_are_still_validated) ... ok
+test_mask_word_boundaries_and_transient_budget (test_csr_i64.CSRIntegerTests.test_mask_word_boundaries_and_transient_budget) ... ok
+test_older_abi_optional_extension (test_csr_i64.CSRIntegerTests.test_older_abi_optional_extension) ... ok
+test_seeded_rectangular_and_reuse (test_csr_i64.CSRIntegerTests.test_seeded_rectangular_and_reuse) ... ok
+test_uncertified_bounds_and_legacy_fallback (test_csr_i64.CSRIntegerTests.test_uncertified_bounds_and_legacy_fallback) ... ok
+test_zero_product_fast_path (test_csr_i64.CSRIntegerTests.test_zero_product_fast_path) ... ok
+test_empty_plan (test_csr_plan.CSRPlanTests.test_empty_plan) ... ok
+test_reuse_values_and_lifecycle (test_csr_plan.CSRPlanTests.test_reuse_values_and_lifecycle) ... ok
+test_symbolic_resource_contract_and_numeric_rejection (test_csr_plan.CSRPlanTests.test_symbolic_resource_contract_and_numeric_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 1.551s
+
+OK

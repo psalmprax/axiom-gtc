@@ -1,0 +1,77 @@
+{
+  "scope": "fresh fixed-policy heldout physical Stim memory; actual sequential elapsed time",
+  "rows": [
+    {
+      "arm": "bb72-native",
+      "axis": "Z",
+      "rate": 0.005,
+      "shots": 220,
+      "seed": 313902,
+      "resources": {
+        "data": 72,
+        "logical": 12,
+        "wires": 144
+      },
+      "results": {
+        "baseline": {
+          "failures": 5,
+          "invalid": 0,
+          "wilson95": [
+            0.00974589223845259,
+            0.05209010049326777
+          ],
+          "decode_seconds": 7.634598805999303,
+          "setup_seconds": 0.6084088110001176,
+          "prediction_sha256": "4e7df2d98e5ab941ecfa611eaa695fb9d755e7a1383487c2547bc07f66bdb1c2",
+          "stats": {}
+        },
+        "accurate": {
+          "failures": 3,
+          "invalid": 0,
+          "wilson95": [
+            0.0046482370569133034,
+            0.039317965060173155
+          ],
+          "decode_seconds": 6.541885865997756,
+          "setup_seconds": 1.9252588280000964,
+          "prediction_sha256": "003fe2087d666ef3f1982000dbfd2419a98a006b58bfc01fa471609bdd038112",
+          "stats": {
+            "shots": 220,
+            "fallback": 19,
+            "local_move_checks": 3955,
+            "early_consensus": 201
+          }
+        },
+        "fast": {
+          "failures": 5,
+          "invalid": 0,
+          "wilson95": [
+            0.00974589223845259,
+            0.05209010049326777
+          ],
+          "decode_seconds": 5.791250547001937,
+          "setup_seconds": 1.6212175119999301,
+          "prediction_sha256": "4e7df2d98e5ab941ecfa611eaa695fb9d755e7a1383487c2547bc07f66bdb1c2",
+          "stats": {
+            "shots": 220,
+            "fallback": 19,
+            "early_consensus": 201
+          }
+        }
+      },
+      "paired": {
+        "accurate": {
+          "rescued": 2,
+          "regressed": 0
+        },
+        "fast": {
+          "rescued": 0,
+          "regressed": 0
+        }
+      },
+      "detector_sha256": "8d757880a624b51b2721e0b0d72992275fca2efe9e0e081b6a2cd7d179acd811",
+      "truth_sha256": "b3d4fbbbd18cfed79c649226545b05978ddb6c2edd2696b4224dfbe7955be9af",
+      "sample_file": "bb72-native-Z-0.005-313902.npz"
+    }
+  ]
+}
