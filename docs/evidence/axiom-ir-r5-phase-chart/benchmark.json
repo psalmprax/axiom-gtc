@@ -1,0 +1,1222 @@
+{
+  "format": "R5-phase-chart-v1",
+  "numpy": "2.3.5",
+  "hidden": [
+    {
+      "n": 8,
+      "seed": 573829,
+      "terms": 13,
+      "hidden_blocks": 2,
+      "queries": 12,
+      "max_abs_error": 1.1102230246251565e-16,
+      "max_abs_expected": 0.9882061926502478,
+      "support": "256",
+      "dense_complex128_bytes": "4096",
+      "packed_chart_bytes": 126,
+      "cold_chart_batch_s": 0.0005211709999457526,
+      "hidden_block_oracle_s": 0.0014700369999900431,
+      "first_query_ledger": {
+        "rank": 8,
+        "nullity": 5,
+        "components": [
+          {
+            "rank": 4,
+            "nullity": 4,
+            "route": "dual",
+            "work": 128
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          }
+        ],
+        "work": 137,
+        "route": "character_quotient",
+        "support_dimension": 8,
+        "active_generators": 13,
+        "input_generators": 13
+      },
+      "dense_batch_s": 0.000289349000013317,
+      "dense_speedup": 0.5551901392123404,
+      "dense_max_abs_error": 1.1102230258886433e-16
+    },
+    {
+      "n": 12,
+      "seed": 573833,
+      "terms": 39,
+      "hidden_blocks": 3,
+      "queries": 12,
+      "max_abs_error": 6.661338147750939e-16,
+      "max_abs_expected": 0.9309218959195811,
+      "support": "4096",
+      "dense_complex128_bytes": "65536",
+      "packed_chart_bytes": 416,
+      "cold_chart_batch_s": 0.005721903999983624,
+      "hidden_block_oracle_s": 0.00889703500001815,
+      "first_query_ledger": {
+        "rank": 12,
+        "nullity": 27,
+        "components": [
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          }
+        ],
+        "work": 2059,
+        "route": "character_quotient",
+        "support_dimension": 12,
+        "active_generators": 39,
+        "input_generators": 39
+      },
+      "dense_batch_s": 0.0015305399999760994,
+      "dense_speedup": 0.2674878851481045,
+      "dense_max_abs_error": 5.551133016667954e-16
+    },
+    {
+      "n": 16,
+      "seed": 573837,
+      "terms": 44,
+      "hidden_blocks": 4,
+      "queries": 12,
+      "max_abs_error": 1.1102230246251565e-16,
+      "max_abs_expected": 0.9076967295296701,
+      "support": "65536",
+      "dense_complex128_bytes": "1048576",
+      "packed_chart_bytes": 474,
+      "cold_chart_batch_s": 0.005126804999918022,
+      "hidden_block_oracle_s": 0.009465243000022383,
+      "first_query_ledger": {
+        "rank": 16,
+        "nullity": 28,
+        "components": [
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          }
+        ],
+        "work": 2068,
+        "route": "character_quotient",
+        "support_dimension": 16,
+        "active_generators": 44,
+        "input_generators": 44
+      },
+      "dense_batch_s": 0.017472672999929273,
+      "dense_speedup": 3.408101732016073,
+      "dense_max_abs_error": 3.3306709057236783e-16
+    },
+    {
+      "n": 20,
+      "seed": 573841,
+      "terms": 74,
+      "hidden_blocks": 4,
+      "queries": 12,
+      "max_abs_error": 4.440892098500626e-16,
+      "max_abs_expected": 0.8802327776586361,
+      "support": "1048576",
+      "dense_complex128_bytes": "16777216",
+      "packed_chart_bytes": 877,
+      "cold_chart_batch_s": 0.008653040999888617,
+      "hidden_block_oracle_s": 0.0184050190000562,
+      "first_query_ledger": {
+        "rank": 20,
+        "nullity": 54,
+        "components": [
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          }
+        ],
+        "work": 4114,
+        "route": "character_quotient",
+        "support_dimension": 20,
+        "active_generators": 74,
+        "input_generators": 74
+      },
+      "dense_batch_s": 0.504452456999843,
+      "dense_speedup": 58.29770793947889,
+      "dense_max_abs_error": 3.774758351151619e-15
+    },
+    {
+      "n": 64,
+      "seed": 573885,
+      "terms": 227,
+      "hidden_blocks": 13,
+      "queries": 12,
+      "max_abs_error": 4.440892098500626e-16,
+      "max_abs_expected": 0.6607259493851254,
+      "support": "18446744073709551616",
+      "dense_complex128_bytes": "295147905179352825856",
+      "packed_chart_bytes": 4152,
+      "cold_chart_batch_s": 0.0333448160001808,
+      "hidden_block_oracle_s": 0.060331352999810406,
+      "first_query_ledger": {
+        "rank": 64,
+        "nullity": 163,
+        "components": [
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          }
+        ],
+        "work": 12351,
+        "route": "character_quotient",
+        "support_dimension": 64,
+        "active_generators": 227,
+        "input_generators": 227
+      }
+    },
+    {
+      "n": 128,
+      "seed": 573949,
+      "terms": 457,
+      "hidden_blocks": 26,
+      "queries": 12,
+      "max_abs_error": 2.220446049250313e-16,
+      "max_abs_expected": 0.4325443681707647,
+      "support": "340282366920938463463374607431768211456",
+      "dense_complex128_bytes": "5444517870735015415413993718908291383296",
+      "packed_chart_bytes": 13032,
+      "cold_chart_batch_s": 0.08356071499997597,
+      "hidden_block_oracle_s": 0.11158211499991921,
+      "first_query_ledger": {
+        "rank": 128,
+        "nullity": 329,
+        "components": [
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 4,
+            "nullity": 4,
+            "route": "dual",
+            "work": 128
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          }
+        ],
+        "work": 24821,
+        "route": "character_quotient",
+        "support_dimension": 128,
+        "active_generators": 457,
+        "input_generators": 457
+      }
+    },
+    {
+      "n": 256,
+      "seed": 574077,
+      "terms": 932,
+      "hidden_blocks": 52,
+      "queries": 12,
+      "max_abs_error": 4.163336342344337e-16,
+      "max_abs_expected": 0.19869462121268072,
+      "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "dense_complex128_bytes": "1852673427797059126777135760139006525652319754650249024631321344126610074238976",
+      "packed_chart_bytes": 45504,
+      "cold_chart_batch_s": 0.23334841300015796,
+      "hidden_block_oracle_s": 0.23011586500001613,
+      "first_query_ledger": {
+        "rank": 256,
+        "nullity": 676,
+        "components": [
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 3,
+            "nullity": 1,
+            "route": "dual",
+            "work": 8
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 6,
+            "nullity": 26,
+            "route": "primal",
+            "work": 2048
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          },
+          {
+            "rank": 1,
+            "nullity": 0,
+            "route": "dual",
+            "work": 1
+          }
+        ],
+        "work": 51436,
+        "route": "character_quotient",
+        "support_dimension": 256,
+        "active_generators": 932,
+        "input_generators": 932
+      }
+    }
+  ],
+  "actual_css": [
+    {
+      "seed": 617832,
+      "data_qubits": 64,
+      "logical_qubits": 12,
+      "support_dimension": 32,
+      "supported_basis_words": "4294967296",
+      "queries": 64,
+      "physical_noise_generators": 8,
+      "error": 5.551546764863697e-16,
+      "max_work": 211,
+      "max_nonzero_observable": 0.9999999999999994,
+      "nonzero_observables": 45,
+      "chart_batch_s": 0.0027948330000526767,
+      "css_heisenberg_reference_s": 0.003855136999845854,
+      "speedup": 1.3793800916810388
+    },
+    {
+      "seed": 617833,
+      "data_qubits": 64,
+      "logical_qubits": 12,
+      "support_dimension": 32,
+      "supported_basis_words": "4294967296",
+      "queries": 64,
+      "physical_noise_generators": 8,
+      "error": 5.598537253796248e-16,
+      "max_work": 87,
+      "max_nonzero_observable": 0.9999999999999997,
+      "nonzero_observables": 44,
+      "chart_batch_s": 0.0027258449999862933,
+      "css_heisenberg_reference_s": 0.005383144000006723,
+      "speedup": 1.9748533023828545
+    }
+  ],
+  "actual_css_full_coherent": [
+    {
+      "seed": 710081,
+      "data_qubits": 64,
+      "logical_qubits": 12,
+      "physical_noise_generators": 64,
+      "queries": 8,
+      "active_noise_range": [
+        28,
+        34
+      ],
+      "error": 1.1657349246783514e-15,
+      "max_nonzero_observable": 0.39051324728497666,
+      "chart_batch_s": 0.5495239849999507,
+      "independent_half_syndrome_join_s": 2.22527460099991,
+      "speedup": 4.049458552751086,
+      "max_half_subsets": 262144,
+      "max_compatible_pairs": 16384,
+      "max_chart_work": 696320
+    },
+    {
+      "seed": 710082,
+      "data_qubits": 64,
+      "logical_qubits": 12,
+      "physical_noise_generators": 64,
+      "queries": 8,
+      "active_noise_range": [
+        28,
+        33
+      ],
+      "error": 6.661338147750939e-16,
+      "max_nonzero_observable": 0.6771401616780282,
+      "chart_batch_s": 0.1337695629999871,
+      "independent_half_syndrome_join_s": 0.8484723619999386,
+      "speedup": 6.342790863419509,
+      "max_half_subsets": 196608,
+      "max_compatible_pairs": 8192,
+      "max_chart_work": 393216
+    }
+  ],
+  "hard_control": "refused connected residual beyond work cap"
+}
