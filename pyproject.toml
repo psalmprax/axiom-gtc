@@ -9,6 +9,9 @@ description = "Experimental arithmetic and geometric tensor compiler reference c
 requires-python = ">=3.10"
 dependencies = []
 
+[project.optional-dependencies]
+certified-network = ["numpy>=1.26", "cotengra>=0.8.4,<0.9"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

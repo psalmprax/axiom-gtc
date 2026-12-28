@@ -118,3 +118,10 @@ __all__ += ['full_unitary_r29_candidates', 'topology_r29_candidates', 'trim_term
 from .intrinsic_phase_rank import intrinsic_phase_synthesis, intrinsic_hybrid_synthesis, fast_phase_certificate, stream_phase_signature, hybrid_fast_certificate
 from .full_unitary_r30 import full_unitary_r30_candidates
 __all__ += ['intrinsic_phase_synthesis', 'intrinsic_hybrid_synthesis', 'fast_phase_certificate', 'stream_phase_signature', 'hybrid_fast_certificate', 'full_unitary_r30_candidates']
+
+# Opt-in R31 observable-only noncommuting chart and bounded contraction.
+from .open_symplectic_frames import localize_general, open_frame_compile
+def certified_sliced_expectation(*args, **kwargs):
+    from .certified_sliced_network import certified_sliced_expectation as run
+    return run(*args, **kwargs)
+__all__ += ['localize_general', 'open_frame_compile', 'certified_sliced_expectation']

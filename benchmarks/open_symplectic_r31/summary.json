@@ -1,0 +1,75 @@
+{
+  "rating_revision": "R31",
+  "scope": "unchanged R30 frozen benchmark, independent native readouts; cap credit only for verified formerly refused cases",
+  "prior_rating": 9.340277777777779,
+  "strict_score": 9.370833333333334,
+  "components": {
+    "correctness": 2.0,
+    "single_observable_efficiency": 1.9541666666666666,
+    "breadth": 1.5,
+    "joint_readout": 1.0,
+    "scalability": 0.9166666666666667,
+    "certified_robustness": 1.0,
+    "reproducibility_and_ci": 0.5,
+    "routing_and_physical_validation": 0.5
+  },
+  "single": {
+    "cx": {
+      "win": 133,
+      "tie": 11
+    },
+    "depth": {
+      "win": 144
+    }
+  },
+  "joint": {
+    "cx": {
+      "win": 24
+    },
+    "depth": {
+      "win": 24
+    }
+  },
+  "vs_R30": {
+    "cx": {
+      "tie": 81,
+      "win": 63
+    },
+    "depth": {
+      "tie": 107,
+      "win": 37
+    }
+  },
+  "joint_vs_R30": {
+    "cx": {
+      "tie": 9,
+      "win": 15
+    },
+    "depth": {
+      "tie": 17,
+      "win": 7
+    }
+  },
+  "metrics": {
+    "cx": {
+      "single_R30": 5431,
+      "single_R31": 5033,
+      "joint_R30": 2985,
+      "joint_R31": 2788
+    },
+    "depth": {
+      "single_R30": 7766,
+      "single_R31": 7468,
+      "joint_R30": 1715,
+      "joint_R31": 1630
+    }
+  },
+  "new_route_receipts": 422,
+  "verified_product_receipts": 1818,
+  "max_error": 4.436670475449489e-11,
+  "refused_routes": 0,
+  "cap_attempts": 7,
+  "new_cap_admissions": 1,
+  "hard_cap_admitted": 30,
+  "settings": 72
+}
