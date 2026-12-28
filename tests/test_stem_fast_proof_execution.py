@@ -2,6 +2,13 @@ import sys
 import unittest
 from pathlib import Path
 import numpy as np
+# These archived experiments depend on the optional CPU PyTorch ranker stack.
+try:
+    import torch
+except ModuleNotFoundError as exc:
+    if exc.name != "torch":
+        raise
+    raise unittest.SkipTest("optional CPU PyTorch required for archived STEM research tests") from exc
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"benchmarks"))
 import stem_fast_proof_execution as q
