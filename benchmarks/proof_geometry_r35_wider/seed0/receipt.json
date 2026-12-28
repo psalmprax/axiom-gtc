@@ -1,0 +1,595 @@
+{
+  "folder": "qtransformer-checkpoints",
+  "source_sha256": "c40df26a480adda4c0c54c1b242c7ea87c7ba661abaec1873577f088d6264f2b",
+  "source_url": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+  "raw_corpus_sha256": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+  "normalized_sha256": "5cee57d733264724d431011b34261a9d47cfdcd8f5f386b96b3431033dac99a8",
+  "seed": 35500,
+  "counts": {
+    "full": {
+      "alpha": 0.03,
+      "validation": {
+        "nll": 1.5727066020183846,
+        "perplexity": 4.819675499391114,
+        "accuracy": 0.4942189375035715,
+        "targets": 52499
+      },
+      "test": {
+        "nll": 1.5598077299665907,
+        "perplexity": 4.75790635437392,
+        "accuracy": 0.498638069296558,
+        "targets": 52499
+      }
+    },
+    "matched": {
+      "alpha": 0.1,
+      "validation": {
+        "nll": 1.6311332205349505,
+        "perplexity": 5.109661812583181,
+        "accuracy": 0.48818072725194767,
+        "targets": 52499
+      },
+      "test": {
+        "nll": 1.6218494356418183,
+        "perplexity": 5.062444329052478,
+        "accuracy": 0.4917998438065487,
+        "targets": 52499
+      }
+    },
+    "unique_train_blocks": 4767
+  },
+  "rows": [
+    {
+      "arm": "qubit-geometry",
+      "params": 17267,
+      "updates": 400,
+      "target_presentations": 153600,
+      "best_step": 400,
+      "train_seconds": 4.876183508000054,
+      "validation": {
+        "nll": 1.9448556519321085,
+        "perplexity": 6.992622410644577,
+        "accuracy": 0.39970285148288537,
+        "targets": 52499
+      },
+      "test": {
+        "nll": 1.9248403295578485,
+        "perplexity": 6.854054188660837,
+        "accuracy": 0.4059124935713061,
+        "targets": 52499
+      },
+      "history": [
+        {
+          "step": 0,
+          "validation": {
+            "nll": 2.1062293340539426,
+            "perplexity": 8.217198484894098,
+            "accuracy": 0.36699746661841176,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 100,
+          "validation": {
+            "nll": 1.9923618726381114,
+            "perplexity": 7.3328325420515315,
+            "accuracy": 0.389302653383874,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 200,
+          "validation": {
+            "nll": 1.9705915145373958,
+            "perplexity": 7.174919302451834,
+            "accuracy": 0.392921769938475,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 300,
+          "validation": {
+            "nll": 1.9551892318224895,
+            "perplexity": 7.065255868454779,
+            "accuracy": 0.3984647326615745,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 400,
+          "validation": {
+            "nll": 1.9448556519321085,
+            "perplexity": 6.992622410644577,
+            "accuracy": 0.39970285148288537,
+            "targets": 52499
+          }
+        }
+      ],
+      "weight_sha256": "4b8c5d2560772f2a70aeba07c586525ce89e516f39227effdd8ba294edf9aed4",
+      "weights_file": "qubit-geometry.npz"
+    },
+    {
+      "arm": "qutrit-geometry",
+      "params": 17267,
+      "updates": 400,
+      "target_presentations": 153600,
+      "best_step": 400,
+      "train_seconds": 4.782395750000546,
+      "validation": {
+        "nll": 1.9450037337319903,
+        "perplexity": 6.993657967428703,
+        "accuracy": 0.39930284386369264,
+        "targets": 52499
+      },
+      "test": {
+        "nll": 1.9251154771186991,
+        "perplexity": 6.855940324423713,
+        "accuracy": 0.4054362940246481,
+        "targets": 52499
+      },
+      "history": [
+        {
+          "step": 0,
+          "validation": {
+            "nll": 2.1062293340539426,
+            "perplexity": 8.217198484894098,
+            "accuracy": 0.36699746661841176,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 100,
+          "validation": {
+            "nll": 1.9924518814002912,
+            "perplexity": 7.333492590936559,
+            "accuracy": 0.389245509438275,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 200,
+          "validation": {
+            "nll": 1.9706237812264467,
+            "perplexity": 7.175150817077016,
+            "accuracy": 0.39303605782967294,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 300,
+          "validation": {
+            "nll": 1.9554029758828084,
+            "perplexity": 7.066766186336283,
+            "accuracy": 0.3982171088973123,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 400,
+          "validation": {
+            "nll": 1.9450037337319903,
+            "perplexity": 6.993657967428703,
+            "accuracy": 0.39930284386369264,
+            "targets": 52499
+          }
+        }
+      ],
+      "weight_sha256": "6e017db7b3dbd184de868eb894924fddfaa25989aee5afb63e72b4b197568140",
+      "weights_file": "qutrit-geometry.npz"
+    },
+    {
+      "arm": "wide-qubit",
+      "params": 17267,
+      "updates": 400,
+      "target_presentations": 153600,
+      "best_step": 400,
+      "train_seconds": 5.103873237998641,
+      "validation": {
+        "nll": 1.9455100059698451,
+        "perplexity": 6.9971995587276945,
+        "accuracy": 0.40010285910207816,
+        "targets": 52499
+      },
+      "test": {
+        "nll": 1.9255103985919175,
+        "perplexity": 6.858648417183726,
+        "accuracy": 0.4061601173355683,
+        "targets": 52499
+      },
+      "history": [
+        {
+          "step": 0,
+          "validation": {
+            "nll": 2.1062293340539426,
+            "perplexity": 8.217198484894098,
+            "accuracy": 0.36699746661841176,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 100,
+          "validation": {
+            "nll": 1.9926490807123436,
+            "perplexity": 7.334938893230655,
+            "accuracy": 0.3895121811844035,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 200,
+          "validation": {
+            "nll": 1.9709064203111204,
+            "perplexity": 7.177179081756285,
+            "accuracy": 0.3926170022286139,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 300,
+          "validation": {
+            "nll": 1.9558384157616946,
+            "perplexity": 7.069844008203137,
+            "accuracy": 0.39838854073410923,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 400,
+          "validation": {
+            "nll": 1.9455100059698451,
+            "perplexity": 6.9971995587276945,
+            "accuracy": 0.40010285910207816,
+            "targets": 52499
+          }
+        }
+      ],
+      "weight_sha256": "6f835f453fe70756cad7ae8c83aecbd90774b75f391c61f93f35a20490c69051",
+      "weights_file": "wide-qubit.npz"
+    },
+    {
+      "arm": "wide-qutrit",
+      "params": 17267,
+      "updates": 400,
+      "target_presentations": 153600,
+      "best_step": 400,
+      "train_seconds": 7.020857012000192,
+      "validation": {
+        "nll": 1.945432828079189,
+        "perplexity": 6.996659550463869,
+        "accuracy": 0.3999885712108802,
+        "targets": 52499
+      },
+      "test": {
+        "nll": 1.9254940451821043,
+        "perplexity": 6.858536255812508,
+        "accuracy": 0.40596963751690507,
+        "targets": 52499
+      },
+      "history": [
+        {
+          "step": 0,
+          "validation": {
+            "nll": 2.1062293340539426,
+            "perplexity": 8.217198484894098,
+            "accuracy": 0.36699746661841176,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 100,
+          "validation": {
+            "nll": 1.9926479016611445,
+            "perplexity": 7.334930244967256,
+            "accuracy": 0.38943598925693823,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 200,
+          "validation": {
+            "nll": 1.970795647376759,
+            "perplexity": 7.176384088601637,
+            "accuracy": 0.39303605782967294,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 300,
+          "validation": {
+            "nll": 1.9557553702361727,
+            "perplexity": 7.069256913670242,
+            "accuracy": 0.39789329320558486,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 400,
+          "validation": {
+            "nll": 1.945432828079189,
+            "perplexity": 6.996659550463869,
+            "accuracy": 0.3999885712108802,
+            "targets": 52499
+          }
+        }
+      ],
+      "weight_sha256": "27c7dc6866fd34601b1f393db1e3beeb20e03f68509ebf1c151ada9474868235",
+      "weights_file": "wide-qutrit.npz"
+    },
+    {
+      "arm": "wide-ququart",
+      "params": 17267,
+      "updates": 400,
+      "target_presentations": 153600,
+      "best_step": 400,
+      "train_seconds": 6.455422367000892,
+      "validation": {
+        "nll": 1.9454903209010341,
+        "perplexity": 6.997061819728602,
+        "accuracy": 0.3998933313015486,
+        "targets": 52499
+      },
+      "test": {
+        "nll": 1.925424569818615,
+        "perplexity": 6.858059773065229,
+        "accuracy": 0.4063125011904989,
+        "targets": 52499
+      },
+      "history": [
+        {
+          "step": 0,
+          "validation": {
+            "nll": 2.1062293340539426,
+            "perplexity": 8.217198484894098,
+            "accuracy": 0.36699746661841176,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 100,
+          "validation": {
+            "nll": 1.992601415223988,
+            "perplexity": 7.334589278118604,
+            "accuracy": 0.3893407493476066,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 200,
+          "validation": {
+            "nll": 1.9708648637130366,
+            "perplexity": 7.176880828807041,
+            "accuracy": 0.3926550981923465,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 300,
+          "validation": {
+            "nll": 1.9558230665959844,
+            "perplexity": 7.0697354928287215,
+            "accuracy": 0.3978361492599859,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 400,
+          "validation": {
+            "nll": 1.9454903209010341,
+            "perplexity": 6.997061819728602,
+            "accuracy": 0.3998933313015486,
+            "targets": 52499
+          }
+        }
+      ],
+      "weight_sha256": "5215c5aa9da4da903897c7f271dfc97b385ed9b8937a4aeba8cf15f663a83af7",
+      "weights_file": "wide-ququart.npz"
+    },
+    {
+      "arm": "r33-quantum",
+      "params": 17267,
+      "updates": 400,
+      "target_presentations": 153600,
+      "best_step": 400,
+      "train_seconds": 4.230621923001877,
+      "validation": {
+        "nll": 1.9438034070209036,
+        "perplexity": 6.985268329122976,
+        "accuracy": 0.40059810663060247,
+        "targets": 52499
+      },
+      "test": {
+        "nll": 1.923786663684061,
+        "perplexity": 6.846836109055032,
+        "accuracy": 0.40596963751690507,
+        "targets": 52499
+      },
+      "history": [
+        {
+          "step": 0,
+          "validation": {
+            "nll": 2.1062293340539426,
+            "perplexity": 8.217198484894098,
+            "accuracy": 0.36699746661841176,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 100,
+          "validation": {
+            "nll": 1.9919909435947272,
+            "perplexity": 7.3301130858852295,
+            "accuracy": 0.3895693251300025,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 200,
+          "validation": {
+            "nll": 1.969561167745046,
+            "perplexity": 7.167530454554725,
+            "accuracy": 0.39393131297739004,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 300,
+          "validation": {
+            "nll": 1.954114613300205,
+            "perplexity": 7.05766749166924,
+            "accuracy": 0.39924569991809367,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 400,
+          "validation": {
+            "nll": 1.9438034070209036,
+            "perplexity": 6.985268329122976,
+            "accuracy": 0.40059810663060247,
+            "targets": 52499
+          }
+        }
+      ],
+      "weight_sha256": "09fc1188714f90528aa4d0acac368fe3909dcb60037b84839b6b85418858bf6a",
+      "weights_file": "r33-quantum.npz"
+    },
+    {
+      "arm": "r33-classical",
+      "params": 17267,
+      "updates": 400,
+      "target_presentations": 153600,
+      "best_step": 400,
+      "train_seconds": 5.43583006699771,
+      "validation": {
+        "nll": 1.941871978253854,
+        "perplexity": 6.971789801524562,
+        "accuracy": 0.40038857883007295,
+        "targets": 52499
+      },
+      "test": {
+        "nll": 1.9219575007956196,
+        "perplexity": 6.834323577758792,
+        "accuracy": 0.40667441284595895,
+        "targets": 52499
+      },
+      "history": [
+        {
+          "step": 0,
+          "validation": {
+            "nll": 2.1062293340539426,
+            "perplexity": 8.217198484894098,
+            "accuracy": 0.36699746661841176,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 100,
+          "validation": {
+            "nll": 1.990781083914118,
+            "perplexity": 7.321250040210231,
+            "accuracy": 0.3891121735652108,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 200,
+          "validation": {
+            "nll": 1.9681638652969236,
+            "perplexity": 7.157522240582907,
+            "accuracy": 0.39341701746699936,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 300,
+          "validation": {
+            "nll": 1.9525682092798085,
+            "perplexity": 7.046761920668188,
+            "accuracy": 0.3982361568791786,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 400,
+          "validation": {
+            "nll": 1.941871978253854,
+            "perplexity": 6.971789801524562,
+            "accuracy": 0.40038857883007295,
+            "targets": 52499
+          }
+        }
+      ],
+      "weight_sha256": "2c361fbcc78ee85e03b04680fef33b8ffdee1de748c52772eccd39d2de20e08d",
+      "weights_file": "r33-classical.npz"
+    },
+    {
+      "arm": "gelu",
+      "params": 17269,
+      "updates": 400,
+      "target_presentations": 153600,
+      "best_step": 400,
+      "train_seconds": 4.188172483998983,
+      "validation": {
+        "nll": 1.9456570130348052,
+        "perplexity": 6.998228272109977,
+        "accuracy": 0.4000266671746128,
+        "targets": 52499
+      },
+      "test": {
+        "nll": 1.9256056582412333,
+        "perplexity": 6.859301800746778,
+        "accuracy": 0.4061220213718357,
+        "targets": 52499
+      },
+      "history": [
+        {
+          "step": 0,
+          "validation": {
+            "nll": 2.1062293340539426,
+            "perplexity": 8.217198484894098,
+            "accuracy": 0.36699746661841176,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 100,
+          "validation": {
+            "nll": 1.9928321913021054,
+            "perplexity": 7.336282121193141,
+            "accuracy": 0.38945503723880454,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 200,
+          "validation": {
+            "nll": 1.9709304802459369,
+            "perplexity": 7.17735176629454,
+            "accuracy": 0.3926170022286139,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 300,
+          "validation": {
+            "nll": 1.9559203693343281,
+            "perplexity": 7.070423430920127,
+            "accuracy": 0.39749328558639213,
+            "targets": 52499
+          }
+        },
+        {
+          "step": 400,
+          "validation": {
+            "nll": 1.9456570130348052,
+            "perplexity": 6.998228272109977,
+            "accuracy": 0.4000266671746128,
+            "targets": 52499
+          }
+        }
+      ],
+      "weight_sha256": "da4e90e8f5faa2c302a07bff1e7a9932f37135c4c2c6114009d0c84ca5431c1d",
+      "weights_file": "gelu.npz"
+    }
+  ]
+}
