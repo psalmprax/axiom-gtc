@@ -4,7 +4,7 @@ import numpy as np
 from axiom_gtc.r36_qsvt import coherent_extraction_matrix
 from axiom_gtc.r36_qsvt_gates import (
     gate_matrix,gray_multiplex_rz,synthesize_signed_chart,signed_chart_values,gate_counts,
-    optimize_cnot_runs)
+    optimize_cnot_runs,synthesize_directional_chart)
 class R36GateTests(unittest.TestCase):
     def test_uniform_multiplex(self):
         angles=np.array([.01,.31,-.67,1.3])
@@ -28,6 +28,19 @@ class R36GateTests(unittest.TestCase):
         ref=coherent_extraction_matrix(np.diag(signed_chart_values(s)),p)
         n,g=synthesize_signed_chart(s,p,factored=True)
         np.testing.assert_allclose(gate_matrix(n,g),ref,atol=1e-12)
+    def test_positive_directional_odd_chart(self):
+        for s in ([1.],[.99,.3,.04],[.7,0.,.1,.2]):
+            with self.subTest(singular=s):
+                vals=signed_chart_values(s);m=len(vals)//2;p=[.12,.33,-.1,.42]
+                n0,g0=synthesize_signed_chart(s,p)
+                n1,g1=synthesize_directional_chart(s,p)
+                signed=gate_matrix(n0,g0)[:2*m,:2*m]
+                pos=gate_matrix(n1,g1)[:m,:m]
+                self.assertEqual(n0-n1,1)
+                np.testing.assert_allclose(pos,(signed[:m,:m]-signed[m:,m:])/2,atol=1e-12)
+                self.assertLessEqual(gate_counts(g1).get('CNOT',0),gate_counts(g0).get('CNOT',0))
+        with self.assertRaises(ValueError):synthesize_directional_chart([.3,.7],[.1,.2,.3])
+
     def test_bounds(self):
         with self.assertRaises(ValueError):synthesize_signed_chart([1.2],[0.,0.])
         with self.assertRaises(ValueError):gate_matrix(9,[])

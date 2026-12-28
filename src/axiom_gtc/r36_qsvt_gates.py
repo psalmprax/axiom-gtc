@@ -121,3 +121,28 @@ def gate_matrix(wires,gates):
         elif op=='X':U[low]=b;U[high]=a
         else:raise ValueError(f"unknown gate {op}")
     return U
+
+
+def synthesize_directional_chart(singular, phases):
+    """Compile the selected odd left-to-right block on positive modes only.
+
+    The output is not the complete signed-dilation unitary. Its isometry
+    transfer V p(S) U^T equals the directional odd block of that dilation.
+    """
+    vals=signed_chart_values(singular);values=vals[:len(vals)//2]
+    p=np.asarray(phases,dtype=float)
+    if p.ndim!=1 or not 2<=len(p)<=64 or not np.isfinite(p).all() or (len(p)-1)%2!=1:
+        raise ValueError("directional route requires finite odd-degree phase sequence")
+    q=int(math.log2(len(values)));signal=q;branch=q+1
+    gates=[('H',branch)]
+    def phase(phi):
+        gates.extend([('CNOT',branch,signal),('Rz',signal,float(-2*phi)),('CNOT',branch,signal)])
+    def oracle():
+        gates.extend([('H',signal),('CNOT',branch,signal)])
+        gates.extend(gray_multiplex_rz(-2*np.arccos(values),list(range(q)),signal))
+        gates.extend([('CNOT',branch,signal),('H',signal)])
+    phase(p[-1])
+    for phi in p[-2::-1]:
+        oracle();phase(phi)
+    gates.append(('H',branch))
+    return q+2,optimize_cnot_runs(gates)
