@@ -1,0 +1,10 @@
+{
+ "base": "d6e0701739f656cbf6621bc8d2aef46f31ce4aa4",
+ "algorithm": "Binary max-XORSAT DQI: Hamming-weight superposition, phase encoding, syndrome XOR, coherent reversible decoder XOR, residual-zero postselection, Walsh-Hadamard",
+ "geometry": "GF(2^r) syndrome columns (a,a^3), nonzero a, degree ell=2; full r=3,4,5,6 using irreducible p=0xb,0x13,0x25,0x43; compare independent exact syndrome enumeration, prove no weight<=2 collisions",
+ "fixtures": [{"r":3,"m":7,"rhs_seeds":[36031,36032,36033]}, {"r":4,"m":15,"rhs_seeds":[36041,36042,36043]}, {"r":5,"m":31,"rhs_seeds":[36051,36052,36053]}, {"r":6,"m":63,"rhs_seeds":[36061,36062,36063]}],
+ "controls": "Polynomial amplitudes independently evaluated by Krawtchouk sums on all 2^(2r) assignments; actual dense register simulation r=3; collision control repeated syndrome column and canonical decode with postselection; coherent signs versus incoherent mixture; exact exhaustive optimizer and fixed multistart greedy, uniform sample; no reselecting seed or coefficients",
+ "decoder_geometry": "Compare literal equality-control syndrome dictionary circuit against exact field identity circuit with shared t XOR s^3 and GF linear membership checks, both on all 2^(2r) syndrome inputs. Count logical X,CX,CCX,MCX by control size and clean-ancilla Toffoli decomposition model. No claim of whole DQI gate reduction unless state prep, final transform and decoder counted distinctly; do not compare scratch model to 900-qubit competition result.",
+ "sampling": "All probabilities evaluated exactly to floating tolerance 1e-10; draw 4096 independent DQI and uniform samples with seeds seed+10000 and seed+20000; greedy fixed 32 random restarts seed+30000; report all including losses against classical exact optimum",
+ "acceptance": "Every exact decode map agrees, including invalid syndrome -> zero; clean scratch restored; dense-state amplitudes and independent polynomial match; no physical speedup or universal quantum advantage claims"
+}
