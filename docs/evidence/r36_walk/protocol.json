@@ -1,0 +1,21 @@
+{
+  "scope": "Fixed R36 coined quantum-walk regression and constraint search protocol, frozen before outcome measurement; simulation only, not hardware. Marked-coin SKW walk on the hypercube; exact symmetry quotient for block-Hamming predicates; classical explicit and oracle comparisons.",
+  "initial_state": "uniform directed-edge amplitude, complex128",
+  "walk_schedule": "round(pi/(2*sqrt(2))*sqrt(2^n/M)), or 0 if all marked, 24 steps if no marks; trace through ceil(1.6*sqrt(2^n/M)) for predetermined diagnostic peak, not used as selected algorithm",
+  "dense_limit": 14,
+  "cases": [
+    {"id":"single-6", "groups":[6], "anchor":45,"marked":[[0]]},
+    {"id":"single-10", "groups":[10], "anchor":731,"marked":[[0]]},
+    {"id":"single-14", "groups":[14], "anchor":12193,"marked":[[0]]},
+    {"id":"two-separated-10", "groups":[5,5], "anchor":393,"marked":[[0,0],[5,0]]},
+    {"id":"two-antipodal-12", "groups":[6,6], "anchor":2029,"marked":[[0,0],[6,6]]},
+    {"id":"balanced-10", "groups":[5,5], "anchor":863,"marked":[[2,3]]},
+    {"id":"heterogeneous-13", "groups":[3,4,6], "anchor":5237,"marked":[[1,2,4],[2,1,2]]},
+    {"id":"no-solution-8", "groups":[3,5], "anchor":137,"marked":[]},
+    {"id":"single-20", "groups":[20], "anchor":776133,"marked":[[0]]},
+    {"id":"single-28", "groups":[28], "anchor":165276319,"marked":[[0]]},
+    {"id":"constraint-64", "groups":[16,24,24], "anchor":12345678901234567890,"marked":[[8,12,12],[4,12,18]]}
+  ],
+  "controls": ["dense full complex amplitude trajectories at n<=14", "incoherent classical walk with same squared transition matrix and uniform start", "Grover amplitude amplification formula", "opaque oracle exhaustive random-order expected checks", "explicit marked-cell backtracking with feasibility pruning", "reject non-invariant dense marking", "unitary norm preservation and exact edge-lumping multiplicities", "all-marked small control in tests"],
+  "oracle_accounting": "One controlled phase oracle per coherent walk step, plus one final membership verification per sample; Grover one phase query per step; reversible bit predicate compute-uncompute may require two calls per phase oracle. Dense simulator evaluates known oracle table; quotient requires certified structural oracle and cannot recover hidden marks without prior structure. Grover and walk diagnostics are algorithmic oracle-model counts, not measured physical speed."
+}

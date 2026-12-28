@@ -1,0 +1,41 @@
+{
+  "scope": "Local Python-traced allocations including Python metadata and NumPy tracemalloc-registered buffers; not total process RSS, no hardware memory claim or comparison against optimized sparse/tensor simulators. Fixed eight steps with same initial state.",
+  "rows": [
+    {
+      "id": "single-14",
+      "orbit": {
+        "steps": 8,
+        "setup_seconds_traced": 0.0016374569999015876,
+        "setup_current_bytes": 10820,
+        "setup_peak_bytes": 11428,
+        "stepping_seconds_traced": 0.0002755650000381138,
+        "stepping_current_bytes": 11204,
+        "stepping_peak_bytes": 13532,
+        "explicit_state_bytes": 448
+      },
+      "dense": {
+        "steps": 8,
+        "setup_seconds_traced": 0.08624563900002613,
+        "setup_current_bytes": 5653816,
+        "setup_peak_bytes": 5654064,
+        "stepping_seconds_traced": 0.04925261500000033,
+        "stepping_current_bytes": 5654814,
+        "stepping_peak_bytes": 13063686,
+        "explicit_state_bytes": 3670016
+      }
+    },
+    {
+      "id": "constraint-64",
+      "orbit": {
+        "steps": 8,
+        "setup_seconds_traced": 1.4619620490000216,
+        "setup_current_bytes": 15196564,
+        "setup_peak_bytes": 16666868,
+        "stepping_seconds_traced": 0.007152739000048314,
+        "stepping_current_bytes": 15196676,
+        "stepping_peak_bytes": 17312604,
+        "explicit_state_bytes": 972800
+      }
+    }
+  ]
+}

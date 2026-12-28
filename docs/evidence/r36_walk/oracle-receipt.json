@@ -1,0 +1,398 @@
+{
+  "scope": "Bit-level reversible counter compute/uncompute emulation and independent padded coin-register gate algebra. Cost census in logical multi-controlled gates; no elementary native gate cost or hardware claim.",
+  "protocol_sha256": "e4e0d19080814f179aac516fb3476f291bab06caea09da586cf61c66446522bd",
+  "implementation_sha256": "7a85903ba017f17079d20b1fa5341a656c4fbfa05242f6039e95242a6e378d25",
+  "script_sha256": "10a041a098f59f73799a9d32e9fd711c24f79ff5360d51f2355010c13a0efd79",
+  "rows": [
+    {
+      "id": "single-6",
+      "reversible_membership_checks": 65,
+      "all_vertices_checked": true,
+      "all_checks_passed": true,
+      "padded_gate_algebra_steps": 5,
+      "max_padded_amplitude_error": 1.249000902703301e-16,
+      "max_invalid_coin_amplitude": 0.0,
+      "logical_cost": {
+        "counter_widths": [
+          3
+        ],
+        "clean_counter_ancillas": 3,
+        "data_qubits": 6,
+        "coin_qubits": 3,
+        "walk_qubits_before_decomposition": 12,
+        "counter_compute_uncompute_mcx_by_controls": {
+          "1": 12,
+          "2": 12,
+          "3": 12
+        },
+        "orientation_x_per_phase_query": 8,
+        "marked_cell_phase_count": 1,
+        "walk_phase_equality_bits": 6,
+        "grover_phase_equality_bits": 3,
+        "walk_shift_mcx_count": 6,
+        "walk_shift_mcx_controls": 3,
+        "walk_coin_uniform_preparation_calls_per_step": 2,
+        "walk_coin_zero_reflection_per_step": 1,
+        "uniform_coin_preparation_exact_hadamards_if_power_of_two": null,
+        "grover_diffusion_reflection_bits": 6,
+        "scope": "logical controlled X/phase primitives, negative controls supported; no native gate/depth/ancilla decomposition or arbitrary exact coin-preparation cost"
+      }
+    },
+    {
+      "id": "single-10",
+      "reversible_membership_checks": 1025,
+      "all_vertices_checked": true,
+      "all_checks_passed": true,
+      "padded_gate_algebra_steps": 5,
+      "max_padded_amplitude_error": 1.7433755170605403e-17,
+      "max_invalid_coin_amplitude": 0.0,
+      "logical_cost": {
+        "counter_widths": [
+          4
+        ],
+        "clean_counter_ancillas": 4,
+        "data_qubits": 10,
+        "coin_qubits": 4,
+        "walk_qubits_before_decomposition": 18,
+        "counter_compute_uncompute_mcx_by_controls": {
+          "1": 20,
+          "2": 20,
+          "3": 20,
+          "4": 20
+        },
+        "orientation_x_per_phase_query": 14,
+        "marked_cell_phase_count": 1,
+        "walk_phase_equality_bits": 8,
+        "grover_phase_equality_bits": 4,
+        "walk_shift_mcx_count": 10,
+        "walk_shift_mcx_controls": 4,
+        "walk_coin_uniform_preparation_calls_per_step": 2,
+        "walk_coin_zero_reflection_per_step": 1,
+        "uniform_coin_preparation_exact_hadamards_if_power_of_two": null,
+        "grover_diffusion_reflection_bits": 10,
+        "scope": "logical controlled X/phase primitives, negative controls supported; no native gate/depth/ancilla decomposition or arbitrary exact coin-preparation cost"
+      }
+    },
+    {
+      "id": "single-14",
+      "reversible_membership_checks": 16385,
+      "all_vertices_checked": true,
+      "all_checks_passed": true,
+      "padded_gate_algebra_steps": 0,
+      "max_padded_amplitude_error": null,
+      "max_invalid_coin_amplitude": null,
+      "logical_cost": {
+        "counter_widths": [
+          4
+        ],
+        "clean_counter_ancillas": 4,
+        "data_qubits": 14,
+        "coin_qubits": 4,
+        "walk_qubits_before_decomposition": 22,
+        "counter_compute_uncompute_mcx_by_controls": {
+          "1": 28,
+          "2": 28,
+          "3": 28,
+          "4": 28
+        },
+        "orientation_x_per_phase_query": 16,
+        "marked_cell_phase_count": 1,
+        "walk_phase_equality_bits": 8,
+        "grover_phase_equality_bits": 4,
+        "walk_shift_mcx_count": 14,
+        "walk_shift_mcx_controls": 4,
+        "walk_coin_uniform_preparation_calls_per_step": 2,
+        "walk_coin_zero_reflection_per_step": 1,
+        "uniform_coin_preparation_exact_hadamards_if_power_of_two": null,
+        "grover_diffusion_reflection_bits": 14,
+        "scope": "logical controlled X/phase primitives, negative controls supported; no native gate/depth/ancilla decomposition or arbitrary exact coin-preparation cost"
+      }
+    },
+    {
+      "id": "two-separated-10",
+      "reversible_membership_checks": 1026,
+      "all_vertices_checked": true,
+      "all_checks_passed": true,
+      "padded_gate_algebra_steps": 5,
+      "max_padded_amplitude_error": 1.7433755170605403e-17,
+      "max_invalid_coin_amplitude": 0.0,
+      "logical_cost": {
+        "counter_widths": [
+          3,
+          3
+        ],
+        "clean_counter_ancillas": 6,
+        "data_qubits": 10,
+        "coin_qubits": 4,
+        "walk_qubits_before_decomposition": 20,
+        "counter_compute_uncompute_mcx_by_controls": {
+          "1": 20,
+          "2": 20,
+          "3": 20
+        },
+        "orientation_x_per_phase_query": 8,
+        "marked_cell_phase_count": 2,
+        "walk_phase_equality_bits": 10,
+        "grover_phase_equality_bits": 6,
+        "walk_shift_mcx_count": 10,
+        "walk_shift_mcx_controls": 4,
+        "walk_coin_uniform_preparation_calls_per_step": 2,
+        "walk_coin_zero_reflection_per_step": 1,
+        "uniform_coin_preparation_exact_hadamards_if_power_of_two": null,
+        "grover_diffusion_reflection_bits": 10,
+        "scope": "logical controlled X/phase primitives, negative controls supported; no native gate/depth/ancilla decomposition or arbitrary exact coin-preparation cost"
+      }
+    },
+    {
+      "id": "two-antipodal-12",
+      "reversible_membership_checks": 4098,
+      "all_vertices_checked": true,
+      "all_checks_passed": true,
+      "padded_gate_algebra_steps": 0,
+      "max_padded_amplitude_error": null,
+      "max_invalid_coin_amplitude": null,
+      "logical_cost": {
+        "counter_widths": [
+          3,
+          3
+        ],
+        "clean_counter_ancillas": 6,
+        "data_qubits": 12,
+        "coin_qubits": 4,
+        "walk_qubits_before_decomposition": 22,
+        "counter_compute_uncompute_mcx_by_controls": {
+          "1": 24,
+          "2": 24,
+          "3": 24
+        },
+        "orientation_x_per_phase_query": 18,
+        "marked_cell_phase_count": 2,
+        "walk_phase_equality_bits": 10,
+        "grover_phase_equality_bits": 6,
+        "walk_shift_mcx_count": 12,
+        "walk_shift_mcx_controls": 4,
+        "walk_coin_uniform_preparation_calls_per_step": 2,
+        "walk_coin_zero_reflection_per_step": 1,
+        "uniform_coin_preparation_exact_hadamards_if_power_of_two": null,
+        "grover_diffusion_reflection_bits": 12,
+        "scope": "logical controlled X/phase primitives, negative controls supported; no native gate/depth/ancilla decomposition or arbitrary exact coin-preparation cost"
+      }
+    },
+    {
+      "id": "balanced-10",
+      "reversible_membership_checks": 1025,
+      "all_vertices_checked": true,
+      "all_checks_passed": true,
+      "padded_gate_algebra_steps": 5,
+      "max_padded_amplitude_error": 1.7433755170605403e-17,
+      "max_invalid_coin_amplitude": 0.0,
+      "logical_cost": {
+        "counter_widths": [
+          3,
+          3
+        ],
+        "clean_counter_ancillas": 6,
+        "data_qubits": 10,
+        "coin_qubits": 4,
+        "walk_qubits_before_decomposition": 20,
+        "counter_compute_uncompute_mcx_by_controls": {
+          "1": 20,
+          "2": 20,
+          "3": 20
+        },
+        "orientation_x_per_phase_query": 16,
+        "marked_cell_phase_count": 1,
+        "walk_phase_equality_bits": 10,
+        "grover_phase_equality_bits": 6,
+        "walk_shift_mcx_count": 10,
+        "walk_shift_mcx_controls": 4,
+        "walk_coin_uniform_preparation_calls_per_step": 2,
+        "walk_coin_zero_reflection_per_step": 1,
+        "uniform_coin_preparation_exact_hadamards_if_power_of_two": null,
+        "grover_diffusion_reflection_bits": 10,
+        "scope": "logical controlled X/phase primitives, negative controls supported; no native gate/depth/ancilla decomposition or arbitrary exact coin-preparation cost"
+      }
+    },
+    {
+      "id": "heterogeneous-13",
+      "reversible_membership_checks": 8194,
+      "all_vertices_checked": true,
+      "all_checks_passed": true,
+      "padded_gate_algebra_steps": 0,
+      "max_padded_amplitude_error": null,
+      "max_invalid_coin_amplitude": null,
+      "logical_cost": {
+        "counter_widths": [
+          2,
+          3,
+          3
+        ],
+        "clean_counter_ancillas": 8,
+        "data_qubits": 13,
+        "coin_qubits": 4,
+        "walk_qubits_before_decomposition": 25,
+        "counter_compute_uncompute_mcx_by_controls": {
+          "1": 26,
+          "2": 26,
+          "3": 20
+        },
+        "orientation_x_per_phase_query": 14,
+        "marked_cell_phase_count": 2,
+        "walk_phase_equality_bits": 12,
+        "grover_phase_equality_bits": 8,
+        "walk_shift_mcx_count": 13,
+        "walk_shift_mcx_controls": 4,
+        "walk_coin_uniform_preparation_calls_per_step": 2,
+        "walk_coin_zero_reflection_per_step": 1,
+        "uniform_coin_preparation_exact_hadamards_if_power_of_two": null,
+        "grover_diffusion_reflection_bits": 13,
+        "scope": "logical controlled X/phase primitives, negative controls supported; no native gate/depth/ancilla decomposition or arbitrary exact coin-preparation cost"
+      }
+    },
+    {
+      "id": "no-solution-8",
+      "reversible_membership_checks": 256,
+      "all_vertices_checked": true,
+      "all_checks_passed": true,
+      "padded_gate_algebra_steps": 5,
+      "max_padded_amplitude_error": 3.1031676915590914e-17,
+      "max_invalid_coin_amplitude": 0.0,
+      "logical_cost": {
+        "counter_widths": [
+          2,
+          3
+        ],
+        "clean_counter_ancillas": 5,
+        "data_qubits": 8,
+        "coin_qubits": 3,
+        "walk_qubits_before_decomposition": 16,
+        "counter_compute_uncompute_mcx_by_controls": {
+          "1": 16,
+          "2": 16,
+          "3": 10
+        },
+        "orientation_x_per_phase_query": 6,
+        "marked_cell_phase_count": 0,
+        "walk_phase_equality_bits": 8,
+        "grover_phase_equality_bits": 5,
+        "walk_shift_mcx_count": 8,
+        "walk_shift_mcx_controls": 3,
+        "walk_coin_uniform_preparation_calls_per_step": 2,
+        "walk_coin_zero_reflection_per_step": 1,
+        "uniform_coin_preparation_exact_hadamards_if_power_of_two": 3,
+        "grover_diffusion_reflection_bits": 8,
+        "scope": "logical controlled X/phase primitives, negative controls supported; no native gate/depth/ancilla decomposition or arbitrary exact coin-preparation cost"
+      }
+    },
+    {
+      "id": "single-20",
+      "reversible_membership_checks": 516,
+      "all_vertices_checked": false,
+      "all_checks_passed": true,
+      "padded_gate_algebra_steps": 0,
+      "max_padded_amplitude_error": null,
+      "max_invalid_coin_amplitude": null,
+      "logical_cost": {
+        "counter_widths": [
+          5
+        ],
+        "clean_counter_ancillas": 5,
+        "data_qubits": 20,
+        "coin_qubits": 5,
+        "walk_qubits_before_decomposition": 30,
+        "counter_compute_uncompute_mcx_by_controls": {
+          "1": 40,
+          "2": 40,
+          "3": 40,
+          "4": 40,
+          "5": 40
+        },
+        "orientation_x_per_phase_query": 26,
+        "marked_cell_phase_count": 1,
+        "walk_phase_equality_bits": 10,
+        "grover_phase_equality_bits": 5,
+        "walk_shift_mcx_count": 20,
+        "walk_shift_mcx_controls": 5,
+        "walk_coin_uniform_preparation_calls_per_step": 2,
+        "walk_coin_zero_reflection_per_step": 1,
+        "uniform_coin_preparation_exact_hadamards_if_power_of_two": null,
+        "grover_diffusion_reflection_bits": 20,
+        "scope": "logical controlled X/phase primitives, negative controls supported; no native gate/depth/ancilla decomposition or arbitrary exact coin-preparation cost"
+      }
+    },
+    {
+      "id": "single-28",
+      "reversible_membership_checks": 516,
+      "all_vertices_checked": false,
+      "all_checks_passed": true,
+      "padded_gate_algebra_steps": 0,
+      "max_padded_amplitude_error": null,
+      "max_invalid_coin_amplitude": null,
+      "logical_cost": {
+        "counter_widths": [
+          5
+        ],
+        "clean_counter_ancillas": 5,
+        "data_qubits": 28,
+        "coin_qubits": 5,
+        "walk_qubits_before_decomposition": 38,
+        "counter_compute_uncompute_mcx_by_controls": {
+          "1": 56,
+          "2": 56,
+          "3": 56,
+          "4": 56,
+          "5": 56
+        },
+        "orientation_x_per_phase_query": 36,
+        "marked_cell_phase_count": 1,
+        "walk_phase_equality_bits": 10,
+        "grover_phase_equality_bits": 5,
+        "walk_shift_mcx_count": 28,
+        "walk_shift_mcx_controls": 5,
+        "walk_coin_uniform_preparation_calls_per_step": 2,
+        "walk_coin_zero_reflection_per_step": 1,
+        "uniform_coin_preparation_exact_hadamards_if_power_of_two": null,
+        "grover_diffusion_reflection_bits": 28,
+        "scope": "logical controlled X/phase primitives, negative controls supported; no native gate/depth/ancilla decomposition or arbitrary exact coin-preparation cost"
+      }
+    },
+    {
+      "id": "constraint-64",
+      "reversible_membership_checks": 517,
+      "all_vertices_checked": false,
+      "all_checks_passed": true,
+      "padded_gate_algebra_steps": 0,
+      "max_padded_amplitude_error": null,
+      "max_invalid_coin_amplitude": null,
+      "logical_cost": {
+        "counter_widths": [
+          5,
+          5,
+          5
+        ],
+        "clean_counter_ancillas": 15,
+        "data_qubits": 64,
+        "coin_qubits": 6,
+        "walk_qubits_before_decomposition": 85,
+        "counter_compute_uncompute_mcx_by_controls": {
+          "1": 128,
+          "2": 128,
+          "3": 128,
+          "4": 128,
+          "5": 128
+        },
+        "orientation_x_per_phase_query": 64,
+        "marked_cell_phase_count": 2,
+        "walk_phase_equality_bits": 21,
+        "grover_phase_equality_bits": 15,
+        "walk_shift_mcx_count": 64,
+        "walk_shift_mcx_controls": 6,
+        "walk_coin_uniform_preparation_calls_per_step": 2,
+        "walk_coin_zero_reflection_per_step": 1,
+        "uniform_coin_preparation_exact_hadamards_if_power_of_two": 6,
+        "grover_diffusion_reflection_bits": 64,
+        "scope": "logical controlled X/phase primitives, negative controls supported; no native gate/depth/ancilla decomposition or arbitrary exact coin-preparation cost"
+      }
+    }
+  ]
+}
