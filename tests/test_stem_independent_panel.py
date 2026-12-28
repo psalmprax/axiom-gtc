@@ -55,6 +55,12 @@ class IndependentPanelTests(unittest.TestCase):
             self.assertLessEqual(row["nodes"],128)
 
     def test_actual_native_checkpoint_replay(self):
+        try:
+            import torch
+        except ModuleNotFoundError as exc:
+            if exc.name != "torch":
+                raise
+            self.skipTest("optional CPU PyTorch required for trained-checkpoint replay")
         from stem_independent_benchmark import models
         from stem_native_ranker_fresh import lazy_rank
         rank,_=lazy_rank(models()["hybrid_261264"])

@@ -65,3 +65,15 @@ collected without collection errors). Six archived STEM modules require
 optional CPU PyTorch; they now skip explicitly when Torch is unavailable
 and are targeted by the existing Torch-installed CI evidence job. This is
 not an assertion that the unavailable local Torch tests or hosted CI ran.
+
+The broader live-suite run started before the optional-dependency and
+host-warp-test corrections finished. It reported 806 passed, 372 skipped,
+3,090 subtests passed, six missing-Torch collection errors, one missing-Torch
+trained-checkpoint replay, and one 90-second host-only packed-warp timeout.
+Both historical failures were gone. The final fixes make the seven
+Torch-dependent paths explicit skips on a NumPy-only host and retain
+their execution in the Torch-enabled CI job. The original host warp test
+passed an isolated rerun; the harness then removed extra empty warps while
+retaining all input dimensions, 17 rows, partial tail tiles and a fully
+empty warp. The updated test also passed. No final full-suite all-pass
+or hosted CI claim is made.
