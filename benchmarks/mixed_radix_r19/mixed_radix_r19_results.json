@@ -1,0 +1,3460 @@
+{
+  "scope": "Classical gate-level verification of exact qubit-only reversible circuits, not physical QEC or physical gate performance.",
+  "rows": [
+    {
+      "a": 10,
+      "q": 3,
+      "data_wires": 12,
+      "modulus": 3072,
+      "control_wires": 3,
+      "operations": 1,
+      "workload": "shifts",
+      "rounds": 1,
+      "seed": 1000,
+      "program": [
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 2
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 15,
+          "counts": {
+            "X": 0,
+            "CX": 5,
+            "CCX": 10,
+            "Z": 0,
+            "CZ": 0,
+            "CCZ": 0
+          },
+          "toffoli_like": 10,
+          "t_count_proxy": 70,
+          "logical_depth": 15,
+          "scratch": 4,
+          "active_wires": 19,
+          "score": 75,
+          "standard_qasm_instructions": 15,
+          "standard_qasm_depth": 15,
+          "compile_seconds": 0.0011250760001075832,
+          "verification": "passed"
+        },
+        "crt": {
+          "gates": 73,
+          "counts": {
+            "X": 0,
+            "CX": 25,
+            "CCX": 48,
+            "Z": 0,
+            "CZ": 0,
+            "CCZ": 0
+          },
+          "toffoli_like": 48,
+          "t_count_proxy": 336,
+          "logical_depth": 63,
+          "scratch": 3,
+          "active_wires": 18,
+          "score": 361,
+          "standard_qasm_instructions": 73,
+          "standard_qasm_depth": 63,
+          "compile_seconds": 0.00014375800014931883,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 15,
+          "counts": {
+            "X": 0,
+            "CX": 5,
+            "CCX": 10,
+            "Z": 0,
+            "CZ": 0,
+            "CCZ": 0
+          },
+          "toffoli_like": 10,
+          "t_count_proxy": 70,
+          "logical_depth": 15,
+          "scratch": 4,
+          "active_wires": 19,
+          "score": 75,
+          "standard_qasm_instructions": 15,
+          "standard_qasm_depth": 15,
+          "compile_seconds": 0.00025712899991958693,
+          "verification": "passed"
+        }
+      },
+      "validation": "exhaustive signed basis map, including invalid padding",
+      "basis_inputs": 32768
+    },
+    {
+      "a": 10,
+      "q": 3,
+      "data_wires": 12,
+      "modulus": 3072,
+      "control_wires": 3,
+      "operations": 12,
+      "workload": "shifts",
+      "rounds": 12,
+      "seed": 1001,
+      "program": [
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 2
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 198,
+          "counts": {
+            "X": 0,
+            "CX": 66,
+            "CCX": 132,
+            "Z": 0,
+            "CZ": 0,
+            "CCZ": 0
+          },
+          "toffoli_like": 132,
+          "t_count_proxy": 924,
+          "logical_depth": 191,
+          "scratch": 10,
+          "active_wires": 25,
+          "score": 990,
+          "standard_qasm_instructions": 198,
+          "standard_qasm_depth": 191,
+          "compile_seconds": 0.0009156559999610181,
+          "verification": "passed"
+        },
+        "crt": {
+          "gates": 236,
+          "counts": {
+            "X": 0,
+            "CX": 84,
+            "CCX": 152,
+            "Z": 0,
+            "CZ": 0,
+            "CCZ": 0
+          },
+          "toffoli_like": 152,
+          "t_count_proxy": 1064,
+          "logical_depth": 180,
+          "scratch": 9,
+          "active_wires": 24,
+          "score": 1148,
+          "standard_qasm_instructions": 236,
+          "standard_qasm_depth": 180,
+          "compile_seconds": 0.0004953730001489021,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 198,
+          "counts": {
+            "X": 0,
+            "CX": 66,
+            "CCX": 132,
+            "Z": 0,
+            "CZ": 0,
+            "CCZ": 0
+          },
+          "toffoli_like": 132,
+          "t_count_proxy": 924,
+          "logical_depth": 191,
+          "scratch": 10,
+          "active_wires": 25,
+          "score": 990,
+          "standard_qasm_instructions": 198,
+          "standard_qasm_depth": 191,
+          "compile_seconds": 0.0017382280000219907,
+          "verification": "passed"
+        }
+      },
+      "validation": "exhaustive signed basis map, including invalid padding",
+      "basis_inputs": 32768
+    },
+    {
+      "a": 10,
+      "q": 3,
+      "data_wires": 12,
+      "modulus": 3072,
+      "control_wires": 3,
+      "operations": 64,
+      "workload": "shifts",
+      "rounds": 64,
+      "seed": 1002,
+      "program": [
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 4,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 4,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 4,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 4,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 4,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 1
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 1206,
+          "counts": {
+            "X": 0,
+            "CX": 402,
+            "CCX": 804,
+            "Z": 0,
+            "CZ": 0,
+            "CCZ": 0
+          },
+          "toffoli_like": 804,
+          "t_count_proxy": 5628,
+          "logical_depth": 1167,
+          "scratch": 10,
+          "active_wires": 25,
+          "score": 6030,
+          "standard_qasm_instructions": 1206,
+          "standard_qasm_depth": 1167,
+          "compile_seconds": 0.0032731580001836846,
+          "verification": "passed"
+        },
+        "crt": {
+          "gates": 1146,
+          "counts": {
+            "X": 0,
+            "CX": 422,
+            "CCX": 724,
+            "Z": 0,
+            "CZ": 0,
+            "CCZ": 0
+          },
+          "toffoli_like": 724,
+          "t_count_proxy": 5068,
+          "logical_depth": 922,
+          "scratch": 9,
+          "active_wires": 24,
+          "score": 5490,
+          "standard_qasm_instructions": 1146,
+          "standard_qasm_depth": 922,
+          "compile_seconds": 0.0021214319999671716,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 1146,
+          "counts": {
+            "X": 0,
+            "CX": 422,
+            "CCX": 724,
+            "Z": 0,
+            "CZ": 0,
+            "CCZ": 0
+          },
+          "toffoli_like": 724,
+          "t_count_proxy": 5068,
+          "logical_depth": 922,
+          "scratch": 9,
+          "active_wires": 24,
+          "score": 5490,
+          "standard_qasm_instructions": 1146,
+          "standard_qasm_depth": 922,
+          "compile_seconds": 0.013834000000088054,
+          "verification": "passed"
+        }
+      },
+      "validation": "exhaustive signed basis map, including invalid padding",
+      "basis_inputs": 32768
+    },
+    {
+      "a": 10,
+      "q": 3,
+      "data_wires": 12,
+      "modulus": 3072,
+      "control_wires": 3,
+      "operations": 28,
+      "workload": "phase",
+      "rounds": 12,
+      "seed": 1003,
+      "program": [
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 3,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 8,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 3,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 2,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 932,
+          "counts": {
+            "X": 34,
+            "CX": 294,
+            "CCX": 588,
+            "Z": 0,
+            "CZ": 12,
+            "CCZ": 4
+          },
+          "toffoli_like": 592,
+          "t_count_proxy": 4144,
+          "logical_depth": 807,
+          "scratch": 7,
+          "active_wires": 22,
+          "score": 4484,
+          "standard_qasm_instructions": 940,
+          "standard_qasm_depth": 807,
+          "compile_seconds": 0.0019244850000177394,
+          "verification": "passed"
+        },
+        "crt": {
+          "gates": 250,
+          "counts": {
+            "X": 34,
+            "CX": 74,
+            "CCX": 126,
+            "Z": 0,
+            "CZ": 12,
+            "CCZ": 4
+          },
+          "toffoli_like": 130,
+          "t_count_proxy": 910,
+          "logical_depth": 157,
+          "scratch": 6,
+          "active_wires": 21,
+          "score": 1030,
+          "standard_qasm_instructions": 258,
+          "standard_qasm_depth": 157,
+          "compile_seconds": 0.0008947660001012991,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 250,
+          "counts": {
+            "X": 34,
+            "CX": 74,
+            "CCX": 126,
+            "Z": 0,
+            "CZ": 12,
+            "CCZ": 4
+          },
+          "toffoli_like": 130,
+          "t_count_proxy": 910,
+          "logical_depth": 157,
+          "scratch": 6,
+          "active_wires": 21,
+          "score": 1030,
+          "standard_qasm_instructions": 258,
+          "standard_qasm_depth": 157,
+          "compile_seconds": 0.004848972999980106,
+          "verification": "passed"
+        }
+      },
+      "validation": "exhaustive signed basis map, including invalid padding",
+      "basis_inputs": 32768
+    },
+    {
+      "a": 10,
+      "q": 3,
+      "data_wires": 12,
+      "modulus": 3072,
+      "control_wires": 3,
+      "operations": 56,
+      "workload": "phase",
+      "rounds": 24,
+      "seed": 1004,
+      "program": [
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 9,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 2,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 7,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 0,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 3,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 8,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 7,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 2006,
+          "counts": {
+            "X": 66,
+            "CX": 636,
+            "CCX": 1272,
+            "Z": 0,
+            "CZ": 24,
+            "CCZ": 8
+          },
+          "toffoli_like": 1280,
+          "t_count_proxy": 8960,
+          "logical_depth": 1790,
+          "scratch": 10,
+          "active_wires": 25,
+          "score": 9686,
+          "standard_qasm_instructions": 2022,
+          "standard_qasm_depth": 1790,
+          "compile_seconds": 0.006241486999897461,
+          "verification": "passed",
+          "netlist": {
+            "file": "12-data-phase-binary.qasm",
+            "sha256": "4ef0edd6caebf242f5fd538488978c12f4eb7bf1e830d474f655046e76b04464",
+            "width": 25,
+            "instructions": 2022
+          }
+        },
+        "crt": {
+          "gates": 584,
+          "counts": {
+            "X": 66,
+            "CX": 176,
+            "CCX": 310,
+            "Z": 0,
+            "CZ": 24,
+            "CCZ": 8
+          },
+          "toffoli_like": 318,
+          "t_count_proxy": 2226,
+          "logical_depth": 414,
+          "scratch": 9,
+          "active_wires": 24,
+          "score": 2492,
+          "standard_qasm_instructions": 600,
+          "standard_qasm_depth": 417,
+          "compile_seconds": 0.0036886509999476402,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 584,
+          "counts": {
+            "X": 66,
+            "CX": 176,
+            "CCX": 310,
+            "Z": 0,
+            "CZ": 24,
+            "CCZ": 8
+          },
+          "toffoli_like": 318,
+          "t_count_proxy": 2226,
+          "logical_depth": 414,
+          "scratch": 9,
+          "active_wires": 24,
+          "score": 2492,
+          "standard_qasm_instructions": 600,
+          "standard_qasm_depth": 417,
+          "compile_seconds": 0.0086675169998216,
+          "verification": "passed",
+          "netlist": {
+            "file": "12-data-phase-adaptive.qasm",
+            "sha256": "5ffa20cffeab2db59a5247c6f15c0be254279499ff0aa09ae1558880a08ec08d",
+            "width": 24,
+            "instructions": 600
+          }
+        }
+      },
+      "validation": "exhaustive signed basis map, including invalid padding",
+      "basis_inputs": 32768
+    },
+    {
+      "a": 10,
+      "q": 3,
+      "data_wires": 12,
+      "modulus": 3072,
+      "control_wires": 3,
+      "operations": 34,
+      "workload": "mixed",
+      "rounds": 12,
+      "seed": 1005,
+      "program": [
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 6,
+          "control": 2
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 9,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 4,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 1,
+          "control": 1
+        },
+        {
+          "kind": "binary_phase",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 4,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 7,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 988,
+          "counts": {
+            "X": 36,
+            "CX": 310,
+            "CCX": 620,
+            "Z": 6,
+            "CZ": 12,
+            "CCZ": 4
+          },
+          "toffoli_like": 624,
+          "t_count_proxy": 4368,
+          "logical_depth": 859,
+          "scratch": 9,
+          "active_wires": 24,
+          "score": 4732,
+          "standard_qasm_instructions": 996,
+          "standard_qasm_depth": 859,
+          "compile_seconds": 0.0018264520001594065,
+          "verification": "passed"
+        },
+        "crt": {
+          "gates": 662,
+          "counts": {
+            "X": 36,
+            "CX": 208,
+            "CCX": 396,
+            "Z": 6,
+            "CZ": 12,
+            "CCZ": 4
+          },
+          "toffoli_like": 400,
+          "t_count_proxy": 2800,
+          "logical_depth": 543,
+          "scratch": 8,
+          "active_wires": 23,
+          "score": 3062,
+          "standard_qasm_instructions": 670,
+          "standard_qasm_depth": 544,
+          "compile_seconds": 0.004859792999923229,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 662,
+          "counts": {
+            "X": 36,
+            "CX": 208,
+            "CCX": 396,
+            "Z": 6,
+            "CZ": 12,
+            "CCZ": 4
+          },
+          "toffoli_like": 400,
+          "t_count_proxy": 2800,
+          "logical_depth": 543,
+          "scratch": 8,
+          "active_wires": 23,
+          "score": 3062,
+          "standard_qasm_instructions": 670,
+          "standard_qasm_depth": 544,
+          "compile_seconds": 0.007513516000017262,
+          "verification": "passed"
+        }
+      },
+      "validation": "exhaustive signed basis map, including invalid padding",
+      "basis_inputs": 32768
+    },
+    {
+      "a": 9,
+      "q": 5,
+      "data_wires": 12,
+      "modulus": 2560,
+      "control_wires": 3,
+      "operations": 28,
+      "workload": "phase",
+      "rounds": 12,
+      "seed": 1006,
+      "program": [
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 7,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 4,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 4,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 1,
+          "control": 3
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 4,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 4,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 3,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 3,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 4,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 3,
+          "control": 0
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 2788,
+          "counts": {
+            "X": 842,
+            "CX": 302,
+            "CCX": 1628,
+            "Z": 0,
+            "CZ": 4,
+            "CCZ": 12
+          },
+          "toffoli_like": 1640,
+          "t_count_proxy": 11480,
+          "logical_depth": 1823,
+          "scratch": 11,
+          "active_wires": 26,
+          "score": 12628,
+          "standard_qasm_instructions": 2812,
+          "standard_qasm_depth": 1837,
+          "compile_seconds": 0.7778452720001496,
+          "verification": "passed"
+        },
+        "crt": {
+          "gates": 604,
+          "counts": {
+            "X": 146,
+            "CX": 104,
+            "CCX": 338,
+            "Z": 0,
+            "CZ": 4,
+            "CCZ": 12
+          },
+          "toffoli_like": 350,
+          "t_count_proxy": 2450,
+          "logical_depth": 353,
+          "scratch": 10,
+          "active_wires": 25,
+          "score": 2704,
+          "standard_qasm_instructions": 628,
+          "standard_qasm_depth": 356,
+          "compile_seconds": 0.0042120329999306705,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 604,
+          "counts": {
+            "X": 146,
+            "CX": 104,
+            "CCX": 338,
+            "Z": 0,
+            "CZ": 4,
+            "CCZ": 12
+          },
+          "toffoli_like": 350,
+          "t_count_proxy": 2450,
+          "logical_depth": 353,
+          "scratch": 10,
+          "active_wires": 25,
+          "score": 2704,
+          "standard_qasm_instructions": 628,
+          "standard_qasm_depth": 356,
+          "compile_seconds": 0.011217253000040728,
+          "verification": "passed"
+        }
+      },
+      "validation": "exhaustive signed basis map, including invalid padding",
+      "basis_inputs": 32768
+    },
+    {
+      "a": 9,
+      "q": 7,
+      "data_wires": 12,
+      "modulus": 3584,
+      "control_wires": 3,
+      "operations": 28,
+      "workload": "phase",
+      "rounds": 12,
+      "seed": 1007,
+      "program": [
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 4,
+          "control": 5
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 4,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 3,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 4,
+          "control": 5
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 0,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 1,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 4,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 3,
+          "control": 0
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 1949,
+          "counts": {
+            "X": 54,
+            "CX": 289,
+            "CCX": 1590,
+            "Z": 0,
+            "CZ": 4,
+            "CCZ": 12
+          },
+          "toffoli_like": 1602,
+          "t_count_proxy": 11214,
+          "logical_depth": 1689,
+          "scratch": 11,
+          "active_wires": 26,
+          "score": 11561,
+          "standard_qasm_instructions": 1973,
+          "standard_qasm_depth": 1710,
+          "compile_seconds": 0.007252553000171247,
+          "verification": "passed"
+        },
+        "crt": {
+          "gates": 469,
+          "counts": {
+            "X": 54,
+            "CX": 91,
+            "CCX": 308,
+            "Z": 0,
+            "CZ": 4,
+            "CCZ": 12
+          },
+          "toffoli_like": 320,
+          "t_count_proxy": 2240,
+          "logical_depth": 315,
+          "scratch": 10,
+          "active_wires": 25,
+          "score": 2389,
+          "standard_qasm_instructions": 493,
+          "standard_qasm_depth": 318,
+          "compile_seconds": 0.0033843409999008145,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 469,
+          "counts": {
+            "X": 54,
+            "CX": 91,
+            "CCX": 308,
+            "Z": 0,
+            "CZ": 4,
+            "CCZ": 12
+          },
+          "toffoli_like": 320,
+          "t_count_proxy": 2240,
+          "logical_depth": 315,
+          "scratch": 10,
+          "active_wires": 25,
+          "score": 2389,
+          "standard_qasm_instructions": 493,
+          "standard_qasm_depth": 318,
+          "compile_seconds": 0.007773013000132778,
+          "verification": "passed"
+        }
+      },
+      "validation": "exhaustive signed basis map, including invalid padding",
+      "basis_inputs": 32768
+    },
+    {
+      "a": 8,
+      "q": 9,
+      "data_wires": 12,
+      "modulus": 2304,
+      "control_wires": 3,
+      "operations": 19,
+      "workload": "phase",
+      "rounds": 8,
+      "seed": 1008,
+      "program": [
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 1,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 4,
+          "control": 3
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 8,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 5,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 3,
+          "control": 0
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 11745,
+          "counts": {
+            "X": 2856,
+            "CX": 46,
+            "CCX": 8832,
+            "Z": 0,
+            "CZ": 11,
+            "CCZ": 0
+          },
+          "toffoli_like": 8832,
+          "t_count_proxy": 61824,
+          "logical_depth": 9016,
+          "scratch": 11,
+          "active_wires": 26,
+          "score": 64737,
+          "standard_qasm_instructions": 11745,
+          "standard_qasm_depth": 9016,
+          "compile_seconds": 0.026369054000042524,
+          "verification": "passed"
+        },
+        "crt": {
+          "gates": 2167,
+          "counts": {
+            "X": 520,
+            "CX": 46,
+            "CCX": 1590,
+            "Z": 0,
+            "CZ": 11,
+            "CCZ": 0
+          },
+          "toffoli_like": 1590,
+          "t_count_proxy": 11130,
+          "logical_depth": 1578,
+          "scratch": 10,
+          "active_wires": 25,
+          "score": 11707,
+          "standard_qasm_instructions": 2167,
+          "standard_qasm_depth": 1578,
+          "compile_seconds": 0.004092410000112068,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 2167,
+          "counts": {
+            "X": 520,
+            "CX": 46,
+            "CCX": 1590,
+            "Z": 0,
+            "CZ": 11,
+            "CCZ": 0
+          },
+          "toffoli_like": 1590,
+          "t_count_proxy": 11130,
+          "logical_depth": 1578,
+          "scratch": 10,
+          "active_wires": 25,
+          "score": 11707,
+          "standard_qasm_instructions": 2167,
+          "standard_qasm_depth": 1578,
+          "compile_seconds": 0.03974720599990178,
+          "verification": "passed"
+        }
+      },
+      "validation": "exhaustive signed basis map, including invalid padding",
+      "basis_inputs": 32768
+    },
+    {
+      "a": 62,
+      "q": 3,
+      "data_wires": 64,
+      "modulus": 13835058055282163712,
+      "control_wires": 3,
+      "operations": 32,
+      "workload": "shifts",
+      "rounds": 32,
+      "seed": 1009,
+      "program": [
+        {
+          "kind": "add",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 31,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 47,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 30,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 32,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 13,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 13,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 37,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 43,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 47,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 36,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 29,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 32,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 55,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 22,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 44,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 29,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 27,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 50,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 29,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 19,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 17,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 26,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 57,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 21,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 28,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 17,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 12,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 53,
+          "control": 0
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 3258,
+          "counts": {
+            "X": 0,
+            "CX": 1086,
+            "CCX": 2172,
+            "Z": 0,
+            "CZ": 0,
+            "CCZ": 0
+          },
+          "toffoli_like": 2172,
+          "t_count_proxy": 15204,
+          "logical_depth": 3237,
+          "scratch": 57,
+          "active_wires": 124,
+          "score": 16290,
+          "standard_qasm_instructions": 3258,
+          "standard_qasm_depth": 3237,
+          "compile_seconds": 0.00850250300004518,
+          "verification": "passed"
+        },
+        "crt": {
+          "gates": 3566,
+          "counts": {
+            "X": 0,
+            "CX": 1210,
+            "CCX": 2356,
+            "Z": 0,
+            "CZ": 0,
+            "CCZ": 0
+          },
+          "toffoli_like": 2356,
+          "t_count_proxy": 16492,
+          "logical_depth": 3383,
+          "scratch": 56,
+          "active_wires": 123,
+          "score": 17702,
+          "standard_qasm_instructions": 3566,
+          "standard_qasm_depth": 3383,
+          "compile_seconds": 0.006530665000127556,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 3258,
+          "counts": {
+            "X": 0,
+            "CX": 1086,
+            "CCX": 2172,
+            "Z": 0,
+            "CZ": 0,
+            "CCZ": 0
+          },
+          "toffoli_like": 2172,
+          "t_count_proxy": 15204,
+          "logical_depth": 3237,
+          "scratch": 57,
+          "active_wires": 124,
+          "score": 16290,
+          "standard_qasm_instructions": 3258,
+          "standard_qasm_depth": 3237,
+          "compile_seconds": 0.02680792699993617,
+          "verification": "passed"
+        }
+      },
+      "validation": "sampled signed basis map with edge cases; not exhaustive",
+      "basis_inputs": 160
+    },
+    {
+      "a": 62,
+      "q": 3,
+      "data_wires": 64,
+      "modulus": 13835058055282163712,
+      "control_wires": 3,
+      "operations": 38,
+      "workload": "phase",
+      "rounds": 16,
+      "seed": 1010,
+      "program": [
+        {
+          "kind": "add",
+          "index": 42,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 34,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 26,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 55,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 6,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 32,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 22,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 44,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 30,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 49,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 33,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 33,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 47,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 47,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 62,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 12,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 61,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 3,
+          "control": 2
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 7452,
+          "counts": {
+            "X": 50,
+            "CX": 2460,
+            "CCX": 4920,
+            "Z": 0,
+            "CZ": 16,
+            "CCZ": 6
+          },
+          "toffoli_like": 4926,
+          "t_count_proxy": 34482,
+          "logical_depth": 6602,
+          "scratch": 61,
+          "active_wires": 128,
+          "score": 37008,
+          "standard_qasm_instructions": 7464,
+          "standard_qasm_depth": 6602,
+          "compile_seconds": 0.012422310000147263,
+          "verification": "passed"
+        },
+        "crt": {
+          "gates": 1842,
+          "counts": {
+            "X": 50,
+            "CX": 600,
+            "CCX": 1170,
+            "Z": 0,
+            "CZ": 16,
+            "CCZ": 6
+          },
+          "toffoli_like": 1176,
+          "t_count_proxy": 8232,
+          "logical_depth": 1695,
+          "scratch": 60,
+          "active_wires": 127,
+          "score": 8898,
+          "standard_qasm_instructions": 1854,
+          "standard_qasm_depth": 1696,
+          "compile_seconds": 0.0031920159999572206,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 1842,
+          "counts": {
+            "X": 50,
+            "CX": 600,
+            "CCX": 1170,
+            "Z": 0,
+            "CZ": 16,
+            "CCZ": 6
+          },
+          "toffoli_like": 1176,
+          "t_count_proxy": 8232,
+          "logical_depth": 1695,
+          "scratch": 60,
+          "active_wires": 127,
+          "score": 8898,
+          "standard_qasm_instructions": 1854,
+          "standard_qasm_depth": 1696,
+          "compile_seconds": 0.02476585299996259,
+          "verification": "passed"
+        }
+      },
+      "validation": "sampled signed basis map with edge cases; not exhaustive",
+      "basis_inputs": 160
+    },
+    {
+      "a": 62,
+      "q": 3,
+      "data_wires": 64,
+      "modulus": 13835058055282163712,
+      "control_wires": 3,
+      "operations": 46,
+      "workload": "mixed",
+      "rounds": 16,
+      "seed": 1011,
+      "program": [
+        {
+          "kind": "add",
+          "index": 23,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 26,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 63,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 25,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 60,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 62,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 18,
+          "control": 2
+        },
+        {
+          "kind": "add",
+          "index": 24,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 63,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 13,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 52,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 30,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 63,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 53,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 62,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 59,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 6,
+          "control": 1
+        },
+        {
+          "kind": "add",
+          "index": 59,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 63,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 55,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 31,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 63,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 12,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 63,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 27,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "low_phase",
+          "index": 10,
+          "control": 1
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 7521,
+          "counts": {
+            "X": 48,
+            "CX": 2481,
+            "CCX": 4962,
+            "Z": 8,
+            "CZ": 16,
+            "CCZ": 6
+          },
+          "toffoli_like": 4968,
+          "t_count_proxy": 34776,
+          "logical_depth": 6657,
+          "scratch": 62,
+          "active_wires": 129,
+          "score": 37329,
+          "standard_qasm_instructions": 7533,
+          "standard_qasm_depth": 6657,
+          "compile_seconds": 0.011542451999957848,
+          "verification": "passed"
+        },
+        "crt": {
+          "gates": 4881,
+          "counts": {
+            "X": 48,
+            "CX": 1609,
+            "CCX": 3194,
+            "Z": 8,
+            "CZ": 16,
+            "CCZ": 6
+          },
+          "toffoli_like": 3200,
+          "t_count_proxy": 22400,
+          "logical_depth": 4048,
+          "scratch": 61,
+          "active_wires": 128,
+          "score": 24081,
+          "standard_qasm_instructions": 4893,
+          "standard_qasm_depth": 4049,
+          "compile_seconds": 0.005820072000005894,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 4881,
+          "counts": {
+            "X": 48,
+            "CX": 1609,
+            "CCX": 3194,
+            "Z": 8,
+            "CZ": 16,
+            "CCZ": 6
+          },
+          "toffoli_like": 3200,
+          "t_count_proxy": 22400,
+          "logical_depth": 4048,
+          "scratch": 61,
+          "active_wires": 128,
+          "score": 24081,
+          "standard_qasm_instructions": 4893,
+          "standard_qasm_depth": 4049,
+          "compile_seconds": 0.04355538400000114,
+          "verification": "passed"
+        }
+      },
+      "validation": "sampled signed basis map with edge cases; not exhaustive",
+      "basis_inputs": 160
+    },
+    {
+      "a": 10,
+      "q": 3,
+      "data_wires": 12,
+      "modulus": 3072,
+      "control_wires": 3,
+      "operations": 72,
+      "workload": "segmented",
+      "rounds": 12,
+      "seed": 1012,
+      "program": [
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 1
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 2
+        },
+        {
+          "kind": "binary_phase",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 7,
+          "control": 2
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 2
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 5,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 0,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 1
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "residue",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 2
+        },
+        {
+          "kind": "residue",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 1
+        },
+        {
+          "kind": "binary_phase",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 2,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 3,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 2
+        },
+        {
+          "kind": "binary_phase",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 0,
+          "control": 1
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 8,
+          "control": 2
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 9,
+          "control": 2
+        },
+        {
+          "kind": "binary_phase",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 2
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 1,
+          "control": 0
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 10,
+          "control": 1
+        },
+        {
+          "kind": "binary_phase",
+          "index": 11,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 6,
+          "control": 1
+        },
+        {
+          "kind": "binary_phase",
+          "index": 10,
+          "control": 0
+        },
+        {
+          "kind": "add",
+          "index": 4,
+          "control": 1
+        },
+        {
+          "kind": "binary_phase",
+          "index": 10,
+          "control": 0
+        }
+      ],
+      "routes": {
+        "binary": {
+          "gates": 1358,
+          "counts": {
+            "X": 32,
+            "CX": 430,
+            "CCX": 860,
+            "Z": 24,
+            "CZ": 12,
+            "CCZ": 0
+          },
+          "toffoli_like": 860,
+          "t_count_proxy": 6020,
+          "logical_depth": 1223,
+          "scratch": 10,
+          "active_wires": 25,
+          "score": 6518,
+          "standard_qasm_instructions": 1358,
+          "standard_qasm_depth": 1223,
+          "compile_seconds": 0.003007911999930002,
+          "verification": "passed"
+        },
+        "crt": {
+          "gates": 2002,
+          "counts": {
+            "X": 32,
+            "CX": 652,
+            "CCX": 1282,
+            "Z": 24,
+            "CZ": 12,
+            "CCZ": 0
+          },
+          "toffoli_like": 1282,
+          "t_count_proxy": 8974,
+          "logical_depth": 1670,
+          "scratch": 9,
+          "active_wires": 24,
+          "score": 9694,
+          "standard_qasm_instructions": 2002,
+          "standard_qasm_depth": 1670,
+          "compile_seconds": 0.0029217530000096303,
+          "verification": "passed"
+        },
+        "adaptive": {
+          "gates": 678,
+          "counts": {
+            "X": 32,
+            "CX": 210,
+            "CCX": 400,
+            "Z": 24,
+            "CZ": 12,
+            "CCZ": 0
+          },
+          "toffoli_like": 400,
+          "t_count_proxy": 2800,
+          "logical_depth": 539,
+          "scratch": 10,
+          "active_wires": 25,
+          "score": 3078,
+          "standard_qasm_instructions": 678,
+          "standard_qasm_depth": 539,
+          "compile_seconds": 0.008658338000032018,
+          "verification": "passed"
+        }
+      },
+      "validation": "exhaustive signed basis map, including invalid padding",
+      "basis_inputs": 32768
+    }
+  ],
+  "statevector": {
+    "complex_superpositions": 3,
+    "circuits_compared": 2,
+    "max_amplitude_error": 4.721635607763214e-16,
+    "max_clean_ancilla_leakage_norm": 0.0
+  },
+  "existing_sparse_engine": [
+    {
+      "total_virtual_qubits": 12,
+      "data_wires": 6,
+      "controls": 2,
+      "rounds": 12,
+      "routes": {
+        "binary": {
+          "gates": 444,
+          "counts": {
+            "X": 38,
+            "CX": 130,
+            "CCX": 260,
+            "Z": 0,
+            "CZ": 12,
+            "CCZ": 4
+          },
+          "toffoli_like": 264,
+          "t_count_proxy": 1848,
+          "logical_depth": 391,
+          "scratch": 4,
+          "active_wires": 12,
+          "score": 2028,
+          "exact_support": 256,
+          "amplitude_denominator_exponent": 8,
+          "median_replay_seconds": 0.006183308000117904,
+          "verified_all_supported_complex_amplitudes": true,
+          "explicit_total_virtual_qubits": 12
+        },
+        "adaptive": {
+          "gates": 162,
+          "counts": {
+            "X": 38,
+            "CX": 42,
+            "CCX": 66,
+            "Z": 0,
+            "CZ": 12,
+            "CCZ": 4
+          },
+          "toffoli_like": 70,
+          "t_count_proxy": 490,
+          "logical_depth": 102,
+          "scratch": 3,
+          "active_wires": 11,
+          "score": 582,
+          "exact_support": 256,
+          "amplitude_denominator_exponent": 8,
+          "median_replay_seconds": 0.0024638520001190045,
+          "verified_all_supported_complex_amplitudes": true,
+          "explicit_total_virtual_qubits": 12
+        }
+      }
+    },
+    {
+      "total_virtual_qubits": 64,
+      "data_wires": 31,
+      "controls": 3,
+      "rounds": 8,
+      "routes": {
+        "binary": {
+          "gates": 1821,
+          "counts": {
+            "X": 28,
+            "CX": 594,
+            "CCX": 1188,
+            "Z": 0,
+            "CZ": 8,
+            "CCZ": 3
+          },
+          "toffoli_like": 1191,
+          "t_count_proxy": 8337,
+          "logical_depth": 1597,
+          "scratch": 29,
+          "active_wires": 63,
+          "score": 8967,
+          "exact_support": 2048,
+          "amplitude_denominator_exponent": 11,
+          "median_replay_seconds": 0.281744265000043,
+          "verified_all_supported_complex_amplitudes": true,
+          "explicit_total_virtual_qubits": 64
+        },
+        "adaptive": {
+          "gates": 587,
+          "counts": {
+            "X": 28,
+            "CX": 188,
+            "CCX": 360,
+            "Z": 0,
+            "CZ": 8,
+            "CCZ": 3
+          },
+          "toffoli_like": 363,
+          "t_count_proxy": 2541,
+          "logical_depth": 478,
+          "scratch": 28,
+          "active_wires": 62,
+          "score": 2765,
+          "exact_support": 2048,
+          "amplitude_denominator_exponent": 11,
+          "median_replay_seconds": 0.09443817400006083,
+          "verified_all_supported_complex_amplitudes": true,
+          "explicit_total_virtual_qubits": 64
+        }
+      }
+    }
+  ],
+  "total_signed_basis_route_checks": 984480
+}

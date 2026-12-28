@@ -1,7 +1,8 @@
 """Bounded exact sparse Clifford-subset simulator.
 
 Amplitudes are Gaussian integers divided by sqrt(2)**h. H/X/Z/S/CNOT
-are exact. This is not a universal simulator or quantum speedup claim.
+and bounded signed-permutation monomial circuits are exact.
+This is not a general arbitrary-state simulator or quantum speedup claim.
 """
 from fractions import Fraction
 
@@ -30,6 +31,39 @@ class SparseQuantum:
         if len(state)>self.max_support:raise ValueError('quantum support budget')
         if sum(a*a+b*b for a,b in state.values())!=1<<h:raise RuntimeError('exact norm replay failed')
         self._state=state;self.h=h;self.steps+=1;return self
+    def monomial_circuit(self, circuit):
+        """Apply X/CX/CCX/Z/CZ/CCZ on exact sparse amplitudes atomically.
+
+        Every valid primitive is a signed permutation: no increase in support
+        or denominator. Charge each supplied instruction against max_steps.
+        Validation precedes mutation, including on rejected budget requests.
+        """
+        arities={'X':1,'CX':2,'CCX':3,'Z':1,'CZ':2,'CCZ':3}
+        masks=[]
+        for op,wires in circuit:
+            if self.steps+len(masks)>=self.max_steps:
+                raise ValueError('quantum step budget')
+            wires=tuple(wires)
+            if (op not in arities or len(wires)!=arities[op] or
+                len(set(wires))!=len(wires) or any(type(w) is not int or
+                not 0<=w<self.qubits for w in wires)):
+                raise ValueError('monomial gate domain')
+            phase=op.endswith('Z')
+            condition=sum(1<<w for w in (wires if phase else wires[:-1]))
+            masks.append((condition,0 if phase else 1<<wires[-1]))
+        state={}
+        for x,(a,b) in self._state.items():
+            sign=1
+            for condition,toggle in masks:
+                if x&condition==condition:
+                    if toggle:x^=toggle
+                    else:sign=-sign
+            if x in state:raise RuntimeError('monomial permutation collision')
+            state[x]=(sign*a,sign*b)
+        if sum(a*a+b*b for a,b in state.values())!=1<<self.h:
+            raise RuntimeError('exact norm replay failed')
+        self._state=state;self.steps+=len(masks)
+        return self
     def probabilities(self):return {i:Fraction(a*a+b*b,1<<self.h) for i,(a,b) in self._state.items()}
     def amplitudes(self):
         """Return exact numerator and common sqrt(2) exponent."""
