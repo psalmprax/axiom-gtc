@@ -104,3 +104,7 @@ __all__ += ['SparseWorkerProfile','calibrate_sparse_workers']
 
 from .wide_calibration import WideWorkerProfile, calibrate_wide_workers
 __all__ += ['WideWorkerProfile','calibrate_wide_workers']
+
+# Opt-in R28 exact projective circuit portfolio; earlier interfaces unchanged.
+from .full_unitary_r28 import full_unitary_r28_candidates
+__all__ += ['full_unitary_r28_candidates']

@@ -1,0 +1,1329 @@
+{
+  "scope": "exact projective full-unitary; frozen observable rubric unchanged; no hardware claim",
+  "panels": {
+    "frozen": {
+      "programs": 22,
+      "metrics": {
+        "cx": {
+          "R26": 1312,
+          "external": 1369,
+          "R28": 1269,
+          "wins_ties_losses_vs_R26": {
+            "tie": 11,
+            "win": 11
+          },
+          "wins_ties_losses_vs_external": {
+            "tie": 9,
+            "win": 13
+          }
+        },
+        "depth": {
+          "R26": 1786,
+          "external": 1998,
+          "R28": 1656,
+          "wins_ties_losses_vs_R26": {
+            "win": 16,
+            "tie": 6
+          },
+          "wins_ties_losses_vs_external": {
+            "win": 19,
+            "tie": 3
+          }
+        }
+      },
+      "geometry_refused_routes": 0,
+      "route_receipts": 1799,
+      "input_replay_receipts": 3598,
+      "max_error": 3.944123689894677e-14
+    },
+    "r26fresh": {
+      "programs": 10,
+      "metrics": {
+        "cx": {
+          "R26": 583,
+          "external": 602,
+          "R28": 561,
+          "wins_ties_losses_vs_R26": {
+            "tie": 5,
+            "win": 5
+          },
+          "wins_ties_losses_vs_external": {
+            "tie": 4,
+            "win": 6
+          }
+        },
+        "depth": {
+          "R26": 797,
+          "external": 846,
+          "R28": 739,
+          "wins_ties_losses_vs_R26": {
+            "win": 8,
+            "tie": 2
+          },
+          "wins_ties_losses_vs_external": {
+            "win": 8,
+            "tie": 2
+          }
+        }
+      },
+      "geometry_refused_routes": 0,
+      "route_receipts": 820,
+      "input_replay_receipts": 2460,
+      "max_error": 1.8978568605352292e-14
+    },
+    "fresh": {
+      "programs": 8,
+      "metrics": {
+        "cx": {
+          "R26": 410,
+          "external": 480,
+          "R28": 400,
+          "wins_ties_losses_vs_R26": {
+            "tie": 4,
+            "win": 4
+          },
+          "wins_ties_losses_vs_external": {
+            "tie": 3,
+            "win": 5
+          }
+        },
+        "depth": {
+          "R26": 492,
+          "external": 623,
+          "R28": 447,
+          "wins_ties_losses_vs_R26": {
+            "win": 6,
+            "tie": 2
+          },
+          "wins_ties_losses_vs_external": {
+            "win": 7,
+            "tie": 1
+          }
+        }
+      },
+      "geometry_refused_routes": 2,
+      "route_receipts": 1087,
+      "input_replay_receipts": 3261,
+      "max_error": 1.485037256067588e-14
+    }
+  },
+  "observable": {
+    "strict_score": 9.315277777777778,
+    "prior_score": 9.2625,
+    "components": {
+      "correctness": 2.0,
+      "single_observable_efficiency": 1.9125,
+      "breadth": 1.5,
+      "joint_readout": 1.0,
+      "scalability": 0.9027777777777778,
+      "certified_robustness": 1.0,
+      "reproducibility_and_ci": 0.5,
+      "routing_and_physical_validation": 0.5
+    },
+    "single": {
+      "cx": {
+        "win": 129,
+        "tie": 15
+      },
+      "depth": {
+        "win": 135,
+        "tie": 9
+      }
+    },
+    "joint": {
+      "cx": {
+        "win": 24
+      },
+      "depth": {
+        "win": 22,
+        "tie": 2
+      }
+    },
+    "joint_metrics": {
+      "cx": {
+        "frozen_R26": {
+          "cx": 3083,
+          "max_depth": 2118,
+          "depth_sum": 4824,
+          "settings": 72,
+          "total_gates": 11734
+        },
+        "exact_R28": {
+          "cx": 3046,
+          "max_depth": 1961,
+          "depth_sum": 4590,
+          "settings": 72,
+          "total_gates": 11665
+        },
+        "exact_conventional": {
+          "cx": 3622,
+          "max_depth": 2330,
+          "depth_sum": 5633,
+          "settings": 72,
+          "total_gates": 12427
+        }
+      },
+      "depth": {
+        "frozen_R26": {
+          "cx": 3348,
+          "max_depth": 1835,
+          "depth_sum": 4623,
+          "settings": 72,
+          "total_gates": 12607
+        },
+        "exact_R28": {
+          "cx": 3265,
+          "max_depth": 1759,
+          "depth_sum": 4428,
+          "settings": 72,
+          "total_gates": 12411
+        },
+        "exact_conventional": {
+          "cx": 3782,
+          "max_depth": 2278,
+          "depth_sum": 5698,
+          "settings": 72,
+          "total_gates": 12827
+        }
+      }
+    },
+    "new_route_receipts": 235,
+    "verified_products": 1477,
+    "max_error": 7.99638133486269e-12,
+    "refused_routes": 0,
+    "wide_extension": [
+      {
+        "index": 0,
+        "old_depth": 66,
+        "old_cx": 30,
+        "new_receipts": [
+          {
+            "cx": 32,
+            "total_gates": 180,
+            "max_depth": 51,
+            "settings": 1,
+            "counts": {
+              "rz": 90,
+              "sx": 54,
+              "cx": 32,
+              "x": 4
+            },
+            "route": "r28_wide_cluster_affine_depth",
+            "group": [
+              0
+            ],
+            "verified": true,
+            "verified_products": 1,
+            "max_error": 1.733835297557107e-12,
+            "compile_seconds": 0.020872756999779085,
+            "validation_seconds": 0.004951063000135036,
+            "frame_retained_steps": 0,
+            "frame_steps": 0,
+            "frame_checks": 0,
+            "frame_gate_conjugations": 0,
+            "final_frame_gate_count": 0
+          },
+          {
+            "cx": 32,
+            "total_gates": 180,
+            "max_depth": 51,
+            "settings": 1,
+            "counts": {
+              "rz": 90,
+              "sx": 54,
+              "cx": 32,
+              "x": 4
+            },
+            "route": "r28_wide_cluster_affine_depth_parallel",
+            "group": [
+              0
+            ],
+            "verified": true,
+            "verified_products": 1,
+            "max_error": 1.733835297557107e-12,
+            "compile_seconds": 0.01986560500017731,
+            "validation_seconds": 0.00623060699990674,
+            "frame_retained_steps": 0,
+            "frame_steps": 0,
+            "frame_checks": 0,
+            "frame_gate_conjugations": 0,
+            "final_frame_gate_count": 0
+          }
+        ],
+        "refused": []
+      },
+      {
+        "index": 1,
+        "old_depth": 59,
+        "old_cx": 28,
+        "new_receipts": [
+          {
+            "cx": 29,
+            "total_gates": 167,
+            "max_depth": 45,
+            "settings": 1,
+            "counts": {
+              "rz": 84,
+              "sx": 50,
+              "cx": 29,
+              "x": 4
+            },
+            "route": "r28_wide_cluster_affine_depth",
+            "group": [
+              1
+            ],
+            "verified": true,
+            "verified_products": 1,
+            "max_error": 2.3714363805993344e-13,
+            "compile_seconds": 0.011097362999862526,
+            "validation_seconds": 0.0041756589998840354,
+            "frame_retained_steps": 0,
+            "frame_steps": 0,
+            "frame_checks": 0,
+            "frame_gate_conjugations": 0,
+            "final_frame_gate_count": 0
+          },
+          {
+            "cx": 29,
+            "total_gates": 167,
+            "max_depth": 45,
+            "settings": 1,
+            "counts": {
+              "rz": 84,
+              "sx": 50,
+              "cx": 29,
+              "x": 4
+            },
+            "route": "r28_wide_cluster_affine_depth_parallel",
+            "group": [
+              1
+            ],
+            "verified": true,
+            "verified_products": 1,
+            "max_error": 2.3714363805993344e-13,
+            "compile_seconds": 0.011214843999823643,
+            "validation_seconds": 0.004127008000068599,
+            "frame_retained_steps": 0,
+            "frame_steps": 0,
+            "frame_checks": 0,
+            "frame_gate_conjugations": 0,
+            "final_frame_gate_count": 0
+          }
+        ],
+        "refused": []
+      },
+      {
+        "index": 2,
+        "old_depth": 60,
+        "old_cx": 28,
+        "new_receipts": [
+          {
+            "cx": 30,
+            "total_gates": 172,
+            "max_depth": 48,
+            "settings": 1,
+            "counts": {
+              "rz": 86,
+              "sx": 52,
+              "cx": 30,
+              "x": 4
+            },
+            "route": "r28_wide_cluster_affine_depth",
+            "group": [
+              2
+            ],
+            "verified": true,
+            "verified_products": 1,
+            "max_error": 7.99638133486269e-12,
+            "compile_seconds": 0.0110697230002188,
+            "validation_seconds": 0.005009592000078555,
+            "frame_retained_steps": 0,
+            "frame_steps": 0,
+            "frame_checks": 0,
+            "frame_gate_conjugations": 0,
+            "final_frame_gate_count": 0
+          },
+          {
+            "cx": 30,
+            "total_gates": 172,
+            "max_depth": 48,
+            "settings": 1,
+            "counts": {
+              "rz": 86,
+              "sx": 52,
+              "cx": 30,
+              "x": 4
+            },
+            "route": "r28_wide_cluster_affine_depth_parallel",
+            "group": [
+              2
+            ],
+            "verified": true,
+            "verified_products": 1,
+            "max_error": 7.99638133486269e-12,
+            "compile_seconds": 0.01200826500007679,
+            "validation_seconds": 0.004179036000095948,
+            "frame_retained_steps": 0,
+            "frame_steps": 0,
+            "frame_checks": 0,
+            "frame_gate_conjugations": 0,
+            "final_frame_gate_count": 0
+          }
+        ],
+        "refused": []
+      },
+      {
+        "index": 3,
+        "old_depth": 63,
+        "old_cx": 28,
+        "new_receipts": [
+          {
+            "cx": 30,
+            "total_gates": 178,
+            "max_depth": 50,
+            "settings": 1,
+            "counts": {
+              "rz": 88,
+              "sx": 56,
+              "cx": 30,
+              "x": 4
+            },
+            "route": "r28_wide_cluster_affine_depth",
+            "group": [
+              3
+            ],
+            "verified": true,
+            "verified_products": 1,
+            "max_error": 4.8689940967960865e-12,
+            "compile_seconds": 0.01267211699996551,
+            "validation_seconds": 0.004282664000129444,
+            "frame_retained_steps": 0,
+            "frame_steps": 0,
+            "frame_checks": 0,
+            "frame_gate_conjugations": 0,
+            "final_frame_gate_count": 0
+          },
+          {
+            "cx": 30,
+            "total_gates": 178,
+            "max_depth": 50,
+            "settings": 1,
+            "counts": {
+              "rz": 88,
+              "sx": 56,
+              "cx": 30,
+              "x": 4
+            },
+            "route": "r28_wide_cluster_affine_depth_parallel",
+            "group": [
+              3
+            ],
+            "verified": true,
+            "verified_products": 1,
+            "max_error": 4.8689940967960865e-12,
+            "compile_seconds": 0.01652956699990682,
+            "validation_seconds": 0.005236215000422817,
+            "frame_retained_steps": 0,
+            "frame_steps": 0,
+            "frame_checks": 0,
+            "frame_gate_conjugations": 0,
+            "final_frame_gate_count": 0
+          }
+        ],
+        "refused": []
+      },
+      {
+        "index": 4,
+        "old_depth": 63,
+        "old_cx": 30,
+        "new_receipts": [
+          {
+            "cx": 31,
+            "total_gates": 175,
+            "max_depth": 49,
+            "settings": 1,
+            "counts": {
+              "rz": 87,
+              "sx": 53,
+              "cx": 31,
+              "x": 4
+            },
+            "route": "r28_wide_cluster_affine_depth",
+            "group": [
+              4
+            ],
+            "verified": true,
+            "verified_products": 1,
+            "max_error": 9.96119853269306e-13,
+            "compile_seconds": 0.010087692000070092,
+            "validation_seconds": 0.00550755999984176,
+            "frame_retained_steps": 0,
+            "frame_steps": 0,
+            "frame_checks": 0,
+            "frame_gate_conjugations": 0,
+            "final_frame_gate_count": 0
+          },
+          {
+            "cx": 31,
+            "total_gates": 175,
+            "max_depth": 49,
+            "settings": 1,
+            "counts": {
+              "rz": 87,
+              "sx": 53,
+              "cx": 31,
+              "x": 4
+            },
+            "route": "r28_wide_cluster_affine_depth_parallel",
+            "group": [
+              4
+            ],
+            "verified": true,
+            "verified_products": 1,
+            "max_error": 9.96119853269306e-13,
+            "compile_seconds": 0.014447785000356816,
+            "validation_seconds": 0.004516242999670794,
+            "frame_retained_steps": 0,
+            "frame_steps": 0,
+            "frame_checks": 0,
+            "frame_gate_conjugations": 0,
+            "final_frame_gate_count": 0
+          }
+        ],
+        "refused": []
+      },
+      {
+        "index": 5,
+        "old_depth": 309,
+        "old_cx": 294,
+        "new_receipts": [
+          {
+            "cx": 264,
+            "total_gates": 1644,
+            "max_depth": 234,
+            "settings": 1,
+            "counts": {
+              "rz": 835,
+              "sx": 513,
+              "cx": 264,
+              "x": 32
+            },
+            "route": "r28_wide_cluster_affine_cx",
+            "group": [
+              5
+            ],
+            "verified": true,
+            "verified_products": 1,
+            "max_error": 1.0096611603935388e-20,
+            "compile_seconds": 0.024323769999682554,
+            "validation_seconds": 0.04305387400017935,
+            "frame_retained_steps": 0,
+            "frame_steps": 0,
+            "frame_checks": 0,
+            "frame_gate_conjugations": 0,
+            "final_frame_gate_count": 0
+          },
+          {
+            "cx": 264,
+            "total_gates": 1644,
+            "max_depth": 234,
+            "settings": 1,
+            "counts": {
+              "rz": 835,
+              "sx": 513,
+              "cx": 264,
+              "x": 32
+            },
+            "route": "r28_wide_cluster_affine_depth",
+            "group": [
+              5
+            ],
+            "verified": true,
+            "verified_products": 1,
+            "max_error": 1.0096611603935388e-20,
+            "compile_seconds": 0.021958808000363206,
+            "validation_seconds": 0.040865754000151355,
+            "frame_retained_steps": 0,
+            "frame_steps": 0,
+            "frame_checks": 0,
+            "frame_gate_conjugations": 0,
+            "final_frame_gate_count": 0
+          }
+        ],
+        "refused": []
+      }
+    ]
+  },
+  "wide": {
+    "routes": [
+      {
+        "family": "dirty_fanout",
+        "wires": 64,
+        "external": {
+          "cx": 63,
+          "depth": 63,
+          "gates": 63
+        },
+        "depth_route": {
+          "cx": 122,
+          "depth": 12,
+          "gates": 122
+        },
+        "exact_independent_clifford": true,
+        "certificate": [
+          {
+            "start": 0,
+            "stop": 63,
+            "orientation": "fanout",
+            "before_cx": 63,
+            "after_cx": 122,
+            "before_depth": 63,
+            "after_depth": 12,
+            "verified_generators": 128
+          }
+        ]
+      },
+      {
+        "family": "dirty_fanin",
+        "wires": 64,
+        "external": {
+          "cx": 63,
+          "depth": 63,
+          "gates": 63
+        },
+        "depth_route": {
+          "cx": 122,
+          "depth": 12,
+          "gates": 122
+        },
+        "exact_independent_clifford": true,
+        "certificate": [
+          {
+            "start": 0,
+            "stop": 63,
+            "orientation": "fanin",
+            "before_cx": 63,
+            "after_cx": 122,
+            "before_depth": 63,
+            "after_depth": 12,
+            "verified_generators": 128
+          }
+        ]
+      },
+      {
+        "family": "dirty_fanout",
+        "wires": 128,
+        "external": {
+          "cx": 127,
+          "depth": 127,
+          "gates": 127
+        },
+        "depth_route": {
+          "cx": 250,
+          "depth": 14,
+          "gates": 250
+        },
+        "exact_independent_clifford": true,
+        "certificate": [
+          {
+            "start": 0,
+            "stop": 127,
+            "orientation": "fanout",
+            "before_cx": 127,
+            "after_cx": 250,
+            "before_depth": 127,
+            "after_depth": 14,
+            "verified_generators": 256
+          }
+        ]
+      },
+      {
+        "family": "dirty_fanin",
+        "wires": 128,
+        "external": {
+          "cx": 127,
+          "depth": 127,
+          "gates": 127
+        },
+        "depth_route": {
+          "cx": 250,
+          "depth": 14,
+          "gates": 250
+        },
+        "exact_independent_clifford": true,
+        "certificate": [
+          {
+            "start": 0,
+            "stop": 127,
+            "orientation": "fanin",
+            "before_cx": 127,
+            "after_cx": 250,
+            "before_depth": 127,
+            "after_depth": 14,
+            "verified_generators": 256
+          }
+        ]
+      },
+      {
+        "family": "disconnected_phase_cube",
+        "wires": 64,
+        "factor_count": 21,
+        "external": {
+          "cx": 168,
+          "depth": 13,
+          "gates": 315
+        },
+        "cx_route": {
+          "cx": 126,
+          "depth": 10,
+          "gates": 273
+        },
+        "checked_inputs_each": 322,
+        "max_projective_phase_error": 3.867938796645795e-15,
+        "exact_symbolic_signature": true
+      },
+      {
+        "family": "disconnected_phase_cube",
+        "wires": 128,
+        "factor_count": 42,
+        "external": {
+          "cx": 336,
+          "depth": 13,
+          "gates": 630
+        },
+        "cx_route": {
+          "cx": 252,
+          "depth": 10,
+          "gates": 546
+        },
+        "checked_inputs_each": 386,
+        "max_projective_phase_error": 4.915166856007384e-15,
+        "exact_symbolic_signature": true
+      },
+      {
+        "family": "spin_dynamics",
+        "wires": 64,
+        "external": {
+          "cx": 562,
+          "depth": 322,
+          "gates": 2445
+        },
+        "candidates": {
+          "cluster_affine_cx": {
+            "cx": 552,
+            "depth": 319,
+            "gates": 2449,
+            "mps_echo": [
+              {
+                "seed": 71,
+                "echo_probability": 0.9999999999999658,
+                "seconds": 0.12671730300007766
+              },
+              {
+                "seed": 83,
+                "echo_probability": 0.9999999999999389,
+                "seconds": 0.09437692699975742
+              }
+            ],
+            "pair_checks": 27738,
+            "affine_blocks": 29
+          },
+          "cluster_affine_depth": {
+            "cx": 499,
+            "depth": 138,
+            "gates": 2364,
+            "mps_echo": [
+              {
+                "seed": 71,
+                "echo_probability": 0.9999999999999178,
+                "seconds": 0.11200277900024957
+              },
+              {
+                "seed": 83,
+                "echo_probability": 0.999999999999927,
+                "seconds": 0.12249504300007175
+              }
+            ],
+            "pair_checks": 27738,
+            "affine_blocks": 29
+          }
+        },
+        "scope": "independent MPS random product echo; symbolic local rewrites; not arbitrary dense simulation"
+      }
+    ],
+    "stronger_controls": [
+      {
+        "family": "dirty_fanout",
+        "wires": 64,
+        "controls": {
+          "original": {
+            "cx": 63,
+            "depth": 63,
+            "gates": 63
+          },
+          "full": {
+            "cx": 63,
+            "depth": 63,
+            "gates": 63
+          },
+          "greedy": {
+            "cx": 63,
+            "depth": 63,
+            "gates": 63
+          },
+          "layers": {
+            "cx": 63,
+            "depth": 63,
+            "gates": 63
+          }
+        }
+      },
+      {
+        "family": "dirty_fanin",
+        "wires": 64,
+        "controls": {
+          "original": {
+            "cx": 63,
+            "depth": 63,
+            "gates": 63
+          },
+          "full": {
+            "cx": 63,
+            "depth": 63,
+            "gates": 63
+          },
+          "greedy": {
+            "cx": 63,
+            "depth": 63,
+            "gates": 63
+          },
+          "layers": {
+            "cx": 63,
+            "depth": 63,
+            "gates": 63
+          }
+        }
+      },
+      {
+        "family": "dirty_fanout",
+        "wires": 128,
+        "controls": {
+          "original": {
+            "cx": 127,
+            "depth": 127,
+            "gates": 127
+          },
+          "full": {
+            "cx": 127,
+            "depth": 127,
+            "gates": 127
+          },
+          "greedy": {
+            "cx": 127,
+            "depth": 127,
+            "gates": 127
+          },
+          "layers": {
+            "cx": 127,
+            "depth": 127,
+            "gates": 127
+          }
+        }
+      },
+      {
+        "family": "dirty_fanin",
+        "wires": 128,
+        "controls": {
+          "original": {
+            "cx": 127,
+            "depth": 127,
+            "gates": 127
+          },
+          "full": {
+            "cx": 127,
+            "depth": 127,
+            "gates": 127
+          },
+          "greedy": {
+            "cx": 127,
+            "depth": 127,
+            "gates": 127
+          },
+          "layers": {
+            "cx": 127,
+            "depth": 127,
+            "gates": 127
+          }
+        }
+      },
+      {
+        "family": "disconnected_phase_cube",
+        "wires": 64,
+        "old_R23_diagonal_walk": {
+          "cx": 126,
+          "depth": 12,
+          "gates": 273
+        }
+      },
+      {
+        "family": "disconnected_phase_cube",
+        "wires": 128,
+        "old_R23_diagonal_walk": {
+          "cx": 252,
+          "depth": 12,
+          "gates": 546
+        }
+      },
+      {
+        "family": "spin_dynamics",
+        "wires": 64,
+        "r26_bounded_routes": {
+          "native_compaction_star_high": {
+            "cx": 502,
+            "depth": 423,
+            "gates": 2231
+          },
+          "native_compaction_tree_high": {
+            "cx": 502,
+            "depth": 423,
+            "gates": 2231
+          },
+          "window_8_star_high": {
+            "cx": 524,
+            "depth": 399,
+            "gates": 2229
+          },
+          "window_8_tree_high": {
+            "cx": 524,
+            "depth": 399,
+            "gates": 2229
+          },
+          "window_16_star_high": {
+            "cx": 512,
+            "depth": 416,
+            "gates": 2220
+          },
+          "window_16_tree_high": {
+            "cx": 512,
+            "depth": 416,
+            "gates": 2220
+          },
+          "window_32_star_high": {
+            "cx": 508,
+            "depth": 426,
+            "gates": 2218
+          },
+          "window_32_tree_high": {
+            "cx": 508,
+            "depth": 426,
+            "gates": 2218
+          },
+          "rolling_full_8_cx_star_high": {
+            "cx": 532,
+            "depth": 327,
+            "gates": 2334
+          },
+          "rolling_full_8_cx_tree_high": {
+            "cx": 532,
+            "depth": 327,
+            "gates": 2334
+          },
+          "rolling_full_8_depth_star_high": {
+            "cx": 532,
+            "depth": 327,
+            "gates": 2334
+          },
+          "rolling_full_8_depth_tree_high": {
+            "cx": 532,
+            "depth": 327,
+            "gates": 2334
+          },
+          "rolling_full_16_cx_star_high": {
+            "cx": 552,
+            "depth": 329,
+            "gates": 2403
+          },
+          "rolling_full_16_cx_tree_high": {
+            "cx": 552,
+            "depth": 329,
+            "gates": 2403
+          },
+          "rolling_full_16_depth_star_high": {
+            "cx": 552,
+            "depth": 329,
+            "gates": 2403
+          },
+          "rolling_full_16_depth_tree_high": {
+            "cx": 552,
+            "depth": 329,
+            "gates": 2403
+          },
+          "rolling_full_32_cx_star_high": {
+            "cx": 562,
+            "depth": 322,
+            "gates": 2445
+          },
+          "rolling_full_32_cx_tree_high": {
+            "cx": 562,
+            "depth": 322,
+            "gates": 2445
+          },
+          "rolling_full_32_depth_star_high": {
+            "cx": 562,
+            "depth": 322,
+            "gates": 2445
+          },
+          "rolling_full_32_depth_tree_high": {
+            "cx": 562,
+            "depth": 322,
+            "gates": 2445
+          },
+          "reconciled_8_cx_star_high": {
+            "cx": 497,
+            "depth": 517,
+            "gates": 2201
+          },
+          "reconciled_8_cx_tree_high": {
+            "cx": 497,
+            "depth": 517,
+            "gates": 2201
+          },
+          "reconciled_8_depth_star_high": {
+            "cx": 518,
+            "depth": 667,
+            "gates": 2290
+          },
+          "reconciled_8_depth_tree_high": {
+            "cx": 518,
+            "depth": 667,
+            "gates": 2290
+          },
+          "reconciled_16_cx_star_high": {
+            "cx": 517,
+            "depth": 453,
+            "gates": 2365
+          },
+          "reconciled_16_cx_tree_high": {
+            "cx": 517,
+            "depth": 453,
+            "gates": 2365
+          },
+          "reconciled_16_depth_star_high": {
+            "cx": 516,
+            "depth": 766,
+            "gates": 2519
+          },
+          "reconciled_16_depth_tree_high": {
+            "cx": 516,
+            "depth": 766,
+            "gates": 2519
+          },
+          "reconciled_32_cx_star_high": {
+            "cx": 554,
+            "depth": 369,
+            "gates": 2441
+          },
+          "reconciled_32_cx_tree_high": {
+            "cx": 554,
+            "depth": 369,
+            "gates": 2441
+          },
+          "reconciled_32_depth_star_high": {
+            "cx": 544,
+            "depth": 545,
+            "gates": 2466
+          },
+          "reconciled_32_depth_tree_high": {
+            "cx": 544,
+            "depth": 545,
+            "gates": 2466
+          }
+        },
+        "best": {
+          "cx": {
+            "route": "reconciled_8_cx_star_high",
+            "cx": 497,
+            "depth": 517,
+            "gates": 2201,
+            "mps_echo": 0.9999999999999458
+          },
+          "depth": {
+            "route": "rolling_full_32_cx_star_high",
+            "cx": 562,
+            "depth": 322,
+            "gates": 2445,
+            "mps_echo": 0.9999999999999452
+          }
+        },
+        "r28_routes": {
+          "original__cluster_affine_cx": {
+            "cx": 552,
+            "depth": 319,
+            "gates": 2449
+          },
+          "original__cluster_affine_depth": {
+            "cx": 499,
+            "depth": 138,
+            "gates": 2364
+          },
+          "original__cluster_affine_depth_parallel": {
+            "cx": 499,
+            "depth": 138,
+            "gates": 2364
+          },
+          "original__mono_first_affine_cx": {
+            "cx": 562,
+            "depth": 322,
+            "gates": 2445
+          },
+          "original__mono_first_affine_depth": {
+            "cx": 562,
+            "depth": 322,
+            "gates": 2445
+          },
+          "original__mono_first_affine_depth_parallel": {
+            "cx": 562,
+            "depth": 322,
+            "gates": 2445
+          },
+          "original__mono_last_affine_cx": {
+            "cx": 500,
+            "depth": 339,
+            "gates": 2406
+          },
+          "original__mono_last_affine_depth": {
+            "cx": 500,
+            "depth": 339,
+            "gates": 2406
+          },
+          "original__mono_last_affine_depth_parallel": {
+            "cx": 500,
+            "depth": 339,
+            "gates": 2406
+          },
+          "original__star_affine_cx": {
+            "cx": 552,
+            "depth": 319,
+            "gates": 2449
+          },
+          "original__star_affine_depth": {
+            "cx": 499,
+            "depth": 138,
+            "gates": 2364
+          },
+          "original__star_affine_depth_parallel": {
+            "cx": 499,
+            "depth": 138,
+            "gates": 2364
+          },
+          "reconciled_8_cx_star_high__cluster_affine_cx": {
+            "cx": 477,
+            "depth": 478,
+            "gates": 2168
+          },
+          "reconciled_8_cx_star_high__cluster_affine_depth": {
+            "cx": 482,
+            "depth": 442,
+            "gates": 2195
+          },
+          "reconciled_8_cx_star_high__cluster_affine_depth_parallel": {
+            "cx": 482,
+            "depth": 442,
+            "gates": 2195
+          },
+          "reconciled_8_cx_star_high__mono_first_affine_cx": {
+            "cx": 507,
+            "depth": 517,
+            "gates": 2196
+          },
+          "reconciled_8_cx_star_high__mono_first_affine_depth": {
+            "cx": 507,
+            "depth": 517,
+            "gates": 2196
+          },
+          "reconciled_8_cx_star_high__mono_first_affine_depth_parallel": {
+            "cx": 507,
+            "depth": 517,
+            "gates": 2196
+          },
+          "reconciled_8_cx_star_high__mono_last_affine_cx": {
+            "cx": 473,
+            "depth": 444,
+            "gates": 2163
+          },
+          "reconciled_8_cx_star_high__mono_last_affine_depth": {
+            "cx": 473,
+            "depth": 444,
+            "gates": 2163
+          },
+          "reconciled_8_cx_star_high__mono_last_affine_depth_parallel": {
+            "cx": 473,
+            "depth": 444,
+            "gates": 2163
+          },
+          "reconciled_8_cx_star_high__star_affine_cx": {
+            "cx": 477,
+            "depth": 478,
+            "gates": 2168
+          },
+          "reconciled_8_cx_star_high__star_affine_depth": {
+            "cx": 482,
+            "depth": 442,
+            "gates": 2195
+          },
+          "reconciled_8_cx_star_high__star_affine_depth_parallel": {
+            "cx": 482,
+            "depth": 442,
+            "gates": 2195
+          },
+          "rolling_full_32_cx_star_high__cluster_affine_cx": {
+            "cx": 552,
+            "depth": 319,
+            "gates": 2449
+          },
+          "rolling_full_32_cx_star_high__cluster_affine_depth": {
+            "cx": 499,
+            "depth": 138,
+            "gates": 2364
+          },
+          "rolling_full_32_cx_star_high__cluster_affine_depth_parallel": {
+            "cx": 499,
+            "depth": 138,
+            "gates": 2364
+          },
+          "rolling_full_32_cx_star_high__mono_first_affine_cx": {
+            "cx": 562,
+            "depth": 322,
+            "gates": 2445
+          },
+          "rolling_full_32_cx_star_high__mono_first_affine_depth": {
+            "cx": 562,
+            "depth": 322,
+            "gates": 2445
+          },
+          "rolling_full_32_cx_star_high__mono_first_affine_depth_parallel": {
+            "cx": 562,
+            "depth": 322,
+            "gates": 2445
+          },
+          "rolling_full_32_cx_star_high__mono_last_affine_cx": {
+            "cx": 500,
+            "depth": 339,
+            "gates": 2406
+          },
+          "rolling_full_32_cx_star_high__mono_last_affine_depth": {
+            "cx": 500,
+            "depth": 339,
+            "gates": 2406
+          },
+          "rolling_full_32_cx_star_high__mono_last_affine_depth_parallel": {
+            "cx": 500,
+            "depth": 339,
+            "gates": 2406
+          },
+          "rolling_full_32_cx_star_high__star_affine_cx": {
+            "cx": 552,
+            "depth": 319,
+            "gates": 2449
+          },
+          "rolling_full_32_cx_star_high__star_affine_depth": {
+            "cx": 499,
+            "depth": 138,
+            "gates": 2364
+          },
+          "rolling_full_32_cx_star_high__star_affine_depth_parallel": {
+            "cx": 499,
+            "depth": 138,
+            "gates": 2364
+          }
+        },
+        "r28_selected": {
+          "cx": {
+            "route": "reconciled_8_cx_star_high__mono_last_affine_cx",
+            "cx": 473,
+            "depth": 444,
+            "gates": 2163,
+            "mps_echo": [
+              0.999999999999956,
+              0.9999999999999418
+            ],
+            "incumbent_retained": false
+          },
+          "depth": {
+            "route": "original__cluster_affine_depth",
+            "cx": 499,
+            "depth": 138,
+            "gates": 2364,
+            "mps_echo": [
+              0.9999999999999485,
+              0.9999999999999298
+            ],
+            "incumbent_retained": false
+          }
+        },
+        "seconds": 24.849550306999845
+      }
+    ]
+  },
+  "noise": {
+    "uniform_0.0": {
+      "r26_cx": 0.9999999999999953,
+      "r26_depth": 0.9999999999999952,
+      "r28_cx": 0.9999999999999953,
+      "r28_depth": 0.9999999999999954,
+      "cx_outcomes": {
+        "tie": 7
+      },
+      "depth_outcomes": {
+        "tie": 7
+      }
+    },
+    "uniform_0.005": {
+      "r26_cx": 0.8189367093545767,
+      "r26_depth": 0.8070362695423258,
+      "r28_cx": 0.8194538764877255,
+      "r28_depth": 0.8096516081664893,
+      "cx_outcomes": {
+        "tie": 3,
+        "loss": 3,
+        "win": 1
+      },
+      "depth_outcomes": {
+        "tie": 2,
+        "loss": 2,
+        "win": 3
+      }
+    },
+    "heterogeneous_0.005": {
+      "r26_cx": 0.8438311511069571,
+      "r26_depth": 0.8243887540917451,
+      "r28_cx": 0.8414831233619252,
+      "r28_depth": 0.8281935276249539,
+      "cx_outcomes": {
+        "tie": 3,
+        "loss": 3,
+        "win": 1
+      },
+      "depth_outcomes": {
+        "tie": 2,
+        "loss": 2,
+        "win": 3
+      }
+    },
+    "uniform_idle_0.005": {
+      "r26_cx": 0.716055002991113,
+      "r26_depth": 0.732346063818982,
+      "r28_cx": 0.7295238078979477,
+      "r28_depth": 0.7411474069318041,
+      "cx_outcomes": {
+        "tie": 3,
+        "win": 4
+      },
+      "depth_outcomes": {
+        "tie": 2,
+        "win": 4,
+        "loss": 1
+      }
+    }
+  }
+}
