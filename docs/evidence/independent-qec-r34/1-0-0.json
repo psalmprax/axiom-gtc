@@ -1,0 +1,50 @@
+{
+  "arm": "parallel-shear8-64-full-cross2",
+  "axis": "X",
+  "p": 0.002,
+  "seed": 341100,
+  "rounds": 3,
+  "shots": 10000,
+  "data_qubits": 64,
+  "logical_qubits": 12,
+  "total_wires": 128,
+  "profile": {
+    "cnot": 0.002,
+    "prep": 0.002,
+    "readout": 0.002,
+    "idle": 0.002,
+    "correlated_idle": 0.0
+  },
+  "joint_detectors": 224,
+  "split_detectors": 128,
+  "result": {
+    "failures": 33,
+    "logical_bit_failures": 191,
+    "shots": 10000,
+    "wilson_95": [
+      0.002350823409618217,
+      0.004630640571811913
+    ],
+    "decode_seconds": 52.057166773999995,
+    "prediction_sha256": "235b2a6d3b1296fc7eed260b7d47879deea903d6beef8c782d3f73ceac53ff5f",
+    "setup_seconds": 0.015525677999960408
+  },
+  "strict_pymatching": {
+    "status": "refused",
+    "reason": "Failed to decompose errors into graphlike components with at most two symptoms.\nThe error component that failed to decompose is 'D0, D1, D12, D13'.\n\nIn Python, you can ignore this error by passing `ignore_decomposition_failures=True` to `stim.Circuit.detector_error_model(...)`.\nFrom the command line, you can ignore this error by passing the flag `--ignore_decomposition_failures` to `stim analyze_e"
+  },
+  "detector_sha256": "3930cc7b6ded8e9ebb538bf3adb7c74943336a52eb00f23e2f1592b58cd7895d",
+  "truth_sha256": "a983ede8976f5636a0ef986c19402198d7253561c3b31c11c8522b79f5009d38",
+  "sample_file": "1-0-0.npz",
+  "sample_sha256": "83cb29a41b3411f90658ec2fd07600f4c6b94e900e47b13985596e51af920f0f",
+  "joint_circuit_sha256": "51ebff8b7fab8f6efc41caeedc6e7b20b835483d83aece89cb2ae45685eaa0fa",
+  "split_dem_sha256": "6fd9875a55bb0b1d29b2c84a6533d73c6d8286416cfe53a9c11edcfb2ba58a4f",
+  "versions": {
+    "stim": "1.15.0",
+    "tesseract-decoder": "0.1.1.dev20261214041958",
+    "pymatching": "2.3.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "no_noise_shots": 16
+}

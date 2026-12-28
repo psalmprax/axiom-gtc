@@ -4,7 +4,6 @@ import hashlib
 import importlib.metadata
 import json
 from pathlib import Path
-import time
 import numpy as np
 import pymatching
 from scipy.stats import fisher_exact
@@ -63,8 +62,20 @@ def summarize(manifest,directory):
     rows=[json.loads(path.read_text()) for path in sorted(directory.glob('[0-9]-[0-9]-[0-9].json'))]
     panel=[]
     seen=set()
+    prior_matches=0
     for r in rows:
         key=(r['p'],r['arm'],r['axis']); assert key not in seen; seen.add(key)
+        ri=next(i for i,opts in enumerate(manifest['panel']) if opts['p']==r['p'])
+        ai=manifest['arms'].index(r['arm']); xi=manifest['axes'].index(r['axis'])
+        assert r['seed']==341000+100*ri+10*ai+xi
+        assert r['shots']==manifest['panel'][ri]['shots_per_axis_per_arm']
+        assert r['rounds']==manifest['rounds'] and r['sample_file']==f'{ri}-{ai}-{xi}.npz'
+        if r['p'] in (.002,.005):
+            previous=directory.parent/'independent-qec-check'/f'main-{("cross2","bb72")[ai]}-{r["p"]}.json'
+            if previous.exists():
+                prior_row=next(old for old in json.loads(previous.read_text())['rows'] if old['axis']==r['axis'])
+                assert prior_row['stim_circuit_sha256']==r['joint_circuit_sha256']
+                prior_matches+=1
         raw=directory/r['sample_file']; assert hashlib.sha256(raw.read_bytes()).hexdigest()==r['sample_sha256']
         x=np.load(raw,allow_pickle=False)
         assert len(x['truth'])==r['shots']
@@ -85,7 +96,7 @@ def summarize(manifest,directory):
     ordered=sorted(panel,key=lambda r:r['fisher_exact_two_sided']); prev=0.
     for i,r in enumerate(ordered):
         prev=max(prev,min(1.,(len(manifest['panel'])-i)*r['fisher_exact_two_sided']));r['holm_adjusted_p']=prev
-    (directory/'summary.json').write_text(json.dumps({'complete_rows':len(rows),'expected_rows':len(manifest['panel'])*len(manifest['arms'])*len(manifest['axes']),'panel':panel},indent=2)+'\n')
+    (directory/'summary.json').write_text(json.dumps({'complete_rows':len(rows),'expected_rows':len(manifest['panel'])*len(manifest['arms'])*len(manifest['axes']),'prior_circuit_hash_matches':prior_matches,'panel':panel},indent=2)+'\n')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--dir',required=True,type=Path);parser.add_argument('--cell',nargs=3,type=int);parser.add_argument('--summarize',action='store_true');args=parser.parse_args()
