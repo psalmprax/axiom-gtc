@@ -1,0 +1,385 @@
+{
+  "schema": "axiom-gtc.r36-qsvt-directional-receipt.v1",
+  "source_commit": "2d120db2e48e7437401323f57e26cbfee2b424cc",
+  "source_tree": "7c9aad46d2d93c910bda13670a9b09c1eac2a28c",
+  "phase_receipt_sha256": "6005b7700aa1ddd12cfabf1c3c3be70d92ebb743728b20392141a83258f5481b",
+  "gate_receipt_sha256": "8a6239603b317d9ab7486c356d00f6e2d50112aa557bd6abd6d91d364a91ef65",
+  "protocol_sha256": "f17f570cf20b1d7f2337bc9e12f265e6e3d5cb89cdc5a6ca7e14ff1278462e29",
+  "source_sha256": {
+    "src/axiom_gtc/r36_qsvt_gates.py": "22823cf984e0fea5b3b6014b95c42d32a65d87a1a46d182b9f6ba9b7ad7573a7",
+    "scripts/benchmark_r36_qsvt_directional.py": "339c6b501bdfb7ad437159bf05810a57178f0f2d3e8a029d3587bdc194292938",
+    "tests/test_r36_qsvt_gates.py": "033b16efc956cb0be1a95a955ce7679f29fac0d65b049fa2b945d2675237b9b3"
+  },
+  "rows": [
+    {
+      "name": "structured",
+      "degree": 7,
+      "signed_total_wires": 5,
+      "directional_total_wires": 4,
+      "signed_counts": {
+        "total": 131,
+        "CNOT": 72,
+        "H": 16,
+        "Rz": 43
+      },
+      "directional_counts": {
+        "total": 110,
+        "CNOT": 58,
+        "H": 16,
+        "Rz": 36
+      },
+      "signed_selected_block_max_abs": 5.551115123125783e-16,
+      "directional_rhs_max_abs": 3.5388358909926865e-16,
+      "mean_input_chart_projection_probability": 0.06981008462708663,
+      "mean_selected_output_probability": 0.014610625807968604,
+      "candidate_admitted": true
+    },
+    {
+      "name": "unstructured",
+      "degree": 7,
+      "signed_total_wires": 7,
+      "directional_total_wires": 6,
+      "signed_counts": {
+        "total": 299,
+        "CNOT": 156,
+        "H": 16,
+        "Rz": 127
+      },
+      "directional_counts": {
+        "total": 278,
+        "CNOT": 142,
+        "H": 16,
+        "Rz": 120
+      },
+      "signed_selected_block_max_abs": 1.7486012637846216e-15,
+      "directional_rhs_max_abs": 4.274358644806853e-15,
+      "mean_input_chart_projection_probability": 0.9999999999999998,
+      "mean_selected_output_probability": 0.38566447089832245,
+      "candidate_admitted": true
+    },
+    {
+      "name": "qtransformer-checkpoints-adaptive-entangled",
+      "degree": 7,
+      "signed_total_wires": 6,
+      "directional_total_wires": 5,
+      "signed_counts": {
+        "total": 187,
+        "CNOT": 100,
+        "H": 16,
+        "Rz": 71
+      },
+      "directional_counts": {
+        "total": 166,
+        "CNOT": 86,
+        "H": 16,
+        "Rz": 64
+      },
+      "signed_selected_block_max_abs": 1.4432899320127035e-15,
+      "directional_rhs_max_abs": 1.3600232051658168e-15,
+      "mean_input_chart_projection_probability": 0.9999999999999996,
+      "mean_selected_output_probability": 0.2911214778443537,
+      "candidate_admitted": true
+    },
+    {
+      "name": "qtransformer-sparse-second-adaptive-entangled",
+      "degree": 7,
+      "signed_total_wires": 6,
+      "directional_total_wires": 5,
+      "signed_counts": {
+        "total": 187,
+        "CNOT": 100,
+        "H": 16,
+        "Rz": 71
+      },
+      "directional_counts": {
+        "total": 166,
+        "CNOT": 86,
+        "H": 16,
+        "Rz": 64
+      },
+      "signed_selected_block_max_abs": 4.440892098500626e-16,
+      "directional_rhs_max_abs": 1.942890293094024e-15,
+      "mean_input_chart_projection_probability": 1.0000000000000004,
+      "mean_selected_output_probability": 0.3323024443939905,
+      "candidate_admitted": true
+    },
+    {
+      "name": "structured",
+      "degree": 11,
+      "signed_total_wires": 5,
+      "directional_total_wires": 4,
+      "signed_counts": {
+        "total": 203,
+        "CNOT": 112,
+        "H": 24,
+        "Rz": 67
+      },
+      "directional_counts": {
+        "total": 170,
+        "CNOT": 90,
+        "H": 24,
+        "Rz": 56
+      },
+      "signed_selected_block_max_abs": 7.771561172376096e-16,
+      "directional_rhs_max_abs": 1.457167719820518e-16,
+      "mean_input_chart_projection_probability": 0.06981008462708663,
+      "mean_selected_output_probability": 0.016349177757011578,
+      "candidate_admitted": true
+    },
+    {
+      "name": "unstructured",
+      "degree": 11,
+      "signed_total_wires": 7,
+      "directional_total_wires": 6,
+      "signed_counts": {
+        "total": 467,
+        "CNOT": 244,
+        "H": 24,
+        "Rz": 199
+      },
+      "directional_counts": {
+        "total": 434,
+        "CNOT": 222,
+        "H": 24,
+        "Rz": 188
+      },
+      "signed_selected_block_max_abs": 2.445960101127298e-15,
+      "directional_rhs_max_abs": 1.6653345369377348e-15,
+      "mean_input_chart_projection_probability": 0.9999999999999998,
+      "mean_selected_output_probability": 0.40567037216610485,
+      "candidate_admitted": true
+    },
+    {
+      "name": "qtransformer-checkpoints-adaptive-entangled",
+      "degree": 11,
+      "signed_total_wires": 6,
+      "directional_total_wires": 5,
+      "signed_counts": {
+        "total": 291,
+        "CNOT": 156,
+        "H": 24,
+        "Rz": 111
+      },
+      "directional_counts": {
+        "total": 258,
+        "CNOT": 134,
+        "H": 24,
+        "Rz": 100
+      },
+      "signed_selected_block_max_abs": 1.4432899320127035e-15,
+      "directional_rhs_max_abs": 4.440892098500626e-16,
+      "mean_input_chart_projection_probability": 0.9999999999999996,
+      "mean_selected_output_probability": 0.3030464568022547,
+      "candidate_admitted": true
+    },
+    {
+      "name": "qtransformer-sparse-second-adaptive-entangled",
+      "degree": 11,
+      "signed_total_wires": 6,
+      "directional_total_wires": 5,
+      "signed_counts": {
+        "total": 291,
+        "CNOT": 156,
+        "H": 24,
+        "Rz": 111
+      },
+      "directional_counts": {
+        "total": 258,
+        "CNOT": 134,
+        "H": 24,
+        "Rz": 100
+      },
+      "signed_selected_block_max_abs": 8.881784197001252e-16,
+      "directional_rhs_max_abs": 6.938893903907228e-16,
+      "mean_input_chart_projection_probability": 1.0000000000000004,
+      "mean_selected_output_probability": 0.3361152586354321,
+      "candidate_admitted": true
+    },
+    {
+      "name": "structured",
+      "degree": 15,
+      "signed_total_wires": 5,
+      "directional_total_wires": 4,
+      "signed_counts": {
+        "total": 275,
+        "CNOT": 152,
+        "H": 32,
+        "Rz": 91
+      },
+      "directional_counts": {
+        "total": 230,
+        "CNOT": 122,
+        "H": 32,
+        "Rz": 76
+      },
+      "signed_selected_block_max_abs": 1.3322676295501878e-15,
+      "directional_rhs_max_abs": 1.942890293094024e-16,
+      "mean_input_chart_projection_probability": 0.06981008462708663,
+      "mean_selected_output_probability": 0.01639114157024759,
+      "candidate_admitted": true
+    },
+    {
+      "name": "unstructured",
+      "degree": 15,
+      "signed_total_wires": 7,
+      "directional_total_wires": 6,
+      "signed_counts": {
+        "total": 635,
+        "CNOT": 332,
+        "H": 32,
+        "Rz": 271
+      },
+      "directional_counts": {
+        "total": 590,
+        "CNOT": 302,
+        "H": 32,
+        "Rz": 256
+      },
+      "signed_selected_block_max_abs": 2.157996004115148e-15,
+      "directional_rhs_max_abs": 2.275957200481571e-15,
+      "mean_input_chart_projection_probability": 0.9999999999999998,
+      "mean_selected_output_probability": 0.39968016009534346,
+      "candidate_admitted": true
+    },
+    {
+      "name": "qtransformer-checkpoints-adaptive-entangled",
+      "degree": 15,
+      "signed_total_wires": 6,
+      "directional_total_wires": 5,
+      "signed_counts": {
+        "total": 395,
+        "CNOT": 212,
+        "H": 32,
+        "Rz": 151
+      },
+      "directional_counts": {
+        "total": 350,
+        "CNOT": 182,
+        "H": 32,
+        "Rz": 136
+      },
+      "signed_selected_block_max_abs": 1.7763568394002505e-15,
+      "directional_rhs_max_abs": 8.881784197001252e-16,
+      "mean_input_chart_projection_probability": 0.9999999999999996,
+      "mean_selected_output_probability": 0.3041403981593044,
+      "candidate_admitted": true
+    },
+    {
+      "name": "qtransformer-sparse-second-adaptive-entangled",
+      "degree": 15,
+      "signed_total_wires": 6,
+      "directional_total_wires": 5,
+      "signed_counts": {
+        "total": 395,
+        "CNOT": 212,
+        "H": 32,
+        "Rz": 151
+      },
+      "directional_counts": {
+        "total": 350,
+        "CNOT": 182,
+        "H": 32,
+        "Rz": 136
+      },
+      "signed_selected_block_max_abs": 8.881784197001252e-16,
+      "directional_rhs_max_abs": 9.992007221626409e-16,
+      "mean_input_chart_projection_probability": 1.0000000000000004,
+      "mean_selected_output_probability": 0.33900869036155623,
+      "candidate_admitted": true
+    },
+    {
+      "name": "structured",
+      "degree": 19,
+      "signed_total_wires": 5,
+      "directional_total_wires": 4,
+      "signed_counts": {
+        "total": 347,
+        "CNOT": 192,
+        "H": 40,
+        "Rz": 115
+      },
+      "directional_counts": {
+        "total": 290,
+        "CNOT": 154,
+        "H": 40,
+        "Rz": 96
+      },
+      "signed_selected_block_max_abs": 4.440892098500626e-16,
+      "directional_rhs_max_abs": 2.983724378680108e-16,
+      "mean_input_chart_projection_probability": 0.06981008462708663,
+      "mean_selected_output_probability": 0.016438023950675274,
+      "candidate_admitted": true
+    },
+    {
+      "name": "unstructured",
+      "degree": 19,
+      "signed_total_wires": 7,
+      "directional_total_wires": 6,
+      "signed_counts": {
+        "total": 803,
+        "CNOT": 420,
+        "H": 40,
+        "Rz": 343
+      },
+      "directional_counts": {
+        "total": 746,
+        "CNOT": 382,
+        "H": 40,
+        "Rz": 324
+      },
+      "signed_selected_block_max_abs": 1.5543122344752192e-15,
+      "directional_rhs_max_abs": 2.55351295663786e-15,
+      "mean_input_chart_projection_probability": 0.9999999999999998,
+      "mean_selected_output_probability": 0.400162569809292,
+      "candidate_admitted": true
+    },
+    {
+      "name": "qtransformer-checkpoints-adaptive-entangled",
+      "degree": 19,
+      "signed_total_wires": 6,
+      "directional_total_wires": 5,
+      "signed_counts": {
+        "total": 499,
+        "CNOT": 268,
+        "H": 40,
+        "Rz": 191
+      },
+      "directional_counts": {
+        "total": 442,
+        "CNOT": 230,
+        "H": 40,
+        "Rz": 172
+      },
+      "signed_selected_block_max_abs": 2.220446049250313e-15,
+      "directional_rhs_max_abs": 1.0547118733938987e-15,
+      "mean_input_chart_projection_probability": 0.9999999999999996,
+      "mean_selected_output_probability": 0.3043926246676823,
+      "candidate_admitted": true
+    },
+    {
+      "name": "qtransformer-sparse-second-adaptive-entangled",
+      "degree": 19,
+      "signed_total_wires": 6,
+      "directional_total_wires": 5,
+      "signed_counts": {
+        "total": 499,
+        "CNOT": 268,
+        "H": 40,
+        "Rz": 191
+      },
+      "directional_counts": {
+        "total": 442,
+        "CNOT": 230,
+        "H": 40,
+        "Rz": 172
+      },
+      "signed_selected_block_max_abs": 7.771561172376096e-16,
+      "directional_rhs_max_abs": 8.604228440844963e-16,
+      "mean_input_chart_projection_probability": 1.0000000000000004,
+      "mean_selected_output_probability": 0.3394249786481194,
+      "candidate_admitted": true
+    }
+  ],
+  "even_degree_negative_control_refused": true,
+  "scope": "Directional selected block only. Isometry loading/projection and hardware routing/noise not synthesized; no full-unitary equivalence or end-to-end LLM benefit."
+}

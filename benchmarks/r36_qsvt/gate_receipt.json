@@ -1,0 +1,366 @@
+{
+  "schema": "axiom-gtc.r36-qsvt-gates-receipt.v1",
+  "source_commit": "d792f4899888271c8d112ab8e6567a0e6bc3cc0d",
+  "protocol_sha256": "0a3afa1c228029a581b3b34b43821770b58d4af61f97fc18524cff46e7cbf46a",
+  "phase_receipt_sha256": "6005b7700aa1ddd12cfabf1c3c3be70d92ebb743728b20392141a83258f5481b",
+  "source_sha256": {
+    "src/axiom_gtc/r36_qsvt_gates.py": "f650d8fdbd385e7fd6caaa9828501c5819b7e284a466bc2eb83d2f584dc0ce0c",
+    "scripts/benchmark_r36_qsvt_gates.py": "624520ed879a5c3cc56f9735418a222c8943ca261e861cb27349b5c560386779",
+    "tests/test_r36_qsvt_gates.py": "eb2e8c7916ba532cb910023f91f70b2d32142eca746061c059a5ae36a89a016b"
+  },
+  "rows": [
+    {
+      "degree": 7,
+      "name": "structured",
+      "wires": 5,
+      "baseline_counts": {
+        "total": 131,
+        "CNOT": 72,
+        "H": 16,
+        "Rz": 43
+      },
+      "factored_counts": {
+        "total": 131,
+        "CNOT": 72,
+        "H": 16,
+        "Rz": 36,
+        "Z": 7
+      },
+      "baseline_matrix_max_abs": 1.887379141862766e-15,
+      "factored_matrix_max_abs": 1.7763568394002505e-15,
+      "missing_sign_negative_max_abs": 1.906421763211683,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 7,
+      "name": "unstructured",
+      "wires": 7,
+      "baseline_counts": {
+        "total": 299,
+        "CNOT": 156,
+        "H": 16,
+        "Rz": 127
+      },
+      "factored_counts": {
+        "total": 299,
+        "CNOT": 156,
+        "H": 16,
+        "Rz": 120,
+        "Z": 7
+      },
+      "baseline_matrix_max_abs": 3.9968028886505635e-15,
+      "factored_matrix_max_abs": 3.1086244689504383e-15,
+      "missing_sign_negative_max_abs": 1.9992014921890946,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 7,
+      "name": "qtransformer-checkpoints-adaptive-entangled",
+      "wires": 6,
+      "baseline_counts": {
+        "total": 187,
+        "CNOT": 100,
+        "H": 16,
+        "Rz": 71
+      },
+      "factored_counts": {
+        "total": 187,
+        "CNOT": 100,
+        "H": 16,
+        "Rz": 64,
+        "Z": 7
+      },
+      "baseline_matrix_max_abs": 2.220446049250313e-15,
+      "factored_matrix_max_abs": 1.4432899320127035e-15,
+      "missing_sign_negative_max_abs": 1.8133677717360874,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 7,
+      "name": "qtransformer-sparse-second-adaptive-entangled",
+      "wires": 6,
+      "baseline_counts": {
+        "total": 187,
+        "CNOT": 100,
+        "H": 16,
+        "Rz": 71
+      },
+      "factored_counts": {
+        "total": 187,
+        "CNOT": 100,
+        "H": 16,
+        "Rz": 64,
+        "Z": 7
+      },
+      "baseline_matrix_max_abs": 2.220446049250313e-15,
+      "factored_matrix_max_abs": 1.6653345369377348e-15,
+      "missing_sign_negative_max_abs": 1.8133677717360868,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 11,
+      "name": "structured",
+      "wires": 5,
+      "baseline_counts": {
+        "total": 203,
+        "CNOT": 112,
+        "H": 24,
+        "Rz": 67
+      },
+      "factored_counts": {
+        "total": 203,
+        "CNOT": 112,
+        "H": 24,
+        "Rz": 56,
+        "Z": 11
+      },
+      "baseline_matrix_max_abs": 2.6645352591003757e-15,
+      "factored_matrix_max_abs": 2.55351295663786e-15,
+      "missing_sign_negative_max_abs": 1.7870859135964392,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 11,
+      "name": "unstructured",
+      "wires": 7,
+      "baseline_counts": {
+        "total": 467,
+        "CNOT": 244,
+        "H": 24,
+        "Rz": 199
+      },
+      "factored_counts": {
+        "total": 467,
+        "CNOT": 244,
+        "H": 24,
+        "Rz": 188,
+        "Z": 11
+      },
+      "baseline_matrix_max_abs": 5.9267065190124695e-15,
+      "factored_matrix_max_abs": 3.885780586188048e-15,
+      "missing_sign_negative_max_abs": 1.9980342710011376,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 11,
+      "name": "qtransformer-checkpoints-adaptive-entangled",
+      "wires": 6,
+      "baseline_counts": {
+        "total": 291,
+        "CNOT": 156,
+        "H": 24,
+        "Rz": 111
+      },
+      "factored_counts": {
+        "total": 291,
+        "CNOT": 156,
+        "H": 24,
+        "Rz": 100,
+        "Z": 11
+      },
+      "baseline_matrix_max_abs": 3.4416913763379853e-15,
+      "factored_matrix_max_abs": 2.1094237467877974e-15,
+      "missing_sign_negative_max_abs": 1.7870859135964405,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 11,
+      "name": "qtransformer-sparse-second-adaptive-entangled",
+      "wires": 6,
+      "baseline_counts": {
+        "total": 291,
+        "CNOT": 156,
+        "H": 24,
+        "Rz": 111
+      },
+      "factored_counts": {
+        "total": 291,
+        "CNOT": 156,
+        "H": 24,
+        "Rz": 100,
+        "Z": 11
+      },
+      "baseline_matrix_max_abs": 2.6645352591003757e-15,
+      "factored_matrix_max_abs": 2.220446049250313e-15,
+      "missing_sign_negative_max_abs": 1.78708591359644,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 15,
+      "name": "structured",
+      "wires": 5,
+      "baseline_counts": {
+        "total": 275,
+        "CNOT": 152,
+        "H": 32,
+        "Rz": 91
+      },
+      "factored_counts": {
+        "total": 275,
+        "CNOT": 152,
+        "H": 32,
+        "Rz": 76,
+        "Z": 15
+      },
+      "baseline_matrix_max_abs": 4.107825191113079e-15,
+      "factored_matrix_max_abs": 2.55351295663786e-15,
+      "missing_sign_negative_max_abs": 1.7791364514866808,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 15,
+      "name": "unstructured",
+      "wires": 7,
+      "baseline_counts": {
+        "total": 635,
+        "CNOT": 332,
+        "H": 32,
+        "Rz": 271
+      },
+      "factored_counts": {
+        "total": 635,
+        "CNOT": 332,
+        "H": 32,
+        "Rz": 256,
+        "Z": 15
+      },
+      "baseline_matrix_max_abs": 8.992806499463768e-15,
+      "factored_matrix_max_abs": 4.9960036108132044e-15,
+      "missing_sign_negative_max_abs": 1.9962487628938632,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 15,
+      "name": "qtransformer-checkpoints-adaptive-entangled",
+      "wires": 6,
+      "baseline_counts": {
+        "total": 395,
+        "CNOT": 212,
+        "H": 32,
+        "Rz": 151
+      },
+      "factored_counts": {
+        "total": 395,
+        "CNOT": 212,
+        "H": 32,
+        "Rz": 136,
+        "Z": 15
+      },
+      "baseline_matrix_max_abs": 4.773959005888173e-15,
+      "factored_matrix_max_abs": 2.6645352591003757e-15,
+      "missing_sign_negative_max_abs": 1.7791364514866812,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 15,
+      "name": "qtransformer-sparse-second-adaptive-entangled",
+      "wires": 6,
+      "baseline_counts": {
+        "total": 395,
+        "CNOT": 212,
+        "H": 32,
+        "Rz": 151
+      },
+      "factored_counts": {
+        "total": 395,
+        "CNOT": 212,
+        "H": 32,
+        "Rz": 136,
+        "Z": 15
+      },
+      "baseline_matrix_max_abs": 3.3306690738754696e-15,
+      "factored_matrix_max_abs": 2.9976021664879227e-15,
+      "missing_sign_negative_max_abs": 1.7791364514866805,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 19,
+      "name": "structured",
+      "wires": 5,
+      "baseline_counts": {
+        "total": 347,
+        "CNOT": 192,
+        "H": 40,
+        "Rz": 115
+      },
+      "factored_counts": {
+        "total": 347,
+        "CNOT": 192,
+        "H": 40,
+        "Rz": 96,
+        "Z": 19
+      },
+      "baseline_matrix_max_abs": 4.3298697960381105e-15,
+      "factored_matrix_max_abs": 3.885780586188048e-15,
+      "missing_sign_negative_max_abs": 1.7768146840211445,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 19,
+      "name": "unstructured",
+      "wires": 7,
+      "baseline_counts": {
+        "total": 803,
+        "CNOT": 420,
+        "H": 40,
+        "Rz": 343
+      },
+      "factored_counts": {
+        "total": 803,
+        "CNOT": 420,
+        "H": 40,
+        "Rz": 324,
+        "Z": 19
+      },
+      "baseline_matrix_max_abs": 1.099120794378905e-14,
+      "factored_matrix_max_abs": 6.217248937900877e-15,
+      "missing_sign_negative_max_abs": 1.9938117613430184,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 19,
+      "name": "qtransformer-checkpoints-adaptive-entangled",
+      "wires": 6,
+      "baseline_counts": {
+        "total": 499,
+        "CNOT": 268,
+        "H": 40,
+        "Rz": 191
+      },
+      "factored_counts": {
+        "total": 499,
+        "CNOT": 268,
+        "H": 40,
+        "Rz": 172,
+        "Z": 19
+      },
+      "baseline_matrix_max_abs": 6.106226635438361e-15,
+      "factored_matrix_max_abs": 3.774758283725532e-15,
+      "missing_sign_negative_max_abs": 1.7768146840211458,
+      "candidate_admitted": true
+    },
+    {
+      "degree": 19,
+      "name": "qtransformer-sparse-second-adaptive-entangled",
+      "wires": 6,
+      "baseline_counts": {
+        "total": 499,
+        "CNOT": 268,
+        "H": 40,
+        "Rz": 191
+      },
+      "factored_counts": {
+        "total": 499,
+        "CNOT": 268,
+        "H": 40,
+        "Rz": 172,
+        "Z": 19
+      },
+      "baseline_matrix_max_abs": 4.218847493575595e-15,
+      "factored_matrix_max_abs": 3.9968028886505635e-15,
+      "missing_sign_negative_max_abs": 1.776814684021145,
+      "candidate_admitted": true
+    }
+  ],
+  "scope": "Actual all-to-all one-/two-qubit gate matrix simulation in signed eigenchart. External basis isometries, data loading, routing and noise excluded."
+}
