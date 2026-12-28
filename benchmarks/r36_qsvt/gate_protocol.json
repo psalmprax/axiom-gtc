@@ -1,0 +1,13 @@
+{
+  "schema": "axiom-gtc.r36-qsvt-diagonal-gates.v1",
+  "parent_protocol": "benchmarks/r36_qsvt/protocol.json",
+  "scope": "Actual single-/two-qubit gate synthesis of the signal oracle in the signed singular eigenchart, not synthesis of full arbitrary basis isometries.",
+  "fixtures": "All four fixed parent matrix cases and all four synthesized degrees, including unstructured control.",
+  "baseline": "Uniformly controlled Rz Gray/Walsh decomposition of all signed eigenvalue angles, with branch-conjugation control and Hadamards on the signal.",
+  "candidate": "Use identity W(-s)=-W(s)*. Strip sign from multiplex angle table, use XOR of branch and sign controls for inverse selection and a Z on sign for exact relative phase per signal query.",
+  "primitive_gate_set": ["H", "Rz", "X", "Z", "CNOT"],
+  "acceptance": {"matrix_max_abs_error": 1e-10,"exact_equivalent": true,"candidate_must_not_add_CNOTs": true},
+  "negative_control": "Remove sign-wire Z gates; odd-degree relative phase must fail matrix equality.",
+  "resource_scope": "Report actual primitive counts under all-to-all connectivity. No native hardware mapping, data loading, eigenbasis isometry decomposition or postselection success costs counted as free. Preserve dense SVD as fastest classical baseline.",
+  "proof_method": "Walsh-Hadamard inversion on cyclic Gray code; derive signed eigenvalue identity exactly, then independently compare full small gate matrices against explicit coherent matrix phase oracle."
+}
