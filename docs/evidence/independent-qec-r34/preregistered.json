@@ -1,0 +1,16 @@
+{
+  "scope": "Independent bounded Tesseract split-decoder fixed-circuit memory repeat; no architecture or decoder tuning on these outcomes",
+  "base_remote_stage": "96a967fca9260acd9c3d23f564f00543c1d1b709",
+  "base_tree": "1dfff462c66e294ed44a0a84c333aca5dd2e10d9",
+  "arms": ["parallel-shear8-64-full-cross2", "bb72-native"],
+  "axes": ["X", "Z"],
+  "rounds": 3,
+  "schedule_seed": 0,
+  "noise": "Uniform total CNOT depolarization, prep, readout, idle probability p; noisy final destructive data measurement; ideal preparation; no correlated idle",
+  "decoder": "benchmark_independent_qec.tesseract_predict mode bounded, split only; fixed pqlimit=5000, det_beam=10, seed=293031, one Index detector order, sparsification degree 3",
+  "panel": [{"p": 0.001, "shots_per_axis_per_arm": 20000}, {"p": 0.002, "shots_per_axis_per_arm": 10000}, {"p": 0.005, "shots_per_axis_per_arm": 1500}],
+  "seed_formula": "341000 + 100*rate_index + 10*arm_index + axis_index",
+  "metric": "any incorrect logical bit per basis-specific memory shot; raw rate and 95% Wilson intervals per basis and aggregated across equally sampled axes; exact two-sided Fisher comparison unpaired across physically different architectures; no superiority claim unless Holm-adjusted p<0.05, report all ties/losses",
+  "negative_controls": "PyMatching strict decomposition should refuse hyperedges; no edge dropping; no-noise sample truth and detections verified",
+  "resource_policy": "No tuning or replacement seeds; if time/resource cap truncates panel report only completed strata, do not claim superiority from incomplete rates."
+}
