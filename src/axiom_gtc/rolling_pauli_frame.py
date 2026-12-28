@@ -66,7 +66,7 @@ def _depth(gates):
 def _axis_cost(p):
     return max(0,(p.x|p.z).bit_count()-1)
 
-def rolling_frame(n,rotations,readouts,*,lookahead=4,mode="cx",restore_final=False,max_checks=2_000_000,max_gate_conjugations=10_000_000):
+def rolling_frame(n,rotations,readouts,*,lookahead=4,mode="cx",restore_final=False,reconcile_final=False,max_checks=2_000_000,max_gate_conjugations=10_000_000):
     if type(n) is not int or not 1<=n<=4096 or type(lookahead) is not int or not 0<=lookahead<=16 or mode not in ("cx","depth"):
         raise ValueError("rolling frame configuration")
     if type(max_checks) is not int or not 1<=max_checks<=10_000_000 or type(max_gate_conjugations) is not int or not 1<=max_gate_conjugations<=100_000_000:raise ValueError("chart work cap")
@@ -81,7 +81,8 @@ def rolling_frame(n,rotations,readouts,*,lookahead=4,mode="cx",restore_final=Fal
     for (x,z),sg in readouts:
         if any(type(q) is not int or not 0<=q<1<<n for q in (x,z)) or sg not in (-1,1):raise ValueError("readout")
         obs.append(Pauli(x,z,(x&z).bit_count()+(2 if sg<0 else 0)))
-    if not obs and not restore_final:raise ValueError("missing readout")
+    if not obs and not (restore_final or reconcile_final):raise ValueError("missing readout")
+    if restore_final and reconcile_final:raise ValueError("choose one terminal policy")
     out=[];frame=[];ledger=[];checks=0;gate_work=0
     for i,p in enumerate(axes):
         tail=axes[i+1:i+1+lookahead]
@@ -101,7 +102,7 @@ def rolling_frame(n,rotations,readouts,*,lookahead=4,mode="cx",restore_final=Fal
                 # A single Pauli readout costs no CX, even if it is wide.
                 local=sum(q.x.bit_count()+(q.x&q.z).bit_count() for q in rnext)
                 future_local=sum(q.x.bit_count() for q in after)
-                restore_penalty=(sum(op=="CX" for op,*_ in gates) if keep and restore_final else 0)
+                restore_penalty=(sum(op=="CX" for op,*_ in gates) if keep and (restore_final or reconcile_final) else 0)
                 if mode=="cx":
                     rank=(8*cx+5*future+restore_penalty,
                           4*depth+future_local,local,len(gates),not keep,pivot,shape)
@@ -126,7 +127,7 @@ def rolling_frame(n,rotations,readouts,*,lookahead=4,mode="cx",restore_final=Fal
         inverse=_undo(frame);out.extend(inverse);obs=[_apply(q,inverse) for q in obs]
     labels=tuple(_canonical(q) for q in obs)
     return {"admitted":True,"program":tuple(out),"readouts":labels,"checks":checks,
-            "steps":tuple(ledger),"gate_conjugations":gate_work,"final_frame_gate_count":len(frame),"proxy":resource_proxy(out)}
+            "steps":tuple(ledger),"gate_conjugations":gate_work,"retained_frame":tuple(frame) if not restore_final else (),"final_frame_gate_count":len(frame),"proxy":resource_proxy(out)}
 
 
 def rolling_full_unitary_candidates(n,primitive,*,windows=(8,16,32,128),lookahead=4):

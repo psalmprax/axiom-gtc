@@ -1,0 +1,332 @@
+{
+  "scope": "R25/R24 unchanged observable rubric; full-unitary and modeled noise separate",
+  "strict_score": 9.2625,
+  "previous_R25": 9.254166666666666,
+  "memory_sensitivity_score": 9.35972222222222,
+  "components": {
+    "correctness": 2.0,
+    "single_observable_efficiency": 1.8597222222222223,
+    "breadth": 1.5,
+    "joint_readout": 1.0,
+    "scalability": 0.9027777777777778,
+    "certified_robustness": 1.0,
+    "reproducibility_and_ci": 0.5,
+    "routing_and_physical_validation": 0.5
+  },
+  "observable": {
+    "single": {
+      "cx": {
+        "win": 127,
+        "tie": 17
+      },
+      "depth": {
+        "win": 119,
+        "tie": 25
+      }
+    },
+    "vs_r25": {
+      "cx": {
+        "tie": 144
+      },
+      "depth": {
+        "tie": 137,
+        "win": 7
+      }
+    },
+    "vs_native_control": {
+      "cx": {
+        "win": 117,
+        "tie": 15
+      },
+      "depth": {
+        "win": 113,
+        "tie": 19
+      }
+    },
+    "joint": {
+      "cx": {
+        "outcomes": {
+          "win": 24
+        },
+        "vs_R25": {
+          "tie": 24
+        },
+        "exact_R26": {
+          "cx": 3083,
+          "max_depth": 2118,
+          "depth_sum": 4824,
+          "settings": 72,
+          "total_gates": 11734
+        },
+        "frozen_R25": {
+          "cx": 3083,
+          "max_depth": 2122,
+          "depth_sum": 4830,
+          "settings": 72,
+          "total_gates": 11800
+        },
+        "exact_conventional": {
+          "cx": 3622,
+          "max_depth": 2330,
+          "depth_sum": 5633,
+          "settings": 72,
+          "total_gates": 12427
+        },
+        "strict_pareto": {
+          "cx": 3131,
+          "max_depth": 2007,
+          "depth_sum": 4762,
+          "settings": 72,
+          "total_gates": 11694
+        }
+      },
+      "depth": {
+        "outcomes": {
+          "win": 20,
+          "tie": 4
+        },
+        "vs_R25": {
+          "tie": 24
+        },
+        "exact_R26": {
+          "cx": 3348,
+          "max_depth": 1835,
+          "depth_sum": 4623,
+          "settings": 72,
+          "total_gates": 12607
+        },
+        "frozen_R25": {
+          "cx": 3348,
+          "max_depth": 1835,
+          "depth_sum": 4625,
+          "settings": 72,
+          "total_gates": 12635
+        },
+        "exact_conventional": {
+          "cx": 3782,
+          "max_depth": 2278,
+          "depth_sum": 5698,
+          "settings": 72,
+          "total_gates": 12827
+        },
+        "strict_pareto": {
+          "cx": 3195,
+          "max_depth": 1905,
+          "depth_sum": 4733,
+          "settings": 72,
+          "total_gates": 11948
+        }
+      }
+    },
+    "new_route_receipts_including_controls": 1281,
+    "verified_product_checks": 5703,
+    "max_error": 3.630429290524262e-14
+  },
+  "full_unitary_frozen": {
+    "verified_programs": 22,
+    "route_receipts": 1112,
+    "verified_input_checks": 2224,
+    "signed_generator_checks": 47064,
+    "max_error": 4.776450131129044e-14,
+    "metrics": {
+      "cx": {
+        "outcomes": {
+          "tie": 11,
+          "win": 11
+        },
+        "vs_r25": {
+          "tie": 11,
+          "win": 11
+        },
+        "vs_stronger_native_control": {
+          "tie": 11,
+          "win": 11
+        },
+        "R26": 1312,
+        "R25": 1361,
+        "conventional": 1369,
+        "stronger_native_control": 1369
+      },
+      "depth": {
+        "outcomes": {
+          "tie": 6,
+          "win": 16
+        },
+        "vs_r25": {
+          "tie": 6,
+          "win": 16
+        },
+        "vs_stronger_native_control": {
+          "tie": 6,
+          "win": 16
+        },
+        "R26": 1786,
+        "R25": 2034,
+        "conventional": 2000,
+        "stronger_native_control": 1998
+      }
+    }
+  },
+  "full_unitary_fresh": {
+    "verified_programs": 10,
+    "route_receipts": 497,
+    "verified_input_checks": 994,
+    "signed_generator_checks": 19440,
+    "max_error": 3.286254045234652e-14,
+    "metrics": {
+      "cx": {
+        "outcomes": {
+          "tie": 5,
+          "win": 5
+        },
+        "vs_r25": {
+          "tie": 5,
+          "win": 5
+        },
+        "vs_stronger_native_control": {
+          "tie": 5,
+          "win": 5
+        },
+        "R26": 583,
+        "R25": 598,
+        "conventional": 602,
+        "stronger_native_control": 602
+      },
+      "depth": {
+        "outcomes": {
+          "tie": 4,
+          "win": 6
+        },
+        "vs_r25": {
+          "tie": 4,
+          "win": 6
+        },
+        "vs_stronger_native_control": {
+          "tie": 4,
+          "win": 6
+        },
+        "R26": 797,
+        "R25": 857,
+        "conventional": 847,
+        "stronger_native_control": 846
+      }
+    }
+  },
+  "experimental_external_synthesis": {
+    "verified_programs": 22,
+    "route_receipts": 260,
+    "verified_input_checks": 520,
+    "signed_generator_checks": 12384,
+    "max_error": 4.7450537153763013e-14,
+    "metrics": {
+      "cx": {
+        "outcomes": {
+          "tie": 13,
+          "win": 9
+        },
+        "vs_r25": {
+          "tie": 13,
+          "win": 9
+        },
+        "vs_stronger_native_control": {
+          "tie": 13,
+          "win": 9
+        },
+        "R26": 1311,
+        "R25": 1361,
+        "conventional": 1369,
+        "stronger_native_control": 1369
+      },
+      "depth": {
+        "outcomes": {
+          "tie": 4,
+          "win": 14,
+          "loss": 4
+        },
+        "vs_r25": {
+          "tie": 11,
+          "win": 11
+        },
+        "vs_stronger_native_control": {
+          "tie": 4,
+          "win": 14,
+          "loss": 4
+        },
+        "R26": 1841,
+        "R25": 2034,
+        "conventional": 2000,
+        "stronger_native_control": 2000
+      }
+    }
+  },
+  "noise_profiles": [
+    {
+      "profile": "uniform",
+      "p": 0.0,
+      "mean_fidelity": {
+        "conventional": 0.999999999999995,
+        "r25_like": 0.9999999999999948,
+        "r26": 0.9999999999999948
+      },
+      "vs_r25": {
+        "tie": 6
+      }
+    },
+    {
+      "profile": "uniform",
+      "p": 0.001,
+      "mean_fidelity": {
+        "conventional": 0.9581619160270342,
+        "r25_like": 0.9584258278375924,
+        "r26": 0.9606347848980502
+      },
+      "vs_r25": {
+        "win": 2,
+        "tie": 4
+      }
+    },
+    {
+      "profile": "uniform",
+      "p": 0.005,
+      "mean_fidelity": {
+        "conventional": 0.8136992914076058,
+        "r25_like": 0.814801687031309,
+        "r26": 0.8225845328968827
+      },
+      "vs_r25": {
+        "win": 2,
+        "tie": 4
+      }
+    },
+    {
+      "profile": "heterogeneous",
+      "p": 0.001,
+      "mean_fidelity": {
+        "conventional": 0.9644869029293656,
+        "r25_like": 0.9655333885415868,
+        "r26": 0.9666333030794626
+      },
+      "vs_r25": {
+        "loss": 1,
+        "tie": 4,
+        "win": 1
+      }
+    },
+    {
+      "profile": "heterogeneous",
+      "p": 0.005,
+      "mean_fidelity": {
+        "conventional": 0.8386247712687375,
+        "r25_like": 0.8431852634482814,
+        "r26": 0.8470669606780618
+      },
+      "vs_r25": {
+        "loss": 1,
+        "tie": 4,
+        "win": 1
+      }
+    }
+  ],
+  "local_regression": "94 passed, 1 optional torch skipped, 11 subtests passed",
+  "wide_and_hardware": "64-wire observable cases carry prior results; no full 64-wire or hardware verification"
+}
