@@ -6590,8 +6590,128 @@
     },
     "symplectic_uncompleted": "12-wire case stopped after comparison exceeded practical budget",
     "hybrid_quantum_llm": {
-      "status": "TRANSFER_EVALUATED_CPU_INCUMBENT_RETAINED",
-      "note": "R31 ideal circuit transfer checked on four actual R6 trained checkpoints; no retraining, CPU deployment or physical-superiority claim. R6 single DAG remains the CPU incumbent.",
+      "status": "R32_CPU_EXECUTION_VALIDATED",
+      "note": "R31 ideal circuit transfer checked on four actual R6 trained checkpoints; R32 provides separately measured CPU acceleration with validation-selected opt-in routes. No physical superiority or new trained language quality claim.",
+      "r32_execution": {
+        "revision": "R32",
+        "status": "OPT_IN_VALIDATED_CPU_EXECUTION",
+        "scope": "actual four R6 checkpoints; unchanged model weights, fused and factored routes; not general compiler rating or hardware advantage",
+        "predictions_preserved": 81296,
+        "selected_routes": [
+          {
+            "mode": "phase",
+            "folder": "qtransformer-checkpoints",
+            "route": "factor-fused-vector",
+            "heldout_speedup": 1.8288384531708457,
+            "factor_simd_vjp_speedup": 5.5770716616092075
+          },
+          {
+            "mode": "phase",
+            "folder": "qtransformer-sparse-second",
+            "route": "baseline-fused-vector",
+            "heldout_speedup": 1.8694757356696396,
+            "factor_simd_vjp_speedup": 5.181508605562986
+          },
+          {
+            "mode": "wide-phase",
+            "folder": "qtransformer-checkpoints",
+            "route": "baseline-fused-vector",
+            "heldout_speedup": 1.7640654139259524,
+            "factor_simd_vjp_speedup": 8.770568604076454
+          },
+          {
+            "mode": "wide-phase",
+            "folder": "qtransformer-sparse-second",
+            "route": "factor-fused-vector",
+            "heldout_speedup": 1.8649768632974928,
+            "factor_simd_vjp_speedup": 8.63692798638675
+          }
+        ],
+        "arithmetic_graphs": {
+          "phase_factor_8": 87,
+          "phase_baseline_8": 91,
+          "phase_factor_64": 85,
+          "phase_baseline_64": 251,
+          "phase_search_64": 83
+        },
+        "structured_widths": [
+          {
+            "width": 64,
+            "arithmetic": 85,
+            "independent_angles": 16,
+            "readouts": 23,
+            "local_features_exact": 22,
+            "global_power": 1
+          },
+          {
+            "width": 128,
+            "arithmetic": 86,
+            "independent_angles": 16,
+            "readouts": 23,
+            "local_features_exact": 22,
+            "global_power": 2
+          },
+          {
+            "width": 256,
+            "arithmetic": 87,
+            "independent_angles": 16,
+            "readouts": 23,
+            "local_features_exact": 22,
+            "global_power": 4
+          },
+          {
+            "width": 512,
+            "arithmetic": 88,
+            "independent_angles": 16,
+            "readouts": 23,
+            "local_features_exact": 22,
+            "global_power": 8
+          },
+          {
+            "width": 1024,
+            "arithmetic": 89,
+            "independent_angles": 16,
+            "readouts": 23,
+            "local_features_exact": 22,
+            "global_power": 16
+          },
+          {
+            "width": 2048,
+            "arithmetic": 90,
+            "independent_angles": 16,
+            "readouts": 23,
+            "local_features_exact": 22,
+            "global_power": 32
+          },
+          {
+            "width": 4096,
+            "arithmetic": 91,
+            "independent_angles": 16,
+            "readouts": 23,
+            "local_features_exact": 22,
+            "global_power": 64
+          }
+        ],
+        "head_training_speedups": [
+          1.3874162034589268,
+          1.3701277679495854,
+          1.5233855177780384,
+          1.4938268846550826
+        ],
+        "matched_classical": "same fused trunk, fresh and warm controls; no consistent hybrid quality/speed superiority",
+        "searched_kernel": {
+          "arithmetic": 83,
+          "kernel_speedups": [
+            1.2270698986639998,
+            1.2230354765417761
+          ],
+          "whole_model": "optional; no robust whole-model promotion",
+          "test_speedups": [
+            0.9965902072689459,
+            1.0293746162764168
+          ]
+        }
+      },
       "preserved_test_predictions": 81296,
       "max_logit_error": 3.552713678800501e-15,
       "native_circuit_metrics": {
@@ -6622,6 +6742,14 @@
     "frozen_receipts": "never rewrite historical R29/R30/R31 evidence in place"
   },
   "source_sha256": {
+    "factored_phase_r32/actual-model.json.gz": "06c1d88685b37e98bc990444cba13ef7d520adfa1c2b975dd964da2dab9c7a13",
+    "factored_phase_r32/graph-manifest.json": "ace964b0da757232232d50cbdcd722237efd26cf57d761ace9e9f7a55e4e1200",
+    "factored_phase_r32/head-training.json.gz": "bb84b670bec67e6459f11fd175ea01516dd1855e4b27e5da11b33c8ed2d852cf",
+    "factored_phase_r32/matched-classical.json.gz": "3f10a660d1e13adf2d755f42fca9cea3b5b776178ba52b9e54cc4356249be485",
+    "factored_phase_r32/search-admission.json.gz": "c140ed8365275c1cb31ad5e4614e0040025cdc52999571b0f790fac4f4715c0c",
+    "factored_phase_r32/search-kernel.json.gz": "5eec15138e013b43289064906d355acd2ae3be486f37e7987e661c054338afe8",
+    "factored_phase_r32/wide-graph-manifest.json": "07608fc8a24e1948aa7af9d17e6f67cc2a8f28d35dee088d31983953f19fd823",
+    "factored_phase_r32/wide-model.json.gz": "564267e5ca156f55c2f201754bb228f591c04afb1cadef925836f6b5dd935597",
     "intrinsic_phase_rank_r30/incumbents.json.gz": "0fd3358dab48e3eea548a52ef5d5f7d77b44adf0c13b9920ca04ea3dbd88b703",
     "intrinsic_phase_rank_r30/intrinsic.json.gz": "4c0315743a66e1ebde7fe6aac8897e270d63ffb5edfd50011d2754199b2990fc",
     "intrinsic_phase_rank_r30/observable-rating-summary.json": "cb3b3bc79f865ae770b7ea06f9c1c977c1189262e7cebfcac60438f0e0672027",
