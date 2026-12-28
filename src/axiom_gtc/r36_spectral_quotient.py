@@ -4,6 +4,7 @@ from .r36_hidden_fourier import HiddenFourierChart,cyclotomic,_divide
 
 class SpectralQuotient:
     def __init__(self,m,n,modes,weights):
+        if type(m) is not int or not 2<=m<=64 or type(n) is not int or not 1<=n<=128:raise ValueError("bounded modulus/sites")
         if len(modes)!=len(weights) or len(modes)>128:raise ValueError("frequency budget")
         terms={}
         for k,w in zip(modes,weights):

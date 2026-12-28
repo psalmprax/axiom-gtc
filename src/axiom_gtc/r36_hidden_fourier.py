@@ -70,8 +70,12 @@ def verify_smith(rows,n,w):
     """Independent modular matrix identity / inverse / diagonal checks."""
     q=w.modulus
     try:
+        if type(q) is not int or not 2<=q<=64:return False
+        prime=_prime(q);z=q
+        while z%prime==0:z//=prime
+        if z!=1:return False
         g=_matrix(rows,n,q);r=g.shape[0];d=w.diagonal
-        if d.shape!=g.shape:return False
+        if d.shape!=g.shape or not np.issubdtype(d.dtype,np.integer):return False
         for a,b,k in ((w.left,w.left_inverse,r),(w.right,w.right_inverse,n)):
             if a.shape!=(k,k) or b.shape!=(k,k) or not np.issubdtype(a.dtype,np.integer) or not np.issubdtype(b.dtype,np.integer):return False
             if np.any(a<0) or np.any(a>=q) or np.any(b<0) or np.any(b>=q):return False
@@ -186,3 +190,32 @@ class HiddenFourierChart:
             if not 0<=num<=envelope:raise ArithmeticError("rejection envelope")
             if rng.randrange(envelope)<num:return k,t
         raise RuntimeError("sampling cap: no unverified fallback")
+
+    def affine_solution(self,rhs):
+        """One certified solution of G*x=rhs, or exact modular obstruction.
+
+        This certifies syndrome feasibility; it is not a minimum-weight/noisy decoder.
+        """
+        b=np.asarray(rhs)
+        if b.shape!=(self.generators.shape[0],) or not np.issubdtype(b.dtype,np.integer):
+            raise ValueError("integer syndrome dimension")
+        b=b%self.modulus;residues=[]
+        for w in self.factors:
+            q=w.modulus;z=w.left@(b%q)%q;y=np.zeros(self.n,np.int64);piv=w.pivots
+            for i,p in enumerate(piv):
+                if z[i]%p:return None,dict(factor=q,row=i,rhs=int(z[i]),divisor=p)
+                y[i]=z[i]//p
+            for i in range(len(piv),len(z)):
+                if z[i]:return None,dict(factor=q,row=i,rhs=int(z[i]),divisor=q)
+            residues.append(w.right@y%q)
+        x=sum(e*y for e,y in zip(self.crt.idempotents,residues))%self.modulus
+        if not np.array_equal(self.generators@x%self.modulus,b):raise ArithmeticError("affine solution verification")
+        return x,None
+
+    def affine_sample(self,rhs,rng):
+        x,obstruction=self.affine_solution(rhs)
+        if x is None:return None,obstruction
+        y=(x+self.sample_character(rng))%self.modulus
+        if not np.array_equal(self.generators@y%self.modulus,np.asarray(rhs)%self.modulus):
+            raise ArithmeticError("affine sample")
+        return y,None
