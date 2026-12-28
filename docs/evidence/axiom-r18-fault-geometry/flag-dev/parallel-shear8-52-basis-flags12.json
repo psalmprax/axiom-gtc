@@ -1,0 +1,162 @@
+{
+  "schema": "axiom.r18.correlated-memory/v1",
+  "arm": "parallel-shear8-52-basis-flags12",
+  "rate": 0.005,
+  "profiles": {
+    "cnot": 0.005,
+    "prep": 0.005,
+    "readout": 0.005,
+    "idle": 0.005,
+    "correlated_idle": 0.0
+  },
+  "rounds": 3,
+  "shots_per_basis": 500,
+  "planned_shots_per_basis": 500,
+  "seed": 180051,
+  "schedule_seed": 1,
+  "modes": [
+    "split",
+    "split-exact",
+    "joint-exact"
+  ],
+  "counts": {
+    "split": {
+      "X": {
+        "block_failures": 234,
+        "logical_bit_failures": 1386,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 500
+      },
+      "Z": {
+        "block_failures": 194,
+        "logical_bit_failures": 1151,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 500
+      }
+    },
+    "split-exact": {
+      "X": {
+        "block_failures": 234,
+        "logical_bit_failures": 1386,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 515
+      },
+      "Z": {
+        "block_failures": 194,
+        "logical_bit_failures": 1151,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 507
+      }
+    },
+    "joint-exact": {
+      "X": {
+        "block_failures": 234,
+        "logical_bit_failures": 1386,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 500
+      },
+      "Z": {
+        "block_failures": 194,
+        "logical_bit_failures": 1151,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 500
+      }
+    }
+  },
+  "paired": {
+    "split": {},
+    "split-exact": {
+      "rescued": 0,
+      "regressed": 0
+    },
+    "joint-exact": {
+      "rescued": 0,
+      "regressed": 0
+    }
+  },
+  "resources": {
+    "data": 64,
+    "k": 12,
+    "wires": 128,
+    "cnot": 440,
+    "ticks": 12
+  },
+  "setup_seconds": 2.8689953560000276,
+  "decode_seconds": {
+    "split": 29.41593952300002,
+    "split-exact": 0.19015898700308753,
+    "joint-exact": 1.8243656419990657
+  },
+  "draw_seconds": 0.0840092620003361,
+  "peak_rss_kib": 113884,
+  "detector_shapes": {
+    "split": {
+      "X": [
+        122,
+        1210
+      ],
+      "Z": [
+        122,
+        1210
+      ]
+    },
+    "split-exact": {
+      "X": [
+        122,
+        1210
+      ],
+      "Z": [
+        122,
+        1210
+      ]
+    },
+    "joint-exact": {
+      "X": [
+        218,
+        9063
+      ],
+      "Z": [
+        218,
+        9055
+      ]
+    }
+  },
+  "exact_stats": {
+    "split": {
+      "X": {},
+      "Z": {}
+    },
+    "split-exact": {
+      "X": {
+        "checks": 214405,
+        "paths": 18,
+        "status_1": 497,
+        "fallback": 497,
+        "status_0": 3
+      },
+      "Z": {
+        "checks": 197239,
+        "paths": 10,
+        "status_1": 497,
+        "fallback": 497,
+        "status_0": 3
+      }
+    },
+    "joint-exact": {
+      "X": {
+        "checks": 3655057,
+        "paths": 1,
+        "status_1": 499,
+        "fallback": 499,
+        "status_0": 1
+      },
+      "Z": {
+        "checks": 3331861,
+        "paths": 1,
+        "status_1": 499,
+        "fallback": 499,
+        "status_0": 1
+      }
+    }
+  }
+}

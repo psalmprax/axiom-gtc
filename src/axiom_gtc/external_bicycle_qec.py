@@ -109,7 +109,12 @@ def bb_native_extraction(size=72):
 SHEAR_RECIPES={'shear8':{'group':(4,8),'a':142869504,'b':164100},
                'shear10':{'group':(4,8),'a':268501412,'b':164100}}
 
-def translation_parallel_extraction(recipe='distance',*,ancillas=28,redundant=False,seed=0):
+# R17's exact second-shear minimizers with X/Z distance 8.
+# They are alternative physical coordinate geometries, not novel-code claims.
+R18_SHEAR_ALTERNATIVES={f'shearalt{i}':{'group':(4,8),'a':a,'b':164100}
+                        for i,a in enumerate((542724,2097921,16785456,33755136,806354946,1073774664,2218786944))}
+
+def translation_parallel_extraction(recipe='distance',*,ancillas=28,redundant=False,seed=0,direction_order=None):
     """Simultaneous translated CSS checks in batches, with exact pullbacks.
 
     Split the A directions into two parts. X traverses A_early, B,
@@ -121,9 +126,9 @@ def translation_parallel_extraction(recipe='distance',*,ancillas=28,redundant=Fa
     """
     from .sparse_geometry_qec import R16_RECIPES,bicycle_code,support
     from random import Random
-    if recipe not in ('risk','distance',*SHEAR_RECIPES):raise ValueError("supported translate bases")
+    if recipe not in ('risk','distance',*SHEAR_RECIPES,*R18_SHEAR_ALTERNATIVES):raise ValueError("supported translate bases")
     if not 2<=ancillas<=64:raise ValueError("ancilla budget")
-    r=SHEAR_RECIPES[recipe] if recipe in SHEAR_RECIPES else R16_RECIPES[recipe];l,m=r['group'];h=l*m
+    r=R18_SHEAR_ALTERNATIVES.get(recipe,SHEAR_RECIPES.get(recipe,R16_RECIPES.get(recipe)));l,m=r['group'];h=l*m
     a,b=tuple(support(r['a'])),tuple(support(r['b']))
     code=bicycle_code(l,m,r['a'],r['b']);n=code.n;add,neg=group_tables(l,m)
     # Code basis is a subset of translates; optional redundant original checks.
@@ -146,6 +151,12 @@ def translation_parallel_extraction(recipe='distance',*,ancillas=28,redundant=Fa
     s=len(a)//2
     xp=[(0,v) for v in a[:s]]+[(1,v) for v in b]+[(0,v) for v in a[s:]]
     zp=[(1,neg[v]) for v in a[s:]]+[(0,neg[v]) for v in b]+[(1,neg[v]) for v in a[:s]]
+    if direction_order is not None:
+        xo,zo=direction_order
+        xo=[tuple(v) for v in xo];zo=[tuple(v) for v in zo]
+        if sorted(xo)!=sorted(xp) or sorted(zo)!=sorted(zp) or any(x[0]==z[0] for x,z in zip(xo,zo)):
+            raise ValueError("invalid translation direction permutation")
+        xp,zp=xo,zo
     raw=[]
     # Balanced axis capacities; partitions chosen without held-out data.
     zx=ancillas//2;xx=ancillas-zx
@@ -191,4 +202,21 @@ def parallel_geometry_spacetime_circuit(*,recipe='distance',ancillas=28,redundan
     if ancillas<20:raise ValueError("adaptive runtime needs a 20-ancilla probe budget")
     base,response,_=translation_parallel_extraction(recipe,ancillas=ancillas,redundant=redundant,seed=seed)
     model,filt,_=adaptive_translation_model(base,response,beam=beam)
+    return SelectiveSpacetimeCircuit(model,filt)
+
+
+R18_CROSS2_ORDER=(((1,17),(0,18),(1,2),(0,10),(1,15),(0,23),(0,27),(1,8)),
+                  ((0,24),(1,13),(0,25),(1,17),(0,6),(1,30),(1,22),(0,23)))
+
+def fault_aware_parallel_geometry(*,variant='seed1',beam=128):
+    """Opt-in R18 128-wire sheared geometry and fault-aware direction order.
+
+    This is the adaptive low-noise path, not the offline BP+OSD memory
+    decoder or physical fault-tolerant logical instruction stack.
+    """
+    from .selective_cat_spacetime_qec import SelectiveSpacetimeCircuit
+    if variant not in ('seed1','cross2'):raise ValueError("R18 variant")
+    base,r,_=translation_parallel_extraction('shear8',ancillas=64,redundant=True,
+                         seed=1 if variant=='seed1' else 0,direction_order=R18_CROSS2_ORDER if variant=='cross2' else None)
+    model,filt,_=adaptive_translation_model(base,r,beam=beam)
     return SelectiveSpacetimeCircuit(model,filt)

@@ -1,0 +1,376 @@
+{
+  "theorem": {
+    "group_order": 32,
+    "logical": 12,
+    "required_common_kernel_dimension": 6,
+    "admissible_displacement_orders": [
+      2,
+      4
+    ],
+    "maximum_distance_upper_bound": 4,
+    "scope": "nonzero two-block abelian group-algebra checks of total polynomial weight <=6 on any group of order 32"
+  },
+  "crosschecks": {
+    "(32,)": {
+      "counts": {
+        "draws": 512,
+        "positive_k": 512,
+        "k12": 0
+      },
+      "examples": []
+    },
+    "(16, 2)": {
+      "counts": {
+        "draws": 512,
+        "positive_k": 512,
+        "k12": 1
+      },
+      "examples": [
+        {
+          "a": 65537,
+          "b": 1074069520,
+          "data": 64,
+          "logical": 12,
+          "order": 2,
+          "cycles": 16,
+          "witness": 281479271677952,
+          "logical_bound": 2,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        }
+      ]
+    },
+    "(8, 4)": {
+      "counts": {
+        "draws": 512,
+        "positive_k": 512,
+        "k12": 3
+      },
+      "examples": [
+        {
+          "a": 262145,
+          "b": 1074004240,
+          "data": 64,
+          "logical": 12,
+          "order": 2,
+          "cycles": 16,
+          "witness": 1125904201809920,
+          "logical_bound": 2,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 5,
+          "b": 8514,
+          "data": 64,
+          "logical": 12,
+          "order": 2,
+          "cycles": 16,
+          "witness": 21474836480,
+          "logical_bound": 2,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 67108865,
+          "b": 2684355840,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 288516253469900800,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        }
+      ]
+    },
+    "(8, 2, 2)": {
+      "counts": {
+        "draws": 512,
+        "positive_k": 512,
+        "k12": 6
+      },
+      "examples": [
+        {
+          "a": 524289,
+          "b": 1076363520,
+          "data": 64,
+          "logical": 12,
+          "order": 2,
+          "cycles": 16,
+          "witness": 2251804108652544,
+          "logical_bound": 2,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 5,
+          "b": 2150107136,
+          "data": 64,
+          "logical": 12,
+          "order": 2,
+          "cycles": 16,
+          "witness": 21474836480,
+          "logical_bound": 2,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 2049,
+          "b": 2490432,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 576751027668123648,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 1025,
+          "b": 4235280,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 288516253469900800,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 3,
+          "b": 34873344,
+          "data": 64,
+          "logical": 12,
+          "order": 2,
+          "cycles": 16,
+          "witness": 12884901888,
+          "logical_bound": 2,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 9,
+          "b": 671088708,
+          "data": 64,
+          "logical": 12,
+          "order": 2,
+          "cycles": 16,
+          "witness": 38654705664,
+          "logical_bound": 2,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        }
+      ]
+    },
+    "(4, 4, 2)": {
+      "counts": {
+        "draws": 512,
+        "positive_k": 512,
+        "k12": 7
+      },
+      "examples": [
+        {
+          "a": 1025,
+          "b": 3221225520,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 4616194020396236800,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 524289,
+          "b": 1509949440,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 38280669847093248,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 4194305,
+          "b": 1476397056,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 19140371430768640,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 9,
+          "b": 17303553,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 657129996288,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 33554433,
+          "b": 272892160,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 144398866370789376,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 16385,
+          "b": 17302020,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 292804348818227200,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 16385,
+          "b": 35783168,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 292804348818227200,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        }
+      ]
+    },
+    "(4, 2, 2, 2)": {
+      "counts": {
+        "draws": 512,
+        "positive_k": 512,
+        "k12": 18
+      },
+      "examples": [
+        {
+          "a": 16777217,
+          "b": 4264960,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 72340172821233664,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 134217729,
+          "b": 436207648,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 576751027668123648,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 268435457,
+          "b": 67117572,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 1153220576064569344,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 2049,
+          "b": 1073808400,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 576751027668123648,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 16385,
+          "b": 83886624,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 4612037866443243520,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 268435457,
+          "b": 100368,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 1153220576064569344,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 513,
+          "b": 16779273,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 144398866370789376,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        },
+        {
+          "a": 16777217,
+          "b": 2147483970,
+          "data": 64,
+          "logical": 12,
+          "order": 4,
+          "cycles": 8,
+          "witness": 72340172821233664,
+          "logical_bound": 4,
+          "x_check_rank": 26,
+          "z_check_rank": 26
+        }
+      ]
+    },
+    "(2, 2, 2, 2, 2)": {
+      "counts": {
+        "draws": 512,
+        "positive_k": 512,
+        "k12": 0
+      },
+      "examples": []
+    }
+  }
+}

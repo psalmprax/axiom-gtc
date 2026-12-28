@@ -1,0 +1,104 @@
+{
+  "schema": "axiom.r18.correlated-memory/v1",
+  "arm": "parallel-shearalt3-52-basis",
+  "rate": 0.005,
+  "profiles": {
+    "cnot": 0.005,
+    "prep": 0.005,
+    "readout": 0.005,
+    "idle": 0.005,
+    "correlated_idle": 0.0
+  },
+  "rounds": 3,
+  "shots_per_basis": 500,
+  "planned_shots_per_basis": 500,
+  "seed": 180052,
+  "schedule_seed": 1,
+  "modes": [
+    "split",
+    "split-portfolio"
+  ],
+  "counts": {
+    "split": {
+      "X": {
+        "block_failures": 139,
+        "logical_bit_failures": 820,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 500
+      },
+      "Z": {
+        "block_failures": 122,
+        "logical_bit_failures": 760,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 500
+      }
+    },
+    "split-portfolio": {
+      "X": {
+        "block_failures": 84,
+        "logical_bit_failures": 457,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 1205
+      },
+      "Z": {
+        "block_failures": 68,
+        "logical_bit_failures": 444,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 1148
+      }
+    }
+  },
+  "paired": {
+    "split": {},
+    "split-portfolio": {
+      "rescued": 113,
+      "regressed": 4
+    }
+  },
+  "resources": {
+    "data": 64,
+    "k": 12,
+    "wires": 116,
+    "cnot": 416,
+    "ticks": 10
+  },
+  "setup_seconds": 1.5244112580001001,
+  "decode_seconds": {
+    "split": 23.5749209369975,
+    "split-portfolio": 321.18768028500244
+  },
+  "draw_seconds": 0.10899688900281035,
+  "peak_rss_kib": 105288,
+  "detector_shapes": {
+    "split": {
+      "X": [
+        104,
+        1156
+      ],
+      "Z": [
+        104,
+        1156
+      ]
+    },
+    "split-portfolio": {
+      "X": [
+        104,
+        1156
+      ],
+      "Z": [
+        104,
+        1156
+      ]
+    }
+  },
+  "exact_stats": {
+    "split": {
+      "X": {},
+      "Z": {}
+    },
+    "split-portfolio": {
+      "X": {},
+      "Z": {}
+    }
+  }
+}

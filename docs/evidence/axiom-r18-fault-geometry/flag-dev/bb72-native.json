@@ -1,0 +1,162 @@
+{
+  "schema": "axiom.r18.correlated-memory/v1",
+  "arm": "bb72-native",
+  "rate": 0.005,
+  "profiles": {
+    "cnot": 0.005,
+    "prep": 0.005,
+    "readout": 0.005,
+    "idle": 0.005,
+    "correlated_idle": 0.0
+  },
+  "rounds": 3,
+  "shots_per_basis": 500,
+  "planned_shots_per_basis": 500,
+  "seed": 180051,
+  "schedule_seed": 1,
+  "modes": [
+    "split",
+    "split-exact",
+    "joint-exact"
+  ],
+  "counts": {
+    "split": {
+      "X": {
+        "block_failures": 38,
+        "logical_bit_failures": 229,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 500
+      },
+      "Z": {
+        "block_failures": 48,
+        "logical_bit_failures": 294,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 500
+      }
+    },
+    "split-exact": {
+      "X": {
+        "block_failures": 38,
+        "logical_bit_failures": 229,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 518
+      },
+      "Z": {
+        "block_failures": 48,
+        "logical_bit_failures": 294,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 529
+      }
+    },
+    "joint-exact": {
+      "X": {
+        "block_failures": 38,
+        "logical_bit_failures": 229,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 500
+      },
+      "Z": {
+        "block_failures": 48,
+        "logical_bit_failures": 294,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 500
+      }
+    }
+  },
+  "paired": {
+    "split": {},
+    "split-exact": {
+      "rescued": 0,
+      "regressed": 0
+    },
+    "joint-exact": {
+      "rescued": 0,
+      "regressed": 0
+    }
+  },
+  "resources": {
+    "data": 72,
+    "k": 12,
+    "wires": 144,
+    "cnot": 432,
+    "ticks": 9
+  },
+  "setup_seconds": 3.3191524430000072,
+  "decode_seconds": {
+    "split": 5.131447163002349,
+    "split-exact": 0.14486591999889242,
+    "joint-exact": 1.360266093998348
+  },
+  "draw_seconds": 0.07047130600005858,
+  "peak_rss_kib": 107644,
+  "detector_shapes": {
+    "split": {
+      "X": [
+        144,
+        1152
+      ],
+      "Z": [
+        144,
+        1152
+      ]
+    },
+    "split-exact": {
+      "X": [
+        144,
+        1152
+      ],
+      "Z": [
+        144,
+        1152
+      ]
+    },
+    "joint-exact": {
+      "X": [
+        252,
+        8352
+      ],
+      "Z": [
+        252,
+        8064
+      ]
+    }
+  },
+  "exact_stats": {
+    "split": {
+      "X": {},
+      "Z": {}
+    },
+    "split-exact": {
+      "X": {
+        "checks": 150679,
+        "paths": 30,
+        "status_1": 488,
+        "fallback": 488,
+        "status_0": 12
+      },
+      "Z": {
+        "checks": 142104,
+        "paths": 43,
+        "status_1": 486,
+        "fallback": 486,
+        "status_0": 14
+      }
+    },
+    "joint-exact": {
+      "X": {
+        "checks": 4617685,
+        "paths": 1,
+        "status_1": 499,
+        "fallback": 499,
+        "status_0": 1
+      },
+      "Z": {
+        "checks": 1666587,
+        "paths": 1,
+        "status_1": 499,
+        "fallback": 499,
+        "status_0": 1
+      }
+    }
+  }
+}

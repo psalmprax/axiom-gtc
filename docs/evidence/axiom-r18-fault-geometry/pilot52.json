@@ -1,0 +1,208 @@
+{
+  "schema": "axiom.r18.correlated-memory/v1",
+  "arm": "parallel-shear8-52-basis",
+  "rate": 0.002,
+  "profiles": {
+    "cnot": 0.002,
+    "prep": 0.002,
+    "readout": 0.002,
+    "idle": 0.002,
+    "correlated_idle": 0.0
+  },
+  "rounds": 3,
+  "shots_per_basis": 500,
+  "planned_shots_per_basis": 500,
+  "seed": 181001,
+  "schedule_seed": 0,
+  "modes": [
+    "split",
+    "split-exact",
+    "joint-exact",
+    "joint-exact-conservative"
+  ],
+  "counts": {
+    "split": {
+      "X": {
+        "block_failures": 6,
+        "logical_bit_failures": 32,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 481
+      },
+      "Z": {
+        "block_failures": 12,
+        "logical_bit_failures": 76,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 481
+      }
+    },
+    "split-exact": {
+      "X": {
+        "block_failures": 5,
+        "logical_bit_failures": 27,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 3031
+      },
+      "Z": {
+        "block_failures": 12,
+        "logical_bit_failures": 76,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 3568
+      }
+    },
+    "joint-exact": {
+      "X": {
+        "block_failures": 6,
+        "logical_bit_failures": 32,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 9792
+      },
+      "Z": {
+        "block_failures": 12,
+        "logical_bit_failures": 76,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 9346
+      }
+    },
+    "joint-exact-conservative": {
+      "X": {
+        "block_failures": 6,
+        "logical_bit_failures": 32,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 9792
+      },
+      "Z": {
+        "block_failures": 12,
+        "logical_bit_failures": 76,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 9346
+      }
+    }
+  },
+  "paired": {
+    "split": {},
+    "split-exact": {
+      "rescued": 1,
+      "regressed": 0
+    },
+    "joint-exact": {
+      "rescued": 0,
+      "regressed": 0
+    },
+    "joint-exact-conservative": {
+      "rescued": 0,
+      "regressed": 0
+    }
+  },
+  "resources": {
+    "data": 64,
+    "k": 12,
+    "wires": 116,
+    "cnot": 416,
+    "ticks": 10
+  },
+  "setup_seconds": 4.5589324479999505,
+  "decode_seconds": {
+    "split": 4.589323888000877,
+    "split-exact": 0.3055565270014995,
+    "joint-exact": 4.731069899998488,
+    "joint-exact-conservative": 0.008631611997202526
+  },
+  "draw_seconds": 0.05199813499916672,
+  "peak_rss_kib": 122628,
+  "detector_shapes": {
+    "split": {
+      "X": [
+        104,
+        1156
+      ],
+      "Z": [
+        104,
+        1156
+      ]
+    },
+    "split-exact": {
+      "X": [
+        104,
+        1156
+      ],
+      "Z": [
+        104,
+        1156
+      ]
+    },
+    "joint-exact": {
+      "X": [
+        182,
+        8541
+      ],
+      "Z": [
+        182,
+        8564
+      ]
+    },
+    "joint-exact-conservative": {
+      "X": [
+        182,
+        8541
+      ],
+      "Z": [
+        182,
+        8564
+      ]
+    }
+  },
+  "exact_stats": {
+    "split": {
+      "X": {},
+      "Z": {}
+    },
+    "split-exact": {
+      "X": {
+        "checks": 595678,
+        "paths": 2848,
+        "status_0": 317,
+        "status_1": 183,
+        "fallback": 183
+      },
+      "Z": {
+        "checks": 623218,
+        "paths": 3369,
+        "status_1": 199,
+        "fallback": 199,
+        "status_0": 301
+      }
+    },
+    "joint-exact": {
+      "X": {
+        "checks": 14760537,
+        "paths": 9468,
+        "status_1": 324,
+        "fallback": 324,
+        "status_0": 176
+      },
+      "Z": {
+        "checks": 15524223,
+        "paths": 9028,
+        "status_1": 318,
+        "fallback": 318,
+        "status_0": 182
+      }
+    },
+    "joint-exact-conservative": {
+      "X": {
+        "checks": 14760537,
+        "paths": 9468,
+        "status_1": 324,
+        "fallback": 324,
+        "status_0": 176
+      },
+      "Z": {
+        "checks": 15524223,
+        "paths": 9028,
+        "status_1": 318,
+        "fallback": 318,
+        "status_0": 182
+      }
+    }
+  }
+}

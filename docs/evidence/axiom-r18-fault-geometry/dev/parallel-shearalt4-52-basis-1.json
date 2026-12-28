@@ -1,0 +1,70 @@
+{
+  "schema": "axiom.r18.correlated-memory/v1",
+  "arm": "parallel-shearalt4-52-basis",
+  "rate": 0.005,
+  "profiles": {
+    "cnot": 0.005,
+    "prep": 0.005,
+    "readout": 0.005,
+    "idle": 0.005,
+    "correlated_idle": 0.0
+  },
+  "rounds": 3,
+  "shots_per_basis": 300,
+  "planned_shots_per_basis": 300,
+  "seed": 180050,
+  "schedule_seed": 1,
+  "modes": [
+    "split"
+  ],
+  "counts": {
+    "split": {
+      "X": {
+        "block_failures": 83,
+        "logical_bit_failures": 485,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 300
+      },
+      "Z": {
+        "block_failures": 83,
+        "logical_bit_failures": 497,
+        "syndrome_mismatch": 0,
+        "distinct_paths": 300
+      }
+    }
+  },
+  "paired": {
+    "split": {}
+  },
+  "resources": {
+    "data": 64,
+    "k": 12,
+    "wires": 116,
+    "cnot": 416,
+    "ticks": 10
+  },
+  "setup_seconds": 0.6756142429999272,
+  "decode_seconds": {
+    "split": 13.458606207000116
+  },
+  "draw_seconds": 0.0443756899995833,
+  "peak_rss_kib": 85944,
+  "detector_shapes": {
+    "split": {
+      "X": [
+        104,
+        1156
+      ],
+      "Z": [
+        104,
+        1156
+      ]
+    }
+  },
+  "exact_stats": {
+    "split": {
+      "X": {},
+      "Z": {}
+    }
+  }
+}
