@@ -1,0 +1,2305 @@
+{
+  "scope": "exact physical parity-grammar proof, structured hidden subspaces; no arbitrary Clifford+T global or hardware advantage claim",
+  "intrinsic": {
+    "cases": 18,
+    "certified": 16,
+    "methods": {
+      "rank_tight": 6,
+      "intrinsic_coset": 5,
+      "rank_plus_one": 5,
+      "refused": 2
+    },
+    "metrics": {
+      "t": {
+        "R29": 4965,
+        "R30": 301,
+        "vs_R29": {
+          "tie": 3,
+          "win": 15
+        },
+        "external_subset": {
+          "cases": 7,
+          "R29": 315,
+          "R30": 64,
+          "external": 68,
+          "outcomes": {
+            "tie": 5,
+            "win": 2
+          }
+        }
+      },
+      "cx": {
+        "R29": 256235,
+        "R30": 27738,
+        "vs_R29": {
+          "win": 15,
+          "tie": 3
+        },
+        "external_subset": {
+          "cases": 7,
+          "R29": 2108,
+          "R30": 753,
+          "external": 1027,
+          "outcomes": {
+            "win": 5,
+            "loss": 2
+          }
+        }
+      },
+      "depth": {
+        "R29": 259352,
+        "R30": 7645,
+        "vs_R29": {
+          "win": 15,
+          "tie": 3
+        },
+        "external_subset": {
+          "cases": 7,
+          "R29": 2416,
+          "R30": 533,
+          "external": 942,
+          "outcomes": {
+            "win": 7
+          }
+        }
+      }
+    },
+    "results": [
+      {
+        "wires": 8,
+        "kind": "tight",
+        "proof": {
+          "admitted": true,
+          "method": "rank_tight",
+          "rank_lower_bound": 4,
+          "proved_lower_bound": 4,
+          "original_t": 4,
+          "optimal_t": 4,
+          "enumerated": 0,
+          "peel_attempts": 0,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 6,
+          "latent_residual_gates": 5,
+          "physical_quadratic_rank": 3,
+          "physical_even_parities": 5
+        },
+        "metrics": {
+          "t": {
+            "R29": 4,
+            "R30": 4,
+            "R30_intrinsic": 4,
+            "external": 4
+          },
+          "cx": {
+            "R29": 25,
+            "R30": 19,
+            "R30_intrinsic": 19,
+            "external": 26
+          },
+          "depth": {
+            "R29": 30,
+            "R30": 23,
+            "R30_intrinsic": 23,
+            "external": 38
+          }
+        },
+        "synthesis_seconds": 0.01667052900006638,
+        "checks_per_route": 466,
+        "external_refused": []
+      },
+      {
+        "wires": 8,
+        "kind": "coset",
+        "proof": {
+          "admitted": true,
+          "method": "intrinsic_coset",
+          "rank_lower_bound": 5,
+          "proved_lower_bound": 8,
+          "original_t": 20,
+          "optimal_t": 8,
+          "enumerated": 64,
+          "peel_attempts": 0,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 5,
+          "latent_residual_gates": 11,
+          "physical_quadratic_rank": 4,
+          "physical_even_parities": 6
+        },
+        "metrics": {
+          "t": {
+            "R29": 11,
+            "R30": 8,
+            "R30_intrinsic": 8,
+            "external": 8
+          },
+          "cx": {
+            "R29": 36,
+            "R30": 36,
+            "R30_intrinsic": 45,
+            "external": 50
+          },
+          "depth": {
+            "R29": 42,
+            "R30": 42,
+            "R30_intrinsic": 50,
+            "external": 54
+          }
+        },
+        "synthesis_seconds": 0.03257906799990451,
+        "checks_per_route": 466,
+        "external_refused": []
+      },
+      {
+        "wires": 12,
+        "kind": "coset",
+        "proof": {
+          "admitted": true,
+          "method": "intrinsic_coset",
+          "rank_lower_bound": 6,
+          "proved_lower_bound": 12,
+          "original_t": 36,
+          "optimal_t": 12,
+          "enumerated": 4194304,
+          "peel_attempts": 0,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 19,
+          "latent_residual_gates": 11,
+          "physical_quadratic_rank": 5,
+          "physical_even_parities": 11
+        },
+        "metrics": {
+          "t": {
+            "R29": 29,
+            "R30": 12,
+            "R30_intrinsic": 12,
+            "external": 14
+          },
+          "cx": {
+            "R29": 101,
+            "R30": 91,
+            "R30_intrinsic": 91,
+            "external": 122
+          },
+          "depth": {
+            "R29": 104,
+            "R30": 77,
+            "R30_intrinsic": 77,
+            "external": 138
+          }
+        },
+        "synthesis_seconds": 0.875801163999995,
+        "checks_per_route": 214,
+        "external_refused": []
+      },
+      {
+        "wires": 16,
+        "kind": "tight",
+        "proof": {
+          "admitted": true,
+          "method": "rank_tight",
+          "rank_lower_bound": 8,
+          "proved_lower_bound": 8,
+          "original_t": 108,
+          "optimal_t": 8,
+          "enumerated": 0,
+          "peel_attempts": 0,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 35,
+          "latent_residual_gates": 16,
+          "physical_quadratic_rank": 8,
+          "physical_even_parities": 19
+        },
+        "metrics": {
+          "t": {
+            "R29": 108,
+            "R30": 8,
+            "R30_intrinsic": 8,
+            "external": 8
+          },
+          "cx": {
+            "R29": 535,
+            "R30": 145,
+            "R30_intrinsic": 145,
+            "external": 136
+          },
+          "depth": {
+            "R29": 658,
+            "R30": 94,
+            "R30_intrinsic": 94,
+            "external": 136
+          }
+        },
+        "synthesis_seconds": 0.1449494319999758,
+        "checks_per_route": 218,
+        "external_refused": [
+          {
+            "route": "R29_full_heuristic",
+            "reason": "8s budget"
+          }
+        ]
+      },
+      {
+        "wires": 16,
+        "kind": "plus_one",
+        "proof": {
+          "admitted": true,
+          "method": "rank_plus_one",
+          "rank_lower_bound": 8,
+          "proved_lower_bound": 9,
+          "original_t": 127,
+          "optimal_t": 9,
+          "enumerated": 0,
+          "peel_attempts": 3,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 25,
+          "latent_residual_gates": 26,
+          "physical_quadratic_rank": 6,
+          "physical_even_parities": 11
+        },
+        "metrics": {
+          "t": {
+            "R29": 127,
+            "R30": 9,
+            "R30_intrinsic": 9,
+            "external": 9
+          },
+          "cx": {
+            "R29": 641,
+            "R30": 155,
+            "R30_intrinsic": 155,
+            "external": 140
+          },
+          "depth": {
+            "R29": 779,
+            "R30": 107,
+            "R30_intrinsic": 107,
+            "external": 129
+          }
+        },
+        "synthesis_seconds": 0.15112602599992897,
+        "checks_per_route": 218,
+        "external_refused": [
+          {
+            "route": "R29_full_heuristic",
+            "reason": "8s budget"
+          }
+        ]
+      },
+      {
+        "wires": 32,
+        "kind": "coset",
+        "proof": {
+          "admitted": true,
+          "method": "intrinsic_coset",
+          "rank_lower_bound": 6,
+          "proved_lower_bound": 12,
+          "original_t": 25,
+          "optimal_t": 12,
+          "enumerated": 4194304,
+          "peel_attempts": 0,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 158,
+          "latent_residual_gates": 13,
+          "physical_quadratic_rank": 9,
+          "physical_even_parities": 23
+        },
+        "metrics": {
+          "t": {
+            "R29": 25,
+            "R30": 12,
+            "R30_intrinsic": 12,
+            "external": 14
+          },
+          "cx": {
+            "R29": 714,
+            "R30": 251,
+            "R30_intrinsic": 251,
+            "external": 489
+          },
+          "depth": {
+            "R29": 760,
+            "R30": 147,
+            "R30_intrinsic": 147,
+            "external": 384
+          }
+        },
+        "synthesis_seconds": 1.2360474310000882,
+        "checks_per_route": 234,
+        "external_refused": []
+      },
+      {
+        "wires": 32,
+        "kind": "tight",
+        "proof": {
+          "admitted": true,
+          "method": "rank_tight",
+          "rank_lower_bound": 16,
+          "proved_lower_bound": 16,
+          "original_t": 494,
+          "optimal_t": 16,
+          "enumerated": 0,
+          "peel_attempts": 0,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 89,
+          "latent_residual_gates": 79,
+          "physical_quadratic_rank": 12,
+          "physical_even_parities": 25
+        },
+        "metrics": {
+          "t": {
+            "R29": 494,
+            "R30": 16,
+            "R30_intrinsic": 16,
+            "external": null
+          },
+          "cx": {
+            "R29": 4552,
+            "R30": 556,
+            "R30_intrinsic": 556,
+            "external": null
+          },
+          "depth": {
+            "R29": 5004,
+            "R30": 243,
+            "R30_intrinsic": 243,
+            "external": null
+          }
+        },
+        "synthesis_seconds": 0.8215575130000161,
+        "checks_per_route": 234,
+        "external_refused": [
+          {
+            "route": "R29_full_heuristic",
+            "reason": "outside full-block scope; earlier diagonal walk remains control"
+          },
+          {
+            "route": "pyzx_phase_block",
+            "reason": "TimeoutError: 15s budget"
+          }
+        ]
+      },
+      {
+        "wires": 32,
+        "kind": "plus_one",
+        "proof": {
+          "admitted": true,
+          "method": "rank_plus_one",
+          "rank_lower_bound": 12,
+          "proved_lower_bound": 13,
+          "original_t": 345,
+          "optimal_t": 13,
+          "enumerated": 0,
+          "peel_attempts": 30,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 119,
+          "latent_residual_gates": 31,
+          "physical_quadratic_rank": 11,
+          "physical_even_parities": 24
+        },
+        "metrics": {
+          "t": {
+            "R29": 345,
+            "R30": 13,
+            "R30_intrinsic": 13,
+            "external": null
+          },
+          "cx": {
+            "R29": 3422,
+            "R30": 395,
+            "R30_intrinsic": 395,
+            "external": null
+          },
+          "depth": {
+            "R29": 3742,
+            "R30": 191,
+            "R30_intrinsic": 191,
+            "external": null
+          }
+        },
+        "synthesis_seconds": 0.6463853019999988,
+        "checks_per_route": 234,
+        "external_refused": [
+          {
+            "route": "R29_full_heuristic",
+            "reason": "outside full-block scope; earlier diagonal walk remains control"
+          },
+          {
+            "route": "pyzx_phase_block",
+            "reason": "TimeoutError: 15s budget"
+          }
+        ]
+      },
+      {
+        "wires": 64,
+        "kind": "coset",
+        "proof": {
+          "admitted": true,
+          "method": "intrinsic_coset",
+          "rank_lower_bound": 6,
+          "proved_lower_bound": 10,
+          "original_t": 33,
+          "optimal_t": 10,
+          "enumerated": 4194304,
+          "peel_attempts": 0,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 22,
+          "latent_residual_gates": 10,
+          "physical_quadratic_rank": 8,
+          "physical_even_parities": 8
+        },
+        "metrics": {
+          "t": {
+            "R29": 33,
+            "R30": 10,
+            "R30_intrinsic": 10,
+            "external": null
+          },
+          "cx": {
+            "R29": 1587,
+            "R30": 397,
+            "R30_intrinsic": 397,
+            "external": null
+          },
+          "depth": {
+            "R29": 1582,
+            "R30": 126,
+            "R30_intrinsic": 126,
+            "external": null
+          }
+        },
+        "synthesis_seconds": 1.15478347699991,
+        "checks_per_route": 266,
+        "external_refused": [
+          {
+            "route": "pyzx_phase_block",
+            "reason": "TimeoutError: 15s budget"
+          }
+        ]
+      },
+      {
+        "wires": 64,
+        "kind": "tight",
+        "proof": {
+          "admitted": true,
+          "method": "rank_tight",
+          "rank_lower_bound": 24,
+          "proved_lower_bound": 24,
+          "original_t": 744,
+          "optimal_t": 24,
+          "enumerated": 0,
+          "peel_attempts": 0,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 531,
+          "latent_residual_gates": 151,
+          "physical_quadratic_rank": 12,
+          "physical_even_parities": 38
+        },
+        "metrics": {
+          "t": {
+            "R29": 744,
+            "R30": 24,
+            "R30_intrinsic": 24,
+            "external": null
+          },
+          "cx": {
+            "R29": 16361,
+            "R30": 1527,
+            "R30_intrinsic": 1527,
+            "external": null
+          },
+          "depth": {
+            "R29": 16963,
+            "R30": 563,
+            "R30_intrinsic": 563,
+            "external": null
+          }
+        },
+        "synthesis_seconds": 2.2190779980001025,
+        "checks_per_route": 266,
+        "external_refused": [
+          {
+            "route": "R29_full_heuristic",
+            "reason": "outside full-block scope; earlier diagonal walk remains control"
+          },
+          {
+            "route": "pyzx_phase_block",
+            "reason": "TimeoutError: 15s budget"
+          }
+        ]
+      },
+      {
+        "wires": 64,
+        "kind": "plus_one",
+        "proof": {
+          "admitted": true,
+          "method": "rank_plus_one",
+          "rank_lower_bound": 12,
+          "proved_lower_bound": 13,
+          "original_t": 337,
+          "optimal_t": 13,
+          "enumerated": 0,
+          "peel_attempts": 1,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 404,
+          "latent_residual_gates": 24,
+          "physical_quadratic_rank": 9,
+          "physical_even_parities": 37
+        },
+        "metrics": {
+          "t": {
+            "R29": 337,
+            "R30": 13,
+            "R30_intrinsic": 13,
+            "external": null
+          },
+          "cx": {
+            "R29": 7767,
+            "R30": 764,
+            "R30_intrinsic": 764,
+            "external": null
+          },
+          "depth": {
+            "R29": 8018,
+            "R30": 247,
+            "R30_intrinsic": 247,
+            "external": null
+          }
+        },
+        "synthesis_seconds": 0.9948209719998431,
+        "checks_per_route": 266,
+        "external_refused": [
+          {
+            "route": "R29_full_heuristic",
+            "reason": "outside full-block scope; earlier diagonal walk remains control"
+          }
+        ]
+      },
+      {
+        "wires": 128,
+        "kind": "coset",
+        "proof": {
+          "admitted": true,
+          "method": "intrinsic_coset",
+          "rank_lower_bound": 6,
+          "proved_lower_bound": 12,
+          "original_t": 32,
+          "optimal_t": 12,
+          "enumerated": 4194304,
+          "peel_attempts": 0,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 24,
+          "latent_residual_gates": 12,
+          "physical_quadratic_rank": 8,
+          "physical_even_parities": 8
+        },
+        "metrics": {
+          "t": {
+            "R29": 32,
+            "R30": 12,
+            "R30_intrinsic": 12,
+            "external": null
+          },
+          "cx": {
+            "R29": 3328,
+            "R30": 714,
+            "R30_intrinsic": 714,
+            "external": null
+          },
+          "depth": {
+            "R29": 3212,
+            "R30": 139,
+            "R30_intrinsic": 139,
+            "external": null
+          }
+        },
+        "synthesis_seconds": 1.3934100589999616,
+        "checks_per_route": 330,
+        "external_refused": [
+          {
+            "route": "R29_full_heuristic",
+            "reason": "outside full-block scope; earlier diagonal walk remains control"
+          }
+        ]
+      },
+      {
+        "wires": 128,
+        "kind": "tight",
+        "proof": {
+          "admitted": true,
+          "method": "rank_tight",
+          "rank_lower_bound": 32,
+          "proved_lower_bound": 32,
+          "original_t": 752,
+          "optimal_t": 32,
+          "enumerated": 0,
+          "peel_attempts": 0,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 1829,
+          "latent_residual_gates": 189,
+          "physical_quadratic_rank": 10,
+          "physical_even_parities": 60
+        },
+        "metrics": {
+          "t": {
+            "R29": 752,
+            "R30": 32,
+            "R30_intrinsic": 32,
+            "external": null
+          },
+          "cx": {
+            "R29": 37692,
+            "R30": 3394,
+            "R30_intrinsic": 3394,
+            "external": null
+          },
+          "depth": {
+            "R29": 38222,
+            "R30": 945,
+            "R30_intrinsic": 945,
+            "external": null
+          }
+        },
+        "synthesis_seconds": 8.718569921000153,
+        "checks_per_route": 330,
+        "external_refused": [
+          {
+            "route": "R29_full_heuristic",
+            "reason": "outside full-block scope; earlier diagonal walk remains control"
+          },
+          {
+            "route": "pyzx_phase_block",
+            "reason": "TimeoutError: 15s budget"
+          }
+        ]
+      },
+      {
+        "wires": 128,
+        "kind": "plus_one",
+        "proof": {
+          "admitted": true,
+          "method": "rank_plus_one",
+          "rank_lower_bound": 16,
+          "proved_lower_bound": 17,
+          "original_t": 493,
+          "optimal_t": 17,
+          "enumerated": 0,
+          "peel_attempts": 90,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 2392,
+          "latent_residual_gates": 26,
+          "physical_quadratic_rank": 10,
+          "physical_even_parities": 68
+        },
+        "metrics": {
+          "t": {
+            "R29": 493,
+            "R30": 17,
+            "R30_intrinsic": 17,
+            "external": null
+          },
+          "cx": {
+            "R29": 25460,
+            "R30": 1982,
+            "R30_intrinsic": 1982,
+            "external": null
+          },
+          "depth": {
+            "R29": 25698,
+            "R30": 556,
+            "R30_intrinsic": 556,
+            "external": null
+          }
+        },
+        "synthesis_seconds": 6.155863328999885,
+        "checks_per_route": 330,
+        "external_refused": [
+          {
+            "route": "R29_full_heuristic",
+            "reason": "outside full-block scope; earlier diagonal walk remains control"
+          }
+        ]
+      },
+      {
+        "wires": 256,
+        "kind": "tight",
+        "proof": {
+          "admitted": true,
+          "method": "rank_tight",
+          "rank_lower_bound": 64,
+          "proved_lower_bound": 64,
+          "original_t": 784,
+          "optimal_t": 64,
+          "enumerated": 0,
+          "peel_attempts": 0,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 9525,
+          "latent_residual_gates": 1057,
+          "physical_quadratic_rank": 13,
+          "physical_even_parities": 116
+        },
+        "metrics": {
+          "t": {
+            "R29": 784,
+            "R30": 64,
+            "R30_intrinsic": 64,
+            "external": null
+          },
+          "cx": {
+            "R29": 85456,
+            "R30": 12212,
+            "R30_intrinsic": 12212,
+            "external": null
+          },
+          "depth": {
+            "R29": 85785,
+            "R30": 2506,
+            "R30_intrinsic": 2506,
+            "external": null
+          }
+        },
+        "synthesis_seconds": 50.16082636700003,
+        "checks_per_route": 458,
+        "external_refused": [
+          {
+            "route": "R29_full_heuristic",
+            "reason": "outside full-block scope; earlier diagonal walk remains control"
+          }
+        ]
+      },
+      {
+        "wires": 256,
+        "kind": "plus_one",
+        "proof": {
+          "admitted": true,
+          "method": "rank_plus_one",
+          "rank_lower_bound": 20,
+          "proved_lower_bound": 21,
+          "original_t": 621,
+          "optimal_t": 21,
+          "enumerated": 0,
+          "peel_attempts": 100,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "physical_residual_gates": 12769,
+          "latent_residual_gates": 33,
+          "physical_quadratic_rank": 11,
+          "physical_even_parities": 137
+        },
+        "metrics": {
+          "t": {
+            "R29": 621,
+            "R30": 21,
+            "R30_intrinsic": 21,
+            "external": null
+          },
+          "cx": {
+            "R29": 68242,
+            "R30": 4784,
+            "R30_intrinsic": 4784,
+            "external": null
+          },
+          "depth": {
+            "R29": 68473,
+            "R30": 1359,
+            "R30_intrinsic": 1359,
+            "external": null
+          }
+        },
+        "synthesis_seconds": 24.828235403999997,
+        "checks_per_route": 458,
+        "external_refused": [
+          {
+            "route": "R29_full_heuristic",
+            "reason": "outside full-block scope; earlier diagonal walk remains control"
+          }
+        ]
+      },
+      {
+        "wires": 12,
+        "kind": "refusal",
+        "proof": {
+          "admitted": false,
+          "reason": "rank bound not attained and intrinsic exact search unavailable",
+          "rank_lower_bound": 8,
+          "proved_lower_bound": 9,
+          "peel_attempts": 57,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "original_t": 11,
+          "optimal_t": null
+        },
+        "metrics": {
+          "t": {
+            "R29": 11,
+            "R30": 11,
+            "R30_intrinsic": null,
+            "external": 11
+          },
+          "cx": {
+            "R29": 56,
+            "R30": 56,
+            "R30_intrinsic": null,
+            "external": 64
+          },
+          "depth": {
+            "R29": 43,
+            "R30": 43,
+            "R30_intrinsic": null,
+            "external": 63
+          }
+        },
+        "synthesis_seconds": 0.008464420999871436,
+        "checks_per_route": 214,
+        "external_refused": []
+      },
+      {
+        "wires": 32,
+        "kind": "refusal",
+        "proof": {
+          "admitted": false,
+          "reason": "rank bound not attained and intrinsic exact search unavailable",
+          "rank_lower_bound": 12,
+          "proved_lower_bound": 13,
+          "peel_attempts": 111,
+          "peel_exhausted": false,
+          "pair_attempts": 0,
+          "pair_exhausted": false,
+          "original_t": 15,
+          "optimal_t": null
+        },
+        "metrics": {
+          "t": {
+            "R29": 15,
+            "R30": 15,
+            "R30_intrinsic": null,
+            "external": null
+          },
+          "cx": {
+            "R29": 260,
+            "R30": 260,
+            "R30_intrinsic": null,
+            "external": null
+          },
+          "depth": {
+            "R29": 237,
+            "R30": 237,
+            "R30_intrinsic": null,
+            "external": null
+          }
+        },
+        "synthesis_seconds": 0.02816163000011329,
+        "checks_per_route": 234,
+        "external_refused": []
+      }
+    ],
+    "concrete_input_receipts": 74722
+  },
+  "checker": [
+    {
+      "wires": 16,
+      "terms": 48,
+      "fast_seconds": 0.002406511000003775,
+      "fast_equivalent_and_tamper": true,
+      "old_seconds": 0.009239812999965125,
+      "measured_speedup": 3.8395058239711477,
+      "old_equivalent_and_tamper": true,
+      "fast_peak_bytes": 18568,
+      "old_peak_bytes": 66956
+    },
+    {
+      "wires": 32,
+      "terms": 64,
+      "fast_seconds": 0.006217326000069079,
+      "fast_equivalent_and_tamper": true,
+      "old_seconds": 0.05182069900001807,
+      "measured_speedup": 8.334885286607507,
+      "old_equivalent_and_tamper": true,
+      "fast_peak_bytes": 56720,
+      "old_peak_bytes": 526724
+    },
+    {
+      "wires": 64,
+      "terms": 64,
+      "fast_seconds": 0.014887875999988864,
+      "fast_equivalent_and_tamper": true,
+      "old_seconds": 0.4138970315000279,
+      "measured_speedup": 27.800945648683363,
+      "old_equivalent_and_tamper": true,
+      "fast_peak_bytes": 325096,
+      "old_peak_bytes": 4849832
+    },
+    {
+      "wires": 128,
+      "terms": 32,
+      "fast_seconds": 0.02528371599998991,
+      "fast_equivalent_and_tamper": true,
+      "old_seconds": 2.4352125080000633,
+      "measured_speedup": 96.31545094087575,
+      "old_equivalent_and_tamper": true
+    },
+    {
+      "wires": 256,
+      "terms": 12,
+      "fast_seconds": 0.06275391199994829,
+      "fast_equivalent_and_tamper": true,
+      "old_refused": "old checker 20s budget"
+    }
+  ],
+  "linear": [
+    {
+      "wires": 16,
+      "old_gaussian": {
+        "cx": 117,
+        "depth": 63
+      },
+      "own_best": {
+        "cx": 108,
+        "depth": 54
+      },
+      "external_best": {
+        "cx": 174,
+        "depth": 61
+      },
+      "own_routes": {
+        "scalar": {
+          "cx": 117,
+          "depth": 63
+        },
+        "block_2": {
+          "cx": 114,
+          "depth": 61
+        },
+        "transposed_2": {
+          "cx": 115,
+          "depth": 66
+        },
+        "block_2_balanced": {
+          "cx": 113,
+          "depth": 57
+        },
+        "transposed_2_balanced": {
+          "cx": 113,
+          "depth": 54
+        },
+        "block_2_parallel": {
+          "cx": 113,
+          "depth": 57
+        },
+        "transposed_2_parallel": {
+          "cx": 113,
+          "depth": 54
+        },
+        "block_3": {
+          "cx": 111,
+          "depth": 70
+        },
+        "transposed_3": {
+          "cx": 113,
+          "depth": 64
+        },
+        "block_3_balanced": {
+          "cx": 111,
+          "depth": 69
+        },
+        "transposed_3_balanced": {
+          "cx": 120,
+          "depth": 68
+        },
+        "block_3_parallel": {
+          "cx": 117,
+          "depth": 63
+        },
+        "transposed_3_parallel": {
+          "cx": 126,
+          "depth": 64
+        },
+        "block_4": {
+          "cx": 108,
+          "depth": 75
+        },
+        "transposed_4": {
+          "cx": 117,
+          "depth": 74
+        },
+        "block_4_balanced": {
+          "cx": 109,
+          "depth": 71
+        },
+        "transposed_4_balanced": {
+          "cx": 117,
+          "depth": 74
+        },
+        "block_4_parallel": {
+          "cx": 120,
+          "depth": 64
+        },
+        "transposed_4_parallel": {
+          "cx": 137,
+          "depth": 71
+        },
+        "block_5": {
+          "cx": 123,
+          "depth": 74
+        },
+        "transposed_5": {
+          "cx": 119,
+          "depth": 71
+        },
+        "block_5_balanced": {
+          "cx": 123,
+          "depth": 74
+        },
+        "transposed_5_balanced": {
+          "cx": 119,
+          "depth": 71
+        },
+        "block_5_parallel": {
+          "cx": 142,
+          "depth": 76
+        },
+        "transposed_5_parallel": {
+          "cx": 147,
+          "depth": 70
+        },
+        "block_6": {
+          "cx": 126,
+          "depth": 76
+        },
+        "transposed_6": {
+          "cx": 122,
+          "depth": 70
+        },
+        "block_6_balanced": {
+          "cx": 126,
+          "depth": 76
+        },
+        "transposed_6_balanced": {
+          "cx": 122,
+          "depth": 70
+        },
+        "block_6_parallel": {
+          "cx": 147,
+          "depth": 75
+        },
+        "transposed_6_parallel": {
+          "cx": 155,
+          "depth": 71
+        },
+        "block_8": {
+          "cx": 132,
+          "depth": 81
+        },
+        "transposed_8": {
+          "cx": 121,
+          "depth": 69
+        },
+        "block_8_balanced": {
+          "cx": 132,
+          "depth": 81
+        },
+        "transposed_8_balanced": {
+          "cx": 121,
+          "depth": 69
+        },
+        "block_8_parallel": {
+          "cx": 172,
+          "depth": 83
+        },
+        "transposed_8_parallel": {
+          "cx": 155,
+          "depth": 69
+        }
+      },
+      "external_routes": {
+        "None": {
+          "cx": 174,
+          "depth": 90
+        },
+        "1": {
+          "cx": 195,
+          "depth": 113
+        },
+        "2": {
+          "cx": 174,
+          "depth": 90
+        },
+        "3": {
+          "cx": 179,
+          "depth": 83
+        },
+        "4": {
+          "cx": 180,
+          "depth": 77
+        },
+        "5": {
+          "cx": 174,
+          "depth": 63
+        },
+        "6": {
+          "cx": 182,
+          "depth": 61
+        },
+        "7": {
+          "cx": 196,
+          "depth": 67
+        },
+        "8": {
+          "cx": 201,
+          "depth": 65
+        },
+        "10": {
+          "cx": 189,
+          "depth": 69
+        },
+        "12": {
+          "cx": 191,
+          "depth": 69
+        },
+        "KMS_line_depth": {
+          "cx": 453,
+          "depth": 74
+        }
+      },
+      "own_seconds": 0.012025122000068222,
+      "external_seconds": 0.005702973999859751
+    },
+    {
+      "wires": 32,
+      "old_gaussian": {
+        "cx": 522,
+        "depth": 264
+      },
+      "own_best": {
+        "cx": 385,
+        "depth": 137
+      },
+      "external_best": {
+        "cx": 824,
+        "depth": 153
+      },
+      "own_routes": {
+        "scalar": {
+          "cx": 522,
+          "depth": 264
+        },
+        "block_2": {
+          "cx": 414,
+          "depth": 173
+        },
+        "transposed_2": {
+          "cx": 423,
+          "depth": 169
+        },
+        "block_2_balanced": {
+          "cx": 420,
+          "depth": 138
+        },
+        "transposed_2_balanced": {
+          "cx": 425,
+          "depth": 145
+        },
+        "block_2_parallel": {
+          "cx": 420,
+          "depth": 138
+        },
+        "transposed_2_parallel": {
+          "cx": 425,
+          "depth": 145
+        },
+        "block_3": {
+          "cx": 386,
+          "depth": 161
+        },
+        "transposed_3": {
+          "cx": 390,
+          "depth": 171
+        },
+        "block_3_balanced": {
+          "cx": 385,
+          "depth": 150
+        },
+        "transposed_3_balanced": {
+          "cx": 389,
+          "depth": 139
+        },
+        "block_3_parallel": {
+          "cx": 397,
+          "depth": 143
+        },
+        "transposed_3_parallel": {
+          "cx": 402,
+          "depth": 137
+        },
+        "block_4": {
+          "cx": 418,
+          "depth": 184
+        },
+        "transposed_4": {
+          "cx": 408,
+          "depth": 175
+        },
+        "block_4_balanced": {
+          "cx": 393,
+          "depth": 159
+        },
+        "transposed_4_balanced": {
+          "cx": 409,
+          "depth": 184
+        },
+        "block_4_parallel": {
+          "cx": 475,
+          "depth": 174
+        },
+        "transposed_4_parallel": {
+          "cx": 511,
+          "depth": 185
+        },
+        "block_5": {
+          "cx": 446,
+          "depth": 199
+        },
+        "transposed_5": {
+          "cx": 453,
+          "depth": 225
+        },
+        "block_5_balanced": {
+          "cx": 435,
+          "depth": 189
+        },
+        "transposed_5_balanced": {
+          "cx": 452,
+          "depth": 227
+        },
+        "block_5_parallel": {
+          "cx": 615,
+          "depth": 210
+        },
+        "transposed_5_parallel": {
+          "cx": 657,
+          "depth": 225
+        },
+        "block_6": {
+          "cx": 473,
+          "depth": 206
+        },
+        "transposed_6": {
+          "cx": 469,
+          "depth": 226
+        },
+        "block_6_balanced": {
+          "cx": 471,
+          "depth": 205
+        },
+        "transposed_6_balanced": {
+          "cx": 469,
+          "depth": 226
+        },
+        "block_6_parallel": {
+          "cx": 712,
+          "depth": 224
+        },
+        "transposed_6_parallel": {
+          "cx": 715,
+          "depth": 223
+        },
+        "block_8": {
+          "cx": 504,
+          "depth": 216
+        },
+        "transposed_8": {
+          "cx": 509,
+          "depth": 240
+        },
+        "block_8_balanced": {
+          "cx": 504,
+          "depth": 216
+        },
+        "transposed_8_balanced": {
+          "cx": 509,
+          "depth": 240
+        },
+        "block_8_parallel": {
+          "cx": 802,
+          "depth": 238
+        },
+        "transposed_8_parallel": {
+          "cx": 815,
+          "depth": 249
+        }
+      },
+      "external_routes": {
+        "None": {
+          "cx": 844,
+          "depth": 370
+        },
+        "1": {
+          "cx": 964,
+          "depth": 538
+        },
+        "2": {
+          "cx": 844,
+          "depth": 370
+        },
+        "3": {
+          "cx": 824,
+          "depth": 304
+        },
+        "4": {
+          "cx": 849,
+          "depth": 268
+        },
+        "5": {
+          "cx": 853,
+          "depth": 252
+        },
+        "6": {
+          "cx": 887,
+          "depth": 227
+        },
+        "7": {
+          "cx": 913,
+          "depth": 186
+        },
+        "8": {
+          "cx": 942,
+          "depth": 174
+        },
+        "10": {
+          "cx": 924,
+          "depth": 161
+        },
+        "12": {
+          "cx": 925,
+          "depth": 153
+        },
+        "KMS_line_depth": {
+          "cx": 1957,
+          "depth": 155
+        }
+      },
+      "own_seconds": 0.030527118000009068,
+      "external_seconds": 0.02990210300004037
+    },
+    {
+      "wires": 64,
+      "old_gaussian": {
+        "cx": 2067,
+        "depth": 1114
+      },
+      "own_best": {
+        "cx": 1372,
+        "depth": 322
+      },
+      "external_best": {
+        "cx": 3269,
+        "depth": 308
+      },
+      "own_routes": {
+        "scalar": {
+          "cx": 2067,
+          "depth": 1114
+        },
+        "block_2": {
+          "cx": 1584,
+          "depth": 536
+        },
+        "transposed_2": {
+          "cx": 1604,
+          "depth": 541
+        },
+        "block_2_balanced": {
+          "cx": 1590,
+          "depth": 326
+        },
+        "transposed_2_balanced": {
+          "cx": 1618,
+          "depth": 322
+        },
+        "block_2_parallel": {
+          "cx": 1590,
+          "depth": 326
+        },
+        "transposed_2_parallel": {
+          "cx": 1618,
+          "depth": 322
+        },
+        "block_3": {
+          "cx": 1372,
+          "depth": 403
+        },
+        "transposed_3": {
+          "cx": 1395,
+          "depth": 417
+        },
+        "block_3_balanced": {
+          "cx": 1399,
+          "depth": 355
+        },
+        "transposed_3_balanced": {
+          "cx": 1403,
+          "depth": 354
+        },
+        "block_3_parallel": {
+          "cx": 1446,
+          "depth": 334
+        },
+        "transposed_3_parallel": {
+          "cx": 1453,
+          "depth": 354
+        },
+        "block_4": {
+          "cx": 1378,
+          "depth": 474
+        },
+        "transposed_4": {
+          "cx": 1401,
+          "depth": 491
+        },
+        "block_4_balanced": {
+          "cx": 1397,
+          "depth": 501
+        },
+        "transposed_4_balanced": {
+          "cx": 1401,
+          "depth": 463
+        },
+        "block_4_parallel": {
+          "cx": 1760,
+          "depth": 471
+        },
+        "transposed_4_parallel": {
+          "cx": 1764,
+          "depth": 466
+        },
+        "block_5": {
+          "cx": 1537,
+          "depth": 657
+        },
+        "transposed_5": {
+          "cx": 1517,
+          "depth": 592
+        },
+        "block_5_balanced": {
+          "cx": 1546,
+          "depth": 636
+        },
+        "transposed_5_balanced": {
+          "cx": 1513,
+          "depth": 569
+        },
+        "block_5_parallel": {
+          "cx": 2315,
+          "depth": 592
+        },
+        "transposed_5_parallel": {
+          "cx": 2256,
+          "depth": 576
+        },
+        "block_6": {
+          "cx": 1688,
+          "depth": 724
+        },
+        "transposed_6": {
+          "cx": 1720,
+          "depth": 744
+        },
+        "block_6_balanced": {
+          "cx": 1684,
+          "depth": 755
+        },
+        "transposed_6_balanced": {
+          "cx": 1720,
+          "depth": 742
+        },
+        "block_6_parallel": {
+          "cx": 2765,
+          "depth": 647
+        },
+        "transposed_6_parallel": {
+          "cx": 2829,
+          "depth": 672
+        },
+        "block_8": {
+          "cx": 1867,
+          "depth": 850
+        },
+        "transposed_8": {
+          "cx": 1893,
+          "depth": 744
+        },
+        "block_8_balanced": {
+          "cx": 1867,
+          "depth": 850
+        },
+        "transposed_8_balanced": {
+          "cx": 1893,
+          "depth": 744
+        },
+        "block_8_parallel": {
+          "cx": 3264,
+          "depth": 693
+        },
+        "transposed_8_parallel": {
+          "cx": 3305,
+          "depth": 695
+        }
+      },
+      "external_routes": {
+        "None": {
+          "cx": 3347,
+          "depth": 1005
+        },
+        "1": {
+          "cx": 3926,
+          "depth": 2111
+        },
+        "2": {
+          "cx": 3538,
+          "depth": 1410
+        },
+        "3": {
+          "cx": 3347,
+          "depth": 1005
+        },
+        "4": {
+          "cx": 3269,
+          "depth": 858
+        },
+        "5": {
+          "cx": 3468,
+          "depth": 801
+        },
+        "6": {
+          "cx": 3666,
+          "depth": 711
+        },
+        "7": {
+          "cx": 3796,
+          "depth": 675
+        },
+        "8": {
+          "cx": 3832,
+          "depth": 584
+        },
+        "10": {
+          "cx": 4017,
+          "depth": 395
+        },
+        "12": {
+          "cx": 4023,
+          "depth": 334
+        },
+        "KMS_line_depth": {
+          "cx": 8030,
+          "depth": 308
+        }
+      },
+      "own_seconds": 0.13823265100018034,
+      "external_seconds": 0.12075389200003883
+    },
+    {
+      "wires": 128,
+      "old_gaussian": {
+        "cx": 8243,
+        "depth": 4831
+      },
+      "own_best": {
+        "cx": 4809,
+        "depth": 775
+      },
+      "external_best": {
+        "cx": 12864,
+        "depth": 622
+      },
+      "own_routes": {
+        "scalar": {
+          "cx": 8243,
+          "depth": 4831
+        },
+        "block_2": {
+          "cx": 6337,
+          "depth": 2051
+        },
+        "transposed_2": {
+          "cx": 6315,
+          "depth": 1955
+        },
+        "block_2_balanced": {
+          "cx": 6336,
+          "depth": 775
+        },
+        "transposed_2_balanced": {
+          "cx": 6292,
+          "depth": 781
+        },
+        "block_2_parallel": {
+          "cx": 6336,
+          "depth": 775
+        },
+        "transposed_2_parallel": {
+          "cx": 6292,
+          "depth": 781
+        },
+        "block_3": {
+          "cx": 5206,
+          "depth": 1198
+        },
+        "transposed_3": {
+          "cx": 5227,
+          "depth": 1224
+        },
+        "block_3_balanced": {
+          "cx": 5204,
+          "depth": 789
+        },
+        "transposed_3_balanced": {
+          "cx": 5197,
+          "depth": 831
+        },
+        "block_3_parallel": {
+          "cx": 5292,
+          "depth": 794
+        },
+        "transposed_3_parallel": {
+          "cx": 5305,
+          "depth": 803
+        },
+        "block_4": {
+          "cx": 4867,
+          "depth": 1183
+        },
+        "transposed_4": {
+          "cx": 4847,
+          "depth": 1201
+        },
+        "block_4_balanced": {
+          "cx": 4842,
+          "depth": 1073
+        },
+        "transposed_4_balanced": {
+          "cx": 4809,
+          "depth": 1071
+        },
+        "block_4_parallel": {
+          "cx": 5753,
+          "depth": 1101
+        },
+        "transposed_4_parallel": {
+          "cx": 5677,
+          "depth": 1073
+        },
+        "block_5": {
+          "cx": 5143,
+          "depth": 1552
+        },
+        "transposed_5": {
+          "cx": 5107,
+          "depth": 1562
+        },
+        "block_5_balanced": {
+          "cx": 5192,
+          "depth": 1598
+        },
+        "transposed_5_balanced": {
+          "cx": 5150,
+          "depth": 1636
+        },
+        "block_5_parallel": {
+          "cx": 7454,
+          "depth": 1430
+        },
+        "transposed_5_parallel": {
+          "cx": 7351,
+          "depth": 1435
+        },
+        "block_6": {
+          "cx": 5843,
+          "depth": 2086
+        },
+        "transposed_6": {
+          "cx": 5926,
+          "depth": 2155
+        },
+        "block_6_balanced": {
+          "cx": 5873,
+          "depth": 2085
+        },
+        "transposed_6_balanced": {
+          "cx": 5920,
+          "depth": 2161
+        },
+        "block_6_parallel": {
+          "cx": 9661,
+          "depth": 1683
+        },
+        "transposed_6_parallel": {
+          "cx": 9774,
+          "depth": 1683
+        },
+        "block_8": {
+          "cx": 7358,
+          "depth": 2879
+        },
+        "transposed_8": {
+          "cx": 7305,
+          "depth": 2760
+        },
+        "block_8_balanced": {
+          "cx": 7352,
+          "depth": 2876
+        },
+        "transposed_8_balanced": {
+          "cx": 7323,
+          "depth": 2788
+        },
+        "block_8_parallel": {
+          "cx": 13496,
+          "depth": 1912
+        },
+        "transposed_8_parallel": {
+          "cx": 13458,
+          "depth": 1918
+        }
+      },
+      "external_routes": {
+        "None": {
+          "cx": 13236,
+          "depth": 3639
+        },
+        "1": {
+          "cx": 16197,
+          "depth": 8425
+        },
+        "2": {
+          "cx": 14304,
+          "depth": 5272
+        },
+        "3": {
+          "cx": 13236,
+          "depth": 3639
+        },
+        "4": {
+          "cx": 12864,
+          "depth": 2931
+        },
+        "5": {
+          "cx": 13113,
+          "depth": 2629
+        },
+        "6": {
+          "cx": 13815,
+          "depth": 2487
+        },
+        "7": {
+          "cx": 14738,
+          "depth": 2342
+        },
+        "8": {
+          "cx": 15377,
+          "depth": 2119
+        },
+        "10": {
+          "cx": 16037,
+          "depth": 1460
+        },
+        "12": {
+          "cx": 16170,
+          "depth": 1176
+        },
+        "KMS_line_depth": {
+          "cx": 32294,
+          "depth": 622
+        }
+      },
+      "own_seconds": 0.6434047300001566,
+      "external_seconds": 0.7339142240000456
+    },
+    {
+      "wires": 256,
+      "old_gaussian": {
+        "cx": 32603,
+        "depth": 18683
+      },
+      "own_best": {
+        "cx": 17195,
+        "depth": 1687
+      },
+      "external_best": {
+        "cx": 49597,
+        "depth": 1233
+      },
+      "own_routes": {
+        "scalar": {
+          "cx": 32603,
+          "depth": 18683
+        },
+        "block_2": {
+          "cx": 24834,
+          "depth": 6629
+        },
+        "transposed_2": {
+          "cx": 24870,
+          "depth": 6903
+        },
+        "block_2_balanced": {
+          "cx": 24909,
+          "depth": 1763
+        },
+        "transposed_2_balanced": {
+          "cx": 24945,
+          "depth": 1762
+        },
+        "block_2_parallel": {
+          "cx": 24909,
+          "depth": 1763
+        },
+        "transposed_2_parallel": {
+          "cx": 24945,
+          "depth": 1762
+        },
+        "block_3": {
+          "cx": 20148,
+          "depth": 3837
+        },
+        "transposed_3": {
+          "cx": 19966,
+          "depth": 3787
+        },
+        "block_3_balanced": {
+          "cx": 20009,
+          "depth": 1716
+        },
+        "transposed_3_balanced": {
+          "cx": 20028,
+          "depth": 1764
+        },
+        "block_3_parallel": {
+          "cx": 20215,
+          "depth": 1687
+        },
+        "transposed_3_parallel": {
+          "cx": 20249,
+          "depth": 1735
+        },
+        "block_4": {
+          "cx": 17572,
+          "depth": 2929
+        },
+        "transposed_4": {
+          "cx": 17485,
+          "depth": 2905
+        },
+        "block_4_balanced": {
+          "cx": 17557,
+          "depth": 2317
+        },
+        "transposed_4_balanced": {
+          "cx": 17489,
+          "depth": 2364
+        },
+        "block_4_parallel": {
+          "cx": 19571,
+          "depth": 2456
+        },
+        "transposed_4_parallel": {
+          "cx": 19496,
+          "depth": 2429
+        },
+        "block_5": {
+          "cx": 17258,
+          "depth": 3544
+        },
+        "transposed_5": {
+          "cx": 17217,
+          "depth": 3738
+        },
+        "block_5_balanced": {
+          "cx": 17247,
+          "depth": 3531
+        },
+        "transposed_5_balanced": {
+          "cx": 17195,
+          "depth": 3527
+        },
+        "block_5_parallel": {
+          "cx": 22579,
+          "depth": 3215
+        },
+        "transposed_5_parallel": {
+          "cx": 22524,
+          "depth": 3230
+        },
+        "block_6": {
+          "cx": 19275,
+          "depth": 5681
+        },
+        "transposed_6": {
+          "cx": 19198,
+          "depth": 5507
+        },
+        "block_6_balanced": {
+          "cx": 19175,
+          "depth": 5514
+        },
+        "transposed_6_balanced": {
+          "cx": 19263,
+          "depth": 5454
+        },
+        "block_6_parallel": {
+          "cx": 29732,
+          "depth": 3857
+        },
+        "transposed_6_parallel": {
+          "cx": 29880,
+          "depth": 3878
+        },
+        "block_8": {
+          "cx": 26684,
+          "depth": 9623
+        },
+        "transposed_8": {
+          "cx": 26527,
+          "depth": 9826
+        },
+        "block_8_balanced": {
+          "cx": 26460,
+          "depth": 9450
+        },
+        "transposed_8_balanced": {
+          "cx": 26530,
+          "depth": 9433
+        },
+        "block_8_parallel": {
+          "cx": 48948,
+          "depth": 4735
+        },
+        "transposed_8_parallel": {
+          "cx": 49103,
+          "depth": 4770
+        }
+      },
+      "external_routes": {
+        "None": {
+          "cx": 49951,
+          "depth": 10313
+        },
+        "1": {
+          "cx": 65376,
+          "depth": 33348
+        },
+        "2": {
+          "cx": 57241,
+          "depth": 20883
+        },
+        "3": {
+          "cx": 52565,
+          "depth": 13563
+        },
+        "4": {
+          "cx": 49951,
+          "depth": 10313
+        },
+        "5": {
+          "cx": 49597,
+          "depth": 8743
+        },
+        "6": {
+          "cx": 51587,
+          "depth": 8339
+        },
+        "7": {
+          "cx": 55197,
+          "depth": 8113
+        },
+        "8": {
+          "cx": 58670,
+          "depth": 7639
+        },
+        "10": {
+          "cx": 63096,
+          "depth": 6167
+        },
+        "12": {
+          "cx": 64704,
+          "depth": 4083
+        },
+        "KMS_line_depth": {
+          "cx": 130182,
+          "depth": 1233
+        }
+      },
+      "own_seconds": 2.0124775249998947,
+      "external_seconds": 4.632579351999993
+    }
+  ],
+  "obstruction": [
+    {
+      "physical_wires": 12,
+      "proof": {
+        "admitted": true,
+        "method": "obstruction_bound",
+        "rank_lower_bound": 8,
+        "proved_lower_bound": 11,
+        "original_t": 11,
+        "optimal_t": 11,
+        "enumerated": 0,
+        "peel_attempts": 255,
+        "peel_exhausted": true,
+        "pair_attempts": 32385,
+        "pair_exhausted": true,
+        "physical_residual_gates": 16,
+        "latent_residual_gates": 14,
+        "physical_quadratic_rank": 4,
+        "physical_even_parities": 12
+      },
+      "synthesis_seconds": 4.622491008999987,
+      "exhaustive_concrete_inputs_per_route": 4096,
+      "routes": {
+        "chart": {
+          "t": 11,
+          "cx": 105,
+          "depth": 93,
+          "gates": 168
+        },
+        "direct": {
+          "t": 11,
+          "cx": 115,
+          "depth": 125,
+          "gates": 167
+        },
+        "quadratic_chart": {
+          "t": 11,
+          "cx": 110,
+          "depth": 95,
+          "gates": 156
+        },
+        "quadratic_direct": {
+          "t": 11,
+          "cx": 112,
+          "depth": 123,
+          "gates": 147
+        },
+        "chart_legacy": {
+          "t": 11,
+          "cx": 105,
+          "depth": 92,
+          "gates": 168
+        },
+        "quadratic_chart_legacy": {
+          "t": 11,
+          "cx": 110,
+          "depth": 94,
+          "gates": 156
+        },
+        "chart_scalar": {
+          "t": 11,
+          "cx": 111,
+          "depth": 92,
+          "gates": 174
+        },
+        "quadratic_chart_scalar": {
+          "t": 11,
+          "cx": 116,
+          "depth": 94,
+          "gates": 162
+        }
+      }
+    }
+  ],
+  "r29_replay": {
+    "cases": 24,
+    "metrics": {
+      "t": {
+        "R29": 169,
+        "R30": 169,
+        "vs_R29": {
+          "tie": 24
+        },
+        "external_subset": {
+          "cases": 24,
+          "R29": 169,
+          "R30": 169,
+          "external": 172,
+          "outcomes": {
+            "tie": 22,
+            "win": 2
+          }
+        }
+      },
+      "cx": {
+        "R29": 382,
+        "R30": 382,
+        "vs_R29": {
+          "tie": 24
+        },
+        "external_subset": {
+          "cases": 24,
+          "R29": 382,
+          "R30": 382,
+          "external": 500,
+          "outcomes": {
+            "win": 22,
+            "tie": 2
+          }
+        }
+      },
+      "depth": {
+        "R29": 490,
+        "R30": 489,
+        "vs_R29": {
+          "tie": 23,
+          "win": 1
+        },
+        "external_subset": {
+          "cases": 24,
+          "R29": 490,
+          "R30": 489,
+          "external": 630,
+          "outcomes": {
+            "tie": 1,
+            "win": 22,
+            "loss": 1
+          }
+        }
+      }
+    },
+    "rank_optima_agree": 24
+  },
+  "ordinary_families": {
+    "cases": 14,
+    "metrics": {
+      "cx": {
+        "R29": 725,
+        "R30": 725,
+        "vs_R29": {
+          "tie": 14
+        },
+        "external_subset": {
+          "cases": 14,
+          "R29": 725,
+          "R30": 725,
+          "external": 825,
+          "outcomes": {
+            "win": 11,
+            "tie": 3
+          }
+        }
+      },
+      "depth": {
+        "R29": 1048,
+        "R30": 1047,
+        "vs_R29": {
+          "tie": 13,
+          "win": 1
+        },
+        "external_subset": {
+          "cases": 14,
+          "R29": 1048,
+          "R30": 1047,
+          "external": 1287,
+          "outcomes": {
+            "win": 14
+          }
+        }
+      }
+    },
+    "new_route_receipts": 244,
+    "refused": 0
+  },
+  "symplectic": {
+    "completed": 7,
+    "planned": 8,
+    "uncompleted": "12-wire case stopped after comparison exceeded practical budget",
+    "metrics": {
+      "t": {
+        "R29": 388,
+        "R30": 190,
+        "vs_R29": {
+          "tie": 5,
+          "win": 2
+        },
+        "external_subset": {
+          "cases": 7,
+          "R29": 388,
+          "R30": 190,
+          "external": 312,
+          "outcomes": {
+            "tie": 2,
+            "win": 5
+          }
+        }
+      },
+      "cx": {
+        "R29": 1183,
+        "R30": 872,
+        "vs_R29": {
+          "tie": 4,
+          "win": 3
+        },
+        "external_subset": {
+          "cases": 7,
+          "R29": 1183,
+          "R30": 872,
+          "external": 2323,
+          "outcomes": {
+            "win": 7
+          }
+        }
+      },
+      "depth": {
+        "R29": 1127,
+        "R30": 859,
+        "vs_R29": {
+          "tie": 5,
+          "win": 2
+        },
+        "external_subset": {
+          "cases": 7,
+          "R29": 1127,
+          "R30": 859,
+          "external": 2450,
+          "outcomes": {
+            "win": 7
+          }
+        }
+      }
+    },
+    "refused": 0
+  },
+  "observable_score": {
+    "R29_frozen_strict": 9.340277777777779,
+    "R30": "not re-evaluated; no rating uplift claimed"
+  }
+}

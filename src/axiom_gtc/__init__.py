@@ -113,3 +113,8 @@ __all__ += ['full_unitary_r28_candidates']
 from .full_unitary_r29 import full_unitary_r29_candidates, topology_r29_candidates
 from .terminal_parity_readout import trim_terminal_readouts
 __all__ += ['full_unitary_r29_candidates', 'topology_r29_candidates', 'trim_terminal_readouts']
+
+# Opt-in R30 intrinsic rank proof and exact phase-grammar synthesis.
+from .intrinsic_phase_rank import intrinsic_phase_synthesis, intrinsic_hybrid_synthesis, fast_phase_certificate, stream_phase_signature, hybrid_fast_certificate
+from .full_unitary_r30 import full_unitary_r30_candidates
+__all__ += ['intrinsic_phase_synthesis', 'intrinsic_hybrid_synthesis', 'fast_phase_certificate', 'stream_phase_signature', 'hybrid_fast_certificate', 'full_unitary_r30_candidates']
