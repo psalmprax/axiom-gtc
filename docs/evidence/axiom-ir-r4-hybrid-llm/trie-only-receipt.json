@@ -1,0 +1,925 @@
+{
+  "scope": "Frozen actual character language-model checkpoints, exact ideal circuit readout; no physical QEC or training changes",
+  "corpus_sha256": "d241af228e7dbb1a5a19c336132bf1569cba0199cfd99e73d03e23338f6277e0",
+  "boundaries": [
+    0,
+    94846,
+    115170,
+    135495
+  ],
+  "context": 24,
+  "validation_uses_labels": false,
+  "admission": "at least 1.05x calibration median improvement over fastest earlier equivalent route, zero argmax differences and max error <1e-10",
+  "threads": "single-thread OpenBLAS/OMP requested",
+  "native_library_sha256": "574067256bdd01766ee57cdbe2fd6ccbefe1d3c9d54ff16de98ef68c0c744604",
+  "rows": [
+    {
+      "folder": "qtransformer-checkpoints",
+      "checkpoint_sha256": "278ed3e8ed2f8f85201815e1d2301d213c612f2ade2d57bfc6e1878f7ce43884",
+      "classical_matched_sha256": "2dac9fde0b1cfdaa96a9e0247dfb48fe76ae71eb5005a2cc240e414c4c85c426",
+      "classical_extended_sha256": "8b9729bc2e5069501cccabee5426ce6618e0a6c19f32ae63a2b878ab72cfc270",
+      "resource": {
+        "prior_nodes": 106,
+        "new_nodes": 99,
+        "prior_portable_trie_rows": 107,
+        "new_live_slots": 3,
+        "terms": 68,
+        "optimal_coordinate_order": [
+          0,
+          6,
+          7,
+          2,
+          4,
+          5,
+          3,
+          1
+        ],
+        "old_peak_trie_and_monomial_values_per_row": 175,
+        "new_peak_trie_and_monomial_values_per_row": 71,
+        "new_native_declared_slot_capacity": 16,
+        "prior_native_declared_slot_capacity": 1025,
+        "scope": "explicit numerical trie and output monomial values; excludes trig array, BLAS and model activations; not process RSS"
+      },
+      "validation": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.35968145500009996,
+            "all_s": [
+              0.35968145500009996,
+              0.3642249119998269,
+              0.33887314499997956
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.18761175300005561,
+            "all_s": [
+              0.2004495340001995,
+              0.18282689999978174,
+              0.18761175300005561
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.17648697199956587,
+            "all_s": [
+              0.17648697199956587,
+              0.16857807799988223,
+              0.186555918999602
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.18930436399978134,
+            "all_s": [
+              0.19272863400010465,
+              0.18930436399978134,
+              0.17109326399986458
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.18045122500006983,
+            "all_s": [
+              0.18045122500006983,
+              0.17931775400029437,
+              0.1923500289999538
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 4.440892098500626e-15,
+          "R11-native": 4.440892098500626e-15,
+          "R4-portable": 3.552713678800501e-15,
+          "R4-native": 3.552713678800501e-15
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0
+        },
+        "metrics": {}
+      },
+      "prior_selected": "R11-native",
+      "candidate_selected": "R4-native",
+      "admitted_on_validation": false,
+      "selected": "R11-native",
+      "test": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.349410024000008,
+            "all_s": [
+              0.34255154600032256,
+              0.34851148799998555,
+              0.35542955499977325,
+              0.37994663200015566,
+              0.349410024000008
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.17848080500016295,
+            "all_s": [
+              0.18918336100023225,
+              0.17692610799986142,
+              0.17824819099996603,
+              0.17848080500016295,
+              0.19553465700028028
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.17047499199998128,
+            "all_s": [
+              0.18265460299971892,
+              0.17353449099982754,
+              0.17036051900004168,
+              0.17047499199998128,
+              0.16587108199973954
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.18123562100026902,
+            "all_s": [
+              0.17295390899971608,
+              0.18782665299977452,
+              0.17246129099976315,
+              0.1829193540002052,
+              0.18123562100026902
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.16476335200013636,
+            "all_s": [
+              0.16476335200013636,
+              0.1872792149997622,
+              0.17113021300019682,
+              0.16135985199980496,
+              0.16449142000010397
+            ]
+          },
+          "classical-matched": {
+            "median_s": 0.1614306999999826,
+            "all_s": [
+              0.1664171129996248,
+              0.1607507879998593,
+              0.17474023700015096,
+              0.15915268099979585,
+              0.1614306999999826
+            ]
+          },
+          "classical-extended": {
+            "median_s": 0.16999729200006186,
+            "all_s": [
+              0.16213054800027749,
+              0.16999729200006186,
+              0.16149721800002226,
+              0.17940174000023035,
+              0.17338782400020136
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 3.9968028886505635e-15,
+          "R11-native": 3.9968028886505635e-15,
+          "R4-portable": 3.9968028886505635e-15,
+          "R4-native": 3.9968028886505635e-15,
+          "classical-matched": 0.0,
+          "classical-extended": 0.0
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0,
+          "classical-matched": 0,
+          "classical-extended": 0
+        },
+        "metrics": {
+          "R11-portable": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R11-native": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "classical-matched": {
+            "nll": 1.9925178230066873,
+            "perplexity": 7.3339761891629465,
+            "accuracy": 0.40863019090730174,
+            "targets": 20324
+          },
+          "R4-native": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R4-portable": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "classical-extended": {
+            "nll": 1.7203930526801543,
+            "perplexity": 5.586723909590904,
+            "accuracy": 0.48450108246408186,
+            "targets": 20324
+          },
+          "native-circuit": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          }
+        }
+      }
+    },
+    {
+      "folder": "qtransformer-native",
+      "checkpoint_sha256": "5b07efc6cfac56bbf7c1fb748e3373ab27be8d81787843232a860d12b0cc2673",
+      "classical_matched_sha256": "2dac9fde0b1cfdaa96a9e0247dfb48fe76ae71eb5005a2cc240e414c4c85c426",
+      "classical_extended_sha256": "fc5a1cfc13c4dba459e759c2b5a2730e47b0841f5dd4aba5b530c5f2a847dafc",
+      "resource": {
+        "prior_nodes": 106,
+        "new_nodes": 99,
+        "prior_portable_trie_rows": 107,
+        "new_live_slots": 3,
+        "terms": 68,
+        "optimal_coordinate_order": [
+          0,
+          6,
+          7,
+          2,
+          4,
+          5,
+          3,
+          1
+        ],
+        "old_peak_trie_and_monomial_values_per_row": 175,
+        "new_peak_trie_and_monomial_values_per_row": 71,
+        "new_native_declared_slot_capacity": 16,
+        "prior_native_declared_slot_capacity": 1025,
+        "scope": "explicit numerical trie and output monomial values; excludes trig array, BLAS and model activations; not process RSS"
+      },
+      "validation": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.3593569429999661,
+            "all_s": [
+              0.3618310410001868,
+              0.3593569429999661,
+              0.34162891899995884
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.18975806700018438,
+            "all_s": [
+              0.18975806700018438,
+              0.17995585800008485,
+              0.20820148400025573
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.16841196399991532,
+            "all_s": [
+              0.1752074519999951,
+              0.16713441499996406,
+              0.16841196399991532
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.17318444400007138,
+            "all_s": [
+              0.17043327900000804,
+              0.17437898000025598,
+              0.17318444400007138
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.18172380099986185,
+            "all_s": [
+              0.20777397700021538,
+              0.16833049199976813,
+              0.18172380099986185
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 4.440892098500626e-15,
+          "R11-native": 4.440892098500626e-15,
+          "R4-portable": 4.440892098500626e-15,
+          "R4-native": 4.440892098500626e-15
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0
+        },
+        "metrics": {}
+      },
+      "prior_selected": "R11-native",
+      "candidate_selected": "R4-portable",
+      "admitted_on_validation": false,
+      "selected": "R11-native",
+      "test": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.3468472659997133,
+            "all_s": [
+              0.34396974999981467,
+              0.35849316399981035,
+              0.3766639949999444,
+              0.3468472659997133,
+              0.3438007720001224
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.17570233500009635,
+            "all_s": [
+              0.17570233500009635,
+              0.17095276700001705,
+              0.1791779619998124,
+              0.17808659899992563,
+              0.17434333500023058
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.16855456400026014,
+            "all_s": [
+              0.16769946699969296,
+              0.16829142999995383,
+              0.18168021199971918,
+              0.16855456400026014,
+              0.17016211700001804
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.17646842500016646,
+            "all_s": [
+              0.1822313759998906,
+              0.1716566469999634,
+              0.17226281100010965,
+              0.1799539570001798,
+              0.17646842500016646
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.1691033659999448,
+            "all_s": [
+              0.19052329299984194,
+              0.16362563899974703,
+              0.16179316900024787,
+              0.1716215960000227,
+              0.1691033659999448
+            ]
+          },
+          "classical-matched": {
+            "median_s": 0.1600915700000769,
+            "all_s": [
+              0.15695739600005254,
+              0.15845640900033686,
+              0.17080036600009407,
+              0.2008949930000199,
+              0.1600915700000769
+            ]
+          },
+          "classical-extended": {
+            "median_s": 0.1688196639997841,
+            "all_s": [
+              0.1688196639997841,
+              0.15924855499997648,
+              0.17012685200006672,
+              0.16811934300039866,
+              0.17102862100000493
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 3.552713678800501e-15,
+          "R11-native": 3.552713678800501e-15,
+          "R4-portable": 3.552713678800501e-15,
+          "R4-native": 3.552713678800501e-15,
+          "classical-matched": 0.0,
+          "classical-extended": 0.0
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0,
+          "classical-matched": 0,
+          "classical-extended": 0
+        },
+        "metrics": {
+          "R11-native": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R4-portable": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "classical-extended": {
+            "nll": 1.722012103483777,
+            "perplexity": 5.595776425690612,
+            "accuracy": 0.48346782129502064,
+            "targets": 20324
+          },
+          "native-circuit": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R11-portable": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R4-native": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "classical-matched": {
+            "nll": 1.9925178230066873,
+            "perplexity": 7.3339761891629465,
+            "accuracy": 0.40863019090730174,
+            "targets": 20324
+          }
+        }
+      }
+    },
+    {
+      "folder": "qtransformer-sparse",
+      "checkpoint_sha256": "f4bcae894ef90bd121d20709437ca6c4fa9806aa0f3f76826d3bdc69d8450ffc",
+      "classical_matched_sha256": "3dff7d63e5a8a9389d7b5954187b9f9d76b93185035adba738d9a4628471e3b3",
+      "classical_extended_sha256": "54eb0c3ee4e006efe296353561bddccbd4460095a8ed1b713beac874f54353e9",
+      "resource": {
+        "prior_nodes": 106,
+        "new_nodes": 99,
+        "prior_portable_trie_rows": 107,
+        "new_live_slots": 3,
+        "terms": 68,
+        "optimal_coordinate_order": [
+          0,
+          6,
+          7,
+          2,
+          4,
+          5,
+          3,
+          1
+        ],
+        "old_peak_trie_and_monomial_values_per_row": 175,
+        "new_peak_trie_and_monomial_values_per_row": 71,
+        "new_native_declared_slot_capacity": 16,
+        "prior_native_declared_slot_capacity": 1025,
+        "scope": "explicit numerical trie and output monomial values; excludes trig array, BLAS and model activations; not process RSS"
+      },
+      "validation": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.21499880499959545,
+            "all_s": [
+              0.2136757299999772,
+              0.21499880499959545,
+              0.24042901299981168
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.1787672659997952,
+            "all_s": [
+              0.1898258649998752,
+              0.1787672659997952,
+              0.1762359919998744
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.16835412999989785,
+            "all_s": [
+              0.16835412999989785,
+              0.17992637299994385,
+              0.16491758900019704
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.1779508459999306,
+            "all_s": [
+              0.1779508459999306,
+              0.2234588330002225,
+              0.17149556100002883
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.17030972299971836,
+            "all_s": [
+              0.16669283500004894,
+              0.1828856730003281,
+              0.17030972299971836
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 3.552713678800501e-15,
+          "R11-native": 3.552713678800501e-15,
+          "R4-portable": 3.552713678800501e-15,
+          "R4-native": 3.552713678800501e-15
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0
+        },
+        "metrics": {}
+      },
+      "prior_selected": "R11-native",
+      "candidate_selected": "R4-native",
+      "admitted_on_validation": false,
+      "selected": "R11-native",
+      "test": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.21375505300011355,
+            "all_s": [
+              0.2517381550001119,
+              0.2146993719998136,
+              0.21375505300011355,
+              0.20760979700025928,
+              0.2063333189998957
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.17159551299982923,
+            "all_s": [
+              0.16915086499966492,
+              0.184588925999833,
+              0.1721641220001402,
+              0.17159551299982923,
+              0.17028699499996947
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.16902410300008341,
+            "all_s": [
+              0.170744637000098,
+              0.16902410300008341,
+              0.18404035399998975,
+              0.1560774859999583,
+              0.16020942299974195
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.170089568000094,
+            "all_s": [
+              0.170089568000094,
+              0.17053158099997745,
+              0.16532660499979102,
+              0.16755075900027805,
+              0.1747784619997219
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.16523280100000193,
+            "all_s": [
+              0.16553726299980553,
+              0.17331624800044665,
+              0.16400352600021506,
+              0.16523280100000193,
+              0.15978659599977618
+            ]
+          },
+          "classical-matched": {
+            "median_s": 0.16232584099998348,
+            "all_s": [
+              0.16232584099998348,
+              0.15908141299996714,
+              0.1848842509998576,
+              0.15826558300022953,
+              0.168886055999792
+            ]
+          },
+          "classical-extended": {
+            "median_s": 0.16110349000018687,
+            "all_s": [
+              0.16414733400006298,
+              0.16110349000018687,
+              0.1778751690003446,
+              0.15238203400031125,
+              0.1535751460000938
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 3.552713678800501e-15,
+          "R11-native": 3.552713678800501e-15,
+          "R4-portable": 3.552713678800501e-15,
+          "R4-native": 3.552713678800501e-15,
+          "classical-matched": 0.0,
+          "classical-extended": 0.0
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0,
+          "classical-matched": 0,
+          "classical-extended": 0
+        },
+        "metrics": {
+          "classical-matched": {
+            "nll": 1.999952081732703,
+            "perplexity": 7.388702036648523,
+            "accuracy": 0.40779374138949026,
+            "targets": 20324
+          },
+          "R4-native": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          },
+          "R11-portable": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          },
+          "classical-extended": {
+            "nll": 1.8746284932343327,
+            "perplexity": 6.518397041846346,
+            "accuracy": 0.4406612871481992,
+            "targets": 20324
+          },
+          "R11-native": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          },
+          "R4-portable": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          },
+          "native-circuit": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          }
+        }
+      }
+    },
+    {
+      "folder": "qtransformer-sparse-second",
+      "checkpoint_sha256": "4f4f912917cecd3b95686b8603ef78c638d1c655c49fb0b7b4bd753fb1dc5f3e",
+      "classical_matched_sha256": "cdf7546595be175d6a2d944329eca5b06bde549a51ab0468f0f8bc3036deaa0d",
+      "classical_extended_sha256": "2f9464983e90ed68439e7e92709a8758aed11e4cd51ecde37a6815eea0ea2857",
+      "resource": {
+        "prior_nodes": 106,
+        "new_nodes": 99,
+        "prior_portable_trie_rows": 107,
+        "new_live_slots": 3,
+        "terms": 68,
+        "optimal_coordinate_order": [
+          0,
+          6,
+          7,
+          2,
+          4,
+          5,
+          3,
+          1
+        ],
+        "old_peak_trie_and_monomial_values_per_row": 175,
+        "new_peak_trie_and_monomial_values_per_row": 71,
+        "new_native_declared_slot_capacity": 16,
+        "prior_native_declared_slot_capacity": 1025,
+        "scope": "explicit numerical trie and output monomial values; excludes trig array, BLAS and model activations; not process RSS"
+      },
+      "validation": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.22348581000005652,
+            "all_s": [
+              0.224347592000413,
+              0.21538256600024397,
+              0.22348581000005652
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.17268319900040296,
+            "all_s": [
+              0.1686021969999274,
+              0.17268319900040296,
+              0.17558056599955307
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.1757080849997692,
+            "all_s": [
+              0.2099984169999516,
+              0.1635399880001387,
+              0.1757080849997692
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.17138092300001517,
+            "all_s": [
+              0.1712073789999522,
+              0.17138092300001517,
+              0.17923013300014645
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.16308903699973598,
+            "all_s": [
+              0.1611288969997986,
+              0.16308903699973598,
+              0.17098389199964004
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 3.552713678800501e-15,
+          "R11-native": 3.552713678800501e-15,
+          "R4-portable": 3.552713678800501e-15,
+          "R4-native": 3.552713678800501e-15
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0
+        },
+        "metrics": {}
+      },
+      "prior_selected": "R11-portable",
+      "candidate_selected": "R4-native",
+      "admitted_on_validation": true,
+      "selected": "R4-native",
+      "test": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.20694688100002168,
+            "all_s": [
+              0.21489678599982653,
+              0.20694688100002168,
+              0.2067155200002162,
+              0.20797490599989032,
+              0.20455434499990588
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.16946128699964902,
+            "all_s": [
+              0.1693025609997676,
+              0.16946128699964902,
+              0.17438866500015138,
+              0.16818469800000457,
+              0.19240040799968483
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.16029173600009017,
+            "all_s": [
+              0.16448000299988053,
+              0.16041317200006233,
+              0.16029173600009017,
+              0.15872282400005133,
+              0.15996894499994596
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.16947206700024253,
+            "all_s": [
+              0.16824162900002193,
+              0.16671645299993543,
+              0.1704171269998369,
+              0.17076326200003678,
+              0.16947206700024253
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.1618960949999746,
+            "all_s": [
+              0.1719114340003216,
+              0.16001296700005696,
+              0.16684634600005666,
+              0.15994312700013325,
+              0.1618960949999746
+            ]
+          },
+          "classical-matched": {
+            "median_s": 0.15715146399998048,
+            "all_s": [
+              0.16755840299992997,
+              0.161370867000187,
+              0.15532580599983703,
+              0.15715146399998048,
+              0.15458420499999193
+            ]
+          },
+          "classical-extended": {
+            "median_s": 0.1558895059997667,
+            "all_s": [
+              0.18723809999983132,
+              0.15546956399975898,
+              0.1558895059997667,
+              0.15452076700012185,
+              0.15708395000001474
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 4.440892098500626e-15,
+          "R11-native": 4.440892098500626e-15,
+          "R4-portable": 3.552713678800501e-15,
+          "R4-native": 3.552713678800501e-15,
+          "classical-matched": 0.0,
+          "classical-extended": 0.0
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0,
+          "classical-matched": 0,
+          "classical-extended": 0
+        },
+        "metrics": {
+          "classical-extended": {
+            "nll": 1.8715088780740683,
+            "perplexity": 6.4980938371724255,
+            "accuracy": 0.4425802007478843,
+            "targets": 20324
+          },
+          "R11-portable": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          },
+          "classical-matched": {
+            "nll": 1.9825498510858668,
+            "perplexity": 7.261234466469325,
+            "accuracy": 0.40730171226136586,
+            "targets": 20324
+          },
+          "R11-native": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          },
+          "R4-portable": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          },
+          "R4-native": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          },
+          "native-circuit": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          }
+        }
+      }
+    }
+  ]
+}

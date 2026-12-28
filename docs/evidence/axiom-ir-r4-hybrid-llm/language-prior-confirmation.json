@@ -1,0 +1,1274 @@
+{
+  "scope": "Frozen actual character language-model checkpoints, exact ideal circuit readout; no physical QEC or training changes",
+  "corpus_sha256": "d241af228e7dbb1a5a19c336132bf1569cba0199cfd99e73d03e23338f6277e0",
+  "boundaries": [
+    0,
+    94846,
+    115170,
+    135495
+  ],
+  "context": 24,
+  "validation_uses_labels": false,
+  "admission": "at least 1.05x calibration median improvement over fastest earlier equivalent route, zero argmax differences and max error <1e-10",
+  "threads": "single-thread OpenBLAS/OMP requested",
+  "native_library_sha256": "3182cc2b6145ad3a9586fa6b0d4d3653b2c9c19fce188a40b67492275d66b54d",
+  "unrolled_library_sha256": "ff4daaffc38fcc78d5c9994ee3dce928233c74b2d82da3b01ea0c161b8a75499",
+  "rows": [
+    {
+      "folder": "qtransformer-checkpoints",
+      "checkpoint_sha256": "278ed3e8ed2f8f85201815e1d2301d213c612f2ade2d57bfc6e1878f7ce43884",
+      "classical_matched_sha256": "2dac9fde0b1cfdaa96a9e0247dfb48fe76ae71eb5005a2cc240e414c4c85c426",
+      "classical_extended_sha256": "8b9729bc2e5069501cccabee5426ce6618e0a6c19f32ae63a2b878ab72cfc270",
+      "resource": {
+        "prior_nodes": 106,
+        "new_nodes": 99,
+        "prior_portable_trie_rows": 107,
+        "new_live_slots": 3,
+        "dag_multiplications": 59,
+        "dag_live_slots": 6,
+        "dag_peak_trie_and_monomial_values_per_row": 74,
+        "terms": 68,
+        "optimal_coordinate_order": [
+          0,
+          6,
+          7,
+          2,
+          4,
+          5,
+          3,
+          1
+        ],
+        "old_peak_trie_and_monomial_values_per_row": 175,
+        "new_peak_trie_and_monomial_values_per_row": 71,
+        "new_native_declared_slot_capacity": 16,
+        "prior_native_declared_slot_capacity": 1025,
+        "scope": "explicit numerical trie and output monomial values; excludes trig array, BLAS and model activations; not process RSS"
+      },
+      "validation": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.35262009600000965,
+            "all_s": [
+              0.35262009600000965,
+              0.3395656930001678,
+              0.36649355899999136
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.18559942599995338,
+            "all_s": [
+              0.18559942599995338,
+              0.18178901800001768,
+              0.19722872900001676
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.17453685999998925,
+            "all_s": [
+              0.17453685999998925,
+              0.16489151299992955,
+              0.1819487239999944
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.18085953699983293,
+            "all_s": [
+              0.18085953699983293,
+              0.17823944800011304,
+              0.19606118399997285
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.17755446099999972,
+            "all_s": [
+              0.1917501859998083,
+              0.17755446099999972,
+              0.16751157499993496
+            ]
+          },
+          "R4-DAG-portable": {
+            "median_s": 0.184885285999826,
+            "all_s": [
+              0.17813025299983565,
+              0.184885285999826,
+              0.18547422999972696
+            ]
+          },
+          "R4-DAG-native": {
+            "median_s": 0.19941362200006552,
+            "all_s": [
+              0.17712418900009652,
+              0.2555878890002532,
+              0.19941362200006552
+            ]
+          },
+          "R4-DAG-unrolled": {
+            "median_s": 0.17481505100022332,
+            "all_s": [
+              0.18366589400011435,
+              0.17481505100022332,
+              0.16320967899991956
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 4.440892098500626e-15,
+          "R11-native": 4.440892098500626e-15,
+          "R4-portable": 3.552713678800501e-15,
+          "R4-native": 3.552713678800501e-15,
+          "R4-DAG-portable": 3.552713678800501e-15,
+          "R4-DAG-native": 3.552713678800501e-15,
+          "R4-DAG-unrolled": 3.552713678800501e-15
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0,
+          "R4-DAG-portable": 0,
+          "R4-DAG-native": 0,
+          "R4-DAG-unrolled": 0
+        },
+        "metrics": {}
+      },
+      "prior_selected": "R11-native",
+      "candidate_selected": "R4-DAG-unrolled",
+      "admitted_on_validation": false,
+      "selected": "R11-native",
+      "test": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.3436946229999194,
+            "all_s": [
+              0.4420333279999795,
+              0.34573511799999324,
+              0.33681303799994566,
+              0.3368732949998048,
+              0.3436946229999194
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.1819291990000238,
+            "all_s": [
+              0.2036177879999741,
+              0.17816703000016787,
+              0.17197228200029713,
+              0.18288662299983116,
+              0.1819291990000238
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.17443935799974497,
+            "all_s": [
+              0.17087245499988057,
+              0.17443935799974497,
+              0.1818370469995898,
+              0.16865286500024013,
+              0.1805333590000373
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.17779015699989031,
+            "all_s": [
+              0.19521871400002055,
+              0.17358001499997044,
+              0.1726200479997715,
+              0.17779015699989031,
+              0.17910329100004674
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.17366132200004358,
+            "all_s": [
+              0.17366132200004358,
+              0.17509270500022467,
+              0.16376292899985856,
+              0.17528086300035284,
+              0.16822011900012512
+            ]
+          },
+          "R4-DAG-portable": {
+            "median_s": 0.1789135509998232,
+            "all_s": [
+              0.18241165300014472,
+              0.1793454759999804,
+              0.17149843800007147,
+              0.16603100700012874,
+              0.1789135509998232
+            ]
+          },
+          "R4-DAG-native": {
+            "median_s": 0.16491281200023877,
+            "all_s": [
+              0.1817943189998914,
+              0.16491281200023877,
+              0.16302178900014042,
+              0.16382351099991865,
+              0.1731060819997765
+            ]
+          },
+          "R4-DAG-unrolled": {
+            "median_s": 0.16089334399975996,
+            "all_s": [
+              0.1782723320002333,
+              0.16030914599969037,
+              0.16089334399975996,
+              0.15463703400018858,
+              0.16708186799996838
+            ]
+          },
+          "classical-matched": {
+            "median_s": 0.16060486600008517,
+            "all_s": [
+              0.16932237700029873,
+              0.1717473720000271,
+              0.158837283000139,
+              0.1559856359999685,
+              0.16060486600008517
+            ]
+          },
+          "classical-extended": {
+            "median_s": 0.1711124389998986,
+            "all_s": [
+              0.18599289499979932,
+              0.1711124389998986,
+              0.1579494100001284,
+              0.18777349800029697,
+              0.16814672100008465
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 3.9968028886505635e-15,
+          "R11-native": 3.9968028886505635e-15,
+          "R4-portable": 3.9968028886505635e-15,
+          "R4-native": 3.9968028886505635e-15,
+          "R4-DAG-portable": 3.9968028886505635e-15,
+          "R4-DAG-native": 3.9968028886505635e-15,
+          "R4-DAG-unrolled": 3.9968028886505635e-15,
+          "classical-matched": 0.0,
+          "classical-extended": 0.0
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0,
+          "R4-DAG-portable": 0,
+          "R4-DAG-native": 0,
+          "R4-DAG-unrolled": 0,
+          "classical-matched": 0,
+          "classical-extended": 0
+        },
+        "metrics": {
+          "R4-DAG-unrolled": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R4-native": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R4-DAG-portable": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R11-native": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "native-circuit": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "classical-matched": {
+            "nll": 1.9925178230066873,
+            "perplexity": 7.3339761891629465,
+            "accuracy": 0.40863019090730174,
+            "targets": 20324
+          },
+          "R4-portable": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R4-DAG-native": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "classical-extended": {
+            "nll": 1.7203930526801543,
+            "perplexity": 5.586723909590904,
+            "accuracy": 0.48450108246408186,
+            "targets": 20324
+          },
+          "R11-portable": {
+            "nll": 1.9959777751549947,
+            "perplexity": 7.359395345007422,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          }
+        }
+      }
+    },
+    {
+      "folder": "qtransformer-native",
+      "checkpoint_sha256": "5b07efc6cfac56bbf7c1fb748e3373ab27be8d81787843232a860d12b0cc2673",
+      "classical_matched_sha256": "2dac9fde0b1cfdaa96a9e0247dfb48fe76ae71eb5005a2cc240e414c4c85c426",
+      "classical_extended_sha256": "fc5a1cfc13c4dba459e759c2b5a2730e47b0841f5dd4aba5b530c5f2a847dafc",
+      "resource": {
+        "prior_nodes": 106,
+        "new_nodes": 99,
+        "prior_portable_trie_rows": 107,
+        "new_live_slots": 3,
+        "dag_multiplications": 59,
+        "dag_live_slots": 6,
+        "dag_peak_trie_and_monomial_values_per_row": 74,
+        "terms": 68,
+        "optimal_coordinate_order": [
+          0,
+          6,
+          7,
+          2,
+          4,
+          5,
+          3,
+          1
+        ],
+        "old_peak_trie_and_monomial_values_per_row": 175,
+        "new_peak_trie_and_monomial_values_per_row": 71,
+        "new_native_declared_slot_capacity": 16,
+        "prior_native_declared_slot_capacity": 1025,
+        "scope": "explicit numerical trie and output monomial values; excludes trig array, BLAS and model activations; not process RSS"
+      },
+      "validation": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.34621128099979614,
+            "all_s": [
+              0.3451910799999496,
+              0.34621128099979614,
+              0.34956670199971995
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.18319604399994205,
+            "all_s": [
+              0.18319604399994205,
+              0.2053134590000809,
+              0.17162139999982173
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.17217892499957088,
+            "all_s": [
+              0.17217892499957088,
+              0.1887476459996833,
+              0.1604783700004191
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.1732227839997904,
+            "all_s": [
+              0.17991489099995306,
+              0.1732227839997904,
+              0.17290035299993178
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.16786038300006112,
+            "all_s": [
+              0.17556050899975162,
+              0.16786038300006112,
+              0.1591920249998111
+            ]
+          },
+          "R4-DAG-portable": {
+            "median_s": 0.1729272430002311,
+            "all_s": [
+              0.1729272430002311,
+              0.17053288399984012,
+              0.18358344499984014
+            ]
+          },
+          "R4-DAG-native": {
+            "median_s": 0.17466125400005694,
+            "all_s": [
+              0.17466125400005694,
+              0.16390731899991806,
+              0.17505756099990322
+            ]
+          },
+          "R4-DAG-unrolled": {
+            "median_s": 0.16114968199963187,
+            "all_s": [
+              0.17349357800003418,
+              0.15991377799991824,
+              0.16114968199963187
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 4.440892098500626e-15,
+          "R11-native": 4.440892098500626e-15,
+          "R4-portable": 4.440892098500626e-15,
+          "R4-native": 4.440892098500626e-15,
+          "R4-DAG-portable": 4.440892098500626e-15,
+          "R4-DAG-native": 4.440892098500626e-15,
+          "R4-DAG-unrolled": 4.440892098500626e-15
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0,
+          "R4-DAG-portable": 0,
+          "R4-DAG-native": 0,
+          "R4-DAG-unrolled": 0
+        },
+        "metrics": {}
+      },
+      "prior_selected": "R11-native",
+      "candidate_selected": "R4-DAG-unrolled",
+      "admitted_on_validation": true,
+      "selected": "R4-DAG-unrolled",
+      "test": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.3529999020001924,
+            "all_s": [
+              0.36532985899975756,
+              0.3601941970000553,
+              0.3529999020001924,
+              0.3471841159998803,
+              0.3358054949999314
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.17934722599966335,
+            "all_s": [
+              0.18687031899980866,
+              0.17934722599966335,
+              0.1791130299998258,
+              0.17414330099973085,
+              0.20018646599964995
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.16727072399999088,
+            "all_s": [
+              0.17031533699991996,
+              0.16497748300025705,
+              0.17327573300008225,
+              0.16727072399999088,
+              0.16342523899993466
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.1842089310002848,
+            "all_s": [
+              0.19146092199980558,
+              0.1842089310002848,
+              0.17388953799991214,
+              0.1791709180001817,
+              0.20363964699981807
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.17028688500022326,
+            "all_s": [
+              0.18163184000013644,
+              0.16542419500001415,
+              0.17028688500022326,
+              0.16676594399996247,
+              0.18001893900009236
+            ]
+          },
+          "R4-DAG-portable": {
+            "median_s": 0.17974878499990155,
+            "all_s": [
+              0.1997607240000434,
+              0.1730305859996406,
+              0.17974878499990155,
+              0.173869871000079,
+              0.20193511800016495
+            ]
+          },
+          "R4-DAG-native": {
+            "median_s": 0.16839072199991278,
+            "all_s": [
+              0.17649632200027554,
+              0.16549291899991658,
+              0.19520539500035738,
+              0.16839072199991278,
+              0.1618009130002065
+            ]
+          },
+          "R4-DAG-unrolled": {
+            "median_s": 0.16654998200010596,
+            "all_s": [
+              0.1769609779998973,
+              0.16654998200010596,
+              0.1744655210000019,
+              0.16286178900008963,
+              0.16412069599982715
+            ]
+          },
+          "classical-matched": {
+            "median_s": 0.16135512399978325,
+            "all_s": [
+              0.16662722599994595,
+              0.16135512399978325,
+              0.17878505900034725,
+              0.15802984599986303,
+              0.1588519069996437
+            ]
+          },
+          "classical-extended": {
+            "median_s": 0.16826851399991938,
+            "all_s": [
+              0.16564935399992464,
+              0.16033644399976765,
+              0.16838846800010288,
+              0.16826851399991938,
+              0.17529135099994164
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 3.552713678800501e-15,
+          "R11-native": 3.552713678800501e-15,
+          "R4-portable": 3.552713678800501e-15,
+          "R4-native": 3.552713678800501e-15,
+          "R4-DAG-portable": 3.552713678800501e-15,
+          "R4-DAG-native": 3.552713678800501e-15,
+          "R4-DAG-unrolled": 3.552713678800501e-15,
+          "classical-matched": 0.0,
+          "classical-extended": 0.0
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0,
+          "R4-DAG-portable": 0,
+          "R4-DAG-native": 0,
+          "R4-DAG-unrolled": 0,
+          "classical-matched": 0,
+          "classical-extended": 0
+        },
+        "metrics": {
+          "R4-native": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R4-DAG-unrolled": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "classical-matched": {
+            "nll": 1.9925178230066873,
+            "perplexity": 7.3339761891629465,
+            "accuracy": 0.40863019090730174,
+            "targets": 20324
+          },
+          "R4-DAG-portable": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R4-DAG-native": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R11-portable": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R4-portable": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "native-circuit": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "R11-native": {
+            "nll": 1.9959777955068734,
+            "perplexity": 7.359395494784945,
+            "accuracy": 0.40981106081480023,
+            "targets": 20324
+          },
+          "classical-extended": {
+            "nll": 1.722012103483777,
+            "perplexity": 5.595776425690612,
+            "accuracy": 0.48346782129502064,
+            "targets": 20324
+          }
+        }
+      }
+    },
+    {
+      "folder": "qtransformer-sparse",
+      "checkpoint_sha256": "f4bcae894ef90bd121d20709437ca6c4fa9806aa0f3f76826d3bdc69d8450ffc",
+      "classical_matched_sha256": "3dff7d63e5a8a9389d7b5954187b9f9d76b93185035adba738d9a4628471e3b3",
+      "classical_extended_sha256": "54eb0c3ee4e006efe296353561bddccbd4460095a8ed1b713beac874f54353e9",
+      "resource": {
+        "prior_nodes": 106,
+        "new_nodes": 99,
+        "prior_portable_trie_rows": 107,
+        "new_live_slots": 3,
+        "dag_multiplications": 59,
+        "dag_live_slots": 6,
+        "dag_peak_trie_and_monomial_values_per_row": 74,
+        "terms": 68,
+        "optimal_coordinate_order": [
+          0,
+          6,
+          7,
+          2,
+          4,
+          5,
+          3,
+          1
+        ],
+        "old_peak_trie_and_monomial_values_per_row": 175,
+        "new_peak_trie_and_monomial_values_per_row": 71,
+        "new_native_declared_slot_capacity": 16,
+        "prior_native_declared_slot_capacity": 1025,
+        "scope": "explicit numerical trie and output monomial values; excludes trig array, BLAS and model activations; not process RSS"
+      },
+      "validation": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.20730197700004283,
+            "all_s": [
+              0.20730197700004283,
+              0.20152533600003153,
+              0.20928868300006798
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.16387973800010514,
+            "all_s": [
+              0.16321449699989898,
+              0.16387973800010514,
+              0.16827177200002552
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.1654220309997072,
+            "all_s": [
+              0.15877676199988855,
+              0.17685516500023368,
+              0.1654220309997072
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.17141220299981796,
+            "all_s": [
+              0.1630974800000331,
+              0.17532810199963933,
+              0.17141220299981796
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.16126136699995186,
+            "all_s": [
+              0.16126136699995186,
+              0.1577909309999086,
+              0.16231216599999243
+            ]
+          },
+          "R4-DAG-portable": {
+            "median_s": 0.1669324780000352,
+            "all_s": [
+              0.1669324780000352,
+              0.16072725300000457,
+              0.20172843499994997
+            ]
+          },
+          "R4-DAG-native": {
+            "median_s": 0.15812821000008626,
+            "all_s": [
+              0.15812821000008626,
+              0.15768096500005413,
+              0.16547878599976684
+            ]
+          },
+          "R4-DAG-unrolled": {
+            "median_s": 0.1621826260002308,
+            "all_s": [
+              0.17928853800003708,
+              0.15899129899980835,
+              0.1621826260002308
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 3.552713678800501e-15,
+          "R11-native": 3.552713678800501e-15,
+          "R4-portable": 3.552713678800501e-15,
+          "R4-native": 3.552713678800501e-15,
+          "R4-DAG-portable": 3.552713678800501e-15,
+          "R4-DAG-native": 3.552713678800501e-15,
+          "R4-DAG-unrolled": 3.552713678800501e-15
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0,
+          "R4-DAG-portable": 0,
+          "R4-DAG-native": 0,
+          "R4-DAG-unrolled": 0
+        },
+        "metrics": {}
+      },
+      "prior_selected": "R11-portable",
+      "candidate_selected": "R4-DAG-native",
+      "admitted_on_validation": false,
+      "selected": "R11-portable",
+      "test": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.2118025959998704,
+            "all_s": [
+              0.22301625399995828,
+              0.2118025959998704,
+              0.20474201699971672,
+              0.23130417299989858,
+              0.20939175400008025
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.1735723719998532,
+            "all_s": [
+              0.17572288600013053,
+              0.17512331999978414,
+              0.17083834499999284,
+              0.1681195020000814,
+              0.1735723719998532
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.16649543600033212,
+            "all_s": [
+              0.16713566399994306,
+              0.16431863900015742,
+              0.15868117600030018,
+              0.1863253760002408,
+              0.16649543600033212
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.1728400479996708,
+            "all_s": [
+              0.17484800600004746,
+              0.16372461299988572,
+              0.16288720300008208,
+              0.18039360500006296,
+              0.1728400479996708
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.16768542299996625,
+            "all_s": [
+              0.16951719200005755,
+              0.16733677100000932,
+              0.16009493100000327,
+              0.16768542299996625,
+              0.16819302899966715
+            ]
+          },
+          "R4-DAG-portable": {
+            "median_s": 0.16870982000000367,
+            "all_s": [
+              0.1782711850000851,
+              0.16870982000000367,
+              0.16194781299964234,
+              0.1757153350004046,
+              0.1667591679997713
+            ]
+          },
+          "R4-DAG-native": {
+            "median_s": 0.1640136200003326,
+            "all_s": [
+              0.16542070900004546,
+              0.1640136200003326,
+              0.15669482500015874,
+              0.16001957000025868,
+              0.1712953699998252
+            ]
+          },
+          "R4-DAG-unrolled": {
+            "median_s": 0.16736664400013979,
+            "all_s": [
+              0.16736664400013979,
+              0.17206951799971648,
+              0.1631018419998327,
+              0.1792286819995752,
+              0.16197755899975164
+            ]
+          },
+          "classical-matched": {
+            "median_s": 0.16127745699986917,
+            "all_s": [
+              0.16127745699986917,
+              0.15822772199999235,
+              0.15060691300004692,
+              0.1733985680002661,
+              0.16434146299980057
+            ]
+          },
+          "classical-extended": {
+            "median_s": 0.1652843669999129,
+            "all_s": [
+              0.16007079999963025,
+              0.1652843669999129,
+              0.1558243629997378,
+              0.16960264599993025,
+              0.2010588269999971
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 3.552713678800501e-15,
+          "R11-native": 3.552713678800501e-15,
+          "R4-portable": 3.552713678800501e-15,
+          "R4-native": 3.552713678800501e-15,
+          "R4-DAG-portable": 3.552713678800501e-15,
+          "R4-DAG-native": 3.552713678800501e-15,
+          "R4-DAG-unrolled": 3.552713678800501e-15,
+          "classical-matched": 0.0,
+          "classical-extended": 0.0
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0,
+          "R4-DAG-portable": 0,
+          "R4-DAG-native": 0,
+          "R4-DAG-unrolled": 0,
+          "classical-matched": 0,
+          "classical-extended": 0
+        },
+        "metrics": {
+          "classical-extended": {
+            "nll": 1.8746284932343327,
+            "perplexity": 6.518397041846346,
+            "accuracy": 0.4406612871481992,
+            "targets": 20324
+          },
+          "classical-matched": {
+            "nll": 1.999952081732703,
+            "perplexity": 7.388702036648523,
+            "accuracy": 0.40779374138949026,
+            "targets": 20324
+          },
+          "R4-DAG-native": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          },
+          "R4-portable": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          },
+          "R4-DAG-portable": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          },
+          "R11-native": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          },
+          "native-circuit": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          },
+          "R4-native": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          },
+          "R4-DAG-unrolled": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          },
+          "R11-portable": {
+            "nll": 1.9899167153534587,
+            "perplexity": 7.314924516036694,
+            "accuracy": 0.41059830741979925,
+            "targets": 20324
+          }
+        }
+      }
+    },
+    {
+      "folder": "qtransformer-sparse-second",
+      "checkpoint_sha256": "4f4f912917cecd3b95686b8603ef78c638d1c655c49fb0b7b4bd753fb1dc5f3e",
+      "classical_matched_sha256": "cdf7546595be175d6a2d944329eca5b06bde549a51ab0468f0f8bc3036deaa0d",
+      "classical_extended_sha256": "2f9464983e90ed68439e7e92709a8758aed11e4cd51ecde37a6815eea0ea2857",
+      "resource": {
+        "prior_nodes": 106,
+        "new_nodes": 99,
+        "prior_portable_trie_rows": 107,
+        "new_live_slots": 3,
+        "dag_multiplications": 59,
+        "dag_live_slots": 6,
+        "dag_peak_trie_and_monomial_values_per_row": 74,
+        "terms": 68,
+        "optimal_coordinate_order": [
+          0,
+          6,
+          7,
+          2,
+          4,
+          5,
+          3,
+          1
+        ],
+        "old_peak_trie_and_monomial_values_per_row": 175,
+        "new_peak_trie_and_monomial_values_per_row": 71,
+        "new_native_declared_slot_capacity": 16,
+        "prior_native_declared_slot_capacity": 1025,
+        "scope": "explicit numerical trie and output monomial values; excludes trig array, BLAS and model activations; not process RSS"
+      },
+      "validation": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.21851935100039555,
+            "all_s": [
+              0.21851935100039555,
+              0.22092086199972982,
+              0.21375023899963708
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.18076801899997008,
+            "all_s": [
+              0.20232704000000012,
+              0.18076801899997008,
+              0.17346612999972422
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.17832665600008113,
+            "all_s": [
+              0.16657295100003466,
+              0.1875717769999028,
+              0.17832665600008113
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.16930946899992705,
+            "all_s": [
+              0.18751243600036105,
+              0.16930946899992705,
+              0.168312159999914
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.1653268689997276,
+            "all_s": [
+              0.1653268689997276,
+              0.17409960499981025,
+              0.16244923200019912
+            ]
+          },
+          "R4-DAG-portable": {
+            "median_s": 0.17127453800003423,
+            "all_s": [
+              0.17050176099974124,
+              0.1918021240003327,
+              0.17127453800003423
+            ]
+          },
+          "R4-DAG-native": {
+            "median_s": 0.16891035600019677,
+            "all_s": [
+              0.20278780799981178,
+              0.16574095999976635,
+              0.16891035600019677
+            ]
+          },
+          "R4-DAG-unrolled": {
+            "median_s": 0.16825433399981193,
+            "all_s": [
+              0.19676931399999376,
+              0.16825433399981193,
+              0.1633521590001692
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 3.552713678800501e-15,
+          "R11-native": 3.552713678800501e-15,
+          "R4-portable": 3.552713678800501e-15,
+          "R4-native": 3.552713678800501e-15,
+          "R4-DAG-portable": 3.552713678800501e-15,
+          "R4-DAG-native": 3.552713678800501e-15,
+          "R4-DAG-unrolled": 3.552713678800501e-15
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0,
+          "R4-DAG-portable": 0,
+          "R4-DAG-native": 0,
+          "R4-DAG-unrolled": 0
+        },
+        "metrics": {}
+      },
+      "prior_selected": "R11-native",
+      "candidate_selected": "R4-native",
+      "admitted_on_validation": true,
+      "selected": "R4-native",
+      "test": {
+        "timing": {
+          "native-circuit": {
+            "median_s": 0.21540853899978174,
+            "all_s": [
+              0.22436686099990766,
+              0.24225947000013548,
+              0.20539548299984745,
+              0.20817973299972437,
+              0.21540853899978174
+            ]
+          },
+          "R11-portable": {
+            "median_s": 0.16604132900010882,
+            "all_s": [
+              0.17095726100023967,
+              0.1658988330000284,
+              0.17398615199999767,
+              0.16604132900010882,
+              0.16397140299977764
+            ]
+          },
+          "R11-native": {
+            "median_s": 0.15932091700005913,
+            "all_s": [
+              0.16151888600006714,
+              0.1590795369997977,
+              0.15932091700005913,
+              0.19166785099969275,
+              0.15595961999997598
+            ]
+          },
+          "R4-portable": {
+            "median_s": 0.17441145300017524,
+            "all_s": [
+              0.17277360699972633,
+              0.18942763099994409,
+              0.17441145300017524,
+              0.17532716000005166,
+              0.16791400200008866
+            ]
+          },
+          "R4-native": {
+            "median_s": 0.1625238139999965,
+            "all_s": [
+              0.16568896099988706,
+              0.15901704999987487,
+              0.1662463090001438,
+              0.1625238139999965,
+              0.15655153299985614
+            ]
+          },
+          "R4-DAG-portable": {
+            "median_s": 0.17135350599983212,
+            "all_s": [
+              0.17473617499990723,
+              0.17135350599983212,
+              0.1828764849997242,
+              0.16632520799976191,
+              0.16158773099959944
+            ]
+          },
+          "R4-DAG-native": {
+            "median_s": 0.16105663100006495,
+            "all_s": [
+              0.1668681999999535,
+              0.16356909199976144,
+              0.16105663100006495,
+              0.15534452800011422,
+              0.15704018399992492
+            ]
+          },
+          "R4-DAG-unrolled": {
+            "median_s": 0.16055569699983607,
+            "all_s": [
+              0.18092998399970384,
+              0.15890041300008306,
+              0.16570859800003745,
+              0.16055569699983607,
+              0.1548763210003017
+            ]
+          },
+          "classical-matched": {
+            "median_s": 0.16116802799979268,
+            "all_s": [
+              0.16280358300036823,
+              0.1512049749999278,
+              0.1697878490003859,
+              0.16116802799979268,
+              0.1585379559996909
+            ]
+          },
+          "classical-extended": {
+            "median_s": 0.15832609300014155,
+            "all_s": [
+              0.16169378299991877,
+              0.16002223400028015,
+              0.15518257599978824,
+              0.15832609300014155,
+              0.15218017500001224
+            ]
+          }
+        },
+        "max_logit_error": {
+          "native-circuit": 0.0,
+          "R11-portable": 4.440892098500626e-15,
+          "R11-native": 4.440892098500626e-15,
+          "R4-portable": 3.552713678800501e-15,
+          "R4-native": 3.552713678800501e-15,
+          "R4-DAG-portable": 3.552713678800501e-15,
+          "R4-DAG-native": 3.552713678800501e-15,
+          "R4-DAG-unrolled": 3.552713678800501e-15,
+          "classical-matched": 0.0,
+          "classical-extended": 0.0
+        },
+        "all_position_argmax_disagreements": {
+          "native-circuit": 0,
+          "R11-portable": 0,
+          "R11-native": 0,
+          "R4-portable": 0,
+          "R4-native": 0,
+          "R4-DAG-portable": 0,
+          "R4-DAG-native": 0,
+          "R4-DAG-unrolled": 0,
+          "classical-matched": 0,
+          "classical-extended": 0
+        },
+        "metrics": {
+          "classical-matched": {
+            "nll": 1.9825498510858668,
+            "perplexity": 7.261234466469325,
+            "accuracy": 0.40730171226136586,
+            "targets": 20324
+          },
+          "R11-portable": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          },
+          "R4-DAG-native": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          },
+          "classical-extended": {
+            "nll": 1.8715088780740683,
+            "perplexity": 6.4980938371724255,
+            "accuracy": 0.4425802007478843,
+            "targets": 20324
+          },
+          "R4-portable": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          },
+          "R11-native": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          },
+          "R4-native": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          },
+          "R4-DAG-portable": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          },
+          "R4-DAG-unrolled": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          },
+          "native-circuit": {
+            "nll": 1.9896910403569656,
+            "perplexity": 7.313273906729821,
+            "accuracy": 0.39731352096044087,
+            "targets": 20324
+          }
+        }
+      }
+    }
+  ]
+}
