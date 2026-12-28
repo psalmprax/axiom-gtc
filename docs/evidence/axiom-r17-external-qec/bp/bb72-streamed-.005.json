@@ -1,0 +1,60 @@
+{
+  "schema": "axiom.r17.bposd-memory/v1",
+  "arm": "bb72-streamed",
+  "rate": 0.005,
+  "profile": {
+    "cnot": 0.005,
+    "prep": 0.005,
+    "readout": 0.005,
+    "idle": 0.005,
+    "correlated_idle": 0.0
+  },
+  "rounds": 3,
+  "shots_per_basis": 1000,
+  "seed": 2172613,
+  "resources": {
+    "data": 72,
+    "k": 12,
+    "total_wire_budget": 92,
+    "round_ticks": 32,
+    "cnot_per_round": 360,
+    "final_readout_locations": 72
+  },
+  "detector_shapes": {
+    "X": [
+      120,
+      972
+    ],
+    "Z": [
+      120,
+      972
+    ]
+  },
+  "counts": {
+    "X": {
+      "block_failures": 979,
+      "logical_bit_failures": 5954,
+      "nonzero_detector_shots": 1000
+    },
+    "Z": {
+      "block_failures": 976,
+      "logical_bit_failures": 5806,
+      "nonzero_detector_shots": 1000
+    }
+  },
+  "setup_seconds": 0.6465326099999515,
+  "decode_seconds": {
+    "X": 17.330580065000902,
+    "Z": 17.069981555999163
+  },
+  "draw_seconds": 0.3087516839986506,
+  "peak_rss_kib": 88624,
+  "direct_full_circuit_replays": 48,
+  "decoder": {
+    "implementation": "ldpc 2.4.0",
+    "max_iter": 40,
+    "osd": "OSD_CS",
+    "order": 5,
+    "schedule": "serial"
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "arm": "r15",
+    "rate": 0.005,
+    "rounds": 3,
+    "shots_per_basis": 300,
+    "counts": {
+      "X": {
+        "block_failures": 300,
+        "logical_bit_failures": 1802,
+        "nonzero_detector_shots": 300
+      },
+      "Z": {
+        "block_failures": 300,
+        "logical_bit_failures": 1868,
+        "nonzero_detector_shots": 300
+      }
+    },
+    "seed": 2172613,
+    "status": "bounded diagnostic prefix, not full planned 1000-shot receipt",
+    "stdout_record": "r15 0.005 3 300 {'X': {'block_failures': 300, 'logical_bit_failures': 1802, 'nonzero_detector_shots': 300}, 'Z': {'block_failures': 300, 'logical_bit_failures': 1868, 'nonzero_detector_shots': 300}}"
+  },
+  {
+    "arm": "parallel-distance-64-full",
+    "rate": 0.005,
+    "rounds": 3,
+    "shots_per_basis": 400,
+    "counts": {
+      "X": {
+        "block_failures": 336,
+        "logical_bit_failures": 2068,
+        "nonzero_detector_shots": 400
+      },
+      "Z": {
+        "block_failures": 341,
+        "logical_bit_failures": 2089,
+        "nonzero_detector_shots": 400
+      }
+    },
+    "seed": 2172613,
+    "status": "bounded diagnostic prefix, not full planned 1000-shot receipt",
+    "stdout_record": "parallel-distance-64-full 0.005 3 400 {'X': {'block_failures': 336, 'logical_bit_failures': 2068, 'nonzero_detector_shots': 400}, 'Z': {'block_failures': 341, 'logical_bit_failures': 2089, 'nonzero_detector_shots': 400}}"
+  }
+]

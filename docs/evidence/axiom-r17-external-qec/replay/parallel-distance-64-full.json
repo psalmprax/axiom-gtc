@@ -1,0 +1,269 @@
+{
+  "schema": "axiom.r17.adaptive-comparison/v1",
+  "arm": "parallel-distance-64-full",
+  "profiles": [
+    {
+      "cnot": 6e-06,
+      "prep": 2e-06,
+      "readout": 8e-06,
+      "idle": 4e-06,
+      "correlated_idle": 2e-06
+    },
+    {
+      "cnot": 1e-07,
+      "prep": 1e-07,
+      "readout": 1e-07,
+      "idle": 1e-07,
+      "correlated_idle": 1e-07
+    },
+    {
+      "cnot": 1e-05,
+      "prep": 2e-06,
+      "readout": 3e-06,
+      "idle": 1e-05,
+      "correlated_idle": 5e-06
+    },
+    {
+      "cnot": 3e-05,
+      "prep": 1e-05,
+      "readout": 4e-05,
+      "idle": 5e-07,
+      "correlated_idle": 2e-07
+    }
+  ],
+  "recovery_rates": [
+    0.0001,
+    0.0001,
+    0.0005,
+    0.0001
+  ],
+  "evidence": {
+    "base_counts": {
+      "cnot": 768,
+      "prep": 64,
+      "readout": 64,
+      "idle": 128,
+      "correlated_idle": 224
+    },
+    "base_ticks": 14,
+    "base_width": 128,
+    "certificate": {
+      "observed_operators": 64,
+      "output_channel_operators": 76,
+      "measurement_sha256": "af4ab38f0db9bb2e823c1bad7f4f7f7780bf8eeb27ae8969a08b0a53ccc7e1d7",
+      "channel_sha256": "d9a5be59677973d19be457f6726bede8689879911fad67cb7e0b18cd32564c0e",
+      "all_check_and_flag_pullbacks_exact": true,
+      "identity_codespace_logical_channel": true
+    },
+    "guarded_probes": {},
+    "data": 64,
+    "k": 12,
+    "peak_configured_wire_count": 128
+  },
+  "stochastic": [
+    {
+      "profile": 0,
+      "cycles": 3,
+      "seed": 15373804,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 85111,
+        "cnot": 4620168,
+        "recovery_gates": 106,
+        "unknown": 3,
+        "retries": 0,
+        "cycle_failures": 14,
+        "final_failures": 5,
+        "outside_radius1": 3,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5990,
+        "ZX": 9,
+        "X": 1
+      },
+      "direct_replays": 16,
+      "wall_seconds": 7.971121226999912
+    },
+    {
+      "profile": 0,
+      "cycles": 8,
+      "seed": 15373809,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 171192,
+        "cnot": 9250944,
+        "recovery_gates": 218,
+        "unknown": 2,
+        "retries": 0,
+        "cycle_failures": 11,
+        "final_failures": 3,
+        "outside_radius1": 3,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11971,
+        "ZX": 27,
+        "X": 2
+      },
+      "direct_replays": 16,
+      "wall_seconds": 12.374055157000043
+    },
+    {
+      "profile": 1,
+      "cycles": 3,
+      "seed": 15373904,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 84000,
+        "cnot": 4608000,
+        "recovery_gates": 0,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 0,
+        "final_failures": 0,
+        "outside_radius1": 0,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 6000
+      },
+      "direct_replays": 16,
+      "wall_seconds": 0.8572211729999708
+    },
+    {
+      "profile": 1,
+      "cycles": 8,
+      "seed": 15373909,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 168000,
+        "cnot": 9216000,
+        "recovery_gates": 3,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 1,
+        "final_failures": 0,
+        "outside_radius1": 0,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 12000
+      },
+      "direct_replays": 16,
+      "wall_seconds": 1.7437949520000302
+    },
+    {
+      "profile": 2,
+      "cycles": 3,
+      "seed": 15374004,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 86393,
+        "cnot": 4634208,
+        "recovery_gates": 144,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 13,
+        "final_failures": 6,
+        "outside_radius1": 2,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5978,
+        "ZX": 19,
+        "X": 3
+      },
+      "direct_replays": 16,
+      "wall_seconds": 6.277127360999998
+    },
+    {
+      "profile": 2,
+      "cycles": 8,
+      "seed": 15374009,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 172190,
+        "cnot": 9261864,
+        "recovery_gates": 265,
+        "unknown": 13,
+        "retries": 0,
+        "cycle_failures": 32,
+        "final_failures": 5,
+        "outside_radius1": 2,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11963,
+        "ZX": 37
+      },
+      "direct_replays": 16,
+      "wall_seconds": 15.33859794500006
+    },
+    {
+      "profile": 3,
+      "cycles": 3,
+      "seed": 15374104,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 91608,
+        "cnot": 4691304,
+        "recovery_gates": 335,
+        "unknown": 1,
+        "retries": 0,
+        "cycle_failures": 10,
+        "final_failures": 3,
+        "outside_radius1": 1,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5932,
+        "ZX": 65,
+        "X": 3
+      },
+      "direct_replays": 16,
+      "wall_seconds": 15.635225206000086
+    },
+    {
+      "profile": 3,
+      "cycles": 8,
+      "seed": 15374109,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 180396,
+        "cnot": 9351720,
+        "recovery_gates": 778,
+        "unknown": 10,
+        "retries": 0,
+        "cycle_failures": 39,
+        "final_failures": 8,
+        "outside_radius1": 5,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11890,
+        "ZX": 106,
+        "X": 4
+      },
+      "direct_replays": 16,
+      "wall_seconds": 22.21996638799999
+    }
+  ],
+  "setup_seconds": 6.085736061000034,
+  "seed_offset": 171001,
+  "peak_rss_kib": 534356,
+  "filter_stats": {
+    "pruned_updates": 2486,
+    "updated": 2507,
+    "cache_hits": 69479,
+    "model_miss": 14
+  }
+}

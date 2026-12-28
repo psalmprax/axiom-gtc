@@ -50,7 +50,7 @@ def nullspace(rows,n):
     return tuple(out)
 
 
-def css_from_rows(n,sx,sz):
+def css_from_rows(n,sx,sz,*,code_type=MultiCSSCode):
     sx=independent_rows(sx);sz=independent_rows(sz)
     if any((x&z).bit_count()&1 for x in sx for z in sz):raise ValueError("noncommuting CSS rows")
     k=n-len(sx)-len(sz)
@@ -77,12 +77,12 @@ def css_from_rows(n,sx,sz):
         for i,z in enumerate(z0):
             if mat[i]>>(k+j)&1:v^=z
         lz.append(v)
-    return MultiCSSCode(n,sx,sz,lx,tuple(lz))
+    return code_type(n,sx,sz,lx,tuple(lz))
 
 
 @lru_cache(maxsize=32)
 def group_tables(l,m):
-    if l<1 or m<1 or not 1<=l*m<=32:raise ValueError("group order")
+    if l<1 or m<1 or not 1<=l*m<=72:raise ValueError("group order")
     n=l*m
     add=tuple(tuple(((i//m+j//m)%l)*m+(i%m+j%m)%m for j in range(n)) for i in range(n))
     neg=tuple((-(i//m)%l)*m+(-(i%m)%m) for i in range(n))

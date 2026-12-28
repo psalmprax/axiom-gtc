@@ -62,7 +62,7 @@ class Run:
 
     def execute(self,initial,p,rate,seed,verify=False):
         m=self.m;ix,iz=initial;rng=Random(seed);rb=Random(rng.getrandbits(64));rp=Random(rng.getrandbits(64));rc=Random(rng.getrandbits(64));rr=Random(rng.getrandbits(64))
-        base,_=self.stage(m.base,ix,iz,getattr(self,'base_response',lambda j:j&((1<<52)-1))(quotient(self.code,ix,iz)),p,rb,verify)
+        base,_=self.stage(m.base,ix,iz,getattr(self,'base_response',lambda j:j&((1<<(len(self.code.sx)+len(self.code.sz)))-1))(quotient(self.code,ix,iz)),p,rb,verify)
         h=base.history;x,z=base.x,base.z;ticks=base.ticks;cnots=base.cnots;retries=base.retries;aborted=base.aborted
         a=m.actions.get(h,'none');q=r=0;b='none'
         if not aborted and a!='none':
@@ -111,8 +111,8 @@ class Run:
             j=quotient(self.code,*v);cnt['next_failures']+=bool(j or aborted);cnt['next_outside_r1']+=j not in self.r1 or aborted
         return {'seed':seed,'trials':n,'profile':profile,'metrics':dict(cnt)}
 
-    def stochastic(self,j,cycles,n):
-        p=HOLD[j];rate=RECOVERY[j];seed=15202800+j*100+cycles;master=Random(seed);cnt=Counter();actions=Counter()
+    def stochastic(self,j,cycles,n,*,seed_offset=0):
+        p=HOLD[j];rate=RECOVERY[j];seed=15202800+j*100+cycles+seed_offset;master=Random(seed);cnt=Counter();actions=Counter()
         for shot in range(n):
             v=(0,0);self.filter.reset();abort=False
             for cy in range(cycles):

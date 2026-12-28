@@ -1,0 +1,473 @@
+{
+  "schema": "axiom.r17.adaptive-comparison/v1",
+  "arm": "parallel-shear8-20-basis",
+  "profiles": [
+    {
+      "cnot": 6e-06,
+      "prep": 2e-06,
+      "readout": 8e-06,
+      "idle": 4e-06,
+      "correlated_idle": 2e-06
+    },
+    {
+      "cnot": 1e-07,
+      "prep": 1e-07,
+      "readout": 1e-07,
+      "idle": 1e-07,
+      "correlated_idle": 1e-07
+    },
+    {
+      "cnot": 1e-05,
+      "prep": 2e-06,
+      "readout": 3e-06,
+      "idle": 1e-05,
+      "correlated_idle": 5e-06
+    },
+    {
+      "cnot": 3e-05,
+      "prep": 1e-05,
+      "readout": 4e-05,
+      "idle": 5e-07,
+      "correlated_idle": 2e-07
+    }
+  ],
+  "recovery_rates": [
+    0.0001,
+    0.0001,
+    0.0005,
+    0.0001
+  ],
+  "evidence": {
+    "base_counts": {
+      "cnot": 416,
+      "prep": 52,
+      "readout": 52,
+      "idle": 1504,
+      "correlated_idle": 2117
+    },
+    "base_ticks": 30,
+    "base_width": 84,
+    "certificate": {
+      "observed_operators": 52,
+      "output_channel_operators": 76,
+      "measurement_sha256": "5c7816e924eacf764af4c8b3614e592fd010387a7b7aeb54487d474daeba84ff",
+      "channel_sha256": "2555457efa277fa8b096ccb83ffe3b4e7fba9619ffc419b1845f9d944caabb52",
+      "all_check_and_flag_pullbacks_exact": true,
+      "identity_codespace_logical_channel": true
+    },
+    "guarded_probes": {
+      "Z2": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "Z0": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X14": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X5": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "Z3": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X3": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X4": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "Z20": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X25": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X10": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "Z10": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "Z18": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "Z13": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "Z4": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X24": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X2": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "Z1": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X22": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "Z19": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X19": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X12": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "Z5": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "Z11": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X1": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "Z15": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X6": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      },
+      "X13": {
+        "ticks": 17,
+        "cnot": 26,
+        "rejected_singletons": 135
+      }
+    },
+    "data": 64,
+    "k": 12,
+    "peak_configured_wire_count": 84
+  },
+  "stochastic": [
+    {
+      "profile": 0,
+      "cycles": 3,
+      "seed": 15202803,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 181928,
+        "cnot": 2515448,
+        "recovery_gates": 108,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 11,
+        "final_failures": 3,
+        "outside_radius1": 0,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5974,
+        "ZX": 19,
+        "X": 1,
+        "Z": 2,
+        "Z0": 1,
+        "X4": 1,
+        "X5": 1,
+        "Z3": 1
+      },
+      "direct_replays": 16,
+      "wall_seconds": 5.228980126999886
+    },
+    {
+      "profile": 0,
+      "cycles": 8,
+      "seed": 15202808,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 364890,
+        "cnot": 5041348,
+        "recovery_gates": 207,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 29,
+        "final_failures": 3,
+        "outside_radius1": 0,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11933,
+        "ZX": 46,
+        "Z18": 2,
+        "X3": 2,
+        "X": 6,
+        "Z": 5,
+        "Z0": 2,
+        "X24": 1,
+        "Z3": 1,
+        "Z13": 1,
+        "X25": 1
+      },
+      "direct_replays": 16,
+      "wall_seconds": 11.170439390000183
+    },
+    {
+      "profile": 1,
+      "cycles": 3,
+      "seed": 15202903,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 180000,
+        "cnot": 2496000,
+        "recovery_gates": 2,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 0,
+        "final_failures": 0,
+        "outside_radius1": 0,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 6000
+      },
+      "direct_replays": 16,
+      "wall_seconds": 0.4380208059999404
+    },
+    {
+      "profile": 1,
+      "cycles": 8,
+      "seed": 15202908,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 360057,
+        "cnot": 4992442,
+        "recovery_gates": 5,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 2,
+        "final_failures": 0,
+        "outside_radius1": 0,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11999,
+        "Z2": 1
+      },
+      "direct_replays": 16,
+      "wall_seconds": 1.596535670999856
+    },
+    {
+      "profile": 2,
+      "cycles": 3,
+      "seed": 15203003,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 186225,
+        "cnot": 2556970,
+        "recovery_gates": 261,
+        "unknown": 1,
+        "retries": 0,
+        "cycle_failures": 62,
+        "final_failures": 27,
+        "outside_radius1": 12,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5913,
+        "ZX": 57,
+        "Z2": 4,
+        "Z20": 5,
+        "Z10": 2,
+        "X": 2,
+        "Z": 3,
+        "Z3": 1,
+        "X10": 2,
+        "Z19": 1,
+        "Z0": 3,
+        "X3": 3,
+        "Z18": 1,
+        "X14": 2,
+        "X25": 1
+      },
+      "direct_replays": 16,
+      "wall_seconds": 10.56398911700012
+    },
+    {
+      "profile": 2,
+      "cycles": 8,
+      "seed": 15203008,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 372059,
+        "cnot": 5110326,
+        "recovery_gates": 585,
+        "unknown": 0,
+        "retries": 0,
+        "cycle_failures": 98,
+        "final_failures": 11,
+        "outside_radius1": 4,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11831,
+        "Z2": 6,
+        "ZX": 109,
+        "Z": 9,
+        "X25": 7,
+        "X14": 9,
+        "X4": 4,
+        "X": 4,
+        "Z18": 2,
+        "X10": 2,
+        "Z3": 3,
+        "Z20": 4,
+        "Z19": 1,
+        "Z0": 2,
+        "X3": 4,
+        "Z1": 1,
+        "X5": 1,
+        "X19": 1
+      },
+      "direct_replays": 16,
+      "wall_seconds": 20.312253586999987
+    },
+    {
+      "profile": 3,
+      "cycles": 3,
+      "seed": 15203103,
+      "trials": 2000,
+      "metrics": {
+        "ticks": 183921,
+        "cnot": 2534818,
+        "recovery_gates": 122,
+        "unknown": 3,
+        "retries": 0,
+        "cycle_failures": 16,
+        "final_failures": 3,
+        "outside_radius1": 2,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 5945,
+        "ZX": 33,
+        "X12": 1,
+        "Z0": 2,
+        "X4": 1,
+        "Z2": 1,
+        "X2": 1,
+        "Z19": 1,
+        "X": 3,
+        "Z20": 2,
+        "X5": 1,
+        "X24": 1,
+        "Z10": 1,
+        "Z18": 1,
+        "Z": 6
+      },
+      "direct_replays": 16,
+      "wall_seconds": 4.909924666000052
+    },
+    {
+      "profile": 3,
+      "cycles": 8,
+      "seed": 15203108,
+      "trials": 1500,
+      "metrics": {
+        "ticks": 367111,
+        "cnot": 5062486,
+        "recovery_gates": 246,
+        "unknown": 2,
+        "retries": 0,
+        "cycle_failures": 22,
+        "final_failures": 4,
+        "outside_radius1": 2,
+        "aborted": 0,
+        "zero_syndrome_logical_failure": 0
+      },
+      "probe_actions": {
+        "none": 11902,
+        "Z2": 1,
+        "ZX": 67,
+        "Z": 6,
+        "Z20": 3,
+        "Z10": 2,
+        "X5": 7,
+        "Z19": 1,
+        "X10": 1,
+        "X24": 1,
+        "X25": 1,
+        "Z1": 1,
+        "Z5": 1,
+        "Z0": 2,
+        "X": 2,
+        "X3": 1,
+        "Z3": 1
+      },
+      "direct_replays": 16,
+      "wall_seconds": 10.847050973000023
+    }
+  ],
+  "setup_seconds": 18.125605339000003,
+  "seed_offset": 0,
+  "peak_rss_kib": 716112,
+  "filter_stats": {
+    "pruned_updates": 3488,
+    "updated": 3528,
+    "cache_hits": 68466,
+    "model_miss": 6
+  }
+}
