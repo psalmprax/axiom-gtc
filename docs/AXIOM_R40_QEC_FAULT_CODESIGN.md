@@ -112,7 +112,62 @@ claim is made from this timing.
 
 ## 3. Fresh independent holdout
 
-Holdout in progress at this checkpoint; no final noisy superiority claim.
+The fresh preregistered primary 12,000-shot panel completed (1000
+per axis, three arms, both profiles). Both decoder modes use the exact
+same physical detector and logical truth arrays. Uniform p=.005 is
+supplemented by the matched heterogeneous profile CNOT .004, prep .002,
+readout .008, idle .0015, correlated idle pair .0003. Correlated sampling
+uses the actual mutually exclusive same-Pauli XX/YY/ZZ alternatives.
+
+Five all-mode rows completed before a finite-time amendment. The other
+seven used the frozen selected mode plus split and R39 candidates;
+unselected tempered mode was omitted, with all original arm, basis,
+shot count, profile, circuit and seed identities unchanged. Exact
+static complement lookup memoization and deduplication of identical
+proposals reproduced every mode on a fixed 192-shot development-prefix
+replay (768 prediction comparisons). The independent prior entry points
+were rechecked on fixed first-32 prefixes for those seven rows. All
+primary physical arrays and prediction hashes/counts were independently
+replayed on all rows.
+
+| Architecture/profile | Split | R39 conditional | R40 selected path | R40 vs split rescued/regressed | Holm adjusted p (vs split) |
+|---|---:|---:|---:|---:|---:|
+| 116-wire, uniform | 260/2000 | 320/2000 | 195/2000 | 68/3 | 3.54e-16 |
+| 116-wire, correlated | 101/2000 | 148/2000 | 74/2000 | 27/0 | 8.94e-8 |
+| R38, uniform | 202/2000 | 200/2000 | 123/2000 | 80/1 | 7.46e-22 |
+| R38, correlated | 123/2000 | 89/2000 | 58/2000 | 65/0 | 4.88e-19 |
+| IBM, uniform | 66/2000 | 38/2000 | 33/2000 | 37/4 | 5.13e-7 |
+| IBM, correlated | 26/2000 | 33/2000 | 18/2000 | 13/5 | .1925 |
+
+Across all 12,000 shots, split 778 -> R40 path 501 (35.60% lower;
+R39 828). This pooled descriptive figure combines different
+architectures/profiles. On the existing R38 architecture specifically,
+uniform 10.1% -> 6.15% (39.11% reduction), heterogeneous 6.15% -> 2.9%
+(52.85% reduction). The same-shot comparison against R39 is also
+significant both uniform (200 ->123; adjusted p=4.06e-18) and
+heterogeneous (89 ->58; adjusted p=3.14e-6). This is genuine matched
+decoder improvement on our frozen code, not just independent variation.
+
+R40's 116-wire schedule remains worse than R38 under the *same*
+selected decoder at uniform p=.005: 9.75% vs 6.15%, Holm-adjusted
+unpaired p=6.22e-5. Its heterogeneous 3.7% vs R38 2.9% is
+inconclusive (adjusted p=.1841). IBM remains better under both matched
+profiles (1.65%, 0.9%; adjusted p against116=4.55e-30, 6.25e-9).
+Thus keep the 116-wire circuit as a Pareto alternative for the lower
+wire budget and stronger modeled fault-distance floor; do not promote
+it as a lower-error default. The improved conditional path recovery
+is a candidate opt-in decoder supported by fresh matched data,
+not universal superiority. The complete comparison retains all
+12 paired tests and four architecture tests with separate Holm control.
+Suite timings mix all-mode and primary-only scope; no decoder speedup
+claim is made from those timings.
+
+All 18 physical sample rows (13,800 shots including development)
+were independently regenerated bit-for-bit. Every saved decoder
+prediction array/hash/count matched. The finite detector-distance audit
+does not imply the likelihood decoder always corrects every two-fault
+pattern, and the final memory protocol does not implement noisy active
+logical recovery gates.
 
 ## 4. Reproduction
 
@@ -132,7 +187,7 @@ python scripts/verify_r40_receipts.py --out docs/evidence/axiom-r40-codesign
 python -m pytest -q tests/test_r40_fault_codesign.py tests/test_r39_codesign.py tests/test_r38_steady_memory.py tests/test_r38_detector_order.py
 ```
 
-22 tests passed, one inherited optional OR-Tools test skipped;
+22 tests passed, one inherited optional OR-Tools test skipped; after the primary-only amendment all four R40 focused tests passed again;
 one third-party pytest plugin deprecation warning. The physical-memory
 benchmark assumes ideal initial logical preparation, actual noisy
 extraction, noisy terminal destructive data measurement, and simulated

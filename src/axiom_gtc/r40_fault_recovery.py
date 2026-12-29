@@ -24,11 +24,18 @@ class ExactExchange:
                 b=d&-d;incident[b.bit_length()-1].append(i);d^=b
         self.by={k:tuple(v) for k,v in by.items()}
         self.incident={k:tuple(v) for k,v in incident.items()}
+        self._replacement_cache={}
     def signature(self,path):
         d=l=0
         for i in path:d^=self.cols[i][0];l^=self.cols[i][1]
         return d,l
     def replacements(self,s):
+        if s in self._replacement_cache:return self._replacement_cache[s]
+        result=tuple(self._uncached_replacements(s))
+        if len(self._replacement_cache)>=16384:self._replacement_cache.clear()
+        self._replacement_cache[s]=result
+        return result
+    def _uncached_replacements(self,s):
         if not s:
             yield ();return
         for i in self.by.get(s,()):yield (i,)
@@ -42,7 +49,7 @@ class ExactExchange:
             for j in self.by.get(s^self.cols[i][0],()):
                 if i!=j:yield (i,j)
     def optimize(self,path,cost,max_steps=2,max_focus=16):
-        cur=set(path);s,_=self.signature(cur)
+        cur=set(path);s,_=self.signature(cur);cost=tuple(map(float,cost))
         for _ in range(max_steps):
             best_delta=0.;best=None
             focus=sorted(cur,key=lambda i:(-cost[i],i))[:max_focus]
@@ -61,9 +68,11 @@ class ExactExchange:
             cur=best
         return tuple(sorted(cur))
     def choose(self,paths,cost,syndrome):
-        choices={}
+        choices={};seen=set();cost=tuple(map(float,cost))
         for path in paths:
             p=tuple(sorted(set(path)))
+            if p in seen:continue
+            seen.add(p)
             if self.signature(p)[0]!=syndrome:continue
             for q in (p,self.optimize(p,cost)):
                 d,l=self.signature(q)
@@ -97,7 +106,7 @@ class FaultAwareRecovery(ConditionalRecovery):
             if j in path:path.remove(j)
             else:path.add(j)
         return prediction,tuple(sorted(path))
-    def decode_all(self,syndrome):
+    def decode_all(self,syndrome,*,primary_only=False):
         sy=np.asarray(syndrome,dtype=np.uint8)
         if sy.shape!=(self.joint_n,) or np.any(sy>1):raise ValueError("joint syndrome")
         target=sy[list(self.target)];s=int.from_bytes(np.packbits(target,bitorder="little").tobytes(),"little")
@@ -125,7 +134,8 @@ class FaultAwareRecovery(ConditionalRecovery):
         dyn=np.log((1-np.clip(pp,1e-8,1-1e-8))/np.clip(pp,1e-8,1-1e-8))
         prior=np.log((1-np.clip(self.unconditional,1e-8,1-1e-8))/np.clip(self.unconditional,1e-8,1-1e-8))
         vals={}
-        for name,cost in (("r40-conditional-path",dyn),("r40-tempered-path",.5*(dyn+prior))):
+        modes=(("r40-conditional-path",dyn),) if primary_only else (("r40-conditional-path",dyn),("r40-tempered-path",.5*(dyn+prior)))
+        for name,cost in modes:
             chosen=self.exchange_engine.choose(paths,cost,s)
             vals[name]=old if chosen is None else chosen[0]^zero_shift
         return {"split":split,"r39-conditional":old,**vals},{"r39_valid":path is not None,"split_path_valid":extpath is not None}

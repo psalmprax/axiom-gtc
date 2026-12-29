@@ -8,10 +8,10 @@ from benchmark_r39_noise import PROFILES
 from benchmark_independent_qec import hash_array
 from axiom_gtc.r39_physical_memory import export_r39_memory
 
-def holm(rows):
+def holm(rows,planned):
     last=0.
     for i,r in enumerate(sorted(rows,key=lambda x:x["p"])):
-        last=max(last,min(1.,r["p"]*(len(rows)-i)));r["holm_adjusted_p"]=last
+        last=max(last,min(1.,r["p"]*(planned-i)));r["holm_adjusted_p"]=last
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);a=p.parse_args()
@@ -30,6 +30,7 @@ def main():
         assert np.array_equal(dd,d) and np.array_equal(ll,l)
         preds={}
         for mode in MODES:
+            if mode not in r["results"]:continue
             pred=np.unpackbits(z[mode],axis=1,count=k,bitorder="little").astype(bool)
             assert hash_array(pred)==r["results"][mode]["prediction_sha256"]
             assert int(np.any(pred!=l,axis=1).sum())==r["results"][mode]["failures"]
@@ -66,7 +67,7 @@ def main():
             architectural.append({"candidate":ARMS[0],"reference":arm,"profile":prof,"decoder":selected,
                 "candidate_failures":f,"reference_failures":g,"candidate_shots":n,"reference_shots":m,
                 "p":float(fisher_exact([[f,n-f],[g,m-g]]).pvalue)})
-    holm(paired);holm(architectural)
+    holm(paired,12);holm(architectural,4)
     (a.out/"paired-and-architecture.json").write_text(json.dumps({"selected":selected,"paired":paired,"architecture":architectural},indent=2)+"\n")
     print("verified",len(rows),"physical rows",sum(r["shots"] for r in rows),"shots; paired",len(paired),"architecture",len(architectural))
 if __name__=="__main__":main()
