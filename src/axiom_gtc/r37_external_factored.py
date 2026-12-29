@@ -277,3 +277,41 @@ def prepare_factored_affine(program,*,basis=0,max_factor_rank=12,max_branches=64
         if work>max_work:raise ArithmeticError("plan work certificate violated")
     if len(branches)!=(1<<plan.cuts):raise ArithmeticError("cut history count")
     return FactoredState(program,basis,plan,tuple(branches),work,max_work)
+
+
+def certified_query_slice(program,x,z,*,max_checks=2_000_000):
+    """Exact backwards operator cone; preserve expectation, not whole state.
+
+    A removed axis must commute with the readout and every later retained
+    axis. Therefore it commutes with every Pauli reachable by backward
+    conjugation, including all products and signs. No numerical pruning.
+    """
+    if not isinstance(program,ContinuousProgram) or type(max_checks)!=int or not 1<=max_checks<=10_000_000:
+        raise ValueError("query slice domain")
+    from .continuous_heisenberg import _symp,_causal_rotations
+    p,_=program.observable(x,z);retained=[];checks=0
+    for axis,angle in reversed(program.rotations):
+        # Independent direct generator check, not the existing echelon cone.
+        active=False
+        for other in (p,*(a for a,_ in retained)):
+            checks+=1
+            if checks>max_checks:
+                return program,dict(skipped=0,checks=checks,budget_fallback=True)
+            if _symp(axis,other):active=True;break
+        if active:retained.append((axis,angle))
+    rot=tuple(reversed(retained))
+    reference,stats=_causal_rotations(program.rotations,p,program.n,budget=max_checks)
+    if not stats['cone_budget_fallback'] and rot!=reference:raise ArithmeticError("independent cone mismatch")
+    sliced=ContinuousProgram(program.n,rot,program.ximages,program.zimages,program.cliffords,program.original_rotations)
+    return sliced,dict(skipped=len(program.rotations)-len(rot),checks=checks,budget_fallback=False)
+
+
+def expectation_query_factored(program,x,z=0,*,basis=0,tolerance=1e-8,max_factor_rank=12,max_branches=64,max_slots=1<<18,max_work=10_000_000):
+    """Per-readout exact cone followed by certified affine tensor route."""
+    sliced,stats=certified_query_slice(program,x,z)
+    state=prepare_factored_affine(sliced,basis=basis,max_factor_rank=max_factor_rank,max_branches=max_branches,max_slots=max_slots,max_work=max_work)
+    result=state.expectation(x,z,tolerance=tolerance)
+    return {**result,**stats,"route":"query_factored_affine","retained_rotations":len(sliced.rotations),
+            "rank":len(state.plan.generators) if state.plan else None,
+            "cuts":state.plan.cuts if state.plan else None,
+            "declared_slots":state.plan.slots if state.plan else 0}

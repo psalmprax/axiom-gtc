@@ -2,7 +2,7 @@ import math,random,unittest
 from dataclasses import replace
 import numpy as np
 from axiom_gtc.continuous_heisenberg import compile_continuous
-from axiom_gtc.r37_external_factored import prepare_factored_affine,discover_factor_plan,verify_factor_plan
+from axiom_gtc.r37_external_factored import prepare_factored_affine,discover_factor_plan,verify_factor_plan,certified_query_slice,expectation_query_factored
 from axiom_gtc.certified_affine_state import prepare_affine
 from axiom_gtc.exact_frame_simulator import Pauli
 from axiom_gtc.exact_symmetry_gate_filter import conjugate_forward
@@ -71,6 +71,18 @@ class FactoredTests(unittest.TestCase):
         self.assertTrue(s.expectation(1,0)["exact_support_zero"])
         self.assertTrue(s.expectation(0,0)["admitted"])
         with self.assertRaises(ValueError):prepare_factored_affine(q,max_factor_rank=0)
+
+    def test_query_cone_and_native_frame(self):
+        ops=[("RY",j,.37+j*.013) for j in range(8)]
+        for k in range(2):
+            for j in range(k,7,2):ops.append(("CX",j,j+1))
+            for j in range(8):ops.append(("RX",j,.22+j*.03))
+        p=compile_continuous(8,ops);ref=prepare_affine(p)
+        for q in ((0,1),(3,4),(1,0),(0,128)):
+            sliced,stats=certified_query_slice(p,*q)
+            self.assertGreater(stats["skipped"],0)
+            a=expectation_query_factored(p,*q);b=ref.expectation(*q)
+            self.assertTrue(a["admitted"]);self.assertLess(abs(a["estimate"]-b["estimate"]),1e-10)
 
     def test_scalar_chart(self):
         p=compile_continuous(64,[("RZ",9,.6),("RZ",11,-.7)])
