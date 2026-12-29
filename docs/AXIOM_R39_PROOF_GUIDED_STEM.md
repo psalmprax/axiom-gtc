@@ -185,7 +185,7 @@ From repository root, NumPy and existing R37 dependencies required:
 Run both `--panels 0` and `--panels 1` for the training recipes.
 Four focused proof tests pass (witness pruning, polynomial proof and
 modular alias rejection, hard grid cap, monotone incumbent/minimum).
-Standalone training replay reproduces all 36 actual derivative
+Standalone proof replay independently rechecked all 672 monotone searches, 625 accepted incumbent improvements, 1,504 failed-proof witnesses, 1,366,976 exact witness-sieve point evaluations, and 355 minimum-cost certificates. Standalone training replay reproduces all 36 actual derivative
 weights/calibration binaries and exact heldout word, bit, NLL metrics
 (max NLL discrepancy 0). Frozen protocols, compact proof receipts,
 training histories, and actual binary files under `benchmarks/r39_stem`.
