@@ -1,0 +1,975 @@
+{
+  "decoder_artifact": {
+    "filename": "AXIOM-R39-900Q-decoder.kmb.gz",
+    "gzip_sha256": "6499f4eb358aea826664b6e16616d67d71451af3553967b16b609354d8d8bf35",
+    "raw_sha256": "85580d99b0d71753e4a07f346e532c00eee9e886ff7943755fc2df0b12872af7",
+    "raw_size_bytes": 1028524791,
+    "size_bytes": 101305292
+  },
+  "description": "R39 is the new comparison baseline. Frozen published research PR heads; retain all R38 historical evidence. Scope remains bounded and experimental; do not infer general superiority.",
+  "limitations": [
+    "899/889 qubit actual targets not achieved; global-frame occupancy integral worsened.",
+    "No official simulator rerun or competition change.",
+    "No universal circuit or simulator speed/memory claim.",
+    "R39 conditional recovery is approximate and AXIOM-only failure reduction not significant.",
+    "IBM remains stronger under tested physical noise; no physically qualified new geometry.",
+    "No quantum-specific model superiority; guard feedback learning regressions retained.",
+    "No hosted CI credit."
+  ],
+  "metrics": {
+    "decoder": {
+      "coordinate_positions_above49": 55099395,
+      "coordinate_positions_peak60": 40500680,
+      "critical_segments": 4763,
+      "hmr": 90213,
+      "instructions": 168219242,
+      "lifetime_changes_min_889_dedicated": 63,
+      "lifetime_changes_min_889_optimistic": 62,
+      "lifetime_changes_min_899_dedicated": 3,
+      "peak_scratch": 60,
+      "reaction_depth": 19628,
+      "scratch_lifetimes": 3918,
+      "static_toffoli_like": 317271,
+      "swap": 93709,
+      "weighted_899_target_lifetimes": 9,
+      "weighted_899_target_touches": 4797,
+      "width": 900,
+      "wire_coordinate_integral": 3300427940
+    },
+    "observable": {
+      "cases": 42,
+      "certified": 502,
+      "complete": 36,
+      "frozen_matched_complete": 19,
+      "frozen_median_speedup": 3.863,
+      "independent_reference_comparisons": 968,
+      "peak_memory_warning": "Sequential R38 often has lower logical peak; median R39/R38 frozen 2.12x.",
+      "queries": 540
+    },
+    "phase": {
+      "alpha_no_gadget": 3057,
+      "external_panel": 48,
+      "independent_circuit_replays": 96,
+      "no_cx_depth_regression_cx": 22352,
+      "no_cx_depth_regression_depth_sum": 22329,
+      "no_cx_depth_regression_t": 3108,
+      "t_min": 3083
+    },
+    "qec": {
+      "axiom_conditional_failures": 284,
+      "axiom_decode_speedup": 1.72,
+      "axiom_paired_p": 0.1181,
+      "axiom_split_failures": 311,
+      "data": 64,
+      "heldout_same_shots": 8000,
+      "ibm_conditional_failures": 93,
+      "ibm_split_failures": 123,
+      "logical": 12,
+      "new_geometry_promoted": false,
+      "pooled_conditional_failures": 377,
+      "pooled_exploratory_p": 0.003772,
+      "pooled_split_failures": 434,
+      "reproduced_physical_shots": 9600,
+      "total": 124
+    },
+    "stem": {
+      "actual_model_and_calibration_binaries": 36,
+      "exact_witness_evaluations": 1366976,
+      "failed_proof_witnesses": 1504,
+      "false_modular_aliases_rejected": 442,
+      "finite_pool_minimum_certificates": 355,
+      "incumbent_improvements": 625,
+      "independent_proof_search_replays": 672,
+      "quantum_specific_superiority_established": false
+    }
+  },
+  "prior_benchmark": "benchmarks/r39/R38_BENCHMARK.json",
+  "repositories": {
+    "axiom-gtc": {
+      "head": "54d81d2e214986fbf4c12fe8c149159b36c19a85",
+      "paths": {
+        "benchmarks/r39/R38_BENCHMARK.json": {
+          "sha256": "8883af39a337e45cfc4549bbd2b23d2f563e517d543084426746cab2a562dd66",
+          "size": 38187
+        },
+        "benchmarks/r39/continuous_chart_receipt.json": {
+          "sha256": "bca91465c8481e2c728f7154fdb373bba0e2dc0ed7fdfba4fdd71cb3d11b0e48",
+          "size": 10783
+        },
+        "benchmarks/r39/fresh_chart_receipt.json": {
+          "sha256": "94ff940f2992b520572d56d79af300f3170c827a23f77ad4f5f9882574b9f11a",
+          "size": 20920
+        },
+        "benchmarks/r39/frozen_verification.txt": {
+          "sha256": "c8a79aceed585f6aa7e4bd562874fdb87ae31b06b16696c97bb58d5005f47057",
+          "size": 53
+        },
+        "benchmarks/r39/integrated_pre_qec_tests.txt": {
+          "sha256": "66280fdc86685d95ccbaca637a3b6d52a5588c5914a03f056e15d8346ca211c1",
+          "size": 804
+        },
+        "benchmarks/r39/integrated_tests.txt": {
+          "sha256": "d35bfae7f9cb945160ef5150a1805642637cbe249aaff7b7227afd4ef809359c",
+          "size": 804
+        },
+        "benchmarks/r39/phase_chart_receipt.json": {
+          "sha256": "60714dcba643b663f78aa1075a38cdb19bc6d31e6e7c4f3ac9d9b63aa16b5268",
+          "size": 266884
+        },
+        "benchmarks/r39/phase_combined_receipt.json.gz": {
+          "sha256": "a3a364b12b3f416c319542fb862ff9af4fe3ac3bc6f5018f93180eab0ebd8055",
+          "size": 115697
+        },
+        "benchmarks/r39/phase_joint_receipt.json.gz": {
+          "sha256": "e35a0ab9589346ad7bd317c6f877ca3418895729a519ac5d7c65acfa5c547878",
+          "size": 56189
+        },
+        "benchmarks/r39/phase_protocol.md": {
+          "sha256": "fdfe70bddd3e5f77a8677ad55a58f917f01740ce0fb9d95319df754555e647b2",
+          "size": 3273
+        },
+        "benchmarks/r39/phase_replay.txt": {
+          "sha256": "ff758b9d701c287af59089480eb44e9d3d535e19fbecad1fd45844377d531bb8",
+          "size": 116
+        },
+        "benchmarks/r39_shared_flow_b_frozen_receipt.json": {
+          "sha256": "5466ecdde643fdbfe8edc1cc7f08db274f21cf9989bf5d203b0dbacd373c21b3",
+          "size": 123290
+        },
+        "benchmarks/r39_shared_flow_b_new_receipt.json": {
+          "sha256": "ecee58220ff7b512d7ff3b388f46a686bbb5fff373bdd76cb4f3b9bfa3d40756",
+          "size": 148006
+        },
+        "benchmarks/r39_shared_flow_frozen_receipt.json": {
+          "sha256": "2add415e57a156880f8e3d5e80db89c176a5cc6c2a4a3982d2a82d51f71e12dc",
+          "size": 104490
+        },
+        "benchmarks/r39_shared_flow_holdout_receipt.json": {
+          "sha256": "ae15aff35e7c69ea6322c440413bab6c3e3177d4389977203011f4a938e8f17f",
+          "size": 88410
+        },
+        "benchmarks/r39_shared_flow_holdout_reference_receipt.json": {
+          "sha256": "12ddff8b507abe4718e3e5f43f2b5402e3bc56362eef0a5be415507815f51489",
+          "size": 3953
+        },
+        "benchmarks/r39_shared_flow_new_receipt.json": {
+          "sha256": "7a01e964d19f9f95050942f0aefcc56c7ac2845bf1f4367f8b8f05f85bd6aab5",
+          "size": 212674
+        },
+        "benchmarks/r39_shared_flow_protocol.md": {
+          "sha256": "8f943a3f0904cac15e0f4c3464c2168cd146688ca7c5e58c8fd59a008df210ee",
+          "size": 5202
+        },
+        "benchmarks/r39_shared_flow_summary.json": {
+          "sha256": "e68174389407356b71ed36e685598cfc3781f26866eaf71ea780b57d75e4ce65",
+          "size": 33136
+        },
+        "benchmarks/r39_shared_flow_tests.txt": {
+          "sha256": "e3823a614cc126b2827777692e47f65ec130dfdb3edcde390763898060bf8cf9",
+          "size": 804
+        },
+        "benchmarks/r39_stem/calibration-0.json": {
+          "sha256": "c7d9265cbbf86e2fde3ffcba9355c4a569ad7d9c956d0748a1ff966d32eae71e",
+          "size": 23779
+        },
+        "benchmarks/r39_stem/calibration-1.json": {
+          "sha256": "7a7d3a1083bc7bab9cd62fbad1b8daccf845de9c06b6b0ee7972a7a1dd93e6e9",
+          "size": 23643
+        },
+        "benchmarks/r39_stem/calibration-panel0-common-classical-split-primitive.npz": {
+          "sha256": "97d542654bbed55f61f7372a89c7ebcbef6126dcf05c79dc8ed9ff79a529a822",
+          "size": 233
+        },
+        "benchmarks/r39_stem/calibration-panel0-common-classical-split-proof_graph.npz": {
+          "sha256": "fd240122e543118a7d12d95251b87431731e6546b1484aaa196ba41114edaaf8",
+          "size": 236
+        },
+        "benchmarks/r39_stem/calibration-panel0-common-product-split-primitive.npz": {
+          "sha256": "fe75c1adcc83220afdc464efbf8f8fc2554a44cc23ebd5fbf04cf60347e91e41",
+          "size": 232
+        },
+        "benchmarks/r39_stem/calibration-panel0-common-product-split-proof_graph.npz": {
+          "sha256": "f25585c7e889d54f535f31c59af135aaaaf1d6302275af93df5483837360c4ec",
+          "size": 233
+        },
+        "benchmarks/r39_stem/calibration-panel0-common-quantum-split-primitive.npz": {
+          "sha256": "638a9257e4605ac6cde3a8a82fe8495462812182663a4f973458fe1af5f38cfc",
+          "size": 232
+        },
+        "benchmarks/r39_stem/calibration-panel0-common-quantum-split-proof_graph.npz": {
+          "sha256": "e00acd814946793798abae0f9279977299695ad4c4f8d922a5f1b177829ab8c0",
+          "size": 233
+        },
+        "benchmarks/r39_stem/calibration-panel1-common-classical-split-primitive.npz": {
+          "sha256": "f3486994f481c31228ff75489f12feaace4124aa1b7c39951983243d99d42089",
+          "size": 230
+        },
+        "benchmarks/r39_stem/calibration-panel1-common-classical-split-proof_graph.npz": {
+          "sha256": "40f82c6537f278a87aff0527285a8823be9d2223c043cd2c04e413b25266ac98",
+          "size": 232
+        },
+        "benchmarks/r39_stem/calibration-panel1-common-product-split-primitive.npz": {
+          "sha256": "f354ee8d520d0e5daf3582cee526cd58ab1e3332311a37cad4714439b145d8dc",
+          "size": 231
+        },
+        "benchmarks/r39_stem/calibration-panel1-common-product-split-proof_graph.npz": {
+          "sha256": "cc3c52cd04eb37a66c6a62d75bdf98aa561a2494cc879405e7032777e5cd6ce5",
+          "size": 230
+        },
+        "benchmarks/r39_stem/calibration-panel1-common-quantum-split-primitive.npz": {
+          "sha256": "0654890003e7de2f0b9679cf367e4a54fe1570f23b211f834c7348434429e505",
+          "size": 235
+        },
+        "benchmarks/r39_stem/calibration-panel1-common-quantum-split-proof_graph.npz": {
+          "sha256": "498a199786f5b2f072cc2a8829ae8e1ce432071d7f72512d88fbcda47ba152de",
+          "size": 232
+        },
+        "benchmarks/r39_stem/calibration_protocol.md": {
+          "sha256": "87db58bdfd9b9e64a2bf406865be7d1dd962b2e28204f919fbcdb727cc923fb7",
+          "size": 1779
+        },
+        "benchmarks/r39_stem/guarded-0.json": {
+          "sha256": "c623058d815df83074fd468c13d9cabc3f883c288e8ddb447394007360994db8",
+          "size": 88356
+        },
+        "benchmarks/r39_stem/guarded-1.json": {
+          "sha256": "15cfd4eec8de41a5bcfb6a5d42bfc43b4f745d009b7b6302182fe198666acc57",
+          "size": 88495
+        },
+        "benchmarks/r39_stem/guarded-panel0-common-classical-split-feedback.npz": {
+          "sha256": "2133af3b2749243397cbeab760f27f699e9ebf268099322dcc14e55f49aaa530",
+          "size": 140611
+        },
+        "benchmarks/r39_stem/guarded-panel0-common-classical-split-uniform.npz": {
+          "sha256": "dbeb0844dc2485df8720df08d35c59e6484f451c8aaaf949d02e195a25163494",
+          "size": 140608
+        },
+        "benchmarks/r39_stem/guarded-panel0-common-product-split-feedback.npz": {
+          "sha256": "dbe42a73e19be8acbefc4c94d9cf401d8d12179b202e9ad214d045c7b1fc260b",
+          "size": 140601
+        },
+        "benchmarks/r39_stem/guarded-panel0-common-product-split-uniform.npz": {
+          "sha256": "ce68966aee4346c944250c6780a58de27df40de5289fe768996895bc4b6717d7",
+          "size": 140603
+        },
+        "benchmarks/r39_stem/guarded-panel0-common-quantum-split-feedback.npz": {
+          "sha256": "5ce8a706bda2ddc0a2e90cc816750431cc744b03819997f379842643542ed708",
+          "size": 140640
+        },
+        "benchmarks/r39_stem/guarded-panel0-common-quantum-split-uniform.npz": {
+          "sha256": "586ac15a0d3c9f7f256b4ce11e038c7539d45c2897d5dff82ed79a3de9ef3763",
+          "size": 140591
+        },
+        "benchmarks/r39_stem/guarded-panel1-common-classical-split-feedback.npz": {
+          "sha256": "0575e5bac2aa6e49e63684aef76fa31c2c30e206ad2c52e973fb24ac00c6b855",
+          "size": 140649
+        },
+        "benchmarks/r39_stem/guarded-panel1-common-classical-split-uniform.npz": {
+          "sha256": "12f4a0d5b2bede471c96f66f726451bcba73a8f1bb7e98f1e12147642a9de514",
+          "size": 140619
+        },
+        "benchmarks/r39_stem/guarded-panel1-common-product-split-feedback.npz": {
+          "sha256": "d80a8727ebf3058be462d99ac7bc2a11c1754eea699f037fcc1a14611ec8d0fe",
+          "size": 140608
+        },
+        "benchmarks/r39_stem/guarded-panel1-common-product-split-uniform.npz": {
+          "sha256": "1f44f5056c21b32b18ee639a55eb8c2c0920e829d2e7f763e0151761e67d460c",
+          "size": 140624
+        },
+        "benchmarks/r39_stem/guarded-panel1-common-quantum-split-feedback.npz": {
+          "sha256": "507f3656149a24d2e5da9894d1273bb07074a212eed21dc97cfa53f9f74c30ed",
+          "size": 140645
+        },
+        "benchmarks/r39_stem/guarded-panel1-common-quantum-split-uniform.npz": {
+          "sha256": "9ab248178f4dc6db193804bb172dc8567b346b1107be5be7297ada1d71d63a21",
+          "size": 140612
+        },
+        "benchmarks/r39_stem/guarded_training_protocol.md": {
+          "sha256": "41c7fff213a14ddf866fafb9e25df6aa293eac80d5d4f56bb4461a16318345e6",
+          "size": 1510
+        },
+        "benchmarks/r39_stem/monotone_protocol.md": {
+          "sha256": "eb51013bc7db76a9d37f3e31bc8d5a0034206968eec3971df15c47acee9567d0",
+          "size": 1704
+        },
+        "benchmarks/r39_stem/monotone_search.json.gz": {
+          "sha256": "0b1e9056ed6f7177f074ab8e4b012590be9365cfc73c593fb1f41cbaeb5582e6",
+          "size": 29960
+        },
+        "benchmarks/r39_stem/panel0-common-classical-split-feedback.npz": {
+          "sha256": "c5f60c391b28c962b13838e72d9f879fe25cfe554e8566dbbc508560188f5d00",
+          "size": 140619
+        },
+        "benchmarks/r39_stem/panel0-common-classical-split-uniform.npz": {
+          "sha256": "ca6ce6e64e24b8f20829b8d35d08218a203cb2f00b0471fa9db8a83fdbbc4fa3",
+          "size": 140621
+        },
+        "benchmarks/r39_stem/panel0-common-product-split-feedback.npz": {
+          "sha256": "e2b2dcd37f23d5efaaee08c20ff11ae6b93e89a2f3b2e6b44f98100ef26fc804",
+          "size": 140610
+        },
+        "benchmarks/r39_stem/panel0-common-product-split-uniform.npz": {
+          "sha256": "f2189c4a1ac1f555fb8608dbaa0e9d078db074b9138df1833aa6fbbbd9d2cb50",
+          "size": 140617
+        },
+        "benchmarks/r39_stem/panel0-common-quantum-split-feedback.npz": {
+          "sha256": "a4e7fe1d3d3b8bb695c52bc6833eb4e439732eba42952ee9087bcfbe47643332",
+          "size": 140591
+        },
+        "benchmarks/r39_stem/panel0-common-quantum-split-uniform.npz": {
+          "sha256": "fb924af86439074c46e7c109cc35bf86ef629b3e2fcdc18887fc5fd8add73e8c",
+          "size": 140612
+        },
+        "benchmarks/r39_stem/panel1-common-classical-split-feedback.npz": {
+          "sha256": "d56b89bd299845f5e01908daec80cb04b5d3447c615e440eb63c6d32e3cce2d8",
+          "size": 140654
+        },
+        "benchmarks/r39_stem/panel1-common-classical-split-uniform.npz": {
+          "sha256": "89e7c0a7cf8fe4854de0a3ee83c733e7fea7a6b8277c7d63c0aecde3ebd398b8",
+          "size": 140600
+        },
+        "benchmarks/r39_stem/panel1-common-product-split-feedback.npz": {
+          "sha256": "72b7a2e6ab1201c520c043b63045b142db76e5c124c78fb4530bc0c78e0a0fbd",
+          "size": 140602
+        },
+        "benchmarks/r39_stem/panel1-common-product-split-uniform.npz": {
+          "sha256": "d2312be9bb2d6c0de01969db04dbae422b9e89800f610337e8a1faec6a93b744",
+          "size": 140627
+        },
+        "benchmarks/r39_stem/panel1-common-quantum-split-feedback.npz": {
+          "sha256": "d65b3d07c1482d20a20a09b4890104b55f9927b41cafe4653aa8b8ae92d81c4d",
+          "size": 140626
+        },
+        "benchmarks/r39_stem/panel1-common-quantum-split-uniform.npz": {
+          "sha256": "e9a4fc926cfc26b5ab51bfa2d1f4c32b127092a4d95a0a7c21a2e9c7a0c3866d",
+          "size": 140596
+        },
+        "benchmarks/r39_stem/polynomial_discovery.json.gz": {
+          "sha256": "c57cd1c6495304ba0ec042688e96f11891fa202b991b7c7fc444501ff1f545d7",
+          "size": 9845
+        },
+        "benchmarks/r39_stem/proof_replay.txt": {
+          "sha256": "d9daf95cbdea6bf5480ec6328c011c95c09974d1923b419c91335b1a49f9776a",
+          "size": 143
+        },
+        "benchmarks/r39_stem/protocol.md": {
+          "sha256": "0d7b40e056838f2d08c3241085dcf40619256f2b74b52923bdf9b99377610bb5",
+          "size": 4057
+        },
+        "benchmarks/r39_stem/training-0.json": {
+          "sha256": "43732d2d92e4a34bcc87535a979ffec896db9655dce688a590f0fbf47cb65794",
+          "size": 36759
+        },
+        "benchmarks/r39_stem/training-1.json": {
+          "sha256": "600ecfdfae99456c1f346e665653677ecbe120ad315b784df9b269ae7027c135",
+          "size": 36727
+        },
+        "benchmarks/r39_stem/training_replay.txt": {
+          "sha256": "1e3141f58924cd8ced56516f08af7a05403553f1f786d1a6ae4dfe4e07079610",
+          "size": 136
+        },
+        "benchmarks/r39_stem/witness_search.json.gz": {
+          "sha256": "8dfdb06d7877922e617650ff6a5040d78ecdc59dd24e525f5427690c6afd7a6f",
+          "size": 19120
+        },
+        "docs/AXIOM_R39_ARCHITECTURE.md": {
+          "sha256": "e3fd23ded53a2c1bdf9908bb651c51bb51339820a0642eb9f72fd82844b0d76b",
+          "size": 8022
+        },
+        "docs/AXIOM_R39_PHASE_GEOMETRY.md": {
+          "sha256": "874186d8f0ffe56957a01fd81e0c4cd8c4f64a60a31ef0a119cdc441370a73b2",
+          "size": 5479
+        },
+        "docs/AXIOM_R39_PROOF_GUIDED_STEM.md": {
+          "sha256": "363d16dad3fd115bf038241a147da99ff46276902af5502fc4a438341ad9724d",
+          "size": 10791
+        },
+        "docs/AXIOM_R39_QEC_CODESIGN.md": {
+          "sha256": "902eab24519fe600c8a716445bcb0f3dcee35e22a5c700db1ab295fb087048a5",
+          "size": 9727
+        },
+        "docs/AXIOM_R39_SHARED_FLOW.md": {
+          "sha256": "412f0be8773388ccc17e2b146028151213fa86eb99aa6c4ced9065c5ff2781ad",
+          "size": 10068
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-dev-0-0.json": {
+          "sha256": "9c0e7eb7bcd13b460515dc8e013a14974df3c16bf12bfae3fae589173f5baeed",
+          "size": 877
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-dev-0-0.npz": {
+          "sha256": "b2079923c73e7f88a0f515dadcaac194560e02696509bc144a2401492ce3c76b",
+          "size": 963
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-dev-0-1.json": {
+          "sha256": "fd3d2b72e2551816356bb9c555ecb5064146e1531b79f8080b2d448a4537d771",
+          "size": 893
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-dev-0-1.npz": {
+          "sha256": "10189a763b5f89c1c7c4ce9bc1649adb1cff9e9b8126743f0d742d5bd985520d",
+          "size": 941
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-dev-1-0.json": {
+          "sha256": "a72115625ad35b38978ac8c76b7dcc72e9367deeff51491a2eac1b3e44c76ae3",
+          "size": 878
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-dev-1-0.npz": {
+          "sha256": "657e885414f66c73d782ff66c7a2c81ce0a19ba227d3ab2b9146d14b50fd8871",
+          "size": 950
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-dev-1-1.json": {
+          "sha256": "411a8e6cb23789c3a53cb6b327c967cf44a9f5da80972b97a66f1bb33c819804",
+          "size": 882
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-dev-1-1.npz": {
+          "sha256": "00cf6e31ac0578f65073051e4e1625237baf56d13858076ba1ab4c51902fb395",
+          "size": 957
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-dev-summary.json": {
+          "sha256": "c0845663bbdcbd5d6781f8554e1c29cee6c00ffb74ad5657f0b603bca719ab8c",
+          "size": 4153
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-0-0-0.json": {
+          "sha256": "dfdf0c0b725ca3dbaf0487ee259b4403e5efd20efe6f50fd1591112028216974",
+          "size": 901
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-0-0-0.npz": {
+          "sha256": "7cd63568b716597c33a83c5d77fdc94ea123b919f3beb6e64ea04311e3f87b02",
+          "size": 1980
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-0-0-1.json": {
+          "sha256": "1d32565adbcc9bd91aef164bcf2652fe63818cedb4dec3eff61dd6bdf5a0e8ca",
+          "size": 901
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-0-0-1.npz": {
+          "sha256": "0edafdb52a1e4b768f3484e1f190f2aee518fde2d01d0a91b75ad41c8416b560",
+          "size": 1942
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-0-1-0.json": {
+          "sha256": "6432455acf16515de6268e0851ab8cdcf768df9371af21db1cbad736c18d2c87",
+          "size": 892
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-0-1-0.npz": {
+          "sha256": "6c533c38690bf4cfb819218f957747f1e97f854b4501bf394d3f547e159bb338",
+          "size": 1955
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-0-1-1.json": {
+          "sha256": "8ed3222af51cda644eaa96affcec78d6b1c30da20125be2ec09e476bdd4ce1b1",
+          "size": 889
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-0-1-1.npz": {
+          "sha256": "b726d659251739885e7dcd944aa99af7570924e5c6a9e6f80ab750391505623a",
+          "size": 1965
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-1-0-0.json": {
+          "sha256": "fd1aea696ecf034428cdf1f7e09a561b35db6533ebab5a784ba5bbadb5b90c73",
+          "size": 908
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-1-0-0.npz": {
+          "sha256": "52ac4582cc1fd753b7fec66afb9e3cc67b6774f601beca2cf2f12790cc913519",
+          "size": 1952
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-1-0-1.json": {
+          "sha256": "3348b41ececd43f3521ba091e89afdbe3fc93807c78e34b7f8b89fcff0fcb506",
+          "size": 909
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-1-0-1.npz": {
+          "sha256": "e6054cf60913c6e392fda6593af0929d92cc695045b6cee99699cd29a22396c1",
+          "size": 1919
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-1-1-0.json": {
+          "sha256": "d8775d9f5024cb5406260f3ad7c1dd61a92a5bfc9ef335575d17d9fad909df39",
+          "size": 891
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-1-1-0.npz": {
+          "sha256": "6a6a3f7f8813efb8fadcd02a6ac919c58d2c2666f4d4b4203f39b6f5c4087773",
+          "size": 1932
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-1-1-1.json": {
+          "sha256": "f8914765b0d3631ca53953bfcfc714340471838e3b0fbfbc453ffe615de20b38",
+          "size": 890
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-1-1-1.npz": {
+          "sha256": "d7b87439f2b67092cf56d7a657d4042386bab19936541c7569038d22085d4ce5",
+          "size": 1928
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-holdout-summary.json": {
+          "sha256": "a0382bf1c3704d96af2607a10a2f259b5efca219149a038e7a583de038e8d81a",
+          "size": 8320
+        },
+        "docs/evidence/axiom-r39-codesign/conditional-preregistered.json": {
+          "sha256": "661636048e16274960ce6183fb0ec5c3a9c754564ec971a8dfd2b8c98963b54f",
+          "size": 1582
+        },
+        "docs/evidence/axiom-r39-codesign/dev-0-0.json": {
+          "sha256": "89ccd8fb3e46d3ee84886c683b702836f42ac73ce1fa4a49d5ab4fc02a7a81c6",
+          "size": 1596
+        },
+        "docs/evidence/axiom-r39-codesign/dev-0-0.npz": {
+          "sha256": "3887d3f430e41fcd1c1a8d170d422192d63477a8a9db31002b80e552de85191d",
+          "size": 10995
+        },
+        "docs/evidence/axiom-r39-codesign/dev-0-1.json": {
+          "sha256": "3b8f99db18d09ec3f27a4107c3db24eb56ae2e89c81c2e96af4c85fd47428dfc",
+          "size": 1598
+        },
+        "docs/evidence/axiom-r39-codesign/dev-0-1.npz": {
+          "sha256": "bffe99e41d17c0e16a1590708823d725484c990005f0781e6dadeedeb6046c55",
+          "size": 10876
+        },
+        "docs/evidence/axiom-r39-codesign/dev-1-0.json": {
+          "sha256": "644177e49372e5528feab015bf92cdda155b6b6f7b2478bdd5179d3890fa7f4e",
+          "size": 1559
+        },
+        "docs/evidence/axiom-r39-codesign/dev-1-0.npz": {
+          "sha256": "bc326c86cb9e0deeba7df6df949c28dc511a8bddcba7274a7e14eadf5b6bd483",
+          "size": 11342
+        },
+        "docs/evidence/axiom-r39-codesign/dev-1-1.json": {
+          "sha256": "d975760f5cc0c922b2037c20cea0482a6c2db2a56fb371aa85f925aa5cbe1e59",
+          "size": 1560
+        },
+        "docs/evidence/axiom-r39-codesign/dev-1-1.npz": {
+          "sha256": "e8847f2654a3097cb75dba6feed3fff7e39c340e4936cc04efa036600fafb50c",
+          "size": 11295
+        },
+        "docs/evidence/axiom-r39-codesign/dev-summary.json": {
+          "sha256": "04eeb2ba759605ba6322b94c83e207366b5745ebf69f94ee7d2deef65751e3eb",
+          "size": 1488
+        },
+        "docs/evidence/axiom-r39-codesign/feedback-preregistered.json": {
+          "sha256": "25fee261e295541715aeb5e6dbcdb6e2acd9b5551f17eaf9662a1cb5e4f656c4",
+          "size": 967
+        },
+        "docs/evidence/axiom-r39-codesign/feedback-schedules.json": {
+          "sha256": "1af2fd50dbb0a20f161a7783dc67fc3b613376104b83ce2cfe20ce23101f9e56",
+          "size": 15694
+        },
+        "docs/evidence/axiom-r39-codesign/geometry-search.json": {
+          "sha256": "93cb2564c96f68f8d4250a7b4cbbddddee3ce0021660f51c54abab38b4c0c79e",
+          "size": 279152
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-0-0-0.json": {
+          "sha256": "f46c2d44f518c3a88a96ea3262a9a026e467a0a1dfb3cc68da4269675033e1d3",
+          "size": 1607
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-0-0-0.npz": {
+          "sha256": "2a26a098cee7665e9b8d796e4d48740b9820aff860ef4cceed7b3208a6ffae7e",
+          "size": 25019
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-0-0-1.json": {
+          "sha256": "e446273ce1fd447d63d817a5344fe766ea9c83aa90fa364751fc4f6b121df197",
+          "size": 1608
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-0-0-1.npz": {
+          "sha256": "2abdd6acaaf9050481a428b4011e6d5e0ec87a8f6e7cd5045067228d8ebdbca2",
+          "size": 25009
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-0-1-0.json": {
+          "sha256": "aa25254d4d7315fc59c9c7ed2ffa16e62a73f2e4bf5d1ffb759c235a62c9b421",
+          "size": 1567
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-0-1-0.npz": {
+          "sha256": "0c90620daeee8ae95bcf65e627b03db353daf251548f3c75a117063b1cba0f92",
+          "size": 25741
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-0-1-1.json": {
+          "sha256": "549cfeb9feb1ef5301240761658431d710f6bd6bb1c1f14926ca81d5ad4257a4",
+          "size": 1566
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-0-1-1.npz": {
+          "sha256": "9fbfd3414f272a47bd88d36d1c801effc60041dd657d82265a85423ece7d537a",
+          "size": 25506
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-1-0-0.json": {
+          "sha256": "8ba6f8d873377010fddd8e1f63cfd28a566494cf44d67d9c85b373e6f531efd6",
+          "size": 1611
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-1-0-0.npz": {
+          "sha256": "59f8bd9f8e94a4f298ca2e80d6ab2ddf8856577ba328838233c838bf978e0f51",
+          "size": 23309
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-1-0-1.json": {
+          "sha256": "7d48732a7a86f491f338d617391df4575e29bf30d43c3a48e4d206d7adb6e7a9",
+          "size": 1612
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-1-0-1.npz": {
+          "sha256": "ac1c533e35e8e776899f6019f883313147ee5c9d2bcaf65c23a950fc8e4178a1",
+          "size": 23323
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-1-1-0.json": {
+          "sha256": "760da490a8e00b179d79c7d1cc0bc725d55e7023a218146703f7c225741f4c24",
+          "size": 1573
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-1-1-0.npz": {
+          "sha256": "e4982f3ebebdd7c2177f2aabe2d430df1fa9a67325ea1f2661d38fe1a77fa375",
+          "size": 23418
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-1-1-1.json": {
+          "sha256": "156503185709c866e4b95a7fc838de8652adf776e67cae3acf8784d9565b03a1",
+          "size": 1572
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-1-1-1.npz": {
+          "sha256": "8c6cff0da0d116f9fc62e47083bb29b3340c27c337e1906ff0de32fcbe4f127a",
+          "size": 23380
+        },
+        "docs/evidence/axiom-r39-codesign/holdout-summary.json": {
+          "sha256": "e5e0df925c3f39d39b49996b172d11bc5af436cfc6eedffce100fea8c8d6951b",
+          "size": 2958
+        },
+        "docs/evidence/axiom-r39-codesign/hook-preregistered.json": {
+          "sha256": "54dbdd84bdd0727a31686936316cab09d5dedcac0b309d5ba1244462197d91bf",
+          "size": 1076
+        },
+        "docs/evidence/axiom-r39-codesign/hook-schedules.json": {
+          "sha256": "e74d7538c29762ea08332864386b852e1a2f32315daf3f63372c8ece7ff2ffee",
+          "size": 319222
+        },
+        "docs/evidence/axiom-r39-codesign/independent-replay.json": {
+          "sha256": "a406131cc94a058a2ff1d659b44444f6596e396d1d3e3f846e6804be5a063b6c",
+          "size": 2060
+        },
+        "docs/evidence/axiom-r39-codesign/local-tests.txt": {
+          "sha256": "6da166460c5df434798b904842167d3563ee5ac0fdc7cc666b48dfd730b7822f",
+          "size": 725
+        },
+        "docs/evidence/axiom-r39-codesign/paired-holdout-summary.json": {
+          "sha256": "b7087c84e7cb4077b39d9052bf8df53e38cf82c598d473fa0f61ea08907f8e23",
+          "size": 2690
+        },
+        "docs/evidence/axiom-r39-codesign/preregistered.json": {
+          "sha256": "dac8557864d74e0f8f6e7e50aa1e92bb18c542e1f0c9666e73d55c2c7351f1b8",
+          "size": 2924
+        },
+        "docs/evidence/axiom-r39-codesign/schedule-0-4.json": {
+          "sha256": "03c1e3110fed66c9b80a685bb0ff203f7cb64a4d9906ae43e5f74cdf8bdf1f80",
+          "size": 350988
+        },
+        "docs/evidence/axiom-r39-codesign/schedule-4-8.json": {
+          "sha256": "5929f516c9f72b556ba09d46c72ffb6ae8af20319498cbea39e93b41a1ff3ae9",
+          "size": 352971
+        },
+        "docs/evidence/axiom-r39-codesign/strong-distance-preregistered.json": {
+          "sha256": "ed694c0c289ad81fefd3fbc20261a77d21a91f356a3c72dacdaad6105d21cfc8",
+          "size": 411
+        },
+        "docs/evidence/axiom-r39-codesign/strong-distance.json": {
+          "sha256": "f5a6ae3d039da5728761352de59d74acf55e583673f576bcef7a44402373477f",
+          "size": 173873
+        },
+        "scripts/benchmark_r39_calibration.py": {
+          "sha256": "b9c7e5f69c41dea11f6a1bafd125a53104793b4cb8c7f359cb92d1c6044fe497",
+          "size": 4075
+        },
+        "scripts/benchmark_r39_conditional.py": {
+          "sha256": "77cb8ce5d7c3a094daca9c2b8df019931ece5b078022f491b5b7ebb656337353",
+          "size": 3782
+        },
+        "scripts/benchmark_r39_continuous_chart.py": {
+          "sha256": "6f5edf4d8c9081e2ad9e0e223ad5e678ff9841cbda5d30aeb85002032030ddfa",
+          "size": 1996
+        },
+        "scripts/benchmark_r39_fresh_chart.py": {
+          "sha256": "5b0275f24ef0e7e55e0fe3165293b972351da5c8c010434e3ffa7fe1a5893e8f",
+          "size": 1924
+        },
+        "scripts/benchmark_r39_guarded_training.py": {
+          "sha256": "d6eea6906aa67a9796f7925d2cb42250f493582a3003eea5ed8bf7bd8679c65c",
+          "size": 4822
+        },
+        "scripts/benchmark_r39_joint_flat.py": {
+          "sha256": "7fec3563748865e602484b55414d492c47ab5a6e99ff014b6151da182204c248",
+          "size": 2801
+        },
+        "scripts/benchmark_r39_monotone.py": {
+          "sha256": "b1613babd0ba9949a969ecde89cad05c874c128d89ceb91238127119547708e3",
+          "size": 3821
+        },
+        "scripts/benchmark_r39_noise.py": {
+          "sha256": "7242ad874f2146c921a09d8d256eec03a1b3ab866c9f89adf16e83ac57d31dac",
+          "size": 4597
+        },
+        "scripts/benchmark_r39_phase_chart.py": {
+          "sha256": "51c420af9d2342a8439d574668bdbe248c67ec1ddd2469147d1fed62212a662e",
+          "size": 2990
+        },
+        "scripts/benchmark_r39_phase_combined.py": {
+          "sha256": "07155c3b70cf4d690613d75742bc055c3017419f3bbe833e082b91a17cd310ee",
+          "size": 3061
+        },
+        "scripts/benchmark_r39_polynomial_discovery.py": {
+          "sha256": "e3bca56f85892d6875d49f3f4638168ec50937e81cb1be0797c9b0c2877e6ba4",
+          "size": 7068
+        },
+        "scripts/benchmark_r39_proof_training.py": {
+          "sha256": "db0de03d16962639eff9b6a35b3a48b39f6baff1ee0d5c4601678b0de54019d3",
+          "size": 6621
+        },
+        "scripts/benchmark_r39_shared_flow.py": {
+          "sha256": "68469042b045efc8aa9c66c0195ab28cf9eb0cfd81973512cf9133e227599614",
+          "size": 8534
+        },
+        "scripts/benchmark_r39_witness_search.py": {
+          "sha256": "86260a0b5bb3045e6ef90017e4b472391c46e5db374b2968492c3777505f5ad3",
+          "size": 6857
+        },
+        "scripts/search_r39_crossing_schedule.py": {
+          "sha256": "94db939479cef2a10a0a9cf0aa1117cf74cc353f25575a662ec922a4ff4503b7",
+          "size": 2995
+        },
+        "scripts/search_r39_css_geometry.py": {
+          "sha256": "419c3753db6d98db691c5421fb526d49bcec0dc9ff1386868c26bb2897dad5da",
+          "size": 1977
+        },
+        "scripts/search_r39_feedback.py": {
+          "sha256": "4f9d8146e466970117cb5112d123c9a33ee448fbce911f6a88e07d868f17dd65",
+          "size": 4388
+        },
+        "scripts/search_r39_hook_schedule.py": {
+          "sha256": "7118ce23a7df723240b505f1488a54d634ce2b9812ec4d40a4a12ce8d9004916",
+          "size": 2284
+        },
+        "scripts/search_r39_strong_distance.py": {
+          "sha256": "b1dd1adc14b64ac0628a335a72bb252185350e6e4282e28c4c0b1981647c9e3b",
+          "size": 1619
+        },
+        "scripts/verify_r39_frozen_baseline.py": {
+          "sha256": "d2ba7d3eee100d0d124e188c891aa056c9d900799a491430b8799b6b4b92213a",
+          "size": 1283
+        },
+        "scripts/verify_r39_noise.py": {
+          "sha256": "ba00f36aed96bd45a8cc8597aa9f81c7ca9e4948f4f482a4193121157f3537ef",
+          "size": 2517
+        },
+        "scripts/verify_r39_phase_receipts.py": {
+          "sha256": "1caaccd9683a9ada6261f614d7771277bc0be410425cc57b49026b7ca49a8aa8",
+          "size": 2785
+        },
+        "scripts/verify_r39_proof_receipts.py": {
+          "sha256": "d6d071f1c50481a70779b7a9a7c1aecefe2d5cb0c36b75e9f5f2be92a7a9c434",
+          "size": 3101
+        },
+        "scripts/verify_r39_shared_flow_receipts.py": {
+          "sha256": "69e6403a6c99fb70a73d209b7f28c90076dc5c57ee3c90d26bf84a840d68f6fc",
+          "size": 5600
+        },
+        "scripts/verify_r39_training_receipts.py": {
+          "sha256": "b84a633a16f081a02d2dcc8e22ccdc0ce6648e6d7c6ae93c53cf9b6084afee04",
+          "size": 2251
+        },
+        "src/axiom_gtc/r39_architecture.py": {
+          "sha256": "4a003ac4079ab2c2cf58de55a25d1fc4b2a38be9504fd81896283705cded48eb",
+          "size": 2635
+        },
+        "src/axiom_gtc/r39_crossing_schedule.py": {
+          "sha256": "8eb2a527e2138802c406e20329eb4d03709c551cb9056f017ed369e618aedde5",
+          "size": 7861
+        },
+        "src/axiom_gtc/r39_joint_flat.py": {
+          "sha256": "a0b1adde021cb685a6526ac7b8bded95725359e5cc12d020a97c5334fba81686",
+          "size": 4192
+        },
+        "src/axiom_gtc/r39_joint_recovery.py": {
+          "sha256": "316de918326387e7212611d6e99a02b5abf82e54529d3be8363682e527bb2e7a",
+          "size": 13025
+        },
+        "src/axiom_gtc/r39_phase_chart.py": {
+          "sha256": "b1d90f4c3057f333200ce8b8a81beffc0a3e96876a2443738056640256eb7b83",
+          "size": 8004
+        },
+        "src/axiom_gtc/r39_phase_compiler.py": {
+          "sha256": "34eb0adb3d8927fba40bd63575165466044e4a12e2d2c134f43e2415d3d394dc",
+          "size": 3160
+        },
+        "src/axiom_gtc/r39_physical_memory.py": {
+          "sha256": "5583a895fd29f5eb682905a8cd0535ff3cae107da37a973027a4706c41eb339e",
+          "size": 2239
+        },
+        "src/axiom_gtc/r39_proof_search.py": {
+          "sha256": "8277a3434c277da868c47407748fe8391647f6ece831b2165fcbc33193a9340f",
+          "size": 6972
+        },
+        "src/axiom_gtc/r39_shared_flow.py": {
+          "sha256": "970319011a6e56eac01cb1282844ae94fd5b280de307ac5ffcf9e471d8706bf3",
+          "size": 21300
+        },
+        "src/axiom_gtc/r39_shared_portfolio.py": {
+          "sha256": "24034b65340e97d7bc68bd7847bf1dd9b389a415278983ba9158bf9700191f4a",
+          "size": 9056
+        },
+        "src/axiom_gtc/r39_shortened_css.py": {
+          "sha256": "9d6fb3e315fc4dc8b881584ec36bfa51f19df03d026d961b2a6c44e9ce780dbf",
+          "size": 5631
+        },
+        "src/axiom_gtc/r39_sparse_affine.py": {
+          "sha256": "42798d938584d63ec7d0b240763f79e9a993016c22a02357149452639312f93f",
+          "size": 4459
+        },
+        "tests/test_r39_architecture.py": {
+          "sha256": "bf9083030a526bcbe4d146ea3295d11248b9f979ec7a2f36b0ab7d85b8beae5f",
+          "size": 2219
+        },
+        "tests/test_r39_codesign.py": {
+          "sha256": "830f4329ccf4c4d460b9989e0a0f639b3c7608250ceefbbf6f3667c6a7961aee",
+          "size": 4432
+        },
+        "tests/test_r39_joint_flat.py": {
+          "sha256": "dfe7bebffe5d27446963a96cadf3cc507a5c47768595c9365f5894027b5aa475",
+          "size": 1832
+        },
+        "tests/test_r39_phase_chart.py": {
+          "sha256": "0a5c7f1b94c053f5990b76968f456d494d1486a5bd101ba6427552bdd0f04412",
+          "size": 2645
+        },
+        "tests/test_r39_proof_search.py": {
+          "sha256": "544e3994d986e5f191f3fb39d4ade8f2a43316b2f52ad2d572755a745ccc6083",
+          "size": 1666
+        },
+        "tests/test_r39_shared_flow.py": {
+          "sha256": "dcd68f1ffc8d779ab5c705b8596d237decfb1d01a4ca70f4e661bdb6b0a84868",
+          "size": 4851
+        }
+      },
+      "tree": "7f5fc252faf9f0c094049c2e32a14e7fe80335cb"
+    },
+    "axiom-loop": {
+      "head": "f775614d257d3d6e0268481cf9be21382834d92b",
+      "paths": {
+        "docs/AXIOM_R39_WIRE_FRAME.md": {
+          "sha256": "768ba054fdd711627f5c74fc205c71b6a6c8cde956b9236a80bf70b3525bd585",
+          "size": 9912
+        },
+        "docs/AXIOM_R39_WIRE_FRAME_PROTOCOL.md": {
+          "sha256": "b6b4588fc9bf7b372f2a6a0bee0b7aea6d26df55b11289cc94af033fbe8a2656",
+          "size": 1177
+        },
+        "docs/evidence/axiom-r39-wire-frame/affine-pilot.json": {
+          "sha256": "de541017bca9290b750f1c70ba0ecfc3b630c47fc8633f604bcacba23d48b9fd",
+          "size": 1414
+        },
+        "docs/evidence/axiom-r39-wire-frame/artifacts.json": {
+          "sha256": "8ed7e94095f6fb3f6d308f1b31abf8d3148064cc63b7d54acc183bc559a0f27e",
+          "size": 646
+        },
+        "docs/evidence/axiom-r39-wire-frame/critical-cut-certificates.json.gz": {
+          "sha256": "e6c07120f8ffd65f1702cec597d631556ddd0d07593f8ecec41d8dea926b21e7",
+          "size": 53421
+        },
+        "docs/evidence/axiom-r39-wire-frame/focused-tests.txt": {
+          "sha256": "045c4072b37c31023c073f27431d33a3a2f9c34c5aacfd929c04c4488df5a33a",
+          "size": 994
+        },
+        "docs/evidence/axiom-r39-wire-frame/global-depth.json": {
+          "sha256": "be2c83d5e09ef3717efbe172312c90836eb3a364065bd48121135dc1aae50855",
+          "size": 407
+        },
+        "docs/evidence/axiom-r39-wire-frame/global-emission.json": {
+          "sha256": "4c85ca5645a2dc7fe16b57e90f607d9916fbd9d1926e80a3d57aeba535fc7216",
+          "size": 142
+        },
+        "docs/evidence/axiom-r39-wire-frame/global-idle.tsv.gz": {
+          "sha256": "b75d1423b1672fa42a113e55414f273d651a590301b3c673e8c5f259e575d219",
+          "size": 577217
+        },
+        "docs/evidence/axiom-r39-wire-frame/global-lifetimes.tsv.gz": {
+          "sha256": "064e058a92af793a7a52403cf05ae8ef101ee36c0773c73f64e2464c9a4bc628",
+          "size": 29151
+        },
+        "docs/evidence/axiom-r39-wire-frame/global-pressure.json": {
+          "sha256": "6e1a6f1faa73ac0a7acc2b090a3fe800a46051464f7c25e473317a09e4db4b47",
+          "size": 6081
+        },
+        "docs/evidence/axiom-r39-wire-frame/global-scan.txt": {
+          "sha256": "d2a2543e87e779260da408b82d833f7dc3bc956f29443e12d2339e9b786c7f69",
+          "size": 258
+        },
+        "docs/evidence/axiom-r39-wire-frame/global-verification.json": {
+          "sha256": "cd78410d8996a043ea43dc050d9ac81c17036197816d194275645d551a9c185d",
+          "size": 194
+        },
+        "docs/evidence/axiom-r39-wire-frame/hmr-advance-proposals.tsv.gz": {
+          "sha256": "9e4fd34be539c9517ebb240073e06cf3da34f87f3ca2abc7545a9feec2d3d391",
+          "size": 8904
+        },
+        "docs/evidence/axiom-r39-wire-frame/scoped-depth.json": {
+          "sha256": "ad5ea2ee64d363cb00525d62c7f6aac0aaa302447555afd6e6614cadb84c1a50",
+          "size": 407
+        },
+        "docs/evidence/axiom-r39-wire-frame/scoped-emission.json": {
+          "sha256": "21d8074f83f1dad97395a2a00d55e19c0bc8b0039163e0e7c45d0ad8ddb9030b",
+          "size": 205
+        },
+        "docs/evidence/axiom-r39-wire-frame/scoped-idle.tsv.gz": {
+          "sha256": "ca9a746930a886bea356b36a80752890b916964bf2cf009cd27402c40fe8f4e2",
+          "size": 577207
+        },
+        "docs/evidence/axiom-r39-wire-frame/scoped-lifetimes.tsv.gz": {
+          "sha256": "3c4da2266ee66b6c8d928589db241120c48960e87a85f272e4468a709dd0d552",
+          "size": 29135
+        },
+        "docs/evidence/axiom-r39-wire-frame/scoped-pressure.json": {
+          "sha256": "a8370a948c399927bec0c3a369e1cebf7548a3f376314634c5a9f9494246f88a",
+          "size": 6081
+        },
+        "docs/evidence/axiom-r39-wire-frame/scoped-scan.txt": {
+          "sha256": "ffcc5f1b40a66c96708e3c9bfb8eb36a00b002b7c67ca758641ca598f1940481",
+          "size": 258
+        },
+        "docs/evidence/axiom-r39-wire-frame/scoped-touch-census.tsv.gz": {
+          "sha256": "c33644e21d67f0ac8d9b119dec59fc43b25b856582182326ad5e2fb2d4c25397",
+          "size": 70601
+        },
+        "docs/evidence/axiom-r39-wire-frame/scoped-verification.json": {
+          "sha256": "aa96d792b8bd5efd7b65454074246ec2073142db597fdb221dcff921b305625e",
+          "size": 230
+        },
+        "docs/evidence/axiom-r39-wire-frame/ssa-relaxed-proposals.tsv.gz": {
+          "sha256": "3c5afd83d64e985d83b8b8f7f8109d30364255cd4043b994d4f23629c5119592",
+          "size": 10873
+        },
+        "docs/evidence/axiom-r39-wire-frame/stable-predicate-proposals.tsv.gz": {
+          "sha256": "d537fec81ce7ae50b5a1fde6dfb1f5e1244684558b7cbb7397349f034d718a48",
+          "size": 172426
+        },
+        "scripts/native/axiom_r39_hmr_relaxed.cpp": {
+          "sha256": "90ff7b73c2edd303b9c2958d29729553ae63538341c95bf9fa3f89e3705979b4",
+          "size": 3390
+        },
+        "scripts/native/axiom_r39_lifetime_targets.cpp": {
+          "sha256": "c55dc25c44ef77ce2e90119919bcc19c88d38502e372c221aabeb1a77ccd3d8e",
+          "size": 1994
+        },
+        "scripts/native/axiom_r39_wire_frame.cpp": {
+          "sha256": "67065d1b3c30d1af9929931c481328efc62f8163fd6b0c6917e2f2fbb95f0598",
+          "size": 4628
+        },
+        "scripts/native/axiom_r39_wire_frame_verify.cpp": {
+          "sha256": "c870e3986431e1a749ff5c1f4da7fb23df811a00dd66067faaec7cb028925951",
+          "size": 3485
+        },
+        "scripts/research/axiom_r39_affine_pilot.py": {
+          "sha256": "0267a6c4561a2bc6eb16dd5da16bbb1854c9f900b1809365a97f1f9895c1561f",
+          "size": 3353
+        },
+        "scripts/research/axiom_r39_critical_cover.py": {
+          "sha256": "4ada491b0c624f19ae263aa419ce24ade0d83830670b942828ce740da3b4a9ef",
+          "size": 7631
+        },
+        "tests/test_axiom_r39_affine_pilot.py": {
+          "sha256": "4e96c55ad6ea2d52fea989b749ce101845e5b96a5dbaad380488a85a7f66616c",
+          "size": 1476
+        },
+        "tests/test_axiom_r39_critical_cover.py": {
+          "sha256": "e45005fec7c16cf5404ee7f3609646aa34861d8933c9c129b987cc5771719715",
+          "size": 1664
+        },
+        "tests/test_axiom_r39_wire_frame.py": {
+          "sha256": "9187456901a348f4b9e21aa79b6b6ead07fa387482124b300a64ead786083fcc",
+          "size": 6061
+        }
+      },
+      "tree": "5df53f4cb1544b11f92197888887e09ca9fb5ae7"
+    }
+  },
+  "revision": "R39",
+  "schema": "axiom-frozen-benchmark-v1"
+}
