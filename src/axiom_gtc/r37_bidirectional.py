@@ -7,6 +7,9 @@ uses exact (untruncated) interval Pauli propagation. Repeated local Pauli
 correlations share a Walsh transform. No full-unitary/state claim.
 """
 from dataclasses import dataclass
+from functools import lru_cache
+import ctypes as C
+from pathlib import Path
 import math
 import numpy as np
 from .continuous_heisenberg import (
@@ -134,7 +137,25 @@ def _fwht(vals):
         rows[:,:step]=u+v;rows[:,step:]=u-v;step*=2
     return a
 
-def correlation_batch(state,paulis,*,force_direct=False,max_work=100_000_000):
+@lru_cache(maxsize=4)
+def _load_native(path):
+    lib=C.CDLL(str(Path(path).resolve()));fn=lib.gtc_r37_correlations
+    fn.argtypes=[C.c_size_t,C.c_size_t]+[C.c_void_p]*7;fn.restype=C.c_int
+    return lib,fn
+
+def _native_direct(state,items,library):
+    _,fn=_load_native(str(library));n=len(state.real)
+    uu=np.ascontiguousarray([x[1] for x in items],dtype=np.uint64)
+    vv=np.ascontiguousarray([x[2] for x in items],dtype=np.uint64)
+    pp=np.ascontiguousarray([x[3] for x in items],dtype=np.int8)
+    ss=np.ascontiguousarray([x[4] for x in items],dtype=np.int8)
+    rr=np.ascontiguousarray(state.real,dtype=np.float64);ii=np.ascontiguousarray(state.imag,dtype=np.float64)
+    out=np.empty(len(items),dtype=np.float64)
+    if fn(n,len(items),*[a.ctypes.data for a in (rr,ii,uu,vv,pp,ss,out)]) or not np.isfinite(out).all():
+        raise ArithmeticError("native Pauli correlation rejected")
+    return out
+
+def correlation_batch(state,paulis,*,force_direct=False,max_work=100_000_000,library=None):
     """Rigorous intervals for Pauli expectations of a dense affine state.
 
     For local shift u, form c[s]=conj(psi[s xor u])*psi[s] and transform
@@ -155,16 +176,20 @@ def correlation_batch(state,paulis,*,force_direct=False,max_work=100_000_000):
     norm=_add(1.,state.error);norm2=_prod(norm,norm)
     numeric=_add(_prod(_gamma(4*n+16),norm2),_prod(128.*n,_ETA))
     radius=_add(_add(_prod(2.,state.error),_prod(state.error,state.error)),numeric)
-    direct=transforms=work=0
+    direct=transforms=work=0;native_items=[]
     forecast=sum(n*(len(items) if force_direct or len({v for _,v,phase,sign in items})<=rank+2 else rank+2)
                  for items in groups.values())
     if forecast>max_work:raise MemoryError("correlation budget")
     for u,items in groups.items():
         zcount=len({v for _,v,phase,sign in items})
         if force_direct or zcount<=rank+2:
-            for p,v,phase,sign in items:
-                d=state.expectation(*p,tolerance=2.)
-                out[p]=(d['lower'],d['upper']);direct+=1;work+=n
+            if library is not None:
+                native_items.extend((p,u,v,phase,sign) for p,v,phase,sign in items)
+                direct+=len(items);work+=n*len(items)
+            else:
+                for p,v,phase,sign in items:
+                    d=state.expectation(*p,tolerance=2.)
+                    out[p]=(d['lower'],d['upper']);direct+=1;work+=n
             continue
         # source-indexed correlation, no BLAS/reassociation.
         j=idx^np.uint64(u);r=state.real;i=state.imag
@@ -178,18 +203,24 @@ def correlation_batch(state,paulis,*,force_direct=False,max_work=100_000_000):
             lo,hi=max(-1.,_down(x-radius)),min(1.,_up(x+radius))
             if lo>hi:raise ArithmeticError("empty correlation interval")
             out[p]=(lo,hi)
-    return out,dict(walsh_transforms=transforms,direct_correlations=direct,correlation_work=work,unique_paulis=len(locals),state_error=state.error)
+    if native_items:
+        vals=_native_direct(state,native_items,library)
+        for (p,*_),x in zip(native_items,vals):
+            lo,hi=max(-1.,_down(float(x)-radius)),min(1.,_up(float(x)+radius))
+            if lo>hi:raise ArithmeticError("empty native correlation interval")
+            out[p]=(lo,hi)
+    return out,dict(walsh_transforms=transforms,direct_correlations=direct,native_correlations=len(native_items),correlation_work=work,unique_paulis=len(locals),state_error=state.error)
 
-def execute(p,*,max_coefficients=4096,max_execute_work=10_000_000,tolerance=1e-8,force_direct=False):
+def execute(p,*,max_coefficients=4096,max_execute_work=10_000_000,tolerance=1e-8,force_direct=False,library=None):
     if not isinstance(p,CutPlan):raise ValueError("cut plan required")
     state=prepare_affine(p.prefix,basis=p.basis,max_coefficients=max_coefficients,sparse_fallback=False,max_work=max_execute_work)
-    if state.refusal:return dict(admitted=False,reason=state.refusal)
+    if state.refusal:return dict(admitted=False,reason=state.refusal,prefix_work=state.contributions)
     paulis=set(q for v in p.values for q in v)
     try:
-        corr,stats=correlation_batch(state,paulis,force_direct=force_direct,max_work=max_execute_work-state.contributions)
+        corr,stats=correlation_batch(state,paulis,force_direct=force_direct,max_work=max_execute_work-state.contributions,library=library)
     except MemoryError:
-        return dict(admitted=False,reason="correlation budget")
-    if state.contributions+stats["correlation_work"]>max_execute_work:return dict(admitted=False,reason="execution budget")
+        return dict(admitted=False,reason="correlation budget",prefix_work=state.contributions)
+    if state.contributions+stats["correlation_work"]>max_execute_work:return dict(admitted=False,reason="execution budget",prefix_work=state.contributions,**stats)
     out=[]
     for values in p.values:
         val=ZERO
@@ -236,3 +267,106 @@ def verify_plan(program,observables,p,*,max_work=10_000_000):
             values=nxt
         return tuple(values)==p.values and work==p.selected_tail_work
     except (ValueError,TypeError,ArithmeticError,AttributeError):return False
+
+
+def _full_work(program,observables):
+    _,g=_support(program);rank=len(g);size=1<<rank
+    # Generous contraction bound; dedup and Walsh may only reduce this work.
+    return rank,size*(2*len(program.rotations)+len(observables))
+
+def _full_batch(program,observables,basis,max_coefficients,max_execute_work,tolerance,library=None):
+    state=prepare_affine(program,basis=basis,max_coefficients=max_coefficients,sparse_fallback=False,max_work=max_execute_work)
+    if state.refusal:return dict(admitted=False,reason=state.refusal,prefix_work=state.contributions)
+    try:out,stats=correlation_batch(state,set(observables),max_work=max_execute_work-state.contributions,library=library)
+    except MemoryError:return dict(admitted=False,reason="correlation budget",prefix_work=state.contributions)
+    rows=[]
+    for p in observables:
+        lo,hi=out[p];width=_up(hi-lo) if lo!=hi else 0.
+        rows.append(dict(lower=lo,upper=hi,estimate=lo+(hi-lo)/2,diameter=width,admitted=width<=tolerance))
+    return dict(admitted=all(x["admitted"] for x in rows),results=rows,prefix_rank=len(state.generators),
+                prefix_coefficients=state.peak_coefficients,prefix_work=state.contributions,**stats)
+
+def unified_expectations(program,observables,*,basis=0,tolerance=1e-8,max_coefficients=4096,
+                         max_terms=4096,max_batch_terms=100000,max_plan_work=3_000_000,max_execute_work=10_000_000,library=None):
+    """Lazy structural portfolio; all attempted work/route refusals explicit."""
+    from .continuous_heisenberg import expectation,_causal_rotations
+    import time
+    if not isinstance(program,ContinuousProgram) or not observables or len(observables)>4096:
+        raise ValueError("compiled program and bounded observable batch required")
+    if type(basis) is not int or not 0<=basis<1<<program.n:raise ValueError("basis")
+    if any(type(x) is not int or x<1 for x in (max_coefficients,max_terms,max_batch_terms,max_plan_work,max_execute_work)):
+        raise ValueError("positive resource caps")
+    if not 0<=tolerance<=2:raise ValueError("tolerance")
+    mapped=None
+    attempts=[];t0=time.perf_counter();remaining=max_execute_work
+    def mark(route,res,t):
+        work=res.get("prefix_work",0)+res.get("correlation_work",0)+res.get("contributions",0)
+        attempts.append(dict(route=route,admitted=res.get("admitted",False),seconds=time.perf_counter()-t,work=work,reason=res.get("reason")))
+        return work
+    def back():
+        t=time.perf_counter();cap=max(1,remaining//len(observables))
+        vals=[expectation(program,x,z,basis=basis,max_terms=max_terms,max_work=cap,tolerance=tolerance) for x,z in observables]
+        r=dict(admitted=all(x["admitted"] for x in vals),results=vals,contributions=sum(x["contributions"] for x in vals))
+        mark("heisenberg",r,t)
+        return dict(r,selected_route="heisenberg",attempts=attempts,total_seconds=time.perf_counter()-t0)
+    rank,work=_full_work(program,observables)
+    # A finite backward branch upper bound, only used for few readouts to
+    # avoid spending a large fraction of work on route selection itself.
+    if len(observables)<=16:
+        mapped=[program.observable(x,z) for x,z in observables]
+        ub=0
+        for p,s in mapped:
+            cone,_=_causal_rotations(program.rotations,p,program.n)
+            c=len(cone);ub+=1<<(min(c+1,60))
+        if ub<work and ub<=remaining:return back()
+    if (1<<rank)<=max_coefficients and work<=remaining:
+        t=time.perf_counter();r=_full_batch(program,observables,basis,max_coefficients,remaining,tolerance,library)
+        remaining-=mark("affine_shared",r,t)
+        if r["admitted"]:return dict(r,selected_route="affine_shared",attempts=attempts,total_seconds=time.perf_counter()-t0)
+    # A union of each exact observable cone preserves all requested operator
+    # readouts, not the whole state. Retain the original final tableau.
+    if mapped is None:mapped=[program.observable(x,z) for x,z in observables]
+    rot,checks,fb=_cone_union(program.rotations,[x for x,s in mapped],program.n)
+    if len(rot)<len(program.rotations):
+        reduced=ContinuousProgram(program.n,rot,program.ximages,program.zimages,program.cliffords,program.original_rotations)
+        rank,work=_full_work(reduced,observables)
+        if (1<<rank)<=max_coefficients and work<=remaining:
+            t=time.perf_counter();r=_full_batch(reduced,observables,basis,max_coefficients,remaining,tolerance,library)
+            remaining-=mark("cone_affine_shared",r,t)
+            if r["admitted"]:return dict(r,selected_route="cone_affine_shared",attempts=attempts,cone_checks=checks,
+                                          retained_rotations=len(rot),total_seconds=time.perf_counter()-t0)
+    # Certified factor route: discover tensor factors in hidden affine
+    # coordinates, permit bounded coherent Pauli cuts. Preflight *whole batch*
+    # against worst-case overlap work rather than treating queries as free.
+    if remaining>0:
+        from .r37_external_factored import discover_factor_plan,prepare_factored_affine,verify_factor_plan
+        t=time.perf_counter()
+        fp=discover_factor_plan(program,basis,max_factor_rank=min(12,max_coefficients.bit_length()-1),
+                 max_branches=64,max_slots=min(1<<18,max_coefficients*16),max_work=remaining) if max_coefficients>=2 else None
+        if fp is not None:
+            B=1<<fp.cuts
+            upper=fp.slots*(B+1)//2*len(observables)
+            if upper<remaining and verify_factor_plan(program,fp,basis):
+                f=prepare_factored_affine(program,basis=basis,max_factor_rank=min(12,max_coefficients.bit_length()-1),
+                       max_branches=64,max_slots=min(1<<18,max_coefficients*16),max_work=remaining)
+                if not f.refusal and f.work+upper<=remaining:
+                    vals=[f.expectation(x,z,tolerance=tolerance) for x,z in observables]
+                    r=dict(admitted=all(x["admitted"] for x in vals),results=vals,contributions=f.work+sum(x.get("overlap_work",0) for x in vals),
+                           factor_ranks=[len(g) for g in fp.groups],coherent_cuts=fp.cuts,stored_amplitudes=fp.slots,certificate_replay=True)
+                    remaining-=mark("factored_affine",r,t)
+                    if r["admitted"]:return dict(r,selected_route="factored_affine",attempts=attempts,total_seconds=time.perf_counter()-t0)
+                else: remaining-=mark("factored_affine",dict(admitted=False,reason="batch bound or state refusal",contributions=f.work),t)
+            else:mark("factored_affine",dict(admitted=False,reason="batch overlap bound or certificate"),t)
+        else:mark("factored_affine",dict(admitted=False,reason="factor structure or budget"),t)
+    if remaining>0:
+        t=time.perf_counter();p,err=plan(program,observables,basis=basis,max_coefficients=max_coefficients,max_terms=max_terms,
+                    max_batch_terms=max_batch_terms,max_plan_work=max_plan_work,max_execute_work=remaining)
+        if p is not None:
+            v=verify_plan(program,observables,p,max_work=max_plan_work)
+            if not v:raise ArithmeticError("bidirectional certificate rejected")
+            r=execute(p,max_coefficients=max_coefficients,max_execute_work=remaining,tolerance=tolerance,library=library)
+            r["certificate_replay"]=True;remaining-=mark("bidirectional",r,t)
+            if r["admitted"]:return dict(r,selected_route="bidirectional",attempts=attempts,total_seconds=time.perf_counter()-t0)
+        else:mark("bidirectional",dict(admitted=False,**err),t)
+    if remaining<len(observables):return dict(admitted=False,selected_route="refused",reason="total execution budget",attempts=attempts,total_seconds=time.perf_counter()-t0)
+    return back()

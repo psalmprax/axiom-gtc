@@ -5,7 +5,7 @@ import numpy as np
 from axiom_gtc.continuous_heisenberg import PhaseAngle as A,compile_continuous,expectation
 from axiom_gtc.certified_affine_state import prepare_affine
 from axiom_gtc.streamed_affine_state import prepare_streamed_affine
-from axiom_gtc.r37_bidirectional import plan,execute,verify_plan,correlation_batch
+from axiom_gtc.r37_bidirectional import plan,execute,verify_plan,correlation_batch,unified_expectations
 
 def parity(idx,m):
     v=idx&np.uint64(m)
@@ -74,13 +74,7 @@ def case(seed,n,family,wide=False):
 def run_case(seed,n,family,wide=False):
     ops,obs,basis=case(seed,n,family,wide);t=time.perf_counter();p=compile_continuous(n,ops);compile_sec=time.perf_counter()-t
     oracle=None if wide else dense_ref(n,ops,obs,basis)
-    t=time.perf_counter();cut,fail=plan(p,obs,basis=basis);plan_sec=time.perf_counter()-t
-    r={}
-    if cut is not None:
-        t=time.perf_counter();v=verify_plan(p,obs,cut);verify_sec=time.perf_counter()-t;assert v
-        t=time.perf_counter();result=execute(cut);exec_sec=time.perf_counter()-t
-        r=dict(result,plan_seconds=plan_sec,verify_seconds=verify_sec,execute_seconds=exec_sec,total_seconds=plan_sec+verify_sec+exec_sec)
-    else:r=dict(admitted=False,plan_seconds=plan_sec,total_seconds=plan_sec,**fail)
+    r=unified_expectations(p,obs,basis=basis)
     rows={"new":r}
     for name in ("heisenberg","affine","streamed"):
         t=time.perf_counter()
@@ -128,11 +122,11 @@ def walsh_panel():
 
 def main():
     q=argparse.ArgumentParser();q.add_argument("--out",type=Path,required=True);q.add_argument("--start",type=int,default=0);q.add_argument("--limit",type=int,default=36);q.add_argument("--walsh",action="store_true");a=q.parse_args()
-    cases=[(37000+i,(8,10,12)[i%3],i%4,False) for i in range(24)]+[(37100+i,(64,96,128)[i%3],i%4,True) for i in range(12)]
+    cases=[(37000+i,(8,10,12)[i%3],i%4,False) for i in range(24)]+[(37100+i,(64,96,128)[i%3],i%4,True) for i in range(12)]+[(37200+i,(8,10,12)[i%3],(i+1)%4,False) for i in range(12)]
     rows=[]
     for seed,n,f,w in cases[a.start:a.start+a.limit]:
         row=run_case(seed,n,f,w);rows.append(row)
-        print(seed,n,f,[(k,v['admitted'],round(v['total_seconds'],4)) for k,v in row['routes'].items()],row['routes']['new'].get('cut'),row['speedup_vs_strongest'],flush=True)
+        print(seed,n,f,[(k,v['admitted'],round(v['total_seconds'],4)) for k,v in row['routes'].items()],row['routes']['new'].get('selected_route'),row['speedup_vs_strongest'],flush=True)
         a.out.write_text(json.dumps(dict(rows=rows),indent=2)+"\n")
     if a.walsh:
         a.out.write_text(json.dumps(dict(rows=rows,walsh=walsh_panel()),indent=2)+"\n")
