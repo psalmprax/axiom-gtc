@@ -1,0 +1,95 @@
+{
+  "strata": [
+    {
+      "arm": "R38-cross2-60checks-fused",
+      "correlated": 0.0,
+      "shots": 2000,
+      "baseline_failures": 208,
+      "conditional_failures": 200,
+      "rescued": 99,
+      "regressed": 91,
+      "paired_p": 0.6116873356949422,
+      "conditional_decode_seconds": 20.943382344000042,
+      "split_decode_seconds": 51.38236796000001,
+      "invalid": 0,
+      "holm_adjusted_p": 0.6116873356949422
+    },
+    {
+      "arm": "R38-cross2-60checks-fused",
+      "correlated": 0.0003,
+      "shots": 2000,
+      "baseline_failures": 103,
+      "conditional_failures": 84,
+      "rescued": 53,
+      "regressed": 34,
+      "paired_p": 0.05300311301096223,
+      "conditional_decode_seconds": 25.412940723999895,
+      "split_decode_seconds": 28.134063083,
+      "invalid": 0,
+      "holm_adjusted_p": 0.1590093390328867
+    },
+    {
+      "arm": "R38-BB72-fused",
+      "correlated": 0.0,
+      "shots": 2000,
+      "baseline_failures": 87,
+      "conditional_failures": 65,
+      "rescued": 43,
+      "regressed": 21,
+      "paired_p": 0.008146902228698568,
+      "conditional_decode_seconds": 8.891213555999911,
+      "split_decode_seconds": 19.814968845000067,
+      "invalid": 0,
+      "holm_adjusted_p": 0.03258760891479427
+    },
+    {
+      "arm": "R38-BB72-fused",
+      "correlated": 0.0003,
+      "shots": 2000,
+      "baseline_failures": 36,
+      "conditional_failures": 28,
+      "rescued": 21,
+      "regressed": 13,
+      "paired_p": 0.22948101302608848,
+      "conditional_decode_seconds": 13.343226669000046,
+      "split_decode_seconds": 13.023127178999971,
+      "invalid": 0,
+      "holm_adjusted_p": 0.45896202605217695
+    }
+  ],
+  "pooled_exploratory": {
+    "R38-cross2-60checks-fused": {
+      "shots": 4000,
+      "baseline_failures": 311,
+      "conditional_failures": 284,
+      "rescued": 152,
+      "regressed": 125,
+      "paired_p": 0.11808416554409987,
+      "conditional_decode_seconds": 46.35632306799994,
+      "split_decode_seconds": 79.51643104300001,
+      "invalid": 0
+    },
+    "R38-BB72-fused": {
+      "shots": 4000,
+      "baseline_failures": 123,
+      "conditional_failures": 93,
+      "rescued": 64,
+      "regressed": 34,
+      "paired_p": 0.0031886785048038917,
+      "conditional_decode_seconds": 22.234440224999958,
+      "split_decode_seconds": 32.83809602400004,
+      "invalid": 0
+    },
+    "all": {
+      "shots": 8000,
+      "baseline_failures": 434,
+      "conditional_failures": 377,
+      "rescued": 216,
+      "regressed": 159,
+      "paired_p": 0.003772344990281052,
+      "conditional_decode_seconds": 68.5907632929999,
+      "split_decode_seconds": 112.35452706700005,
+      "invalid": 0
+    }
+  }
+}

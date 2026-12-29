@@ -1,0 +1,32 @@
+{
+  "arm": "R38-BB72-fused",
+  "axis": "Z",
+  "profile": {
+    "cnot": 0.005,
+    "prep": 0.005,
+    "readout": 0.005,
+    "idle": 0.005,
+    "correlated_idle": 0.0
+  },
+  "shots": 1000,
+  "baseline_failures": 38,
+  "result": {
+    "failures": 30,
+    "logical_bit_failures": 173,
+    "shots": 1000,
+    "wilson_95": [
+      0.0210937388288347,
+      0.042503414147587126
+    ],
+    "decode_seconds": 4.336126816999922,
+    "prediction_sha256": "5a6098f64625c4db9c388eadd396ba9366b662d053ad928b1f03e94a362130b7"
+  },
+  "setup_seconds": 0.0841084310000042,
+  "invalid_fallback": 0,
+  "rescued": 18,
+  "regressed": 10,
+  "paired_p": 0.1849333420395851,
+  "sample_sha256": "9fbfd3414f272a47bd88d36d1c801effc60041dd657d82265a85423ece7d537a",
+  "prediction_file": "conditional-holdout-0-1-1.npz",
+  "prediction_file_sha256": "b726d659251739885e7dcd944aa99af7570924e5c6a9e6f80ab750391505623a"
+}

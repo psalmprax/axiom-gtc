@@ -1,0 +1,135 @@
+{
+  "baseline_failures": 135,
+  "conditional_failures": 115,
+  "selected": "conditional",
+  "rows": [
+    {
+      "arm": "R38-cross2-60checks-fused",
+      "axis": "X",
+      "profile": {
+        "cnot": 0.005,
+        "prep": 0.005,
+        "readout": 0.005,
+        "idle": 0.005,
+        "correlated_idle": 0.0
+      },
+      "shots": 400,
+      "baseline_failures": 51,
+      "result": {
+        "failures": 50,
+        "logical_bit_failures": 274,
+        "shots": 400,
+        "wilson_95": [
+          0.09611512323676381,
+          0.1610190975139586
+        ],
+        "decode_seconds": 4.452078443999994,
+        "prediction_sha256": "ea5c6041a1b14787842cf7db044def9e771dc7df2434a05537d8cd0401661539"
+      },
+      "setup_seconds": 0.13408661699997992,
+      "invalid_fallback": 0,
+      "rescued": 19,
+      "regressed": 18,
+      "paired_p": 1.0,
+      "sample_sha256": "3887d3f430e41fcd1c1a8d170d422192d63477a8a9db31002b80e552de85191d",
+      "prediction_file": "conditional-dev-0-0.npz",
+      "prediction_file_sha256": "b2079923c73e7f88a0f515dadcaac194560e02696509bc144a2401492ce3c76b"
+    },
+    {
+      "arm": "R38-cross2-60checks-fused",
+      "axis": "Z",
+      "profile": {
+        "cnot": 0.005,
+        "prep": 0.005,
+        "readout": 0.005,
+        "idle": 0.005,
+        "correlated_idle": 0.0
+      },
+      "shots": 400,
+      "baseline_failures": 43,
+      "result": {
+        "failures": 35,
+        "logical_bit_failures": 195,
+        "shots": 400,
+        "wilson_95": [
+          0.06358691021150324,
+          0.11926073261429136
+        ],
+        "decode_seconds": 4.097366700000066,
+        "prediction_sha256": "fdcc1a728d03607cc305f710253a8b18c8bc14986340998b178c27bdc95c54fb"
+      },
+      "setup_seconds": 0.1336964340000577,
+      "invalid_fallback": 0,
+      "rescued": 24,
+      "regressed": 16,
+      "paired_p": 0.26818725105476915,
+      "sample_sha256": "bffe99e41d17c0e16a1590708823d725484c990005f0781e6dadeedeb6046c55",
+      "prediction_file": "conditional-dev-0-1.npz",
+      "prediction_file_sha256": "10189a763b5f89c1c7c4ce9bc1649adb1cff9e9b8126743f0d742d5bd985520d"
+    },
+    {
+      "arm": "R38-BB72-fused",
+      "axis": "X",
+      "profile": {
+        "cnot": 0.005,
+        "prep": 0.005,
+        "readout": 0.005,
+        "idle": 0.005,
+        "correlated_idle": 0.0
+      },
+      "shots": 400,
+      "baseline_failures": 20,
+      "result": {
+        "failures": 13,
+        "logical_bit_failures": 77,
+        "shots": 400,
+        "wilson_95": [
+          0.01908984237880045,
+          0.0548041528237668
+        ],
+        "decode_seconds": 2.2906590729999152,
+        "prediction_sha256": "ea43c455717441818466a8724e1907b86cf5188a631e557198e100689313749a"
+      },
+      "setup_seconds": 0.0869774210000287,
+      "invalid_fallback": 0,
+      "rescued": 12,
+      "regressed": 5,
+      "paired_p": 0.143463134765625,
+      "sample_sha256": "bc326c86cb9e0deeba7df6df949c28dc511a8bddcba7274a7e14eadf5b6bd483",
+      "prediction_file": "conditional-dev-1-0.npz",
+      "prediction_file_sha256": "657e885414f66c73d782ff66c7a2c81ce0a19ba227d3ab2b9146d14b50fd8871"
+    },
+    {
+      "arm": "R38-BB72-fused",
+      "axis": "Z",
+      "profile": {
+        "cnot": 0.005,
+        "prep": 0.005,
+        "readout": 0.005,
+        "idle": 0.005,
+        "correlated_idle": 0.0
+      },
+      "shots": 400,
+      "baseline_failures": 21,
+      "result": {
+        "failures": 17,
+        "logical_bit_failures": 93,
+        "shots": 400,
+        "wilson_95": [
+          0.026701694991131116,
+          0.06700205432475019
+        ],
+        "decode_seconds": 1.9007933600000797,
+        "prediction_sha256": "e4efd0dc49d9ba47cdd1503814679c61c17829fbc2eb71b88ffbdb8d3384df36"
+      },
+      "setup_seconds": 0.08786497000005511,
+      "invalid_fallback": 0,
+      "rescued": 13,
+      "regressed": 9,
+      "paired_p": 0.5234670639038086,
+      "sample_sha256": "e8847f2654a3097cb75dba6feed3fff7e39c340e4936cc04efa036600fafb50c",
+      "prediction_file": "conditional-dev-1-1.npz",
+      "prediction_file_sha256": "00cf6e31ac0578f65073051e4e1625237baf56d13858076ba1ab4c51902fb395"
+    }
+  ]
+}

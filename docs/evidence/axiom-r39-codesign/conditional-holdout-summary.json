@@ -1,0 +1,263 @@
+{
+  "baseline_failures": 434,
+  "conditional_failures": 377,
+  "selected": "conditional",
+  "rows": [
+    {
+      "arm": "R38-cross2-60checks-fused",
+      "axis": "X",
+      "profile": {
+        "cnot": 0.005,
+        "prep": 0.005,
+        "readout": 0.005,
+        "idle": 0.005,
+        "correlated_idle": 0.0
+      },
+      "shots": 1000,
+      "baseline_failures": 102,
+      "result": {
+        "failures": 97,
+        "logical_bit_failures": 583,
+        "shots": 1000,
+        "wilson_95": [
+          0.08016916179032305,
+          0.1169152055490344
+        ],
+        "decode_seconds": 10.587685999999962,
+        "prediction_sha256": "c4bac7398f42915e9d9006b39f743379b40b5f5013509b263a705d2a89640572"
+      },
+      "setup_seconds": 0.1447289099999125,
+      "invalid_fallback": 0,
+      "rescued": 44,
+      "regressed": 39,
+      "paired_p": 0.6608836477612154,
+      "sample_sha256": "2a26a098cee7665e9b8d796e4d48740b9820aff860ef4cceed7b3208a6ffae7e",
+      "prediction_file": "conditional-holdout-0-0-0.npz",
+      "prediction_file_sha256": "7cd63568b716597c33a83c5d77fdc94ea123b919f3beb6e64ea04311e3f87b02"
+    },
+    {
+      "arm": "R38-cross2-60checks-fused",
+      "axis": "Z",
+      "profile": {
+        "cnot": 0.005,
+        "prep": 0.005,
+        "readout": 0.005,
+        "idle": 0.005,
+        "correlated_idle": 0.0
+      },
+      "shots": 1000,
+      "baseline_failures": 106,
+      "result": {
+        "failures": 103,
+        "logical_bit_failures": 603,
+        "shots": 1000,
+        "wilson_95": [
+          0.08565481000508716,
+          0.1233836362324436
+        ],
+        "decode_seconds": 10.35569634400008,
+        "prediction_sha256": "b295c208c0342f0ffcec4f63b45c4c795087f66b54fd9445765ca099e95bd249"
+      },
+      "setup_seconds": 0.12186028899998291,
+      "invalid_fallback": 0,
+      "rescued": 55,
+      "regressed": 52,
+      "paired_p": 0.846802075189195,
+      "sample_sha256": "2abdd6acaaf9050481a428b4011e6d5e0ec87a8f6e7cd5045067228d8ebdbca2",
+      "prediction_file": "conditional-holdout-0-0-1.npz",
+      "prediction_file_sha256": "0edafdb52a1e4b768f3484e1f190f2aee518fde2d01d0a91b75ad41c8416b560"
+    },
+    {
+      "arm": "R38-BB72-fused",
+      "axis": "X",
+      "profile": {
+        "cnot": 0.005,
+        "prep": 0.005,
+        "readout": 0.005,
+        "idle": 0.005,
+        "correlated_idle": 0.0
+      },
+      "shots": 1000,
+      "baseline_failures": 49,
+      "result": {
+        "failures": 35,
+        "logical_bit_failures": 199,
+        "shots": 1000,
+        "wilson_95": [
+          0.02527226301711295,
+          0.04828662237445333
+        ],
+        "decode_seconds": 4.555086738999989,
+        "prediction_sha256": "da3e16c72614578360b95ee4f73757b890a45fa12b0ce58d3594539a7b3140f5"
+      },
+      "setup_seconds": 0.09031063899999481,
+      "invalid_fallback": 0,
+      "rescued": 25,
+      "regressed": 11,
+      "paired_p": 0.028816719655878845,
+      "sample_sha256": "0c90620daeee8ae95bcf65e627b03db353daf251548f3c75a117063b1cba0f92",
+      "prediction_file": "conditional-holdout-0-1-0.npz",
+      "prediction_file_sha256": "6c533c38690bf4cfb819218f957747f1e97f854b4501bf394d3f547e159bb338"
+    },
+    {
+      "arm": "R38-BB72-fused",
+      "axis": "Z",
+      "profile": {
+        "cnot": 0.005,
+        "prep": 0.005,
+        "readout": 0.005,
+        "idle": 0.005,
+        "correlated_idle": 0.0
+      },
+      "shots": 1000,
+      "baseline_failures": 38,
+      "result": {
+        "failures": 30,
+        "logical_bit_failures": 173,
+        "shots": 1000,
+        "wilson_95": [
+          0.0210937388288347,
+          0.042503414147587126
+        ],
+        "decode_seconds": 4.336126816999922,
+        "prediction_sha256": "5a6098f64625c4db9c388eadd396ba9366b662d053ad928b1f03e94a362130b7"
+      },
+      "setup_seconds": 0.0841084310000042,
+      "invalid_fallback": 0,
+      "rescued": 18,
+      "regressed": 10,
+      "paired_p": 0.1849333420395851,
+      "sample_sha256": "9fbfd3414f272a47bd88d36d1c801effc60041dd657d82265a85423ece7d537a",
+      "prediction_file": "conditional-holdout-0-1-1.npz",
+      "prediction_file_sha256": "b726d659251739885e7dcd944aa99af7570924e5c6a9e6f80ab750391505623a"
+    },
+    {
+      "arm": "R38-cross2-60checks-fused",
+      "axis": "X",
+      "profile": {
+        "cnot": 0.004,
+        "prep": 0.002,
+        "readout": 0.008,
+        "idle": 0.0015,
+        "correlated_idle": 0.0003
+      },
+      "shots": 1000,
+      "baseline_failures": 51,
+      "result": {
+        "failures": 42,
+        "logical_bit_failures": 231,
+        "shots": 1000,
+        "wilson_95": [
+          0.031220885546165447,
+          0.056284425226603055
+        ],
+        "decode_seconds": 12.99575137499994,
+        "prediction_sha256": "cb3079e0c11574e3618cfa2c71a6c2881d8022b5c920953cc7ca75f35c74cb76"
+      },
+      "setup_seconds": 0.13329802300006577,
+      "invalid_fallback": 0,
+      "rescued": 27,
+      "regressed": 18,
+      "paired_p": 0.23269319190831084,
+      "sample_sha256": "59f8bd9f8e94a4f298ca2e80d6ab2ddf8856577ba328838233c838bf978e0f51",
+      "prediction_file": "conditional-holdout-1-0-0.npz",
+      "prediction_file_sha256": "52ac4582cc1fd753b7fec66afb9e3cc67b6774f601beca2cf2f12790cc913519"
+    },
+    {
+      "arm": "R38-cross2-60checks-fused",
+      "axis": "Z",
+      "profile": {
+        "cnot": 0.004,
+        "prep": 0.002,
+        "readout": 0.008,
+        "idle": 0.0015,
+        "correlated_idle": 0.0003
+      },
+      "shots": 1000,
+      "baseline_failures": 52,
+      "result": {
+        "failures": 42,
+        "logical_bit_failures": 255,
+        "shots": 1000,
+        "wilson_95": [
+          0.031220885546165447,
+          0.056284425226603055
+        ],
+        "decode_seconds": 12.417189348999955,
+        "prediction_sha256": "5784950433436254152acd286e2d34dbfd892e26eadd8e8dae2812954afae463"
+      },
+      "setup_seconds": 0.13048469000000296,
+      "invalid_fallback": 0,
+      "rescued": 26,
+      "regressed": 16,
+      "paired_p": 0.16414940178310644,
+      "sample_sha256": "ac1c533e35e8e776899f6019f883313147ee5c9d2bcaf65c23a950fc8e4178a1",
+      "prediction_file": "conditional-holdout-1-0-1.npz",
+      "prediction_file_sha256": "e6054cf60913c6e392fda6593af0929d92cc695045b6cee99699cd29a22396c1"
+    },
+    {
+      "arm": "R38-BB72-fused",
+      "axis": "X",
+      "profile": {
+        "cnot": 0.004,
+        "prep": 0.002,
+        "readout": 0.008,
+        "idle": 0.0015,
+        "correlated_idle": 0.0003
+      },
+      "shots": 1000,
+      "baseline_failures": 11,
+      "result": {
+        "failures": 13,
+        "logical_bit_failures": 77,
+        "shots": 1000,
+        "wilson_95": [
+          0.0076128203893510256,
+          0.022114442375579666
+        ],
+        "decode_seconds": 6.886459604000038,
+        "prediction_sha256": "140991bc35283d5e585bdb0e7acaaf9336796dbf0d3783a8bc93bba46658b8de"
+      },
+      "setup_seconds": 0.105903954999917,
+      "invalid_fallback": 0,
+      "rescued": 7,
+      "regressed": 9,
+      "paired_p": 0.803619384765625,
+      "sample_sha256": "e4982f3ebebdd7c2177f2aabe2d430df1fa9a67325ea1f2661d38fe1a77fa375",
+      "prediction_file": "conditional-holdout-1-1-0.npz",
+      "prediction_file_sha256": "6a6a3f7f8813efb8fadcd02a6ac919c58d2c2666f4d4b4203f39b6f5c4087773"
+    },
+    {
+      "arm": "R38-BB72-fused",
+      "axis": "Z",
+      "profile": {
+        "cnot": 0.004,
+        "prep": 0.002,
+        "readout": 0.008,
+        "idle": 0.0015,
+        "correlated_idle": 0.0003
+      },
+      "shots": 1000,
+      "baseline_failures": 25,
+      "result": {
+        "failures": 15,
+        "logical_bit_failures": 85,
+        "shots": 1000,
+        "wilson_95": [
+          0.009110978804081668,
+          0.024600976926906798
+        ],
+        "decode_seconds": 6.456767065000008,
+        "prediction_sha256": "21c749b72feff3f6a872f0cd9305cca66797c305efafc805b4a68772e4e2a593"
+      },
+      "setup_seconds": 0.1032288479999579,
+      "invalid_fallback": 0,
+      "rescued": 14,
+      "regressed": 4,
+      "paired_p": 0.0308837890625,
+      "sample_sha256": "8c6cff0da0d116f9fc62e47083bb29b3340c27c337e1906ff0de32fcbe4f127a",
+      "prediction_file": "conditional-holdout-1-1-1.npz",
+      "prediction_file_sha256": "d7b87439f2b67092cf56d7a657d4042386bab19936541c7569038d22085d4ce5"
+    }
+  ]
+}

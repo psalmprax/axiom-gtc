@@ -1,0 +1,53 @@
+{
+  "arm": "R38-BB72-fused",
+  "axis": "X",
+  "profile": {
+    "cnot": 0.005,
+    "prep": 0.005,
+    "readout": 0.005,
+    "idle": 0.005,
+    "correlated_idle": 0.0
+  },
+  "seed": 391010,
+  "shots": 400,
+  "rounds": 3,
+  "data": 72,
+  "logical": 12,
+  "resources": {
+    "prep": 216,
+    "idle": 432,
+    "cnot": 1296,
+    "readout": 216,
+    "final_data_readout": 72,
+    "extraction_ticks": 25,
+    "total_wires": 144,
+    "correlated_idle_pairs": 0
+  },
+  "result": {
+    "failures": 20,
+    "logical_bit_failures": 114,
+    "shots": 400,
+    "wilson_95": [
+      0.03259742983714726,
+      0.07596363506371961
+    ],
+    "decode_seconds": 2.8005754749999596,
+    "prediction_sha256": "ba05c7986f024567b3209703bd3b7e47e9b461722fbc0eef4228459fd431bad6",
+    "setup_seconds": 0.007912556999940534
+  },
+  "joint_circuit_sha256": "86d263367464545c2616786b87d4b44c03d595aec8cc180297c92e2c18faea5d",
+  "joint_dem_sha256": "c120bd032efd642612e5f20b1d283db73fcfee971b0eb30493a401f04851c818",
+  "split_dem_sha256": "e8688be0f13f3a2af41f6cee474890909c46a9d62c42752b3b64f2fb846a48b1",
+  "detector_sha256": "9c27ecce87463162e3d816129bec4b03612b3df8978d788380c4ea3ed1306677",
+  "truth_sha256": "80dee40b1b84d16b6cf1466241e7d41de4d1252d449e35fb92bfd5a186f47e30",
+  "sample_file": "dev-1-0.npz",
+  "sample_sha256": "bc326c86cb9e0deeba7df6df949c28dc511a8bddcba7274a7e14eadf5b6bd483",
+  "versions": {
+    "stim": "1.15.0",
+    "tesseract-decoder": "0.1.1.dev20261214041958",
+    "ldpc": "2.4.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "noiseless_control": 16
+}

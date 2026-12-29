@@ -1,0 +1,116 @@
+{
+  "groups": [
+    {
+      "profile": {
+        "cnot": 0.005,
+        "prep": 0.005,
+        "readout": 0.005,
+        "idle": 0.005,
+        "correlated_idle": 0.0
+      },
+      "arms": [
+        {
+          "arm": "R38-cross2-60checks-fused",
+          "failures": 208,
+          "shots": 2000,
+          "rate": 0.104,
+          "wilson_95": [
+            0.09137205082544919,
+            0.1181462506213031
+          ],
+          "resources": {
+            "prep": 180,
+            "idle": 288,
+            "cnot": 1440,
+            "readout": 180,
+            "merge_read_reset": 120,
+            "final_data_readout": 64,
+            "extraction_ticks": 28,
+            "total_wires": 124,
+            "correlated_idle_pairs": 0
+          },
+          "decode_seconds": 51.38236796000001
+        },
+        {
+          "arm": "R38-BB72-fused",
+          "failures": 87,
+          "shots": 2000,
+          "rate": 0.0435,
+          "wilson_95": [
+            0.03540128785854411,
+            0.0533489763092398
+          ],
+          "resources": {
+            "prep": 216,
+            "idle": 432,
+            "cnot": 1296,
+            "readout": 216,
+            "final_data_readout": 72,
+            "extraction_ticks": 25,
+            "total_wires": 144,
+            "correlated_idle_pairs": 0
+          },
+          "decode_seconds": 19.814968845000067
+        }
+      ],
+      "fisher_p": 1.8882509266594124e-13,
+      "holm_adjusted_p": 3.776501853318825e-13
+    },
+    {
+      "profile": {
+        "cnot": 0.004,
+        "prep": 0.002,
+        "readout": 0.008,
+        "idle": 0.0015,
+        "correlated_idle": 0.0003
+      },
+      "arms": [
+        {
+          "arm": "R38-cross2-60checks-fused",
+          "failures": 103,
+          "shots": 2000,
+          "rate": 0.0515,
+          "wilson_95": [
+            0.042644720050338814,
+            0.062074871360945055
+          ],
+          "resources": {
+            "prep": 180,
+            "idle": 288,
+            "cnot": 1440,
+            "readout": 180,
+            "merge_read_reset": 120,
+            "final_data_readout": 64,
+            "extraction_ticks": 28,
+            "total_wires": 124,
+            "correlated_idle_pairs": 336
+          },
+          "decode_seconds": 28.134063083
+        },
+        {
+          "arm": "R38-BB72-fused",
+          "failures": 36,
+          "shots": 2000,
+          "rate": 0.018,
+          "wilson_95": [
+            0.01302999144428223,
+            0.024818042134845595
+          ],
+          "resources": {
+            "prep": 216,
+            "idle": 432,
+            "cnot": 1296,
+            "readout": 216,
+            "final_data_readout": 72,
+            "extraction_ticks": 25,
+            "total_wires": 144,
+            "correlated_idle_pairs": 735
+          },
+          "decode_seconds": 13.023127178999971
+        }
+      ],
+      "fisher_p": 6.346814509272734e-09,
+      "holm_adjusted_p": 6.346814509272734e-09
+    }
+  ]
+}
