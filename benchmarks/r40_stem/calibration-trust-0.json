@@ -1,0 +1,3135 @@
+{
+  "train_sha256": "d941981a183deccf22a23bc591710c3c66a266e0b6ce9844e6067cda43481046",
+  "val_sha256": [
+    "c555c51a2be24939c0f1a5fab958bbde0990520b86cf590ce12f31d3fb8c69cf",
+    "047d500e410e890c9061a7d75bc247d1532ed6561486973f845d5c896247ad1c"
+  ],
+  "holdout_sha256": "e29b2e562e95ac2523c2fcd7fdec2b69b0c1c10f91fc9870fcc8157618c4f3ca",
+  "panels": [
+    {
+      "panel": 0,
+      "arms": [
+        {
+          "arm": "common-quantum-split",
+          "source_sha256": "586ac15a0d3c9f7f256b4ce11e038c7539d45c2897d5dff82ed79a3de9ef3763",
+          "modes": [
+            {
+              "mode": "primitive",
+              "weights_file": "calibration-trust-panel0-common-quantum-split-primitive.npz",
+              "weights_sha256": "764bd74485328e4b83a7a67f9a7459b20840c38cf967725a9725e3547fba44bc",
+              "kernel_sha256": "f517bd769cef921f6739f43dd4d14a5cbd72ba28a6d47676c09bf82d4f75be54",
+              "parameters": [
+                0.00041824636320552034,
+                0.0005261826799526908,
+                0.00041182856834097545,
+                0.0012602236142498712,
+                0.0037949680597581933,
+                0.0033927943679656863,
+                -2.823092341191101e-06,
+                -2.6129324846662466e-06,
+                9.008621251085832e-06,
+                4.197746378482316e-05,
+                1.5577050855621624e-05,
+                1.0747513275539835e-05,
+                -1.4583522245845494e-05,
+                6.219135355095708e-06,
+                -5.812316369286664e-06,
+                3.359000298262713e-05,
+                1.743179828287999e-05,
+                4.931101379492853e-05,
+                1.9315989482775965e-05,
+                0.0001378697334647359,
+                1.5013421826374505e-05,
+                0.00033753153004099446,
+                -0.00020320679204273543,
+                6.283839238689786e-06
+              ],
+              "sample_sha256": "426d37496514c1246fded4499d398eae4c56f9ad3bcda01e7f6291af3beef1b7",
+              "attempted_updates": 24,
+              "accepted_updates": 24,
+              "gradient_conflicts": 22,
+              "validation_initial": [
+                {
+                  "words": 288,
+                  "word_hits": 228,
+                  "bit_hits": 805,
+                  "nll_sum": 120.16370079174877,
+                  "word_accuracy": 0.7916666666666666,
+                  "bit_accuracy": 0.9317129629629629,
+                  "nll": 0.4172350721935721
+                },
+                {
+                  "words": 384,
+                  "word_hits": 315,
+                  "bit_hits": 1083,
+                  "nll_sum": 152.42056761300552,
+                  "word_accuracy": 0.8203125,
+                  "bit_accuracy": 0.9401041666666666,
+                  "nll": 0.39692856149220185
+                }
+              ],
+              "validation_final": [
+                {
+                  "words": 288,
+                  "word_hits": 228,
+                  "bit_hits": 805,
+                  "nll_sum": 120.06350340755705,
+                  "word_accuracy": 0.7916666666666666,
+                  "bit_accuracy": 0.9317129629629629,
+                  "nll": 0.4168871646095731
+                },
+                {
+                  "words": 384,
+                  "word_hits": 315,
+                  "bit_hits": 1083,
+                  "nll_sum": 152.1086518804836,
+                  "word_accuracy": 0.8203125,
+                  "bit_accuracy": 0.9401041666666666,
+                  "nll": 0.39611628093875934
+                }
+              ],
+              "before": {
+                "words": 1536,
+                "word_hits": 1254,
+                "bit_hits": 4321,
+                "nll_sum": 619.0669538091638,
+                "word_accuracy": 0.81640625,
+                "bit_accuracy": 0.9377170138888888,
+                "nll": 0.40303838138617437
+              },
+              "after": {
+                "words": 1536,
+                "word_hits": 1253,
+                "bit_hits": 4322,
+                "nll_sum": 617.9698585009452,
+                "word_accuracy": 0.8157552083333334,
+                "bit_accuracy": 0.9379340277777778,
+                "nll": 0.40232412662821954
+              },
+              "audit": [
+                {
+                  "block": 0,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.14679404365408,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.4171763682071322
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.36814439052608,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.3967920426836617
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.14679404365408,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.4171763682071322
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.36814439052608,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.3967920426836617
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.0383568862859722,
+                      "conflict_dot": -0.0012071075812763476,
+                      "certificate_dot": 1.9868146270783097e-05,
+                      "alpha": 15.18898095505119
+                    },
+                    {
+                      "proof_nll": 1.0517853576494365,
+                      "conflict_dot": -0.001008193894724775,
+                      "certificate_dot": 1.9849513260601964e-05,
+                      "alpha": 12.697967470137874
+                    },
+                    {
+                      "proof_nll": 0.9686296400519036,
+                      "conflict_dot": -0.00031535812171676255,
+                      "certificate_dot": 1.9830899916147293e-05,
+                      "alpha": 3.9755901528702204
+                    },
+                    {
+                      "proof_nll": 1.09487760985758,
+                      "conflict_dot": -0.0012487223397603582,
+                      "certificate_dot": 1.981230621419449e-05,
+                      "alpha": 15.756902884755178
+                    }
+                  ]
+                },
+                {
+                  "block": 1,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.12997068432031,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.4171179537650011
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.31589699562272,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.3966559817594342
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.12997068432031,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.4171179537650011
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.31589699562272,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.3966559817594342
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.0812087034152582,
+                      "conflict_dot": -0.002099256988600601,
+                      "certificate_dot": 1.9793732131548707e-05,
+                      "alpha": 26.514163355462827
+                    },
+                    {
+                      "proof_nll": 1.1657830975652363,
+                      "conflict_dot": -0.0007734530686950377,
+                      "certificate_dot": 1.977517764504765e-05,
+                      "alpha": 9.778079906259778
+                    },
+                    {
+                      "proof_nll": 0.735675260602002,
+                      "conflict_dot": 2.559213974338785e-05,
+                      "certificate_dot": 4.534878247494867e-05,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.8877855443328656,
+                      "conflict_dot": -0.001169060258753886,
+                      "certificate_dot": 1.973812736798703e-05,
+                      "alpha": 14.807132370748137
+                    }
+                  ]
+                },
+                {
+                  "block": 2,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.1132303259882,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.41705982752079235
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.26382473540235,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.3965203769151103
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.1132303259882,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.41705982752079235
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.26382473540235,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.3965203769151103
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.9801127781021919,
+                      "conflict_dot": -0.0014531414744611028,
+                      "certificate_dot": 1.971963153125779e-05,
+                      "alpha": 18.422523161217995
+                    },
+                    {
+                      "proof_nll": 0.7190124289575925,
+                      "conflict_dot": -0.0009497329511687686,
+                      "certificate_dot": 1.9701155198333636e-05,
+                      "alpha": 12.051741910660978
+                    },
+                    {
+                      "proof_nll": 0.8038116304407623,
+                      "conflict_dot": -0.0003392399414951513,
+                      "certificate_dot": 1.9682698346207937e-05,
+                      "alpha": 4.308859683871932
+                    },
+                    {
+                      "proof_nll": 0.8611552453426806,
+                      "conflict_dot": -0.00015706851780160238,
+                      "certificate_dot": 1.966426095190402e-05,
+                      "alpha": 1.9968779679257933
+                    }
+                  ]
+                },
+                {
+                  "block": 3,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.09657258277913,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.4170019881346498
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.2119269200833,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.3963852263543836
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.09657258277913,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.4170019881346498
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.2119269200833,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.3963852263543836
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.8902789627988138,
+                      "conflict_dot": -0.0007241514176798703,
+                      "certificate_dot": 1.9645842992476276e-05,
+                      "alpha": 9.215071834245013
+                    },
+                    {
+                      "proof_nll": 0.8153274404046541,
+                      "conflict_dot": -0.0008317923748205039,
+                      "certificate_dot": 1.9627444445009865e-05,
+                      "alpha": 10.594761548694482
+                    },
+                    {
+                      "proof_nll": 0.7826291594459047,
+                      "conflict_dot": -0.0010051036794677894,
+                      "certificate_dot": 1.9609065286620007e-05,
+                      "alpha": 12.814273204465259
+                    },
+                    {
+                      "proof_nll": 0.9494500258531968,
+                      "conflict_dot": -0.0004550027446508947,
+                      "certificate_dot": 1.9590705494454367e-05,
+                      "alpha": 5.806359867689514
+                    }
+                  ]
+                },
+                {
+                  "block": 4,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.07999707068474,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.41694443427321093
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.16020286297922,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.39625052828900836
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.07999707068474,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.41694443427321093
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.16020286297922,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.39625052828900836
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.0483678151708715,
+                      "conflict_dot": -0.0009483070257360095,
+                      "certificate_dot": 1.9572365045688988e-05,
+                      "alpha": 12.112831325216899
+                    },
+                    {
+                      "proof_nll": 0.997538203660927,
+                      "conflict_dot": -0.0019722572533378458,
+                      "certificate_dot": 1.9554043917532577e-05,
+                      "alpha": 25.21546516996296
+                    },
+                    {
+                      "proof_nll": 0.8224129535444712,
+                      "conflict_dot": -0.00048163247320848754,
+                      "certificate_dot": 1.9535742087222247e-05,
+                      "alpha": 6.163478088752847
+                    },
+                    {
+                      "proof_nll": 0.8387705055688986,
+                      "conflict_dot": 0.0004134943870540698,
+                      "certificate_dot": 0.00043301184658609796,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 5,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.06350340755705,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.4168871646095731
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.1086518804836,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.39611628093875934
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.06350340755705,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.4168871646095731
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.1086518804836,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.39611628093875934
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.8303656132067857,
+                      "conflict_dot": -0.000386491678676488,
+                      "certificate_dot": 1.949919622924856e-05,
+                      "alpha": 4.955225771008392
+                    },
+                    {
+                      "proof_nll": 1.0168760576078668,
+                      "conflict_dot": -0.0013150533598055823,
+                      "certificate_dot": 1.948095215621351e-05,
+                      "alpha": 16.876143286791752
+                    },
+                    {
+                      "proof_nll": 0.9642301786158775,
+                      "conflict_dot": -0.00026317227430918387,
+                      "certificate_dot": 1.9462727290283344e-05,
+                      "alpha": 3.3804650086292347
+                    },
+                    {
+                      "proof_nll": 1.1106175582329854,
+                      "conflict_dot": -0.00046863228866027225,
+                      "certificate_dot": 1.944452160884807e-05,
+                      "alpha": 6.025248371847699
+                    }
+                  ]
+                }
+              ],
+              "elapsed": 6.695201859999997
+            },
+            {
+              "mode": "proof",
+              "weights_file": "calibration-trust-panel0-common-quantum-split-proof.npz",
+              "weights_sha256": "fc0690ea7a715a5673015e665ca6a427a942b03a4f4ee7a68a2eda0aaa6ae20d",
+              "kernel_sha256": "c6bdc39b32ea64047271e21fd623212a04d734dcd690096f67fbc2530e0e3a38",
+              "parameters": [
+                0.000999954653796515,
+                0.0009124552954161071,
+                0.0011667066187571761,
+                0.0030069489070493113,
+                0.0025597841711054795,
+                -0.002361604742261863,
+                4.935105445255718e-05,
+                -1.074640922694183e-05,
+                3.545138841854413e-05,
+                1.9989168056266306e-05,
+                6.52366745739535e-05,
+                2.7621647738854357e-05,
+                -4.524084130951541e-05,
+                1.6095417671602715e-05,
+                -1.9393748834968503e-05,
+                -2.0663512256312853e-05,
+                -5.055084732111067e-05,
+                0.00021218089384174947,
+                -0.0030140436048062616,
+                0.0012195230741220012,
+                7.723093459860827e-05,
+                0.0004002115326748367,
+                -0.0029559737642061946,
+                4.079340166767117e-05
+              ],
+              "sample_sha256": "426d37496514c1246fded4499d398eae4c56f9ad3bcda01e7f6291af3beef1b7",
+              "attempted_updates": 24,
+              "accepted_updates": 4,
+              "gradient_conflicts": 22,
+              "validation_initial": [
+                {
+                  "words": 288,
+                  "word_hits": 228,
+                  "bit_hits": 805,
+                  "nll_sum": 120.16370079174877,
+                  "word_accuracy": 0.7916666666666666,
+                  "bit_accuracy": 0.9317129629629629,
+                  "nll": 0.4172350721935721
+                },
+                {
+                  "words": 384,
+                  "word_hits": 315,
+                  "bit_hits": 1083,
+                  "nll_sum": 152.42056761300552,
+                  "word_accuracy": 0.8203125,
+                  "bit_accuracy": 0.9401041666666666,
+                  "nll": 0.39692856149220185
+                }
+              ],
+              "validation_final": [
+                {
+                  "words": 288,
+                  "word_hits": 228,
+                  "bit_hits": 804,
+                  "nll_sum": 120.10228773369303,
+                  "word_accuracy": 0.7916666666666666,
+                  "bit_accuracy": 0.9305555555555556,
+                  "nll": 0.41702183240865637
+                },
+                {
+                  "words": 384,
+                  "word_hits": 315,
+                  "bit_hits": 1083,
+                  "nll_sum": 152.3394304375446,
+                  "word_accuracy": 0.8203125,
+                  "bit_accuracy": 0.9401041666666666,
+                  "nll": 0.396717266764439
+                }
+              ],
+              "before": {
+                "words": 1536,
+                "word_hits": 1254,
+                "bit_hits": 4321,
+                "nll_sum": 619.0669538091638,
+                "word_accuracy": 0.81640625,
+                "bit_accuracy": 0.9377170138888888,
+                "nll": 0.40303838138617437
+              },
+              "after": {
+                "words": 1536,
+                "word_hits": 1254,
+                "bit_hits": 4322,
+                "nll_sum": 618.6370795154887,
+                "word_accuracy": 0.81640625,
+                "bit_accuracy": 0.9379340277777778,
+                "nll": 0.40275851530956297
+              },
+              "audit": [
+                {
+                  "block": 0,
+                  "accepted": false,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 803,
+                      "nll_sum": 120.10161778727948,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9293981481481481,
+                      "nll": 0.4170195062058315
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.45219286109318,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.39701091890909684
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.16370079174877,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.4172350721935721
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.42056761300552,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.39692856149220185
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.0383568862859722,
+                      "conflict_dot": -0.0012071075812763476,
+                      "certificate_dot": 1.9868146270783097e-05,
+                      "alpha": 15.18898095505119
+                    },
+                    {
+                      "proof_nll": 1.0514854596123668,
+                      "conflict_dot": -0.0010074732570060892,
+                      "certificate_dot": 1.9887240265233674e-05,
+                      "alpha": 12.664819798643826
+                    },
+                    {
+                      "proof_nll": 0.9683856643192588,
+                      "conflict_dot": -0.0003133621315540211,
+                      "certificate_dot": 1.9909394979097852e-05,
+                      "alpha": 3.9348525141398247
+                    },
+                    {
+                      "proof_nll": 1.094336550168311,
+                      "conflict_dot": -0.0012468550368644584,
+                      "certificate_dot": 1.9925319305049713e-05,
+                      "alpha": 15.644103587193944
+                    }
+                  ]
+                },
+                {
+                  "block": 1,
+                  "accepted": false,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 803,
+                      "nll_sum": 120.07273017454385,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9293981481481481,
+                      "nll": 0.4169192019949439
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 314,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.41300647730804,
+                      "word_accuracy": 0.8177083333333334,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.3969088710346564
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.16370079174877,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.4172350721935721
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.42056761300552,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.39692856149220185
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.0809987903842067,
+                      "conflict_dot": -0.0020979099306172385,
+                      "certificate_dot": 1.9868146270783053e-05,
+                      "alpha": 26.39790725849397
+                    },
+                    {
+                      "proof_nll": 1.16513894000104,
+                      "conflict_dot": -0.0007757749243356389,
+                      "certificate_dot": 1.9916858695910947e-05,
+                      "alpha": 9.737666669479616
+                    },
+                    {
+                      "proof_nll": 0.7342635695271713,
+                      "conflict_dot": 3.4889874534208516e-05,
+                      "certificate_dot": 5.48337235832373e-05,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.8878322720261281,
+                      "conflict_dot": -0.001165270524645214,
+                      "certificate_dot": 1.9954943412466792e-05,
+                      "alpha": 14.598770096201315
+                    }
+                  ]
+                },
+                {
+                  "block": 2,
+                  "accepted": false,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 803,
+                      "nll_sum": 120.10530539524592,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9293981481481481,
+                      "nll": 0.4170323104001594
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.46419607723126,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.3970421772844564
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.16370079174877,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.4172350721935721
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.42056761300552,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.39692856149220185
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.979822138817594,
+                      "conflict_dot": -0.0014525118038001873,
+                      "certificate_dot": 1.9868146270783023e-05,
+                      "alpha": 18.276891361729685
+                    },
+                    {
+                      "proof_nll": 0.7183847853307731,
+                      "conflict_dot": -0.0009448838119687372,
+                      "certificate_dot": 1.9889673086022213e-05,
+                      "alpha": 11.876562876148357
+                    },
+                    {
+                      "proof_nll": 0.8040040506766508,
+                      "conflict_dot": -0.00032703361427718946,
+                      "certificate_dot": 1.9885905544181442e-05,
+                      "alpha": 4.111374429877016
+                    },
+                    {
+                      "proof_nll": 0.8607375433466427,
+                      "conflict_dot": -0.00014464316594078823,
+                      "certificate_dot": 1.9917823521236578e-05,
+                      "alpha": 1.8154991405884282
+                    }
+                  ]
+                },
+                {
+                  "block": 3,
+                  "accepted": false,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 803,
+                      "nll_sum": 120.13619225585434,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9293981481481481,
+                      "nll": 0.4171395564439387
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.4366849134705,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.3969705336288294
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 805,
+                      "nll_sum": 120.16370079174877,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9317129629629629,
+                      "nll": 0.4172350721935721
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.42056761300552,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.39692856149220185
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.8900621607015134,
+                      "conflict_dot": -0.000720762078155462,
+                      "certificate_dot": 1.986814627078302e-05,
+                      "alpha": 9.0693171412699
+                    },
+                    {
+                      "proof_nll": 0.8154057730704317,
+                      "conflict_dot": -0.0008242718454894939,
+                      "certificate_dot": 1.9902918025276284e-05,
+                      "alpha": 10.353655735840679
+                    },
+                    {
+                      "proof_nll": 0.7822197395364745,
+                      "conflict_dot": -0.0010006211593028035,
+                      "certificate_dot": 1.989826056233156e-05,
+                      "alpha": 12.571716459440742
+                    },
+                    {
+                      "proof_nll": 0.9493436248967403,
+                      "conflict_dot": -0.00044315526538965045,
+                      "certificate_dot": 1.9911676841058846e-05,
+                      "alpha": 5.564012374837359
+                    }
+                  ]
+                },
+                {
+                  "block": 4,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 804,
+                      "nll_sum": 120.10228773369303,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9305555555555556,
+                      "nll": 0.41702183240865637
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.3394304375446,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.396717266764439
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 804,
+                      "nll_sum": 120.10228773369303,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9305555555555556,
+                      "nll": 0.41702183240865637
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.3394304375446,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.396717266764439
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.0479888416389924,
+                      "conflict_dot": -0.0009460406787712288,
+                      "certificate_dot": 1.986814627078327e-05,
+                      "alpha": 11.903987743467129
+                    },
+                    {
+                      "proof_nll": 0.9966287111656157,
+                      "conflict_dot": -0.0019737825275196485,
+                      "certificate_dot": 1.9888512434953594e-05,
+                      "alpha": 24.8105851804528
+                    },
+                    {
+                      "proof_nll": 0.8221067346288796,
+                      "conflict_dot": -0.00047784809874441055,
+                      "certificate_dot": 1.9922927118760263e-05,
+                      "alpha": 5.996208487537585
+                    },
+                    {
+                      "proof_nll": 0.8394161988262345,
+                      "conflict_dot": 0.0004385720914629231,
+                      "certificate_dot": 0.0004585109841326894,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 5,
+                  "accepted": false,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 803,
+                      "nll_sum": 120.01638513101476,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9293981481481481,
+                      "nll": 0.41672355948269013
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.35402088396933,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.3967552627186701
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 228,
+                      "bit_hits": 804,
+                      "nll_sum": 120.10228773369303,
+                      "word_accuracy": 0.7916666666666666,
+                      "bit_accuracy": 0.9305555555555556,
+                      "nll": 0.41702183240865637
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 315,
+                      "bit_hits": 1083,
+                      "nll_sum": 152.3394304375446,
+                      "word_accuracy": 0.8203125,
+                      "bit_accuracy": 0.9401041666666666,
+                      "nll": 0.396717266764439
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.8297134389975661,
+                      "conflict_dot": -0.0003814148390051596,
+                      "certificate_dot": 1.9825500008275693e-05,
+                      "alpha": 4.809649679023812
+                    },
+                    {
+                      "proof_nll": 1.0158614521603662,
+                      "conflict_dot": -0.0013060362657663332,
+                      "certificate_dot": 1.9838623767300587e-05,
+                      "alpha": 16.45825185614742
+                    },
+                    {
+                      "proof_nll": 0.9635420127996489,
+                      "conflict_dot": -0.00025895073584966867,
+                      "certificate_dot": 1.984919761064209e-05,
+                      "alpha": 3.26147611768992
+                    },
+                    {
+                      "proof_nll": 1.1085575022629919,
+                      "conflict_dot": -0.0004628450951845315,
+                      "certificate_dot": 1.9887496699569964e-05,
+                      "alpha": 5.818292545518628
+                    }
+                  ]
+                }
+              ],
+              "elapsed": 4.840405903999908
+            }
+          ]
+        },
+        {
+          "arm": "common-classical-split",
+          "source_sha256": "dbeb0844dc2485df8720df08d35c59e6484f451c8aaaf949d02e195a25163494",
+          "modes": [
+            {
+              "mode": "primitive",
+              "weights_file": "calibration-trust-panel0-common-classical-split-primitive.npz",
+              "weights_sha256": "959c382b5cdc59a577a73f2862b3802d9b38a87d366c1b4089201e962e4bef23",
+              "kernel_sha256": "42333a9954766a076dbb8941d535e6b0beaee9cf7696fb9a065bdb9c3c2d240a",
+              "parameters": [
+                0.0008083146598317459,
+                0.0005109294893868891,
+                0.00022428593718796304,
+                0.004993086317902202,
+                0.0030958352526979983,
+                -0.0030042723932591424,
+                4.502085551926563e-05,
+                -2.0480400013605045e-05,
+                8.689719935539807e-06,
+                2.3843049212710355e-05,
+                3.434877206270579e-07,
+                3.1216165467668778e-06,
+                6.2848799683172375e-06,
+                8.579911527714293e-08,
+                4.744908687131338e-06,
+                1.2880315423382609e-05,
+                -0.00013808717162718952,
+                4.4655123286961896e-05,
+                0.002179100410287852,
+                0.001315365144293612,
+                1.3646250667092563e-05,
+                -0.0005429587507651017,
+                -0.0006695957107250318,
+                -5.497908423379186e-06
+              ],
+              "sample_sha256": "426d37496514c1246fded4499d398eae4c56f9ad3bcda01e7f6291af3beef1b7",
+              "attempted_updates": 24,
+              "accepted_updates": 24,
+              "gradient_conflicts": 4,
+              "validation_initial": [
+                {
+                  "words": 288,
+                  "word_hits": 196,
+                  "bit_hits": 751,
+                  "nll_sum": 213.45995241368263,
+                  "word_accuracy": 0.6805555555555556,
+                  "bit_accuracy": 0.8692129629629629,
+                  "nll": 0.7411803903252869
+                },
+                {
+                  "words": 384,
+                  "word_hits": 254,
+                  "bit_hits": 984,
+                  "nll_sum": 311.07723748443846,
+                  "word_accuracy": 0.6614583333333334,
+                  "bit_accuracy": 0.8541666666666666,
+                  "nll": 0.8100969726157251
+                }
+              ],
+              "validation_final": [
+                {
+                  "words": 288,
+                  "word_hits": 196,
+                  "bit_hits": 751,
+                  "nll_sum": 213.3718544285115,
+                  "word_accuracy": 0.6805555555555556,
+                  "bit_accuracy": 0.8692129629629629,
+                  "nll": 0.7408744945434428
+                },
+                {
+                  "words": 384,
+                  "word_hits": 254,
+                  "bit_hits": 984,
+                  "nll_sum": 310.9166516207079,
+                  "word_accuracy": 0.6614583333333334,
+                  "bit_accuracy": 0.8541666666666666,
+                  "nll": 0.8096787802622601
+                }
+              ],
+              "before": {
+                "words": 1536,
+                "word_hits": 1058,
+                "bit_hits": 4012,
+                "nll_sum": 1153.065696669993,
+                "word_accuracy": 0.6888020833333334,
+                "bit_accuracy": 0.8706597222222222,
+                "nll": 0.7506938129361934
+              },
+              "after": {
+                "words": 1536,
+                "word_hits": 1059,
+                "bit_hits": 4012,
+                "nll_sum": 1152.1842614183558,
+                "word_accuracy": 0.689453125,
+                "bit_accuracy": 0.8706597222222222,
+                "nll": 0.7501199618609088
+              },
+              "audit": [
+                {
+                  "block": 0,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.44513197432724,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.741128930466414
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 985,
+                      "nll_sum": 311.05023434544023,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8550347222222222,
+                      "nll": 0.8100266519412506
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.44513197432724,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.741128930466414
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 985,
+                      "nll_sum": 311.05023434544023,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8550347222222222,
+                      "nll": 0.8100266519412506
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.3513427861656409,
+                      "conflict_dot": -0.0010263429781401205,
+                      "certificate_dot": 3.635346284170329e-05,
+                      "alpha": 7.05808262756976
+                    },
+                    {
+                      "proof_nll": 1.6815883565867893,
+                      "conflict_dot": 0.0015327121499229233,
+                      "certificate_dot": 0.0015690292489410008,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.3367279878563734,
+                      "conflict_dot": 0.0024703368424470917,
+                      "certificate_dot": 0.002506617626228488,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.5500702634591925,
+                      "conflict_dot": 0.000600810812553677,
+                      "certificate_dot": 0.0006370553296084981,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 1,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.43036687961305,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7410776627764342
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 985,
+                      "nll_sum": 311.0233273751845,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8550347222222222,
+                      "nll": 0.8099565817062097
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.43036687961305,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7410776627764342
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 985,
+                      "nll_sum": 311.0233273751845,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8550347222222222,
+                      "nll": 0.8099565817062097
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.4901483729546372,
+                      "conflict_dot": 0.00092827144727019,
+                      "certificate_dot": 0.0009644797460318487,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4623651868964178,
+                      "conflict_dot": -5.3927157114273937e-05,
+                      "certificate_dot": 3.617212882535335e-05,
+                      "alpha": 0.3727120774025041
+                    },
+                    {
+                      "proof_nll": 1.074902652242491,
+                      "conflict_dot": 0.00032255870392438446,
+                      "certificate_dot": 0.0003586947110938723,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.330763110909054,
+                      "conflict_dot": 0.001145987137935202,
+                      "certificate_dot": 0.0011820870716529861,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 2,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.41565685245325,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7410265862932405
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 984,
+                      "nll_sum": 310.9965160934807,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8541666666666666,
+                      "nll": 0.809886760660106
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.41565685245325,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7410265862932405
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 984,
+                      "nll_sum": 310.9965160934807,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8541666666666666,
+                      "nll": 0.809886760660106
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.2779604919404617,
+                      "conflict_dot": 0.0019443414374991515,
+                      "certificate_dot": 0.0019804053458932543,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4677033821497498,
+                      "conflict_dot": 0.00038915846180455224,
+                      "certificate_dot": 0.0004251863929269971,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.2254965605406312,
+                      "conflict_dot": 0.00038574250358238684,
+                      "certificate_dot": 0.00042173450540933336,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.3362592420462234,
+                      "conflict_dot": 0.00026270017787645986,
+                      "certificate_dot": 0.000298656298308343,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 3,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.4010016173033,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.740975700060081
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 984,
+                      "nll_sum": 310.969800023008,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8541666666666666,
+                      "nll": 0.8098171875599167
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.4010016173033,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.740975700060081
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 984,
+                      "nll_sum": 310.969800023008,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8541666666666666,
+                      "nll": 0.8098171875599167
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.488074913306823,
+                      "conflict_dot": 0.0007632127650485427,
+                      "certificate_dot": 0.0007991330519102102,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4917456598770673,
+                      "conflict_dot": 3.152398467474743e-05,
+                      "certificate_dot": 6.74084857155977e-05,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.303825759488007,
+                      "conflict_dot": 0.0013231708400085812,
+                      "certificate_dot": 0.0013590196029026988,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.3642752483943892,
+                      "conflict_dot": -0.00015422729418504639,
+                      "certificate_dot": 3.581307234629451e-05,
+                      "alpha": 1.076613119741208
+                    }
+                  ]
+                },
+                {
+                  "block": 4,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.38640090015178,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.740925003125527
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 984,
+                      "nll_sum": 310.94317868929664,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8541666666666666,
+                      "nll": 0.8097478611700434
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.38640090015178,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.740925003125527
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 984,
+                      "nll_sum": 310.94317868929664,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8541666666666666,
+                      "nll": 0.8097478611700434
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.4037002339616222,
+                      "conflict_dot": 0.0007493351418090366,
+                      "certificate_dot": 0.0007851125711313762,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.456621198769191,
+                      "conflict_dot": 0.0020193324759232027,
+                      "certificate_dot": 0.002055074309670554,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.335959691562476,
+                      "conflict_dot": -0.00017174853713297628,
+                      "certificate_dot": 3.5706285546558214e-05,
+                      "alpha": 1.2025091276228472
+                    },
+                    {
+                      "proof_nll": 1.3059040792623926,
+                      "conflict_dot": 0.0007470772338124592,
+                      "certificate_dot": 0.0007827480184577904,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 5,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.3718544285115,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7408744945434428
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 984,
+                      "nll_sum": 310.9166516207079,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8541666666666666,
+                      "nll": 0.8096787802622601
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.3718544285115,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7408744945434428
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 984,
+                      "nll_sum": 310.9166516207079,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8541666666666666,
+                      "nll": 0.8096787802622601
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.1944152454976598,
+                      "conflict_dot": 0.0009060997539860327,
+                      "certificate_dot": 0.0009417350849552041,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4649736833692166,
+                      "conflict_dot": 0.001989417989214076,
+                      "certificate_dot": 0.002025017913657794,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4581810727165772,
+                      "conflict_dot": 0.001501663228956297,
+                      "certificate_dot": 0.0015372277939510388,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4824924362506142,
+                      "conflict_dot": 0.00046518237701843467,
+                      "certificate_dot": 0.0005007116295665863,
+                      "alpha": 0.0
+                    }
+                  ]
+                }
+              ],
+              "elapsed": 5.492357663000007
+            },
+            {
+              "mode": "proof",
+              "weights_file": "calibration-trust-panel0-common-classical-split-proof.npz",
+              "weights_sha256": "e4bf9b4024a7f3846761ce9258a9b31136f482453624aa7e49ff9402c579326e",
+              "kernel_sha256": "eb7076f2a0baf3e1fd397e4ca564ae50aa4c358ec5a40e2f15e00040178dea26",
+              "parameters": [
+                0.0007236100486716745,
+                2.530308939000054e-05,
+                -3.570564021549818e-05,
+                0.0002531566287812619,
+                -0.002134391926605812,
+                -0.0020669514659022803,
+                4.358768394825165e-05,
+                -1.609371678406132e-05,
+                2.9480398627181996e-05,
+                -3.788461779972962e-06,
+                4.211391160153915e-05,
+                4.308435390080867e-06,
+                2.2428613874512009e-07,
+                -1.7383347840722063e-06,
+                1.5938654089873328e-05,
+                4.012043263208088e-05,
+                0.0014477049839396578,
+                4.5369622144831514e-05,
+                0.01341091649344398,
+                0.003981818106980283,
+                4.274695194579594e-05,
+                -0.004488088837384618,
+                -0.0002444980597148573,
+                -4.047809370331233e-05
+              ],
+              "sample_sha256": "426d37496514c1246fded4499d398eae4c56f9ad3bcda01e7f6291af3beef1b7",
+              "attempted_updates": 24,
+              "accepted_updates": 4,
+              "gradient_conflicts": 5,
+              "validation_initial": [
+                {
+                  "words": 288,
+                  "word_hits": 196,
+                  "bit_hits": 751,
+                  "nll_sum": 213.45995241368263,
+                  "word_accuracy": 0.6805555555555556,
+                  "bit_accuracy": 0.8692129629629629,
+                  "nll": 0.7411803903252869
+                },
+                {
+                  "words": 384,
+                  "word_hits": 254,
+                  "bit_hits": 984,
+                  "nll_sum": 311.07723748443846,
+                  "word_accuracy": 0.6614583333333334,
+                  "bit_accuracy": 0.8541666666666666,
+                  "nll": 0.8100969726157251
+                }
+              ],
+              "validation_final": [
+                {
+                  "words": 288,
+                  "word_hits": 196,
+                  "bit_hits": 751,
+                  "nll_sum": 213.3833402787655,
+                  "word_accuracy": 0.6805555555555556,
+                  "bit_accuracy": 0.8692129629629629,
+                  "nll": 0.7409143759679357
+                },
+                {
+                  "words": 384,
+                  "word_hits": 254,
+                  "bit_hits": 985,
+                  "nll_sum": 311.02459667300894,
+                  "word_accuracy": 0.6614583333333334,
+                  "bit_accuracy": 0.8550347222222222,
+                  "nll": 0.8099598871692941
+                }
+              ],
+              "before": {
+                "words": 1536,
+                "word_hits": 1058,
+                "bit_hits": 4012,
+                "nll_sum": 1153.065696669993,
+                "word_accuracy": 0.6888020833333334,
+                "bit_accuracy": 0.8706597222222222,
+                "nll": 0.7506938129361934
+              },
+              "after": {
+                "words": 1536,
+                "word_hits": 1061,
+                "bit_hits": 4013,
+                "nll_sum": 1152.8828463826278,
+                "word_accuracy": 0.6907552083333334,
+                "bit_accuracy": 0.8708767361111112,
+                "nll": 0.7505747697803566
+              },
+              "audit": [
+                {
+                  "block": 0,
+                  "accepted": false,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 197,
+                      "bit_hits": 751,
+                      "nll_sum": 213.4395937598071,
+                      "word_accuracy": 0.6840277777777778,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7411097005548858
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 983,
+                      "nll_sum": 311.6231942527511,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8532986111111112,
+                      "nll": 0.8115187350332059
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.45995241368263,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7411803903252869
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 984,
+                      "nll_sum": 311.07723748443846,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8541666666666666,
+                      "nll": 0.8100969726157251
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.3513427861656409,
+                      "conflict_dot": -0.0010263429781401205,
+                      "certificate_dot": 3.635346284170329e-05,
+                      "alpha": 7.05808262756976
+                    },
+                    {
+                      "proof_nll": 1.6808158372232438,
+                      "conflict_dot": 0.0015140143663960244,
+                      "certificate_dot": 0.0015503895831616426,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.3320713691653667,
+                      "conflict_dot": 0.0022936505591473213,
+                      "certificate_dot": 0.002329336579680253,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.5456153273224935,
+                      "conflict_dot": 0.000481991715307095,
+                      "certificate_dot": 0.0005169219348493463,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 1,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.3833402787655,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7409143759679357
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 985,
+                      "nll_sum": 311.02459667300894,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8550347222222222,
+                      "nll": 0.8099598871692941
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.3833402787655,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7409143759679357
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 985,
+                      "nll_sum": 311.02459667300894,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8550347222222222,
+                      "nll": 0.8099598871692941
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.4902413523758176,
+                      "conflict_dot": 0.0009310937214641717,
+                      "certificate_dot": 0.000967447184305875,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4615107501840603,
+                      "conflict_dot": -5.69417293939611e-05,
+                      "certificate_dot": 3.623396713986081e-05,
+                      "alpha": 0.392875345212476
+                    },
+                    {
+                      "proof_nll": 1.0750652882543736,
+                      "conflict_dot": 0.0003399880907062682,
+                      "certificate_dot": 0.0003762915629360308,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.3299350429816952,
+                      "conflict_dot": 0.001157770987481564,
+                      "certificate_dot": 0.0011942131413960966,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 2,
+                  "accepted": false,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 197,
+                      "bit_hits": 751,
+                      "nll_sum": 213.23287220207382,
+                      "word_accuracy": 0.6840277777777778,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7403919173683119
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 253,
+                      "bit_hits": 984,
+                      "nll_sum": 311.2082228906887,
+                      "word_accuracy": 0.6588541666666666,
+                      "bit_accuracy": 0.8541666666666666,
+                      "nll": 0.8104380804445018
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.3833402787655,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7409143759679357
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 985,
+                      "nll_sum": 311.02459667300894,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8550347222222222,
+                      "nll": 0.8099598871692941
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.272091480097586,
+                      "conflict_dot": 0.001847880959339793,
+                      "certificate_dot": 0.0018840010783520882,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4654959299572416,
+                      "conflict_dot": 0.0003398731297028609,
+                      "certificate_dot": 0.0003753933431482141,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.223233635207682,
+                      "conflict_dot": 0.00035846473746437935,
+                      "certificate_dot": 0.00039376847787678937,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.3342332943442263,
+                      "conflict_dot": 0.00018981227542611402,
+                      "certificate_dot": 0.0002250416373239125,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 3,
+                  "accepted": false,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 197,
+                      "bit_hits": 750,
+                      "nll_sum": 213.35023624682512,
+                      "word_accuracy": 0.6840277777777778,
+                      "bit_accuracy": 0.8680555555555556,
+                      "nll": 0.7407994314125872
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 253,
+                      "bit_hits": 984,
+                      "nll_sum": 311.46375577162246,
+                      "word_accuracy": 0.6588541666666666,
+                      "bit_accuracy": 0.8541666666666666,
+                      "nll": 0.8111035306552669
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.3833402787655,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7409143759679357
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 985,
+                      "nll_sum": 311.02459667300894,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8550347222222222,
+                      "nll": 0.8099598871692941
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.4853647325400279,
+                      "conflict_dot": 0.0007344738561620294,
+                      "certificate_dot": 0.000770593975174325,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4862519238627858,
+                      "conflict_dot": -5.310063988478971e-05,
+                      "certificate_dot": 3.576856389284786e-05,
+                      "alpha": 0.3711404240596836
+                    },
+                    {
+                      "proof_nll": 1.2994384158527885,
+                      "conflict_dot": 0.0012819709499002953,
+                      "certificate_dot": 0.0013177017868144904,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.3536796096925634,
+                      "conflict_dot": -0.0001646675530723313,
+                      "certificate_dot": 3.554535630999794e-05,
+                      "alpha": 1.1581509525198854
+                    }
+                  ]
+                },
+                {
+                  "block": 4,
+                  "accepted": false,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 197,
+                      "bit_hits": 751,
+                      "nll_sum": 213.3203911913317,
+                      "word_accuracy": 0.6840277777777778,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7406958027476795
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 253,
+                      "bit_hits": 985,
+                      "nll_sum": 311.22933897160914,
+                      "word_accuracy": 0.6588541666666666,
+                      "bit_accuracy": 0.8550347222222222,
+                      "nll": 0.8104930702385654
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.3833402787655,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7409143759679357
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 985,
+                      "nll_sum": 311.02459667300894,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8550347222222222,
+                      "nll": 0.8099598871692941
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.4031012753441943,
+                      "conflict_dot": 0.000744208688335324,
+                      "certificate_dot": 0.0007803288073476189,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4549395081085676,
+                      "conflict_dot": 0.0019810272502809997,
+                      "certificate_dot": 0.0020168059947344784,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.3338698962279838,
+                      "conflict_dot": -0.00021088804887993637,
+                      "certificate_dot": 3.51163571616858e-05,
+                      "alpha": 1.5013519761527958
+                    },
+                    {
+                      "proof_nll": 1.3037204951944814,
+                      "conflict_dot": 0.0007341624898485567,
+                      "certificate_dot": 0.0007692115731075466,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 5,
+                  "accepted": false,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 197,
+                      "bit_hits": 750,
+                      "nll_sum": 213.1691755097578,
+                      "word_accuracy": 0.6840277777777778,
+                      "bit_accuracy": 0.8680555555555556,
+                      "nll": 0.7401707482977701
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 253,
+                      "bit_hits": 984,
+                      "nll_sum": 311.1581370919341,
+                      "word_accuracy": 0.6588541666666666,
+                      "bit_accuracy": 0.8541666666666666,
+                      "nll": 0.8103076486769117
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 196,
+                      "bit_hits": 751,
+                      "nll_sum": 213.3833402787655,
+                      "word_accuracy": 0.6805555555555556,
+                      "bit_accuracy": 0.8692129629629629,
+                      "nll": 0.7409143759679357
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 254,
+                      "bit_hits": 985,
+                      "nll_sum": 311.02459667300894,
+                      "word_accuracy": 0.6614583333333334,
+                      "bit_accuracy": 0.8550347222222222,
+                      "nll": 0.8099598871692941
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 1.1938326083020654,
+                      "conflict_dot": 0.0009175156307026526,
+                      "certificate_dot": 0.0009536357497149477,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4530279459321889,
+                      "conflict_dot": 0.0019145616998838605,
+                      "certificate_dot": 0.0019504358904103587,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4834092711091753,
+                      "conflict_dot": 0.0014593304759524931,
+                      "certificate_dot": 0.0014946711412155555,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 1.4778661883531234,
+                      "conflict_dot": 0.0003791066087855973,
+                      "certificate_dot": 0.0004140246537151087,
+                      "alpha": 0.0
+                    }
+                  ]
+                }
+              ],
+              "elapsed": 7.264155707999976
+            }
+          ]
+        },
+        {
+          "arm": "common-product-split",
+          "source_sha256": "ce68966aee4346c944250c6780a58de27df40de5289fe768996895bc4b6717d7",
+          "modes": [
+            {
+              "mode": "primitive",
+              "weights_file": "calibration-trust-panel0-common-product-split-primitive.npz",
+              "weights_sha256": "2299d8f72b52dceda5f4e67012f1b5d5163308a6b5222473d8ffbcf5633fae24",
+              "kernel_sha256": "6253ea5d20b3671a7f6980a381dfd58f84a9b75533a75d16469457c0bca4b9af",
+              "parameters": [
+                0.00037861860167234546,
+                0.0006174463614580956,
+                0.00028852729885754154,
+                0.0008726007643583426,
+                0.0037922771305856167,
+                0.0034674881567541755,
+                7.241343544543927e-06,
+                -3.8557507679443146e-05,
+                7.312639768848228e-06,
+                -2.060039370532794e-05,
+                -1.1165630362060009e-05,
+                4.492940574268415e-06,
+                -1.4085329357211937e-05,
+                9.464208759691303e-06,
+                7.718247294931075e-07,
+                -6.77787049722044e-06,
+                6.283278303762619e-05,
+                1.1061746438437783e-05,
+                -0.0001731551270639882,
+                0.000177365785855739,
+                -1.6607621789358024e-05,
+                -0.00010733150188471824,
+                0.0007654186038311896,
+                -7.019378551802881e-06
+              ],
+              "sample_sha256": "426d37496514c1246fded4499d398eae4c56f9ad3bcda01e7f6291af3beef1b7",
+              "attempted_updates": 24,
+              "accepted_updates": 24,
+              "gradient_conflicts": 0,
+              "validation_initial": [
+                {
+                  "words": 288,
+                  "word_hits": 279,
+                  "bit_hits": 853,
+                  "nll_sum": 35.213617878803745,
+                  "word_accuracy": 0.96875,
+                  "bit_accuracy": 0.9872685185185185,
+                  "nll": 0.12226950652362412
+                },
+                {
+                  "words": 384,
+                  "word_hits": 376,
+                  "bit_hits": 1141,
+                  "nll_sum": 56.04275142584622,
+                  "word_accuracy": 0.9791666666666666,
+                  "bit_accuracy": 0.9904513888888888,
+                  "nll": 0.14594466517147453
+                }
+              ],
+              "validation_final": [
+                {
+                  "words": 288,
+                  "word_hits": 279,
+                  "bit_hits": 853,
+                  "nll_sum": 35.020354854683355,
+                  "word_accuracy": 0.96875,
+                  "bit_accuracy": 0.9872685185185185,
+                  "nll": 0.12159845435653943
+                },
+                {
+                  "words": 384,
+                  "word_hits": 376,
+                  "bit_hits": 1141,
+                  "nll_sum": 55.675884208798834,
+                  "word_accuracy": 0.9791666666666666,
+                  "bit_accuracy": 0.9904513888888888,
+                  "nll": 0.14498928179374695
+                }
+              ],
+              "before": {
+                "words": 1536,
+                "word_hits": 1493,
+                "bit_hits": 4551,
+                "nll_sum": 234.07303925630058,
+                "word_accuracy": 0.9720052083333334,
+                "bit_accuracy": 0.9876302083333334,
+                "nll": 0.152391301599154
+              },
+              "after": {
+                "words": 1536,
+                "word_hits": 1493,
+                "bit_hits": 4551,
+                "nll_sum": 232.60072004370272,
+                "word_accuracy": 0.9720052083333334,
+                "bit_accuracy": 0.9876302083333334,
+                "nll": 0.15143276044511897
+              },
+              "audit": [
+                {
+                  "block": 0,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 35.181179337307675,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12215687269898498
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.9811977748186,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.14578436920525675
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 35.181179337307675,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12215687269898498
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.9811977748186,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.14578436920525675
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.35140132014277037,
+                      "conflict_dot": 0.0013649263456945414,
+                      "certificate_dot": 0.0013848321955662818,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.6365338144713099,
+                      "conflict_dot": 0.0013456723620927165,
+                      "certificate_dot": 0.001365564560894842,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.07810414003406206,
+                      "conflict_dot": 0.0011178460550345037,
+                      "certificate_dot": 0.0011377246163313704,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.4757818428276025,
+                      "conflict_dot": 0.00131361698733766,
+                      "certificate_dot": 0.0013334819246763568,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 1,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 35.14883250178629,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12204455729786906
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.91980861892821,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.14562450161179222
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 35.14883250178629,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12204455729786906
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.91980861892821,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.14562450161179222
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.6160998473637457,
+                      "conflict_dot": 0.0022031767707222974,
+                      "certificate_dot": 0.0022230280976326708,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.17015130669535034,
+                      "conflict_dot": 0.002438680676131503,
+                      "certificate_dot": 0.0024585184061261824,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.13195846227070154,
+                      "conflict_dot": 0.001511978314356754,
+                      "certificate_dot": 0.0015318024609311813,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.08412542112020702,
+                      "conflict_dot": 0.0012805792631916068,
+                      "certificate_dot": 0.0013003898398240626,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 2,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 35.11657700259292,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12193255903678096
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.85858331889786,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.1454650607262965
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 35.11657700259292,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12193255903678096
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.85858331889786,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.1454650607262965
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.21772802960722948,
+                      "conflict_dot": 0.0012365226575159131,
+                      "certificate_dot": 0.0012563196776675396,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.21873977790610438,
+                      "conflict_dot": 0.0012468874627879392,
+                      "certificate_dot": 0.0012666709399027688,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.0957252276755351,
+                      "conflict_dot": 0.0013695984648603573,
+                      "certificate_dot": 0.0013893684123653387,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.5002822275158956,
+                      "conflict_dot": 0.001947949128636606,
+                      "certificate_dot": 0.0019677055599416297,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 3,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 35.084412471963375,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12182087663876172
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.79752123863139,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.14530604489226925
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 35.084412471963375,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12182087663876172
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.79752123863139,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.14530604489226925
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.319439753232201,
+                      "conflict_dot": 0.0009373935251647661,
+                      "certificate_dot": 0.0009571364536626919,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.3315570741815212,
+                      "conflict_dot": 0.0014468924721348145,
+                      "certificate_dot": 0.0014666219112014953,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.24672243839075286,
+                      "conflict_dot": 0.0019372250331146177,
+                      "certificate_dot": 0.0019569409961089274,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.37856899518947196,
+                      "conflict_dot": 0.0024524423736233124,
+                      "certificate_dot": 0.0024721448738871713,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 4,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 35.05233854400467,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12170950883334955
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.73662174519522,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.1451474524614459
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 35.05233854400467,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12170950883334955
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.73662174519522,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.1451474524614459
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.5458351974979954,
+                      "conflict_dot": 0.0011498977119158856,
+                      "certificate_dot": 0.0011695867627742856,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.09866548635194584,
+                      "conflict_dot": 0.0013077474555743907,
+                      "certificate_dot": 0.0013274230703354218,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.09015841120033602,
+                      "conflict_dot": 0.0013325503994372576,
+                      "certificate_dot": 0.001352212591392134,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.30238224953872694,
+                      "conflict_dot": 0.002421811411233056,
+                      "certificate_dot": 0.0024414601936561414,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 5,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 35.020354854683355,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12159845435653943
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.675884208798834,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.14498928179374695
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 35.020354854683355,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12159845435653943
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.675884208798834,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.14498928179374695
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.11005474145044071,
+                      "conflict_dot": 0.0015374363063921886,
+                      "certificate_dot": 0.0015570716925410238,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.1105767796772648,
+                      "conflict_dot": 0.0015981684732523723,
+                      "certificate_dot": 0.0016177904763676968,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.2715019762251687,
+                      "conflict_dot": 0.0017485602091656953,
+                      "certificate_dot": 0.0017681688424714761,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.5925426322916197,
+                      "conflict_dot": 0.0025574227503559273,
+                      "certificate_dot": 0.002577018027059384,
+                      "alpha": 0.0
+                    }
+                  ]
+                }
+              ],
+              "elapsed": 4.918011342999989
+            },
+            {
+              "mode": "proof",
+              "weights_file": "calibration-trust-panel0-common-product-split-proof.npz",
+              "weights_sha256": "f0e9a46134e60c5d4970652e208571c144d1fc5aa38eb14946811b2d320e4d53",
+              "kernel_sha256": "4b683d1fc3829bb8df45cb1b9f6f4ac53f692c20ec15a77db4fab70c794118cd",
+              "parameters": [
+                0.005774630836120743,
+                0.00837645465502873,
+                0.0039994718020930665,
+                0.009056191480838947,
+                0.09061723137018725,
+                0.042631114971206883,
+                0.00010250918670272926,
+                -0.00027767461700267145,
+                0.00014949459132911948,
+                -0.0002908200541331825,
+                -0.00019803776448863947,
+                0.0001266011911348901,
+                -0.00022270348706791008,
+                8.728375411153287e-05,
+                4.737887108221119e-05,
+                -0.00011784064627603588,
+                0.0006535908816408548,
+                0.00011535718369175327,
+                -0.0005676708429360308,
+                0.007186522640527564,
+                -0.0004964245036497843,
+                0.003682913692955065,
+                0.05640803973394795,
+                -8.392482761142787e-05
+              ],
+              "sample_sha256": "426d37496514c1246fded4499d398eae4c56f9ad3bcda01e7f6291af3beef1b7",
+              "attempted_updates": 24,
+              "accepted_updates": 24,
+              "gradient_conflicts": 0,
+              "validation_initial": [
+                {
+                  "words": 288,
+                  "word_hits": 279,
+                  "bit_hits": 853,
+                  "nll_sum": 35.213617878803745,
+                  "word_accuracy": 0.96875,
+                  "bit_accuracy": 0.9872685185185185,
+                  "nll": 0.12226950652362412
+                },
+                {
+                  "words": 384,
+                  "word_hits": 376,
+                  "bit_hits": 1141,
+                  "nll_sum": 56.04275142584622,
+                  "word_accuracy": 0.9791666666666666,
+                  "bit_accuracy": 0.9904513888888888,
+                  "nll": 0.14594466517147453
+                }
+              ],
+              "validation_final": [
+                {
+                  "words": 288,
+                  "word_hits": 280,
+                  "bit_hits": 853,
+                  "nll_sum": 31.572566770053673,
+                  "word_accuracy": 0.9722222222222222,
+                  "bit_accuracy": 0.9872685185185185,
+                  "nll": 0.10962696795157525
+                },
+                {
+                  "words": 384,
+                  "word_hits": 377,
+                  "bit_hits": 1141,
+                  "nll_sum": 49.3967503767207,
+                  "word_accuracy": 0.9817708333333334,
+                  "bit_accuracy": 0.9904513888888888,
+                  "nll": 0.12863737077271017
+                }
+              ],
+              "before": {
+                "words": 1536,
+                "word_hits": 1493,
+                "bit_hits": 4551,
+                "nll_sum": 234.07303925630058,
+                "word_accuracy": 0.9720052083333334,
+                "bit_accuracy": 0.9876302083333334,
+                "nll": 0.152391301599154
+              },
+              "after": {
+                "words": 1536,
+                "word_hits": 1494,
+                "bit_hits": 4549,
+                "nll_sum": 207.0402245185149,
+                "word_accuracy": 0.97265625,
+                "bit_accuracy": 0.9871961805555556,
+                "nll": 0.1347918128375748
+              },
+              "audit": [
+                {
+                  "block": 0,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 34.637900025544795,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12027048619980832
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.04360002134729,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.14334270838892524
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 34.637900025544795,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.12027048619980832
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 376,
+                      "bit_hits": 1141,
+                      "nll_sum": 55.04360002134729,
+                      "word_accuracy": 0.9791666666666666,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.14334270838892524
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.35140132014277037,
+                      "conflict_dot": 0.0013649263456945414,
+                      "certificate_dot": 0.0013848321955662818,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.6349140541602732,
+                      "conflict_dot": 0.0013245250264449957,
+                      "certificate_dot": 0.00134421580067092,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.07747453725933336,
+                      "conflict_dot": 0.0010986774378122528,
+                      "certificate_dot": 0.0011182112322931292,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.4727380730193661,
+                      "conflict_dot": 0.001255773037218099,
+                      "certificate_dot": 0.0012751112722202407,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 1,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 33.89427074448292,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.11768844008501013
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 377,
+                      "bit_hits": 1141,
+                      "nll_sum": 53.656263584771644,
+                      "word_accuracy": 0.9817708333333334,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.13972985308534283
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 33.89427074448292,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.11768844008501013
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 377,
+                      "bit_hits": 1141,
+                      "nll_sum": 53.656263584771644,
+                      "word_accuracy": 0.9817708333333334,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.13972985308534283
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.6104054136327428,
+                      "conflict_dot": 0.002105644596026868,
+                      "certificate_dot": 0.0021247947402302735,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.16412421826363607,
+                      "conflict_dot": 0.0022819042488787774,
+                      "certificate_dot": 0.0023007241350018743,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.12805594923718608,
+                      "conflict_dot": 0.0014174616388612366,
+                      "certificate_dot": 0.0014358872621550705,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.07978641766834457,
+                      "conflict_dot": 0.0011626910477427856,
+                      "certificate_dot": 0.0011808745969360377,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 2,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 33.349306755482544,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.11579620401209217
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 377,
+                      "bit_hits": 1141,
+                      "nll_sum": 52.650553386856586,
+                      "word_accuracy": 0.9817708333333334,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.1371108161116057
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 33.349306755482544,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.11579620401209217
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 377,
+                      "bit_hits": 1141,
+                      "nll_sum": 52.650553386856586,
+                      "word_accuracy": 0.9817708333333334,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.1371108161116057
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.21238841348043372,
+                      "conflict_dot": 0.0011321857517947653,
+                      "certificate_dot": 0.001150171594921146,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.2128656834472609,
+                      "conflict_dot": 0.0011329586659915738,
+                      "certificate_dot": 0.0011507741440310718,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.08995213552056151,
+                      "conflict_dot": 0.00121290734350914,
+                      "certificate_dot": 0.0012305588593283208,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.48733397470953044,
+                      "conflict_dot": 0.001756365596529793,
+                      "certificate_dot": 0.0017738116211232916,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 3,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 32.72524055426497,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.1136293074800867
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 377,
+                      "bit_hits": 1141,
+                      "nll_sum": 51.52430828385153,
+                      "word_accuracy": 0.9817708333333334,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.13417788615586337
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 279,
+                      "bit_hits": 853,
+                      "nll_sum": 32.72524055426497,
+                      "word_accuracy": 0.96875,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.1136293074800867
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 377,
+                      "bit_hits": 1141,
+                      "nll_sum": 51.52430828385153,
+                      "word_accuracy": 0.9817708333333334,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.13417788615586337
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.31088568468531474,
+                      "conflict_dot": 0.0007527047920921137,
+                      "certificate_dot": 0.0007699153389905501,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.3198004822256379,
+                      "conflict_dot": 0.0012475362480052856,
+                      "certificate_dot": 0.0012646527296104044,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.23232359833720345,
+                      "conflict_dot": 0.0016712828218725325,
+                      "certificate_dot": 0.0016882360678746788,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.3591326283158834,
+                      "conflict_dot": 0.0021254853487591204,
+                      "certificate_dot": 0.002142183117171852,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 4,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 280,
+                      "bit_hits": 853,
+                      "nll_sum": 32.184822518094094,
+                      "word_accuracy": 0.9722222222222222,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.1117528559656045
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 377,
+                      "bit_hits": 1141,
+                      "nll_sum": 50.5381382762341,
+                      "word_accuracy": 0.9817708333333334,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.13160973509435964
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 280,
+                      "bit_hits": 853,
+                      "nll_sum": 32.184822518094094,
+                      "word_accuracy": 0.9722222222222222,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.1117528559656045
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 377,
+                      "bit_hits": 1141,
+                      "nll_sum": 50.5381382762341,
+                      "word_accuracy": 0.9817708333333334,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.13160973509435964
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.5290209084044752,
+                      "conflict_dot": 0.0008748021069627422,
+                      "certificate_dot": 0.0008911912953335396,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.09060639275892039,
+                      "conflict_dot": 0.0010923507123332332,
+                      "certificate_dot": 0.0011086602939301621,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.07966973430958389,
+                      "conflict_dot": 0.0010598720200476943,
+                      "certificate_dot": 0.001075999989564008,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.2780608270846442,
+                      "conflict_dot": 0.001963653850942056,
+                      "certificate_dot": 0.001979612621796774,
+                      "alpha": 0.0
+                    }
+                  ]
+                },
+                {
+                  "block": 5,
+                  "accepted": true,
+                  "candidate": [
+                    {
+                      "words": 288,
+                      "word_hits": 280,
+                      "bit_hits": 853,
+                      "nll_sum": 31.572566770053673,
+                      "word_accuracy": 0.9722222222222222,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.10962696795157525
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 377,
+                      "bit_hits": 1141,
+                      "nll_sum": 49.3967503767207,
+                      "word_accuracy": 0.9817708333333334,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.12863737077271017
+                    }
+                  ],
+                  "retained": [
+                    {
+                      "words": 288,
+                      "word_hits": 280,
+                      "bit_hits": 853,
+                      "nll_sum": 31.572566770053673,
+                      "word_accuracy": 0.9722222222222222,
+                      "bit_accuracy": 0.9872685185185185,
+                      "nll": 0.10962696795157525
+                    },
+                    {
+                      "words": 384,
+                      "word_hits": 377,
+                      "bit_hits": 1141,
+                      "nll_sum": 49.3967503767207,
+                      "word_accuracy": 0.9817708333333334,
+                      "bit_accuracy": 0.9904513888888888,
+                      "nll": 0.12863737077271017
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "proof_nll": 0.09659688109735487,
+                      "conflict_dot": 0.0012036088378074294,
+                      "certificate_dot": 0.0012192786793925434,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.09815732869406171,
+                      "conflict_dot": 0.001257064776395121,
+                      "certificate_dot": 0.0012725449435788403,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.2509783682420351,
+                      "conflict_dot": 0.0013744573978349847,
+                      "certificate_dot": 0.0013897325776938436,
+                      "alpha": 0.0
+                    },
+                    {
+                      "proof_nll": 0.5569223307276114,
+                      "conflict_dot": 0.001992450364331497,
+                      "certificate_dot": 0.0020075316029068593,
+                      "alpha": 0.0
+                    }
+                  ]
+                }
+              ],
+              "elapsed": 3.807491759999948
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
