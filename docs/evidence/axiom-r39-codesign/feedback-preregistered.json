@@ -1,0 +1,4 @@
+{
+  "scope": "Counterexample-guided schedule synthesis on first resource-ranked shortened geometry, starting at its hook-aware depth-nine schedule with one memory basis certified >=5 and an actual weight-four witness in the other.",
+  "procedure": "At most 12 iterations. Enumerate all equal-detector/different-logical collisions and retain compatible distinct-location witnesses. For each CNOT ancilla hook contributing to such a witness, extract relative gate order after the fault anchor. Add an exact clause forbidding the simultaneous observed hook suffix pattern over the witness. This is a conservative structural search restriction; the new schedule is independently checked rather than inferred safe. Fixed depth 9 and all prior code-derived hook constraints, previous solution hints, 2 deterministic seconds / 20 wall seconds per solve. Stop at certified >=5 both bases, no new applicable clauses, or bounded solver refusal. Preserve every negative row."
+}
