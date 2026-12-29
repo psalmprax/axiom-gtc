@@ -83,14 +83,17 @@ def _substitute(lit,repl):
 
 def _chart(m,rows,high=True):
     """Terminal affine solution, with independently checked rank and image."""
-    piv={}
-    for v in rows:
+    piv={};witness={}
+    for j,v in enumerate(rows):
+        combination=1<<j
         while v&~1:
             mask=v&~1
             q=mask.bit_length()-1 if high else (mask&-mask).bit_length()-1
-            if q not in piv:piv[q]=v;break
-            v^=piv[q]
-        if v==1:return None
+            if q not in piv:piv[q]=v;witness[q]=combination;break
+            v^=piv[q];combination^=witness[q]
+        if v==1:
+            if _xor(rows[i] for i in _bits(combination))!=1:raise AssertionError("contradiction certificate")
+            return None
     free=tuple(i for i in range(1,m+1) if i not in piv)
     r={j:1<<(k+1) for k,j in enumerate(free)}
     for q in sorted(piv,reverse=not high):

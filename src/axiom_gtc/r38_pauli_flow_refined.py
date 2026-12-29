@@ -240,3 +240,53 @@ def expectation_flow_refined(n,gates,observable,*,basis=0,max_table_entries=1<<1
     if not all(map(math.isfinite,(r,i,e))) or abs(i)>e or lo>hi or hi-lo>2*tolerance:
         return dict(admitted=False,reason="certified numeric width",estimate=r,imaginary=i,error_bound=e,**metrics)
     return dict(admitted=True,estimate=(lo+hi)*.5,lower=lo,upper=hi,imaginary=i,error_bound=e,**metrics)
+
+def expectation_flow_portfolio(n,gates,observable,*,basis=0,max_table_entries=1<<16,
+                               max_live_entries=1<<19,max_work=12_000_000,tolerance=1e-8):
+    """Locality-priority R38-C: bound portfolio overhead without fitted values."""
+    if type(n) is not int or not 1<=n<=256 or type(basis) is not int or not 0<=basis<1<<n:
+        raise ValueError("width or basis")
+    if len(observable)!=2 or any(type(x) is not int or not 0<=x<1<<n for x in observable):raise ValueError("observable")
+    if not (0<tolerance<=1 and 2<=max_table_entries<=1<<20 and max_table_entries<=max_live_entries<=1<<22 and 1<=max_work<=100_000_000):
+        raise ValueError("resource limits")
+    gates=tuple(gates)
+    if len(gates)>20_000:raise ValueError("gate cap")
+    m,trace,rows=_trace(n,gates,observable,basis)
+    if m>1024:return dict(admitted=False,reason="history cap",branches=m)
+    default=[("global","terminal-high",7),("global","terminal-low",7),("global","terminal-high",4),
+             ("rolling-1","local",4),("rolling-2","local",4),("global","local",4)]
+    if m>64:default=default[3:5]+default[:3]+default[5:]
+    options=[];attempts=0
+    for mode,c,width in default:
+        attempts+=1
+        if mode=="global":mr,tr,rr,br=m,trace,rows,m
+        else:mr,tr,rr,br=_trace_rolling(n,gates,observable,basis,int(mode[-1]))
+        if mr>4096:continue
+        g=_recipes(mr,tr,rr,c,width)
+        if g is None or g is False:
+            return dict(admitted=True,estimate=0.,lower=0.,upper=0.,branches=m,free=0,auxiliaries=0,
+                chart="inconsistent terminal or zero factor",peak_live_entries=0,peak_table_entries=0,estimated_ring_products=0,candidate_plans=attempts)
+        try:p=_fast_plan(g.scopes,max_table_entries,max_live_entries,max_work,"degree")
+        except SeparatorLimit:continue
+        work=p.metrics["estimated_ring_products"]
+        options.append((work,p.metrics["peak_live_entries"],mode,c,width,g,p,br))
+        if work<=250_000 and p.metrics["peak_separator_width"]<=12:break
+    if not options:return dict(admitted=False,reason="separator cap",branches=m,candidate_plans=attempts)
+    _,_,mode,c,width,g,p,br=min(options,key=lambda x:x[:5])
+    metrics={**p.metrics,"branches":br,"free":g.free,"auxiliaries":g.aux,"chart":c,"local_width":width,
+        "mode":mode,"candidate_plans":attempts,"certificate":p.certificate["sha256"],
+        "rolling_variables":g.variables-br}
+    try:r,i,e=_contract(_tables(g),p)
+    except (FloatingPointError,OverflowError):return dict(admitted=False,reason="arithmetic overflow",**metrics)
+    lo=max(-1.,math.nextafter(r-e,-math.inf));hi=min(1.,math.nextafter(r+e,math.inf))
+    if not all(map(math.isfinite,(r,i,e))) or abs(i)>e or lo>hi or hi-lo>2*tolerance:
+        return dict(admitted=False,reason="certified numeric width",estimate=r,imaginary=i,error_bound=e,**metrics)
+    return dict(admitted=True,estimate=(lo+hi)*.5,lower=lo,upper=hi,imaginary=i,error_bound=e,**metrics)
+
+def observables_flow(n,gates,observables,**limits):
+    """Explicit opt-in typed readout batch, with per-query documented caps."""
+    gates=tuple(gates);observables=tuple(observables)
+    if not 1<=len(observables)<=64:raise ValueError("bounded 1..64 query batch")
+    values=[expectation_flow_portfolio(n,gates,q,**limits) for q in observables]
+    return dict(admitted=all(v["admitted"] for v in values),results=values,
+                selected_route="certified_native_pauli_flow",scope="Pauli expectations for basis input; not full state")

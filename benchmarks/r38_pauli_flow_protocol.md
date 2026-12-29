@@ -40,3 +40,17 @@ looking at expectation values. If global charts are expensive or refuse, try
 rolling parity materialization on native wire updates (support limits 1, 2).
 Use the same caps and existing frozen cases for diagnostics, then all six
 untouched holdout seeds. No positive B results existed at preregistration.
+
+## C: locality-priority resource policy (post B diagnostics)
+
+B's 64-wire timeout was planning, not a contraction failure. A diagnostic
+explicit rolling degree-only chart admitted all three 64-wire dense queries
+with 1,024–2,048-entry separators. C prioritizes the rolling chart whenever
+more than 64 genuine noncommuting history variables remain; the policy
+reflects the known graph-planning scaling, not reference answers. A
+250,000-work/width-12 cheap acceptance rule prevents spending more to find a
+slightly cheaper chart on a large graph. For every other case try the same
+fixed list of global/rolling charts, degree-only; no answer-based selection.
+Retain C's losses and refusals, replay prior panels, then run fresh 38200..38205
+tree seeds with unchanged C. Add independent opt_einsum native gate matrix
+reference and exact tree bond-message contraction; these are supplemental.
