@@ -1,0 +1,2479 @@
+{
+  "panel": "holdout",
+  "budget": 8192,
+  "references": false,
+  "rows": [
+    {
+      "seed": 40100,
+      "n": 12,
+      "family": "non-tree",
+      "queries": 15,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 15,
+          "seconds": 0.110306047999984,
+          "values": [
+            -0.0014530648512122864,
+            0.0032947774263744193,
+            -0.0002523282157278661,
+            0.05104234298940006,
+            0.3973882581380112,
+            -0.010071040447942905,
+            0.5140413771088228,
+            0.023772505543787514,
+            0.06986063853143887,
+            -0.2334544612714583,
+            -0.02145075484723003,
+            -0.05037731418515195,
+            0.0,
+            -0.03971001465299206,
+            0.34081332694867966
+          ],
+          "intervals": [
+            [
+              -0.0014530648512138102,
+              -0.0014530648512107627
+            ],
+            [
+              0.0032947774263738456,
+              0.003294777426374993
+            ],
+            [
+              -0.00025232821572874,
+              -0.00025232821572699217
+            ],
+            [
+              0.051042342989398665,
+              0.051042342989401454
+            ],
+            [
+              0.39738825813800244,
+              0.39738825813802
+            ],
+            [
+              -0.01007104044794345,
+              -0.01007104044794236
+            ],
+            [
+              0.5140413771088201,
+              0.5140413771088255
+            ],
+            [
+              0.02377250554377975,
+              0.02377250554379528
+            ],
+            [
+              0.06986063853143236,
+              0.06986063853144538
+            ],
+            [
+              -0.23345446127146377,
+              -0.23345446127145283
+            ],
+            [
+              -0.021450754847230337,
+              -0.021450754847229726
+            ],
+            [
+              -0.05037731418515375,
+              -0.050377314185150145
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.039710014652992426,
+              -0.03971001465299169
+            ],
+            [
+              0.3408133269486759,
+              0.34081332694868344
+            ]
+          ],
+          "rss_kib": 32472,
+          "peak_live_entries": 4401,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 128647
+        },
+        "r40": {
+          "status": "ok",
+          "admitted": 15,
+          "seconds": 0.12250757199990403,
+          "values": [
+            -0.0014530648512122866,
+            0.0032947774263744124,
+            -0.0002523282157278628,
+            0.05104234298940006,
+            0.3973882581380112,
+            -0.010071040447942891,
+            0.5140413771088229,
+            0.023772505543787556,
+            0.06986063853143892,
+            -0.23345446127145833,
+            -0.021450754847230028,
+            -0.050377314185151935,
+            0.0,
+            -0.03971001465299205,
+            0.3408133269486792
+          ],
+          "intervals": [
+            [
+              -0.0014530648521539971,
+              -0.0014530648502705762
+            ],
+            [
+              0.0032947774254327017,
+              0.003294777427316123
+            ],
+            [
+              -0.00025232821666957303,
+              -0.00025232821478615253
+            ],
+            [
+              0.051042342989399025,
+              0.05104234298940109
+            ],
+            [
+              0.3973882581380058,
+              0.3973882581380166
+            ],
+            [
+              -0.010071040448884603,
+              -0.010071040447001179
+            ],
+            [
+              0.5140413771088169,
+              0.5140413771088289
+            ],
+            [
+              0.02377250554378382,
+              0.023772505543791293
+            ],
+            [
+              0.06986063853143143,
+              0.06986063853144642
+            ],
+            [
+              -0.23345446127146413,
+              -0.23345446127145253
+            ],
+            [
+              -0.021450754847230368,
+              -0.021450754847229688
+            ],
+            [
+              -0.050377314186093654,
+              -0.050377314184210216
+            ],
+            [
+              -7.41e-321,
+              7.41e-321
+            ],
+            [
+              -0.0397100146529926,
+              -0.0397100146529915
+            ],
+            [
+              0.34081332694773747,
+              0.34081332694962096
+            ]
+          ],
+          "rss_kib": 32052,
+          "peak_live_entries": 4127,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 332424,
+          "native": true,
+          "attempts": [
+            {
+              "queries": 6,
+              "admitted": 6,
+              "retained_gates": 74,
+              "mode": "inplace-shared-affine",
+              "peak_live_entries": 4127,
+              "peak_table_entries": 4096,
+              "estimated_ring_products": 319488,
+              "rank": 12,
+              "state_error": 1.5885694932501244e-14,
+              "query_chunks": [
+                6
+              ]
+            },
+            {
+              "queries": 2,
+              "admitted": 2,
+              "retained_gates": 50,
+              "mode": "global",
+              "peak_live_entries": 47,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 172,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                2
+              ],
+              "certificate": "b8280211fdf51d9ef2c530c15e4d31e62b01a82383af755c5635555348089cc0",
+              "branches": 13,
+              "variables": 13,
+              "input_recipes": 15,
+              "compact_wires": 12,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 2,
+              "admitted": 2,
+              "retained_gates": 35,
+              "mode": "global",
+              "peak_live_entries": 63,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 516,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                2
+              ],
+              "certificate": "510452e83c7a22b97599d504e6fd5acab55914282db48d6be59163bc682fccc4",
+              "branches": 15,
+              "variables": 15,
+              "input_recipes": 20,
+              "compact_wires": 11,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 5,
+              "admitted": 5,
+              "retained_gates": 56,
+              "mode": "global",
+              "peak_live_entries": 671,
+              "peak_table_entries": 320,
+              "estimated_ring_products": 12248,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                5
+              ],
+              "certificate": "ae60961a739b0a614c596853dd136db33b963663c7176d3dae2985db813c8fd3",
+              "branches": 25,
+              "variables": 25,
+              "input_recipes": 34,
+              "compact_wires": 12,
+              "candidate_plans": 1
+            }
+          ]
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 15,
+          "seconds": 0.2593763030000673,
+          "values": [
+            -0.001453064851212287,
+            0.0032947774263744315,
+            -0.00025232821572786104,
+            0.05104234298940006,
+            0.3973882581380112,
+            -0.010071040447942919,
+            0.5140413771088229,
+            0.023772505543787556,
+            0.06986063853143892,
+            -0.23345446127145833,
+            -0.021450754847230028,
+            -0.05037731418515197,
+            0.0,
+            -0.03971001465299205,
+            0.3408133269486798
+          ],
+          "intervals": [
+            [
+              -0.0014530648521539975,
+              -0.0014530648502705766
+            ],
+            [
+              0.0032947774254327208,
+              0.003294777427316142
+            ],
+            [
+              -0.0002523282166695713,
+              -0.0002523282147861508
+            ],
+            [
+              0.051042342989398665,
+              0.051042342989401454
+            ],
+            [
+              0.397388258137999,
+              0.3973882581380234
+            ],
+            [
+              -0.01007104044888463,
+              -0.010071040447001207
+            ],
+            [
+              0.5140413771087977,
+              0.5140413771088481
+            ],
+            [
+              0.023772505543781526,
+              0.023772505543793586
+            ],
+            [
+              0.06986063853141819,
+              0.06986063853145966
+            ],
+            [
+              -0.23345446127147118,
+              -0.23345446127144548
+            ],
+            [
+              -0.02145075484723056,
+              -0.021450754847229497
+            ],
+            [
+              -0.05037731418609369,
+              -0.05037731418421025
+            ],
+            [
+              -3.5054e-320,
+              3.5054e-320
+            ],
+            [
+              -0.03971001465299401,
+              -0.039710014652990094
+            ],
+            [
+              0.340813326947738,
+              0.3408133269496215
+            ]
+          ],
+          "rss_kib": 32984,
+          "peak_live_entries": 4096,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 332424
+        }
+      }
+    },
+    {
+      "seed": 40101,
+      "n": 16,
+      "family": "non-tree",
+      "queries": 15,
+      "routes": {
+        "r38": {
+          "status": "refused",
+          "admitted": 12,
+          "seconds": 0.907610924000096,
+          "values": [
+            null,
+            null,
+            null,
+            0.00017263485797641318,
+            0.01711423452985538,
+            0.22714079296532896,
+            -0.02760815933167646,
+            0.0053882970570606715,
+            -0.014383759943541435,
+            0.0012476916386044842,
+            -0.00805769643977585,
+            0.010567619297816572,
+            0.04653639971579619,
+            0.03114841227948683,
+            -0.006701728899619192
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.0001726348579759378,
+              0.00017263485797688858
+            ],
+            [
+              0.017114234529845257,
+              0.017114234529865505
+            ],
+            [
+              0.22714079296531395,
+              0.22714079296534398
+            ],
+            [
+              -0.027608159331680628,
+              -0.027608159331672294
+            ],
+            [
+              0.005388297057057794,
+              0.005388297057063549
+            ],
+            [
+              -0.014383759943542183,
+              -0.014383759943540688
+            ],
+            [
+              0.0012476916386034227,
+              0.0012476916386055456
+            ],
+            [
+              -0.008057696439777856,
+              -0.008057696439773845
+            ],
+            [
+              0.010567619297811633,
+              0.01056761929782151
+            ],
+            [
+              0.046536399715793784,
+              0.0465363997157986
+            ],
+            [
+              0.031148412279482084,
+              0.031148412279491576
+            ],
+            [
+              -0.00670172889962112,
+              -0.006701728899617264
+            ]
+          ],
+          "rss_kib": 33628,
+          "peak_live_entries": 5655,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 278097
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 12,
+          "seconds": 2.3101626510000415,
+          "values": [
+            null,
+            null,
+            null,
+            0.00017263485797641318,
+            0.01711423452985538,
+            0.22714079296532896,
+            -0.02760815933167646,
+            0.005388297057060669,
+            -0.014383759943541428,
+            0.001247691638604487,
+            -0.008057696439775856,
+            0.01056761929781657,
+            0.04653639971579618,
+            0.031148412279486844,
+            -0.006701728899619192
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.0001726348579759378,
+              0.00017263485797688858
+            ],
+            [
+              0.017114234529845257,
+              0.017114234529865505
+            ],
+            [
+              0.22714079296531395,
+              0.22714079296534398
+            ],
+            [
+              -0.027608159331680628,
+              -0.027608159331672294
+            ],
+            [
+              0.0053882970570578856,
+              0.005388297057063452
+            ],
+            [
+              -0.014383759943542919,
+              -0.014383759943539938
+            ],
+            [
+              0.0012476916386033085,
+              0.0012476916386056655
+            ],
+            [
+              -0.008057696439777823,
+              -0.008057696439773889
+            ],
+            [
+              0.010567619297811187,
+              0.010567619297821953
+            ],
+            [
+              0.04653639971579161,
+              0.046536399715800744
+            ],
+            [
+              0.031148412279482052,
+              0.031148412279491635
+            ],
+            [
+              -0.00670172889962112,
+              -0.006701728899617264
+            ]
+          ],
+          "rss_kib": 34720,
+          "peak_live_entries": 4716,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 269576
+        },
+        "r40": {
+          "status": "refused",
+          "admitted": 14,
+          "seconds": 2.549085127000012,
+          "values": [
+            -0.007175282610011572,
+            -0.00027052831154578333,
+            null,
+            0.00017263485797641286,
+            0.017114234529855395,
+            0.22714079296532896,
+            -0.02760815933167647,
+            0.005388297057060669,
+            -0.014383759943541428,
+            0.001247691638604485,
+            -0.008057696439775856,
+            0.010567619297816563,
+            0.04653639971579618,
+            0.03114841227948683,
+            -0.006701728899619192
+          ],
+          "intervals": [
+            [
+              -0.007175282610018714,
+              -0.0071752826100044305
+            ],
+            [
+              -0.0002705283115496567,
+              -0.00027052831154190997
+            ],
+            null,
+            [
+              0.00017263485797600894,
+              0.00017263485797681678
+            ],
+            [
+              0.01711423452985041,
+              0.01711423452986038
+            ],
+            [
+              0.22714079296532222,
+              0.2271407929653357
+            ],
+            [
+              -0.027608159331679247,
+              -0.027608159331673696
+            ],
+            [
+              0.00538829705705885,
+              0.005388297057062488
+            ],
+            [
+              -0.014383759943542226,
+              -0.01438375994354063
+            ],
+            [
+              0.0012476916386039054,
+              0.0012476916386050647
+            ],
+            [
+              -0.008057696439776873,
+              -0.00805769643977484
+            ],
+            [
+              0.010567619297812591,
+              0.010567619297820536
+            ],
+            [
+              0.04653639971579338,
+              0.046536399715798975
+            ],
+            [
+              0.031148412279483423,
+              0.031148412279490237
+            ],
+            [
+              -0.006701728899620629,
+              -0.006701728899617755
+            ]
+          ],
+          "rss_kib": 34228,
+          "peak_live_entries": 6821,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 5368802,
+          "native": true,
+          "attempts": [
+            {
+              "queries": 7,
+              "admitted": 0,
+              "retained_gates": 137,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 16
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 137,
+              "mode": "sparse-1-sliced",
+              "peak_live_entries": 2152,
+              "peak_table_entries": 1024,
+              "estimated_ring_products": 3834368,
+              "cut_variables": [
+                35,
+                21,
+                28,
+                10,
+                9,
+                6
+              ],
+              "slices": 64,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "c2b9231e9c519646f927c30adf24b55a47990de3dcf135c3956e7a97a7d15480",
+              "branches": 58,
+              "variables": 91,
+              "input_recipes": 134,
+              "variables_before": 217,
+              "variables_after": 91,
+              "eliminated_constraints": 126,
+              "factor_count_before": 273,
+              "factor_count_after": 147,
+              "planning_steps": 245,
+              "compact_wires": 16,
+              "candidate_plans": 3
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 137,
+              "mode": "sparse-2-sliced",
+              "peak_live_entries": 6821,
+              "peak_table_entries": 4096,
+              "estimated_ring_products": 1375544,
+              "cut_variables": [
+                17,
+                4,
+                3
+              ],
+              "slices": 8,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "269ba87e342c8f6618600c121ec7e3ad790989594c7c4537bbb8cb204ebd53b6",
+              "branches": 52,
+              "variables": 67,
+              "input_recipes": 152,
+              "variables_before": 119,
+              "variables_after": 67,
+              "eliminated_constraints": 52,
+              "factor_count_before": 175,
+              "factor_count_after": 123,
+              "planning_steps": 91,
+              "compact_wires": 16,
+              "candidate_plans": 3
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 137,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 16
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 102,
+              "mode": "sparse-1",
+              "peak_live_entries": 383,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 6892,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "cc142fd38a35dce22a261e4a7ab81217ad2042074201a69866ce501040549ac3",
+              "branches": 35,
+              "variables": 33,
+              "input_recipes": 63,
+              "variables_before": 111,
+              "variables_after": 33,
+              "eliminated_constraints": 78,
+              "factor_count_before": 157,
+              "factor_count_after": 79,
+              "planning_steps": 140,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 98,
+              "mode": "sparse-1",
+              "peak_live_entries": 1375,
+              "peak_table_entries": 512,
+              "estimated_ring_products": 24855,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "44b4c759d1eb279ca73d68b1dce3360378e07a0dfc557024025361420bc7e5ce",
+              "branches": 34,
+              "variables": 40,
+              "input_recipes": 69,
+              "variables_before": 117,
+              "variables_after": 40,
+              "eliminated_constraints": 77,
+              "factor_count_before": 163,
+              "factor_count_after": 86,
+              "planning_steps": 153,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 100,
+              "mode": "global",
+              "peak_live_entries": 303,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 7088,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "1d52208f73459c6ce302d4e8642a934b58313f19b7569b6e38df364b0812c850",
+              "branches": 27,
+              "variables": 27,
+              "input_recipes": 47,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 110,
+              "mode": "sparse-1",
+              "peak_live_entries": 319,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 6505,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "3569e95608625918d32c0fc527e3f6e63490b2176f72831d801a83eea2eebf08",
+              "branches": 33,
+              "variables": 32,
+              "input_recipes": 60,
+              "variables_before": 105,
+              "variables_after": 32,
+              "eliminated_constraints": 73,
+              "factor_count_before": 154,
+              "factor_count_after": 81,
+              "planning_steps": 139,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 2,
+              "admitted": 2,
+              "retained_gates": 79,
+              "mode": "global",
+              "peak_live_entries": 1695,
+              "peak_table_entries": 512,
+              "estimated_ring_products": 27744,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                2
+              ],
+              "certificate": "c14394f4e69fa5b66bd8fc24da9e767810ff069d75d8fcefd3e27ab8011be3d5",
+              "branches": 28,
+              "variables": 28,
+              "input_recipes": 48,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 5,
+              "admitted": 5,
+              "retained_gates": 106,
+              "mode": "sparse-1",
+              "peak_live_entries": 4895,
+              "peak_table_entries": 2560,
+              "estimated_ring_products": 84272,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                5
+              ],
+              "certificate": "5df51dc49d469b7a8743551d57c94a6aba90da96d5c40b691f91b976368c03df",
+              "branches": 39,
+              "variables": 39,
+              "input_recipes": 65,
+              "variables_before": 121,
+              "variables_after": 39,
+              "eliminated_constraints": 82,
+              "factor_count_before": 167,
+              "factor_count_after": 85,
+              "planning_steps": 144,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 72,
+              "mode": "global",
+              "peak_live_entries": 163,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 1534,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "beb45c2a575f750da0363f8ad02fab203630e60df6d6b245a4174cf575bbaf24",
+              "branches": 22,
+              "variables": 22,
+              "input_recipes": 26,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 40102,
+      "n": 24,
+      "family": "non-tree",
+      "queries": 15,
+      "routes": {
+        "r39": {
+          "status": "refused",
+          "admitted": 13,
+          "seconds": 0.8525882769999953,
+          "values": [
+            3.029569796973225e-06,
+            null,
+            null,
+            0.45009767484569235,
+            0.0025998635158862027,
+            -0.032932062051273664,
+            0.3504632313506461,
+            -0.011425174077804828,
+            -0.16633563666223175,
+            -0.09704313793936105,
+            0.6152288658332129,
+            -0.10377624333119435,
+            -0.16501680910633879,
+            0.3444045379185503,
+            0.3301443811333795
+          ],
+          "intervals": [
+            [
+              3.029569796950734e-06,
+              3.0295697969957163e-06
+            ],
+            null,
+            null,
+            [
+              0.45009767484568247,
+              0.45009767484570223
+            ],
+            [
+              0.002599863515884567,
+              0.0025998635158878385
+            ],
+            [
+              -0.03293206205127512,
+              -0.03293206205127221
+            ],
+            [
+              0.3504632313506335,
+              0.3504632313506587
+            ],
+            [
+              -0.01142517407780643,
+              -0.011425174077803227
+            ],
+            [
+              -0.1663356366622417,
+              -0.16633563666222181
+            ],
+            [
+              -0.09704313793936586,
+              -0.09704313793935623
+            ],
+            [
+              0.6152288658331991,
+              0.6152288658332267
+            ],
+            [
+              -0.10377624333119673,
+              -0.10377624333119198
+            ],
+            [
+              -0.1650168091063536,
+              -0.16501680910632396
+            ],
+            [
+              0.34440453791853404,
+              0.34440453791856657
+            ],
+            [
+              0.3301443811333631,
+              0.33014438113339595
+            ]
+          ],
+          "rss_kib": 34716,
+          "peak_live_entries": 3343,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 67999
+        },
+        "r38": {
+          "status": "refused",
+          "admitted": 13,
+          "seconds": 1.1537226660000215,
+          "values": [
+            3.029569796973225e-06,
+            null,
+            null,
+            0.45009767484569235,
+            0.0025998635158862027,
+            -0.032932062051273664,
+            0.3504632313506461,
+            -0.01142517407780483,
+            -0.16633563666223175,
+            -0.09704313793936105,
+            0.6152288658332129,
+            -0.10377624333119435,
+            -0.16501680910633879,
+            0.3444045379185503,
+            0.33014438113337957
+          ],
+          "intervals": [
+            [
+              3.029569796950734e-06,
+              3.0295697969957163e-06
+            ],
+            null,
+            null,
+            [
+              0.45009767484568786,
+              0.45009767484569685
+            ],
+            [
+              0.002599863515884567,
+              0.0025998635158878385
+            ],
+            [
+              -0.03293206205127512,
+              -0.03293206205127221
+            ],
+            [
+              0.3504632313506377,
+              0.3504632313506545
+            ],
+            [
+              -0.011425174077806334,
+              -0.011425174077803326
+            ],
+            [
+              -0.16633563666224055,
+              -0.16633563666222295
+            ],
+            [
+              -0.09704313793936586,
+              -0.09704313793935623
+            ],
+            [
+              0.6152288658331991,
+              0.6152288658332267
+            ],
+            [
+              -0.10377624333119673,
+              -0.10377624333119198
+            ],
+            [
+              -0.1650168091063536,
+              -0.16501680910632396
+            ],
+            [
+              0.34440453791853404,
+              0.34440453791856657
+            ],
+            [
+              0.33014438113336453,
+              0.3301443811333946
+            ]
+          ],
+          "rss_kib": 33560,
+          "peak_live_entries": 3343,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 61045
+        },
+        "r40": {
+          "status": "ok",
+          "admitted": 15,
+          "seconds": 0.8475338440000542,
+          "values": [
+            3.0295697969732263e-06,
+            0.00011472953555674513,
+            1.0021910830542097e-05,
+            0.45009767484569235,
+            0.0025998635158862027,
+            -0.032932062051273664,
+            0.3504632313506461,
+            -0.011425174077804828,
+            -0.16633563666223175,
+            -0.09704313793936105,
+            0.6152288658332129,
+            -0.10377624333119435,
+            -0.16501680910633879,
+            0.3444045379185503,
+            0.3301443811333795
+          ],
+          "intervals": [
+            [
+              3.0295697969623818e-06,
+              3.029569796984071e-06
+            ],
+            [
+              0.00011472953555642681,
+              0.00011472953555706345
+            ],
+            [
+              1.0021910830495802e-05,
+              1.0021910830588393e-05
+            ],
+            [
+              0.45009767484568886,
+              0.45009767484569585
+            ],
+            [
+              0.002599863515885004,
+              0.0025998635158874014
+            ],
+            [
+              -0.03293206205127483,
+              -0.0329320620512725
+            ],
+            [
+              0.3504632313506416,
+              0.3504632313506506
+            ],
+            [
+              -0.01142517407780593,
+              -0.011425174077803727
+            ],
+            [
+              -0.166335636662236,
+              -0.1663356366622275
+            ],
+            [
+              -0.09704313793936431,
+              -0.09704313793935779
+            ],
+            [
+              0.615228865833206,
+              0.6152288658332198
+            ],
+            [
+              -0.10377624333119623,
+              -0.10377624333119248
+            ],
+            [
+              -0.1650168091063461,
+              -0.16501680910633146
+            ],
+            [
+              0.34440453791854203,
+              0.3444045379185586
+            ],
+            [
+              0.33014438113337236,
+              0.3301443811333867
+            ]
+          ],
+          "rss_kib": 33936,
+          "peak_live_entries": 6948,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 2222491,
+          "native": true,
+          "attempts": [
+            {
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 150,
+              "mode": "sparse-1-sliced",
+              "peak_live_entries": 6948,
+              "peak_table_entries": 4096,
+              "estimated_ring_products": 2209740,
+              "cut_variables": [
+                20,
+                11
+              ],
+              "slices": 4,
+              "query_chunks": [
+                1,
+                1,
+                1
+              ],
+              "certificate": "0d4f958c280e9bec2e93b0cdea2aa9ccac744302267f61904fb95722c2902b77",
+              "branches": 72,
+              "variables": 96,
+              "input_recipes": 153,
+              "variables_before": 238,
+              "variables_after": 96,
+              "eliminated_constraints": 142,
+              "factor_count_before": 309,
+              "factor_count_after": 167,
+              "planning_steps": 266,
+              "compact_wires": 24,
+              "candidate_plans": 3
+            },
+            {
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 39,
+              "mode": "global",
+              "peak_live_entries": 49,
+              "peak_table_entries": 12,
+              "estimated_ring_products": 234,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                3
+              ],
+              "certificate": "2f4b0f09dcb38649727284848ee261c5941d3a6849448c36f8e97e47a8b7ec41",
+              "branches": 12,
+              "variables": 12,
+              "input_recipes": 14,
+              "compact_wires": 14,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 68,
+              "mode": "global",
+              "peak_live_entries": 47,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 377,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "9f2ae203965f06889643897d01d92b19742ae84209c5cd52f9c6101c31b87bb0",
+              "branches": 22,
+              "variables": 22,
+              "input_recipes": 29,
+              "compact_wires": 21,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 2,
+              "admitted": 2,
+              "retained_gates": 40,
+              "mode": "global",
+              "peak_live_entries": 79,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 1080,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                2
+              ],
+              "certificate": "bfb4d58e3f2c11b6f0c8106089b3bf2a674a5a60d159b9e04577432e031d3a86",
+              "branches": 19,
+              "variables": 19,
+              "input_recipes": 24,
+              "compact_wires": 12,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 2,
+              "admitted": 2,
+              "retained_gates": 65,
+              "mode": "global",
+              "peak_live_entries": 439,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 9366,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                2
+              ],
+              "certificate": "f713f1d47a3c449c852c691f8d6bdc258652c83b3008f0f6d96e1fb707d90a73",
+              "branches": 24,
+              "variables": 24,
+              "input_recipes": 30,
+              "compact_wires": 21,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 49,
+              "mode": "global",
+              "peak_live_entries": 47,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 236,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "76194cff6325c69f6036c38ef5cf1bf25fca478ba79cad86a5e7aa4ca1ca5026",
+              "branches": 15,
+              "variables": 15,
+              "input_recipes": 15,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 32,
+              "mode": "global",
+              "peak_live_entries": 43,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 178,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "8903a9b5dadc480728fb2ff0c8af1f739f0855c2bb651891b2db7ebb0e81431f",
+              "branches": 12,
+              "variables": 12,
+              "input_recipes": 12,
+              "compact_wires": 12,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 2,
+              "admitted": 2,
+              "retained_gates": 66,
+              "mode": "global",
+              "peak_live_entries": 79,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 1280,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                2
+              ],
+              "certificate": "7cdbf85a8eeb695700f100c1eae32f38264d5bc79842161918026696544d3413",
+              "branches": 24,
+              "variables": 24,
+              "input_recipes": 31,
+              "compact_wires": 18,
+              "candidate_plans": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 40103,
+      "n": 32,
+      "family": "non-tree",
+      "queries": 15,
+      "routes": {
+        "r38": {
+          "status": "refused",
+          "admitted": 12,
+          "seconds": 2.107687515000066,
+          "values": [
+            null,
+            null,
+            null,
+            0.006144389965470715,
+            0.003412233473097561,
+            0.4270725694579042,
+            0.18771330574234357,
+            0.17977000615500183,
+            -0.1433127188614357,
+            -0.27314920896192213,
+            0.5776136206274899,
+            -0.30822387262907197,
+            0.014350391541805358,
+            0.003808008330593835,
+            -0.1478398584364672
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.006144389965463553,
+              0.006144389965477877
+            ],
+            [
+              0.0034122334730957065,
+              0.0034122334730994153
+            ],
+            [
+              0.42707256945789623,
+              0.4270725694579122
+            ],
+            [
+              0.1877133057423373,
+              0.18771330574234985
+            ],
+            [
+              0.17977000615498254,
+              0.17977000615502112
+            ],
+            [
+              -0.14331271886144237,
+              -0.14331271886142904
+            ],
+            [
+              -0.27314920896192774,
+              -0.2731492089619165
+            ],
+            [
+              0.5776136206274648,
+              0.577613620627515
+            ],
+            [
+              -0.30822387262908013,
+              -0.3082238726290638
+            ],
+            [
+              0.014350391541803422,
+              0.014350391541807294
+            ],
+            [
+              0.0038080083305890356,
+              0.0038080083305986347
+            ],
+            [
+              -0.14783985843648836,
+              -0.147839858436446
+            ]
+          ],
+          "rss_kib": 34540,
+          "peak_live_entries": 1128,
+          "peak_table_entries": 1024,
+          "estimated_ring_products": 45696
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 12,
+          "seconds": 2.637875746000077,
+          "values": [
+            null,
+            null,
+            null,
+            0.006144389965470705,
+            0.0034122334730975652,
+            0.42707256945790417,
+            0.18771330574234357,
+            0.17977000615500183,
+            -0.1433127188614357,
+            -0.27314920896192213,
+            0.5776136206274899,
+            -0.30822387262907197,
+            0.01435039154180536,
+            0.0038080083305938378,
+            -0.1478398584364672
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.006144389965461442,
+              0.006144389965479969
+            ],
+            [
+              0.00341223347309545,
+              0.0034122334730996803
+            ],
+            [
+              0.4270725694578755,
+              0.42707256945793287
+            ],
+            [
+              0.1877133057423373,
+              0.18771330574234985
+            ],
+            [
+              0.17977000615498254,
+              0.17977000615502112
+            ],
+            [
+              -0.14331271886144237,
+              -0.14331271886142904
+            ],
+            [
+              -0.27314920896193257,
+              -0.2731492089619117
+            ],
+            [
+              0.5776136206274648,
+              0.577613620627515
+            ],
+            [
+              -0.30822387262908013,
+              -0.3082238726290638
+            ],
+            [
+              0.014350391541801186,
+              0.014350391541809534
+            ],
+            [
+              0.003808008330588611,
+              0.0038080083305990645
+            ],
+            [
+              -0.14783985843650635,
+              -0.14783985843642802
+            ]
+          ],
+          "rss_kib": 35348,
+          "peak_live_entries": 6092,
+          "peak_table_entries": 3072,
+          "estimated_ring_products": 86843
+        },
+        "r40": {
+          "status": "refused",
+          "admitted": 12,
+          "seconds": 1.0941506009999102,
+          "values": [
+            null,
+            null,
+            null,
+            0.006144389965470705,
+            0.0034122334730975652,
+            0.42707256945790417,
+            0.18771330574234357,
+            0.17977000615500183,
+            -0.1433127188614357,
+            -0.27314920896192213,
+            0.5776136206274899,
+            -0.30822387262907197,
+            0.01435039154180536,
+            0.0038080083305938378,
+            -0.1478398584364672
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.006144389965465313,
+              0.006144389965476098
+            ],
+            [
+              0.0034122334730964207,
+              0.0034122334730987097
+            ],
+            [
+              0.4270725694578905,
+              0.42707256945791783
+            ],
+            [
+              0.1877133057423402,
+              0.18771330574234696
+            ],
+            [
+              0.17977000615499134,
+              0.17977000615501232
+            ],
+            [
+              -0.14331271886143832,
+              -0.1433127188614331
+            ],
+            [
+              -0.27314920896192574,
+              -0.2731492089619185
+            ],
+            [
+              0.577613620627477,
+              0.5776136206275028
+            ],
+            [
+              -0.30822387262907697,
+              -0.308223872629067
+            ],
+            [
+              0.014350391541803089,
+              0.01435039154180763
+            ],
+            [
+              0.0038080083305903445,
+              0.003808008330597331
+            ],
+            [
+              -0.14783985843648717,
+              -0.1478398584364472
+            ]
+          ],
+          "rss_kib": 34140,
+          "peak_live_entries": 2915,
+          "peak_table_entries": 1536,
+          "estimated_ring_products": 86843,
+          "native": true,
+          "attempts": [
+            {
+              "queries": 3,
+              "admitted": 0,
+              "retained_gates": 282,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 32
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 282,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 32
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 282,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 32
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 282,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 32
+            },
+            {
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 103,
+              "mode": "global",
+              "peak_live_entries": 511,
+              "peak_table_entries": 192,
+              "estimated_ring_products": 8200,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                3
+              ],
+              "certificate": "7ec004be7918c716a2ef45ce45abaa4d413ec5e92cc9552f90549e46f4014484",
+              "branches": 31,
+              "variables": 31,
+              "input_recipes": 45,
+              "compact_wires": 20,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 62,
+              "mode": "global",
+              "peak_live_entries": 33,
+              "peak_table_entries": 1,
+              "estimated_ring_products": 15,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "7855aa36e9495d0d8207cd9041e148cb04951b0599ade2d5dbc50ef66dc5c698",
+              "branches": 7,
+              "variables": 7,
+              "input_recipes": 7,
+              "compact_wires": 15,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 97,
+              "mode": "global",
+              "peak_live_entries": 207,
+              "peak_table_entries": 96,
+              "estimated_ring_products": 2166,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                3
+              ],
+              "certificate": "77d4ded2cb9b3d61f5b3aed3013d1ee20aeea752f397f14f3ffca6c48b6940ff",
+              "branches": 20,
+              "variables": 20,
+              "input_recipes": 23,
+              "compact_wires": 24,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 107,
+              "mode": "global",
+              "peak_live_entries": 127,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 1858,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "857514d3768433b9055cf9f4389699dc58c5c0e7863d33f1384a0a97a0fd0553",
+              "branches": 22,
+              "variables": 22,
+              "input_recipes": 27,
+              "compact_wires": 21,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 83,
+              "mode": "global",
+              "peak_live_entries": 51,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 228,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "c9bc99b4d35395dfa97fd857cb6dcc7c37ecc2b38ab45ab48089a7c7858f5a1a",
+              "branches": 15,
+              "variables": 15,
+              "input_recipes": 17,
+              "compact_wires": 17,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 131,
+              "mode": "sparse-1",
+              "peak_live_entries": 2915,
+              "peak_table_entries": 1536,
+              "estimated_ring_products": 74376,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                3
+              ],
+              "certificate": "fdf914d4e0bdcbc914c30644eeaf21d9a4fd3f7680ac09077ab8a7cf0aca3ff2",
+              "branches": 39,
+              "variables": 41,
+              "input_recipes": 79,
+              "variables_before": 132,
+              "variables_after": 41,
+              "eliminated_constraints": 91,
+              "factor_count_before": 201,
+              "factor_count_after": 110,
+              "planning_steps": 168,
+              "compact_wires": 22,
+              "candidate_plans": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 40104,
+      "n": 16,
+      "family": "dense",
+      "queries": 15,
+      "routes": {
+        "r38": {
+          "status": "refused",
+          "admitted": 10,
+          "seconds": 0.9483755449998625,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            -0.012969937196051821,
+            -0.013899525574106033,
+            -0.05377198790239809,
+            0.0007254721708858932,
+            -0.008249190224995297,
+            null,
+            0.0,
+            6.098047408564231e-06,
+            5.683815974095093e-06,
+            0.08231473859090088,
+            0.08094239364093539
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            [
+              -0.012969937196052975,
+              -0.012969937196050668
+            ],
+            [
+              -0.01389952557410728,
+              -0.013899525574104786
+            ],
+            [
+              -0.053771987902402424,
+              -0.05377198790239375
+            ],
+            [
+              0.000725472170885834,
+              0.0007254721708859524
+            ],
+            [
+              -0.008249190224996171,
+              -0.008249190224994422
+            ],
+            null,
+            [
+              -5.16126e-319,
+              5.16126e-319
+            ],
+            [
+              6.098047408562309e-06,
+              6.0980474085661525e-06
+            ],
+            [
+              5.6838159740948485e-06,
+              5.683815974095338e-06
+            ],
+            [
+              0.08231473859089507,
+              0.0823147385909067
+            ],
+            [
+              0.0809423936409311,
+              0.08094239364093968
+            ]
+          ],
+          "rss_kib": 33864,
+          "peak_live_entries": 6381,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 623812
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 10,
+          "seconds": 1.320276566999837,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            -0.012969937196051821,
+            -0.013899525574106033,
+            -0.05377198790239809,
+            0.0007254721708858932,
+            -0.008249190224995297,
+            null,
+            0.0,
+            6.098047408564231e-06,
+            5.683815974095095e-06,
+            0.08231473859090088,
+            0.08094239364093538
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            [
+              -0.012969937196052975,
+              -0.012969937196050668
+            ],
+            [
+              -0.01389952557410728,
+              -0.013899525574104786
+            ],
+            [
+              -0.053771987902402424,
+              -0.05377198790239375
+            ],
+            [
+              0.000725472170885834,
+              0.0007254721708859524
+            ],
+            [
+              -0.008249190224996171,
+              -0.008249190224994422
+            ],
+            null,
+            [
+              -5.16126e-319,
+              5.16126e-319
+            ],
+            [
+              6.098047408562309e-06,
+              6.0980474085661525e-06
+            ],
+            [
+              5.683815974094719e-06,
+              5.683815974095471e-06
+            ],
+            [
+              0.08231473859089507,
+              0.0823147385909067
+            ],
+            [
+              0.08094239364092931,
+              0.08094239364094144
+            ]
+          ],
+          "rss_kib": 34980,
+          "peak_live_entries": 6381,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 662098
+        },
+        "r40": {
+          "status": "refused",
+          "admitted": 12,
+          "seconds": 3.1646700679998503,
+          "values": [
+            null,
+            null,
+            null,
+            -0.03414621712198524,
+            -0.012969937196051821,
+            -0.013899525574106033,
+            -0.05377198790239809,
+            0.0007254721708858932,
+            -0.008249190224995297,
+            -0.0003601232888670909,
+            0.0,
+            6.0980474085642314e-06,
+            5.683815974095095e-06,
+            0.08231473859090088,
+            0.08094239364093538
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              -0.03414621712198945,
+              -0.03414621712198103
+            ],
+            [
+              -0.012969937196052727,
+              -0.012969937196050916
+            ],
+            [
+              -0.013899525574106937,
+              -0.01389952557410513
+            ],
+            [
+              -0.05377198790240097,
+              -0.05377198790239521
+            ],
+            [
+              0.0007254721708858496,
+              0.0007254721708859368
+            ],
+            [
+              -0.008249190224996313,
+              -0.00824919022499428
+            ],
+            [
+              -0.00036012328886743774,
+              -0.00036012328886674406
+            ],
+            [
+              -3.16874e-319,
+              3.16874e-319
+            ],
+            [
+              6.098047408562484e-06,
+              6.098047408565979e-06
+            ],
+            [
+              5.68381597409479e-06,
+              5.6838159740954e-06
+            ],
+            [
+              0.08231473859089794,
+              0.08231473859090382
+            ],
+            [
+              0.08094239364093243,
+              0.08094239364093832
+            ]
+          ],
+          "rss_kib": 33968,
+          "peak_live_entries": 6367,
+          "peak_table_entries": 2048,
+          "estimated_ring_products": 5732606,
+          "native": true,
+          "attempts": [
+            {
+              "queries": 12,
+              "admitted": 0,
+              "retained_gates": 154,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 16
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 154,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 16
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 154,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 16
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 154,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 16
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 128,
+              "mode": "sparse-2-sliced",
+              "peak_live_entries": 5301,
+              "peak_table_entries": 2048,
+              "estimated_ring_products": 832528,
+              "cut_variables": [
+                7,
+                2,
+                1
+              ],
+              "slices": 8,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "e373f0f8e74279b08fa444eef5df39254e4c3a570672c7451f5bf30c9c55f43d",
+              "branches": 31,
+              "variables": 41,
+              "input_recipes": 93,
+              "variables_before": 87,
+              "variables_after": 41,
+              "eliminated_constraints": 46,
+              "factor_count_before": 146,
+              "factor_count_after": 100,
+              "planning_steps": 93,
+              "compact_wires": 16,
+              "candidate_plans": 3
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 129,
+              "mode": "global",
+              "peak_live_entries": 1311,
+              "peak_table_entries": 512,
+              "estimated_ring_products": 29215,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "1e07048e0721d2930cf77a246da39865cef89753660734f5f6aa687dfb39af17",
+              "branches": 28,
+              "variables": 28,
+              "input_recipes": 44,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 120,
+              "mode": "global",
+              "peak_live_entries": 6367,
+              "peak_table_entries": 2048,
+              "estimated_ring_products": 205152,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "2a5d32ff3fed1f6ea224cba1bdbdcb93ee1cbcd075440b36c85b2090bbfdff60",
+              "branches": 28,
+              "variables": 28,
+              "input_recipes": 75,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 125,
+              "mode": "global",
+              "peak_live_entries": 223,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 4214,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "987533d40c75bbf1b57f54217a9d6556a5073248e1e65f3d7f3b4d9a221cacc0",
+              "branches": 25,
+              "variables": 25,
+              "input_recipes": 38,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 121,
+              "mode": "global",
+              "peak_live_entries": 447,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 10541,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "da2d6241a178f0c1973149cb45485497a6683225792a32ea92981e3b07efd3e0",
+              "branches": 24,
+              "variables": 24,
+              "input_recipes": 43,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 127,
+              "mode": "sparse-2-sliced",
+              "peak_live_entries": 5316,
+              "peak_table_entries": 2048,
+              "estimated_ring_products": 404492,
+              "cut_variables": [
+                2,
+                1
+              ],
+              "slices": 4,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "bfb3cea470314447361b7450eed0fcda55b5055dc3501b4b0cd05f1f74a72025",
+              "branches": 30,
+              "variables": 36,
+              "input_recipes": 91,
+              "variables_before": 80,
+              "variables_after": 36,
+              "eliminated_constraints": 44,
+              "factor_count_before": 137,
+              "factor_count_after": 93,
+              "planning_steps": 80,
+              "compact_wires": 16,
+              "candidate_plans": 3
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 127,
+              "mode": "sparse-2-sliced",
+              "peak_live_entries": 3759,
+              "peak_table_entries": 2048,
+              "estimated_ring_products": 3166272,
+              "cut_variables": [
+                12,
+                9,
+                7,
+                3,
+                2
+              ],
+              "slices": 32,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "dbba562b119466dbcf424fb439afb7bacec8261b027b290c9d36a701fda5b200",
+              "branches": 33,
+              "variables": 50,
+              "input_recipes": 121,
+              "variables_before": 93,
+              "variables_after": 50,
+              "eliminated_constraints": 43,
+              "factor_count_before": 150,
+              "factor_count_after": 107,
+              "planning_steps": 87,
+              "compact_wires": 16,
+              "candidate_plans": 3
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 123,
+              "mode": "global",
+              "peak_live_entries": 5535,
+              "peak_table_entries": 2048,
+              "estimated_ring_products": 154448,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "0492815e7b1be20e516514b815d349ac37d592bc75212d7ddd78ecbc70b88afa",
+              "branches": 30,
+              "variables": 30,
+              "input_recipes": 82,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            },
+            {
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 131,
+              "mode": "sparse-1-sliced",
+              "peak_live_entries": 4390,
+              "peak_table_entries": 2048,
+              "estimated_ring_products": 861680,
+              "cut_variables": [
+                8,
+                5,
+                2,
+                1
+              ],
+              "slices": 16,
+              "query_chunks": [
+                1
+              ],
+              "certificate": "c30bc75bf4eb69f95ea874dac3deb294a0d7ac8300f871a4b4f010b5437a3ec0",
+              "branches": 31,
+              "variables": 43,
+              "input_recipes": 77,
+              "variables_before": 142,
+              "variables_after": 43,
+              "eliminated_constraints": 99,
+              "factor_count_before": 201,
+              "factor_count_after": 102,
+              "planning_steps": 203,
+              "compact_wires": 16,
+              "candidate_plans": 3
+            },
+            {
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 123,
+              "mode": "global",
+              "peak_live_entries": 1663,
+              "peak_table_entries": 768,
+              "estimated_ring_products": 64064,
+              "cut_variables": [],
+              "slices": 1,
+              "query_chunks": [
+                3
+              ],
+              "certificate": "89ca0d484ad778a8c2f7db3d1d0c89e27b7ae7f6d53f033ed8fe729b3a7ac6f4",
+              "branches": 28,
+              "variables": 28,
+              "input_recipes": 57,
+              "compact_wires": 16,
+              "candidate_plans": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 40105,
+      "n": 20,
+      "family": "dense",
+      "queries": 15,
+      "routes": {
+        "r38": {
+          "status": "refused",
+          "admitted": 0,
+          "seconds": 8.674734813999976,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rss_kib": 34824,
+          "peak_live_entries": 0,
+          "peak_table_entries": 0,
+          "estimated_ring_products": 0
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 0,
+          "seconds": 9.013414899000054,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rss_kib": 35540,
+          "peak_live_entries": 0,
+          "peak_table_entries": 0,
+          "estimated_ring_products": 0
+        },
+        "r40": {
+          "status": "refused",
+          "admitted": 0,
+          "seconds": 4.578067268000041,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rss_kib": 36252,
+          "peak_live_entries": 0,
+          "peak_table_entries": 0,
+          "estimated_ring_products": 0,
+          "native": true,
+          "attempts": [
+            {
+              "queries": 12,
+              "admitted": 0,
+              "retained_gates": 280,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 280,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 280,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 280,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 209,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 248,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 248,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 251,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 242,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 245,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 209,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 240,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 243,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 3,
+              "admitted": 0,
+              "retained_gates": 244,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 243,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 241,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            },
+            {
+              "queries": 1,
+              "admitted": 0,
+              "retained_gates": 216,
+              "reason": "strict resident/output/work cap",
+              "candidate_plans": 3,
+              "compact_wires": 20
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

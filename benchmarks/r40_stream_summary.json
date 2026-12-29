@@ -1,0 +1,3148 @@
+{
+  "frozen_tight": {
+    "cases": 42,
+    "queries": 540,
+    "budget": 8192,
+    "cap_certified_cases": 41,
+    "routes": {
+      "r38": {
+        "admitted": 472,
+        "complete": 28,
+        "timeouts": 1,
+        "failures": 0,
+        "max_logical_peak": 7717,
+        "median_rss_kib": 33844,
+        "total_completed_seconds": 77.73078675099998,
+        "elapsed_coverage": 41
+      },
+      "r39": {
+        "admitted": 472,
+        "complete": 28,
+        "timeouts": 1,
+        "failures": 0,
+        "max_logical_peak": 8069,
+        "median_rss_kib": 34208,
+        "total_completed_seconds": 113.62204114800068,
+        "elapsed_coverage": 41
+      },
+      "r40": {
+        "admitted": 483,
+        "complete": 30,
+        "timeouts": 1,
+        "failures": 0,
+        "max_logical_peak": 8028,
+        "median_rss_kib": 33912,
+        "total_completed_seconds": 78.97523062100015,
+        "elapsed_coverage": 41
+      }
+    },
+    "compared": {
+      "r38": {
+        "time": {
+          "matched": 28,
+          "wins": 23,
+          "median": 2.2825102558423174
+        },
+        "logical_peak": {
+          "matched": 28,
+          "wins": 14,
+          "median": 0.9267171628450084
+        },
+        "rss": {
+          "matched": 28,
+          "wins": 12,
+          "median": 1.0
+        },
+        "new_admissions_on_observed_pairs": 11,
+        "lost_admissions_on_observed_pairs": 0
+      },
+      "r39": {
+        "time": {
+          "matched": 28,
+          "wins": 22,
+          "median": 1.2997317029209337
+        },
+        "logical_peak": {
+          "matched": 28,
+          "wins": 17,
+          "median": 1.3552191702333736
+        },
+        "rss": {
+          "matched": 28,
+          "wins": 13,
+          "median": 1.0
+        },
+        "new_admissions_on_observed_pairs": 11,
+        "lost_admissions_on_observed_pairs": 0
+      }
+    },
+    "same_budget_comparisons": 944,
+    "same_budget_max_error": 1.2212453270876722e-15,
+    "external_comparisons": 929,
+    "external_max_error": 4.63967322894554e-10,
+    "max_own_interval_width": 1.8956503033962235e-12,
+    "external_time": {
+      "matched": 29,
+      "wins": 17,
+      "median": 1.1755842315249088
+    },
+    "details": [
+      {
+        "seed": 38000,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 1046,
+        "rss_kib": 32180,
+        "modes": [
+          "sparse-1",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38001,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 3286,
+        "rss_kib": 32516,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38002,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 316,
+        "rss_kib": 32564,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38003,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 4006,
+        "rss_kib": 33004,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38004,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 709,
+        "rss_kib": 32920,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38005,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 7854,
+        "rss_kib": 34264,
+        "modes": [
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38006,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 4118,
+        "rss_kib": 32692,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38007,
+        "status": "refused",
+        "admitted": 5,
+        "peak": 6686,
+        "rss_kib": 33872,
+        "modes": [
+          "sparse-1-sliced",
+          "sparse-1-sliced",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 64
+      },
+      {
+        "seed": 38008,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 8028,
+        "rss_kib": 34216,
+        "modes": [
+          "sparse-2-sliced",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 8
+      },
+      {
+        "seed": 38009,
+        "status": "refused",
+        "admitted": 3,
+        "peak": 150,
+        "rss_kib": 33968,
+        "modes": [
+          "global",
+          "global",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38010,
+        "status": "refused",
+        "admitted": 3,
+        "peak": 118,
+        "rss_kib": 33352,
+        "modes": [
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38011,
+        "status": "refused",
+        "admitted": 0,
+        "peak": 0,
+        "rss_kib": 35616,
+        "modes": [],
+        "max_slices": 1
+      },
+      {
+        "seed": 38100,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 454,
+        "rss_kib": 32948,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38101,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 1862,
+        "rss_kib": 32948,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38102,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 534,
+        "rss_kib": 33076,
+        "modes": [
+          "sparse-1",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38103,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 7190,
+        "rss_kib": 33340,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38104,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 730,
+        "rss_kib": 33204,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38105,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 4118,
+        "rss_kib": 34892,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38200,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 470,
+        "rss_kib": 33204,
+        "modes": [
+          "sparse-1",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38201,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 3318,
+        "rss_kib": 33204,
+        "modes": [
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38202,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 1046,
+        "rss_kib": 33332,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38203,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 4118,
+        "rss_kib": 33332,
+        "modes": [
+          "sparse-1",
+          "global",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38204,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 1248,
+        "rss_kib": 33332,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38205,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 4942,
+        "rss_kib": 35084,
+        "modes": [
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39000,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 4127,
+        "rss_kib": 33332,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39001,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 6691,
+        "rss_kib": 33872,
+        "modes": [
+          "sparse-1",
+          "sparse-1",
+          "sparse-1",
+          "sparse-1",
+          "global",
+          "global",
+          "sparse-1",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39002,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 7205,
+        "rss_kib": 34256,
+        "modes": [
+          "sparse-1-sliced",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 8
+      },
+      {
+        "seed": 39003,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 7215,
+        "rss_kib": 34456,
+        "modes": [
+          "sparse-1",
+          "sparse-1",
+          "global",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39004,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 7332,
+        "rss_kib": 34076,
+        "modes": [
+          "global",
+          "global",
+          "global",
+          "global-sliced",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global-sliced"
+        ],
+        "max_slices": 4
+      },
+      {
+        "seed": 39005,
+        "status": "refused",
+        "admitted": 3,
+        "peak": 5295,
+        "rss_kib": 35752,
+        "modes": [
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39006,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 1064,
+        "rss_kib": 33912,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39007,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 6472,
+        "rss_kib": 34108,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "sparse-1",
+          "sparse-1",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39008,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 1064,
+        "rss_kib": 34164,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39009,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 4160,
+        "rss_kib": 34252,
+        "modes": [
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "global",
+          "inplace-shared-affine",
+          "sparse-1",
+          "inplace-shared-affine",
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39010,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 1088,
+        "rss_kib": 34348,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39011,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 7312,
+        "rss_kib": 34580,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "sparse-1",
+          "inplace-shared-affine",
+          "global",
+          "sparse-1",
+          "inplace-shared-affine",
+          "global",
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "sparse-1",
+          "global",
+          "global",
+          "global",
+          "sparse-1",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39100,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 4127,
+        "rss_kib": 34772,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39101,
+        "status": "refused",
+        "admitted": 13,
+        "peak": 7268,
+        "rss_kib": 34832,
+        "modes": [
+          "sparse-1-sliced",
+          "global",
+          "global",
+          "global",
+          "global",
+          "sparse-1",
+          "sparse-1",
+          "sparse-1",
+          "sparse-1",
+          "sparse-1",
+          "sparse-1"
+        ],
+        "max_slices": 4
+      },
+      {
+        "seed": 39102,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 6953,
+        "rss_kib": 35096,
+        "modes": [
+          "sparse-1-sliced",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 4
+      },
+      {
+        "seed": 39103,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 4895,
+        "rss_kib": 35272,
+        "modes": [
+          "sparse-1",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39104,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 7139,
+        "rss_kib": 35348,
+        "modes": [
+          "global-sliced",
+          "global",
+          "global",
+          "global",
+          "global-sliced",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global-sliced",
+          "global-sliced"
+        ],
+        "max_slices": 16
+      },
+      {
+        "seed": 39105,
+        "status": "timeout",
+        "admitted": null,
+        "peak": null,
+        "rss_kib": null,
+        "modes": [],
+        "max_slices": 1
+      }
+    ]
+  },
+  "frozen_moderate": {
+    "cases": 42,
+    "queries": 540,
+    "budget": 65536,
+    "cap_certified_cases": 40,
+    "routes": {
+      "r38": {
+        "admitted": 481,
+        "complete": 29,
+        "timeouts": 2,
+        "failures": 0,
+        "max_logical_peak": 52577,
+        "median_rss_kib": 34140.0,
+        "total_completed_seconds": 112.01778528399984,
+        "elapsed_coverage": 40
+      },
+      "r39": {
+        "admitted": 495,
+        "complete": 36,
+        "timeouts": 3,
+        "failures": 0,
+        "max_logical_peak": 65536,
+        "median_rss_kib": 34716,
+        "total_completed_seconds": 65.58335608899961,
+        "elapsed_coverage": 39
+      },
+      "r40": {
+        "admitted": 481,
+        "complete": 30,
+        "timeouts": 2,
+        "failures": 0,
+        "max_logical_peak": 62111,
+        "median_rss_kib": 34224.0,
+        "total_completed_seconds": 95.50551005899956,
+        "elapsed_coverage": 40
+      }
+    },
+    "compared": {
+      "r38": {
+        "time": {
+          "matched": 29,
+          "wins": 23,
+          "median": 2.0052779681762387
+        },
+        "logical_peak": {
+          "matched": 29,
+          "wins": 8,
+          "median": 0.6144248326232502
+        },
+        "rss": {
+          "matched": 29,
+          "wins": 12,
+          "median": 1.0
+        },
+        "new_admissions_on_observed_pairs": 4,
+        "lost_admissions_on_observed_pairs": 0
+      },
+      "r39": {
+        "time": {
+          "matched": 30,
+          "wins": 18,
+          "median": 1.2156460220491498
+        },
+        "logical_peak": {
+          "matched": 30,
+          "wins": 21,
+          "median": 1.7352809694439655
+        },
+        "rss": {
+          "matched": 30,
+          "wins": 18,
+          "median": 1.0131064280510176
+        },
+        "new_admissions_on_observed_pairs": 1,
+        "lost_admissions_on_observed_pairs": 15
+      }
+    },
+    "same_budget_comparisons": 957,
+    "same_budget_max_error": 3.164135620181696e-15,
+    "external_comparisons": 926,
+    "external_max_error": 4.63967322894554e-10,
+    "max_own_interval_width": 7.360848042203827e-12,
+    "external_time": {
+      "matched": 29,
+      "wins": 12,
+      "median": 0.7937713961936966
+    },
+    "details": [
+      {
+        "seed": 38000,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 1046,
+        "rss_kib": 32300,
+        "modes": [
+          "sparse-1",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38001,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 3286,
+        "rss_kib": 32428,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38002,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 316,
+        "rss_kib": 32556,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38003,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 4006,
+        "rss_kib": 33028,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38004,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 709,
+        "rss_kib": 32924,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38005,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 7854,
+        "rss_kib": 34340,
+        "modes": [
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38006,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 4118,
+        "rss_kib": 32684,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38007,
+        "status": "refused",
+        "admitted": 5,
+        "peak": 55323,
+        "rss_kib": 35552,
+        "modes": [
+          "sparse-1-sliced",
+          "sparse-1-sliced",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 8
+      },
+      {
+        "seed": 38008,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 32794,
+        "rss_kib": 34556,
+        "modes": [
+          "sparse-1-sliced",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 2
+      },
+      {
+        "seed": 38009,
+        "status": "refused",
+        "admitted": 4,
+        "peak": 27676,
+        "rss_kib": 35652,
+        "modes": [
+          "sparse-2-sliced",
+          "global",
+          "global",
+          "sparse-1"
+        ],
+        "max_slices": 8
+      },
+      {
+        "seed": 38010,
+        "status": "refused",
+        "admitted": 3,
+        "peak": 118,
+        "rss_kib": 33328,
+        "modes": [
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38011,
+        "status": "refused",
+        "admitted": 0,
+        "peak": 0,
+        "rss_kib": 35800,
+        "modes": [],
+        "max_slices": 1
+      },
+      {
+        "seed": 38100,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 454,
+        "rss_kib": 32812,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38101,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 1862,
+        "rss_kib": 32940,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38102,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 534,
+        "rss_kib": 32940,
+        "modes": [
+          "sparse-1",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38103,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 10774,
+        "rss_kib": 33176,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38104,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 730,
+        "rss_kib": 33172,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38105,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 12310,
+        "rss_kib": 34764,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38200,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 470,
+        "rss_kib": 33196,
+        "modes": [
+          "sparse-1",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38201,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 3318,
+        "rss_kib": 33324,
+        "modes": [
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38202,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 1046,
+        "rss_kib": 33324,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38203,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 12310,
+        "rss_kib": 33324,
+        "modes": [
+          "sparse-1",
+          "global",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38204,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 1248,
+        "rss_kib": 33376,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38205,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 14150,
+        "rss_kib": 34656,
+        "modes": [
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39000,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 4127,
+        "rss_kib": 33592,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39001,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 6691,
+        "rss_kib": 34096,
+        "modes": [
+          "sparse-1",
+          "sparse-1",
+          "sparse-1",
+          "sparse-1",
+          "global",
+          "global",
+          "sparse-1",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39002,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 53283,
+        "rss_kib": 35352,
+        "modes": [
+          "sparse-1-sliced",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 2
+      },
+      {
+        "seed": 39003,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 25503,
+        "rss_kib": 35084,
+        "modes": [
+          "sparse-1",
+          "sparse-1",
+          "global",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39004,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 62111,
+        "rss_kib": 35692,
+        "modes": [
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39005,
+        "status": "timeout",
+        "admitted": null,
+        "peak": null,
+        "rss_kib": null,
+        "modes": [],
+        "max_slices": 1
+      },
+      {
+        "seed": 39006,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 1064,
+        "rss_kib": 34172,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39007,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 16424,
+        "rss_kib": 34276,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "sparse-1",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39008,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 1064,
+        "rss_kib": 34388,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39009,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 16448,
+        "rss_kib": 34388,
+        "modes": [
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "global",
+          "inplace-shared-affine",
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39010,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 1088,
+        "rss_kib": 34532,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39011,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 16448,
+        "rss_kib": 34536,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "sparse-1",
+          "inplace-shared-affine",
+          "global",
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "sparse-1",
+          "global",
+          "global",
+          "global",
+          "inplace-shared-affine",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39100,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 4127,
+        "rss_kib": 34908,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39101,
+        "status": "refused",
+        "admitted": 13,
+        "peak": 27231,
+        "rss_kib": 34908,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global",
+          "global",
+          "sparse-1",
+          "sparse-1",
+          "sparse-1",
+          "sparse-1",
+          "sparse-1",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39102,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 53279,
+        "rss_kib": 35092,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39103,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 32799,
+        "rss_kib": 35732,
+        "modes": [
+          "sparse-1",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39104,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 35107,
+        "rss_kib": 35548,
+        "modes": [
+          "global-sliced",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global-sliced"
+        ],
+        "max_slices": 2
+      },
+      {
+        "seed": 39105,
+        "status": "timeout",
+        "admitted": null,
+        "peak": null,
+        "rss_kib": null,
+        "modes": [],
+        "max_slices": 1
+      }
+    ]
+  },
+  "frozen_loose": {
+    "cases": 42,
+    "queries": 540,
+    "budget": 524288,
+    "cap_certified_cases": 42,
+    "routes": {
+      "r38": {
+        "admitted": 484,
+        "complete": 29,
+        "timeouts": 0,
+        "failures": 0,
+        "max_logical_peak": 52577,
+        "median_rss_kib": 33898.0,
+        "total_completed_seconds": 69.55434168700037,
+        "elapsed_coverage": 42
+      },
+      "r39": {
+        "admitted": 502,
+        "complete": 36,
+        "timeouts": 1,
+        "failures": 0,
+        "max_logical_peak": 327242,
+        "median_rss_kib": 34848,
+        "total_completed_seconds": 59.26086503000056,
+        "elapsed_coverage": 41
+      },
+      "r40": {
+        "admitted": 504,
+        "complete": 36,
+        "timeouts": 0,
+        "failures": 0,
+        "max_logical_peak": 106527,
+        "median_rss_kib": 33958.0,
+        "total_completed_seconds": 54.16425148000053,
+        "elapsed_coverage": 42
+      }
+    },
+    "compared": {
+      "r38": {
+        "time": {
+          "matched": 29,
+          "wins": 24,
+          "median": 2.846033942332382
+        },
+        "logical_peak": {
+          "matched": 29,
+          "wins": 8,
+          "median": 0.6144248326232502
+        },
+        "rss": {
+          "matched": 29,
+          "wins": 15,
+          "median": 1.0028399781540143
+        },
+        "new_admissions_on_observed_pairs": 20,
+        "lost_admissions_on_observed_pairs": 0
+      },
+      "r39": {
+        "time": {
+          "matched": 36,
+          "wins": 28,
+          "median": 1.2676372950898358
+        },
+        "logical_peak": {
+          "matched": 36,
+          "wins": 21,
+          "median": 1.504782420517195
+        },
+        "rss": {
+          "matched": 36,
+          "wins": 28,
+          "median": 1.0264393764191406
+        },
+        "new_admissions_on_observed_pairs": 2,
+        "lost_admissions_on_observed_pairs": 0
+      }
+    },
+    "same_budget_comparisons": 986,
+    "same_budget_max_error": 8.992806499463768e-15,
+    "external_comparisons": 968,
+    "external_max_error": 4.63967322894554e-10,
+    "max_own_interval_width": 2.921884956208487e-11,
+    "external_time": {
+      "matched": 35,
+      "wins": 26,
+      "median": 1.6887186233561005
+    },
+    "details": [
+      {
+        "seed": 38000,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 1046,
+        "rss_kib": 32064,
+        "modes": [
+          "sparse-1",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38001,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 3286,
+        "rss_kib": 32384,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38002,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 316,
+        "rss_kib": 32320,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38003,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 4006,
+        "rss_kib": 33088,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38004,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 709,
+        "rss_kib": 32832,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38005,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 7854,
+        "rss_kib": 34356,
+        "modes": [
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38006,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 4118,
+        "rss_kib": 32448,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38007,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 65558,
+        "rss_kib": 32624,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38008,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 98838,
+        "rss_kib": 36532,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38009,
+        "status": "refused",
+        "admitted": 4,
+        "peak": 53275,
+        "rss_kib": 37180,
+        "modes": [
+          "sparse-2-sliced",
+          "global",
+          "global",
+          "sparse-1"
+        ],
+        "max_slices": 4
+      },
+      {
+        "seed": 38010,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 65558,
+        "rss_kib": 32820,
+        "modes": [
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38011,
+        "status": "refused",
+        "admitted": 0,
+        "peak": 0,
+        "rss_kib": 35824,
+        "modes": [],
+        "max_slices": 1
+      },
+      {
+        "seed": 38100,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 454,
+        "rss_kib": 32448,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38101,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 1862,
+        "rss_kib": 32576,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38102,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 534,
+        "rss_kib": 32704,
+        "modes": [
+          "sparse-1",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38103,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 10774,
+        "rss_kib": 33400,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38104,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 730,
+        "rss_kib": 33088,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38105,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 12310,
+        "rss_kib": 34740,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38200,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 470,
+        "rss_kib": 33088,
+        "modes": [
+          "sparse-1",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38201,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 3318,
+        "rss_kib": 33216,
+        "modes": [
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38202,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 1046,
+        "rss_kib": 33216,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38203,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 12310,
+        "rss_kib": 33344,
+        "modes": [
+          "sparse-1",
+          "global",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38204,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 1248,
+        "rss_kib": 33344,
+        "modes": [
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 38205,
+        "status": "ok",
+        "admitted": 6,
+        "peak": 14150,
+        "rss_kib": 34632,
+        "modes": [
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39000,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 4127,
+        "rss_kib": 33452,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39001,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 65567,
+        "rss_kib": 33488,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39002,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 106527,
+        "rss_kib": 36620,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39003,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 25503,
+        "rss_kib": 35016,
+        "modes": [
+          "sparse-1",
+          "sparse-1",
+          "global",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39004,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 65567,
+        "rss_kib": 34816,
+        "modes": [
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39005,
+        "status": "refused",
+        "admitted": 3,
+        "peak": 5295,
+        "rss_kib": 35804,
+        "modes": [
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39006,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 1064,
+        "rss_kib": 33884,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39007,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 65576,
+        "rss_kib": 34032,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39008,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 1064,
+        "rss_kib": 34164,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39009,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 65600,
+        "rss_kib": 34164,
+        "modes": [
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "sparse-1",
+          "global",
+          "inplace-shared-affine",
+          "sparse-1",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "inplace-shared-affine",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39010,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 1088,
+        "rss_kib": 34284,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39011,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 65600,
+        "rss_kib": 34388,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "global",
+          "inplace-shared-affine",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39100,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 4127,
+        "rss_kib": 34640,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39101,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 65567,
+        "rss_kib": 34936,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39102,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 79903,
+        "rss_kib": 35920,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39103,
+        "status": "refused",
+        "admitted": 13,
+        "peak": 50211,
+        "rss_kib": 37208,
+        "modes": [
+          "sparse-2-sliced",
+          "sparse-1",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 2
+      },
+      {
+        "seed": 39104,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 65567,
+        "rss_kib": 35088,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 39105,
+        "status": "refused",
+        "admitted": 4,
+        "peak": 41055,
+        "rss_kib": 37236,
+        "modes": [
+          "global",
+          "sparse-1",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      }
+    ]
+  },
+  "new_tight": {
+    "cases": 12,
+    "queries": 306,
+    "budget": 8192,
+    "cap_certified_cases": 11,
+    "routes": {
+      "r38": {
+        "admitted": 281,
+        "complete": 7,
+        "timeouts": 1,
+        "failures": 0,
+        "max_logical_peak": 5539,
+        "median_rss_kib": 32980,
+        "total_completed_seconds": 31.40942721099998,
+        "elapsed_coverage": 11
+      },
+      "r39": {
+        "admitted": 281,
+        "complete": 7,
+        "timeouts": 1,
+        "failures": 0,
+        "max_logical_peak": 7729,
+        "median_rss_kib": 34236,
+        "total_completed_seconds": 29.440586969000037,
+        "elapsed_coverage": 11
+      },
+      "r40": {
+        "admitted": 283,
+        "complete": 8,
+        "timeouts": 1,
+        "failures": 0,
+        "max_logical_peak": 7760,
+        "median_rss_kib": 33244,
+        "total_completed_seconds": 31.10266696799988,
+        "elapsed_coverage": 11
+      }
+    },
+    "compared": {
+      "r38": {
+        "time": {
+          "matched": 7,
+          "wins": 7,
+          "median": 2.9482097652933104
+        },
+        "logical_peak": {
+          "matched": 7,
+          "wins": 0,
+          "median": 0.4641544117647059
+        },
+        "rss": {
+          "matched": 7,
+          "wins": 5,
+          "median": 1.0097979179424372
+        },
+        "new_admissions_on_observed_pairs": 2,
+        "lost_admissions_on_observed_pairs": 0
+      },
+      "r39": {
+        "time": {
+          "matched": 7,
+          "wins": 4,
+          "median": 1.1625786500839483
+        },
+        "logical_peak": {
+          "matched": 7,
+          "wins": 2,
+          "median": 0.9624060150375939
+        },
+        "rss": {
+          "matched": 7,
+          "wins": 4,
+          "median": 1.0242778884462151
+        },
+        "new_admissions_on_observed_pairs": 2,
+        "lost_admissions_on_observed_pairs": 0
+      }
+    },
+    "same_budget_comparisons": 562,
+    "same_budget_max_error": 8.326672684688674e-16,
+    "external_comparisons": 460,
+    "external_max_error": 1.117245740367423e-10,
+    "max_own_interval_width": 1.8809398483199402e-12,
+    "external_time": {
+      "matched": 8,
+      "wins": 7,
+      "median": 2.9708804777404816
+    },
+    "details": [
+      {
+        "seed": 40000,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 4127,
+        "rss_kib": 32128,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40001,
+        "status": "refused",
+        "admitted": 13,
+        "peak": 7720,
+        "rss_kib": 33936,
+        "modes": [
+          "sparse-1-sliced",
+          "global",
+          "sparse-1",
+          "sparse-1",
+          "sparse-1-sliced",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 64
+      },
+      {
+        "seed": 40002,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 7212,
+        "rss_kib": 34144,
+        "modes": [
+          "sparse-1-sliced",
+          "global",
+          "global",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 4
+      },
+      {
+        "seed": 40003,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 3103,
+        "rss_kib": 34128,
+        "modes": [
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40004,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 3871,
+        "rss_kib": 33564,
+        "modes": [
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40005,
+        "status": "timeout",
+        "admitted": null,
+        "peak": null,
+        "rss_kib": null,
+        "modes": [],
+        "max_slices": 1
+      },
+      {
+        "seed": 40006,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 1064,
+        "rss_kib": 32384,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40007,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 3656,
+        "rss_kib": 32660,
+        "modes": [
+          "global",
+          "global",
+          "inplace-shared-affine",
+          "sparse-1",
+          "sparse-1",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40008,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 1064,
+        "rss_kib": 32512,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40009,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 7760,
+        "rss_kib": 33244,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global",
+          "sparse-1",
+          "inplace-shared-affine",
+          "global",
+          "sparse-1",
+          "inplace-shared-affine",
+          "sparse-1",
+          "sparse-1",
+          "global",
+          "inplace-shared-affine",
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40010,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 1088,
+        "rss_kib": 32896,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40011,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 7536,
+        "rss_kib": 33552,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "sparse-1",
+          "global",
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "sparse-1",
+          "inplace-shared-affine",
+          "global",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      }
+    ]
+  },
+  "new_moderate": {
+    "cases": 12,
+    "queries": 306,
+    "budget": 65536,
+    "cap_certified_cases": 11,
+    "routes": {
+      "r38": {
+        "admitted": 282,
+        "complete": 8,
+        "timeouts": 1,
+        "failures": 0,
+        "max_logical_peak": 12842,
+        "median_rss_kib": 33684,
+        "total_completed_seconds": 23.924849645999984,
+        "elapsed_coverage": 11
+      },
+      "r39": {
+        "admitted": 288,
+        "complete": 10,
+        "timeouts": 1,
+        "failures": 0,
+        "max_logical_peak": 65536,
+        "median_rss_kib": 36436,
+        "total_completed_seconds": 26.251993924000317,
+        "elapsed_coverage": 11
+      },
+      "r40": {
+        "admitted": 283,
+        "complete": 8,
+        "timeouts": 1,
+        "failures": 0,
+        "max_logical_peak": 55327,
+        "median_rss_kib": 33156,
+        "total_completed_seconds": 21.7937067900001,
+        "elapsed_coverage": 11
+      }
+    },
+    "compared": {
+      "r38": {
+        "time": {
+          "matched": 8,
+          "wins": 7,
+          "median": 1.8404573977694692
+        },
+        "logical_peak": {
+          "matched": 8,
+          "wins": 0,
+          "median": 0.2954825942103776
+        },
+        "rss": {
+          "matched": 8,
+          "wins": 5,
+          "median": 1.0040245309662597
+        },
+        "new_admissions_on_observed_pairs": 1,
+        "lost_admissions_on_observed_pairs": 0
+      },
+      "r39": {
+        "time": {
+          "matched": 8,
+          "wins": 6,
+          "median": 2.1180538263715265
+        },
+        "logical_peak": {
+          "matched": 8,
+          "wins": 3,
+          "median": 0.9774472527332385
+        },
+        "rss": {
+          "matched": 8,
+          "wins": 5,
+          "median": 1.0339757720482676
+        },
+        "new_admissions_on_observed_pairs": 1,
+        "lost_admissions_on_observed_pairs": 6
+      }
+    },
+    "same_budget_comparisons": 564,
+    "same_budget_max_error": 2.1094237467877974e-15,
+    "external_comparisons": 459,
+    "external_max_error": 1.117245740367423e-10,
+    "max_own_interval_width": 7.357892073400762e-12,
+    "external_time": {
+      "matched": 8,
+      "wins": 8,
+      "median": 5.495123658009758
+    },
+    "details": [
+      {
+        "seed": 40000,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 4127,
+        "rss_kib": 32120,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40001,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 55327,
+        "rss_kib": 36268,
+        "modes": [
+          "global",
+          "sparse-1",
+          "sparse-1",
+          "sparse-2",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40002,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 50207,
+        "rss_kib": 34924,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40003,
+        "status": "refused",
+        "admitted": 13,
+        "peak": 12991,
+        "rss_kib": 34584,
+        "modes": [
+          "sparse-1-sliced",
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "sparse-1"
+        ],
+        "max_slices": 32
+      },
+      {
+        "seed": 40004,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 3871,
+        "rss_kib": 34068,
+        "modes": [
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40005,
+        "status": "timeout",
+        "admitted": null,
+        "peak": null,
+        "rss_kib": null,
+        "modes": [],
+        "max_slices": 1
+      },
+      {
+        "seed": 40006,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 1064,
+        "rss_kib": 32504,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40007,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 16424,
+        "rss_kib": 32616,
+        "modes": [
+          "global",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "sparse-1",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40008,
+        "status": "ok",
+        "admitted": 24,
+        "peak": 1064,
+        "rss_kib": 32632,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40009,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 16448,
+        "rss_kib": 33156,
+        "modes": [
+          "sparse-1",
+          "global",
+          "global",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "sparse-1",
+          "sparse-1",
+          "global",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "global",
+          "sparse-1",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40010,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 1088,
+        "rss_kib": 32888,
+        "modes": [
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40011,
+        "status": "ok",
+        "admitted": 48,
+        "peak": 18496,
+        "rss_kib": 33536,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "sparse-1",
+          "inplace-shared-affine",
+          "global",
+          "inplace-shared-affine"
+        ],
+        "max_slices": 1
+      }
+    ]
+  },
+  "holdout_tight": {
+    "cases": 6,
+    "queries": 90,
+    "budget": 8192,
+    "cap_certified_cases": 6,
+    "routes": {
+      "r38": {
+        "admitted": 62,
+        "complete": 1,
+        "timeouts": 0,
+        "failures": 0,
+        "max_logical_peak": 6381,
+        "median_rss_kib": 33746.0,
+        "total_completed_seconds": 13.902437512000006,
+        "elapsed_coverage": 6
+      },
+      "r39": {
+        "admitted": 62,
+        "complete": 1,
+        "timeouts": 0,
+        "failures": 0,
+        "max_logical_peak": 6381,
+        "median_rss_kib": 34850.0,
+        "total_completed_seconds": 16.393694443000072,
+        "elapsed_coverage": 6
+      },
+      "r40": {
+        "admitted": 68,
+        "complete": 2,
+        "timeouts": 0,
+        "failures": 0,
+        "max_logical_peak": 6948,
+        "median_rss_kib": 34054.0,
+        "total_completed_seconds": 12.356014479999772,
+        "elapsed_coverage": 6
+      }
+    },
+    "compared": {
+      "r38": {
+        "time": {
+          "matched": 1,
+          "wins": 0,
+          "median": 0.9004018788330114
+        },
+        "logical_peak": {
+          "matched": 1,
+          "wins": 1,
+          "median": 1.0663920523382602
+        },
+        "rss": {
+          "matched": 1,
+          "wins": 1,
+          "median": 1.013103706476975
+        },
+        "new_admissions_on_observed_pairs": 6,
+        "lost_admissions_on_observed_pairs": 0
+      },
+      "r39": {
+        "time": {
+          "matched": 1,
+          "wins": 1,
+          "median": 2.1172267049768196
+        },
+        "logical_peak": {
+          "matched": 1,
+          "wins": 0,
+          "median": 0.992488490428883
+        },
+        "rss": {
+          "matched": 1,
+          "wins": 1,
+          "median": 1.0290777486584302
+        },
+        "new_admissions_on_observed_pairs": 6,
+        "lost_admissions_on_observed_pairs": 0
+      }
+    },
+    "same_budget_comparisons": 124,
+    "same_budget_max_error": 5.551115123125783e-16,
+    "external_comparisons": 41,
+    "external_max_error": 1.6930901125533637e-15,
+    "max_own_interval_width": 1.883493361276578e-12,
+    "external_time": {
+      "matched": 1,
+      "wins": 1,
+      "median": 11.325591196934035
+    },
+    "details": [
+      {
+        "seed": 40100,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 4127,
+        "rss_kib": 32052,
+        "modes": [
+          "inplace-shared-affine",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40101,
+        "status": "refused",
+        "admitted": 14,
+        "peak": 6821,
+        "rss_kib": 34228,
+        "modes": [
+          "sparse-1-sliced",
+          "sparse-2-sliced",
+          "sparse-1",
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "global",
+          "sparse-1",
+          "global"
+        ],
+        "max_slices": 64
+      },
+      {
+        "seed": 40102,
+        "status": "ok",
+        "admitted": 15,
+        "peak": 6948,
+        "rss_kib": 33936,
+        "modes": [
+          "sparse-1-sliced",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "global"
+        ],
+        "max_slices": 4
+      },
+      {
+        "seed": 40103,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 2915,
+        "rss_kib": 34140,
+        "modes": [
+          "global",
+          "global",
+          "global",
+          "global",
+          "global",
+          "sparse-1"
+        ],
+        "max_slices": 1
+      },
+      {
+        "seed": 40104,
+        "status": "refused",
+        "admitted": 12,
+        "peak": 6367,
+        "rss_kib": 33968,
+        "modes": [
+          "sparse-2-sliced",
+          "global",
+          "global",
+          "global",
+          "global",
+          "sparse-2-sliced",
+          "sparse-2-sliced",
+          "global",
+          "sparse-1-sliced",
+          "global"
+        ],
+        "max_slices": 32
+      },
+      {
+        "seed": 40105,
+        "status": "refused",
+        "admitted": 0,
+        "peak": 0,
+        "rss_kib": 36252,
+        "modes": [],
+        "max_slices": 1
+      }
+    ]
+  },
+  "ladder": {
+    "cases": 12,
+    "queries": 324,
+    "admitted": 324,
+    "comparisons": 324,
+    "max_error": 6.661338147750939e-16
+  }
+}
