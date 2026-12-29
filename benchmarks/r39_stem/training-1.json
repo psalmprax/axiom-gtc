@@ -1,0 +1,847 @@
+{
+  "train_sha256": "4a67c7e299d26a18f1717669548ab42d0400ae0313bc7a202b47924ec65dd37f",
+  "holdout_sha256": "6ae2bf804075cf93bb24d263db2da3d47909918364b462d034baa0e52cd6fd26",
+  "train_expressions": 48,
+  "heldout_expressions": 48,
+  "panels": [
+    {
+      "panel": 1,
+      "arms": [
+        {
+          "arm": "common-quantum-split",
+          "source_sha256": "3b89faf7fcae18e524cff38b13af4fcc8a57abbf99b4967ba6a36f27581adcd5",
+          "modes": [
+            {
+              "mode": "uniform",
+              "weights_file": "panel1-common-quantum-split-uniform.npz",
+              "weights_sha256": "e9a4fc926cfc26b5ab51bfa2d1f4c32b127092a4d95a0a7c21a2e9c7a0c3866d",
+              "kernel_sha256": "6a77b965b118783b217d3fb0285feafa4912415bf9c65bde5bc203af2e94f3dd",
+              "sample_sha256": "4af3fb97e22ac08688a7ad711456d70ef02bb30f5980cac8342f05c77d557e3e",
+              "updates": 300,
+              "target_presentations": 9600,
+              "params": 17355,
+              "before": {
+                "words": 1536,
+                "word_hits": 824,
+                "bit_hits": 3870,
+                "nll_sum": 1246.9466957725585,
+                "word_accuracy": 0.5364583333333334,
+                "bit_accuracy": 0.83984375,
+                "nll": 0.8118142550602595
+              },
+              "after": {
+                "words": 1536,
+                "word_hits": 767,
+                "bit_hits": 3770,
+                "nll_sum": 1297.0608525776333,
+                "word_accuracy": 0.4993489583333333,
+                "bit_accuracy": 0.8181423611111112,
+                "nll": 0.84444065923023
+              },
+              "train_after": {
+                "words": 1152,
+                "word_hits": 589,
+                "bit_hits": 2832,
+                "nll_sum": 1027.5565896260628,
+                "word_accuracy": 0.5112847222222222,
+                "bit_accuracy": 0.8194444444444444,
+                "nll": 0.891976206272624
+              },
+              "audit": [
+                {
+                  "step": 0,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 625,
+                    "bit_hits": 2913,
+                    "nll_sum": 958.8201999851142,
+                    "word_accuracy": 0.5425347222222222,
+                    "bit_accuracy": 0.8428819444444444,
+                    "nll": 0.8323092013759672
+                  },
+                  "trace_hits": 15105,
+                  "hard_rows": 1152,
+                  "counts_sha256": "a47965e79bd3ce303b43b1866ed1008543e3efe317290d37f161c17f87beaa4d",
+                  "weight_sha256": "9392c4fc107be0d78b50d23958d1ac5e5697208bc5d17fd6b608f89136d12a4a"
+                },
+                {
+                  "step": 50,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 623,
+                    "bit_hits": 2904,
+                    "nll_sum": 1028.8429922300188,
+                    "word_accuracy": 0.5407986111111112,
+                    "bit_accuracy": 0.8402777777777778,
+                    "nll": 0.8930928751996691
+                  },
+                  "trace_hits": 15189,
+                  "hard_rows": 1152,
+                  "counts_sha256": "f09ab9596e3e7916e9f278c1f755d820689b97d47268cda149a9e6415cc01cd9",
+                  "weight_sha256": "d92b58e5fcc2404b9b5010bdbf7d43faabb239e7436d2299f6a7f164e89ef50a"
+                },
+                {
+                  "step": 100,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 636,
+                    "bit_hits": 2942,
+                    "nll_sum": 880.0848272335251,
+                    "word_accuracy": 0.5520833333333334,
+                    "bit_accuracy": 0.8512731481481481,
+                    "nll": 0.7639625236402128
+                  },
+                  "trace_hits": 14778,
+                  "hard_rows": 1152,
+                  "counts_sha256": "de1c4101b99bd47c37c3413776d5f506266fb67f3dcc56f4b8d7a73b4dd880b9",
+                  "weight_sha256": "262b25a9f17d435781fd40c6f17dd24a788a893a672ee70982557b2f4975e668"
+                },
+                {
+                  "step": 150,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 545,
+                    "bit_hits": 2767,
+                    "nll_sum": 1239.1988201656122,
+                    "word_accuracy": 0.4730902777777778,
+                    "bit_accuracy": 0.8006365740740741,
+                    "nll": 1.0756934202826496
+                  },
+                  "trace_hits": 17415,
+                  "hard_rows": 1152,
+                  "counts_sha256": "54a798a3a50c2b7cf68072359a3d9366dde4a5d6953cf66f6e599b9926b24e9e",
+                  "weight_sha256": "7ce3ef5edaa28289fccbe703004bf88f87d858b6fa13aec10030785b6de3d066"
+                },
+                {
+                  "step": 200,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 632,
+                    "bit_hits": 2906,
+                    "nll_sum": 962.1025005586471,
+                    "word_accuracy": 0.5486111111111112,
+                    "bit_accuracy": 0.8408564814814815,
+                    "nll": 0.8351584206238256
+                  },
+                  "trace_hits": 14856,
+                  "hard_rows": 1152,
+                  "counts_sha256": "2c21b3df52bdfb1e8f1fe2b10fab61413790ffbb3193ef73b68d53e22cdedd5a",
+                  "weight_sha256": "2aca333681f9a801605c438aaf262f77c2d422576ed71e546f28cd83fb3e43b6"
+                },
+                {
+                  "step": 250,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 668,
+                    "bit_hits": 2969,
+                    "nll_sum": 929.4880951860749,
+                    "word_accuracy": 0.5798611111111112,
+                    "bit_accuracy": 0.8590856481481481,
+                    "nll": 0.8068473048490233
+                  },
+                  "trace_hits": 13854,
+                  "hard_rows": 1152,
+                  "counts_sha256": "35bc01e51bc10ee3e7b05efbfb3c8eeb77d9f99aab41676f9512a3e0e6cf6e9d",
+                  "weight_sha256": "642d013be712e9ab8911f21e2a814fed462ba9eca7b8581b312b8cb334b80937"
+                }
+              ],
+              "elapsed": 5.98562664100001
+            },
+            {
+              "mode": "feedback",
+              "weights_file": "panel1-common-quantum-split-feedback.npz",
+              "weights_sha256": "d65b3d07c1482d20a20a09b4890104b55f9927b41cafe4653aa8b8ae92d81c4d",
+              "kernel_sha256": "0c5c302ecea0ee09a932ce9f702c3f5841ff945c0e524dccb53254f8bd1960aa",
+              "sample_sha256": "05c0996a417395d818b40e692269323bdf2470abfddf648393f6cb4349b0d08a",
+              "updates": 300,
+              "target_presentations": 9600,
+              "params": 17355,
+              "before": {
+                "words": 1536,
+                "word_hits": 824,
+                "bit_hits": 3870,
+                "nll_sum": 1246.9466957725585,
+                "word_accuracy": 0.5364583333333334,
+                "bit_accuracy": 0.83984375,
+                "nll": 0.8118142550602595
+              },
+              "after": {
+                "words": 1536,
+                "word_hits": 875,
+                "bit_hits": 3880,
+                "nll_sum": 1554.6216308187782,
+                "word_accuracy": 0.5696614583333334,
+                "bit_accuracy": 0.8420138888888888,
+                "nll": 1.0121234575643088
+              },
+              "train_after": {
+                "words": 1152,
+                "word_hits": 603,
+                "bit_hits": 2842,
+                "nll_sum": 1241.9251843354868,
+                "word_accuracy": 0.5234375,
+                "bit_accuracy": 0.8223379629629629,
+                "nll": 1.0780600558467768
+              },
+              "audit": [
+                {
+                  "step": 0,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 625,
+                    "bit_hits": 2913,
+                    "nll_sum": 958.8201999851142,
+                    "word_accuracy": 0.5425347222222222,
+                    "bit_accuracy": 0.8428819444444444,
+                    "nll": 0.8323092013759672
+                  },
+                  "trace_hits": 15105,
+                  "hard_rows": 1152,
+                  "counts_sha256": "a47965e79bd3ce303b43b1866ed1008543e3efe317290d37f161c17f87beaa4d",
+                  "weight_sha256": "9392c4fc107be0d78b50d23958d1ac5e5697208bc5d17fd6b608f89136d12a4a"
+                },
+                {
+                  "step": 50,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 503,
+                    "bit_hits": 2691,
+                    "nll_sum": 1358.5524463492382,
+                    "word_accuracy": 0.4366319444444444,
+                    "bit_accuracy": 0.7786458333333334,
+                    "nll": 1.179298998567047
+                  },
+                  "trace_hits": 18729,
+                  "hard_rows": 1152,
+                  "counts_sha256": "d2fc605aa72a7a196c4d41fa2111b14a6db8b733131d627f97383cd5b1d736af",
+                  "weight_sha256": "c12478c3ca53f51881eeabba1ef7879aa381549915bcbd649e6e220542466aae"
+                },
+                {
+                  "step": 100,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 487,
+                    "bit_hits": 2650,
+                    "nll_sum": 1470.3434092163873,
+                    "word_accuracy": 0.4227430555555556,
+                    "bit_accuracy": 0.7667824074074074,
+                    "nll": 1.2763397649447805
+                  },
+                  "trace_hits": 19167,
+                  "hard_rows": 1152,
+                  "counts_sha256": "88e0dc1ca805daa12a1bfb094bfb3db5c9ecdf31c971972f0f60a323fd29596b",
+                  "weight_sha256": "126115003b784651a44413e3a75064aa498e2f4f5259ea34baa0528ba10de7de"
+                },
+                {
+                  "step": 150,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 478,
+                    "bit_hits": 2652,
+                    "nll_sum": 1467.2289225667264,
+                    "word_accuracy": 0.4149305555555556,
+                    "bit_accuracy": 0.7673611111111112,
+                    "nll": 1.2736362175058389
+                  },
+                  "trace_hits": 19428,
+                  "hard_rows": 1152,
+                  "counts_sha256": "dcfd564e41bcb17d9a6b06216c560852e74cd3a8c252f0c75fa9f85ea7c08b3c",
+                  "weight_sha256": "3fe67cebf53f734f6bea448a87c7bb528e6a93479cbf5488163d23899d6e7f59"
+                },
+                {
+                  "step": 200,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 507,
+                    "bit_hits": 2699,
+                    "nll_sum": 1527.3091234255264,
+                    "word_accuracy": 0.4401041666666667,
+                    "bit_accuracy": 0.7809606481481481,
+                    "nll": 1.325789169640214
+                  },
+                  "trace_hits": 18627,
+                  "hard_rows": 1152,
+                  "counts_sha256": "04ac82f3b47804902ff09b79a35354e73b7bc5fd3731420935063913d4904194",
+                  "weight_sha256": "f3af5e69bb6010bda8c6e4188cb6cfc32e378740c6dd9659749f6ffdcb94dfe9"
+                },
+                {
+                  "step": 250,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 559,
+                    "bit_hits": 2812,
+                    "nll_sum": 1250.761653867548,
+                    "word_accuracy": 0.4852430555555556,
+                    "bit_accuracy": 0.8136574074074074,
+                    "nll": 1.0857306023155797
+                  },
+                  "trace_hits": 16983,
+                  "hard_rows": 1152,
+                  "counts_sha256": "e73b3a7c4724625d4045024a692259488e440ac1691f7b9f1d87e54b6cd8eabd",
+                  "weight_sha256": "465f5d2506845bd04528e6fa14404219883ecf5266ac5185decd35b0ce7cba0f"
+                }
+              ],
+              "elapsed": 6.10410397199999
+            }
+          ]
+        },
+        {
+          "arm": "common-classical-split",
+          "source_sha256": "2f43f7739a8ae028abdf97cde5352bce474871262abc9c6aeae34bac1713c055",
+          "modes": [
+            {
+              "mode": "uniform",
+              "weights_file": "panel1-common-classical-split-uniform.npz",
+              "weights_sha256": "89e7c0a7cf8fe4854de0a3ee83c733e7fea7a6b8277c7d63c0aecde3ebd398b8",
+              "kernel_sha256": "4ab838636f8bed6bb2fd9de281d1c5c6c99c9aedb1a8aecea70afd92d42f8d99",
+              "sample_sha256": "4af3fb97e22ac08688a7ad711456d70ef02bb30f5980cac8342f05c77d557e3e",
+              "updates": 300,
+              "target_presentations": 9600,
+              "params": 17355,
+              "before": {
+                "words": 1536,
+                "word_hits": 809,
+                "bit_hits": 3876,
+                "nll_sum": 1145.262352663984,
+                "word_accuracy": 0.5266927083333334,
+                "bit_accuracy": 0.8411458333333334,
+                "nll": 0.745613510848948
+              },
+              "after": {
+                "words": 1536,
+                "word_hits": 807,
+                "bit_hits": 3810,
+                "nll_sum": 1443.6500803819138,
+                "word_accuracy": 0.525390625,
+                "bit_accuracy": 0.8268229166666666,
+                "nll": 0.9398763544153085
+              },
+              "train_after": {
+                "words": 1152,
+                "word_hits": 581,
+                "bit_hits": 2814,
+                "nll_sum": 1164.9255657435688,
+                "word_accuracy": 0.5043402777777778,
+                "bit_accuracy": 0.8142361111111112,
+                "nll": 1.0112201091524033
+              },
+              "audit": [
+                {
+                  "step": 0,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 629,
+                    "bit_hits": 2930,
+                    "nll_sum": 854.1984769604169,
+                    "word_accuracy": 0.5460069444444444,
+                    "bit_accuracy": 0.8478009259259259,
+                    "nll": 0.7414917334725841
+                  },
+                  "trace_hits": 14973,
+                  "hard_rows": 1152,
+                  "counts_sha256": "3589a38236f8d3289f5b0846cb6cf650a9afcd978b6e5b1d6bacddc32422fa05",
+                  "weight_sha256": "248d44e9610dbc48d749dcadc229a28b720f5be56b607f08e88bf276b39f5b76"
+                },
+                {
+                  "step": 50,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 653,
+                    "bit_hits": 2947,
+                    "nll_sum": 917.8134871905132,
+                    "word_accuracy": 0.5668402777777778,
+                    "bit_accuracy": 0.8527199074074074,
+                    "nll": 0.7967130965195427
+                  },
+                  "trace_hits": 14337,
+                  "hard_rows": 1152,
+                  "counts_sha256": "42afe0a4cbfcd7f6cbef4a9fec91f1884118116fe31a06e877ab2f7fe7b327f7",
+                  "weight_sha256": "c47218656b02ca1e72beba95b9618f32166902349cf14ac0b0f6a3420cae0938"
+                },
+                {
+                  "step": 100,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 648,
+                    "bit_hits": 2952,
+                    "nll_sum": 832.1727771809806,
+                    "word_accuracy": 0.5625,
+                    "bit_accuracy": 0.8541666666666666,
+                    "nll": 0.7223722024140456
+                  },
+                  "trace_hits": 14466,
+                  "hard_rows": 1152,
+                  "counts_sha256": "ddd26a798107b43039ec0c627f0ade97d02935daf4352e2f01888d3bc50e127b",
+                  "weight_sha256": "661081aa3ba95131a6019e821f849bcc9f3502bd6b95f2c0268af7c7b89cccca"
+                },
+                {
+                  "step": 150,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 600,
+                    "bit_hits": 2902,
+                    "nll_sum": 855.1161305456637,
+                    "word_accuracy": 0.5208333333333334,
+                    "bit_accuracy": 0.8396990740740741,
+                    "nll": 0.742288307765333
+                  },
+                  "trace_hits": 15786,
+                  "hard_rows": 1152,
+                  "counts_sha256": "480dbc7a6afdf58b0e9d717787fa52b60aaf9980ad394e33eac3370cacaa2c0b",
+                  "weight_sha256": "e8a9f9e57b831cfc4eecf421ece82fbaf15499a5c4d0930ca50508e963b904b3"
+                },
+                {
+                  "step": 200,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 660,
+                    "bit_hits": 2966,
+                    "nll_sum": 802.9476641541836,
+                    "word_accuracy": 0.5729166666666666,
+                    "bit_accuracy": 0.8582175925925926,
+                    "nll": 0.6970031806893955
+                  },
+                  "trace_hits": 14070,
+                  "hard_rows": 1152,
+                  "counts_sha256": "c1d14d413033ec7355a91f82e67da4462f30a52ed6f4e78374beee7220b80e68",
+                  "weight_sha256": "6ff02976f8c1f6f7473db6d93b0cb08f3f1d98d1af3da7969a381f685ba3d66b"
+                },
+                {
+                  "step": 250,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 571,
+                    "bit_hits": 2789,
+                    "nll_sum": 1249.5529765232634,
+                    "word_accuracy": 0.4956597222222222,
+                    "bit_accuracy": 0.8070023148148148,
+                    "nll": 1.0846814032319996
+                  },
+                  "trace_hits": 16719,
+                  "hard_rows": 1152,
+                  "counts_sha256": "6e382637c04e53b3e5eade326f6fe75dd82419b6a97722d54391db12edc82a93",
+                  "weight_sha256": "85b0e5ffac95739aa2b6c559705f0bfabea897b9077639e26c91fdc6281a11db"
+                }
+              ],
+              "elapsed": 5.939868974999996
+            },
+            {
+              "mode": "feedback",
+              "weights_file": "panel1-common-classical-split-feedback.npz",
+              "weights_sha256": "d56b89bd299845f5e01908daec80cb04b5d3447c615e440eb63c6d32e3cce2d8",
+              "kernel_sha256": "d65d2547bcd0e8bd0c387cf11ef73f4a1d10b8c677cf795869b7da632cae9774",
+              "sample_sha256": "c7fa3d75f6f9f3fc0d5c48943be85d56e11525fe460fde42af5e1c2d34afe080",
+              "updates": 300,
+              "target_presentations": 9600,
+              "params": 17355,
+              "before": {
+                "words": 1536,
+                "word_hits": 809,
+                "bit_hits": 3876,
+                "nll_sum": 1145.262352663984,
+                "word_accuracy": 0.5266927083333334,
+                "bit_accuracy": 0.8411458333333334,
+                "nll": 0.745613510848948
+              },
+              "after": {
+                "words": 1536,
+                "word_hits": 843,
+                "bit_hits": 3924,
+                "nll_sum": 1876.0508004448523,
+                "word_accuracy": 0.548828125,
+                "bit_accuracy": 0.8515625,
+                "nll": 1.2213872398729506
+              },
+              "train_after": {
+                "words": 1152,
+                "word_hits": 564,
+                "bit_hits": 2862,
+                "nll_sum": 1496.4104388370065,
+                "word_accuracy": 0.4895833333333333,
+                "bit_accuracy": 0.828125,
+                "nll": 1.2989673948237903
+              },
+              "audit": [
+                {
+                  "step": 0,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 629,
+                    "bit_hits": 2930,
+                    "nll_sum": 854.1984769604169,
+                    "word_accuracy": 0.5460069444444444,
+                    "bit_accuracy": 0.8478009259259259,
+                    "nll": 0.7414917334725841
+                  },
+                  "trace_hits": 14973,
+                  "hard_rows": 1152,
+                  "counts_sha256": "3589a38236f8d3289f5b0846cb6cf650a9afcd978b6e5b1d6bacddc32422fa05",
+                  "weight_sha256": "248d44e9610dbc48d749dcadc229a28b720f5be56b607f08e88bf276b39f5b76"
+                },
+                {
+                  "step": 50,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 482,
+                    "bit_hits": 2582,
+                    "nll_sum": 1495.4412701366489,
+                    "word_accuracy": 0.4184027777777778,
+                    "bit_accuracy": 0.7471064814814815,
+                    "nll": 1.2981261025491744
+                  },
+                  "trace_hits": 19440,
+                  "hard_rows": 1152,
+                  "counts_sha256": "4aa36a21cfd762bdc8333ef871e6ec6013e31e1ba8fe4a5c47b6cbfda7e050cd",
+                  "weight_sha256": "175bf72e248cf2dfa5a19128a4f8c772bc0feb3af5544cf8d3430607774c10c2"
+                },
+                {
+                  "step": 100,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 494,
+                    "bit_hits": 2701,
+                    "nll_sum": 1282.3569230195628,
+                    "word_accuracy": 0.4288194444444444,
+                    "bit_accuracy": 0.7815393518518519,
+                    "nll": 1.1131570512322595
+                  },
+                  "trace_hits": 19074,
+                  "hard_rows": 1152,
+                  "counts_sha256": "59d144dfeacee276e43537ec563183de695c9c844787571c4750b6b5591c67e8",
+                  "weight_sha256": "c4caffbefa7c0ddf89bdf22ccf240191e121a7c93c5a0d1da14487f546c0acd8"
+                },
+                {
+                  "step": 150,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 654,
+                    "bit_hits": 2958,
+                    "nll_sum": 1173.7106035311201,
+                    "word_accuracy": 0.5677083333333334,
+                    "bit_accuracy": 0.8559027777777778,
+                    "nll": 1.0188460100096528
+                  },
+                  "trace_hits": 14322,
+                  "hard_rows": 1152,
+                  "counts_sha256": "fe3b32c4df254615ded79166ddbcbe95427b11509a3d8e9f42b033644e86ec9d",
+                  "weight_sha256": "171854d1436c11b9f984162dc92a6218c1879b288c28d6af4450be84132e7e7a"
+                },
+                {
+                  "step": 200,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 457,
+                    "bit_hits": 2639,
+                    "nll_sum": 1600.4491168214508,
+                    "word_accuracy": 0.3967013888888889,
+                    "bit_accuracy": 0.7635995370370371,
+                    "nll": 1.3892787472408428
+                  },
+                  "trace_hits": 20355,
+                  "hard_rows": 1152,
+                  "counts_sha256": "295eef0a6191d24ddf170a672fcef14164e567b58a03a4aa6a4fc81ed5a9bad1",
+                  "weight_sha256": "2e5f29b56d4d6f6ba8fd6845a72561ede8d3c45b655b6def4451027a38b0416c"
+                },
+                {
+                  "step": 250,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 589,
+                    "bit_hits": 2837,
+                    "nll_sum": 1717.05681686357,
+                    "word_accuracy": 0.5112847222222222,
+                    "bit_accuracy": 0.8208912037037037,
+                    "nll": 1.49050070908296
+                  },
+                  "trace_hits": 16203,
+                  "hard_rows": 1152,
+                  "counts_sha256": "5e5c35572e082007ec9214114832cf89523fc0e1d9cf0835d8999751cb043420",
+                  "weight_sha256": "aaf33192b73f69eefcd4f89d95ab125c8e2c3c7b15dce61ed1ca257cac3578ba"
+                }
+              ],
+              "elapsed": 5.759439611999994
+            }
+          ]
+        },
+        {
+          "arm": "common-product-split",
+          "source_sha256": "cb210a5fbdef3d9566efc4b83b62f63610ec37543f584898520bf6f56ce09b25",
+          "modes": [
+            {
+              "mode": "uniform",
+              "weights_file": "panel1-common-product-split-uniform.npz",
+              "weights_sha256": "d2312be9bb2d6c0de01969db04dbae422b9e89800f610337e8a1faec6a93b744",
+              "kernel_sha256": "a3111dc1ac9412d41920dba0c37ec283caeacd8860b76c867ccbad23c823f6d4",
+              "sample_sha256": "4af3fb97e22ac08688a7ad711456d70ef02bb30f5980cac8342f05c77d557e3e",
+              "updates": 300,
+              "target_presentations": 9600,
+              "params": 17355,
+              "before": {
+                "words": 1536,
+                "word_hits": 703,
+                "bit_hits": 3728,
+                "nll_sum": 1339.950877219765,
+                "word_accuracy": 0.4576822916666667,
+                "bit_accuracy": 0.8090277777777778,
+                "nll": 0.8723638523566178
+              },
+              "after": {
+                "words": 1536,
+                "word_hits": 861,
+                "bit_hits": 3930,
+                "nll_sum": 1127.0466638883734,
+                "word_accuracy": 0.560546875,
+                "bit_accuracy": 0.8528645833333334,
+                "nll": 0.7337543384689931
+              },
+              "train_after": {
+                "words": 1152,
+                "word_hits": 607,
+                "bit_hits": 2910,
+                "nll_sum": 836.3403745695015,
+                "word_accuracy": 0.5269097222222222,
+                "bit_accuracy": 0.8420138888888888,
+                "nll": 0.7259899084804701
+              },
+              "audit": [
+                {
+                  "step": 0,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 593,
+                    "bit_hits": 2855,
+                    "nll_sum": 976.3660748996309,
+                    "word_accuracy": 0.5147569444444444,
+                    "bit_accuracy": 0.8260995370370371,
+                    "nll": 0.8475399955725963
+                  },
+                  "trace_hits": 16023,
+                  "hard_rows": 1152,
+                  "counts_sha256": "206de0f5f89c4156821e020dfeeaaa047c561b7a4cf0be5653231f9b7bb45169",
+                  "weight_sha256": "0b1280a862dea4a83849001c3fe15e9cc021ea827d671a5b71975d68ffd36029"
+                },
+                {
+                  "step": 50,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 552,
+                    "bit_hits": 2773,
+                    "nll_sum": 1395.4098320102055,
+                    "word_accuracy": 0.4791666666666667,
+                    "bit_accuracy": 0.8023726851851852,
+                    "nll": 1.2112932569533035
+                  },
+                  "trace_hits": 17238,
+                  "hard_rows": 1152,
+                  "counts_sha256": "b2c934d20b8df1bfbf2f0be56d616e0bc6c923fdd3d51a7af2cda12570f82c8d",
+                  "weight_sha256": "e318188bc4640217d8574cc07a0d45763af40f9ec9a7789e63423a68af63278e"
+                },
+                {
+                  "step": 100,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 609,
+                    "bit_hits": 2903,
+                    "nll_sum": 903.545162802757,
+                    "word_accuracy": 0.5286458333333334,
+                    "bit_accuracy": 0.8399884259259259,
+                    "nll": 0.7843273982662821
+                  },
+                  "trace_hits": 15579,
+                  "hard_rows": 1152,
+                  "counts_sha256": "ccc3992ffd4dc7d83ee0529aebc0237ed940644f0135450cdce3d7162b17006f",
+                  "weight_sha256": "d7b3377cfe76d060c0d1f7967b7755d0ae27013397f3aa991e157b8f23f9fb52"
+                },
+                {
+                  "step": 150,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 541,
+                    "bit_hits": 2781,
+                    "nll_sum": 1162.8396111349934,
+                    "word_accuracy": 0.4696180555555556,
+                    "bit_accuracy": 0.8046875,
+                    "nll": 1.009409384665793
+                  },
+                  "trace_hits": 17487,
+                  "hard_rows": 1152,
+                  "counts_sha256": "3f934c71a3b2a5b906203ec0da069fbe95d7d9482e7f7b297c5df02283c2cf1e",
+                  "weight_sha256": "9aea286e1ef5bd931758baaf3cc22d683ddd80409414a599b4dd062e4b8d186e"
+                },
+                {
+                  "step": 200,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 564,
+                    "bit_hits": 2796,
+                    "nll_sum": 1291.506025530088,
+                    "word_accuracy": 0.4895833333333333,
+                    "bit_accuracy": 0.8090277777777778,
+                    "nll": 1.1210989804948681
+                  },
+                  "trace_hits": 16896,
+                  "hard_rows": 1152,
+                  "counts_sha256": "3f0a9ed1ff2172f33f16026c6412df4c3d421ab5b41bcd6d985ca1563f44833c",
+                  "weight_sha256": "d22b9cf51356fc822f198e12d20f96383c1bb88887a1edcf08a306e02d600f9d"
+                },
+                {
+                  "step": 250,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 628,
+                    "bit_hits": 2928,
+                    "nll_sum": 1083.3329960901783,
+                    "word_accuracy": 0.5451388888888888,
+                    "bit_accuracy": 0.8472222222222222,
+                    "nll": 0.9403932257727242
+                  },
+                  "trace_hits": 15096,
+                  "hard_rows": 1152,
+                  "counts_sha256": "d107a256a2b0c0b67871d5ebc9dd4b75200d73676c21e73b6ccbb3d432380f30",
+                  "weight_sha256": "dc7a64b7cc27ff9c23579b078c03ca019270abce116cc35bcf11775fccdff672"
+                }
+              ],
+              "elapsed": 7.825660458000016
+            },
+            {
+              "mode": "feedback",
+              "weights_file": "panel1-common-product-split-feedback.npz",
+              "weights_sha256": "72b7a2e6ab1201c520c043b63045b142db76e5c124c78fb4530bc0c78e0a0fbd",
+              "kernel_sha256": "a85d12c443473d1f3e1da13cecde256d8416abd961b755ea77de32916f6cd62e",
+              "sample_sha256": "f98deaae5b98f8f67017835717508a1379e6e06403fc2b18801a0c68d1f37cec",
+              "updates": 300,
+              "target_presentations": 9600,
+              "params": 17355,
+              "before": {
+                "words": 1536,
+                "word_hits": 703,
+                "bit_hits": 3728,
+                "nll_sum": 1339.950877219765,
+                "word_accuracy": 0.4576822916666667,
+                "bit_accuracy": 0.8090277777777778,
+                "nll": 0.8723638523566178
+              },
+              "after": {
+                "words": 1536,
+                "word_hits": 495,
+                "bit_hits": 3494,
+                "nll_sum": 1554.5723345214544,
+                "word_accuracy": 0.322265625,
+                "bit_accuracy": 0.7582465277777778,
+                "nll": 1.0120913636207385
+              },
+              "train_after": {
+                "words": 1152,
+                "word_hits": 582,
+                "bit_hits": 2840,
+                "nll_sum": 1102.8132125245193,
+                "word_accuracy": 0.5052083333333334,
+                "bit_accuracy": 0.8217592592592593,
+                "nll": 0.9573031358719786
+              },
+              "audit": [
+                {
+                  "step": 0,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 593,
+                    "bit_hits": 2855,
+                    "nll_sum": 976.3660748996309,
+                    "word_accuracy": 0.5147569444444444,
+                    "bit_accuracy": 0.8260995370370371,
+                    "nll": 0.8475399955725963
+                  },
+                  "trace_hits": 16023,
+                  "hard_rows": 1152,
+                  "counts_sha256": "206de0f5f89c4156821e020dfeeaaa047c561b7a4cf0be5653231f9b7bb45169",
+                  "weight_sha256": "0b1280a862dea4a83849001c3fe15e9cc021ea827d671a5b71975d68ffd36029"
+                },
+                {
+                  "step": 50,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 536,
+                    "bit_hits": 2728,
+                    "nll_sum": 1269.1867436509115,
+                    "word_accuracy": 0.4652777777777778,
+                    "bit_accuracy": 0.7893518518518519,
+                    "nll": 1.1017246038636384
+                  },
+                  "trace_hits": 17658,
+                  "hard_rows": 1152,
+                  "counts_sha256": "7f7148ce942415e47d428773bd4962dedbb6d8a5200a99f885750e3e62b4c4cc",
+                  "weight_sha256": "bb924c86093dd9fbcc0334a9148bcd555c2438ac1ce7e082001035f90c1e4953"
+                },
+                {
+                  "step": 100,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 511,
+                    "bit_hits": 2711,
+                    "nll_sum": 1278.1873723624053,
+                    "word_accuracy": 0.4435763888888889,
+                    "bit_accuracy": 0.7844328703703703,
+                    "nll": 1.1095376496201435
+                  },
+                  "trace_hits": 18519,
+                  "hard_rows": 1152,
+                  "counts_sha256": "1c7cfd717e2cf691548fc1ba1b22c37821c37c741738da07ce16e6919827ee0f",
+                  "weight_sha256": "c2cbe485570ee7b5bb3808cf7134b1756205379ea38e2f948e6f00defe4396e6"
+                },
+                {
+                  "step": 150,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 597,
+                    "bit_hits": 2862,
+                    "nll_sum": 1029.9857682360205,
+                    "word_accuracy": 0.5182291666666666,
+                    "bit_accuracy": 0.828125,
+                    "nll": 0.8940848682604344
+                  },
+                  "trace_hits": 15891,
+                  "hard_rows": 1152,
+                  "counts_sha256": "7f62f951da39b09f6a3c6df3ebea9d1084614a3b0c031c2cffcd45c552adee60",
+                  "weight_sha256": "dc14440d42aa73d712779abe45416c2616d6d41fe69d30597d6e5e6ed077a275"
+                },
+                {
+                  "step": 200,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 567,
+                    "bit_hits": 2811,
+                    "nll_sum": 1119.482776786603,
+                    "word_accuracy": 0.4921875,
+                    "bit_accuracy": 0.8133680555555556,
+                    "nll": 0.9717732437383706
+                  },
+                  "trace_hits": 16983,
+                  "hard_rows": 1152,
+                  "counts_sha256": "d9be24540eda934c7effff3d5032d407ce27ea85eb4710515f11e7e161404133",
+                  "weight_sha256": "24ac3a60b840a8577c03396c1501343fff0e1581e638c199b764959f8fa06060"
+                },
+                {
+                  "step": 250,
+                  "train_metrics": {
+                    "words": 1152,
+                    "word_hits": 408,
+                    "bit_hits": 2515,
+                    "nll_sum": 1523.498088548912,
+                    "word_accuracy": 0.3541666666666667,
+                    "bit_accuracy": 0.7277199074074074,
+                    "nll": 1.3224809796431527
+                  },
+                  "trace_hits": 21468,
+                  "hard_rows": 1152,
+                  "counts_sha256": "e56375980c1f6d6fd25a3e22db12ba31a6b4b1a0d34d0f2a51738249fa90e86c",
+                  "weight_sha256": "62da28f5dd44ccad84f2c1d291aefb421b6782b0f8e95f0b26ebb51746fdf209"
+                }
+              ],
+              "elapsed": 6.507742347000004
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
