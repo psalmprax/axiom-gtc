@@ -1,0 +1,64 @@
+{
+  "scope": "64 matched generic full-weight extraction + nontrivial diagonal marker + restore; deferred phase only admitted on full paired composition; no KMB export or complete decoder",
+  "cases": 64,
+  "attempts": 64,
+  "refused": 0,
+  "seed": 471864,
+  "mark": [
+    [
+      "PZ",
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    [
+      "CZ",
+      [
+        12,
+        24
+      ],
+      []
+    ],
+    [
+      "PZ",
+      [
+        27
+      ],
+      [
+        0
+      ]
+    ],
+    [
+      "CZ",
+      [
+        311,
+        839
+      ],
+      []
+    ]
+  ],
+  "arms": {
+    "R48_recursive_credit": {
+      "width": 889,
+      "counts": {
+        "CX": 10395647,
+        "SWAP": 23140,
+        "X": 2,
+        "CCX": 158892,
+        "HMR": 12135,
+        "PCZ": 19737,
+        "PZ": 9755,
+        "CZ": 702,
+        "PCX": 141120,
+        "PCZB": 3465
+      },
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "classical_bit_count": 12137,
+      "elapsed_seconds": 8.632474349000006
+    }
+  }
+}

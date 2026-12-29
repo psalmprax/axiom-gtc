@@ -15,13 +15,13 @@ from .omega_tower_field import tower,mul
 from .r41_series_gates import _word
 
 
-def split_locator(D):
-    if len(D)<3 or len(D)%2 or D[-1]!=1:raise ValueError('monic odd-degree locator')
+def split_locator(D,projective=False):
+    if len(D)<3 or len(D)%2!=0 or not D[-1] or (not projective and D[-1]!=1):raise ValueError('nonzero-leading odd-degree locator')
     return [F.power(c,2048) for c in D[::2]],[F.power(c,2048) for c in D[1::2]]
 
 
-def bezout_reference(D):
-    a,b=split_locator(D);A,B=a,b;p,q=[1],[];r,s=[],[1];degrees=[]
+def bezout_reference(D,projective=False):
+    a,b=split_locator(D,projective);A,B=a,b;p,q=[1],[];r,s=[],[1];degrees=[]
     while len(B)>1:
         if not B:raise ValueError('non-squarefree locator')
         Q,R=pdiv(A,B);degrees.append((len(A)-1,len(B)-1,len(R)-1))
@@ -125,7 +125,11 @@ def _load_inverse(b,L,owner):
         x=_w(owner);y=_w(L.ci);temp=_w(L.temp)
         yield from lin([rev[1<<i] for i in range(12)],x)
         u,v=x[:6],x[6:];N=temp[:6];scratch=temp[6:]
-        yield from norm(12,u,v,N,delta);yield from inverse_measured(b,6,N,scratch)
+        yield from norm(12,u,v,N,delta)
+        if getattr(b,"bezout_recursive_credit",False):
+            from .r48_phase_credit import inverse_exact
+            yield from inverse_exact(b,6,N,scratch)
+        else:yield from inverse_measured(b,6,N,scratch)
         yield from xor(v,u);yield from prod(6,u,N,y[:6]);yield from xor(v,u)
         yield from prod(6,v,N,y[6:])
         # N now equals norm(y) in the same tower coordinates. Erase by
@@ -146,7 +150,10 @@ def _clear_inverse(b,L,owner):
     mask,g=b.hmr(_w(L.ci));yield from g
     if getattr(b,'bezout_defer',False) and not getattr(b,'bezout_reverse',False):
         b.bezout_debts.append((owner,mask));return
-    yield from phase_inverse(b,12,_w(owner),mask,_w(L.temp))
+    if getattr(b,"bezout_recursive_credit",False):
+        from .r48_phase_credit import phase_inverse_credited
+        yield from phase_inverse_credited(b,12,_w(owner),mask,_w(L.temp))
+    else:yield from phase_inverse(b,12,_w(owner),mask,_w(L.temp))
 
 
 def _scale(b,L,w,owner,divide):
@@ -209,8 +216,10 @@ def _normalize(b,L,reverse):
     yield from _clear_inverse(b,L,L.g)
 
 
-def gates(m,builder,reverse=False,normalize=True,shared_inverse=True,interpolated=False,compact=False,defer_cleanup=False):
+def gates(m,builder,reverse=False,normalize=True,shared_inverse=True,interpolated=False,compact=False,defer_cleanup=False,recursive_credit=False,projective=False,borrowed_base=False):
     if defer_cleanup and not shared_inverse:raise ValueError('deferred phase requires shared inverse')
+    if recursive_credit and not (shared_inverse and compact):raise ValueError("recursive credit requires compact shared inverse")
+    builder.bezout_recursive_credit=recursive_credit
     builder.bezout_defer=defer_cleanup;builder.bezout_reverse=reverse
     if defer_cleanup:
         if not reverse:
@@ -220,17 +229,19 @@ def gates(m,builder,reverse=False,normalize=True,shared_inverse=True,interpolate
     L=layout(m,shared_inverse,interpolated,compact);sq=[F.square(1<<j) for j in range(12)];rt=[F.power(1<<j,2048) for j in range(12)]
     if not reverse:
         for w in range(m):yield from lin(rt,_w(w))
-        yield 'X',(_w(L.first_aux)[0],),()
+        if projective:yield from lin(rt,_w(L.first_aux))
+        else:yield 'X',(_w(L.first_aux)[0],),()
         for S in L.euclid:yield from _euclid(builder,L,S,False)
-        yield 'X',(_w(L.base_one)[0],),()
+        if not borrowed_base:yield 'X',(_w(L.base_one)[0],),()
         for S in L.synth:yield from _synthesize(builder,L,S,False)
         if normalize:yield from _normalize(builder,L,False)
     else:
         if normalize:yield from _normalize(builder,L,True)
         for S in reversed(L.synth):yield from _synthesize(builder,L,S,True)
-        yield 'X',(_w(L.base_one)[0],),()
+        if not borrowed_base:yield 'X',(_w(L.base_one)[0],),()
         for S in reversed(L.euclid):yield from _euclid(builder,L,S,True)
-        yield 'X',(_w(L.first_aux)[0],),()
+        if projective:yield from lin(sq,_w(L.first_aux))
+        else:yield 'X',(_w(L.first_aux)[0],),()
         for w in range(m):yield from lin(sq,_w(w))
         if defer_cleanup and builder.bezout_debts:raise ValueError('unsettled reciprocal phase debt')
 

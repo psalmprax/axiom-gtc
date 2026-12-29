@@ -1,0 +1,47 @@
+{
+  "scope": "paired generic Bezout chart, with actual diagonal markers; projective variant retains seed implicitly; not normalized evaluator",
+  "cases": 64,
+  "attempts": 64,
+  "refused": {},
+  "reference_root_values_checked": 2240,
+  "seed": 460126,
+  "results": {
+    "matched_monic": {
+      "width": 888,
+      "combined": {
+        "CX": 2002247,
+        "SWAP": 9515,
+        "X": 4,
+        "CCX": 45234,
+        "HMR": 5235,
+        "PCZ": 13230,
+        "PZ": 2835,
+        "CZ": 2
+      },
+      "total_CCX": 45234,
+      "combined_sha256": "1522b7afa05e4fa86325ea9e2c9d2040f914af3fa70216fd86b5b5f663b8c87f",
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "expected_phase_mask": "0x5a359201640b1443",
+      "elapsed_s": 3.1578747860000362
+    },
+    "projective_borrowed": {
+      "width": 888,
+      "combined": {
+        "CX": 2002314,
+        "SWAP": 9526,
+        "CCX": 45234,
+        "HMR": 5235,
+        "PCZ": 13230,
+        "PZ": 2835,
+        "CZ": 2
+      },
+      "total_CCX": 45234,
+      "combined_sha256": "7e4ae0f44e8eb3ea33f03b4df367ffc7e3571f0de8cf848d0651bd7280f46617",
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "expected_phase_mask": "0x2202e8ab5e169fe",
+      "elapsed_s": 3.0901433930000053
+    }
+  }
+}

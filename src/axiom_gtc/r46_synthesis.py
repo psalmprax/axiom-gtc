@@ -118,10 +118,13 @@ def layout(m):
     return tuple(N),tuple(D),tuple(stages)
 
 
-def synth_gates(m,builder,reverse=False,optimized=False,debt=None):
+def synth_gates(m,builder,reverse=False,optimized=False,debt=None,recursive_credit=False):
     if not 1<=m<=35:raise ValueError('head count')
     _,_,stages=layout(m);scratch=bank(24*m+24,25);a=bank(24*m);last=(bank(24*(m-1)),bank(24*(m-1)+12))
     base_scale=scale12_pair_fast if optimized else scale12_pair
+    if recursive_credit and (debt is None or not optimized):raise ValueError("recursive credit needs paired optimized synthesis")
+    if recursive_credit:
+        from .r48_phase_credit import divide_exact
     if debt is not None and not optimized:raise ValueError("debt route requires optimized synthesis")
     if reverse and debt is not None and debt and max(b for row in debt.values() for b in row)>=builder.cbit:
         raise ValueError("reverse emitter classical IDs must follow forward debt")
@@ -151,7 +154,8 @@ def synth_gates(m,builder,reverse=False,optimized=False,debt=None):
             if optimized:yield from add_remainder_part(P,N,i)
             yield from divide_q(D,i)
             yield from alpha_chart(P,i);yield from alpha_chart(D[:2],i)
-            yield from scaleK_fast(builder,flat(P),flat(D[:2]),scratch,True,projector=projected_product84)
+            if recursive_credit:yield from divide_exact(builder,flat(P),flat(D[:2]),scratch)
+            else:yield from scaleK_fast(builder,flat(P),flat(D[:2]),scratch,True,projector=projected_product84)
             if debt is not None:
                 for q,b in zip(flat(P),debt.pop(i)):yield "PZ",(q,),(b,)
             yield from alpha_chart(P,i);yield from alpha_chart(D[:2],i)
