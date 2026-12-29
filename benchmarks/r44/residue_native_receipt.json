@@ -1,0 +1,52 @@
+{
+  "scope": "same 64 max-gap synthetic inputs and fixed degree-120 polynomial mask; full emitted local vs global residue macro streams on native primitive simulator; not official KMB or random mask advantage",
+  "degree": 120,
+  "nonzero_masks": 4095,
+  "template": {
+    "records": 530,
+    "bytes": 3264,
+    "sha256": "8af128cb0a4633367c14ad07196c10779c19a2c626a88b315600905d2eaf3991"
+  },
+  "local_stream": {
+    "records": 33189690,
+    "bytes": 200162800,
+    "sha256": "a83ba570007d874ff8bb07328f4089ef5c111180eb5eff30a6eab33725e0d43f"
+  },
+  "global_forward": {
+    "records": 6527833,
+    "bytes": 48751262,
+    "sha256": "955ad4d2e7cce864442874cf565fdcb4907ba0e6afb791e7fbaddb1cbe29f082"
+  },
+  "global_phase": {
+    "records": 112715,
+    "bytes": 1264250,
+    "sha256": "c5ba98fd08074135843997af90524319730dbaa3f2079bde744f64c523278769"
+  },
+  "local": {
+    "max_wire": 886,
+    "expanded_X": 2246152,
+    "expanded_CX": 107071790,
+    "expanded_CCX": 13925642,
+    "expanded_SWAP": 1691734,
+    "expanded_CZ": 49140,
+    "restoration_errors": 0,
+    "phase_errors": 0,
+    "forward_records": 6550874,
+    "scan_records": 33189690,
+    "independent_forward_polynomial_checks": 64
+  },
+  "global_residue": {
+    "max_wire": 886,
+    "expanded_X": 1949810,
+    "expanded_CX": 80858778,
+    "expanded_CCX": 13482814,
+    "expanded_SWAP": 139814,
+    "expanded_CZ": 745,
+    "restoration_errors": 0,
+    "phase_errors": 0,
+    "forward_records": 6527833,
+    "scan_records": 112715,
+    "independent_forward_polynomial_checks": 64
+  },
+  "elapsed": 31.401947160999953
+}
