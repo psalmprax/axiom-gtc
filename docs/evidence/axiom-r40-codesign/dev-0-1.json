@@ -1,0 +1,108 @@
+{
+  "arm": "R40-116-layout0",
+  "axis": "Z",
+  "profile": {
+    "cnot": 0.005,
+    "prep": 0.005,
+    "readout": 0.005,
+    "idle": 0.005,
+    "correlated_idle": 0.0
+  },
+  "shots": 300,
+  "seed": 401001,
+  "resources": {
+    "prep": 156,
+    "idle": 480,
+    "cnot": 1248,
+    "readout": 156,
+    "merge_read_reset": 104,
+    "final_data_readout": 64,
+    "extraction_ticks": 28,
+    "total_wires": 116,
+    "correlated_idle_pairs": 0
+  },
+  "data": 64,
+  "logical": 12,
+  "results": {
+    "split": {
+      "failures": 45,
+      "logical_bit_failures": 277,
+      "shots": 300,
+      "wilson_95": [
+        0.11403246871185316,
+        0.194817611145329
+      ],
+      "decode_seconds": 16.326339674999986,
+      "prediction_sha256": "31a98d85e4bd69b62e18ee8730d73d949d6aead2b7049d5930a03e9d5a227415"
+    },
+    "r39-conditional": {
+      "failures": 52,
+      "logical_bit_failures": 316,
+      "shots": 300,
+      "wilson_95": [
+        0.13470060049746765,
+        0.22022614070256905
+      ],
+      "decode_seconds": 5.607685554,
+      "prediction_sha256": "8bc927b413af2faffb61b3c782d727d5c7f5cbe0c5bd7173be38eeb3e8d7ce7f"
+    },
+    "r40-conditional-path": {
+      "failures": 33,
+      "logical_bit_failures": 182,
+      "shots": 300,
+      "wilson_95": [
+        0.07940528531126051,
+        0.15045623224388538
+      ],
+      "decode_seconds": 22.479424754999968,
+      "prediction_sha256": "ec1c9e957edcb9a2a18c47e3ac1b73a93c4a0314866c9ab01f168fea402933ea"
+    },
+    "r40-tempered-path": {
+      "failures": 34,
+      "logical_bit_failures": 189,
+      "shots": 300,
+      "wilson_95": [
+        0.082244501875291,
+        0.15419939587169124
+      ],
+      "decode_seconds": 22.479424754999968,
+      "prediction_sha256": "77a6ca9d6b88f85be5ca091e028a94d8a6bf6fc7b694810916c23ad500425783"
+    }
+  },
+  "paired_vs_split": {
+    "r39-conditional": {
+      "rescued": 15,
+      "regressed": 22
+    },
+    "r40-conditional-path": {
+      "rescued": 12,
+      "regressed": 0
+    },
+    "r40-tempered-path": {
+      "rescued": 11,
+      "regressed": 0
+    }
+  },
+  "valid_counts": {
+    "split_path_valid": 300,
+    "r39_valid": 300
+  },
+  "independent_r39_invalid": 0,
+  "suite_seconds": 22.479424754999968,
+  "setup_seconds": 0.39742297499992674,
+  "split_setup_seconds": 0.014542106000021704,
+  "joint_circuit_sha256": "68218b5bd4d91a9cf9a8f23a5d5d5e9f89b41ac3ea946aad7f2b6b91a93a5023",
+  "joint_dem_sha256": "b65d654b4aa66454c792336664240232d64820ff952e9bfee717e7ddf4200973",
+  "split_dem_sha256": "a87fe03280bfa0bf4f134b7086cacd45653c3edad76d1682c4b81f6ad4315395",
+  "sample_file": "dev-0-1.npz",
+  "sample_sha256": "4d5c87eb08b9153e1e71cf01d104c6e47a4c452309f8bd0181815f4b1ca48706",
+  "detector_sha256": "8d4e7858dc4ce8cda20287058c5960345f99a88c6d768b0e4ad46fcdb5bf1177",
+  "truth_sha256": "f01be63a03e141eebde970be7ccb3b3921d61900083807cd2038fb58bd28a8a5",
+  "versions": {
+    "stim": "1.15.0",
+    "tesseract-decoder": "0.1.1.dev20261214041958",
+    "ldpc": "2.4.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}

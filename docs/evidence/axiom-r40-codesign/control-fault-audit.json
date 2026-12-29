@@ -1,0 +1,506 @@
+[
+  {
+    "arm": "R38-cross2-60checks-fused",
+    "profile": 0,
+    "axis": "X",
+    "stats": {
+      "prep": 180,
+      "idle": 288,
+      "cnot": 1440,
+      "readout": 180,
+      "merge_read_reset": 120,
+      "final_data_readout": 64,
+      "extraction_ticks": 28,
+      "total_wires": 124,
+      "correlated_idle_pairs": 0
+    },
+    "lower": 5,
+    "upper": null,
+    "witness": null,
+    "unique_signatures": 1324,
+    "distinct_location_signature_pairs": 4492,
+    "single_conflicts": 0,
+    "total_conflicts": 0,
+    "pair_count": 875826,
+    "seconds": 9.204812670000024
+  },
+  {
+    "arm": "R38-cross2-60checks-fused",
+    "profile": 0,
+    "axis": "Z",
+    "stats": {
+      "prep": 180,
+      "idle": 288,
+      "cnot": 1440,
+      "readout": 180,
+      "merge_read_reset": 120,
+      "final_data_readout": 64,
+      "extraction_ticks": 28,
+      "total_wires": 124,
+      "correlated_idle_pairs": 0
+    },
+    "lower": 5,
+    "upper": null,
+    "witness": null,
+    "unique_signatures": 1324,
+    "distinct_location_signature_pairs": 4492,
+    "single_conflicts": 0,
+    "total_conflicts": 0,
+    "pair_count": 875826,
+    "seconds": 7.967057877000002
+  },
+  {
+    "arm": "R38-cross2-60checks-fused",
+    "profile": 1,
+    "axis": "X",
+    "stats": {
+      "prep": 180,
+      "idle": 288,
+      "cnot": 1440,
+      "readout": 180,
+      "merge_read_reset": 120,
+      "final_data_readout": 64,
+      "extraction_ticks": 28,
+      "total_wires": 124,
+      "correlated_idle_pairs": 336
+    },
+    "lower": null,
+    "upper": 4,
+    "witness": {
+      "weight": 4,
+      "logical_mask": 2457,
+      "signatures": [
+        [
+          198691,
+          0
+        ],
+        [
+          2687233,
+          1218
+        ],
+        [
+          134875152,
+          1214
+        ],
+        [
+          136315186,
+          2533
+        ]
+      ],
+      "locations": [
+        [
+          316,
+          0,
+          2
+        ],
+        [
+          406,
+          0,
+          2
+        ],
+        [
+          430,
+          0,
+          2
+        ],
+        [
+          340,
+          0,
+          2
+        ]
+      ],
+      "physical_alternatives": [
+        "CircuitErrorLocation {\n    flipped_pauli_product: Y32*Y40\n    Circuit location stack trace:\n        (after 0 TICKs)\n        at instruction #317 (E) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to E(0.00010001) Y32 Y40\n}",
+        "CircuitErrorLocation {\n    flipped_pauli_product: Y48*Y56\n    Circuit location stack trace:\n        (after 0 TICKs)\n        at instruction #407 (E) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to E(0.00010001) Y48 Y56\n}",
+        "CircuitErrorLocation {\n    flipped_pauli_product: Y52*Y60\n    Circuit location stack trace:\n        (after 0 TICKs)\n        at instruction #431 (E) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to E(0.00010001) Y52 Y60\n}",
+        "CircuitErrorLocation {\n    flipped_pauli_product: Y36*Y44\n    Circuit location stack trace:\n        (after 0 TICKs)\n        at instruction #341 (E) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to E(0.00010001) Y36 Y44\n}"
+      ]
+    },
+    "unique_signatures": 1660,
+    "distinct_location_signature_pairs": 5164,
+    "single_conflicts": 0,
+    "total_conflicts": 36,
+    "pair_count": 1376970,
+    "seconds": 9.866811955999992,
+    "actual_replay": {
+      "actual_location_groups": [
+        [
+          315,
+          0,
+          2
+        ],
+        [
+          405,
+          0,
+          2
+        ],
+        [
+          429,
+          0,
+          2
+        ],
+        [
+          339,
+          0,
+          2
+        ]
+      ],
+      "all_detectors_zero": true,
+      "logical_mask": 2457,
+      "replay_shots": 16,
+      "deterministic_circuit_sha256": "5bc6e89f182c1cf8035864f2038edb00472c877eb80801d34b937d72c38f9b83"
+    }
+  },
+  {
+    "arm": "R38-cross2-60checks-fused",
+    "profile": 1,
+    "axis": "Z",
+    "stats": {
+      "prep": 180,
+      "idle": 288,
+      "cnot": 1440,
+      "readout": 180,
+      "merge_read_reset": 120,
+      "final_data_readout": 64,
+      "extraction_ticks": 28,
+      "total_wires": 124,
+      "correlated_idle_pairs": 336
+    },
+    "lower": null,
+    "upper": 4,
+    "witness": {
+      "weight": 4,
+      "logical_mask": 255,
+      "signatures": [
+        [
+          1049619,
+          0
+        ],
+        [
+          6292017,
+          3259
+        ],
+        [
+          137626656,
+          2112
+        ],
+        [
+          138674690,
+          1028
+        ]
+      ],
+      "locations": [
+        [
+          247,
+          0,
+          2
+        ],
+        [
+          271,
+          0,
+          2
+        ],
+        [
+          181,
+          0,
+          2
+        ],
+        [
+          157,
+          0,
+          2
+        ]
+      ],
+      "physical_alternatives": [
+        "CircuitErrorLocation {\n    flipped_pauli_product: Z18*Z26\n    Circuit location stack trace:\n        (after 0 TICKs)\n        at instruction #248 (E) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to E(0.00010002) Z18 Z26\n}",
+        "CircuitErrorLocation {\n    flipped_pauli_product: Z22*Z30\n    Circuit location stack trace:\n        (after 0 TICKs)\n        at instruction #272 (E) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to E(0.00010002) Z22 Z30\n}",
+        "CircuitErrorLocation {\n    flipped_pauli_product: Z6*Z14\n    Circuit location stack trace:\n        (after 0 TICKs)\n        at instruction #182 (E) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to E(0.00010002) Z6 Z14\n}",
+        "CircuitErrorLocation {\n    flipped_pauli_product: Z2*Z10\n    Circuit location stack trace:\n        (after 0 TICKs)\n        at instruction #158 (E) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to E(0.00010002) Z2 Z10\n}"
+      ]
+    },
+    "unique_signatures": 1660,
+    "distinct_location_signature_pairs": 5164,
+    "single_conflicts": 0,
+    "total_conflicts": 36,
+    "pair_count": 1376970,
+    "seconds": 11.59358522499997,
+    "actual_replay": {
+      "actual_location_groups": [
+        [
+          245,
+          0,
+          2
+        ],
+        [
+          269,
+          0,
+          2
+        ],
+        [
+          179,
+          0,
+          2
+        ],
+        [
+          155,
+          0,
+          2
+        ]
+      ],
+      "all_detectors_zero": true,
+      "logical_mask": 255,
+      "replay_shots": 16,
+      "deterministic_circuit_sha256": "a8b88f290149c99289a7ed9e62c4f4fa27da4a12af2d64645df45a3c6cd61e67"
+    }
+  },
+  {
+    "arm": "R38-BB72-fused",
+    "profile": 0,
+    "axis": "X",
+    "stats": {
+      "prep": 216,
+      "idle": 432,
+      "cnot": 1296,
+      "readout": 216,
+      "final_data_readout": 72,
+      "extraction_ticks": 25,
+      "total_wires": 144,
+      "correlated_idle_pairs": 0
+    },
+    "lower": 5,
+    "upper": null,
+    "witness": null,
+    "unique_signatures": 1152,
+    "distinct_location_signature_pairs": 4176,
+    "single_conflicts": 0,
+    "total_conflicts": 0,
+    "pair_count": 662976,
+    "seconds": 6.321723145999954
+  },
+  {
+    "arm": "R38-BB72-fused",
+    "profile": 0,
+    "axis": "Z",
+    "stats": {
+      "prep": 216,
+      "idle": 432,
+      "cnot": 1296,
+      "readout": 216,
+      "final_data_readout": 72,
+      "extraction_ticks": 25,
+      "total_wires": 144,
+      "correlated_idle_pairs": 0
+    },
+    "lower": 5,
+    "upper": null,
+    "witness": null,
+    "unique_signatures": 1152,
+    "distinct_location_signature_pairs": 4176,
+    "single_conflicts": 0,
+    "total_conflicts": 0,
+    "pair_count": 662976,
+    "seconds": 7.5150228620000235
+  },
+  {
+    "arm": "R38-BB72-fused",
+    "profile": 1,
+    "axis": "X",
+    "stats": {
+      "prep": 216,
+      "idle": 432,
+      "cnot": 1296,
+      "readout": 216,
+      "final_data_readout": 72,
+      "extraction_ticks": 25,
+      "total_wires": 144,
+      "correlated_idle_pairs": 735
+    },
+    "lower": null,
+    "upper": 4,
+    "witness": {
+      "weight": 4,
+      "logical_mask": 949,
+      "signatures": [
+        [
+          259,
+          0
+        ],
+        [
+          312,
+          1993
+        ],
+        [
+          1043,
+          1148
+        ],
+        [
+          1064,
+          0
+        ]
+      ],
+      "locations": [
+        [
+          597,
+          0,
+          2
+        ],
+        [
+          412,
+          0,
+          2
+        ],
+        [
+          403,
+          0,
+          2
+        ],
+        [
+          589,
+          0,
+          2
+        ]
+      ],
+      "physical_alternatives": [
+        "CircuitErrorLocation {\n    flipped_pauli_product: X41*X95\n    Circuit location stack trace:\n        (after 1 TICKs)\n        at instruction #598 (DEPOLARIZE2) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to DEPOLARIZE2(0.004) 41 95\n}",
+        "CircuitErrorLocation {\n    flipped_pauli_product: Y56*Y57\n    Circuit location stack trace:\n        (after 0 TICKs)\n        at instruction #413 (E) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to E(0.00010001) Y56 Y57\n}",
+        "CircuitErrorLocation {\n    flipped_pauli_product: Y54*Y55\n    Circuit location stack trace:\n        (after 0 TICKs)\n        at instruction #404 (E) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to E(0.00010001) Y54 Y55\n}",
+        "CircuitErrorLocation {\n    flipped_pauli_product: X37*X91\n    Circuit location stack trace:\n        (after 1 TICKs)\n        at instruction #590 (DEPOLARIZE2) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to DEPOLARIZE2(0.004) 37 91\n}"
+      ]
+    },
+    "unique_signatures": 1592,
+    "distinct_location_signature_pairs": 5646,
+    "single_conflicts": 0,
+    "total_conflicts": 384,
+    "pair_count": 1266436,
+    "seconds": 14.63813711299997,
+    "actual_replay": {
+      "actual_location_groups": [
+        [
+          597,
+          0,
+          2
+        ],
+        [
+          411,
+          0,
+          2
+        ],
+        [
+          402,
+          0,
+          2
+        ],
+        [
+          589,
+          0,
+          2
+        ]
+      ],
+      "all_detectors_zero": true,
+      "logical_mask": 949,
+      "replay_shots": 16,
+      "deterministic_circuit_sha256": "a8e7b79b62065b49469a13be9e00e8dffa21df28fafc143b8bd9d4f8027dee59"
+    }
+  },
+  {
+    "arm": "R38-BB72-fused",
+    "profile": 1,
+    "axis": "Z",
+    "stats": {
+      "prep": 216,
+      "idle": 432,
+      "cnot": 1296,
+      "readout": 216,
+      "final_data_readout": 72,
+      "extraction_ticks": 25,
+      "total_wires": 144,
+      "correlated_idle_pairs": 735
+    },
+    "lower": null,
+    "upper": 4,
+    "witness": {
+      "weight": 4,
+      "logical_mask": 15,
+      "signatures": [
+        [
+          4718596,
+          0
+        ],
+        [
+          4718609,
+          3
+        ],
+        [
+          1107296261,
+          12
+        ],
+        [
+          1107296272,
+          0
+        ]
+      ],
+      "locations": [
+        [
+          838,
+          0,
+          2
+        ],
+        [
+          623,
+          0,
+          2
+        ],
+        [
+          635,
+          0,
+          2
+        ],
+        [
+          842,
+          0,
+          2
+        ]
+      ],
+      "physical_alternatives": [
+        "CircuitErrorLocation {\n    flipped_pauli_product: Z127*Z20\n    Circuit location stack trace:\n        (after 2 TICKs)\n        at instruction #839 (DEPOLARIZE2) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to DEPOLARIZE2(0.004) 127 20\n}",
+        "CircuitErrorLocation {\n    flipped_pauli_product: Z0*Z1\n    Circuit location stack trace:\n        (after 1 TICKs)\n        at instruction #624 (E) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to E(0.00010002) Z0 Z1\n}",
+        "CircuitErrorLocation {\n    flipped_pauli_product: Z2*Z3\n    Circuit location stack trace:\n        (after 1 TICKs)\n        at instruction #636 (E) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to E(0.00010002) Z2 Z3\n}",
+        "CircuitErrorLocation {\n    flipped_pauli_product: Z129*Z22\n    Circuit location stack trace:\n        (after 2 TICKs)\n        at instruction #843 (DEPOLARIZE2) in the circuit\n        at targets #1 to #2 of the instruction\n        resolving to DEPOLARIZE2(0.004) 129 22\n}"
+      ]
+    },
+    "unique_signatures": 1592,
+    "distinct_location_signature_pairs": 5646,
+    "single_conflicts": 0,
+    "total_conflicts": 288,
+    "pair_count": 1266436,
+    "seconds": 16.407525935999956,
+    "actual_replay": {
+      "actual_location_groups": [
+        [
+          838,
+          0,
+          2
+        ],
+        [
+          621,
+          0,
+          2
+        ],
+        [
+          633,
+          0,
+          2
+        ],
+        [
+          842,
+          0,
+          2
+        ]
+      ],
+      "all_detectors_zero": true,
+      "logical_mask": 15,
+      "replay_shots": 16,
+      "deterministic_circuit_sha256": "133ab1bc8c808ef7c3f1053247cac5fe6db8393106fd5f0e78b99ede4910d4f5"
+    }
+  }
+]
