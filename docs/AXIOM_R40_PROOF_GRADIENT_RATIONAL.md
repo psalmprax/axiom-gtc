@@ -157,6 +157,6 @@ From repo root, NumPy/SciPy plus existing R37 dependencies and SymPy:
 Seven focused tests pass: exact shared-latent and diagonal proof
 gradient, rational cancellation, algebraic complex witness, derivative
 domain/value, Taylor-jet cache equality, empty-domain control.
-No production route or earlier benchmark changed. Bounded exact
+Standalone receipt audit replays 672 typed searches, 299 accepted incumbent proofs, 2,217 rejected witnesses, 167,650 exact witness-sieve evaluations, 134 minimum-pool certificates, 411 canceled-value alias rejections, 1,078 domain mismatch rejections and 903 algebraic witnesses. No production route or earlier benchmark changed. Bounded exact
 rational/calculus proofs are rigorous within declared grammar/domain;
 not a claim of arbitrary mathematical or physical discovery.
