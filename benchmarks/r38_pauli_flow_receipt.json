@@ -1,0 +1,2898 @@
+{
+  "holdout": false,
+  "rows": [
+    {
+      "seed": 38000,
+      "n": 12,
+      "family": "tree",
+      "native_ops": 69,
+      "routes": {
+        "flow": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.0875562479999985,
+          "values": [
+            0.0018894812149311971,
+            0.01031912070514936,
+            -0.0005608626292862417,
+            -0.015861124766916198,
+            0.09288957393051163,
+            0.0009087459325016513
+          ],
+          "intervals": [
+            [
+              0.0018894812149294774,
+              0.0018894812149329169
+            ],
+            [
+              0.010319120705144928,
+              0.010319120705153792
+            ],
+            [
+              -0.0005608626292863129,
+              -0.0005608626292861705
+            ],
+            [
+              -0.0158611247669181,
+              -0.015861124766914297
+            ],
+            [
+              0.09288957393051009,
+              0.09288957393051317
+            ],
+            [
+              0.0009087459324913823,
+              0.0009087459325119203
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": true,
+              "estimate": 0.0018894812149311971,
+              "lower": 0.0018894812149294774,
+              "upper": 0.0018894812149329169,
+              "imaginary": 0.0,
+              "error_bound": 1.7195323772525863e-15,
+              "variables": 26,
+              "elimination_steps": 26,
+              "peak_table_entries": 128,
+              "peak_separator_width": 7,
+              "peak_live_entries": 455,
+              "estimated_ring_products": 4020,
+              "input_factors": 61,
+              "branches": 31,
+              "free": 19,
+              "auxiliaries": 7,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "50f91f164ffb8d18b7cf117af09c4e39052b0b5b49c79275bd0fa140113cda6c"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.01031912070514936,
+              "lower": 0.010319120705144928,
+              "upper": 0.010319120705153792,
+              "imaginary": 0.0,
+              "error_bound": 4.4297613674544336e-15,
+              "variables": 30,
+              "elimination_steps": 30,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 781,
+              "estimated_ring_products": 12558,
+              "input_factors": 65,
+              "branches": 33,
+              "free": 21,
+              "auxiliaries": 9,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "0010d44b7fcf507c32e593f73d93af42ff602bbc5b837049fef57d4009c01cd7"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.0005608626292862417,
+              "lower": -0.0005608626292863129,
+              "upper": -0.0005608626292861705,
+              "imaginary": 0.0,
+              "error_bound": 7.109143086405614e-17,
+              "variables": 18,
+              "elimination_steps": 18,
+              "peak_table_entries": 64,
+              "peak_separator_width": 6,
+              "peak_live_entries": 331,
+              "estimated_ring_products": 1068,
+              "input_factors": 53,
+              "branches": 30,
+              "free": 18,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "356f06072fdb94e0dcf463822e5947d9eb5baa909bd4c85bd90aa6d9eb823b90"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.015861124766916198,
+              "lower": -0.0158611247669181,
+              "upper": -0.015861124766914297,
+              "imaginary": 0.0,
+              "error_bound": 1.8993271248893017e-15,
+              "variables": 4,
+              "elimination_steps": 4,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 98,
+              "estimated_ring_products": 167,
+              "input_factors": 34,
+              "branches": 11,
+              "free": 4,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 6,
+              "certificate": "1e7e50c9408f3b2286ff2ea57d2e33bf2ac75d08ad1395a10df3de9e9e230fc8"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.09288957393051163,
+              "lower": 0.09288957393051009,
+              "upper": 0.09288957393051317,
+              "imaginary": 0.0,
+              "error_bound": 1.5289680972847629e-15,
+              "variables": 3,
+              "elimination_steps": 3,
+              "peak_table_entries": 4,
+              "peak_separator_width": 2,
+              "peak_live_entries": 48,
+              "estimated_ring_products": 61,
+              "input_factors": 32,
+              "branches": 9,
+              "free": 3,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "4d8970c4b2c063b7dbbe1ad6d7864be723f1426c3564ae820effae0b59b27c5a"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.0009087459325016513,
+              "lower": 0.0009087459324913823,
+              "upper": 0.0009087459325119203,
+              "imaginary": 0.0,
+              "error_bound": 1.0268907240547027e-14,
+              "variables": 6,
+              "elimination_steps": 6,
+              "peak_table_entries": 8,
+              "peak_separator_width": 3,
+              "peak_live_entries": 113,
+              "estimated_ring_products": 222,
+              "input_factors": 38,
+              "branches": 15,
+              "free": 6,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "e0cede1fb8ac4698d56ba0ec0de5b47f48a330a144cb44e17ce37a312cf41770"
+            }
+          ],
+          "max_live": 781,
+          "max_table": 512,
+          "max_error": 2.3592239273284576e-16,
+          "external_enclosed_with_1e-8": true
+        },
+        "r37": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.04230690199997866,
+          "values": [
+            0.001889481214931194,
+            0.010319120705149353,
+            -0.0005608626292862442,
+            -0.015861124766916174,
+            0.09288957393051168,
+            0.0009087459325018196
+          ],
+          "intervals": [
+            [
+              0.001889481213990367,
+              0.0018894812158720211
+            ],
+            [
+              0.010319120704208524,
+              0.010319120706090182
+            ],
+            [
+              -0.0005608626302270711,
+              -0.0005608626283454172
+            ],
+            [
+              -0.015861124767857004,
+              -0.015861124765975343
+            ],
+            [
+              0.09288957392957084,
+              0.09288957393145253
+            ],
+            [
+              0.0009087459315609926,
+              0.0009087459334426465
+            ]
+          ],
+          "selected_route": "affine_shared",
+          "attempts": [
+            {
+              "route": "affine_shared",
+              "admitted": true,
+              "seconds": 0.038225455999992164,
+              "work": 311296,
+              "reason": null
+            }
+          ],
+          "max_error": 1.8041124150158794e-16,
+          "external_enclosed_with_1e-8": true
+        },
+        "aer-mps": {
+          "status": "ok",
+          "values": [
+            0.0018894812156499954,
+            0.010319120705385296,
+            -0.0005608626292366391,
+            -0.01586112476473682,
+            0.09288957393968038,
+            0.0009087459412491036
+          ],
+          "compile_seconds": 0.10573469799999202,
+          "simulation_seconds": 0.007923423000022467,
+          "seconds": 0.11365812100001449,
+          "native_ops": 69,
+          "transpiled_ops": 58,
+          "method": "matrix_product_state",
+          "max_error": 9.168513170898507e-12
+        },
+        "aer-mps-dfs": {
+          "status": "ok",
+          "values": [
+            0.001889481215028661,
+            0.01031912070813042,
+            -0.000560862630220592,
+            -0.01586112476296463,
+            0.09288957392883566,
+            0.0009087459309693417
+          ],
+          "compile_seconds": 0.09133063400000196,
+          "simulation_seconds": 0.005017734999995582,
+          "seconds": 0.09634836899999755,
+          "native_ops": 69,
+          "transpiled_ops": 58,
+          "method": "matrix_product_state",
+          "max_error": 3.951665383805647e-12
+        },
+        "aer-dense": {
+          "status": "ok",
+          "values": [
+            0.0018894812149312088,
+            0.010319120705149338,
+            -0.0005608626292862416,
+            -0.015861124766916295,
+            0.09288957393051187,
+            0.0009087459325017005
+          ],
+          "compile_seconds": 0.14815030500000148,
+          "simulation_seconds": 0.005411935000012136,
+          "seconds": 0.15356224000001362,
+          "native_ops": 69,
+          "transpiled_ops": 58,
+          "method": "statevector",
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38001,
+      "n": 16,
+      "family": "tree",
+      "native_ops": 126,
+      "routes": {
+        "r37": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.049430300000011584,
+          "values": [
+            3.115461134882872e-05,
+            0.00047656289767941283,
+            -5.686875014654266e-07,
+            -0.02154559040334988,
+            -0.02244245809256809,
+            -0.07054883721754365
+          ],
+          "intervals": [
+            [
+              3.1154610099484943e-05,
+              3.1154612598172486e-05
+            ],
+            [
+              0.0004765628973975172,
+              0.0004765628979613084
+            ],
+            [
+              -5.686877097756878e-07,
+              -5.686872931551655e-07
+            ],
+            [
+              -0.02154559040752711,
+              -0.021545590399172653
+            ],
+            [
+              -0.022442458093143342,
+              -0.022442458091992835
+            ],
+            [
+              -0.0705488372185045,
+              -0.07054883721658282
+            ]
+          ],
+          "selected_route": "factored_affine",
+          "attempts": [
+            {
+              "route": "factored_affine",
+              "admitted": true,
+              "seconds": 0.044242910999997775,
+              "work": 244416,
+              "reason": null
+            }
+          ],
+          "max_error": 1.2212453270876722e-15,
+          "external_enclosed_with_1e-8": true
+        },
+        "flow": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.5126544290000083,
+          "values": [
+            3.115461134883045e-05,
+            0.00047656289767941413,
+            -5.686875014656407e-07,
+            -0.021545590403349833,
+            -0.022442458092568108,
+            -0.07054883721754367
+          ],
+          "intervals": [
+            [
+              3.115461134776929e-05,
+              3.1154611349891616e-05
+            ],
+            [
+              0.00047656289767408945,
+              0.0004765628976847388
+            ],
+            [
+              -5.686875019617681e-07,
+              -5.686875009695133e-07
+            ],
+            [
+              -0.02154559040335861,
+              -0.021545590403341055
+            ],
+            [
+              -0.022442458092570113,
+              -0.022442458092566103
+            ],
+            [
+              -0.070548837217551,
+              -0.07054883721753634
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": true,
+              "estimate": 3.115461134883045e-05,
+              "lower": 3.115461134776929e-05,
+              "upper": 3.1154611349891616e-05,
+              "imaginary": 0.0,
+              "error_bound": 1.0611548569033565e-15,
+              "variables": 88,
+              "elimination_steps": 88,
+              "peak_table_entries": 1024,
+              "peak_separator_width": 10,
+              "peak_live_entries": 2029,
+              "estimated_ring_products": 51227,
+              "input_factors": 148,
+              "branches": 61,
+              "free": 45,
+              "auxiliaries": 43,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "ca40ec51e3fd8969cceadfb5a03ac5f227557ee53c9432b5ab94a30cdd533bc4"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.00047656289767941413,
+              "lower": 0.00047656289767408945,
+              "upper": 0.0004765628976847388,
+              "imaginary": 0.0,
+              "error_bound": 5.324627258291743e-15,
+              "variables": 159,
+              "elimination_steps": 159,
+              "peak_table_entries": 8192,
+              "peak_separator_width": 13,
+              "peak_live_entries": 10595,
+              "estimated_ring_products": 290358,
+              "input_factors": 219,
+              "branches": 60,
+              "free": 44,
+              "auxiliaries": 115,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 4,
+              "certificate": "2fc74df39f13950f354fef9375958d7b5739c8c9978719fbc68835b7548df7f9"
+            },
+            {
+              "admitted": true,
+              "estimate": -5.686875014656407e-07,
+              "lower": -5.686875019617681e-07,
+              "upper": -5.686875009695133e-07,
+              "imaginary": 0.0,
+              "error_bound": 4.961272729091785e-16,
+              "variables": 111,
+              "elimination_steps": 111,
+              "peak_table_entries": 32768,
+              "peak_separator_width": 15,
+              "peak_live_entries": 24925,
+              "estimated_ring_products": 490808,
+              "input_factors": 171,
+              "branches": 58,
+              "free": 42,
+              "auxiliaries": 69,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "candidate_plans": 4,
+              "certificate": "9ecd13b428aa3867249ab43498c7e5a93eaaeee14a419d8b43dc6de92ea0adc3"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.021545590403349833,
+              "lower": -0.02154559040335861,
+              "upper": -0.021545590403341055,
+              "imaginary": 0.0,
+              "error_bound": 8.775799285254267e-15,
+              "variables": 9,
+              "elimination_steps": 9,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 194,
+              "estimated_ring_products": 357,
+              "input_factors": 61,
+              "branches": 17,
+              "free": 9,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 4,
+              "candidate_plans": 6,
+              "certificate": "1cad40f16a67a95610d05ee6406e6ec7e31aec938325146d1982cc194df86d98"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.022442458092568108,
+              "lower": -0.022442458092570113,
+              "upper": -0.022442458092566103,
+              "imaginary": -0.0,
+              "error_bound": 2.0032929011238796e-15,
+              "variables": 14,
+              "elimination_steps": 14,
+              "peak_table_entries": 64,
+              "peak_separator_width": 6,
+              "peak_live_entries": 280,
+              "estimated_ring_products": 720,
+              "input_factors": 72,
+              "branches": 28,
+              "free": 14,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "b9402ff326e66bc33068cfceef14814c85ee683af0cf4362f69a11bc8269235e"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.07054883721754367,
+              "lower": -0.070548837217551,
+              "upper": -0.07054883721753634,
+              "imaginary": -0.0,
+              "error_bound": 7.308128288384833e-15,
+              "variables": 12,
+              "elimination_steps": 12,
+              "peak_table_entries": 64,
+              "peak_separator_width": 6,
+              "peak_live_entries": 315,
+              "estimated_ring_products": 774,
+              "input_factors": 68,
+              "branches": 24,
+              "free": 12,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "5e6917e9e16d5424e99bfdbcf8a2863ea7c8b58aca41e42189a8caa11ef58d47"
+            }
+          ],
+          "max_live": 24925,
+          "max_table": 32768,
+          "max_error": 1.2351231148954867e-15,
+          "external_enclosed_with_1e-8": true
+        },
+        "aer-mps-dfs": {
+          "status": "ok",
+          "values": [
+            3.1154611229120107e-05,
+            0.0004765628981120853,
+            -5.686872525559303e-07,
+            -0.021545590432763304,
+            -0.02244245808951655,
+            -0.07054883720293142
+          ],
+          "compile_seconds": 0.05256163799998603,
+          "simulation_seconds": 0.008085496999967745,
+          "seconds": 0.06064713499995378,
+          "native_ops": 126,
+          "transpiled_ops": 109,
+          "method": "matrix_product_state",
+          "max_error": 2.9413266960931495e-11
+        },
+        "aer-mps": {
+          "status": "ok",
+          "values": [
+            3.115461133152797e-05,
+            0.00047656289707599263,
+            -5.686870948471153e-07,
+            -0.02154559044011099,
+            -0.022442458094601714,
+            -0.07054883719996594
+          ],
+          "compile_seconds": 0.0995724960000075,
+          "simulation_seconds": 0.010799955000038608,
+          "seconds": 0.11037245100004611,
+          "native_ops": 126,
+          "transpiled_ops": 109,
+          "method": "matrix_product_state",
+          "max_error": 3.676095192139961e-11
+        },
+        "aer-dense": {
+          "status": "ok",
+          "values": [
+            3.115461134883032e-05,
+            0.000476562897679411,
+            -5.686875014660551e-07,
+            -0.021545590403350037,
+            -0.022442458092568125,
+            -0.07054883721754243
+          ],
+          "compile_seconds": 0.13321475599997257,
+          "simulation_seconds": 0.039975988999970014,
+          "seconds": 0.17319074499994258,
+          "native_ops": 126,
+          "transpiled_ops": 109,
+          "method": "statevector",
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38002,
+      "n": 20,
+      "family": "tree",
+      "native_ops": 109,
+      "routes": {
+        "flow": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.10902746799996521,
+          "values": [
+            8.435177741457806e-06,
+            0.00012330553814206058,
+            0.0,
+            -0.22867516632571605,
+            0.5786362197142098,
+            -0.16001368253655865
+          ],
+          "intervals": [
+            [
+              8.435177741420011e-06,
+              8.4351777414956e-06
+            ],
+            [
+              0.0001233055381418468,
+              0.00012330553814227435
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.2286751663257221,
+              -0.22867516632571
+            ],
+            [
+              0.5786362197142071,
+              0.5786362197142124
+            ],
+            [
+              -0.16001368253656262,
+              -0.16001368253655468
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": true,
+              "estimate": 8.435177741457806e-06,
+              "lower": 8.435177741420011e-06,
+              "upper": 8.4351777414956e-06,
+              "imaginary": -0.0,
+              "error_bound": 3.7792626912975753e-17,
+              "variables": 64,
+              "elimination_steps": 64,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 1303,
+              "estimated_ring_products": 17110,
+              "input_factors": 116,
+              "branches": 56,
+              "free": 36,
+              "auxiliaries": 28,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "be6a128f6f4e716087d2a788acb6956ad7ba9c0b51fd759cea519f51b29a53fe"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.00012330553814206058,
+              "lower": 0.0001233055381418468,
+              "upper": 0.00012330553814227435,
+              "imaginary": 0.0,
+              "error_bound": 2.1373910929018122e-16,
+              "variables": 59,
+              "elimination_steps": 59,
+              "peak_table_entries": 256,
+              "peak_separator_width": 8,
+              "peak_live_entries": 881,
+              "estimated_ring_products": 9354,
+              "input_factors": 111,
+              "branches": 55,
+              "free": 35,
+              "auxiliaries": 24,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "ae040b21f821ee5b7a591b1ff009fd9adcdb3e717635a15508577a7b3401d462"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "branches": 47,
+              "free": 0,
+              "auxiliaries": 0,
+              "chart": "inconsistent terminal",
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "admitted": true,
+              "estimate": -0.22867516632571605,
+              "lower": -0.2286751663257221,
+              "upper": -0.22867516632571,
+              "imaginary": -0.0,
+              "error_bound": 6.033521062506674e-15,
+              "variables": 3,
+              "elimination_steps": 3,
+              "peak_table_entries": 8,
+              "peak_separator_width": 3,
+              "peak_live_entries": 83,
+              "estimated_ring_products": 120,
+              "input_factors": 40,
+              "branches": 8,
+              "free": 3,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "a951c2250d73bc3dfe29b1c27f3292079053f4db629f1b50e052c5ba5cf8f693"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.5786362197142098,
+              "lower": 0.5786362197142071,
+              "upper": 0.5786362197142124,
+              "imaginary": 0.0,
+              "error_bound": 2.5456781193777153e-15,
+              "variables": 1,
+              "elimination_steps": 1,
+              "peak_table_entries": 2,
+              "peak_separator_width": 1,
+              "peak_live_entries": 38,
+              "estimated_ring_products": 38,
+              "input_factors": 35,
+              "branches": 3,
+              "free": 1,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "7ef00c37aa8f1936f6226330f1e05f83da879cb5502288e65f1d1e7d1d1d2ee9"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.16001368253655865,
+              "lower": -0.16001368253656262,
+              "upper": -0.16001368253655468,
+              "imaginary": -0.0,
+              "error_bound": 3.9518538531648995e-15,
+              "variables": 5,
+              "elimination_steps": 5,
+              "peak_table_entries": 4,
+              "peak_separator_width": 2,
+              "peak_live_entries": 80,
+              "estimated_ring_products": 94,
+              "input_factors": 45,
+              "branches": 13,
+              "free": 5,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "02b2dacf5fc928d91fbd66d564bfc4c5b1e99aca860f9929b474d51f5db7ea20"
+            }
+          ],
+          "max_live": 1303,
+          "max_table": 512,
+          "max_error": 2.070565940925917e-14,
+          "external_enclosed_with_1e-8": true
+        },
+        "aer-mps": {
+          "status": "ok",
+          "values": [
+            8.435177948804063e-06,
+            0.0001233055376845192,
+            8.060169691494204e-13,
+            -0.22867516629509083,
+            0.5786362197989858,
+            -0.16001368251764445
+          ],
+          "compile_seconds": 0.08930689799996117,
+          "simulation_seconds": 0.7450005260000125,
+          "seconds": 0.8343074239999737,
+          "native_ops": 109,
+          "transpiled_ops": 98,
+          "method": "matrix_product_state",
+          "max_error": 8.476919166611196e-11
+        },
+        "aer-mps-dfs": {
+          "status": "ok",
+          "values": [
+            8.435177885849266e-06,
+            0.00012330553771677902,
+            8.194763405993629e-13,
+            -0.22867516632810367,
+            0.5786362199514841,
+            -0.16001368254055373
+          ],
+          "compile_seconds": 0.10693119000001161,
+          "simulation_seconds": 0.4112509740000405,
+          "seconds": 0.5181821640000521,
+          "native_ops": 109,
+          "transpiled_ops": 98,
+          "method": "matrix_product_state",
+          "max_error": 2.3726742792717914e-10
+        },
+        "aer-dense": {
+          "status": "ok",
+          "values": [
+            8.435177741457633e-06,
+            0.0001233055381420615,
+            6.577047467258663e-20,
+            -0.22867516632572576,
+            0.5786362197142166,
+            -0.16001368253657935
+          ],
+          "compile_seconds": 0.1340463829999976,
+          "simulation_seconds": 0.5048631999999884,
+          "seconds": 0.638909582999986,
+          "native_ops": 109,
+          "transpiled_ops": 98,
+          "method": "statevector",
+          "max_error": 0.0
+        },
+        "r37": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 3.1332818509999925,
+          "values": [
+            8.435177741457846e-06,
+            0.0001233055381420609,
+            2.0842112010394045e-21,
+            -0.22867516632571616,
+            0.5786362197142092,
+            -0.16001368253655873
+          ],
+          "intervals": [
+            [
+              8.435177738928547e-06,
+              8.435177743987144e-06
+            ],
+            [
+              0.00012330553811991501,
+              0.00012330553816420681
+            ],
+            [
+              -2.6625079133985945e-15,
+              2.6625120818209966e-15
+            ],
+            [
+              -0.22867516632772883,
+              -0.22867516632370347
+            ],
+            [
+              0.5786362197126114,
+              0.5786362197158071
+            ],
+            [
+              -0.1600136825372661,
+              -0.16001368253585135
+            ]
+          ],
+          "selected_route": "factored_affine",
+          "attempts": [
+            {
+              "route": "factored_affine",
+              "admitted": true,
+              "seconds": 3.124136700000008,
+              "work": 4185938,
+              "reason": null
+            }
+          ],
+          "max_error": 2.0622392682412283e-14,
+          "external_enclosed_with_1e-8": true
+        }
+      }
+    },
+    {
+      "seed": 38003,
+      "n": 32,
+      "family": "tree",
+      "native_ops": 260,
+      "routes": {
+        "flow": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 1.1876402510000048,
+          "values": [
+            null,
+            null,
+            null,
+            0.012179485104276116,
+            -0.0005910869207070945,
+            0.2627432096389533
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.01217948510427586,
+              0.01217948510427637
+            ],
+            [
+              -0.0005910869207074441,
+              -0.000591086920706745
+            ],
+            [
+              0.26274320963893755,
+              0.2627432096389691
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 109,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 114,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 112,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": true,
+              "estimate": 0.012179485104276116,
+              "lower": 0.01217948510427586,
+              "upper": 0.01217948510427637,
+              "imaginary": 0.0,
+              "error_bound": 2.5299369717464637e-16,
+              "variables": 2,
+              "elimination_steps": 2,
+              "peak_table_entries": 4,
+              "peak_separator_width": 2,
+              "peak_live_entries": 100,
+              "estimated_ring_products": 103,
+              "input_factors": 92,
+              "branches": 5,
+              "free": 2,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "a560dd6250958145d0272953821c7d46b5ef1436fc136f78cc6547691e57aa0f"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.0005910869207070945,
+              "lower": -0.0005910869207074441,
+              "upper": -0.000591086920706745,
+              "imaginary": 0.0,
+              "error_bound": 3.493886400919411e-16,
+              "variables": 11,
+              "elimination_steps": 11,
+              "peak_table_entries": 64,
+              "peak_separator_width": 6,
+              "peak_live_entries": 326,
+              "estimated_ring_products": 747,
+              "input_factors": 116,
+              "branches": 29,
+              "free": 11,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "13ab51fa757710fca2189207adeb565d5091fade5e9a81200268f4425fef0f88"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.2627432096389533,
+              "lower": 0.26274320963893755,
+              "upper": 0.2627432096389691,
+              "imaginary": 0.0,
+              "error_bound": 1.573715695899662e-14,
+              "variables": 11,
+              "elimination_steps": 11,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 240,
+              "estimated_ring_products": 401,
+              "input_factors": 117,
+              "branches": 30,
+              "free": 11,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 4,
+              "candidate_plans": 6,
+              "certificate": "b4b45d20a1e500eff50b359bb4df7f6315fcb15c11676b49528a1e5f0fbb2a25"
+            }
+          ],
+          "max_live": 326,
+          "max_table": 64,
+          "max_error": 2.6175400497270573e-11,
+          "external_enclosed_with_1e-8": true
+        },
+        "r37": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 1.1740047850000224,
+          "values": [
+            null,
+            null,
+            null,
+            0.012179485104276109,
+            -0.0005910869207070948,
+            0.26274320963895337
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.012179485104276083,
+              0.012179485104276135
+            ],
+            [
+              -0.0005910869207071221,
+              -0.0005910869207070676
+            ],
+            [
+              0.26274320963895287,
+              0.26274320963895387
+            ]
+          ],
+          "selected_route": "heisenberg",
+          "attempts": [
+            {
+              "route": "factored_affine",
+              "admitted": false,
+              "seconds": 0.004815278999956263,
+              "work": 0,
+              "reason": "factor structure or budget"
+            },
+            {
+              "route": "bidirectional",
+              "admitted": false,
+              "seconds": 0.3356593889999999,
+              "work": 0,
+              "reason": "tail coefficient budget"
+            },
+            {
+              "route": "heisenberg",
+              "admitted": false,
+              "seconds": 0.818269368000017,
+              "work": 61826,
+              "reason": null
+            }
+          ],
+          "max_error": 2.6175400714111008e-11,
+          "external_enclosed_with_1e-8": true
+        },
+        "aer-mps-dfs": {
+          "status": "ok",
+          "values": [
+            6.494341025539237e-07,
+            -3.25877719750373e-07,
+            -9.733726062413536e-08,
+            0.01217948509997705,
+            -0.000591086894531694,
+            0.2627432096382069
+          ],
+          "compile_seconds": 0.08361202700001513,
+          "simulation_seconds": 1.0897631029999957,
+          "seconds": 1.1733751300000108,
+          "native_ops": 260,
+          "transpiled_ops": 221,
+          "method": "matrix_product_state",
+          "max_error": 0.0
+        },
+        "aer-mps": {
+          "status": "timeout",
+          "cap_seconds": 18
+        }
+      }
+    },
+    {
+      "seed": 38004,
+      "n": 48,
+      "family": "tree",
+      "native_ops": 275,
+      "routes": {
+        "flow": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.4473956160000512,
+          "values": [
+            -6.092037994219468e-13,
+            2.79037894974319e-12,
+            -3.667409777435106e-12,
+            0.7272939183906652,
+            0.7272939183906652,
+            -3.9741439171408784e-05
+          ],
+          "intervals": [
+            [
+              -6.092037994289268e-13,
+              -6.092037994149668e-13
+            ],
+            [
+              2.7903789497381766e-12,
+              2.7903789497482037e-12
+            ],
+            [
+              -3.667409777470138e-12,
+              -3.6674097774000745e-12
+            ],
+            [
+              0.7272939183906619,
+              0.7272939183906684
+            ],
+            [
+              0.7272939183906619,
+              0.7272939183906684
+            ],
+            [
+              -3.974143917141665e-05,
+              -3.974143917140092e-05
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": true,
+              "estimate": -6.092037994219468e-13,
+              "lower": -6.092037994289268e-13,
+              "upper": -6.092037994149668e-13,
+              "imaginary": 0.0,
+              "error_bound": 6.979891780636087e-24,
+              "variables": 141,
+              "elimination_steps": 141,
+              "peak_table_entries": 2048,
+              "peak_separator_width": 11,
+              "peak_live_entries": 2516,
+              "estimated_ring_products": 75081,
+              "input_factors": 273,
+              "branches": 132,
+              "free": 84,
+              "auxiliaries": 57,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "fa8615c4230196a888fd6b838e77000e893d41b5d165d495113709f51da5a823"
+            },
+            {
+              "admitted": true,
+              "estimate": 2.79037894974319e-12,
+              "lower": 2.7903789497381766e-12,
+              "upper": 2.7903789497482037e-12,
+              "imaginary": 0.0,
+              "error_bound": 5.01319974875851e-24,
+              "variables": 109,
+              "elimination_steps": 109,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 2024,
+              "estimated_ring_products": 19229,
+              "input_factors": 241,
+              "branches": 127,
+              "free": 79,
+              "auxiliaries": 30,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "5a8c0bd6af3b38b2f9166b50ed924f5436079ea65920ee71175fb3d4327939ad"
+            },
+            {
+              "admitted": true,
+              "estimate": -3.667409777435106e-12,
+              "lower": -3.667409777470138e-12,
+              "upper": -3.6674097774000745e-12,
+              "imaginary": 0.0,
+              "error_bound": 3.503115557139842e-23,
+              "variables": 83,
+              "elimination_steps": 83,
+              "peak_table_entries": 256,
+              "peak_separator_width": 8,
+              "peak_live_entries": 1925,
+              "estimated_ring_products": 15114,
+              "input_factors": 215,
+              "branches": 120,
+              "free": 72,
+              "auxiliaries": 11,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "b7a024b641a687c9e7dd1a9166f60a19ea972ce21f9f70623ab867a6751b28f0"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.7272939183906652,
+              "lower": 0.7272939183906619,
+              "upper": 0.7272939183906684,
+              "imaginary": -0.0,
+              "error_bound": 3.0981991638960324e-15,
+              "variables": 1,
+              "elimination_steps": 1,
+              "peak_table_entries": 2,
+              "peak_separator_width": 1,
+              "peak_live_entries": 92,
+              "estimated_ring_products": 92,
+              "input_factors": 87,
+              "branches": 3,
+              "free": 1,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "5501ef7cf3b3e65aba85b6a128957b75e20674bf157e43802d644e30b9f02cc0"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.7272939183906652,
+              "lower": 0.7272939183906619,
+              "upper": 0.7272939183906684,
+              "imaginary": -0.0,
+              "error_bound": 3.0981991638960324e-15,
+              "variables": 1,
+              "elimination_steps": 1,
+              "peak_table_entries": 2,
+              "peak_separator_width": 1,
+              "peak_live_entries": 92,
+              "estimated_ring_products": 92,
+              "input_factors": 87,
+              "branches": 3,
+              "free": 1,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "5501ef7cf3b3e65aba85b6a128957b75e20674bf157e43802d644e30b9f02cc0"
+            },
+            {
+              "admitted": true,
+              "estimate": -3.9741439171408784e-05,
+              "lower": -3.974143917141665e-05,
+              "upper": -3.974143917140092e-05,
+              "imaginary": 0.0,
+              "error_bound": 7.858856026277252e-18,
+              "variables": 13,
+              "elimination_steps": 13,
+              "peak_table_entries": 32,
+              "peak_separator_width": 5,
+              "peak_live_entries": 233,
+              "estimated_ring_products": 470,
+              "input_factors": 113,
+              "branches": 29,
+              "free": 13,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "87014c7becd2ee983796b671cc5f087fa40dc203dfcad7987a006ce2067511a3"
+            }
+          ],
+          "max_live": 2516,
+          "max_table": 2048,
+          "max_error": 2.7094992915976945e-12,
+          "external_enclosed_with_1e-8": true
+        },
+        "r37": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 1.8733462879999934,
+          "values": [
+            null,
+            null,
+            null,
+            0.7272939183906652,
+            0.7272939183906652,
+            -3.974143917140871e-05
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.7272939183906649,
+              0.7272939183906654
+            ],
+            [
+              0.7272939183906649,
+              0.7272939183906654
+            ],
+            [
+              -3.9741439171409957e-05,
+              -3.974143917140747e-05
+            ]
+          ],
+          "selected_route": "heisenberg",
+          "attempts": [
+            {
+              "route": "factored_affine",
+              "admitted": false,
+              "seconds": 0.008800135000001319,
+              "work": 0,
+              "reason": "factor structure or budget"
+            },
+            {
+              "route": "bidirectional",
+              "admitted": false,
+              "seconds": 0.5331489790000319,
+              "work": 0,
+              "reason": "tail coefficient budget"
+            },
+            {
+              "route": "heisenberg",
+              "admitted": false,
+              "seconds": 1.3136865339999986,
+              "work": 94817,
+              "reason": null
+            }
+          ],
+          "max_error": 2.7094992915976945e-12,
+          "external_enclosed_with_1e-8": true
+        },
+        "aer-mps-dfs": {
+          "status": "ok",
+          "values": [
+            -6.092039285857702e-13,
+            2.7903788789567634e-12,
+            -3.667409566582203e-12,
+            0.7272939183933746,
+            0.7272939183933746,
+            -3.974143906501293e-05
+          ],
+          "compile_seconds": 0.05842016799999783,
+          "simulation_seconds": 6.139540704999945,
+          "seconds": 6.197960872999943,
+          "native_ops": 275,
+          "transpiled_ops": 238,
+          "method": "matrix_product_state",
+          "max_error": 0.0
+        },
+        "aer-mps": {
+          "status": "timeout",
+          "cap_seconds": 18
+        }
+      }
+    },
+    {
+      "seed": 38005,
+      "n": 64,
+      "family": "tree",
+      "native_ops": 508,
+      "routes": {
+        "flow": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 5.4541615750000005,
+          "values": [
+            null,
+            null,
+            null,
+            0.8044139199238498,
+            1.545963543265078e-05,
+            0.003578297276705569
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.8044139199238377,
+              0.8044139199238619
+            ],
+            [
+              1.5459635432008652e-05,
+              1.545963543329291e-05
+            ],
+            [
+              0.003578297276703067,
+              0.0035782972767080708
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 229,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 228,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 224,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": true,
+              "estimate": 0.8044139199238498,
+              "lower": 0.8044139199238377,
+              "upper": 0.8044139199238619,
+              "imaginary": 0.0,
+              "error_bound": 1.2012752153548846e-14,
+              "variables": 3,
+              "elimination_steps": 3,
+              "peak_table_entries": 8,
+              "peak_separator_width": 3,
+              "peak_live_entries": 230,
+              "estimated_ring_products": 259,
+              "input_factors": 168,
+              "branches": 8,
+              "free": 3,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "cef26e35eafd8efbe2e405f2ee0c7a42102fdc02ec2ec7ebf961b6c0d971e4bd"
+            },
+            {
+              "admitted": true,
+              "estimate": 1.545963543265078e-05,
+              "lower": 1.5459635432008652e-05,
+              "upper": 1.545963543329291e-05,
+              "imaginary": 0.0,
+              "error_bound": 6.421255163515957e-16,
+              "variables": 85,
+              "elimination_steps": 85,
+              "peak_table_entries": 16384,
+              "peak_separator_width": 14,
+              "peak_live_entries": 14726,
+              "estimated_ring_products": 551411,
+              "input_factors": 275,
+              "branches": 60,
+              "free": 30,
+              "auxiliaries": 55,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "candidate_plans": 2,
+              "certificate": "f127faef65f0a2bf54c08b0c54296ccf7386e7209991d693e759e9f4add991eb"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.003578297276705569,
+              "lower": 0.003578297276703067,
+              "upper": 0.0035782972767080708,
+              "imaginary": -0.0,
+              "error_bound": 2.5015483919457e-15,
+              "variables": 37,
+              "elimination_steps": 37,
+              "peak_table_entries": 128,
+              "peak_separator_width": 7,
+              "peak_live_entries": 595,
+              "estimated_ring_products": 5542,
+              "input_factors": 212,
+              "branches": 33,
+              "free": 18,
+              "auxiliaries": 19,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 6,
+              "certificate": "349fff8e24d3cedaabf64d15e4d9796029b8b2fa9bfebb62ee005ebe435d4439"
+            }
+          ],
+          "max_live": 14726,
+          "max_table": 16384
+        },
+        "aer-mps": {
+          "status": "failure",
+          "error": "CircuitTooWideForTarget: 'Number of qubits (64) in circuit-46 is greater than maximum (63) in the coupling_map'"
+        },
+        "r37": {
+          "status": "refused",
+          "admitted": 2,
+          "seconds": 2.1909237930000245,
+          "values": [
+            null,
+            null,
+            null,
+            0.8044139199238499,
+            null,
+            0.003578297276705571
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.8044139199238491,
+              0.8044139199238507
+            ],
+            null,
+            [
+              0.0035782972767054505,
+              0.003578297276705691
+            ]
+          ],
+          "selected_route": "heisenberg",
+          "attempts": [
+            {
+              "route": "factored_affine",
+              "admitted": false,
+              "seconds": 0.015098568999974304,
+              "work": 0,
+              "reason": "factor structure or budget"
+            },
+            {
+              "route": "bidirectional",
+              "admitted": false,
+              "seconds": 1.0347763170000235,
+              "work": 0,
+              "reason": "tail coefficient budget"
+            },
+            {
+              "route": "heisenberg",
+              "admitted": false,
+              "seconds": 1.10614435399998,
+              "work": 90001,
+              "reason": null
+            }
+          ]
+        },
+        "aer-mps-dfs": {
+          "status": "failure",
+          "error": "CircuitTooWideForTarget: 'Number of qubits (64) in circuit-46 is greater than maximum (63) in the coupling_map'"
+        }
+      }
+    },
+    {
+      "seed": 38006,
+      "n": 12,
+      "family": "ring-ladder",
+      "native_ops": 74,
+      "routes": {
+        "flow": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.13059910900000204,
+          "values": [
+            -0.001318707594326833,
+            -0.0015584711585607928,
+            -0.0004823262263742515,
+            0.11867948873128888,
+            0.00034884920375215006,
+            0.03960162757015728
+          ],
+          "intervals": [
+            [
+              -0.0013187075943271686,
+              -0.0013187075943264976
+            ],
+            [
+              -0.0015584711585613937,
+              -0.001558471158560192
+            ],
+            [
+              -0.00048232622637430915,
+              -0.0004823262263741938
+            ],
+            [
+              0.11867948873128649,
+              0.11867948873129126
+            ],
+            [
+              0.0003488492037521329,
+              0.00034884920375216724
+            ],
+            [
+              0.0396016275701498,
+              0.03960162757016476
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": true,
+              "estimate": -0.001318707594326833,
+              "lower": -0.0013187075943271686,
+              "upper": -0.0013187075943264976,
+              "imaginary": 0.0,
+              "error_bound": 3.3526274747636863e-16,
+              "variables": 26,
+              "elimination_steps": 26,
+              "peak_table_entries": 1024,
+              "peak_separator_width": 10,
+              "peak_live_entries": 2140,
+              "estimated_ring_products": 35523,
+              "input_factors": 63,
+              "branches": 30,
+              "free": 18,
+              "auxiliaries": 8,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "d1b9ea65c99293dbac7c89c9731a57af3c227e82f6364725f31e48682fca7ed1"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.0015584711585607928,
+              "lower": -0.0015584711585613937,
+              "upper": -0.001558471158560192,
+              "imaginary": 0.0,
+              "error_bound": 6.00686627608047e-16,
+              "variables": 28,
+              "elimination_steps": 28,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 1458,
+              "estimated_ring_products": 21653,
+              "input_factors": 65,
+              "branches": 32,
+              "free": 20,
+              "auxiliaries": 8,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "a5e5a73f63f6a0beb3148164e720f1994c3d3691a69da4faaaa77d0d70b4add3"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.0004823262263742515,
+              "lower": -0.00048232622637430915,
+              "upper": -0.0004823262263741938,
+              "imaginary": 0.0,
+              "error_bound": 5.764479217796562e-17,
+              "variables": 17,
+              "elimination_steps": 17,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 547,
+              "estimated_ring_products": 9348,
+              "input_factors": 54,
+              "branches": 29,
+              "free": 17,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "6f0dd55dba6812fba997e0bc52e745355cfd08d20f480868201f7fa8fc492a56"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.11867948873128888,
+              "lower": 0.11867948873128649,
+              "upper": 0.11867948873129126,
+              "imaginary": 0.0,
+              "error_bound": 2.3723696911979184e-15,
+              "variables": 2,
+              "elimination_steps": 2,
+              "peak_table_entries": 4,
+              "peak_separator_width": 2,
+              "peak_live_entries": 52,
+              "estimated_ring_products": 67,
+              "input_factors": 36,
+              "branches": 11,
+              "free": 2,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "3628f1bcc97403bf2a2b5606fcd6f4287967772ffd3d121a7ac80fa203e78c92"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.00034884920375215006,
+              "lower": 0.0003488492037521329,
+              "upper": 0.00034884920375216724,
+              "imaginary": -0.0,
+              "error_bound": 1.7115365883162257e-17,
+              "variables": 8,
+              "elimination_steps": 8,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 134,
+              "estimated_ring_products": 363,
+              "input_factors": 45,
+              "branches": 20,
+              "free": 8,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 4,
+              "candidate_plans": 6,
+              "certificate": "f658346fbdf7a9d104e2e8da4246a2b47c0a1dba36fe68d318d714b6eaa7a974"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.03960162757015728,
+              "lower": 0.0396016275701498,
+              "upper": 0.03960162757016476,
+              "imaginary": 0.0,
+              "error_bound": 7.474725132973881e-15,
+              "variables": 9,
+              "elimination_steps": 9,
+              "peak_table_entries": 64,
+              "peak_separator_width": 6,
+              "peak_live_entries": 376,
+              "estimated_ring_products": 1631,
+              "input_factors": 46,
+              "branches": 21,
+              "free": 9,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "c9758769af2407d74392ed4305ad87c67970d6f957f6b39c563065b8bdf03266"
+            }
+          ],
+          "max_live": 2140,
+          "max_table": 1024,
+          "max_error": 3.191891195797325e-16,
+          "external_enclosed_with_1e-8": true
+        },
+        "r37": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.027591176000044015,
+          "values": [
+            -0.001318707594326827,
+            -0.001558471158560798,
+            -0.0004823262263742515,
+            0.11867948873128886,
+            0.00034884920375216584,
+            0.0396016275701572
+          ],
+          "intervals": [
+            [
+              -0.0013187075952677018,
+              -0.0013187075933859523
+            ],
+            [
+              -0.0015584711595016728,
+              -0.0015584711576199233
+            ],
+            [
+              -0.00048232622731512613,
+              -0.0004823262254333768
+            ],
+            [
+              0.11867948873034798,
+              0.11867948873222975
+            ],
+            [
+              0.0003488492028112912,
+              0.0003488492046930405
+            ],
+            [
+              0.03960162756921632,
+              0.03960162757109808
+            ]
+          ],
+          "selected_route": "affine_shared",
+          "attempts": [
+            {
+              "route": "affine_shared",
+              "admitted": true,
+              "seconds": 0.024489200000004985,
+              "work": 319488,
+              "reason": null
+            }
+          ],
+          "max_error": 3.3306690738754696e-16,
+          "external_enclosed_with_1e-8": true
+        },
+        "aer-mps": {
+          "status": "ok",
+          "values": [
+            -0.001318707589080211,
+            -0.0015584711359410862,
+            -0.00048232622382192333,
+            0.11867948873986484,
+            0.0003488492131924185,
+            0.03960162764809631
+          ],
+          "compile_seconds": 0.08704591800000117,
+          "simulation_seconds": 0.07692319900002076,
+          "seconds": 0.16396911700002192,
+          "native_ops": 74,
+          "transpiled_ops": 66,
+          "method": "matrix_product_state",
+          "max_error": 7.793905798525458e-11
+        },
+        "aer-mps-dfs": {
+          "status": "ok",
+          "values": [
+            -0.0013187075987335971,
+            -0.0015584711701215272,
+            -0.00048232622039319983,
+            0.11867948880703066,
+            0.00034884920605047966,
+            0.039601627509187054
+          ],
+          "compile_seconds": 0.07580418899999586,
+          "simulation_seconds": 0.061215097000001606,
+          "seconds": 0.13701928599999746,
+          "native_ops": 74,
+          "transpiled_ops": 66,
+          "method": "matrix_product_state",
+          "max_error": 7.574146865252374e-11
+        },
+        "aer-dense": {
+          "status": "ok",
+          "values": [
+            -0.001318707594326837,
+            -0.0015584711585608017,
+            -0.0004823262263742523,
+            0.1186794887312892,
+            0.0003488492037521583,
+            0.039601627570157255
+          ],
+          "compile_seconds": 0.14413218300001063,
+          "simulation_seconds": 0.009135500000013508,
+          "seconds": 0.15326768300002414,
+          "native_ops": 74,
+          "transpiled_ops": 66,
+          "method": "statevector",
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38007,
+      "n": 16,
+      "family": "ring-ladder",
+      "native_ops": 141,
+      "routes": {
+        "r37": {
+          "status": "refused",
+          "admitted": 2,
+          "seconds": 0.5893032179999977,
+          "values": [
+            null,
+            null,
+            null,
+            0.6445922125926683,
+            0.11424814636241178,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.6445922125926679,
+              0.6445922125926687
+            ],
+            [
+              0.11424814636241161,
+              0.11424814636241194
+            ],
+            null
+          ],
+          "selected_route": "heisenberg",
+          "attempts": [
+            {
+              "route": "factored_affine",
+              "admitted": false,
+              "seconds": 0.001001955999981874,
+              "work": 0,
+              "reason": "factor structure or budget"
+            },
+            {
+              "route": "bidirectional",
+              "admitted": false,
+              "seconds": 0.10500601600000437,
+              "work": 0,
+              "reason": "tail coefficient budget"
+            },
+            {
+              "route": "heisenberg",
+              "admitted": false,
+              "seconds": 0.47837286000003587,
+              "work": 113098,
+              "reason": null
+            }
+          ],
+          "max_error": 2.3314683517128287e-15,
+          "external_enclosed_with_1e-8": true
+        },
+        "flow": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 0.847425721000036,
+          "values": [
+            null,
+            null,
+            null,
+            0.6445922125926683,
+            0.11424814636241179,
+            -0.07327801123879317
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.6445922125926522,
+              0.6445922125926844
+            ],
+            [
+              0.11424814636240825,
+              0.11424814636241533
+            ],
+            [
+              -0.0732780112388,
+              -0.07327801123878634
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 59,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 54,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 52,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": true,
+              "estimate": 0.6445922125926683,
+              "lower": 0.6445922125926522,
+              "upper": 0.6445922125926844,
+              "imaginary": 0.0,
+              "error_bound": 1.5994600575010952e-14,
+              "variables": 3,
+              "elimination_steps": 3,
+              "peak_table_entries": 8,
+              "peak_separator_width": 3,
+              "peak_live_entries": 112,
+              "estimated_ring_products": 223,
+              "input_factors": 63,
+              "branches": 14,
+              "free": 3,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "fbcd9ddcdd95fb45e5799f9a07443ecaa50aadd2533480b0738d3577d20b8e77"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.11424814636241179,
+              "lower": 0.11424814636240825,
+              "upper": 0.11424814636241533,
+              "imaginary": 0.0,
+              "error_bound": 3.522905394861455e-15,
+              "variables": 5,
+              "elimination_steps": 5,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 143,
+              "estimated_ring_products": 324,
+              "input_factors": 65,
+              "branches": 16,
+              "free": 5,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 4,
+              "candidate_plans": 6,
+              "certificate": "c482f90d710350b2124b9a3f302c31055c653e3c87e654a70a855e89f71483a2"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.07327801123879317,
+              "lower": -0.0732780112388,
+              "upper": -0.07327801123878634,
+              "imaginary": 0.0,
+              "error_bound": 6.815634843187126e-15,
+              "variables": 29,
+              "elimination_steps": 29,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 1192,
+              "estimated_ring_products": 19495,
+              "input_factors": 94,
+              "branches": 32,
+              "free": 16,
+              "auxiliaries": 13,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "d5e38f17cb2cbd033392a5d1c71ad07456098aed83c7cd1e99bb7e1f4185a3aa"
+            }
+          ],
+          "max_live": 1192,
+          "max_table": 512,
+          "max_error": 2.3314683517128287e-15,
+          "external_enclosed_with_1e-8": true
+        },
+        "aer-dense": {
+          "status": "ok",
+          "values": [
+            0.004447111308099725,
+            0.00029332207966464385,
+            0.001594495639688034,
+            0.6445922125926706,
+            0.11424814636241284,
+            -0.07327801123879235
+          ],
+          "compile_seconds": 0.1311108169999784,
+          "simulation_seconds": 0.055508928999984164,
+          "seconds": 0.18661974599996256,
+          "native_ops": 141,
+          "transpiled_ops": 124,
+          "method": "statevector",
+          "max_error": 0.0
+        },
+        "aer-mps": {
+          "status": "ok",
+          "values": [
+            0.004447111307675139,
+            0.0002933220777801646,
+            0.0015944956475873774,
+            0.6445922125692034,
+            0.11424814635735273,
+            -0.07327801122784795
+          ],
+          "compile_seconds": 0.07904829000000291,
+          "simulation_seconds": 4.522137987999997,
+          "seconds": 4.601186278,
+          "native_ops": 141,
+          "transpiled_ops": 124,
+          "method": "matrix_product_state",
+          "max_error": 2.3467228160711784e-11
+        },
+        "aer-mps-dfs": {
+          "status": "ok",
+          "values": [
+            0.004447111315915029,
+            0.0002933220786656046,
+            0.0015944956653552458,
+            0.6445922126169653,
+            0.11424814639930282,
+            -0.07327801127903132
+          ],
+          "compile_seconds": 0.08704970299999104,
+          "simulation_seconds": 12.024963673000002,
+          "seconds": 12.112013375999993,
+          "native_ops": 141,
+          "transpiled_ops": 124,
+          "method": "matrix_product_state",
+          "max_error": 4.02389649378776e-11
+        }
+      }
+    },
+    {
+      "seed": 38008,
+      "n": 24,
+      "family": "ring-ladder",
+      "native_ops": 153,
+      "routes": {
+        "flow": {
+          "status": "refused",
+          "admitted": 4,
+          "seconds": 0.4830858859999694,
+          "values": [
+            null,
+            -1.362800801043285e-05,
+            null,
+            -0.03695483251947533,
+            0.6375081027542892,
+            0.12637791615171817
+          ],
+          "intervals": [
+            null,
+            [
+              -1.3628008010516994e-05,
+              -1.3628008010348706e-05
+            ],
+            null,
+            [
+              -0.03695483251947621,
+              -0.03695483251947445
+            ],
+            [
+              0.6375081027542794,
+              0.6375081027542989
+            ],
+            [
+              0.12637791615170818,
+              0.12637791615172816
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 66,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": true,
+              "estimate": -1.362800801043285e-05,
+              "lower": -1.3628008010516994e-05,
+              "upper": -1.3628008010348706e-05,
+              "imaginary": 0.0,
+              "error_bound": 8.414311154785414e-17,
+              "variables": 162,
+              "elimination_steps": 162,
+              "peak_table_entries": 16384,
+              "peak_separator_width": 14,
+              "peak_live_entries": 16910,
+              "estimated_ring_products": 567639,
+              "input_factors": 239,
+              "branches": 64,
+              "free": 40,
+              "auxiliaries": 122,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 3,
+              "certificate": "d4a7223c8a938fbb1fb769ea7c24c3828fdbe4a69e81589e3b7a5736268eaa50"
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 62,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": true,
+              "estimate": -0.03695483251947533,
+              "lower": -0.03695483251947621,
+              "upper": -0.03695483251947445,
+              "imaginary": 0.0,
+              "error_bound": 8.73608705901388e-16,
+              "variables": 3,
+              "elimination_steps": 3,
+              "peak_table_entries": 4,
+              "peak_separator_width": 2,
+              "peak_live_entries": 91,
+              "estimated_ring_products": 100,
+              "input_factors": 68,
+              "branches": 15,
+              "free": 3,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "7bc903c309b849506ac510cb56dc79d0105fb5f12853c30c5dcbcb2056ba3439"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.6375081027542892,
+              "lower": 0.6375081027542794,
+              "upper": 0.6375081027542989,
+              "imaginary": 0.0,
+              "error_bound": 9.626341949142549e-15,
+              "variables": 1,
+              "elimination_steps": 1,
+              "peak_table_entries": 2,
+              "peak_separator_width": 1,
+              "peak_live_entries": 75,
+              "estimated_ring_products": 75,
+              "input_factors": 62,
+              "branches": 9,
+              "free": 1,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 1,
+              "certificate": "4409465200c58def50e73986a5803a1da8162605f9666b941c97111ff671cdf5"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.12637791615171817,
+              "lower": 0.12637791615170818,
+              "upper": 0.12637791615172816,
+              "imaginary": -0.0,
+              "error_bound": 9.972091350632876e-15,
+              "variables": 12,
+              "elimination_steps": 12,
+              "peak_table_entries": 128,
+              "peak_separator_width": 7,
+              "peak_live_entries": 591,
+              "estimated_ring_products": 3412,
+              "input_factors": 79,
+              "branches": 26,
+              "free": 12,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "cfac2bb30f62999800abb515b2ab688c05083603a0f7be13cc9c8bfee09d85ac"
+            }
+          ],
+          "max_live": 16910,
+          "max_table": 16384,
+          "max_error": 9.20020171157887e-11,
+          "external_enclosed_with_1e-8": true
+        },
+        "r37": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 0.8140521290000038,
+          "values": [
+            null,
+            null,
+            null,
+            -0.036954832519475324,
+            0.637508102754289,
+            0.12637791615171817
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              -0.036954832519475386,
+              -0.03695483251947526
+            ],
+            [
+              0.6375081027542886,
+              0.6375081027542896
+            ],
+            [
+              0.12637791615171748,
+              0.12637791615171887
+            ]
+          ],
+          "selected_route": "heisenberg",
+          "attempts": [
+            {
+              "route": "factored_affine",
+              "admitted": false,
+              "seconds": 0.0024801240000442704,
+              "work": 0,
+              "reason": "factor structure or budget"
+            },
+            {
+              "route": "bidirectional",
+              "admitted": false,
+              "seconds": 0.2390888130000235,
+              "work": 0,
+              "reason": "tail coefficient budget"
+            },
+            {
+              "route": "heisenberg",
+              "admitted": false,
+              "seconds": 0.5623268180000309,
+              "work": 54027,
+              "reason": null
+            }
+          ],
+          "max_error": 9.20020171157887e-11,
+          "external_enclosed_with_1e-8": true
+        },
+        "aer-mps": {
+          "status": "ok",
+          "values": [
+            -9.76526865299083e-06,
+            -1.3628008436976922e-05,
+            1.4969490044261274e-06,
+            -0.03695483251361889,
+            0.6375081027371318,
+            0.12637791620286612
+          ],
+          "compile_seconds": 0.09963848600000347,
+          "simulation_seconds": 2.6854601869999897,
+          "seconds": 2.785098672999993,
+          "native_ops": 153,
+          "transpiled_ops": 132,
+          "method": "matrix_product_state",
+          "max_error": 6.9260930324333e-11
+        },
+        "aer-mps-dfs": {
+          "status": "ok",
+          "values": [
+            -9.765263422359721e-06,
+            -1.36280121800442e-05,
+            1.496947734832897e-06,
+            -0.036954832520018494,
+            0.6375081028063927,
+            0.1263779162437202
+          ],
+          "compile_seconds": 0.0957365880000225,
+          "simulation_seconds": 15.77462457300004,
+          "seconds": 15.870361161000062,
+          "native_ops": 153,
+          "transpiled_ops": 132,
+          "method": "matrix_product_state",
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38009,
+      "n": 32,
+      "family": "ring-ladder",
+      "native_ops": 278,
+      "routes": {
+        "flow": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 1.091371621999997,
+          "values": [
+            null,
+            null,
+            null,
+            -0.012987516289269734,
+            0.22711939077373164,
+            0.0004514881347843244
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              -0.012987516289270844,
+              -0.012987516289268624
+            ],
+            [
+              0.2271193907737131,
+              0.22711939077375018
+            ],
+            [
+              0.00045148813478425125,
+              0.0004514881347843975
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 113,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 105,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 108,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": true,
+              "estimate": -0.012987516289269734,
+              "lower": -0.012987516289270844,
+              "upper": -0.012987516289268624,
+              "imaginary": 0.0,
+              "error_bound": 1.1077133639743305e-15,
+              "variables": 33,
+              "elimination_steps": 33,
+              "peak_table_entries": 32,
+              "peak_separator_width": 5,
+              "peak_live_entries": 422,
+              "estimated_ring_products": 1903,
+              "input_factors": 141,
+              "branches": 32,
+              "free": 16,
+              "auxiliaries": 17,
+              "chart": "terminal-high",
+              "local_width": 4,
+              "candidate_plans": 6,
+              "certificate": "66395f033074dbf27c9017e127ae7c91c661515f337f665b6ca8d3aab486088b"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.22711939077373164,
+              "lower": 0.2271193907737131,
+              "upper": 0.22711939077375018,
+              "imaginary": 0.0,
+              "error_bound": 1.851913073932583e-14,
+              "variables": 10,
+              "elimination_steps": 10,
+              "peak_table_entries": 128,
+              "peak_separator_width": 7,
+              "peak_live_entries": 613,
+              "estimated_ring_products": 3356,
+              "input_factors": 114,
+              "branches": 22,
+              "free": 10,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "bfb3187122c68339c7eef644d8d6e933a2cde16a86e49ef95d0b3c0df286e3be"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.0004514881347843244,
+              "lower": 0.00045148813478425125,
+              "upper": 0.0004514881347843975,
+              "imaginary": 0.0,
+              "error_bound": 7.306183786730675e-17,
+              "variables": 24,
+              "elimination_steps": 24,
+              "peak_table_entries": 64,
+              "peak_separator_width": 6,
+              "peak_live_entries": 620,
+              "estimated_ring_products": 1789,
+              "input_factors": 143,
+              "branches": 51,
+              "free": 24,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "0372197023da713f02a77583cb4866b284c9021a6a0f3ef75f917b1c31e70657"
+            }
+          ],
+          "max_live": 620,
+          "max_table": 128
+        },
+        "r37": {
+          "status": "refused",
+          "admitted": 2,
+          "seconds": 1.7928391710000255,
+          "values": [
+            null,
+            null,
+            null,
+            -0.012987516289269738,
+            0.22711939077373153,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              -0.012987516289269804,
+              -0.01298751628926967
+            ],
+            [
+              0.22711939077373072,
+              0.22711939077373233
+            ],
+            null
+          ],
+          "selected_route": "heisenberg",
+          "attempts": [
+            {
+              "route": "factored_affine",
+              "admitted": false,
+              "seconds": 0.004075340999975197,
+              "work": 0,
+              "reason": "factor structure or budget"
+            },
+            {
+              "route": "bidirectional",
+              "admitted": false,
+              "seconds": 0.3752642050000077,
+              "work": 0,
+              "reason": "tail coefficient budget"
+            },
+            {
+              "route": "heisenberg",
+              "admitted": false,
+              "seconds": 1.396712817999969,
+              "work": 112593,
+              "reason": null
+            }
+          ]
+        },
+        "aer-mps": {
+          "status": "timeout",
+          "cap_seconds": 18
+        },
+        "aer-mps-dfs": {
+          "status": "timeout",
+          "cap_seconds": 18
+        }
+      }
+    },
+    {
+      "seed": 38010,
+      "n": 16,
+      "family": "dense-connected",
+      "native_ops": 156,
+      "routes": {
+        "flow": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 0.6999514579999868,
+          "values": [
+            null,
+            null,
+            null,
+            0.09253939623475499,
+            0.04383420020878605,
+            -0.1536098617326302
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.092539396234752,
+              0.09253939623475797
+            ],
+            [
+              0.04383420020878458,
+              0.04383420020878752
+            ],
+            [
+              -0.15360986173263785,
+              -0.15360986173262253
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 41,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 42,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 45,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": true,
+              "estimate": 0.09253939623475499,
+              "lower": 0.092539396234752,
+              "upper": 0.09253939623475797,
+              "imaginary": 0.0,
+              "error_bound": 2.9675979514323725e-15,
+              "variables": 4,
+              "elimination_steps": 4,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 160,
+              "estimated_ring_products": 273,
+              "input_factors": 83,
+              "branches": 19,
+              "free": 4,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 4,
+              "candidate_plans": 6,
+              "certificate": "5ddea19a0eda3885c18a8875998a92adae127951b908df979d5173edcade50b0"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.04383420020878605,
+              "lower": 0.04383420020878458,
+              "upper": 0.04383420020878752,
+              "imaginary": 0.0,
+              "error_bound": 1.4641119462545492e-15,
+              "variables": 4,
+              "elimination_steps": 4,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 185,
+              "estimated_ring_products": 328,
+              "input_factors": 82,
+              "branches": 18,
+              "free": 4,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 4,
+              "candidate_plans": 6,
+              "certificate": "eb36a308edf8b552869c6a24b475a7a29325f23fa65152fdfface630a222a41b"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.1536098617326302,
+              "lower": -0.15360986173263785,
+              "upper": -0.15360986173262253,
+              "imaginary": 0.0,
+              "error_bound": 7.634591379490304e-15,
+              "variables": 10,
+              "elimination_steps": 10,
+              "peak_table_entries": 128,
+              "peak_separator_width": 7,
+              "peak_live_entries": 829,
+              "estimated_ring_products": 3048,
+              "input_factors": 90,
+              "branches": 26,
+              "free": 10,
+              "auxiliaries": 0,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "candidate_plans": 6,
+              "certificate": "ddc9049f73af8bf5e2d01bf0ca5a60bd13fa0e6062014eede89a9e99df39a97c"
+            }
+          ],
+          "max_live": 829,
+          "max_table": 128,
+          "max_error": 1.1934897514720433e-15,
+          "external_enclosed_with_1e-8": true
+        },
+        "r37": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 0.8448501400000055,
+          "values": [
+            null,
+            null,
+            null,
+            0.09253939623475496,
+            0.043834200208786034,
+            -0.1536098617326302
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.09253939623475485,
+              0.09253939623475509
+            ],
+            [
+              0.04383420020878593,
+              0.04383420020878614
+            ],
+            [
+              -0.15360986173263041,
+              -0.15360986173262997
+            ]
+          ],
+          "selected_route": "heisenberg",
+          "attempts": [
+            {
+              "route": "factored_affine",
+              "admitted": false,
+              "seconds": 0.0012481290000323497,
+              "work": 0,
+              "reason": "factor structure or budget"
+            },
+            {
+              "route": "bidirectional",
+              "admitted": false,
+              "seconds": 0.19367752499999824,
+              "work": 0,
+              "reason": "tail coefficient budget"
+            },
+            {
+              "route": "heisenberg",
+              "admitted": false,
+              "seconds": 0.6415394719999767,
+              "work": 65858,
+              "reason": null
+            }
+          ],
+          "max_error": 1.2212453270876722e-15,
+          "external_enclosed_with_1e-8": true
+        },
+        "aer-dense": {
+          "status": "ok",
+          "values": [
+            -0.0015262019633465822,
+            -0.0004123698774196723,
+            0.0038796103170624712,
+            0.09253939623475618,
+            0.04383420020878585,
+            -0.1536098617326304
+          ],
+          "compile_seconds": 0.06981446899999355,
+          "simulation_seconds": 0.08952299099996708,
+          "seconds": 0.15933745999996063,
+          "native_ops": 156,
+          "transpiled_ops": 144,
+          "method": "statevector",
+          "max_error": 0.0
+        },
+        "aer-mps": {
+          "status": "ok",
+          "values": [
+            -0.0015262019581497716,
+            -0.0004123698871548444,
+            0.0038796103148587614,
+            0.09253939619034743,
+            0.043834200112658955,
+            -0.15360986166053528
+          ],
+          "compile_seconds": 0.09521774500001357,
+          "simulation_seconds": 13.433933866000018,
+          "seconds": 13.529151611000032,
+          "native_ops": 156,
+          "transpiled_ops": 144,
+          "method": "matrix_product_state",
+          "max_error": 9.612689810811759e-11
+        },
+        "aer-mps-dfs": {
+          "status": "ok",
+          "values": [
+            -0.0015262019581284742,
+            -0.0004123698743211896,
+            0.0038796103283811815,
+            0.09253939623781401,
+            0.043834200211241445,
+            -0.1536098616005793
+          ],
+          "compile_seconds": 0.10097706800002015,
+          "simulation_seconds": 12.403783032999968,
+          "seconds": 12.504760100999988,
+          "native_ops": 156,
+          "transpiled_ops": 144,
+          "method": "matrix_product_state",
+          "max_error": 1.3205109228309198e-10
+        }
+      }
+    },
+    {
+      "seed": 38011,
+      "n": 20,
+      "family": "dense-connected",
+      "native_ops": 274,
+      "routes": {
+        "flow": {
+          "status": "refused",
+          "admitted": 0,
+          "seconds": 4.520890783000027,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rows": [
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 73,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 75,
+              "detail": [
+                "contraction live-entry cap exceeded",
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 70,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 45,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 45,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 54,
+              "detail": [
+                "separator width/work cap exceeded"
+              ]
+            }
+          ],
+          "max_live": 0,
+          "max_table": 0,
+          "max_error": 0.0,
+          "external_enclosed_with_1e-8": true
+        },
+        "r37": {
+          "status": "refused",
+          "admitted": 0,
+          "seconds": 1.004839120999975,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "selected_route": "heisenberg",
+          "attempts": [
+            {
+              "route": "factored_affine",
+              "admitted": false,
+              "seconds": 0.0030951370000025236,
+              "work": 0,
+              "reason": "factor structure or budget"
+            },
+            {
+              "route": "bidirectional",
+              "admitted": false,
+              "seconds": 0.15351069799999095,
+              "work": 0,
+              "reason": "tail coefficient budget"
+            },
+            {
+              "route": "heisenberg",
+              "admitted": false,
+              "seconds": 0.8401419319999945,
+              "work": 138209,
+              "reason": null
+            }
+          ],
+          "max_error": 0.0,
+          "external_enclosed_with_1e-8": true
+        },
+        "aer-dense": {
+          "status": "ok",
+          "values": [
+            0.0005138450035085099,
+            0.0007418847513360738,
+            -0.00015781271044778037,
+            -0.00035843373536784465,
+            -0.0005235909763367761,
+            0.001766197322360549
+          ],
+          "compile_seconds": 0.16240666099997725,
+          "simulation_seconds": 2.107930514999964,
+          "seconds": 2.2703371759999413,
+          "native_ops": 274,
+          "transpiled_ops": 258,
+          "method": "statevector",
+          "max_error": 0.0
+        },
+        "aer-mps": {
+          "status": "timeout",
+          "cap_seconds": 18
+        },
+        "aer-mps-dfs": {
+          "status": "timeout",
+          "cap_seconds": 18
+        }
+      }
+    }
+  ]
+}
