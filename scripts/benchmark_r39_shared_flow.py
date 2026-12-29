@@ -4,6 +4,7 @@ from pathlib import Path
 from axiom_gtc.continuous_heisenberg import certified_trig
 from axiom_gtc.r38_pauli_flow_refined import observables_flow
 from axiom_gtc.r39_shared_flow import observables_shared_flow
+from axiom_gtc.r39_shared_portfolio import observables_shared_portfolio
 from benchmark_r38_pauli_flow import fixture as old_fixture,reorder
 from benchmark_r37_external import _aer_child,ANGLES,_word
 
@@ -83,16 +84,16 @@ def child(seed,route):
                    peak_table_entries=max((v.get("peak_table_entries",0) for v in r["results"]),default=0),
                    estimated_ring_products=sum(v.get("estimated_ring_products",0) for v in r["results"]))
     else:
-        r=observables_shared_flow(n,f["ops"],f["obs"])
+        engine=observables_shared_flow if route=="r39" else observables_shared_portfolio
+        r=engine(n,f["ops"],f["obs"])
         extra={k:r[k] for k in ("peak_live_entries","peak_table_entries","estimated_ring_products","shared_queries","fallback_queries","deduplicated","groups","attempts")}
     rows=r["results"]
     return dict(status="ok" if r["admitted"] else "refused",admitted=sum(v["admitted"] for v in rows),
                 seconds=time.perf_counter()-start,values=[v.get("estimate") if v["admitted"] else None for v in rows],
                 intervals=[[v["lower"],v["upper"]] if v["admitted"] else None for v in rows],**extra)
 
-def run(seed,route):
+def run(seed,route,cap=35):
     try:
-        cap=35
         r=subprocess.run([sys.executable,__file__,"--child",str(seed),route],capture_output=True,text=True,timeout=cap,
             env={**os.environ,"OPENBLAS_NUM_THREADS":"1","OMP_NUM_THREADS":"1","MKL_NUM_THREADS":"1"})
         v=json.loads(r.stdout) if r.returncode==0 else dict(status="failure",error=r.stderr[-300:].replace(str(Path.cwd()),"[checkout]"))
@@ -100,13 +101,22 @@ def run(seed,route):
     except Exception as exc:v=dict(status="failure",error=str(exc))
     return seed,route,v
 
-def main(path,panel,local_only):
+def reference_holdout(path):
+    out={}
+    cases=[(s,"aer-dense") if fixture(s)["n"]<=20 else (s,"aer-mps-dfs") for s in range(39100,39106)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        for fut in concurrent.futures.as_completed([pool.submit(run,s,k,15) for s,k in cases]):
+            s,k,v=fut.result();out.setdefault(s,{})[k]=v
+            print(s,k,v["status"],v.get("seconds"),flush=True)
+            path.write_text(json.dumps(dict(rows=[dict(seed=s,routes=v) for s,v in sorted(out.items())]),indent=2)+"\n")
+
+def main(path,panel,local_only,refined_only):
     seeds=(list(range(38000,38012))+list(range(38100,38106))+list(range(38200,38206))) if panel=="frozen" else list(range(39000,39012)) if panel=="new" else list(range(39100,39106))
     cases=[]
     for seed in seeds:
         f=fixture(seed)
-        routes=["r38","r39"]
-        if panel!="frozen" and not local_only:routes+=["gate"]+(["aer-mps","aer-mps-dfs"] if f["n"]<=63 else [])+(["aer-dense"] if f["n"]<=20 else [])
+        routes=["r39b"] if refined_only else ["r38","r39","r39b"]
+        if panel!="frozen" and not local_only and not refined_only:routes+=["gate"]+(["aer-mps","aer-mps-dfs"] if f["n"]<=63 else [])+(["aer-dense"] if f["n"]<=20 else [])
         cases.extend((seed,r) for r in routes)
     rows={s:dict(seed=s,n=fixture(s)["n"],family=fixture(s)["family"],queries=len(fixture(s)["obs"]),native_ops=len(fixture(s)["ops"]),routes={}) for s in seeds}
     def save():path.write_text(json.dumps(dict(panel=panel,rows=list(rows.values())),indent=2)+"\n")
@@ -117,7 +127,8 @@ def main(path,panel,local_only):
             print(seed,route,r["status"],r.get("admitted"),r.get("seconds"),flush=True);save()
     for item in rows.values():
         routes=item["routes"]
-        for name in ("r38","r39"):
+        for name in ("r38","r39","r39b"):
+            if name not in routes:continue
             r=routes[name];max_err=0.;comparisons=0
             for k,b in routes.items():
                 if k==name or "values" not in b:continue
@@ -129,9 +140,10 @@ def main(path,panel,local_only):
     save()
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path);p.add_argument("--panel",choices=("frozen","new","holdout"),default="frozen")
-    p.add_argument("--local-only",action="store_true");p.add_argument("--child",nargs=2);a=p.parse_args()
+    p.add_argument("--local-only",action="store_true");p.add_argument("--refined-only",action="store_true");p.add_argument("--holdout-reference-only",action="store_true");p.add_argument("--child",nargs=2);a=p.parse_args()
     if a.child:
         seed,route=a.child
         try:print(json.dumps(child(int(seed),route)))
         except Exception as exc:print(json.dumps(dict(status="failure",error=f"{type(exc).__name__}: {exc}")))
-    else:main(a.out,a.panel,a.local_only)
+    elif a.holdout_reference_only:reference_holdout(a.out)
+    else:main(a.out,a.panel,a.local_only,a.refined_only)

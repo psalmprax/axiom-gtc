@@ -1,0 +1,3823 @@
+{
+  "panel": "frozen",
+  "rows": [
+    {
+      "seed": 38000,
+      "n": 12,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 69,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.049432101999968836,
+          "values": [
+            0.0018894812149311923,
+            0.010319120705149357,
+            -0.0005608626292862419,
+            -0.015861124766916198,
+            0.0928895739305117,
+            0.0009087459325017198
+          ],
+          "intervals": [
+            [
+              0.0018894812149293848,
+              0.001889481214933
+            ],
+            [
+              0.010319120705145058,
+              0.010319120705153655
+            ],
+            [
+              -0.000560862629286328,
+              -0.0005608626292861558
+            ],
+            [
+              -0.0158611247669181,
+              -0.015861124766914297
+            ],
+            [
+              0.09288957393026658,
+              0.09288957393075682
+            ],
+            [
+              0.000908745932373487,
+              0.0009087459326299526
+            ]
+          ],
+          "peak_live_entries": 1024,
+          "peak_table_entries": 1024,
+          "estimated_ring_products": 66951,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 69,
+              "peak_live_entries": 740,
+              "peak_table_entries": 192,
+              "estimated_ring_products": 7928,
+              "independent_batch_products": 8424,
+              "peak_factor_entries": 696,
+              "independent_batch_peak_live": 1359,
+              "independent_batch_peak_factors": 1335,
+              "classes_final": 3,
+              "partition_certificate": "346b34385266fc42a02de2c8d619e4cbb6dc122fed4b4ef1f99c41465f693d2c",
+              "variables_before": 107,
+              "variables_after": 40,
+              "eliminated_constraints": 67,
+              "factor_count_before": 142,
+              "factor_count_after": 75,
+              "planning_steps": 119,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 12,
+              "branches": 36,
+              "free": 40,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 27,
+              "separator_certificate": "411588292d75694f29d9ba18b047765d3185a8a0dfb554a1773ae689aab7cdc7",
+              "peak_separator_width": 6
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 38,
+              "peak_live_entries": 90,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 143,
+              "independent_batch_products": 143,
+              "peak_factor_entries": 74,
+              "independent_batch_peak_live": 90,
+              "independent_batch_peak_factors": 74,
+              "classes_final": 1,
+              "partition_certificate": "71b69c70c2c19732d60bfa4f7403750b1c828993c945a7e98bb167d9fa53d3bd",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 11,
+              "free": 4,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "b4d555df0c9e571edd5a6042cf6dac04239d63e78c1793ad5118009ba415f807",
+              "peak_separator_width": 4,
+              "input_factors": 12,
+              "shared_input_factors": 12,
+              "compact_wires": 11
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 39,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 10,
+              "peak_live_entries": 1024,
+              "peak_table_entries": 1024,
+              "estimated_ring_products": 41984,
+              "shared_input_factors": 0,
+              "compact_wires": 10,
+              "affine_work": 40960,
+              "correlation_work": 1024
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 30,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 9,
+              "peak_live_entries": 512,
+              "peak_table_entries": 512,
+              "estimated_ring_products": 16896,
+              "shared_input_factors": 0,
+              "compact_wires": 9,
+              "affine_work": 16384,
+              "correlation_work": 512
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38001,
+      "n": 16,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 126,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.05646433399999751,
+          "values": [
+            3.115461134883044e-05,
+            0.00047656289767941364,
+            -5.686875014656136e-07,
+            -0.021545590403349885,
+            -0.022442458092568097,
+            -0.07054883721754371
+          ],
+          "intervals": [
+            [
+              3.115461134857629e-05,
+              3.115461134908459e-05
+            ],
+            [
+              0.000476562897678717,
+              0.0004765628976801103
+            ],
+            [
+              -5.686875017485489e-07,
+              -5.686875011826784e-07
+            ],
+            [
+              -0.02154559040336057,
+              -0.0215455904033392
+            ],
+            [
+              -0.022442458092570398,
+              -0.022442458092565797
+            ],
+            [
+              -0.07054883721755588,
+              -0.07054883721753154
+            ]
+          ],
+          "peak_live_entries": 6392,
+          "peak_table_entries": 3072,
+          "estimated_ring_products": 77067,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 126,
+              "peak_live_entries": 6392,
+              "peak_table_entries": 3072,
+              "estimated_ring_products": 74008,
+              "independent_batch_products": 78936,
+              "peak_factor_entries": 3320,
+              "independent_batch_peak_live": 6429,
+              "independent_batch_peak_factors": 3357,
+              "classes_final": 3,
+              "partition_certificate": "5080083e83e6e58047d544c482f25e411020f526f4716b5c54f7c755c3611654",
+              "variables_before": 210,
+              "variables_after": 87,
+              "eliminated_constraints": 123,
+              "factor_count_before": 270,
+              "factor_count_after": 147,
+              "planning_steps": 221,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 16,
+              "branches": 64,
+              "free": 87,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 52,
+              "separator_certificate": "eecb277c5718c95d90df39c0fc79f8fa8ffdb8c3676506017a1a5b34d8398a26",
+              "peak_separator_width": 10
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 59,
+              "peak_live_entries": 157,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 320,
+              "independent_batch_products": 320,
+              "peak_factor_entries": 149,
+              "independent_batch_peak_live": 157,
+              "independent_batch_peak_factors": 149,
+              "classes_final": 1,
+              "partition_certificate": "b600b879540f934dc14d4dbadd5b612a5dfa2cb4041c5f693afef3aa3999178f",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 17,
+              "free": 9,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "726e0c1ca2035b9e8736105970ca9a5df603be7fe03ebc148754d1ed154cccb5",
+              "peak_separator_width": 4,
+              "input_factors": 26,
+              "shared_input_factors": 26,
+              "compact_wires": 14
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 87,
+              "peak_live_entries": 432,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 1495,
+              "independent_batch_products": 1495,
+              "peak_factor_entries": 351,
+              "independent_batch_peak_live": 432,
+              "independent_batch_peak_factors": 351,
+              "classes_final": 1,
+              "partition_certificate": "1d60f3dbcffa35c38facbb1ea5bf31e927ae402507af39c39cd480df252d23a9",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 28,
+              "free": 14,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "e8b0bc1edc7301a4bdad8bcb0e698cd31bfef857a6ec29a25330d59d63679c00",
+              "peak_separator_width": 7,
+              "input_factors": 37,
+              "shared_input_factors": 37,
+              "compact_wires": 16
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 82,
+              "peak_live_entries": 297,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 1244,
+              "independent_batch_products": 1244,
+              "peak_factor_entries": 281,
+              "independent_batch_peak_live": 297,
+              "independent_batch_peak_factors": 281,
+              "classes_final": 1,
+              "partition_certificate": "84c1a6f52332705092fc99b9e8f168e592c45da42d69f70059196f830390bed8",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 24,
+              "free": 12,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "6bceb7ee47a3902a5649e589ec85b1bc0f513eaf397ba64df4c8fedd761dcc9e",
+              "peak_separator_width": 6,
+              "input_factors": 33,
+              "shared_input_factors": 33,
+              "compact_wires": 15
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38002,
+      "n": 20,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 109,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.03999746399995274,
+          "values": [
+            8.435177741457804e-06,
+            0.00012330553814206077,
+            0.0,
+            -0.22867516632571605,
+            0.5786362197142098,
+            -0.16001368253655865
+          ],
+          "intervals": [
+            [
+              8.435177741436357e-06,
+              8.435177741479251e-06
+            ],
+            [
+              0.0001233055381419899,
+              0.00012330553814213162
+            ],
+            [
+              -5.259e-320,
+              5.259e-320
+            ],
+            [
+              -0.2286751663257221,
+              -0.22867516632571
+            ],
+            [
+              0.5786362197142071,
+              0.5786362197142124
+            ],
+            [
+              -0.16001368253656262,
+              -0.16001368253655468
+            ]
+          ],
+          "peak_live_entries": 1044,
+          "peak_table_entries": 192,
+          "estimated_ring_products": 12172,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 109,
+              "peak_live_entries": 1044,
+              "peak_table_entries": 192,
+              "estimated_ring_products": 12028,
+              "independent_batch_products": 12708,
+              "peak_factor_entries": 1032,
+              "independent_batch_peak_live": 1911,
+              "independent_batch_peak_factors": 1899,
+              "classes_final": 3,
+              "partition_certificate": "6999c2d1b467cb884d2c50bc45058b5928765d12edc96cd1eef4d2cc1b59a40f",
+              "variables_before": 173,
+              "variables_after": 62,
+              "eliminated_constraints": 111,
+              "factor_count_before": 225,
+              "factor_count_after": 114,
+              "planning_steps": 194,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 20,
+              "branches": 60,
+              "free": 62,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 39,
+              "separator_certificate": "354a4801c59e3194612ed6fbff57e586ee76deb1336be981d41e191eb48ae5b2",
+              "peak_separator_width": 6
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 58,
+              "peak_live_entries": 59,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 76,
+              "independent_batch_products": 76,
+              "peak_factor_entries": 51,
+              "independent_batch_peak_live": 59,
+              "independent_batch_peak_factors": 51,
+              "classes_final": 1,
+              "partition_certificate": "b83542a45a4afdc4810a8fb8dfc9fc327189d06d4462b8075011c887ab4a0b90",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 8,
+              "free": 3,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "0bf09cdb4d2b029e0d365fd89aa5ab9f2d3e980baab21fad9fc91e4a9bfc64c0",
+              "peak_separator_width": 3,
+              "input_factors": 10,
+              "shared_input_factors": 10,
+              "compact_wires": 19
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 29,
+              "peak_live_entries": 9,
+              "peak_table_entries": 2,
+              "estimated_ring_products": 7,
+              "independent_batch_products": 7,
+              "peak_factor_entries": 7,
+              "independent_batch_peak_live": 9,
+              "independent_batch_peak_factors": 7,
+              "classes_final": 1,
+              "partition_certificate": "4c1aa1e808674829139ece53deb2d4479518f895890a155ec9d23e8d15c6fcb8",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 3,
+              "free": 1,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "3c5834ec1f60f05ecc4e0c6d42456f360bac5f9acc4f3df6e3f39d2467b2ed2e",
+              "peak_separator_width": 1,
+              "input_factors": 4,
+              "shared_input_factors": 4,
+              "compact_wires": 11
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 42,
+              "peak_live_entries": 51,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 61,
+              "independent_batch_products": 61,
+              "peak_factor_entries": 47,
+              "independent_batch_peak_live": 51,
+              "independent_batch_peak_factors": 47,
+              "classes_final": 1,
+              "partition_certificate": "73f3ce349baf4ad4193f00018a2f87605c5eacefb8d4630903a7749844fb88c5",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 13,
+              "free": 5,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "1ba7a05eee96e545f147db686af415565ff10df5166e6ca973b7f2b670afe52e",
+              "peak_separator_width": 2,
+              "input_factors": 15,
+              "shared_input_factors": 15,
+              "compact_wires": 15
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38003,
+      "n": 32,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 260,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.1062715670000216,
+          "values": [
+            6.494341000331879e-07,
+            -3.258777188065735e-07,
+            -9.733726130151047e-08,
+            0.012179485104276173,
+            -0.0005910869207070954,
+            0.2627432096389533
+          ],
+          "intervals": [
+            [
+              6.494341000286629e-07,
+              6.49434100037713e-07
+            ],
+            [
+              -3.258777188076161e-07,
+              -3.258777188055309e-07
+            ],
+            [
+              -9.733726130645022e-08,
+              -9.733726129657072e-08
+            ],
+            [
+              0.012179485104204179,
+              0.012179485104348168
+            ],
+            [
+              -0.0005910869207073939,
+              -0.0005910869207067969
+            ],
+            [
+              0.26274320963893155,
+              0.2627432096389751
+            ]
+          ],
+          "peak_live_entries": 7160,
+          "peak_table_entries": 3072,
+          "estimated_ring_products": 173409,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 260,
+              "peak_live_entries": 7160,
+              "peak_table_entries": 3072,
+              "estimated_ring_products": 162728,
+              "independent_batch_products": 172920,
+              "peak_factor_entries": 4088,
+              "independent_batch_peak_live": 7239,
+              "independent_batch_peak_factors": 6279,
+              "classes_final": 3,
+              "partition_certificate": "ff3233a0926c3886ccc89360f006a953c5ce253d10ad2d833e078bb36365113a",
+              "variables_before": 428,
+              "variables_after": 175,
+              "eliminated_constraints": 253,
+              "factor_count_before": 547,
+              "factor_count_after": 294,
+              "planning_steps": 484,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 32,
+              "branches": 125,
+              "free": 175,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 127,
+              "separator_certificate": "9c3777928efa2c99a085622e4f6676aea99731c265852ea10183ed40755c7aad",
+              "peak_separator_width": 10
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 33,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 8,
+              "peak_live_entries": 256,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 8960,
+              "shared_input_factors": 0,
+              "compact_wires": 8,
+              "affine_work": 8704,
+              "correlation_work": 256
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 113,
+              "peak_live_entries": 239,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 1202,
+              "independent_batch_products": 1202,
+              "peak_factor_entries": 235,
+              "independent_batch_peak_live": 239,
+              "independent_batch_peak_factors": 235,
+              "classes_final": 1,
+              "partition_certificate": "823de961088e1ba74fca51ab5d3030f91e17ae0bc3625e044134d6b4b2dc074e",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 29,
+              "free": 11,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "bc9aa9d7da28abebd1a28e9f7724e0b11774decae038e122d9bf0124087163a4",
+              "peak_separator_width": 6,
+              "input_factors": 35,
+              "shared_input_factors": 35,
+              "compact_wires": 26
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 95,
+              "peak_live_entries": 176,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 519,
+              "independent_batch_products": 519,
+              "peak_factor_entries": 172,
+              "independent_batch_peak_live": 176,
+              "independent_batch_peak_factors": 172,
+              "classes_final": 1,
+              "partition_certificate": "dd305a78eca85f07ee521055c1277a1258f96ad8bbcae26978c5186a8f1c42f9",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 30,
+              "free": 11,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "62f03d29b7b021d0ed58e0387a4380a2d4adf8e928d3e1efc3fa5de4a3299a52",
+              "peak_separator_width": 4,
+              "input_factors": 33,
+              "shared_input_factors": 33,
+              "compact_wires": 25
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38004,
+      "n": 48,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 275,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.0705335229999946,
+          "values": [
+            -6.092037994219473e-13,
+            2.7903789497431865e-12,
+            -3.667409777435102e-12,
+            0.7272939183906652,
+            0.7272939183906652,
+            -3.9741439171408784e-05
+          ],
+          "intervals": [
+            [
+              -6.092037994238911e-13,
+              -6.092037994200036e-13
+            ],
+            [
+              2.7903789497381718e-12,
+              2.7903789497482013e-12
+            ],
+            [
+              -3.667409777450132e-12,
+              -3.667409777420072e-12
+            ],
+            [
+              0.7272939183906619,
+              0.7272939183906684
+            ],
+            [
+              0.7272939183906619,
+              0.7272939183906684
+            ],
+            [
+              -3.974143917141665e-05,
+              -3.974143917140092e-05
+            ]
+          ],
+          "peak_live_entries": 2200,
+          "peak_table_entries": 192,
+          "estimated_ring_products": 26962,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 1,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 275,
+              "peak_live_entries": 2200,
+              "peak_table_entries": 192,
+              "estimated_ring_products": 26561,
+              "independent_batch_products": 28497,
+              "peak_factor_entries": 2192,
+              "independent_batch_peak_live": 4299,
+              "independent_batch_peak_factors": 4287,
+              "classes_final": 3,
+              "partition_certificate": "47cefba3fdc33c583635e5b68e8f35b122babc8d2f8684cc64dd1ed258751600",
+              "variables_before": 395,
+              "variables_after": 138,
+              "eliminated_constraints": 257,
+              "factor_count_before": 527,
+              "factor_count_after": 270,
+              "planning_steps": 431,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 48,
+              "branches": 140,
+              "free": 138,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 102,
+              "separator_certificate": "a8ae74c6757b646511b9af3700f87df7d75c3aee73ea3553a3ff55d7ea50c10f",
+              "peak_separator_width": 6
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 40,
+              "peak_live_entries": 12,
+              "peak_table_entries": 2,
+              "estimated_ring_products": 10,
+              "independent_batch_products": 10,
+              "peak_factor_entries": 10,
+              "independent_batch_peak_live": 12,
+              "independent_batch_peak_factors": 10,
+              "classes_final": 1,
+              "partition_certificate": "4c1aa1e808674829139ece53deb2d4479518f895890a155ec9d23e8d15c6fcb8",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 3,
+              "free": 1,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "08b3cbcd331b4a99898826a64c7a3c54d00e38f4add9f9ba9c951b078bf7942d",
+              "peak_separator_width": 1,
+              "input_factors": 5,
+              "shared_input_factors": 5,
+              "compact_wires": 13
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 87,
+              "peak_live_entries": 162,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 391,
+              "independent_batch_products": 391,
+              "peak_factor_entries": 154,
+              "independent_batch_peak_live": 162,
+              "independent_batch_peak_factors": 154,
+              "classes_final": 1,
+              "partition_certificate": "a2debe54203c04d2926e90dd152812aeed7ff593e31231704e101cd9cf177fb1",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 29,
+              "free": 13,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "2de13e5fbda8d0562849d6c3adae635d18fdd703208147c39fe3993aa41558c8",
+              "peak_separator_width": 5,
+              "input_factors": 34,
+              "shared_input_factors": 34,
+              "compact_wires": 27
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38005,
+      "n": 64,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 508,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.1958689550000372,
+          "values": [
+            1.450752575666588e-17,
+            1.5299450291260617e-14,
+            -1.0791429828751042e-15,
+            0.8044139199238498,
+            1.5459635432650954e-05,
+            0.003578297276705573
+          ],
+          "intervals": [
+            [
+              1.4507387711684503e-17,
+              1.4507663801647256e-17
+            ],
+            [
+              1.5299450284016163e-14,
+              1.529945029850507e-14
+            ],
+            [
+              -1.0791429831099473e-15,
+              -1.0791429826402611e-15
+            ],
+            [
+              0.8044139199238377,
+              0.8044139199238619
+            ],
+            [
+              1.5459635432503194e-05,
+              1.5459635432798714e-05
+            ],
+            [
+              0.0035782972767034755,
+              0.003578297276707671
+            ]
+          ],
+          "peak_live_entries": 11623,
+          "peak_table_entries": 6144,
+          "estimated_ring_products": 392331,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 508,
+              "peak_live_entries": 11623,
+              "peak_table_entries": 6144,
+              "estimated_ring_products": 383896,
+              "independent_batch_products": 399984,
+              "peak_factor_entries": 8095,
+              "independent_batch_peak_live": 12183,
+              "independent_batch_peak_factors": 12171,
+              "classes_final": 3,
+              "partition_certificate": "7cd51f32036ccf03b966c17435f19090729a21c9b0f06bc3488fd7d7284679e7",
+              "variables_before": 837,
+              "variables_after": 349,
+              "eliminated_constraints": 488,
+              "factor_count_before": 1061,
+              "factor_count_after": 573,
+              "planning_steps": 911,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 64,
+              "branches": 253,
+              "free": 349,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 202,
+              "separator_certificate": "47459877856f9d307e819d2a9ba64dbe0d5ed7e30b19c7f6769cc5b1e33c5479",
+              "peak_separator_width": 11
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 89,
+              "peak_live_entries": 70,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 79,
+              "independent_batch_products": 79,
+              "peak_factor_entries": 62,
+              "independent_batch_peak_live": 70,
+              "independent_batch_peak_factors": 62,
+              "classes_final": 1,
+              "partition_certificate": "b83542a45a4afdc4810a8fb8dfc9fc327189d06d4462b8075011c887ab4a0b90",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 8,
+              "free": 3,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "c2b0d9606c3910445cb3069de93693a48a894763ddf4dc84ac9de86008d12ede",
+              "peak_separator_width": 3,
+              "input_factors": 9,
+              "shared_input_factors": 9,
+              "compact_wires": 29
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 193,
+              "peak_live_entries": 660,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 5675,
+              "independent_batch_products": 5675,
+              "peak_factor_entries": 644,
+              "independent_batch_peak_live": 660,
+              "independent_batch_peak_factors": 644,
+              "classes_final": 1,
+              "partition_certificate": "dc6a8ba3ecbfcdb6d63f23659afc6e9ecb69c6ef93a66270140a98ef8e60b2e6",
+              "variables_before": 174,
+              "variables_after": 57,
+              "eliminated_constraints": 117,
+              "factor_count_before": 260,
+              "factor_count_after": 143,
+              "planning_steps": 213,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 37,
+              "branches": 60,
+              "free": 57,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 100,
+              "separator_certificate": "dbf9f746a1ff6fd9adba01cb0a70beb3e832d3d6ddb70d4af5f8b9fdef5259ee",
+              "peak_separator_width": 7
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 212,
+              "peak_live_entries": 346,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 2681,
+              "independent_batch_products": 2681,
+              "peak_factor_entries": 330,
+              "independent_batch_peak_live": 346,
+              "independent_batch_peak_factors": 330,
+              "classes_final": 1,
+              "partition_certificate": "becaa744b2395a6ddef43f1af776397bad63915e6c7785d6550cfe7f8d025e85",
+              "variables_before": 92,
+              "variables_after": 28,
+              "eliminated_constraints": 64,
+              "factor_count_before": 177,
+              "factor_count_after": 113,
+              "planning_steps": 110,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 45,
+              "branches": 33,
+              "free": 28,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 54,
+              "separator_certificate": "94e930a9738e7c758d52c506d61b5ea14ae3b6cfe82122af1c351fd2c5ce56ec",
+              "peak_separator_width": 7
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38006,
+      "n": 12,
+      "family": "ring-ladder",
+      "queries": 6,
+      "native_ops": 74,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.043561703000023044,
+          "values": [
+            -0.001318707594326827,
+            -0.001558471158560798,
+            -0.0004823262263742515,
+            0.11867948873128888,
+            0.00034884920375215006,
+            0.0396016275701572
+          ],
+          "intervals": [
+            [
+              -0.0013187075952677018,
+              -0.0013187075933859523
+            ],
+            [
+              -0.0015584711595016728,
+              -0.0015584711576199233
+            ],
+            [
+              -0.00048232622731512613,
+              -0.0004823262254333768
+            ],
+            [
+              0.11867948873128649,
+              0.11867948873129126
+            ],
+            [
+              0.00034884920375212724,
+              0.0003488492037521729
+            ],
+            [
+              0.03960162756921632,
+              0.03960162757109808
+            ]
+          ],
+          "peak_live_entries": 4096,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 311685,
+          "shared_queries": 4,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              5
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 4,
+              "admitted": 4,
+              "retained_gates": 74,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 12,
+              "peak_live_entries": 4096,
+              "peak_table_entries": 4096,
+              "estimated_ring_products": 311296,
+              "shared_input_factors": 0,
+              "compact_wires": 12,
+              "affine_work": 294912,
+              "correlation_work": 16384
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 41,
+              "peak_live_entries": 29,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 36,
+              "independent_batch_products": 36,
+              "peak_factor_entries": 25,
+              "independent_batch_peak_live": 29,
+              "independent_batch_peak_factors": 25,
+              "classes_final": 1,
+              "partition_certificate": "f5ccf01e56d9115a94d3d53c9cc94edab831f5405f8525926bceb56860381838",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 11,
+              "free": 2,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "f508cf2e977029b54cedbb79e2223fa086033d47e9b7cf515757f09f8d3ef09d",
+              "peak_separator_width": 2,
+              "input_factors": 11,
+              "shared_input_factors": 11,
+              "compact_wires": 12
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 50,
+              "peak_live_entries": 126,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 353,
+              "independent_batch_products": 353,
+              "peak_factor_entries": 110,
+              "independent_batch_peak_live": 126,
+              "independent_batch_peak_factors": 110,
+              "classes_final": 1,
+              "partition_certificate": "5d76d207878c9aa4248e8953a0c8a53274c6c1e5349f81d63bf0f6e42409fc6d",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 20,
+              "free": 8,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "c774a4c2524e3c6ee46fb098538303c074ef92b67cf95af61168a713b5135d9b",
+              "peak_separator_width": 4,
+              "input_factors": 24,
+              "shared_input_factors": 24,
+              "compact_wires": 12
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38007,
+      "n": 16,
+      "family": "ring-ladder",
+      "queries": 6,
+      "native_ops": 141,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.158615167999983,
+          "values": [
+            0.00444711130809973,
+            0.00029332207966463995,
+            0.0015944956396880868,
+            0.6445922125926683,
+            0.11424814636241178,
+            -0.07327801123879324
+          ],
+          "intervals": [
+            [
+              0.004447111293493134,
+              0.004447111322706325
+            ],
+            [
+              0.00029332206505804515,
+              0.00029332209427123475
+            ],
+            [
+              0.0015944956250814918,
+              0.0015944956542946818
+            ],
+            [
+              0.6445922125926522,
+              0.6445922125926844
+            ],
+            [
+              0.11424814636240824,
+              0.11424814636241531
+            ],
+            [
+              -0.07327801125339985,
+              -0.07327801122418663
+            ]
+          ],
+          "peak_live_entries": 65536,
+          "peak_table_entries": 65536,
+          "estimated_ring_products": 8258318,
+          "shared_queries": 4,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              5
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 4,
+              "admitted": 4,
+              "retained_gates": 141,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 16,
+              "peak_live_entries": 65536,
+              "peak_table_entries": 65536,
+              "estimated_ring_products": 8257536,
+              "shared_input_factors": 0,
+              "compact_wires": 16,
+              "affine_work": 7995392,
+              "correlation_work": 262144
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 86,
+              "peak_live_entries": 60,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 119,
+              "independent_batch_products": 119,
+              "peak_factor_entries": 52,
+              "independent_batch_peak_live": 60,
+              "independent_batch_peak_factors": 52,
+              "classes_final": 1,
+              "partition_certificate": "b83542a45a4afdc4810a8fb8dfc9fc327189d06d4462b8075011c887ab4a0b90",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 14,
+              "free": 3,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "05804c6ed8a370494a56af35249594ad025c7a60802d57142556387e954a89f3",
+              "peak_separator_width": 3,
+              "input_factors": 15,
+              "shared_input_factors": 15,
+              "compact_wires": 16
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 75,
+              "peak_live_entries": 172,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 663,
+              "independent_batch_products": 663,
+              "peak_factor_entries": 140,
+              "independent_batch_peak_live": 172,
+              "independent_batch_peak_factors": 140,
+              "classes_final": 1,
+              "partition_certificate": "73f3ce349baf4ad4193f00018a2f87605c5eacefb8d4630903a7749844fb88c5",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 16,
+              "free": 5,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "af1d0a8f2b80fecf3dbdaeda291b1b4f7da70a578970eeb306c435b3e6b3d6ad",
+              "peak_separator_width": 5,
+              "input_factors": 22,
+              "shared_input_factors": 22,
+              "compact_wires": 16
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38008,
+      "n": 24,
+      "family": "ring-ladder",
+      "queries": 6,
+      "native_ops": 153,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.4280020710000372,
+          "values": [
+            -9.765273094789887e-06,
+            -1.3628008010432853e-05,
+            1.4969493680793775e-06,
+            -0.03695483251947533,
+            0.6375081027542892,
+            0.1263779161517181
+          ],
+          "intervals": [
+            [
+              -9.765273094839618e-06,
+              -9.765273094740156e-06
+            ],
+            [
+              -1.3628008010479625e-05,
+              -1.3628008010386082e-05
+            ],
+            [
+              1.496949368071751e-06,
+              1.496949368087004e-06
+            ],
+            [
+              -0.03695483251947621,
+              -0.03695483251947445
+            ],
+            [
+              0.6375081027542794,
+              0.6375081027542989
+            ],
+            [
+              0.12637791615170726,
+              0.12637791615172891
+            ]
+          ],
+          "peak_live_entries": 327242,
+          "peak_table_entries": 196608,
+          "estimated_ring_products": 5367460,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 153,
+              "peak_live_entries": 327242,
+              "peak_table_entries": 196608,
+              "estimated_ring_products": 5364102,
+              "independent_batch_products": 5379366,
+              "peak_factor_entries": 149052,
+              "independent_batch_peak_live": 327264,
+              "independent_batch_peak_factors": 149076,
+              "classes_final": 3,
+              "partition_certificate": "d6f18aff397d865677c9e0ba3944e1025c9a5af45a7bd1835b3191a44ad140b7",
+              "cut_variables": [
+                2
+              ],
+              "slices": 2,
+              "variables_before": 241,
+              "variables_after": 93,
+              "eliminated_constraints": 148,
+              "factor_count_before": 318,
+              "factor_count_after": 170,
+              "planning_steps": 286,
+              "mode": "sparse-rolling-1-sliced",
+              "compact_wires": 24,
+              "branches": 71,
+              "free": 93,
+              "auxiliaries": 0,
+              "candidate_plans": 2,
+              "shared_input_factors": 67,
+              "separator_certificate": "bf453732790ed7d63a3a626c088e636ab08648010a36d42182abecfd7fddd8c3",
+              "peak_separator_width": 16
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 57,
+              "peak_live_entries": 38,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 43,
+              "independent_batch_products": 43,
+              "peak_factor_entries": 34,
+              "independent_batch_peak_live": 38,
+              "independent_batch_peak_factors": 34,
+              "classes_final": 1,
+              "partition_certificate": "b83542a45a4afdc4810a8fb8dfc9fc327189d06d4462b8075011c887ab4a0b90",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 15,
+              "free": 3,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "1727ba96589b3e2336670b8f734d5702e3c23250d022db1e5c5b5fcedb94bbf6",
+              "peak_separator_width": 2,
+              "input_factors": 14,
+              "shared_input_factors": 14,
+              "compact_wires": 19
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 55,
+              "peak_live_entries": 21,
+              "peak_table_entries": 2,
+              "estimated_ring_products": 19,
+              "independent_batch_products": 19,
+              "peak_factor_entries": 19,
+              "independent_batch_peak_live": 21,
+              "independent_batch_peak_factors": 19,
+              "classes_final": 1,
+              "partition_certificate": "4c1aa1e808674829139ece53deb2d4479518f895890a155ec9d23e8d15c6fcb8",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 9,
+              "free": 1,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "37a0a16ff47e1b39aed5926c43a276546d168cbd7062d10666215b4917248028",
+              "peak_separator_width": 1,
+              "input_factors": 9,
+              "shared_input_factors": 9,
+              "compact_wires": 19
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 81,
+              "peak_live_entries": 463,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 3296,
+              "independent_batch_products": 3296,
+              "peak_factor_entries": 399,
+              "independent_batch_peak_live": 463,
+              "independent_batch_peak_factors": 399,
+              "classes_final": 1,
+              "partition_certificate": "afc2eb36a1aa18eac41035d48808ef98aa24d3d546f86390cb4537966efd87ff",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 26,
+              "free": 12,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "ba9c373ef4d01e86bbf5863d3955407d14afbe935fb0ed1f1c6464af64c5c22c",
+              "peak_separator_width": 7,
+              "input_factors": 34,
+              "shared_input_factors": 34,
+              "compact_wires": 19
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38009,
+      "n": 32,
+      "family": "ring-ladder",
+      "queries": 6,
+      "native_ops": 278,
+      "routes": {
+        "r39b": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 1.4306064639999931,
+          "values": [
+            null,
+            null,
+            null,
+            -0.012987516289269732,
+            0.22711939077373164,
+            0.0004514881347843242
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              -0.012987516289270676,
+              -0.012987516289268789
+            ],
+            [
+              0.2271193907737131,
+              0.22711939077375018
+            ],
+            [
+              0.00045148813478424084,
+              0.0004514881347844076
+            ]
+          ],
+          "peak_live_entries": 626,
+          "peak_table_entries": 128,
+          "estimated_ring_products": 6391,
+          "shared_queries": 0,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 0,
+              "retained_gates": 278,
+              "reason": "joint separator cap",
+              "candidate_plans": 4,
+              "compact_wires": 32,
+              "sparse_attempts": 2
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 98,
+              "peak_live_entries": 477,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 1708,
+              "independent_batch_products": 1708,
+              "peak_factor_entries": 445,
+              "independent_batch_peak_live": 477,
+              "independent_batch_peak_factors": 445,
+              "classes_final": 1,
+              "partition_certificate": "0f28356f45583339dc77a17c088bc8a0ba6f1fae4c2a21a65ffc1602ad18c94a",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 32,
+              "free": 16,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "afc79560d08623dff22e8f649b6a18976ffbed1bdc373fb79000d26b284e784f",
+              "peak_separator_width": 7,
+              "input_factors": 41,
+              "shared_input_factors": 41,
+              "compact_wires": 22
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 84,
+              "peak_live_entries": 626,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 2639,
+              "independent_batch_products": 2639,
+              "peak_factor_entries": 502,
+              "independent_batch_peak_live": 626,
+              "independent_batch_peak_factors": 502,
+              "classes_final": 1,
+              "partition_certificate": "c2fdbd8fdf79deb30ff0f9f98fc1b3fb3c2095b4fc2a232650c42433725754e3",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 22,
+              "free": 10,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "82440a518bb25729befa9ee0c5554befffa8fa28d6e2788bd217e9a57b840223",
+              "peak_separator_width": 7,
+              "input_factors": 25,
+              "shared_input_factors": 25,
+              "compact_wires": 20
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 183,
+              "peak_live_entries": 411,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 2044,
+              "independent_batch_products": 2044,
+              "peak_factor_entries": 395,
+              "independent_batch_peak_live": 411,
+              "independent_batch_peak_factors": 395,
+              "classes_final": 1,
+              "partition_certificate": "f88b32e8a5a31e5f67586573c436e0c1bec342b475dd46ab6ba56a5db43d66f4",
+              "variables_before": 134,
+              "variables_after": 36,
+              "eliminated_constraints": 98,
+              "factor_count_before": 223,
+              "factor_count_after": 125,
+              "planning_steps": 165,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 32,
+              "branches": 51,
+              "free": 36,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 75,
+              "separator_certificate": "5f1d9f6a198878fd58aa23c86c3770fdf4362b9a7eb99ae496e2a9354edf2634",
+              "peak_separator_width": 5
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38010,
+      "n": 16,
+      "family": "dense-connected",
+      "queries": 6,
+      "native_ops": 156,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.14394595499993557,
+          "values": [
+            -0.0015262019633465905,
+            -0.00041236987741961195,
+            0.003879610317062539,
+            0.09253939623475504,
+            0.04383420020878612,
+            -0.15360986173263041
+          ],
+          "intervals": [
+            [
+              -0.0015262019779410543,
+              -0.0015262019487521266
+            ],
+            [
+              -0.00041236989201407577,
+              -0.00041236986282514813
+            ],
+            [
+              0.003879610302468075,
+              0.003879610331657003
+            ],
+            [
+              0.09253939622016057,
+              0.09253939624934952
+            ],
+            [
+              0.043834200194191646,
+              0.04383420022338059
+            ],
+            [
+              -0.1536098617472249,
+              -0.15360986171803592
+            ]
+          ],
+          "peak_live_entries": 65536,
+          "peak_table_entries": 65536,
+          "estimated_ring_products": 6684672,
+          "shared_queries": 6,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 6,
+              "admitted": 6,
+              "retained_gates": 156,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 16,
+              "peak_live_entries": 65536,
+              "peak_table_entries": 65536,
+              "estimated_ring_products": 6684672,
+              "shared_input_factors": 0,
+              "compact_wires": 16,
+              "affine_work": 6291456,
+              "correlation_work": 393216
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38011,
+      "n": 20,
+      "family": "dense-connected",
+      "queries": 6,
+      "native_ops": 274,
+      "routes": {
+        "r39b": {
+          "status": "refused",
+          "admitted": 0,
+          "seconds": 3.7516994810000597,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "peak_live_entries": 0,
+          "peak_table_entries": 0,
+          "estimated_ring_products": 0,
+          "shared_queries": 0,
+          "fallback_queries": 6,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 6,
+              "admitted": 0,
+              "retained_gates": 274,
+              "reason": "joint separator cap",
+              "candidate_plans": 4,
+              "compact_wires": 20,
+              "sparse_attempts": 2
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38100,
+      "n": 12,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 65,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.03877674900002148,
+          "values": [
+            0.007272531950807718,
+            -0.00012183471144352337,
+            0.009796924559082773,
+            0.2818301571272195,
+            -2.531612072753653e-17,
+            0.07835735159897932
+          ],
+          "intervals": [
+            [
+              0.0072725319508066474,
+              0.007272531950808788
+            ],
+            [
+              -0.00012183471144376942,
+              -0.00012183471144327732
+            ],
+            [
+              0.009796924559080489,
+              0.009796924559085058
+            ],
+            [
+              0.28183015712721193,
+              0.28183015712722703
+            ],
+            [
+              -9.910275339388137e-15,
+              9.859643097933064e-15
+            ],
+            [
+              0.07835735159897687,
+              0.07835735159898176
+            ]
+          ],
+          "peak_live_entries": 862,
+          "peak_table_entries": 384,
+          "estimated_ring_products": 13291,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 65,
+              "peak_live_entries": 862,
+              "peak_table_entries": 384,
+              "estimated_ring_products": 12808,
+              "independent_batch_products": 13608,
+              "peak_factor_entries": 804,
+              "independent_batch_peak_live": 1401,
+              "independent_batch_peak_factors": 1377,
+              "classes_final": 3,
+              "partition_certificate": "52a8269eb0eb2feb5c4755fd36b46349263e58c4452cdcafc1328feb0a010206",
+              "variables_before": 113,
+              "variables_after": 39,
+              "eliminated_constraints": 74,
+              "factor_count_before": 144,
+              "factor_count_after": 70,
+              "planning_steps": 133,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 12,
+              "branches": 36,
+              "free": 39,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 20,
+              "separator_certificate": "64b45d0a6bd068a3cea08dffb3e7b7b9c13ee071fefc1a27a1bb238fbd6bef2b",
+              "peak_separator_width": 7
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 9,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 3,
+              "peak_live_entries": 8,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 104,
+              "shared_input_factors": 0,
+              "compact_wires": 3,
+              "affine_work": 96,
+              "correlation_work": 8
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 17,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 4,
+              "peak_live_entries": 16,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 240,
+              "shared_input_factors": 0,
+              "compact_wires": 4,
+              "affine_work": 224,
+              "correlation_work": 16
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 36,
+              "peak_live_entries": 80,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 139,
+              "independent_batch_products": 139,
+              "peak_factor_entries": 72,
+              "independent_batch_peak_live": 80,
+              "independent_batch_peak_factors": 72,
+              "classes_final": 1,
+              "partition_certificate": "d00d1b0a97487f863763f6555b7f32d21936164ca854c29d1e54540948713a6e",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 15,
+              "free": 6,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "ab92887716dd6a03bfaddfdc5ecc833dbc4d2f52271176db3e4c61f6f0e322a1",
+              "peak_separator_width": 3,
+              "input_factors": 18,
+              "shared_input_factors": 18,
+              "compact_wires": 12
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38101,
+      "n": 16,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 124,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.05670080599998073,
+          "values": [
+            -1.0467396799187952e-05,
+            -4.5888962733707525e-05,
+            0.0001370667478706975,
+            -0.09021608361129481,
+            0.7931346484178723,
+            -0.06439888679267118
+          ],
+          "intervals": [
+            [
+              -1.0467396799557037e-05,
+              -1.0467396798818868e-05
+            ],
+            [
+              -4.588896273387394e-05,
+              -4.588896273354111e-05
+            ],
+            [
+              0.00013706674786717135,
+              0.00013706674787422366
+            ],
+            [
+              -0.09021608361154292,
+              -0.0902160836110467
+            ],
+            [
+              0.7931346484178619,
+              0.7931346484178827
+            ],
+            [
+              -0.06439888679267676,
+              -0.0643988867926656
+            ]
+          ],
+          "peak_live_entries": 3018,
+          "peak_table_entries": 1024,
+          "estimated_ring_products": 105718,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 124,
+              "peak_live_entries": 3018,
+              "peak_table_entries": 768,
+              "estimated_ring_products": 54848,
+              "independent_batch_products": 58848,
+              "peak_factor_entries": 2250,
+              "independent_batch_peak_live": 3681,
+              "independent_batch_peak_factors": 3201,
+              "classes_final": 3,
+              "partition_certificate": "894907d493ff2839bbbeb0317a49070d984e3c4c72872284f301b107370e91b9",
+              "variables_before": 213,
+              "variables_after": 88,
+              "eliminated_constraints": 125,
+              "factor_count_before": 268,
+              "factor_count_after": 143,
+              "planning_steps": 225,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 16,
+              "branches": 64,
+              "free": 88,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 55,
+              "separator_certificate": "0234f979ff54d6058eb9ebd65da9f7a4c9e9811060d937be0539b84d021c66d7",
+              "peak_separator_width": 8
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 46,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 10,
+              "peak_live_entries": 1024,
+              "peak_table_entries": 1024,
+              "estimated_ring_products": 48128,
+              "shared_input_factors": 0,
+              "compact_wires": 10,
+              "affine_work": 47104,
+              "correlation_work": 1024
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 37,
+              "peak_live_entries": 38,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 55,
+              "independent_batch_products": 55,
+              "peak_factor_entries": 30,
+              "independent_batch_peak_live": 38,
+              "independent_batch_peak_factors": 30,
+              "classes_final": 1,
+              "partition_certificate": "b83542a45a4afdc4810a8fb8dfc9fc327189d06d4462b8075011c887ab4a0b90",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 7,
+              "free": 3,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "0d58a12525226758f529d5e276758b2933671b89b739b149c41a1b163441977a",
+              "peak_separator_width": 3,
+              "input_factors": 7,
+              "shared_input_factors": 7,
+              "compact_wires": 11
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 68,
+              "peak_live_entries": 498,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 2687,
+              "independent_batch_products": 2687,
+              "peak_factor_entries": 424,
+              "independent_batch_peak_live": 498,
+              "independent_batch_peak_factors": 424,
+              "classes_final": 1,
+              "partition_certificate": "d9d4179791148bec77f4d594431f60c53e8f941b3d570ae2c60ec2e800cffac8",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 24,
+              "free": 14,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "2ddfe7b3f9ee0104f1ce15a002d8da6fbfe51cb55c436e5fd122986618d8cbff",
+              "peak_separator_width": 7,
+              "input_factors": 32,
+              "shared_input_factors": 32,
+              "compact_wires": 14
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38102,
+      "n": 20,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 109,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.04314188099999683,
+          "values": [
+            2.2533624883066443e-06,
+            -6.463275302584456e-07,
+            9.227653263999447e-05,
+            -0.021754888167805027,
+            -0.1875306728909877,
+            -0.5870993943307432
+          ],
+          "intervals": [
+            [
+              2.2533624883019535e-06,
+              2.253362488311335e-06
+            ],
+            [
+              -6.463275302589022e-07,
+              -6.463275302579891e-07
+            ],
+            [
+              9.227653263993098e-05,
+              9.227653264005796e-05
+            ],
+            [
+              -0.02175488816781045,
+              -0.021754888167799604
+            ],
+            [
+              -0.1875306728911153,
+              -0.18753067289086012
+            ],
+            [
+              -0.5870993943308709,
+              -0.5870993943306155
+            ]
+          ],
+          "peak_live_entries": 1163,
+          "peak_table_entries": 512,
+          "estimated_ring_products": 31790,
+          "shared_queries": 5,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 109,
+              "peak_live_entries": 1163,
+              "peak_table_entries": 384,
+              "estimated_ring_products": 14208,
+              "independent_batch_products": 14880,
+              "peak_factor_entries": 1151,
+              "independent_batch_peak_live": 1965,
+              "independent_batch_peak_factors": 1953,
+              "classes_final": 3,
+              "partition_certificate": "468cccdacf9335e644d2f4f071de8b9f60469a761cf1ddebec61014f00267e49",
+              "variables_before": 168,
+              "variables_after": 59,
+              "eliminated_constraints": 109,
+              "factor_count_before": 223,
+              "factor_count_after": 114,
+              "planning_steps": 187,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 20,
+              "branches": 59,
+              "free": 59,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 33,
+              "separator_certificate": "c3d7c5f056e1780790ce8b922b1411ebcb989faf7349beff6f7d820df2554e23",
+              "peak_separator_width": 7
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 54,
+              "peak_live_entries": 85,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 174,
+              "independent_batch_products": 174,
+              "peak_factor_entries": 69,
+              "independent_batch_peak_live": 85,
+              "independent_batch_peak_factors": 69,
+              "classes_final": 1,
+              "partition_certificate": "71b69c70c2c19732d60bfa4f7403750b1c828993c945a7e98bb167d9fa53d3bd",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 14,
+              "free": 4,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "315643958f4490fff47946560b6de0caf1d54e1d343fb0d37ca30058154034a1",
+              "peak_separator_width": 4,
+              "input_factors": 15,
+              "shared_input_factors": 15,
+              "compact_wires": 17
+            },
+            {
+              "route": "joint",
+              "queries": 2,
+              "admitted": 2,
+              "retained_gates": 31,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 9,
+              "peak_live_entries": 512,
+              "peak_table_entries": 512,
+              "estimated_ring_products": 17408,
+              "shared_input_factors": 0,
+              "compact_wires": 9,
+              "affine_work": 16384,
+              "correlation_work": 1024
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38103,
+      "n": 32,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 249,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.0893958950000524,
+          "values": [
+            -3.7839241369134454e-07,
+            -6.041224324328965e-09,
+            2.664441004293323e-07,
+            -0.014167459330942952,
+            0.058792824120153395,
+            0.004147568524476114
+          ],
+          "intervals": [
+            [
+              -3.783924137279759e-07,
+              -3.7839241365471317e-07
+            ],
+            [
+              -6.041224324664161e-09,
+              -6.041224323993769e-09
+            ],
+            [
+              2.664441002843033e-07,
+              2.664441005743613e-07
+            ],
+            [
+              -0.014167459330943896,
+              -0.014167459330942008
+            ],
+            [
+              0.058792824120149835,
+              0.058792824120156954
+            ],
+            [
+              0.0041475685244753025,
+              0.004147568524476926
+            ]
+          ],
+          "peak_live_entries": 23061,
+          "peak_table_entries": 12288,
+          "estimated_ring_products": 206275,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 249,
+              "peak_live_entries": 23061,
+              "peak_table_entries": 12288,
+              "estimated_ring_products": 202752,
+              "independent_batch_products": 213120,
+              "peak_factor_entries": 10773,
+              "independent_batch_peak_live": 23073,
+              "independent_batch_peak_factors": 10785,
+              "classes_final": 3,
+              "partition_certificate": "d61ba647276cad19464e4ce4d2b60cc11e181beb1673657360f1b662d07808eb",
+              "variables_before": 427,
+              "variables_after": 188,
+              "eliminated_constraints": 239,
+              "factor_count_before": 531,
+              "factor_count_after": 292,
+              "planning_steps": 472,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 32,
+              "branches": 126,
+              "free": 188,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 123,
+              "separator_certificate": "f2126649fcfc110d20644b176da9bb0505c6b67a0f17a6649d9b446effc8296a",
+              "peak_separator_width": 12
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 73,
+              "peak_live_entries": 301,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 872,
+              "independent_batch_products": 872,
+              "peak_factor_entries": 249,
+              "independent_batch_peak_live": 301,
+              "independent_batch_peak_factors": 249,
+              "classes_final": 1,
+              "partition_certificate": "4f96bcc7e71e356ad2ab83942120bd84de7503a56c1909b89bb97ce8831f8b6a",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 19,
+              "free": 8,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "2a4409e342c4ca8b245679797f77adb55386ff298eef26403e2c2606e4561eb4",
+              "peak_separator_width": 6,
+              "input_factors": 23,
+              "shared_input_factors": 23,
+              "compact_wires": 19
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 140,
+              "peak_live_entries": 183,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 522,
+              "independent_batch_products": 522,
+              "peak_factor_entries": 166,
+              "independent_batch_peak_live": 183,
+              "independent_batch_peak_factors": 166,
+              "classes_final": 1,
+              "partition_certificate": "4bf3088b5c5d0021c937a34bb4e90f078394247622a1ceec18d42d247a894673",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 19,
+              "free": 8,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "01331da4079403012ef48ef3c71d34b4b93aa82a16c645cfdb3eea42f2cddfb5",
+              "peak_separator_width": 5,
+              "input_factors": 23,
+              "shared_input_factors": 23,
+              "compact_wires": 27
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 103,
+              "peak_live_entries": 438,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 2129,
+              "independent_batch_products": 2129,
+              "peak_factor_entries": 406,
+              "independent_batch_peak_live": 438,
+              "independent_batch_peak_factors": 406,
+              "classes_final": 1,
+              "partition_certificate": "92c264d64c4fb1c590b64a4ba0b9cd81952b4d95fdbd826e66842fd5071b6a09",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 27,
+              "free": 15,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "fb6c1540d4ea4f7d2acd8b87a0d33b7bbd342d762a6d170113875b1abc808143",
+              "peak_separator_width": 7,
+              "input_factors": 37,
+              "shared_input_factors": 37,
+              "compact_wires": 25
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38104,
+      "n": 48,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 269,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.12302945800001908,
+          "values": [
+            2.0276260557366733e-12,
+            2.138130048499003e-12,
+            -1.833522879406492e-13,
+            0.6362834013349093,
+            0.05201531770173807,
+            -0.05056222233597957
+          ],
+          "intervals": [
+            [
+              2.0276260557314513e-12,
+              2.0276260557418953e-12
+            ],
+            [
+              2.138130048387521e-12,
+              2.138130048610485e-12
+            ],
+            [
+              -1.833522879412995e-13,
+              -1.833522879399989e-13
+            ],
+            [
+              0.6362834013348719,
+              0.6362834013349468
+            ],
+            [
+              0.052015317701723116,
+              0.05201531770175302
+            ],
+            [
+              -0.05056222233598028,
+              -0.05056222233597885
+            ]
+          ],
+          "peak_live_entries": 2846,
+          "peak_table_entries": 384,
+          "estimated_ring_products": 33708,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 269,
+              "peak_live_entries": 2846,
+              "peak_table_entries": 384,
+              "estimated_ring_products": 30400,
+              "independent_batch_products": 31488,
+              "peak_factor_entries": 2838,
+              "independent_batch_peak_live": 4587,
+              "independent_batch_peak_factors": 4575,
+              "classes_final": 3,
+              "partition_certificate": "5fc952f6b100540683e27aea5659f8c7c283eaec088aa5556c7588840a99b86c",
+              "variables_before": 410,
+              "variables_after": 134,
+              "eliminated_constraints": 276,
+              "factor_count_before": 542,
+              "factor_count_after": 266,
+              "planning_steps": 462,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 48,
+              "branches": 144,
+              "free": 134,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 54,
+              "separator_certificate": "cdb19e9c4dc8e18ac98bb9cb071cc1c6397a37926b5cc3367263d0b8e171a8c3",
+              "peak_separator_width": 7
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 19,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 7,
+              "peak_live_entries": 128,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 2688,
+              "shared_input_factors": 0,
+              "compact_wires": 7,
+              "affine_work": 2560,
+              "correlation_work": 128
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 17,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 5,
+              "peak_live_entries": 32,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 608,
+              "shared_input_factors": 0,
+              "compact_wires": 5,
+              "affine_work": 576,
+              "correlation_work": 32
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 99,
+              "peak_live_entries": 14,
+              "peak_table_entries": 2,
+              "estimated_ring_products": 12,
+              "independent_batch_products": 12,
+              "peak_factor_entries": 12,
+              "independent_batch_peak_live": 14,
+              "independent_batch_peak_factors": 12,
+              "classes_final": 1,
+              "partition_certificate": "4c1aa1e808674829139ece53deb2d4479518f895890a155ec9d23e8d15c6fcb8",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 15,
+              "free": 1,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "f3c8ab60cd67d74b7b1fe9aae47cfdd49b133ef6e45a44630a7e407c4aac9aa2",
+              "peak_separator_width": 1,
+              "input_factors": 9,
+              "shared_input_factors": 9,
+              "compact_wires": 34
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38105,
+      "n": 64,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 511,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.16590271399991252,
+          "values": [
+            -2.832465774655374e-16,
+            -5.035070977772776e-15,
+            -3.900881677514513e-16,
+            -0.031125745345584554,
+            0.6136306667383058,
+            -0.2964154277411258
+          ],
+          "intervals": [
+            [
+              -2.8324657750352546e-16,
+              -2.832465774275494e-16
+            ],
+            [
+              -5.035070978112797e-15,
+              -5.0350709774327545e-15
+            ],
+            [
+              -3.900881678409417e-16,
+              -3.900881676619609e-16
+            ],
+            [
+              -0.03112574534559464,
+              -0.031125745345574468
+            ],
+            [
+              0.6136306667382979,
+              0.6136306667383137
+            ],
+            [
+              -0.29641542774114243,
+              -0.2964154277411091
+            ]
+          ],
+          "peak_live_entries": 23847,
+          "peak_table_entries": 12288,
+          "estimated_ring_products": 604121,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 511,
+              "peak_live_entries": 23847,
+              "peak_table_entries": 12288,
+              "estimated_ring_products": 600592,
+              "independent_batch_products": 621936,
+              "peak_factor_entries": 12311,
+              "independent_batch_peak_live": 23871,
+              "independent_batch_peak_factors": 13389,
+              "classes_final": 3,
+              "partition_certificate": "598391ccb5d05a1d9c81fbb493989027a3293e9988e555f32ba69d6cc8a01226",
+              "variables_before": 867,
+              "variables_after": 360,
+              "eliminated_constraints": 507,
+              "factor_count_before": 1102,
+              "factor_count_after": 595,
+              "planning_steps": 973,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 64,
+              "branches": 253,
+              "free": 360,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 230,
+              "separator_certificate": "b247865e1abbf142ac632964589bea6de9444a4659961fcfc2af51ae2c061565",
+              "peak_separator_width": 12
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 57,
+              "peak_live_entries": 693,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 2856,
+              "independent_batch_products": 2856,
+              "peak_factor_entries": 581,
+              "independent_batch_peak_live": 693,
+              "independent_batch_peak_factors": 581,
+              "classes_final": 1,
+              "partition_certificate": "8425933e76f1c1c2902373d0987b05649f513341cce74d961c8f04b3e1053f4e",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 17,
+              "free": 9,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "392a169c4bd598f03245d30cfb2ac7c0a0df8c60259b6532e2416ac98aea8e0e",
+              "peak_separator_width": 7,
+              "input_factors": 24,
+              "shared_input_factors": 24,
+              "compact_wires": 13
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 154,
+              "peak_live_entries": 48,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 75,
+              "independent_batch_products": 75,
+              "peak_factor_entries": 44,
+              "independent_batch_peak_live": 48,
+              "independent_batch_peak_factors": 44,
+              "classes_final": 1,
+              "partition_certificate": "d3ea7a9dda8b39f12f72cbc6a6d3d9b500fd4542b9e30cfdd675711aaee56089",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 6,
+              "free": 4,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "d4dbd2d56f2b2346147ba8b2b202f2263d50454ed11cd9e19ec81a245f5e8ba6",
+              "peak_separator_width": 3,
+              "input_factors": 10,
+              "shared_input_factors": 10,
+              "compact_wires": 44
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 114,
+              "peak_live_entries": 235,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 598,
+              "independent_batch_products": 598,
+              "peak_factor_entries": 227,
+              "independent_batch_peak_live": 235,
+              "independent_batch_peak_factors": 227,
+              "classes_final": 1,
+              "partition_certificate": "a6e03715b5eaeb05f3367b022d9642aef5cded685d5da6067eea0c1a78607040",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 25,
+              "free": 14,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "ad82d8aaa155b0be73681ec8859b0bab2a87005053a0a92939792b3836456376",
+              "peak_separator_width": 5,
+              "input_factors": 30,
+              "shared_input_factors": 30,
+              "compact_wires": 32
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38200,
+      "n": 12,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 63,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.035922955999922124,
+          "values": [
+            2.5953193732632937e-05,
+            0.0014465344158290016,
+            0.00035833570201725416,
+            0.2703921209834394,
+            0.029853962717178013,
+            -7.763281306886489e-05
+          ],
+          "intervals": [
+            [
+              2.59531937326305e-05,
+              2.5953193732635373e-05
+            ],
+            [
+              0.0014465344158287564,
+              0.0014465344158292469
+            ],
+            [
+              0.000358335702017212,
+              0.00035833570201729634
+            ],
+            [
+              0.270392120983432,
+              0.2703921209834468
+            ],
+            [
+              0.02985396271710934,
+              0.029853962717246687
+            ],
+            [
+              -7.763281306889124e-05,
+              -7.763281306883853e-05
+            ]
+          ],
+          "peak_live_entries": 926,
+          "peak_table_entries": 256,
+          "estimated_ring_products": 16227,
+          "shared_queries": 4,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              5
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 4,
+              "admitted": 4,
+              "retained_gates": 63,
+              "peak_live_entries": 926,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 9200,
+              "independent_batch_products": 9456,
+              "peak_factor_entries": 870,
+              "independent_batch_peak_live": 1652,
+              "independent_batch_peak_factors": 1604,
+              "classes_final": 4,
+              "partition_certificate": "34e6bcebc5d1d8f8fe24f2f839cdc19470065e4162ae8bdfff7eee2e4754cea5",
+              "variables_before": 105,
+              "variables_after": 36,
+              "eliminated_constraints": 69,
+              "factor_count_before": 132,
+              "factor_count_after": 63,
+              "planning_steps": 117,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 12,
+              "branches": 36,
+              "free": 36,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 12,
+              "separator_certificate": "26a2509a03c283073ecb26a1d9520616cf0d8e3644dc535dd583c3ad71283290",
+              "peak_separator_width": 6
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 32,
+              "peak_live_entries": 76,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 115,
+              "independent_batch_products": 115,
+              "peak_factor_entries": 68,
+              "independent_batch_peak_live": 76,
+              "independent_batch_peak_factors": 68,
+              "classes_final": 1,
+              "partition_certificate": "b83542a45a4afdc4810a8fb8dfc9fc327189d06d4462b8075011c887ab4a0b90",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 12,
+              "free": 3,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "9a9ecb97b144a33ad6387b09a5fd9907a3734849cb6ff7e8bac2ac5315f8276e",
+              "peak_separator_width": 3,
+              "input_factors": 15,
+              "shared_input_factors": 15,
+              "compact_wires": 11
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 24,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 8,
+              "peak_live_entries": 256,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 6912,
+              "shared_input_factors": 0,
+              "compact_wires": 8,
+              "affine_work": 6656,
+              "correlation_work": 256
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38201,
+      "n": 16,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 131,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.08447764100003496,
+          "values": [
+            -6.0454305030771144e-05,
+            -4.955415808626255e-05,
+            -0.001742477573623483,
+            0.7546582457292232,
+            0.0015763405979244687,
+            -0.00894912989025954
+          ],
+          "intervals": [
+            [
+              -6.045430503142252e-05,
+              -6.045430503011977e-05
+            ],
+            [
+              -4.955415808860347e-05,
+              -4.955415808392164e-05
+            ],
+            [
+              -0.0017424775736261473,
+              -0.0017424775736208187
+            ],
+            [
+              0.7546582457292016,
+              0.7546582457292449
+            ],
+            [
+              0.001576340597921369,
+              0.0015763405979275684
+            ],
+            [
+              -0.008949129890270241,
+              -0.008949129890248838
+            ]
+          ],
+          "peak_live_entries": 5585,
+          "peak_table_entries": 2560,
+          "estimated_ring_products": 96511,
+          "shared_queries": 5,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            [
+              3
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 5,
+              "admitted": 5,
+              "retained_gates": 131,
+              "peak_live_entries": 5585,
+              "peak_table_entries": 2560,
+              "estimated_ring_products": 96240,
+              "independent_batch_products": 108760,
+              "peak_factor_entries": 3421,
+              "independent_batch_peak_live": 6795,
+              "independent_batch_peak_factors": 4685,
+              "classes_final": 5,
+              "partition_certificate": "0191c9aa40ff11aea75a20c50f436c5b21aa75f4f91075797f0b0d29edd07320",
+              "variables_before": 198,
+              "variables_after": 78,
+              "eliminated_constraints": 120,
+              "factor_count_before": 263,
+              "factor_count_after": 143,
+              "planning_steps": 222,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 16,
+              "branches": 62,
+              "free": 78,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 34,
+              "separator_certificate": "5c05e0e5336e16fcaa475a35f723ba8a66f6f15ee6debeac1b55b971a506261e",
+              "peak_separator_width": 9
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 68,
+              "peak_live_entries": 116,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 271,
+              "independent_batch_products": 271,
+              "peak_factor_entries": 100,
+              "independent_batch_peak_live": 116,
+              "independent_batch_peak_factors": 100,
+              "classes_final": 1,
+              "partition_certificate": "04905ecafdb0672ee21eb918c4a0cfc4ec34254c009c89bc6b413544b940f772",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 16,
+              "free": 6,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "6458b0d1593fb8bf3638ddcd208a674cebbab77f1e9563e6708e32c925ac120c",
+              "peak_separator_width": 4,
+              "input_factors": 18,
+              "shared_input_factors": 18,
+              "compact_wires": 15
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38202,
+      "n": 20,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 114,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.08632706399998824,
+          "values": [
+            -7.45694157762791e-06,
+            2.6095828656521143e-07,
+            1.99180972083713e-05,
+            0.3856453566003611,
+            0.5370450656289701,
+            -0.10484227816719452
+          ],
+          "intervals": [
+            [
+              -7.4569415776292625e-06,
+              -7.456941577626557e-06
+            ],
+            [
+              2.6095828656506177e-07,
+              2.609582865653611e-07
+            ],
+            [
+              1.9918097208354465e-05,
+              1.9918097208388137e-05
+            ],
+            [
+              0.3856453566003536,
+              0.3856453566003686
+            ],
+            [
+              0.5370450656287309,
+              0.5370450656292094
+            ],
+            [
+              -0.10484227816720151,
+              -0.10484227816718752
+            ]
+          ],
+          "peak_live_entries": 1322,
+          "peak_table_entries": 1024,
+          "estimated_ring_products": 42930,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 114,
+              "peak_live_entries": 1322,
+              "peak_table_entries": 384,
+              "estimated_ring_products": 15000,
+              "independent_batch_products": 15504,
+              "peak_factor_entries": 1302,
+              "independent_batch_peak_live": 2097,
+              "independent_batch_peak_factors": 2073,
+              "classes_final": 3,
+              "partition_certificate": "29a98ab318ff81d336937858bb49e3e4a286e2406b0f7cb99d141dfa4607f733",
+              "variables_before": 172,
+              "variables_after": 58,
+              "eliminated_constraints": 114,
+              "factor_count_before": 230,
+              "factor_count_after": 116,
+              "planning_steps": 204,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 20,
+              "branches": 57,
+              "free": 58,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 27,
+              "separator_certificate": "fdea82f8e0290e3bf99c5b0346d965e6e6d3e9cc29c88fe8054c85c260a03107",
+              "peak_separator_width": 7
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 10,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 3,
+              "peak_live_entries": 8,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 104,
+              "shared_input_factors": 0,
+              "compact_wires": 3,
+              "affine_work": 96,
+              "correlation_work": 8
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 24,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 10,
+              "peak_live_entries": 1024,
+              "peak_table_entries": 1024,
+              "estimated_ring_products": 27648,
+              "shared_input_factors": 0,
+              "compact_wires": 10,
+              "affine_work": 26624,
+              "correlation_work": 1024
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 52,
+              "peak_live_entries": 93,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 178,
+              "independent_batch_products": 178,
+              "peak_factor_entries": 77,
+              "independent_batch_peak_live": 93,
+              "independent_batch_peak_factors": 77,
+              "classes_final": 1,
+              "partition_certificate": "71b69c70c2c19732d60bfa4f7403750b1c828993c945a7e98bb167d9fa53d3bd",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 14,
+              "free": 4,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "e0a13500a52cda554bebe5c8ebefbece6465aabd37b6c466524403fc25d8637c",
+              "peak_separator_width": 4,
+              "input_factors": 16,
+              "shared_input_factors": 16,
+              "compact_wires": 13
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38203,
+      "n": 32,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 253,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.11038291099998787,
+          "values": [
+            -2.2571916080808466e-06,
+            -2.483910146604325e-07,
+            4.3984773102119783e-07,
+            0.32367273446772005,
+            0.2590155382708229,
+            0.02694771004903082
+          ],
+          "intervals": [
+            [
+              -2.257191608140917e-06,
+              -2.2571916080207762e-06
+            ],
+            [
+              -2.4839101469828273e-07,
+              -2.4839101462258223e-07
+            ],
+            [
+              4.398477310175722e-07,
+              4.3984773102482345e-07
+            ],
+            [
+              0.32367273446770567,
+              0.3236727344677344
+            ],
+            [
+              0.25901553827077894,
+              0.2590155382708669
+            ],
+            [
+              0.026947710049028063,
+              0.02694771004903358
+            ]
+          ],
+          "peak_live_entries": 24621,
+          "peak_table_entries": 12288,
+          "estimated_ring_products": 384826,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 253,
+              "peak_live_entries": 24621,
+              "peak_table_entries": 12288,
+              "estimated_ring_products": 372488,
+              "independent_batch_products": 383400,
+              "peak_factor_entries": 12333,
+              "independent_batch_peak_live": 24645,
+              "independent_batch_peak_factors": 12357,
+              "classes_final": 3,
+              "partition_certificate": "8546fb00468c6d41e23bce3e812b2567b18abe7ee40ac6fe082022fd5ac4543e",
+              "variables_before": 426,
+              "variables_after": 182,
+              "eliminated_constraints": 244,
+              "factor_count_before": 537,
+              "factor_count_after": 293,
+              "planning_steps": 463,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 32,
+              "branches": 126,
+              "free": 182,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 109,
+              "separator_certificate": "c8e540f1951b9764166975461d673f79b692109438dc876d8e19c0b84f032dac",
+              "peak_separator_width": 12
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 58,
+              "peak_live_entries": 144,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 715,
+              "independent_batch_products": 715,
+              "peak_factor_entries": 128,
+              "independent_batch_peak_live": 144,
+              "independent_batch_peak_factors": 128,
+              "classes_final": 1,
+              "partition_certificate": "3e59abf2a9c44c068a12a749f091ef057048442d61cedc63bf63bac7060e77de",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 21,
+              "free": 8,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "660036efcce38170070d169e4a2848e19a29d17b4cb133b7726842824f14f167",
+              "peak_separator_width": 5,
+              "input_factors": 23,
+              "shared_input_factors": 23,
+              "compact_wires": 17
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 31,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 7,
+              "peak_live_entries": 128,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 4224,
+              "shared_input_factors": 0,
+              "compact_wires": 7,
+              "affine_work": 4096,
+              "correlation_work": 128
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 103,
+              "peak_live_entries": 764,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 7399,
+              "independent_batch_products": 7399,
+              "peak_factor_entries": 636,
+              "independent_batch_peak_live": 764,
+              "independent_batch_peak_factors": 636,
+              "classes_final": 1,
+              "partition_certificate": "1574abbd2a658c0114b9f15a8e5ddd2e96a0c213cda27aac303b800d00512e54",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 31,
+              "free": 14,
+              "auxiliaries": 7,
+              "candidate_plans": 1,
+              "separator_certificate": "00a6f77f68c1be09240a1ee8dc7668e9578e89cea16efd5dce21ae14add3065e",
+              "peak_separator_width": 8,
+              "input_factors": 45,
+              "shared_input_factors": 45,
+              "compact_wires": 27
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38204,
+      "n": 48,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 267,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.08582354199995734,
+          "values": [
+            -3.474427338978081e-13,
+            -2.3008395443537276e-11,
+            1.7677680109423777e-13,
+            0.6102258393289384,
+            -0.21696313521286617,
+            -0.04409208790764358
+          ],
+          "intervals": [
+            [
+              -3.4744273389867033e-13,
+              -3.474427338969459e-13
+            ],
+            [
+              -2.300839544364651e-11,
+              -2.3008395443428043e-11
+            ],
+            [
+              1.7677680109347648e-13,
+              1.7677680109499907e-13
+            ],
+            [
+              0.610225839328917,
+              0.6102258393289597
+            ],
+            [
+              -0.21696313521288288,
+              -0.21696313521284946
+            ],
+            [
+              -0.04409208790764587,
+              -0.04409208790764129
+            ]
+          ],
+          "peak_live_entries": 3181,
+          "peak_table_entries": 384,
+          "estimated_ring_products": 54423,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 267,
+              "peak_live_entries": 3181,
+              "peak_table_entries": 384,
+              "estimated_ring_products": 52491,
+              "independent_batch_products": 54711,
+              "peak_factor_entries": 3157,
+              "independent_batch_peak_live": 5433,
+              "independent_batch_peak_factors": 5421,
+              "classes_final": 3,
+              "partition_certificate": "2bac83f53192f64616451d754c001acdc66f174b283b17827f411f0c85a669e4",
+              "variables_before": 433,
+              "variables_after": 159,
+              "eliminated_constraints": 274,
+              "factor_count_before": 561,
+              "factor_count_after": 287,
+              "planning_steps": 495,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 48,
+              "branches": 143,
+              "free": 159,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 82,
+              "separator_certificate": "5d839fd03b62ada050510fc704cd236a36aba4d67367f0f52a480038df988e8c",
+              "peak_separator_width": 7
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 16,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 6,
+              "peak_live_entries": 64,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 1088,
+              "shared_input_factors": 0,
+              "compact_wires": 6,
+              "affine_work": 1024,
+              "correlation_work": 64
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 20,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 5,
+              "peak_live_entries": 32,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 672,
+              "shared_input_factors": 0,
+              "compact_wires": 5,
+              "affine_work": 640,
+              "correlation_work": 32
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 59,
+              "peak_live_entries": 106,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 172,
+              "independent_batch_products": 172,
+              "peak_factor_entries": 98,
+              "independent_batch_peak_live": 106,
+              "independent_batch_peak_factors": 98,
+              "classes_final": 1,
+              "partition_certificate": "81c0febf4ecee8f9d62ecf32197b94a179d7cdaa94e9e67ab4d38586dfe28d21",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 23,
+              "free": 9,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "a4b02fc1c72d00db65e278843a5516952382637892307b774269cd019de6dcac",
+              "peak_separator_width": 3,
+              "input_factors": 25,
+              "shared_input_factors": 25,
+              "compact_wires": 20
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38205,
+      "n": 64,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 510,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.16801057299994682,
+          "values": [
+            1.6396955555930468e-12,
+            -5.86922167997502e-14,
+            -1.750481201666884e-14,
+            -0.029656402178338485,
+            -0.0009744335362272065,
+            -0.001579894240179228
+          ],
+          "intervals": [
+            [
+              1.6396955555341984e-12,
+              1.6396955556518951e-12
+            ],
+            [
+              -5.869221681358259e-14,
+              -5.86922167859178e-14
+            ],
+            [
+              -1.7504812075979497e-14,
+              -1.750481195735818e-14
+            ],
+            [
+              -0.0296564021783406,
+              -0.02965640217833637
+            ],
+            [
+              -0.000974433536227539,
+              -0.0009744335362268741
+            ],
+            [
+              -0.0015798942401793145,
+              -0.0015798942401791414
+            ]
+          ],
+          "peak_live_entries": 21645,
+          "peak_table_entries": 12288,
+          "estimated_ring_products": 543673,
+          "shared_queries": 3,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 510,
+              "peak_live_entries": 21645,
+              "peak_table_entries": 12288,
+              "estimated_ring_products": 539776,
+              "independent_batch_products": 560316,
+              "peak_factor_entries": 14497,
+              "independent_batch_peak_live": 21825,
+              "independent_batch_peak_factors": 15315,
+              "classes_final": 3,
+              "partition_certificate": "077598386efabfab823d4c78451a9e5164a0d549541597d37a8cbd25705bfe41",
+              "variables_before": 860,
+              "variables_after": 364,
+              "eliminated_constraints": 496,
+              "factor_count_before": 1079,
+              "factor_count_after": 583,
+              "planning_steps": 947,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 64,
+              "branches": 255,
+              "free": 364,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 210,
+              "separator_certificate": "a040abb04b2c0480beaf35fa15d3896d7dcc68e3c4645f5ba1630de8b79df352",
+              "peak_separator_width": 12
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 84,
+              "peak_live_entries": 303,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 1282,
+              "independent_batch_products": 1282,
+              "peak_factor_entries": 291,
+              "independent_batch_peak_live": 303,
+              "independent_batch_peak_factors": 291,
+              "classes_final": 1,
+              "partition_certificate": "876ef8dcbdaeed71c7260c256cd7cd942735d9ba32d128b0c87dd9ee08d88dcf",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 24,
+              "free": 10,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "4c53218ac7d286ab42444af59aa607d04557987c80ccd844ec929fea52342ebb",
+              "peak_separator_width": 6,
+              "input_factors": 31,
+              "shared_input_factors": 31,
+              "compact_wires": 18
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 91,
+              "peak_live_entries": 355,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 2291,
+              "independent_batch_products": 2291,
+              "peak_factor_entries": 347,
+              "independent_batch_peak_live": 355,
+              "independent_batch_peak_factors": 347,
+              "classes_final": 1,
+              "partition_certificate": "90d3ad2f08c0fb253650b532f2c959120c03108d0763dc4e8124c9db1248f5f9",
+              "variables_before": 106,
+              "variables_after": 27,
+              "eliminated_constraints": 79,
+              "factor_count_before": 153,
+              "factor_count_after": 74,
+              "planning_steps": 134,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 19,
+              "branches": 37,
+              "free": 27,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 55,
+              "separator_certificate": "059c13a9f9d8bc393cd7444a7617acee47af8c52fffff0c34c5629ecd3db460d",
+              "peak_separator_width": 6
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 87,
+              "peak_live_entries": 127,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 324,
+              "independent_batch_products": 324,
+              "peak_factor_entries": 123,
+              "independent_batch_peak_live": 127,
+              "independent_batch_peak_factors": 123,
+              "classes_final": 1,
+              "partition_certificate": "cc32bb3c2faf0d8ba3df68c608da288fe4ad80993949cc692ed1be162b914cb9",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 23,
+              "free": 9,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "1f6b52fb6c744ba69e2e8a823898413233f61a628ee51c17734f3138b5c56106",
+              "peak_separator_width": 4,
+              "input_factors": 26,
+              "shared_input_factors": 26,
+              "compact_wires": 24
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3076 @@
+{
+  "panel": "holdout",
+  "rows": [
+    {
+      "seed": 39100,
+      "n": 12,
+      "family": "non-tree",
+      "queries": 15,
+      "native_ops": 73,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 15,
+          "seconds": 0.0728530359999695,
+          "values": [
+            0.0025764087747864543,
+            -0.0015645360893206607,
+            0.01871332503353769,
+            -0.06982057132926202,
+            -0.05926753030785461,
+            0.00958353045581075,
+            0.020994840303384298,
+            0.0005363922463093055,
+            -0.003719615813715247,
+            -0.19207087836741343,
+            0.08315629831074463,
+            -0.013411826432895874,
+            -0.05605594041264596,
+            0.10019186038074024,
+            -0.14240705813962473
+          ],
+          "intervals": [
+            [
+              0.002576408773844969,
+              0.0025764087757279394
+            ],
+            [
+              -0.001564536090262146,
+              -0.0015645360883791756
+            ],
+            [
+              0.0187133250325962,
+              0.01871332503447918
+            ],
+            [
+              -0.06982057132926493,
+              -0.0698205713292591
+            ],
+            [
+              -0.05926753030785692,
+              -0.0592675303078523
+            ],
+            [
+              0.009583530454869264,
+              0.009583530456752237
+            ],
+            [
+              0.020994840302442808,
+              0.020994840304325788
+            ],
+            [
+              0.0005363922463083338,
+              0.0005363922463102773
+            ],
+            [
+              -0.0037196158137153936,
+              -0.0037196158137151004
+            ],
+            [
+              -0.19207087836742143,
+              -0.19207087836740544
+            ],
+            [
+              0.08315629831073722,
+              0.08315629831075204
+            ],
+            [
+              -0.01341182643383736,
+              -0.013411826431954387
+            ],
+            [
+              -0.05605594041264986,
+              -0.05605594041264206
+            ],
+            [
+              0.10019186037979874,
+              0.10019186038168174
+            ],
+            [
+              -0.14240705813962945,
+              -0.14240705813962
+            ]
+          ],
+          "peak_live_entries": 4096,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 339036,
+          "shared_queries": 15,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              5,
+              6,
+              11,
+              13
+            ],
+            [
+              3,
+              4,
+              7,
+              8,
+              9,
+              10
+            ],
+            [
+              12,
+              14
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 7,
+              "admitted": 7,
+              "retained_gates": 73,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 12,
+              "peak_live_entries": 4096,
+              "peak_table_entries": 4096,
+              "estimated_ring_products": 323584,
+              "shared_input_factors": 0,
+              "compact_wires": 12,
+              "affine_work": 294912,
+              "correlation_work": 28672
+            },
+            {
+              "route": "joint",
+              "queries": 6,
+              "admitted": 6,
+              "retained_gates": 54,
+              "peak_live_entries": 1805,
+              "peak_table_entries": 768,
+              "estimated_ring_products": 14680,
+              "independent_batch_products": 16344,
+              "peak_factor_entries": 1037,
+              "independent_batch_peak_live": 3210,
+              "independent_batch_peak_factors": 2682,
+              "classes_final": 6,
+              "partition_certificate": "ab385dcabbf6d7d6f79c8804b88435e5aa743c57ac2761a66019b13376af3dee",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 20,
+              "free": 9,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "087f41a1f48720d6b09f5b80538caff5d56d027a04e8db4dd3a85cfc707d4f6a",
+              "peak_separator_width": 7,
+              "input_factors": 27,
+              "shared_input_factors": 5,
+              "compact_wires": 12
+            },
+            {
+              "route": "joint",
+              "queries": 2,
+              "admitted": 2,
+              "retained_gates": 40,
+              "peak_live_entries": 283,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 772,
+              "independent_batch_products": 836,
+              "peak_factor_entries": 219,
+              "independent_batch_peak_live": 314,
+              "independent_batch_peak_factors": 266,
+              "classes_final": 2,
+              "partition_certificate": "2f2b5b7c770038a6d667922c1b8e3de385587dc2a317608815602cd380e40a71",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 15,
+              "free": 6,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "ac264183d2462536c5c485334f64e846b070483089f96c05cad40bf3a3745ad6",
+              "peak_separator_width": 5,
+              "input_factors": 17,
+              "shared_input_factors": 10,
+              "compact_wires": 12
+            }
+          ],
+          "comparisons": 30,
+          "max_error": 1.1102230246251565e-16
+        },
+        "r38": {
+          "status": "ok",
+          "admitted": 15,
+          "seconds": 0.09493140899996888,
+          "values": [
+            0.00257640877478645,
+            -0.0015645360893206648,
+            0.018713325033537672,
+            -0.06982057132926202,
+            -0.059267530307854616,
+            0.009583530455810728,
+            0.020994840303384256,
+            0.0005363922463093081,
+            -0.003719615813715248,
+            -0.19207087836741343,
+            0.08315629831074463,
+            -0.013411826432895855,
+            -0.05605594041264596,
+            0.10019186038074013,
+            -0.14240705813962473
+          ],
+          "intervals": [
+            [
+              0.002576408774783488,
+              0.002576408774789412
+            ],
+            [
+              -0.001564536089321462,
+              -0.0015645360893198677
+            ],
+            [
+              0.01871332503353311,
+              0.018713325033542234
+            ],
+            [
+              -0.06982057132926354,
+              -0.06982057132926049
+            ],
+            [
+              -0.05926753030785569,
+              -0.05926753030785354
+            ],
+            [
+              0.009583530455807811,
+              0.009583530455813644
+            ],
+            [
+              0.02099484030338245,
+              0.020994840303386064
+            ],
+            [
+              0.0005363922463086375,
+              0.0005363922463099788
+            ],
+            [
+              -0.0037196158137153463,
+              -0.0037196158137151494
+            ],
+            [
+              -0.19207087836742098,
+              -0.19207087836740588
+            ],
+            [
+              0.08315629831073722,
+              0.08315629831075204
+            ],
+            [
+              -0.013411826432896887,
+              -0.013411826432894822
+            ],
+            [
+              -0.05605594041264986,
+              -0.05605594041264206
+            ],
+            [
+              0.10019186038073408,
+              0.10019186038074618
+            ],
+            [
+              -0.14240705813962828,
+              -0.14240705813962118
+            ]
+          ],
+          "peak_live_entries": 5782,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 276357,
+          "comparisons": 30,
+          "max_error": 1.1102230246251565e-16
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 15,
+          "seconds": 0.2400079110000206,
+          "values": [
+            0.0025764087747864447,
+            -0.0015645360893206646,
+            0.01871332503353767,
+            -0.06982057132926202,
+            -0.05926753030785461,
+            0.009583530455810738,
+            0.02099484030338425,
+            0.0005363922463093055,
+            -0.003719615813715247,
+            -0.19207087836741343,
+            0.08315629831074463,
+            -0.01341182643289585,
+            -0.05605594041264596,
+            0.10019186038074013,
+            -0.14240705813962473
+          ],
+          "intervals": [
+            [
+              0.0025764087747817636,
+              0.002576408774791126
+            ],
+            [
+              -0.0015645360893224367,
+              -0.0015645360893188926
+            ],
+            [
+              0.018713325033529446,
+              0.01871332503354589
+            ],
+            [
+              -0.06982057132926493,
+              -0.0698205713292591
+            ],
+            [
+              -0.05926753030785692,
+              -0.0592675303078523
+            ],
+            [
+              0.009583530455797792,
+              0.009583530455823684
+            ],
+            [
+              0.020994840303375745,
+              0.020994840303392753
+            ],
+            [
+              0.0005363922463083338,
+              0.0005363922463102773
+            ],
+            [
+              -0.0037196158137153936,
+              -0.0037196158137151004
+            ],
+            [
+              -0.19207087836742143,
+              -0.19207087836740544
+            ],
+            [
+              0.08315629831073722,
+              0.08315629831075204
+            ],
+            [
+              -0.013411826432900457,
+              -0.013411826432891242
+            ],
+            [
+              -0.05605594041264986,
+              -0.05605594041264206
+            ],
+            [
+              0.10019186038071436,
+              0.1001918603807659
+            ],
+            [
+              -0.14240705813962945,
+              -0.14240705813962
+            ]
+          ],
+          "peak_live_entries": 260194,
+          "peak_table_entries": 114688,
+          "estimated_ring_products": 1922204,
+          "shared_queries": 15,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              5,
+              6,
+              11,
+              13
+            ],
+            [
+              3,
+              4,
+              7,
+              8,
+              9,
+              10
+            ],
+            [
+              12,
+              14
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 7,
+              "admitted": 7,
+              "retained_gates": 73,
+              "peak_live_entries": 260194,
+              "peak_table_entries": 114688,
+              "estimated_ring_products": 1906752,
+              "independent_batch_products": 2047920,
+              "peak_factor_entries": 145506,
+              "independent_batch_peak_live": 265447,
+              "independent_batch_peak_factors": 150815,
+              "classes_final": 7,
+              "partition_certificate": "06e15b72e074b536e775c129fd6ad400a4894443ac28ce4b906a261b269017ef",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 36,
+              "free": 122,
+              "auxiliaries": 0,
+              "candidate_plans": 4,
+              "separator_certificate": "2ebf61c4d01e31d30cb52b4b6c5dc231ad081ebc3e97977475c5474674cd8319",
+              "peak_separator_width": 14,
+              "input_factors": 152,
+              "shared_input_factors": 86
+            },
+            {
+              "route": "joint",
+              "queries": 6,
+              "admitted": 6,
+              "retained_gates": 54,
+              "peak_live_entries": 1805,
+              "peak_table_entries": 768,
+              "estimated_ring_products": 14680,
+              "independent_batch_products": 16344,
+              "peak_factor_entries": 1037,
+              "independent_batch_peak_live": 3210,
+              "independent_batch_peak_factors": 2682,
+              "classes_final": 6,
+              "partition_certificate": "ab385dcabbf6d7d6f79c8804b88435e5aa743c57ac2761a66019b13376af3dee",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 20,
+              "free": 9,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "087f41a1f48720d6b09f5b80538caff5d56d027a04e8db4dd3a85cfc707d4f6a",
+              "peak_separator_width": 7,
+              "input_factors": 27,
+              "shared_input_factors": 5
+            },
+            {
+              "route": "joint",
+              "queries": 2,
+              "admitted": 2,
+              "retained_gates": 40,
+              "peak_live_entries": 283,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 772,
+              "independent_batch_products": 836,
+              "peak_factor_entries": 219,
+              "independent_batch_peak_live": 314,
+              "independent_batch_peak_factors": 266,
+              "classes_final": 2,
+              "partition_certificate": "2f2b5b7c770038a6d667922c1b8e3de385587dc2a317608815602cd380e40a71",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 15,
+              "free": 6,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "ac264183d2462536c5c485334f64e846b070483089f96c05cad40bf3a3745ad6",
+              "peak_separator_width": 5,
+              "input_factors": 17,
+              "shared_input_factors": 10
+            }
+          ],
+          "comparisons": 30,
+          "max_error": 1.1102230246251565e-16
+        }
+      }
+    },
+    {
+      "seed": 39101,
+      "n": 16,
+      "family": "non-tree",
+      "queries": 15,
+      "native_ops": 144,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 15,
+          "seconds": 0.2991894389999743,
+          "values": [
+            8.448347672766284e-05,
+            0.0011532622360433161,
+            -0.001117083388314104,
+            0.5290069839920274,
+            0.02712741096350116,
+            0.11413975445180663,
+            -0.7436318865802702,
+            -0.2137464930735886,
+            0.14797918487637907,
+            0.0006502506673245166,
+            -0.0899549048171788,
+            0.0008890496093324034,
+            -0.03404144170390069,
+            0.13724543358945843,
+            -0.3040978071725317
+          ],
+          "intervals": [
+            [
+              8.448346212143302e-05,
+              8.448349133389265e-05
+            ],
+            [
+              0.001153262221437086,
+              0.0011532622506495462
+            ],
+            [
+              -0.001117083402920334,
+              -0.001117083373707874
+            ],
+            [
+              0.5290069839774421,
+              0.5290069840066127
+            ],
+            [
+              0.027127410948894926,
+              0.02712741097810739
+            ],
+            [
+              0.11413975443720038,
+              0.11413975446641288
+            ],
+            [
+              -0.7436318865948556,
+              -0.7436318865656849
+            ],
+            [
+              -0.21374649308819485,
+              -0.21374649305898233
+            ],
+            [
+              0.1479791848617728,
+              0.14797918489098533
+            ],
+            [
+              0.0006502506527182866,
+              0.0006502506819307466
+            ],
+            [
+              -0.08995490483178505,
+              -0.08995490480257255
+            ],
+            [
+              0.0008890495947261734,
+              0.0008890496239386333
+            ],
+            [
+              -0.03404144171850693,
+              -0.034041441689294454
+            ],
+            [
+              0.13724543357487315,
+              0.1372454336040437
+            ],
+            [
+              -0.30409780718711965,
+              -0.30409780715794377
+            ]
+          ],
+          "peak_live_entries": 65536,
+          "peak_table_entries": 65536,
+          "estimated_ring_products": 19726336,
+          "shared_queries": 14,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              4,
+              5,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            [
+              3,
+              6,
+              13
+            ],
+            [
+              14
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 11,
+              "admitted": 11,
+              "retained_gates": 144,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 16,
+              "peak_live_entries": 65536,
+              "peak_table_entries": 65536,
+              "estimated_ring_products": 8978432,
+              "shared_input_factors": 0,
+              "compact_wires": 16,
+              "affine_work": 8257536,
+              "correlation_work": 720896
+            },
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 89,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 16,
+              "peak_live_entries": 65536,
+              "peak_table_entries": 65536,
+              "estimated_ring_products": 5177344,
+              "shared_input_factors": 0,
+              "compact_wires": 16,
+              "affine_work": 4980736,
+              "correlation_work": 196608
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 96,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 16,
+              "peak_live_entries": 65536,
+              "peak_table_entries": 65536,
+              "estimated_ring_products": 5570560,
+              "shared_input_factors": 0,
+              "compact_wires": 16,
+              "affine_work": 5505024,
+              "correlation_work": 65536
+            }
+          ],
+          "comparisons": 26,
+          "max_error": 1.6653345369377348e-16
+        },
+        "r38": {
+          "status": "refused",
+          "admitted": 13,
+          "seconds": 0.529122454000003,
+          "values": [
+            null,
+            0.0011532622360433164,
+            null,
+            0.5290069839920275,
+            0.02712741096350118,
+            0.1141397544518066,
+            -0.7436318865802704,
+            -0.21374649307358864,
+            0.1479791848763792,
+            0.0006502506673245122,
+            -0.08995490481717887,
+            0.0008890496093324068,
+            -0.03404144170390072,
+            0.13724543358945845,
+            -0.3040978071725319
+          ],
+          "intervals": [
+            null,
+            [
+              0.0011532622360417668,
+              0.001153262236044866
+            ],
+            null,
+            [
+              0.529006983992004,
+              0.529006983992051
+            ],
+            [
+              0.02712741096349882,
+              0.02712741096350354
+            ],
+            [
+              0.11413975445179415,
+              0.11413975445181905
+            ],
+            [
+              -0.7436318865803013,
+              -0.7436318865802394
+            ],
+            [
+              -0.21374649307360005,
+              -0.21374649307357724
+            ],
+            [
+              0.14797918487635361,
+              0.1479791848764048
+            ],
+            [
+              0.0006502506673242752,
+              0.0006502506673247492
+            ],
+            [
+              -0.08995490481719526,
+              -0.08995490481716248
+            ],
+            [
+              0.0008890496093322504,
+              0.0008890496093325633
+            ],
+            [
+              -0.03404144170390782,
+              -0.03404144170389362
+            ],
+            [
+              0.13724543358945038,
+              0.13724543358946653
+            ],
+            [
+              -0.3040978071725572,
+              -0.30409780717250656
+            ]
+          ],
+          "peak_live_entries": 27321,
+          "peak_table_entries": 32768,
+          "estimated_ring_products": 1285619,
+          "comparisons": 26,
+          "max_error": 1.6653345369377348e-16
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 13,
+          "seconds": 0.7747893819999945,
+          "values": [
+            null,
+            0.0011532622360433164,
+            null,
+            0.5290069839920274,
+            0.02712741096350118,
+            0.1141397544518066,
+            -0.7436318865802702,
+            -0.21374649307358864,
+            0.1479791848763792,
+            0.0006502506673245122,
+            -0.08995490481717887,
+            0.0008890496093324068,
+            -0.03404144170390072,
+            0.13724543358945845,
+            -0.3040978071725319
+          ],
+          "intervals": [
+            null,
+            [
+              0.0011532622360417668,
+              0.001153262236044866
+            ],
+            null,
+            [
+              0.5290069839919775,
+              0.5290069839920772
+            ],
+            [
+              0.02712741096349882,
+              0.02712741096350354
+            ],
+            [
+              0.11413975445179415,
+              0.11413975445181905
+            ],
+            [
+              -0.7436318865803346,
+              -0.7436318865802058
+            ],
+            [
+              -0.21374649307360005,
+              -0.21374649307357724
+            ],
+            [
+              0.14797918487635361,
+              0.1479791848764048
+            ],
+            [
+              0.0006502506673242752,
+              0.0006502506673247492
+            ],
+            [
+              -0.08995490481719526,
+              -0.08995490481716248
+            ],
+            [
+              0.0008890496093322504,
+              0.0008890496093325633
+            ],
+            [
+              -0.03404144170390782,
+              -0.03404144170389362
+            ],
+            [
+              0.13724543358944682,
+              0.13724543358947008
+            ],
+            [
+              -0.3040978071725572,
+              -0.30409780717250656
+            ]
+          ],
+          "peak_live_entries": 27321,
+          "peak_table_entries": 32768,
+          "estimated_ring_products": 1366412,
+          "shared_queries": 3,
+          "fallback_queries": 12,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              4,
+              5,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            [
+              3,
+              6,
+              13
+            ],
+            [
+              14
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 11,
+              "admitted": 0,
+              "retained_gates": 144,
+              "reason": "joint separator cap",
+              "candidate_plans": 4
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 27321,
+              "peak_table_entries": 32768,
+              "estimated_ring_products": 859872
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 1929,
+              "peak_table_entries": 2048,
+              "estimated_ring_products": 47696
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 464,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 7327
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 1072,
+              "peak_table_entries": 1024,
+              "estimated_ring_products": 19743
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 616,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 3855
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 2031,
+              "peak_table_entries": 2048,
+              "estimated_ring_products": 63620
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 3521,
+              "peak_table_entries": 4096,
+              "estimated_ring_products": 73472
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 2494,
+              "peak_table_entries": 2048,
+              "estimated_ring_products": 69635
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 3387,
+              "peak_table_entries": 4096,
+              "estimated_ring_products": 98040
+            },
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 89,
+              "peak_live_entries": 6189,
+              "peak_table_entries": 3072,
+              "estimated_ring_products": 86896,
+              "independent_batch_products": 90216,
+              "peak_factor_entries": 3117,
+              "independent_batch_peak_live": 6441,
+              "independent_batch_peak_factors": 3369,
+              "classes_final": 3,
+              "partition_certificate": "7051c43d1509dc1bfbc2494db5d073e01d7ae89d1a156490da5fcf5c72e5815a",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 35,
+              "free": 19,
+              "auxiliaries": 13,
+              "candidate_plans": 1,
+              "separator_certificate": "612725f341e3b6f1bce059a0522c948d180bef90a51407580c43901a3e4fad51",
+              "peak_separator_width": 10,
+              "input_factors": 68,
+              "shared_input_factors": 22
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 1487,
+              "peak_table_entries": 1024,
+              "estimated_ring_products": 36256
+            }
+          ],
+          "comparisons": 26,
+          "max_error": 1.6653345369377348e-16
+        }
+      }
+    },
+    {
+      "seed": 39102,
+      "n": 24,
+      "family": "non-tree",
+      "queries": 15,
+      "native_ops": 146,
+      "routes": {
+        "r39": {
+          "status": "ok",
+          "admitted": 15,
+          "seconds": 0.21668421700007912,
+          "values": [
+            -0.00013957776742103454,
+            -8.56866634837368e-06,
+            3.153508876828065e-05,
+            0.09365438902349593,
+            0.08926782072600607,
+            -0.00857328483162818,
+            -0.004561986356795365,
+            0.028540175557640872,
+            0.0,
+            -0.2794636331610465,
+            -0.07054383209730553,
+            -0.09720562921631361,
+            -0.0038682263488869764,
+            -0.09131570436829378,
+            -0.2637272828368073
+          ],
+          "intervals": [
+            [
+              -0.00013957776742148245,
+              -0.00013957776742058663
+            ],
+            [
+              -8.568666348411958e-06,
+              -8.568666348335403e-06
+            ],
+            [
+              3.153508876813255e-05,
+              3.1535088768428753e-05
+            ],
+            [
+              0.09365438902349354,
+              0.09365438902349832
+            ],
+            [
+              0.08926782072600184,
+              0.0892678207260103
+            ],
+            [
+              -0.008573284831628853,
+              -0.008573284831627507
+            ],
+            [
+              -0.004561986356795807,
+              -0.004561986356794922
+            ],
+            [
+              0.028540175557639443,
+              0.0285401755576423
+            ],
+            [
+              -7.76e-322,
+              7.76e-322
+            ],
+            [
+              -0.27946363316106176,
+              -0.27946363316103123
+            ],
+            [
+              -0.07054383209731847,
+              -0.07054383209729258
+            ],
+            [
+              -0.0972056292163154,
+              -0.09720562921631182
+            ],
+            [
+              -0.0038682263488877115,
+              -0.0038682263488862413
+            ],
+            [
+              -0.09131570436830043,
+              -0.09131570436828713
+            ],
+            [
+              -0.26372728283682007,
+              -0.26372728283679453
+            ]
+          ],
+          "peak_live_entries": 178282,
+          "peak_table_entries": 98304,
+          "estimated_ring_products": 1844967,
+          "shared_queries": 12,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4,
+              6,
+              10,
+              12,
+              13,
+              14
+            ],
+            [
+              5
+            ],
+            [
+              7,
+              8,
+              9
+            ],
+            [
+              11
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 146,
+              "peak_live_entries": 178282,
+              "peak_table_entries": 98304,
+              "estimated_ring_products": 1821520,
+              "independent_batch_products": 1830996,
+              "peak_factor_entries": 79978,
+              "independent_batch_peak_live": 178341,
+              "independent_batch_peak_factors": 80037,
+              "classes_final": 3,
+              "partition_certificate": "f649376e577423788167d4cddd50ada6ea8d244cbc7ad9015521942b05f0b8a5",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 71,
+              "free": 237,
+              "auxiliaries": 0,
+              "candidate_plans": 4,
+              "separator_certificate": "5c89883443b0ff654909809cf32a84e427ef02e073ca8b5f5bb5a8b93f9c9447",
+              "peak_separator_width": 15,
+              "input_factors": 294,
+              "shared_input_factors": 195
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 29,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 38
+            },
+            {
+              "route": "joint",
+              "queries": 6,
+              "admitted": 6,
+              "retained_gates": 71,
+              "peak_live_entries": 3223,
+              "peak_table_entries": 1536,
+              "estimated_ring_products": 21792,
+              "independent_batch_products": 24384,
+              "peak_factor_entries": 1723,
+              "independent_batch_peak_live": 3846,
+              "independent_batch_peak_factors": 2310,
+              "classes_final": 6,
+              "partition_certificate": "e72fee172d512b549a7d2d4861a4c7af9fb0ae28abb340634047c9a75fac609c",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 24,
+              "free": 12,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "91db3c213e81cabd2898df496da72d259bbd98f112253ea9f2f1c2e478403aa3",
+              "peak_separator_width": 8,
+              "input_factors": 28,
+              "shared_input_factors": 1
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 43,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 78
+            },
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 60,
+              "peak_live_entries": 379,
+              "peak_table_entries": 96,
+              "estimated_ring_products": 1480,
+              "independent_batch_products": 1488,
+              "peak_factor_entries": 323,
+              "independent_batch_peak_live": 561,
+              "independent_batch_peak_factors": 513,
+              "classes_final": 3,
+              "partition_certificate": "2303ae391bdeb56d0ea15d9dce96f9a6f5122f413c290553718b6eac6bb667ae",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 23,
+              "free": 8,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "42f337df022b3694bab5628213303bc52861a9fedf1f977572fcbee2ff4df248",
+              "peak_separator_width": 5,
+              "input_factors": 23,
+              "shared_input_factors": 7
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 34,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 59
+            }
+          ],
+          "comparisons": 30,
+          "max_error": 5.551115123125783e-17
+        },
+        "r38": {
+          "status": "ok",
+          "admitted": 15,
+          "seconds": 0.30407995400003074,
+          "values": [
+            -0.0001395777674210345,
+            -8.568666348373682e-06,
+            3.153508876828066e-05,
+            0.09365438902349593,
+            0.08926782072600609,
+            -0.00857328483162818,
+            -0.004561986356795365,
+            0.02854017555764087,
+            0.0,
+            -0.27946363316104655,
+            -0.07054383209730548,
+            -0.09720562921631361,
+            -0.0038682263488869738,
+            -0.09131570436829375,
+            -0.2637272828368073
+          ],
+          "intervals": [
+            [
+              -0.00013957776742144038,
+              -0.00013957776742062864
+            ],
+            [
+              -8.568666348415754e-06,
+              -8.56866634833161e-06
+            ],
+            [
+              3.1535088768109605e-05,
+              3.153508876845171e-05
+            ],
+            [
+              0.09365438902349354,
+              0.09365438902349832
+            ],
+            [
+              0.08926782072600342,
+              0.08926782072600875
+            ],
+            [
+              -0.008573284831628853,
+              -0.008573284831627507
+            ],
+            [
+              -0.0045619863567957246,
+              -0.004561986356795005
+            ],
+            [
+              0.028540175557639505,
+              0.028540175557642232
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.2794636331610554,
+              -0.27946363316103773
+            ],
+            [
+              -0.07054383209731188,
+              -0.07054383209729909
+            ],
+            [
+              -0.0972056292163154,
+              -0.09720562921631182
+            ],
+            [
+              -0.0038682263488873303,
+              -0.0038682263488866173
+            ],
+            [
+              -0.09131570436829814,
+              -0.09131570436828937
+            ],
+            [
+              -0.2637272828368188,
+              -0.2637272828367958
+            ]
+          ],
+          "peak_live_entries": 7472,
+          "peak_table_entries": 8192,
+          "estimated_ring_products": 451980,
+          "comparisons": 30,
+          "max_error": 5.551115123125783e-17
+        },
+        "r39b": {
+          "status": "ok",
+          "admitted": 15,
+          "seconds": 0.1929109940000444,
+          "values": [
+            -0.0001395777674210346,
+            -8.56866634837368e-06,
+            3.153508876828065e-05,
+            0.09365438902349593,
+            0.08926782072600607,
+            -0.00857328483162818,
+            -0.004561986356795365,
+            0.028540175557640872,
+            0.0,
+            -0.2794636331610465,
+            -0.07054383209730553,
+            -0.09720562921631361,
+            -0.0038682263488869764,
+            -0.09131570436829378,
+            -0.2637272828368073
+          ],
+          "intervals": [
+            [
+              -0.00013957776742126496,
+              -0.00013957776742080423
+            ],
+            [
+              -8.56866634839344e-06,
+              -8.568666348353921e-06
+            ],
+            [
+              3.153508876820359e-05,
+              3.153508876835771e-05
+            ],
+            [
+              0.09365438902349354,
+              0.09365438902349832
+            ],
+            [
+              0.08926782072600184,
+              0.0892678207260103
+            ],
+            [
+              -0.008573284831628853,
+              -0.008573284831627507
+            ],
+            [
+              -0.004561986356795807,
+              -0.004561986356794922
+            ],
+            [
+              0.028540175557639443,
+              0.0285401755576423
+            ],
+            [
+              -7.76e-322,
+              7.76e-322
+            ],
+            [
+              -0.27946363316106176,
+              -0.27946363316103123
+            ],
+            [
+              -0.07054383209731847,
+              -0.07054383209729258
+            ],
+            [
+              -0.0972056292163154,
+              -0.09720562921631182
+            ],
+            [
+              -0.0038682263488877115,
+              -0.0038682263488862413
+            ],
+            [
+              -0.09131570436830043,
+              -0.09131570436828713
+            ],
+            [
+              -0.26372728283682007,
+              -0.26372728283679453
+            ]
+          ],
+          "peak_live_entries": 178282,
+          "peak_table_entries": 98304,
+          "estimated_ring_products": 1839559,
+          "shared_queries": 12,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4,
+              6,
+              10,
+              12,
+              13,
+              14
+            ],
+            [
+              5
+            ],
+            [
+              7,
+              8,
+              9
+            ],
+            [
+              11
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 146,
+              "peak_live_entries": 178282,
+              "peak_table_entries": 98304,
+              "estimated_ring_products": 1816112,
+              "independent_batch_products": 1820160,
+              "peak_factor_entries": 79978,
+              "independent_batch_peak_live": 178341,
+              "independent_batch_peak_factors": 80037,
+              "classes_final": 3,
+              "partition_certificate": "647806530f6909e1494037efcf3d243ea8264eb15e6035560e0345086ca6456d",
+              "variables_before": 237,
+              "variables_after": 88,
+              "eliminated_constraints": 149,
+              "factor_count_before": 306,
+              "factor_count_after": 157,
+              "planning_steps": 268,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 24,
+              "branches": 71,
+              "free": 88,
+              "auxiliaries": 0,
+              "candidate_plans": 2,
+              "shared_input_factors": 58,
+              "separator_certificate": "b889e60253469b92d2092fee36f5c3d30c9cf9d15006f1efbbb3cc279a40986e",
+              "peak_separator_width": 15
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 36,
+              "peak_live_entries": 33,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 38,
+              "independent_batch_products": 38,
+              "peak_factor_entries": 29,
+              "independent_batch_peak_live": 33,
+              "independent_batch_peak_factors": 29,
+              "classes_final": 1,
+              "partition_certificate": "b83542a45a4afdc4810a8fb8dfc9fc327189d06d4462b8075011c887ab4a0b90",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 13,
+              "free": 3,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "175185849cb205187d7199c858276a907116305d8aaf5d98e92323e8ae80ec6f",
+              "peak_separator_width": 2,
+              "input_factors": 10,
+              "shared_input_factors": 10,
+              "compact_wires": 11
+            },
+            {
+              "route": "joint",
+              "queries": 6,
+              "admitted": 6,
+              "retained_gates": 71,
+              "peak_live_entries": 3223,
+              "peak_table_entries": 1536,
+              "estimated_ring_products": 21792,
+              "independent_batch_products": 24384,
+              "peak_factor_entries": 1723,
+              "independent_batch_peak_live": 3846,
+              "independent_batch_peak_factors": 2310,
+              "classes_final": 6,
+              "partition_certificate": "e72fee172d512b549a7d2d4861a4c7af9fb0ae28abb340634047c9a75fac609c",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 24,
+              "free": 12,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "91db3c213e81cabd2898df496da72d259bbd98f112253ea9f2f1c2e478403aa3",
+              "peak_separator_width": 8,
+              "input_factors": 28,
+              "shared_input_factors": 1,
+              "compact_wires": 22
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 41,
+              "peak_live_entries": 47,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 78,
+              "independent_batch_products": 78,
+              "peak_factor_entries": 43,
+              "independent_batch_peak_live": 47,
+              "independent_batch_peak_factors": 43,
+              "classes_final": 1,
+              "partition_certificate": "71b69c70c2c19732d60bfa4f7403750b1c828993c945a7e98bb167d9fa53d3bd",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 12,
+              "free": 4,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "b0b17d2f072eb98c98dcd782f5ab3812acfef2cc8605d46ab5708b545a9d7c17",
+              "peak_separator_width": 3,
+              "input_factors": 14,
+              "shared_input_factors": 14,
+              "compact_wires": 14
+            },
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 60,
+              "peak_live_entries": 379,
+              "peak_table_entries": 96,
+              "estimated_ring_products": 1480,
+              "independent_batch_products": 1488,
+              "peak_factor_entries": 323,
+              "independent_batch_peak_live": 561,
+              "independent_batch_peak_factors": 513,
+              "classes_final": 3,
+              "partition_certificate": "2303ae391bdeb56d0ea15d9dce96f9a6f5122f413c290553718b6eac6bb667ae",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 23,
+              "free": 8,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "42f337df022b3694bab5628213303bc52861a9fedf1f977572fcbee2ff4df248",
+              "peak_separator_width": 5,
+              "input_factors": 23,
+              "shared_input_factors": 7,
+              "compact_wires": 19
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 38,
+              "peak_live_entries": 42,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 59,
+              "independent_batch_products": 59,
+              "peak_factor_entries": 34,
+              "independent_batch_peak_live": 42,
+              "independent_batch_peak_factors": 34,
+              "classes_final": 1,
+              "partition_certificate": "b83542a45a4afdc4810a8fb8dfc9fc327189d06d4462b8075011c887ab4a0b90",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 10,
+              "free": 3,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "ae8e2a0840a2a5b59428fdd2f3e817752b423a579ab76274434091e8b8d92224",
+              "peak_separator_width": 3,
+              "input_factors": 10,
+              "shared_input_factors": 10,
+              "compact_wires": 14
+            }
+          ],
+          "comparisons": 30,
+          "max_error": 5.551115123125783e-17
+        }
+      }
+    },
+    {
+      "seed": 39103,
+      "n": 32,
+      "family": "non-tree",
+      "queries": 15,
+      "native_ops": 277,
+      "routes": {
+        "r39b": {
+          "status": "refused",
+          "admitted": 12,
+          "seconds": 1.1886718220000603,
+          "values": [
+            null,
+            null,
+            null,
+            -0.05024433833285184,
+            -0.017121517839887534,
+            0.016473485904629548,
+            0.027286097072622875,
+            -0.043022929525360985,
+            -0.014780747921583126,
+            0.012112973467382257,
+            -0.0009851724630447402,
+            0.0,
+            -0.001004000180645917,
+            0.002191815890968513,
+            0.002281314209031562
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              -0.05024433833286277,
+              -0.050244338332840914
+            ],
+            [
+              -0.01712151783989147,
+              -0.017121517839883596
+            ],
+            [
+              0.016473485904624996,
+              0.0164734859046341
+            ],
+            [
+              0.027286097072613612,
+              0.02728609707263214
+            ],
+            [
+              -0.04302292952536853,
+              -0.04302292952535344
+            ],
+            [
+              -0.014780747921587456,
+              -0.014780747921578796
+            ],
+            [
+              0.012112973467373356,
+              0.012112973467391158
+            ],
+            [
+              -0.0009851724630449267,
+              -0.0009851724630445537
+            ],
+            [
+              -2.126e-320,
+              2.126e-320
+            ],
+            [
+              -0.0010040001806465723,
+              -0.0010040001806452617
+            ],
+            [
+              0.0021918158909671813,
+              0.002191815890969845
+            ],
+            [
+              0.0022813142090310715,
+              0.0022813142090320525
+            ]
+          ],
+          "peak_live_entries": 61553,
+          "peak_table_entries": 28672,
+          "estimated_ring_products": 575376,
+          "shared_queries": 11,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5,
+              6,
+              12,
+              13,
+              14
+            ],
+            [
+              7,
+              8,
+              9,
+              10
+            ],
+            [
+              11
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 0,
+              "retained_gates": 277,
+              "reason": "joint separator cap",
+              "candidate_plans": 4,
+              "compact_wires": 32,
+              "sparse_attempts": 2
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "joint",
+              "queries": 7,
+              "admitted": 7,
+              "retained_gates": 186,
+              "peak_live_entries": 61553,
+              "peak_table_entries": 28672,
+              "estimated_ring_products": 501280,
+              "independent_batch_products": 548016,
+              "peak_factor_entries": 32881,
+              "independent_batch_peak_live": 63007,
+              "independent_batch_peak_factors": 34335,
+              "classes_final": 7,
+              "partition_certificate": "63d47fdcd4d2cb72b2708c6b61ea97d4008f9ab7aff38324afc14c261b145e37",
+              "variables_before": 194,
+              "variables_after": 66,
+              "eliminated_constraints": 128,
+              "factor_count_before": 282,
+              "factor_count_after": 154,
+              "planning_steps": 234,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 32,
+              "branches": 58,
+              "free": 66,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 48,
+              "separator_certificate": "d3fccd7b43198924767a33400db1907ab903e02ee459dd0bbefd2ef95510aec0",
+              "peak_separator_width": 12
+            },
+            {
+              "route": "joint",
+              "queries": 4,
+              "admitted": 4,
+              "retained_gates": 120,
+              "peak_live_entries": 8756,
+              "peak_table_entries": 4096,
+              "estimated_ring_products": 72256,
+              "independent_batch_products": 73856,
+              "peak_factor_entries": 4660,
+              "independent_batch_peak_live": 8796,
+              "independent_batch_peak_factors": 4700,
+              "classes_final": 4,
+              "partition_certificate": "2296a57acd1f589889e6d8d6286f2ee0ae73e5bb81a47d62e483798f3f7a33db",
+              "variables_before": 124,
+              "variables_after": 42,
+              "eliminated_constraints": 82,
+              "factor_count_before": 188,
+              "factor_count_after": 106,
+              "planning_steps": 147,
+              "mode": "sparse-rolling-1",
+              "compact_wires": 25,
+              "branches": 40,
+              "free": 42,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "shared_input_factors": 26,
+              "separator_certificate": "0cb1ab21e40b2f2d0d4381a94e400421399b16023723fc46512be41df92ad018",
+              "peak_separator_width": 10
+            },
+            {
+              "route": "joint",
+              "queries": 1,
+              "admitted": 1,
+              "retained_gates": 113,
+              "peak_live_entries": 461,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 1840,
+              "independent_batch_products": 1840,
+              "peak_factor_entries": 423,
+              "independent_batch_peak_live": 461,
+              "independent_batch_peak_factors": 423,
+              "classes_final": 1,
+              "partition_certificate": "94f7df8ffb79780b327861e48dc64cd3c70ec543c16c60ed2401662bc2b85996",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 29,
+              "free": 12,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "6e10cd80b08591a8777804318acde0db0c2fff8d5f0f2791f9469749027a65a1",
+              "peak_separator_width": 7,
+              "input_factors": 37,
+              "shared_input_factors": 37,
+              "compact_wires": 23
+            }
+          ],
+          "comparisons": 24,
+          "max_error": 6.938893903907228e-18
+        },
+        "r38": {
+          "status": "refused",
+          "admitted": 12,
+          "seconds": 1.733441880999976,
+          "values": [
+            null,
+            null,
+            null,
+            -0.05024433833285185,
+            -0.017121517839887527,
+            0.016473485904629548,
+            0.027286097072622875,
+            -0.04302292952536098,
+            -0.014780747921583126,
+            0.012112973467382252,
+            -0.0009851724630447409,
+            0.0,
+            -0.0010040001806459172,
+            0.002191815890968513,
+            0.0022813142090315616
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              -0.050244338332856645,
+              -0.050244338332847055
+            ],
+            [
+              -0.017121517839889237,
+              -0.017121517839885816
+            ],
+            [
+              0.016473485904628306,
+              0.01647348590463079
+            ],
+            [
+              0.027286097072618896,
+              0.027286097072626855
+            ],
+            [
+              -0.04302292952537056,
+              -0.043022929525351396
+            ],
+            [
+              -0.01478074792158411,
+              -0.014780747921582143
+            ],
+            [
+              0.012112973467377795,
+              0.012112973467386708
+            ],
+            [
+              -0.0009851724630449048,
+              -0.000985172463044577
+            ],
+            [
+              -2.126e-320,
+              2.126e-320
+            ],
+            [
+              -0.001004000180646791,
+              -0.0010040001806450433
+            ],
+            [
+              0.002191815890967494,
+              0.0021918158909695323
+            ],
+            [
+              0.0022813142090312853,
+              0.002281314209031838
+            ]
+          ],
+          "peak_live_entries": 6489,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 195551,
+          "comparisons": 24,
+          "max_error": 1.3877787807814457e-17
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 12,
+          "seconds": 1.8815139600000066,
+          "values": [
+            null,
+            null,
+            null,
+            -0.050244338332851836,
+            -0.017121517839887534,
+            0.016473485904629544,
+            0.027286097072622875,
+            -0.04302292952536098,
+            -0.014780747921583126,
+            0.012112973467382252,
+            -0.0009851724630447404,
+            0.0,
+            -0.0010040001806459165,
+            0.002191815890968513,
+            0.002281314209031562
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              -0.0502443383328731,
+              -0.050244338332830575
+            ],
+            [
+              -0.017121517839895257,
+              -0.01712151783987981
+            ],
+            [
+              0.016473485904620385,
+              0.016473485904638704
+            ],
+            [
+              0.027286097072604962,
+              0.027286097072640788
+            ],
+            [
+              -0.04302292952537061,
+              -0.04302292952535135
+            ],
+            [
+              -0.01478074792158676,
+              -0.014780747921579492
+            ],
+            [
+              0.012112973467372888,
+              0.012112973467391616
+            ],
+            [
+              -0.0009851724630449599,
+              -0.000985172463044521
+            ],
+            [
+              -2.126e-320,
+              2.126e-320
+            ],
+            [
+              -0.0010040001806473173,
+              -0.0010040001806445157
+            ],
+            [
+              0.0021918158909657996,
+              0.0021918158909712267
+            ],
+            [
+              0.0022813142090305936,
+              0.0022813142090325304
+            ]
+          ],
+          "peak_live_entries": 64857,
+          "peak_table_entries": 28672,
+          "estimated_ring_products": 977860,
+          "shared_queries": 11,
+          "fallback_queries": 4,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5,
+              6,
+              12,
+              13,
+              14
+            ],
+            [
+              7,
+              8,
+              9,
+              10
+            ],
+            [
+              11
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 0,
+              "retained_gates": 277,
+              "reason": "joint separator cap",
+              "candidate_plans": 4
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "joint",
+              "queries": 7,
+              "admitted": 7,
+              "retained_gates": 186,
+              "peak_live_entries": 64857,
+              "peak_table_entries": 28672,
+              "estimated_ring_products": 511764,
+              "independent_batch_products": 573552,
+              "peak_factor_entries": 36185,
+              "independent_batch_peak_live": 65625,
+              "independent_batch_peak_factors": 36953,
+              "classes_final": 7,
+              "partition_certificate": "493c13a3b65acb2c3e59b8aa7446f68c71dcfc0fcb13b8376708d44fe9a19ce0",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 58,
+              "free": 194,
+              "auxiliaries": 0,
+              "candidate_plans": 3,
+              "separator_certificate": "67939df11e276cd169ede32e7505b891dba5abd7fce8210b9c68fde83ad4bdfe",
+              "peak_separator_width": 12,
+              "input_factors": 240,
+              "shared_input_factors": 168
+            },
+            {
+              "route": "joint",
+              "queries": 4,
+              "admitted": 4,
+              "retained_gates": 120,
+              "peak_live_entries": 40752,
+              "peak_table_entries": 16384,
+              "estimated_ring_products": 464256,
+              "independent_batch_products": 481664,
+              "peak_factor_entries": 24368,
+              "independent_batch_peak_live": 42340,
+              "independent_batch_peak_factors": 25956,
+              "classes_final": 4,
+              "partition_certificate": "0b444fd8b4c97818b6ecdbf751b34017f8183957cf4d0adb2f18a6b38a55d123",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 40,
+              "free": 22,
+              "auxiliaries": 38,
+              "candidate_plans": 1,
+              "separator_certificate": "bf72081e7fecfd732fdbe0c6df451c14b10c04e4192528b018c5f7fdf5329a39",
+              "peak_separator_width": 12,
+              "input_factors": 92,
+              "shared_input_factors": 46
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 423,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 1840
+            }
+          ],
+          "comparisons": 24,
+          "max_error": 1.3877787807814457e-17
+        }
+      }
+    },
+    {
+      "seed": 39104,
+      "n": 16,
+      "family": "dense",
+      "queries": 15,
+      "native_ops": 150,
+      "routes": {
+        "r39b": {
+          "status": "ok",
+          "admitted": 15,
+          "seconds": 0.17913546499994482,
+          "values": [
+            0.0027990930404435403,
+            0.004913659032142761,
+            0.0005031962907148056,
+            0.01698201785647385,
+            5.513978313602623e-05,
+            0.013517414288330743,
+            0.14390345600085377,
+            -0.07312356933769411,
+            0.06691445670086704,
+            0.00040670863271510024,
+            0.2868136949536434,
+            -0.003038769130422975,
+            0.25555008489261877,
+            0.049492976638985886,
+            0.036239530061088605
+          ],
+          "intervals": [
+            [
+              0.002799093025851187,
+              0.0027990930550358937
+            ],
+            [
+              0.004913659017550406,
+              0.004913659046735115
+            ],
+            [
+              0.0005031962761224524,
+              0.0005031963053071587
+            ],
+            [
+              0.016982017841881494,
+              0.016982017871066204
+            ],
+            [
+              5.513976854367317e-05,
+              5.513979772837929e-05
+            ],
+            [
+              0.01351741427374709,
+              0.013517414302914397
+            ],
+            [
+              0.1439034559862614,
+              0.14390345601544616
+            ],
+            [
+              -0.07312356935228648,
+              -0.07312356932310174
+            ],
+            [
+              0.06691445668627467,
+              0.06691445671545941
+            ],
+            [
+              0.00040670861812274714,
+              0.00040670864730745334
+            ],
+            [
+              0.286813694939051,
+              0.2868136949682358
+            ],
+            [
+              -0.0030387691450153285,
+              -0.0030387691158306218
+            ],
+            [
+              0.2555500848780264,
+              0.25555008490721115
+            ],
+            [
+              0.049492976624402225,
+              0.04949297665356955
+            ],
+            [
+              0.036239530046504945,
+              0.036239530075672266
+            ]
+          ],
+          "peak_live_entries": 65536,
+          "peak_table_entries": 65536,
+          "estimated_ring_products": 12124160,
+          "shared_queries": 15,
+          "fallback_queries": 0,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            [
+              5,
+              13,
+              14
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 12,
+              "admitted": 12,
+              "retained_gates": 150,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 16,
+              "peak_live_entries": 65536,
+              "peak_table_entries": 65536,
+              "estimated_ring_products": 7077888,
+              "shared_input_factors": 0,
+              "compact_wires": 16,
+              "affine_work": 6291456,
+              "correlation_work": 786432
+            },
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 124,
+              "mode": "compact-shared-affine",
+              "prefix_rank": 16,
+              "peak_live_entries": 65536,
+              "peak_table_entries": 65536,
+              "estimated_ring_products": 5046272,
+              "shared_input_factors": 0,
+              "compact_wires": 16,
+              "affine_work": 4849664,
+              "correlation_work": 196608
+            }
+          ],
+          "comparisons": 24,
+          "max_error": 1.457167719820518e-16
+        },
+        "r38": {
+          "status": "refused",
+          "admitted": 12,
+          "seconds": 0.9416697740000473,
+          "values": [
+            null,
+            null,
+            null,
+            0.016982017856473835,
+            5.513978313602612e-05,
+            0.013517414288330724,
+            0.1439034560008538,
+            -0.07312356933769412,
+            0.06691445670086717,
+            0.00040670863271510246,
+            0.28681369495364345,
+            -0.0030387691304229673,
+            0.25555008489261877,
+            0.04949297663898574,
+            0.03623953006108861
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.01698201785646896,
+              0.01698201785647871
+            ],
+            [
+              5.513978313602145e-05,
+              5.51397831360308e-05
+            ],
+            [
+              0.013517414288329878,
+              0.01351741428833157
+            ],
+            [
+              0.143903456000847,
+              0.1439034560008606
+            ],
+            [
+              -0.07312356933769693,
+              -0.07312356933769132
+            ],
+            [
+              0.06691445670086128,
+              0.06691445670087305
+            ],
+            [
+              0.00040670863271481173,
+              0.0004067086327153932
+            ],
+            [
+              0.2868136949536223,
+              0.2868136949536646
+            ],
+            [
+              -0.0030387691304234487,
+              -0.003038769130422486
+            ],
+            [
+              0.25555008489260667,
+              0.25555008489263087
+            ],
+            [
+              0.04949297663897505,
+              0.04949297663899643
+            ],
+            [
+              0.03623953006108093,
+              0.036239530061096294
+            ]
+          ],
+          "peak_live_entries": 52577,
+          "peak_table_entries": 65536,
+          "estimated_ring_products": 2504038,
+          "comparisons": 24,
+          "max_error": 1.457167719820518e-16
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 12,
+          "seconds": 1.2655323540000154,
+          "values": [
+            null,
+            null,
+            null,
+            0.016982017856473835,
+            5.513978313602612e-05,
+            0.013517414288330724,
+            0.1439034560008538,
+            -0.07312356933769412,
+            0.06691445670086717,
+            0.00040670863271510246,
+            0.28681369495364345,
+            -0.0030387691304229673,
+            0.25555008489261877,
+            0.04949297663898574,
+            0.03623953006108861
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.01698201785646896,
+              0.01698201785647871
+            ],
+            [
+              5.513978313602145e-05,
+              5.51397831360308e-05
+            ],
+            [
+              0.013517414288329878,
+              0.01351741428833157
+            ],
+            [
+              0.143903456000847,
+              0.1439034560008606
+            ],
+            [
+              -0.07312356933769693,
+              -0.07312356933769132
+            ],
+            [
+              0.06691445670086128,
+              0.06691445670087305
+            ],
+            [
+              0.00040670863271481173,
+              0.0004067086327153932
+            ],
+            [
+              0.2868136949536223,
+              0.2868136949536646
+            ],
+            [
+              -0.0030387691304234487,
+              -0.003038769130422486
+            ],
+            [
+              0.25555008489260667,
+              0.25555008489263087
+            ],
+            [
+              0.04949297663897505,
+              0.04949297663899643
+            ],
+            [
+              0.03623953006108093,
+              0.036239530061096294
+            ]
+          ],
+          "peak_live_entries": 52577,
+          "peak_table_entries": 65536,
+          "estimated_ring_products": 2504038,
+          "shared_queries": 0,
+          "fallback_queries": 15,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            [
+              5,
+              13,
+              14
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 12,
+              "admitted": 0,
+              "retained_gates": 150,
+              "reason": "joint separator cap",
+              "candidate_plans": 4
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 52577,
+              "peak_table_entries": 65536,
+              "estimated_ring_products": 841696
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 3449,
+              "peak_table_entries": 2048,
+              "estimated_ring_products": 54372
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 278,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 1605
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 125,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 360
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 9012,
+              "peak_table_entries": 8192,
+              "estimated_ring_products": 146623
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 2454,
+              "peak_table_entries": 2048,
+              "estimated_ring_products": 37205
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 2444,
+              "peak_table_entries": 2048,
+              "estimated_ring_products": 65311
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 4866,
+              "peak_table_entries": 4096,
+              "estimated_ring_products": 165615
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 753,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 9344
+            },
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 0,
+              "retained_gates": 124,
+              "reason": "joint separator cap",
+              "candidate_plans": 4
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 429,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 2148
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 5534,
+              "peak_table_entries": 4096,
+              "estimated_ring_products": 128943
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 45593,
+              "peak_table_entries": 32768,
+              "estimated_ring_products": 1050816
+            }
+          ],
+          "comparisons": 24,
+          "max_error": 1.457167719820518e-16
+        }
+      }
+    },
+    {
+      "seed": 39105,
+      "n": 20,
+      "family": "dense",
+      "queries": 15,
+      "native_ops": 275,
+      "routes": {
+        "r38": {
+          "status": "refused",
+          "admitted": 4,
+          "seconds": 2.8435493810000025,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0.017142391655465525,
+            null,
+            0.0007402865819798338,
+            null,
+            0.0026844991851200243,
+            0.0030425012031519436,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              0.01714239165546364,
+              0.01714239165546741
+            ],
+            null,
+            [
+              0.0007402865819797395,
+              0.0007402865819799282
+            ],
+            null,
+            [
+              0.002684499185119751,
+              0.0026844991851202975
+            ],
+            [
+              0.0030425012031514496,
+              0.0030425012031524376
+            ],
+            null
+          ],
+          "peak_live_entries": 42163,
+          "peak_table_entries": 32768,
+          "estimated_ring_products": 829263,
+          "comparisons": 8,
+          "max_error": 0.0
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 4,
+          "seconds": 3.7453940759999114,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0.017142391655465525,
+            null,
+            0.0007402865819798338,
+            null,
+            0.0026844991851200243,
+            0.0030425012031519436,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              0.01714239165546364,
+              0.01714239165546741
+            ],
+            null,
+            [
+              0.0007402865819797395,
+              0.0007402865819799282
+            ],
+            null,
+            [
+              0.002684499185119751,
+              0.0026844991851202975
+            ],
+            [
+              0.0030425012031514496,
+              0.0030425012031524376
+            ],
+            null
+          ],
+          "peak_live_entries": 42163,
+          "peak_table_entries": 32768,
+          "estimated_ring_products": 829263,
+          "shared_queries": 0,
+          "fallback_queries": 15,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              12,
+              13,
+              14
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 12,
+              "admitted": 0,
+              "retained_gates": 275,
+              "reason": "joint separator cap",
+              "candidate_plans": 4
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 658,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 3153
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 1970,
+              "peak_table_entries": 1024,
+              "estimated_ring_products": 36135
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 0,
+              "retained_gates": 244,
+              "reason": "joint separator cap",
+              "candidate_plans": 4
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 1150,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 11271
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 42163,
+              "peak_table_entries": 32768,
+              "estimated_ring_products": 778704
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            }
+          ],
+          "comparisons": 8,
+          "max_error": 0.0
+        },
+        "r39b": {
+          "status": "refused",
+          "admitted": 4,
+          "seconds": 3.7712167170000157,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0.017142391655465525,
+            null,
+            0.0007402865819798338,
+            null,
+            0.0026844991851200243,
+            0.0030425012031519436,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              0.01714239165546364,
+              0.01714239165546741
+            ],
+            null,
+            [
+              0.0007402865819797395,
+              0.0007402865819799282
+            ],
+            null,
+            [
+              0.002684499185119751,
+              0.0026844991851202975
+            ],
+            [
+              0.0030425012031514496,
+              0.0030425012031524376
+            ],
+            null
+          ],
+          "peak_live_entries": 42163,
+          "peak_table_entries": 32768,
+          "estimated_ring_products": 829263,
+          "shared_queries": 0,
+          "fallback_queries": 15,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              12,
+              13,
+              14
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 12,
+              "admitted": 0,
+              "retained_gates": 275,
+              "reason": "joint separator cap",
+              "candidate_plans": 4,
+              "compact_wires": 20,
+              "sparse_attempts": 2
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 658,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 3153
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 1970,
+              "peak_table_entries": 1024,
+              "estimated_ring_products": 36135
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 0,
+              "retained_gates": 244,
+              "reason": "joint separator cap",
+              "candidate_plans": 4,
+              "compact_wires": 20,
+              "sparse_attempts": 2
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 1150,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 11271
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 42163,
+              "peak_table_entries": 32768,
+              "estimated_ring_products": 778704
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            }
+          ],
+          "comparisons": 8,
+          "max_error": 0.0
+        }
+      }
+    }
+  ]
+}
