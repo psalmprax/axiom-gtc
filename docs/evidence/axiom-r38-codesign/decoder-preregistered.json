@@ -1,0 +1,8 @@
+{
+  "scope": "Additional R38 exploratory fixed-budget decoder geometry panel, preregistered before holdout outcomes. No change to primary preregistered comparisons.",
+  "candidate_orders": ["index", "rare", "minfill", "time-reverse"],
+  "development": "The same 400-per-basis physical samples for selected R38 60-check candidate; baseline index is fixed R34. Select non-index order only if fewer total failures across both bases; tie prefers index then order listed.",
+  "holdout": "All four primary holdout arms, each p and basis, first 500 shots at .002 and first 300 at .005. Apply selected order to each arm without tuning. Same bounded Tesseract configuration, one order, pqlimit=5000. Paired rescued/regressed, exact two-sided binomial comparison and timing. No selective promotion.",
+  "geometry": "All traversal orders are computed solely from detector error model (physical fault incidence and detector coordinates); no shot labels used in constructing orders. 'Rare' orders detectors by incident sparse error count and mass; 'minfill' exact greedy graph fill proxy; reverse uses descending time coordinate then index.",
+  "controls": "Literal index route must exactly match prior bounded predictions on development, no decoder changes/caps; full permutation verified. Preserve all unsuccessful order results."
+}
