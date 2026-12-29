@@ -1,0 +1,15 @@
+{
+  "scope": "Fixed physical CSS memory, steady-state boundary merging and check-redundancy selection; no claim of noisy universal gates or hardware validation",
+  "base_head": "54bc4016e04b73c33f0033234e55d47d1f455ea5",
+  "frozen_arms": ["R18-cross2-isolated", "IBM-BB72-isolated", "R38-cross2-fused", "R38-BB72-fused"],
+  "candidates": ["R38-cross2-fused", "R38-cross2-56checks-fused", "R38-cross2-60checks-fused"],
+  "development": {"p": 0.005,"shots_per_axis": 400,"seed_formula": "382000+10*arm_index+axis_index", "decoder": "R34 bounded Tesseract"},
+  "candidate_selection": "Lowest sum of X/Z development failures, tie by fewer physical CNOTs then deterministic arm order. No selection using holdout truth.",
+  "holdout": [{"p":0.002,"shots_per_axis":2000},{"p":0.005,"shots_per_axis":1000}],
+  "holdout_arms": "Frozen R18 isolated, IBM isolated, IBM fused, selected R38 candidate",
+  "holdout_seed_formula": "383000+100*rate_index+10*arm_index+axis_index",
+  "physical_channel": "Uniform total CNOT depolarization, prep, readout, idle p; noisy destructive data readout; ideal logical preparation; no correlated idle. Fused boundary assumes read/reset can share one physical tick with independent read/prep errors; allowed identically for both architectures.",
+  "comparison": "R34 bounded Tesseract one index order pqlimit=5000, det_beam=10, fixed seed 293031 identical for all arms; independent shots; Wilson intervals and Holm-adjusted Fisher tests primary R38 vs R18 and vs fused BB72 per p. Report exact resource counts and timings. Any stronger decoder experiment separately marked exploratory.",
+  "negative_controls": "Noiseless both memory axes zero detector/observable; independent Stim single location and schedule checks; no non-graphlike approximation; check-rank deficiency refused; boundary merge only when no conflicts except same-basis read-reset; retain all losing results and raw samples",
+  "finite_budget": "If unfinished, report only actual completed rows; no extrapolation"
+}
