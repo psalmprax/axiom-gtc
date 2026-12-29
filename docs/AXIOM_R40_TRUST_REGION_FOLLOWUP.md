@@ -66,8 +66,8 @@ No quantum-specific superiority.
 
 Actual 12 calibration binaries and complete receipts stored.
 The partial R40.1 three full-weight binaries and all 12 completed
-R40.2 calibrations can be replayed together to check exact heldout
-word/bit counts and NLL. No earlier file modified; no new
+R40.2 calibrations independently replayed together: all 15 binary hashes, exact heldout
+word/bit counts, NLL discrepancy 0.0. No earlier file modified; no new
 production default promoted.
 
     OPENBLAS_NUM_THREADS=1 PYTHONPATH=src:scripts python scripts/benchmark_r40_calibration_trust.py --out /tmp/r40 --panels 0
