@@ -42,3 +42,9 @@ certified enclosure. Detect cap tampering and partition/slice errors.
 Report timing including planning and per-query/group execution; distinguish
 native acceleration, actual proof-preserving memory reduction and any
 tradeoffs. No universal superiority claim.
+
+Diagnostic budget ladder (post tight replay, separate from primary equal-cap
+comparison): all three original 64-wire trees and all three existing
+64/96/128-wide local circuits, caps 4,096 and 2,048. Use the same frozen
+algorithm without fitting. Report all outcomes and increased compute when
+additional query chunks/slices are required.
