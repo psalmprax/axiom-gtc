@@ -1,0 +1,56 @@
+{
+  "scope": "research-only coherent runtime-mask signed root phase; HMR repaid exactly, no KMB export",
+  "small": [
+    {
+      "n": 4,
+      "d": 3,
+      "lanes": 1079,
+      "width": 27,
+      "gate_counts": {
+        "X": 756,
+        "CCX": 2044,
+        "CX": 2794,
+        "SWAP": 52,
+        "PCZ": 84,
+        "HMR": 42
+      },
+      "errors": 0,
+      "distinct_runtime_mask_seed": 39004554
+    },
+    {
+      "n": 6,
+      "d": 3,
+      "lanes": 13084,
+      "width": 33,
+      "gate_counts": {
+        "X": 1420,
+        "CCX": 4718,
+        "CX": 7182,
+        "SWAP": 96,
+        "PCZ": 84,
+        "HMR": 42
+      },
+      "errors": 0,
+      "distinct_runtime_mask_seed": 39004556
+    }
+  ],
+  "large": {
+    "n": 70,
+    "d": 12,
+    "lanes": 576,
+    "width": 887,
+    "site_count": 8,
+    "root_lanes": 280,
+    "nonroot_lanes": 296,
+    "gate_counts": {
+      "CX": 101288,
+      "X": 556,
+      "CCX": 1728,
+      "SWAP": 388,
+      "PCZ": 672,
+      "HMR": 336
+    },
+    "errors": 0,
+    "scope": "8 actual GF4096 location blocks; independently constructed padded polynomial banks, NOT full synthesis or 4095-location runtime replay"
+  }
+}
