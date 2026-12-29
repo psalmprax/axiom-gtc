@@ -107,3 +107,87 @@ Frozen protocols, model SHA receipts, dataset hashes, per-candidate
 proof outcomes/counterexamples, trained ranker binaries and metrics
 are under `benchmarks/r38_stem`. The ranker binaries are not new
 LLM weights. No default production route was changed.
+
+## R38.2: four-variable stress, failure of universal learned ranking
+
+The wider benchmark has 24 depth≥8-base expression DAGs with four
+independent 3-bit variables (4,096 full-domain assignments), a complete
+strictly cheaper binary candidate grammar of 3,750 candidates per case,
+and 90,000 candidates total. Both integer and independent bit-ripple
+evaluators agree on all 368,640,000 candidate input evaluations.
+There are 202 true equivalences, 89,798 negatives with recorded
+counterexample domain indices, and 16 cases containing a valid rewrite.
+All R38.1 rankers are frozen; no training on the larger panel.
+
+| Panel/model | Raw TV accepted / savings at budget3 | Learned utility accepted / savings | Learned probability accepted / savings |
+|---|---:|---:|---:|
+| 0 quantum | 16 / 58 | 15 / 80 | 16 / 42 |
+| 0 trig | 16 / 69 | 10 / 54 | 15 / 37 |
+| 0 product | 16 / 61 | **0 / 0** | 16 / 72 |
+| 1 quantum | 15 / 61 | 10 / 52 | 16 / 63 |
+| 1 trig | 16 / 65 | 15 / 76 | 16 / 59 |
+| 1 product | 16 / 52 | 13 / 64 | 16 / 53 |
+
+Exact-sample ranking accepts 15/16 at budget3, saving 76 operations;
+when choosing the cheapest valid candidate among ten calls it saves 84 operations. The learned utility ranker
+does not transfer reliably to the larger candidate distribution,
+including a complete failure in the product arm seed0. Do not deploy
+it as a default. Raw TV and learned probability are useful competing
+routes; independently verified simplification is mandatory.
+
+Quantum original/simplified/ensemble heldout word accuracy is
+71.35%/71.22%/71.61% on seed0 and 57.68%/58.33%/58.72% on seed1.
+The seed1 cheapest verified alternative among ten calls reaches 59.11%.
+These are small, architecture-dependent gains, not universal.
+Product seed0 still has stronger model-only word accuracy 81.64%;
+its learned-utility ranker has no improvement because it finds no
+rewrite. Trig seed1 exact-sample improvement 57.03→57.29%, while its
+learned-utility and ensemble regress. Full metrics and all controls
+are retained.
+
+The initial shared candidate geometry eliminates each ordered
+operand-pair joint once and contracts all six operation kernels.
+Random matched 128-candidate slices agreed within 8.89e-16 but
+had limited operand-pair reuse: five of six aggregate arm timings
+were slower than per-candidate elimination (0.84–1.003× range).
+This negative result motivated the next exact architectural correction.
+
+## R38.3: cached joint geometry accelerates complete learned grammar search
+
+Cache each single-node marginal; for every canonical unordered pair,
+compute its exact joint law once, use the transpose for reversed
+operand order, then reuse the six-operator contraction result.
+The full ordered grammar contains repeated pairs and shared nodes,
+so this avoids recomputing whole dependency graphs for every candidate.
+
+Supplemental fixed six first family cases from the disclosed R38.2
+panel, both seeds, all three residual types. Across the 36 cold
+complete-grammar comparisons (3,750 candidates each; 135,000 total
+candidate evaluations):
+
+- **36/36 wins**, median **14.49×** speedup over separate exact
+  per-candidate factor elimination (range 9.10–16.93×);
+- aggregate 14.38× speedup, median 2.86× over the initial shared route;
+- every candidate output, both shared routes, independently compared
+  with separate factor elimination, maximum error 9.99e-16;
+- same model logits, probability distributions, grammar, and proof
+  semantics; no extra learned parameters or approximation.
+
+This is a specific verified computational geometry optimization for
+learned proposal inference, not physical quantum acceleration.
+It generalizes across three residual architectures; exact sampled
+symbolic arithmetic still wins many proof-search comparisons.
+R38.3 is a disclosed posthoc architectural correction on the same
+case families, not a fully blind benchmark.
+
+Reproduce wider tests:
+
+    OPENBLAS_NUM_THREADS=1 PYTHONPATH=src:scripts python scripts/benchmark_r38_shared_geometry.py --out benchmarks/r38_stem
+    OPENBLAS_NUM_THREADS=1 PYTHONPATH=src:scripts python scripts/benchmark_r38_cached_geometry.py --out /tmp/r38-cached.json
+    OPENBLAS_NUM_THREADS=1 PYTHONPATH=src:scripts python scripts/verify_r38_stem_receipts.py
+
+Six focused test functions pass, including repeated latent explicit
+enumeration, ordinary tree equivalence, independent verifier and
+counterexample, bounded refusal, shared-pair and cached-pair numerical
+replay. Standalone receipt audit replayed all six checkpoint kernels and ranker hashes, all 443 positive proofs, and 3,284 deterministically sampled negative witnesses. No new
+unrestricted STEM or quantum-specific superiority claim.

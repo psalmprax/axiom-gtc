@@ -164,3 +164,25 @@ def certify(original,candidate,xs):
     if len(bad):
         i=int(bad[0]);return False,{'inputs':xs[i].tolist(),'original':int(a[i]),'candidate':int(b[i])}
     return True,None
+
+def cached_shared_candidate_marginals(candidates,xs,kernel,cap=32768):
+    """Reuse exact single-node and normalized-order pair geometry."""
+    xs=np.asarray(xs,dtype=np.int64)
+    @lru_cache(None)
+    def single(x):return factor_marginals(x,xs,kernel,cap)
+    @lru_cache(None)
+    def internal(x):return frozenset(y for y in descendants(x) if y[0] in OPS)
+    @lru_cache(None)
+    def canonical_pair(l,r):
+        if l==r:return single(l)[:,:,None]*np.eye(8)[None,:,:]
+        if not internal(l)&internal(r):return single(l)[:,:,None]*single(r)[:,None,:]
+        return _factor_distribution((l,r),xs,kernel,cap)
+    @lru_cache(None)
+    def all_ops(l,r):
+        if repr(l)<=repr(r):p=canonical_pair(l,r)
+        else:p=canonical_pair(r,l).transpose(0,2,1)
+        return np.einsum('bij,oijk->obk',p,kernel,optimize=True)
+    for candidate in candidates:
+        if candidate[0] not in OPS:yield single(candidate)
+        else:
+            o,l,r=candidate;yield all_ops(l,r)[OPS.index(o)]

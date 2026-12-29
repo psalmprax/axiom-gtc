@@ -39,3 +39,11 @@ def test_shared_joint_candidate_equivalence():
     candidates=[expr(op,a,b) for op,a,b in product(OPS,(u,v,w,x),(u,v,w,z))]
     for c,p in zip(candidates,shared_candidate_marginals(candidates,xs,k)):
         assert np.max(abs(p-factor_marginals(c,xs,k)))<1e-12
+
+def test_cached_shared_joint_candidate_equivalence():
+    rng=np.random.default_rng(4302);k=rng.random((6,8,8,8));k/=k.sum(-1,keepdims=True)
+    x,y,z=map(var,range(3));xs=np.array([[1,2,3],[4,7,0],[0,0,7]])
+    u=expr('o',x,y);v=expr('x',u,z);w=expr('a',u,v)
+    candidates=[expr(op,a,b) for op,a,b in product(OPS,(u,v,w,x),(u,v,w,z))]
+    for c,p in zip(candidates,cached_shared_candidate_marginals(candidates,xs,k)):
+        assert np.max(abs(p-factor_marginals(c,xs,k)))<1e-12
