@@ -27,3 +27,16 @@ Frozen evaluation before measurement:
   A candidate that is slower is not a speedup, even if a useful new admission.
 - Separate holdout seeds 38100..38105, same graph generation policy with fresh
   random wire labels/angles/queries, run unchanged after first panel.
+
+## Refinement B (after first frozen panel, before B/holdout measurement)
+
+First panel retained in r38_pauli_flow_receipt.json, including refusals. Profile
+on seed 38004 showed planning and preparation dominated numeric evaluation.
+B constructs only structural recipes until a cut is selected; exact constant
+phases are removed; bitset elimination gives the same min-degree logic plus a
+restricted min-fill fallback. A fixed early acceptance rule (<=100,000 modeled
+ring products and separator width <=12) limits portfolio overhead without
+looking at expectation values. If global charts are expensive or refuse, try
+rolling parity materialization on native wire updates (support limits 1, 2).
+Use the same caps and existing frozen cases for diagnostics, then all six
+untouched holdout seeds. No positive B results existed at preregistration.
