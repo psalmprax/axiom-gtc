@@ -8,7 +8,7 @@ from benchmark_r37_external import _aer_child, ANGLES, _word
 
 WIDTHS=(12,16,20,32,48,64,12,16,24,32,16,20)
 def fixture(seed):
-    i=seed-38000 if seed<38100 else seed-38100
+    i=(seed-38000)%100
     n=WIDTHS[i];rng=random.Random(seed)
     if i<6:
         edges=[(j,rng.randrange(max(1,j//3),j)) if j>1 and j//3>0 else (j,rng.randrange(j)) for j in range(1,n)]
@@ -64,8 +64,10 @@ def child(seed,route):
         if route=="aer-mps-dfs":return _aer_child(reorder(f),"aer-mps")
         return _aer_child(f,route)
     certified_trig.cache_clear();start=time.perf_counter()
-    if route=="flow":
-        rows=[expectation_flow(n,f["ops"],obs) for obs in f["obs"]]
+    if route in ("flow","refined","portfolio"):
+        from axiom_gtc.r38_pauli_flow_refined import expectation_flow_refined,expectation_flow_portfolio
+        engine={"flow":expectation_flow,"refined":expectation_flow_refined,"portfolio":expectation_flow_portfolio}[route]
+        rows=[engine(n,f["ops"],obs) for obs in f["obs"]]
         extra=dict(rows=rows,max_live=max(r.get("peak_live_entries",0) for r in rows),
                    max_table=max(r.get("peak_table_entries",0) for r in rows))
     else:
@@ -85,9 +87,9 @@ def run(seed,route):
     except Exception as exc:v=dict(status="failure",error=str(exc))
     return seed,route,v
 
-def main(path,holdout):
-    seeds=list(range(38000,38012)) if not holdout else list(range(38100,38106))
-    cases=[(seed,route) for seed in seeds for route in ["flow","r37","aer-mps","aer-mps-dfs"]+(["aer-dense"] if fixture(seed)["n"]<=20 else [])]
+def main(path,holdout,refined_only,portfolio_only,fresh):
+    seeds=list(range(38200,38206)) if fresh else list(range(38000,38012)) if not holdout else list(range(38100,38106))
+    cases=[(seed,route) for seed in seeds for route in (["portfolio"] if portfolio_only else ["refined"] if refined_only else ["flow","refined","portfolio","r37","aer-mps","aer-mps-dfs"]+(["aer-dense"] if fixture(seed)["n"]<=20 else []))]
     rows={s:dict(seed=s,n=fixture(s)["n"],family=fixture(s)["family"],native_ops=len(fixture(s)["ops"]),routes={}) for s in seeds}
     def save():
         path.write_text(json.dumps(dict(holdout=holdout,rows=list(rows.values())),indent=2)+"\n")
@@ -109,9 +111,9 @@ def main(path,holdout):
                 assert r["max_error"]<=1e-8,(item["seed"],name,r["max_error"])
     save()
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--out",type=Path);p.add_argument("--holdout",action="store_true");p.add_argument("--child",nargs=2);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--out",type=Path);p.add_argument("--holdout",action="store_true");p.add_argument("--child",nargs=2);p.add_argument("--refined-only",action="store_true");p.add_argument("--portfolio-only",action="store_true");p.add_argument("--fresh",action="store_true");a=p.parse_args()
     if a.child:
         seed,route=a.child
         try:print(json.dumps(child(int(seed),route)))
         except Exception as exc:print(json.dumps(dict(status="failure",error=f"{type(exc).__name__}: {exc}")))
-    else:main(a.out,a.holdout)
+    else:main(a.out,a.holdout,a.refined_only,a.portfolio_only,a.fresh)

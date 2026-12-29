@@ -1,0 +1,1807 @@
+{
+  "holdout": false,
+  "rows": [
+    {
+      "seed": 38000,
+      "n": 12,
+      "family": "tree",
+      "native_ops": 69,
+      "routes": {
+        "refined": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.06992978299996366,
+          "values": [
+            0.0018894812149311971,
+            0.01031912070514936,
+            -0.0005608626292862417,
+            -0.015861124766916198,
+            0.09288957393051163,
+            0.0009087459325016513
+          ],
+          "intervals": [
+            [
+              0.0018894812149294774,
+              0.0018894812149329169
+            ],
+            [
+              0.010319120705144928,
+              0.010319120705153792
+            ],
+            [
+              -0.0005608626292863129,
+              -0.0005608626292861705
+            ],
+            [
+              -0.0158611247669181,
+              -0.015861124766914297
+            ],
+            [
+              0.09288957393051009,
+              0.09288957393051317
+            ],
+            [
+              0.0009087459324913823,
+              0.0009087459325119203
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": true,
+              "estimate": 0.0018894812149311971,
+              "lower": 0.0018894812149294774,
+              "upper": 0.0018894812149329169,
+              "imaginary": 0.0,
+              "error_bound": 1.7195323772525863e-15,
+              "variables": 26,
+              "elimination_steps": 26,
+              "peak_table_entries": 128,
+              "peak_separator_width": 7,
+              "peak_live_entries": 440,
+              "estimated_ring_products": 3943,
+              "input_factors": 47,
+              "elimination": "degree",
+              "branches": 31,
+              "free": 19,
+              "auxiliaries": 7,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "b9fdf1cb8a6b441434c09a4083a25786b4853d2c8ade57943207e26587ee7a55"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.01031912070514936,
+              "lower": 0.010319120705144928,
+              "upper": 0.010319120705153792,
+              "imaginary": 0.0,
+              "error_bound": 4.4297613674544336e-15,
+              "variables": 30,
+              "elimination_steps": 30,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 771,
+              "estimated_ring_products": 12548,
+              "input_factors": 55,
+              "elimination": "degree",
+              "branches": 33,
+              "free": 21,
+              "auxiliaries": 9,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "759f0276c23d9a50c772eb20144f5ddead6bdbf83a50427bd84a3f5e74ea5e03"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.0005608626292862417,
+              "lower": -0.0005608626292863129,
+              "upper": -0.0005608626292861705,
+              "imaginary": 0.0,
+              "error_bound": 7.109143086405614e-17,
+              "variables": 18,
+              "elimination_steps": 18,
+              "peak_table_entries": 64,
+              "peak_separator_width": 6,
+              "peak_live_entries": 315,
+              "estimated_ring_products": 1052,
+              "input_factors": 38,
+              "elimination": "degree",
+              "branches": 30,
+              "free": 18,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "87e22022ce373436da3bf263f46a5f1963e58c69f09d3c514a234612b6969e81"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.015861124766916198,
+              "lower": -0.0158611247669181,
+              "upper": -0.015861124766914297,
+              "imaginary": 0.0,
+              "error_bound": 1.8993271248893017e-15,
+              "variables": 4,
+              "elimination_steps": 4,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 74,
+              "estimated_ring_products": 143,
+              "input_factors": 12,
+              "elimination": "degree",
+              "branches": 11,
+              "free": 4,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "b4d555df0c9e571edd5a6042cf6dac04239d63e78c1793ad5118009ba415f807"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.09288957393051163,
+              "lower": 0.09288957393051009,
+              "upper": 0.09288957393051317,
+              "imaginary": 0.0,
+              "error_bound": 1.5289680972847629e-15,
+              "variables": 3,
+              "elimination_steps": 3,
+              "peak_table_entries": 4,
+              "peak_separator_width": 2,
+              "peak_live_entries": 27,
+              "estimated_ring_products": 40,
+              "input_factors": 11,
+              "elimination": "degree",
+              "branches": 9,
+              "free": 3,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "61d45dd6d931c4a2d663b7be59452ba9a5c00d6085784e693a6f4221efb44451"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.0009087459325016513,
+              "lower": 0.0009087459324913823,
+              "upper": 0.0009087459325119203,
+              "imaginary": 0.0,
+              "error_bound": 1.0268907240547027e-14,
+              "variables": 6,
+              "elimination_steps": 6,
+              "peak_table_entries": 8,
+              "peak_separator_width": 3,
+              "peak_live_entries": 89,
+              "estimated_ring_products": 176,
+              "input_factors": 20,
+              "elimination": "degree",
+              "branches": 15,
+              "free": 6,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "b9a6363350054bf0d0ddd7a6a92de99ca7f9c61cd31ab775dea433634c003d33"
+            }
+          ],
+          "max_live": 771,
+          "max_table": 512
+        }
+      }
+    },
+    {
+      "seed": 38001,
+      "n": 16,
+      "family": "tree",
+      "native_ops": 126,
+      "routes": {
+        "refined": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 1.920512293999991,
+          "values": [
+            3.115461134883045e-05,
+            0.00047656289767941353,
+            -5.686875014656407e-07,
+            -0.021545590403349885,
+            -0.022442458092568097,
+            -0.07054883721754371
+          ],
+          "intervals": [
+            [
+              3.115461134776929e-05,
+              3.1154611349891616e-05
+            ],
+            [
+              0.00047656289767749005,
+              0.000476562897681337
+            ],
+            [
+              -5.686875019370877e-07,
+              -5.686875009941937e-07
+            ],
+            [
+              -0.02154559040336057,
+              -0.0215455904033392
+            ],
+            [
+              -0.022442458092570398,
+              -0.022442458092565797
+            ],
+            [
+              -0.07054883721755588,
+              -0.07054883721753154
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": true,
+              "estimate": 3.115461134883045e-05,
+              "lower": 3.115461134776929e-05,
+              "upper": 3.1154611349891616e-05,
+              "imaginary": 0.0,
+              "error_bound": 1.0611548569033565e-15,
+              "variables": 88,
+              "elimination_steps": 88,
+              "peak_table_entries": 1024,
+              "peak_separator_width": 10,
+              "peak_live_entries": 2019,
+              "estimated_ring_products": 50195,
+              "input_factors": 139,
+              "elimination": "degree",
+              "branches": 61,
+              "free": 45,
+              "auxiliaries": 43,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "1f0f55905a8aed7a782353839e1917921b3d00203c2055ecb858ba78d5ba8cf9"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.00047656289767941353,
+              "lower": 0.00047656289767749005,
+              "upper": 0.000476562897681337,
+              "imaginary": 0.0,
+              "error_bound": 1.9234540171139037e-15,
+              "variables": 191,
+              "elimination_steps": 191,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 1475,
+              "estimated_ring_products": 25664,
+              "input_factors": 237,
+              "elimination": "degree",
+              "branches": 60,
+              "free": 191,
+              "auxiliaries": 0,
+              "chart": "local",
+              "local_width": 4,
+              "mode": "rolling-1",
+              "candidate_plans": 7,
+              "certificate": "2035897ebada2ad1e6ce76703a434054f740b2cd9692cfc3adef9172c545738c"
+            },
+            {
+              "admitted": true,
+              "estimate": -5.686875014656407e-07,
+              "lower": -5.686875019370877e-07,
+              "upper": -5.686875009941937e-07,
+              "imaginary": 0.0,
+              "error_bound": 4.714468542839665e-16,
+              "variables": 186,
+              "elimination_steps": 186,
+              "peak_table_entries": 1024,
+              "peak_separator_width": 10,
+              "peak_live_entries": 1443,
+              "estimated_ring_products": 25920,
+              "input_factors": 231,
+              "elimination": "degree",
+              "branches": 58,
+              "free": 186,
+              "auxiliaries": 0,
+              "chart": "local",
+              "local_width": 4,
+              "mode": "rolling-1",
+              "candidate_plans": 7,
+              "certificate": "a5885ff125f34cf1a93e3637359f8357a4f9ee13dade48df6c72c45d926d193e"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.021545590403349885,
+              "lower": -0.02154559040336057,
+              "upper": -0.0215455904033392,
+              "imaginary": 0.0,
+              "error_bound": 1.0684137092521352e-14,
+              "variables": 9,
+              "elimination_steps": 9,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 149,
+              "estimated_ring_products": 320,
+              "input_factors": 26,
+              "elimination": "degree",
+              "branches": 17,
+              "free": 9,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "726e0c1ca2035b9e8736105970ca9a5df603be7fe03ebc148754d1ed154cccb5"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.022442458092568097,
+              "lower": -0.022442458092570398,
+              "upper": -0.022442458092565797,
+              "imaginary": -0.0,
+              "error_bound": 2.2979914357749184e-15,
+              "variables": 14,
+              "elimination_steps": 14,
+              "peak_table_entries": 128,
+              "peak_separator_width": 7,
+              "peak_live_entries": 351,
+              "estimated_ring_products": 1495,
+              "input_factors": 37,
+              "elimination": "degree",
+              "branches": 28,
+              "free": 14,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "e8b0bc1edc7301a4bdad8bcb0e698cd31bfef857a6ec29a25330d59d63679c00"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.07054883721754371,
+              "lower": -0.07054883721755588,
+              "upper": -0.07054883721753154,
+              "imaginary": -0.0,
+              "error_bound": 1.2150453611529938e-14,
+              "variables": 12,
+              "elimination_steps": 12,
+              "peak_table_entries": 64,
+              "peak_separator_width": 6,
+              "peak_live_entries": 281,
+              "estimated_ring_products": 1244,
+              "input_factors": 33,
+              "elimination": "degree",
+              "branches": 24,
+              "free": 12,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "6bceb7ee47a3902a5649e589ec85b1bc0f513eaf397ba64df4c8fedd761dcc9e"
+            }
+          ],
+          "max_live": 2019,
+          "max_table": 1024
+        }
+      }
+    },
+    {
+      "seed": 38002,
+      "n": 20,
+      "family": "tree",
+      "native_ops": 109,
+      "routes": {
+        "refined": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.07819732900003373,
+          "values": [
+            8.435177741457799e-06,
+            0.00012330553814206074,
+            0.0,
+            -0.22867516632571605,
+            0.5786362197142098,
+            -0.16001368253655865
+          ],
+          "intervals": [
+            [
+              8.435177741441773e-06,
+              8.435177741473825e-06
+            ],
+            [
+              0.0001233055381418797,
+              0.00012330553814224177
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.2286751663257221,
+              -0.22867516632571
+            ],
+            [
+              0.5786362197142071,
+              0.5786362197142124
+            ],
+            [
+              -0.16001368253656262,
+              -0.16001368253655468
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": true,
+              "estimate": 8.435177741457799e-06,
+              "lower": 8.435177741441773e-06,
+              "upper": 8.435177741473825e-06,
+              "imaginary": -0.0,
+              "error_bound": 1.6023417858899884e-17,
+              "variables": 66,
+              "elimination_steps": 66,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 1211,
+              "estimated_ring_products": 17724,
+              "input_factors": 106,
+              "elimination": "degree",
+              "branches": 56,
+              "free": 36,
+              "auxiliaries": 30,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "9b7c9db7ef477783e62e5c7be052d849f6e049b5166eafd8b7da738bb2194f77"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.00012330553814206074,
+              "lower": 0.0001233055381418797,
+              "upper": 0.00012330553814224177,
+              "imaginary": 0.0,
+              "error_bound": 1.8100644381703018e-16,
+              "variables": 63,
+              "elimination_steps": 63,
+              "peak_table_entries": 256,
+              "peak_separator_width": 8,
+              "peak_live_entries": 1147,
+              "estimated_ring_products": 10628,
+              "input_factors": 103,
+              "elimination": "degree",
+              "branches": 55,
+              "free": 35,
+              "auxiliaries": 28,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "b0928f1f0fec87428f7c5f5dfb0e36d1ea8d3038dc23eeea610884ce2d76ca85"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "branches": 47,
+              "free": 0,
+              "auxiliaries": 0,
+              "chart": "inconsistent terminal or zero factor",
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0,
+              "candidate_plans": 1
+            },
+            {
+              "admitted": true,
+              "estimate": -0.22867516632571605,
+              "lower": -0.2286751663257221,
+              "upper": -0.22867516632571,
+              "imaginary": -0.0,
+              "error_bound": 6.033521062506674e-15,
+              "variables": 3,
+              "elimination_steps": 3,
+              "peak_table_entries": 8,
+              "peak_separator_width": 3,
+              "peak_live_entries": 51,
+              "estimated_ring_products": 76,
+              "input_factors": 10,
+              "elimination": "degree",
+              "branches": 8,
+              "free": 3,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "0bf09cdb4d2b029e0d365fd89aa5ab9f2d3e980baab21fad9fc91e4a9bfc64c0"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.5786362197142098,
+              "lower": 0.5786362197142071,
+              "upper": 0.5786362197142124,
+              "imaginary": 0.0,
+              "error_bound": 2.5456781193777153e-15,
+              "variables": 1,
+              "elimination_steps": 1,
+              "peak_table_entries": 2,
+              "peak_separator_width": 1,
+              "peak_live_entries": 7,
+              "estimated_ring_products": 7,
+              "input_factors": 4,
+              "elimination": "degree",
+              "branches": 3,
+              "free": 1,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "3c5834ec1f60f05ecc4e0c6d42456f360bac5f9acc4f3df6e3f39d2467b2ed2e"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.16001368253655865,
+              "lower": -0.16001368253656262,
+              "upper": -0.16001368253655468,
+              "imaginary": -0.0,
+              "error_bound": 3.9518538531648995e-15,
+              "variables": 5,
+              "elimination_steps": 5,
+              "peak_table_entries": 4,
+              "peak_separator_width": 2,
+              "peak_live_entries": 47,
+              "estimated_ring_products": 61,
+              "input_factors": 15,
+              "elimination": "degree",
+              "branches": 13,
+              "free": 5,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "1ba7a05eee96e545f147db686af415565ff10df5166e6ca973b7f2b670afe52e"
+            }
+          ],
+          "max_live": 1211,
+          "max_table": 512
+        }
+      }
+    },
+    {
+      "seed": 38003,
+      "n": 32,
+      "family": "tree",
+      "native_ops": 260,
+      "routes": {
+        "refined": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 4.543700209999997,
+          "values": [
+            6.494341000331881e-07,
+            -3.2587771880657324e-07,
+            -9.733726130151011e-08,
+            0.012179485104276116,
+            -0.0005910869207070954,
+            0.2627432096389533
+          ],
+          "intervals": [
+            [
+              6.494341000256579e-07,
+              6.494341000407184e-07
+            ],
+            [
+              -3.2587771880847716e-07,
+              -3.258777188046693e-07
+            ],
+            [
+              -9.73372613310457e-08,
+              -9.733726127197452e-08
+            ],
+            [
+              0.01217948510427586,
+              0.01217948510427637
+            ],
+            [
+              -0.0005910869207073939,
+              -0.0005910869207067969
+            ],
+            [
+              0.26274320963893155,
+              0.2627432096389751
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": true,
+              "estimate": 6.494341000331881e-07,
+              "lower": 6.494341000256579e-07,
+              "upper": 6.494341000407184e-07,
+              "imaginary": 0.0,
+              "error_bound": 7.530076947503902e-18,
+              "variables": 368,
+              "elimination_steps": 368,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 2895,
+              "estimated_ring_products": 34064,
+              "input_factors": 459,
+              "elimination": "degree",
+              "branches": 110,
+              "free": 368,
+              "auxiliaries": 0,
+              "chart": "local",
+              "local_width": 4,
+              "mode": "rolling-1",
+              "candidate_plans": 7,
+              "certificate": "6f86974b6848397f5b265a1a016819f8ebdc3f3e514ca158b1692dabea688ab6"
+            },
+            {
+              "admitted": true,
+              "estimate": -3.2587771880657324e-07,
+              "lower": -3.2587771880847716e-07,
+              "upper": -3.258777188046693e-07,
+              "imaginary": -0.0,
+              "error_bound": 1.9038580469727527e-18,
+              "variables": 383,
+              "elimination_steps": 383,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 3005,
+              "estimated_ring_products": 42520,
+              "input_factors": 477,
+              "elimination": "degree",
+              "branches": 114,
+              "free": 383,
+              "auxiliaries": 0,
+              "chart": "local",
+              "local_width": 4,
+              "mode": "rolling-1",
+              "candidate_plans": 7,
+              "certificate": "e7d5d23b3f266360d5c75ded78131feec6fdf5651aedc59fcc42075bc7b63af5"
+            },
+            {
+              "admitted": true,
+              "estimate": -9.733726130151011e-08,
+              "lower": -9.73372613310457e-08,
+              "upper": -9.733726127197452e-08,
+              "imaginary": 0.0,
+              "error_bound": 2.953558070910765e-17,
+              "variables": 386,
+              "elimination_steps": 386,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 3056,
+              "estimated_ring_products": 50499,
+              "input_factors": 478,
+              "elimination": "degree",
+              "branches": 112,
+              "free": 386,
+              "auxiliaries": 0,
+              "chart": "local",
+              "local_width": 4,
+              "mode": "rolling-1",
+              "candidate_plans": 7,
+              "certificate": "1a05f08a81992647948a9d4be192a7cfccfe6ba817968575f014343cd022b96c"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.012179485104276116,
+              "lower": 0.01217948510427586,
+              "upper": 0.01217948510427637,
+              "imaginary": 0.0,
+              "error_bound": 2.5299369717464637e-16,
+              "variables": 2,
+              "elimination_steps": 2,
+              "peak_table_entries": 4,
+              "peak_separator_width": 2,
+              "peak_live_entries": 14,
+              "estimated_ring_products": 17,
+              "input_factors": 6,
+              "elimination": "degree",
+              "branches": 5,
+              "free": 2,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "c6f3d9f3ae5fb933ec4e85a8746173a66f6d73137f7f2eb390491802a8334e00"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.0005910869207070954,
+              "lower": -0.0005910869207073939,
+              "upper": -0.0005910869207067969,
+              "imaginary": 0.0,
+              "error_bound": 2.983879875855729e-16,
+              "variables": 11,
+              "elimination_steps": 11,
+              "peak_table_entries": 64,
+              "peak_separator_width": 6,
+              "peak_live_entries": 235,
+              "estimated_ring_products": 1202,
+              "input_factors": 35,
+              "elimination": "degree",
+              "branches": 29,
+              "free": 11,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "bc9aa9d7da28abebd1a28e9f7724e0b11774decae038e122d9bf0124087163a4"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.2627432096389533,
+              "lower": 0.26274320963893155,
+              "upper": 0.2627432096389751,
+              "imaginary": 0.0,
+              "error_bound": 2.1680503165145787e-14,
+              "variables": 11,
+              "elimination_steps": 11,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 172,
+              "estimated_ring_products": 519,
+              "input_factors": 33,
+              "elimination": "degree",
+              "branches": 30,
+              "free": 11,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "62f03d29b7b021d0ed58e0387a4380a2d4adf8e928d3e1efc3fa5de4a3299a52"
+            }
+          ],
+          "max_live": 3056,
+          "max_table": 512
+        }
+      }
+    },
+    {
+      "seed": 38004,
+      "n": 48,
+      "family": "tree",
+      "native_ops": 275,
+      "routes": {
+        "refined": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.15955659000002242,
+          "values": [
+            -6.092037994219468e-13,
+            2.79037894974319e-12,
+            -3.667409777435106e-12,
+            0.7272939183906652,
+            0.7272939183906652,
+            -3.9741439171408784e-05
+          ],
+          "intervals": [
+            [
+              -6.092037994289268e-13,
+              -6.092037994149668e-13
+            ],
+            [
+              2.7903789497381766e-12,
+              2.7903789497482037e-12
+            ],
+            [
+              -3.667409777470136e-12,
+              -3.667409777400076e-12
+            ],
+            [
+              0.7272939183906619,
+              0.7272939183906684
+            ],
+            [
+              0.7272939183906619,
+              0.7272939183906684
+            ],
+            [
+              -3.974143917141665e-05,
+              -3.974143917140092e-05
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": true,
+              "estimate": -6.092037994219468e-13,
+              "lower": -6.092037994289268e-13,
+              "upper": -6.092037994149668e-13,
+              "imaginary": 0.0,
+              "error_bound": 6.979891780636087e-24,
+              "variables": 141,
+              "elimination_steps": 141,
+              "peak_table_entries": 2048,
+              "peak_separator_width": 11,
+              "peak_live_entries": 2477,
+              "estimated_ring_products": 74964,
+              "input_factors": 234,
+              "elimination": "degree",
+              "branches": 132,
+              "free": 84,
+              "auxiliaries": 57,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "8c6bc7529c103e2d5669e302f1603eeeecb38336b9ebe85d87ca5487460102e7"
+            },
+            {
+              "admitted": true,
+              "estimate": 2.79037894974319e-12,
+              "lower": 2.7903789497381766e-12,
+              "upper": 2.7903789497482037e-12,
+              "imaginary": 0.0,
+              "error_bound": 5.01319974875851e-24,
+              "variables": 109,
+              "elimination_steps": 109,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 1959,
+              "estimated_ring_products": 18112,
+              "input_factors": 197,
+              "elimination": "degree",
+              "branches": 127,
+              "free": 79,
+              "auxiliaries": 30,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "d970e30ae6fdff229a59c73eefb122c18457d4550695c17c057c1fd324d4ecfe"
+            },
+            {
+              "admitted": true,
+              "estimate": -3.667409777435106e-12,
+              "lower": -3.667409777470136e-12,
+              "upper": -3.667409777400076e-12,
+              "imaginary": 0.0,
+              "error_bound": 3.502910814010491e-23,
+              "variables": 83,
+              "elimination_steps": 83,
+              "peak_table_entries": 256,
+              "peak_separator_width": 8,
+              "peak_live_entries": 1876,
+              "estimated_ring_products": 14867,
+              "input_factors": 173,
+              "elimination": "degree",
+              "branches": 120,
+              "free": 72,
+              "auxiliaries": 11,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "e5ccb4c1d94a25222ddfe194d513018366165a316cd555ed505b6050c4c209ea"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.7272939183906652,
+              "lower": 0.7272939183906619,
+              "upper": 0.7272939183906684,
+              "imaginary": -0.0,
+              "error_bound": 3.0981991638960324e-15,
+              "variables": 1,
+              "elimination_steps": 1,
+              "peak_table_entries": 2,
+              "peak_separator_width": 1,
+              "peak_live_entries": 10,
+              "estimated_ring_products": 10,
+              "input_factors": 5,
+              "elimination": "degree",
+              "branches": 3,
+              "free": 1,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "08b3cbcd331b4a99898826a64c7a3c54d00e38f4add9f9ba9c951b078bf7942d"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.7272939183906652,
+              "lower": 0.7272939183906619,
+              "upper": 0.7272939183906684,
+              "imaginary": -0.0,
+              "error_bound": 3.0981991638960324e-15,
+              "variables": 1,
+              "elimination_steps": 1,
+              "peak_table_entries": 2,
+              "peak_separator_width": 1,
+              "peak_live_entries": 10,
+              "estimated_ring_products": 10,
+              "input_factors": 5,
+              "elimination": "degree",
+              "branches": 3,
+              "free": 1,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "08b3cbcd331b4a99898826a64c7a3c54d00e38f4add9f9ba9c951b078bf7942d"
+            },
+            {
+              "admitted": true,
+              "estimate": -3.9741439171408784e-05,
+              "lower": -3.974143917141665e-05,
+              "upper": -3.974143917140092e-05,
+              "imaginary": 0.0,
+              "error_bound": 7.858856026277252e-18,
+              "variables": 13,
+              "elimination_steps": 13,
+              "peak_table_entries": 32,
+              "peak_separator_width": 5,
+              "peak_live_entries": 154,
+              "estimated_ring_products": 391,
+              "input_factors": 34,
+              "elimination": "degree",
+              "branches": 29,
+              "free": 13,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "2de13e5fbda8d0562849d6c3adae635d18fdd703208147c39fe3993aa41558c8"
+            }
+          ],
+          "max_live": 2477,
+          "max_table": 2048
+        }
+      }
+    },
+    {
+      "seed": 38005,
+      "n": 64,
+      "family": "tree",
+      "native_ops": 508,
+      "routes": {
+        "refined": {
+          "status": "timeout",
+          "cap_seconds": 18
+        }
+      }
+    },
+    {
+      "seed": 38006,
+      "n": 12,
+      "family": "ring-ladder",
+      "native_ops": 74,
+      "routes": {
+        "refined": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.23660001300004296,
+          "values": [
+            -0.001318707594326832,
+            -0.0015584711585607928,
+            -0.00048232622637425153,
+            0.11867948873128888,
+            0.00034884920375215006,
+            0.039601627570157255
+          ],
+          "intervals": [
+            [
+              -0.00131870759432724,
+              -0.0013187075943264241
+            ],
+            [
+              -0.0015584711585613937,
+              -0.001558471158560192
+            ],
+            [
+              -0.0004823262263743148,
+              -0.00048232622637418826
+            ],
+            [
+              0.11867948873128649,
+              0.11867948873129126
+            ],
+            [
+              0.00034884920375212724,
+              0.0003488492037521729
+            ],
+            [
+              0.03960162757015025,
+              0.03960162757016426
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": true,
+              "estimate": -0.001318707594326832,
+              "lower": -0.00131870759432724,
+              "upper": -0.0013187075943264241,
+              "imaginary": 0.0,
+              "error_bound": 4.076081132900164e-16,
+              "variables": 39,
+              "elimination_steps": 39,
+              "peak_table_entries": 2048,
+              "peak_separator_width": 11,
+              "peak_live_entries": 3176,
+              "estimated_ring_products": 67535,
+              "input_factors": 69,
+              "elimination": "degree",
+              "branches": 30,
+              "free": 18,
+              "auxiliaries": 21,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "f627a703943b5d6e895ed3fed290fabb9c03949a899463ce55ea5026c81840fd"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.0015584711585607928,
+              "lower": -0.0015584711585613937,
+              "upper": -0.001558471158560192,
+              "imaginary": 0.0,
+              "error_bound": 6.00686627608047e-16,
+              "variables": 28,
+              "elimination_steps": 28,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 1452,
+              "estimated_ring_products": 21647,
+              "input_factors": 59,
+              "elimination": "degree",
+              "branches": 32,
+              "free": 20,
+              "auxiliaries": 8,
+              "chart": "terminal-low",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 3,
+              "certificate": "0e21f76d28d5438dce99f682136164f2928ba0d78b7bd1a97347da637a624b5e"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.00048232622637425153,
+              "lower": -0.0004823262263743148,
+              "upper": -0.00048232622637418826,
+              "imaginary": 0.0,
+              "error_bound": 6.322217039639831e-17,
+              "variables": 24,
+              "elimination_steps": 24,
+              "peak_table_entries": 512,
+              "peak_separator_width": 9,
+              "peak_live_entries": 698,
+              "estimated_ring_products": 11735,
+              "input_factors": 53,
+              "elimination": "degree",
+              "branches": 29,
+              "free": 17,
+              "auxiliaries": 7,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "62a7c3fc1944cf71701fbcac08e7438435c84ef956990383dc1826d5c0d0ff9d"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.11867948873128888,
+              "lower": 0.11867948873128649,
+              "upper": 0.11867948873129126,
+              "imaginary": 0.0,
+              "error_bound": 2.3723696911979184e-15,
+              "variables": 2,
+              "elimination_steps": 2,
+              "peak_table_entries": 4,
+              "peak_separator_width": 2,
+              "peak_live_entries": 25,
+              "estimated_ring_products": 36,
+              "input_factors": 11,
+              "elimination": "degree",
+              "branches": 11,
+              "free": 2,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "f508cf2e977029b54cedbb79e2223fa086033d47e9b7cf515757f09f8d3ef09d"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.00034884920375215006,
+              "lower": 0.00034884920375212724,
+              "upper": 0.0003488492037521729,
+              "imaginary": -0.0,
+              "error_bound": 2.275315473217371e-17,
+              "variables": 8,
+              "elimination_steps": 8,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 110,
+              "estimated_ring_products": 353,
+              "input_factors": 24,
+              "elimination": "degree",
+              "branches": 20,
+              "free": 8,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "c774a4c2524e3c6ee46fb098538303c074ef92b67cf95af61168a713b5135d9b"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.039601627570157255,
+              "lower": 0.03960162757015025,
+              "upper": 0.03960162757016426,
+              "imaginary": 0.0,
+              "error_bound": 7.002292471365514e-15,
+              "variables": 9,
+              "elimination_steps": 9,
+              "peak_table_entries": 128,
+              "peak_separator_width": 7,
+              "peak_live_entries": 488,
+              "estimated_ring_products": 2691,
+              "input_factors": 28,
+              "elimination": "degree",
+              "branches": 21,
+              "free": 9,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "05424f5fbeaa81dd414c73dc7900c3d611cedd0a042cee56220fbc4dc407dd54"
+            }
+          ],
+          "max_live": 3176,
+          "max_table": 2048
+        }
+      }
+    },
+    {
+      "seed": 38007,
+      "n": 16,
+      "family": "ring-ladder",
+      "native_ops": 141,
+      "routes": {
+        "refined": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 6.830594472999962,
+          "values": [
+            null,
+            null,
+            null,
+            0.6445922125926683,
+            0.11424814636241178,
+            -0.07327801123879316
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.6445922125926522,
+              0.6445922125926844
+            ],
+            [
+              0.11424814636240824,
+              0.11424814636241531
+            ],
+            [
+              -0.07327801123879997,
+              -0.07327801123878634
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 59,
+              "detail": [
+                "separator width, work or live cap"
+              ],
+              "candidate_plans": 8
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 54,
+              "detail": [
+                "separator width, work or live cap"
+              ],
+              "candidate_plans": 8
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 52,
+              "detail": [
+                "separator width, work or live cap"
+              ],
+              "candidate_plans": 8
+            },
+            {
+              "admitted": true,
+              "estimate": 0.6445922125926683,
+              "lower": 0.6445922125926522,
+              "upper": 0.6445922125926844,
+              "imaginary": 0.0,
+              "error_bound": 1.5994600575010952e-14,
+              "variables": 3,
+              "elimination_steps": 3,
+              "peak_table_entries": 8,
+              "peak_separator_width": 3,
+              "peak_live_entries": 52,
+              "estimated_ring_products": 119,
+              "input_factors": 15,
+              "elimination": "degree",
+              "branches": 14,
+              "free": 3,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "05804c6ed8a370494a56af35249594ad025c7a60802d57142556387e954a89f3"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.11424814636241178,
+              "lower": 0.11424814636240824,
+              "upper": 0.11424814636241531,
+              "imaginary": 0.0,
+              "error_bound": 3.522905394861446e-15,
+              "variables": 5,
+              "elimination_steps": 5,
+              "peak_table_entries": 32,
+              "peak_separator_width": 5,
+              "peak_live_entries": 140,
+              "estimated_ring_products": 663,
+              "input_factors": 22,
+              "elimination": "degree",
+              "branches": 16,
+              "free": 5,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "af1d0a8f2b80fecf3dbdaeda291b1b4f7da70a578970eeb306c435b3e6b3d6ad"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.07327801123879316,
+              "lower": -0.07327801123879997,
+              "upper": -0.07327801123878634,
+              "imaginary": 0.0,
+              "error_bound": 6.800132766457282e-15,
+              "variables": 25,
+              "elimination_steps": 25,
+              "peak_table_entries": 1024,
+              "peak_separator_width": 10,
+              "peak_live_entries": 1537,
+              "estimated_ring_products": 34080,
+              "input_factors": 58,
+              "elimination": "degree",
+              "branches": 32,
+              "free": 16,
+              "auxiliaries": 9,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "f3ddaeaac39f3487ff19b40a2f7369fa28cdbd60b1945cc12745a447e387a6e2"
+            }
+          ],
+          "max_live": 1537,
+          "max_table": 1024
+        }
+      }
+    },
+    {
+      "seed": 38008,
+      "n": 24,
+      "family": "ring-ladder",
+      "native_ops": 153,
+      "routes": {
+        "refined": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 1.7831054970000082,
+          "values": [
+            -9.765273094789874e-06,
+            -1.3628008010432841e-05,
+            1.4969493680793786e-06,
+            -0.03695483251947533,
+            0.6375081027542892,
+            0.1263779161517181
+          ],
+          "intervals": [
+            [
+              -9.76527309489574e-06,
+              -9.765273094684008e-06
+            ],
+            [
+              -1.3628008010501439e-05,
+              -1.3628008010364243e-05
+            ],
+            [
+              1.4969493680718993e-06,
+              1.4969493680868579e-06
+            ],
+            [
+              -0.03695483251947621,
+              -0.03695483251947445
+            ],
+            [
+              0.6375081027542794,
+              0.6375081027542989
+            ],
+            [
+              0.12637791615170726,
+              0.12637791615172891
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": true,
+              "estimate": -9.765273094789874e-06,
+              "lower": -9.76527309489574e-06,
+              "upper": -9.765273094684008e-06,
+              "imaginary": 0.0,
+              "error_bound": 1.0586378374956591e-16,
+              "variables": 223,
+              "elimination_steps": 223,
+              "peak_table_entries": 16384,
+              "peak_separator_width": 14,
+              "peak_live_entries": 13607,
+              "estimated_ring_products": 344172,
+              "input_factors": 279,
+              "elimination": "fill",
+              "branches": 66,
+              "free": 223,
+              "auxiliaries": 0,
+              "chart": "local",
+              "local_width": 4,
+              "mode": "rolling-1",
+              "candidate_plans": 8,
+              "certificate": "a2a29d632bfb334191d274ad3c564c5d180e8beaf5b198b5d7aeabc148913d36"
+            },
+            {
+              "admitted": true,
+              "estimate": -1.3628008010432841e-05,
+              "lower": -1.3628008010501439e-05,
+              "upper": -1.3628008010364243e-05,
+              "imaginary": 0.0,
+              "error_bound": 6.859664496776123e-17,
+              "variables": 155,
+              "elimination_steps": 155,
+              "peak_table_entries": 16384,
+              "peak_separator_width": 14,
+              "peak_live_entries": 13378,
+              "estimated_ring_products": 411017,
+              "input_factors": 208,
+              "elimination": "degree",
+              "branches": 64,
+              "free": 123,
+              "auxiliaries": 32,
+              "chart": "local",
+              "local_width": 4,
+              "mode": "rolling-2",
+              "candidate_plans": 8,
+              "certificate": "9fe6e90394ee5ea5cbfbb1613e122040f8aa8a62ab7a91789463fd254efbb1db"
+            },
+            {
+              "admitted": true,
+              "estimate": 1.4969493680793786e-06,
+              "lower": 1.4969493680718993e-06,
+              "upper": 1.4969493680868579e-06,
+              "imaginary": 0.0,
+              "error_bound": 7.479125301599762e-18,
+              "variables": 157,
+              "elimination_steps": 157,
+              "peak_table_entries": 4096,
+              "peak_separator_width": 12,
+              "peak_live_entries": 5242,
+              "estimated_ring_products": 183799,
+              "input_factors": 208,
+              "elimination": "fill",
+              "branches": 62,
+              "free": 127,
+              "auxiliaries": 30,
+              "chart": "local",
+              "local_width": 4,
+              "mode": "rolling-2",
+              "candidate_plans": 8,
+              "certificate": "26a84231b2518fd8460be1ca71701dfaee9cafa726e8bac8b5de9baa550bc9fd"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.03695483251947533,
+              "lower": -0.03695483251947621,
+              "upper": -0.03695483251947445,
+              "imaginary": 0.0,
+              "error_bound": 8.73608705901388e-16,
+              "variables": 3,
+              "elimination_steps": 3,
+              "peak_table_entries": 4,
+              "peak_separator_width": 2,
+              "peak_live_entries": 34,
+              "estimated_ring_products": 43,
+              "input_factors": 14,
+              "elimination": "degree",
+              "branches": 15,
+              "free": 3,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "1727ba96589b3e2336670b8f734d5702e3c23250d022db1e5c5b5fcedb94bbf6"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.6375081027542892,
+              "lower": 0.6375081027542794,
+              "upper": 0.6375081027542989,
+              "imaginary": 0.0,
+              "error_bound": 9.626341949142549e-15,
+              "variables": 1,
+              "elimination_steps": 1,
+              "peak_table_entries": 2,
+              "peak_separator_width": 1,
+              "peak_live_entries": 19,
+              "estimated_ring_products": 19,
+              "input_factors": 9,
+              "elimination": "degree",
+              "branches": 9,
+              "free": 1,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "37a0a16ff47e1b39aed5926c43a276546d168cbd7062d10666215b4917248028"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.1263779161517181,
+              "lower": 0.12637791615170726,
+              "upper": 0.12637791615172891,
+              "imaginary": -0.0,
+              "error_bound": 1.0783076816294325e-14,
+              "variables": 12,
+              "elimination_steps": 12,
+              "peak_table_entries": 128,
+              "peak_separator_width": 7,
+              "peak_live_entries": 399,
+              "estimated_ring_products": 3296,
+              "input_factors": 34,
+              "elimination": "degree",
+              "branches": 26,
+              "free": 12,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "ba9c373ef4d01e86bbf5863d3955407d14afbe935fb0ed1f1c6464af64c5c22c"
+            }
+          ],
+          "max_live": 13607,
+          "max_table": 16384
+        }
+      }
+    },
+    {
+      "seed": 38009,
+      "n": 32,
+      "family": "ring-ladder",
+      "native_ops": 278,
+      "routes": {
+        "refined": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 10.131114418000038,
+          "values": [
+            null,
+            null,
+            null,
+            -0.012987516289269732,
+            0.22711939077373164,
+            0.00045148813478432405
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              -0.012987516289270676,
+              -0.012987516289268789
+            ],
+            [
+              0.2271193907737131,
+              0.22711939077375018
+            ],
+            [
+              0.00045148813478426193,
+              0.0004514881347843862
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 113,
+              "detail": [
+                "separator width, work or live cap"
+              ],
+              "candidate_plans": 8
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 105,
+              "detail": [
+                "separator width, work or live cap"
+              ],
+              "candidate_plans": 8
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 108,
+              "detail": [
+                "separator width, work or live cap"
+              ],
+              "candidate_plans": 8
+            },
+            {
+              "admitted": true,
+              "estimate": -0.012987516289269732,
+              "lower": -0.012987516289270676,
+              "upper": -0.012987516289268789,
+              "imaginary": 0.0,
+              "error_bound": 9.415851145409223e-16,
+              "variables": 16,
+              "elimination_steps": 16,
+              "peak_table_entries": 128,
+              "peak_separator_width": 7,
+              "peak_live_entries": 445,
+              "estimated_ring_products": 1708,
+              "input_factors": 41,
+              "elimination": "degree",
+              "branches": 32,
+              "free": 16,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "afc79560d08623dff22e8f649b6a18976ffbed1bdc373fb79000d26b284e784f"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.22711939077373164,
+              "lower": 0.2271193907737131,
+              "upper": 0.22711939077375018,
+              "imaginary": 0.0,
+              "error_bound": 1.851913073932583e-14,
+              "variables": 10,
+              "elimination_steps": 10,
+              "peak_table_entries": 128,
+              "peak_separator_width": 7,
+              "peak_live_entries": 502,
+              "estimated_ring_products": 2639,
+              "input_factors": 25,
+              "elimination": "degree",
+              "branches": 22,
+              "free": 10,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "82440a518bb25729befa9ee0c5554befffa8fa28d6e2788bd217e9a57b840223"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.00045148813478432405,
+              "lower": 0.00045148813478426193,
+              "upper": 0.0004514881347843862,
+              "imaginary": 0.0,
+              "error_bound": 6.208556022919554e-17,
+              "variables": 24,
+              "elimination_steps": 24,
+              "peak_table_entries": 32,
+              "peak_separator_width": 5,
+              "peak_live_entries": 433,
+              "estimated_ring_products": 1532,
+              "input_factors": 63,
+              "elimination": "degree",
+              "branches": 51,
+              "free": 24,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "a0be68d9ae23a0b4e685eb249840f514f7278585423fade001303dfeabc4e112"
+            }
+          ],
+          "max_live": 502,
+          "max_table": 128
+        }
+      }
+    },
+    {
+      "seed": 38010,
+      "n": 16,
+      "family": "dense-connected",
+      "native_ops": 156,
+      "routes": {
+        "refined": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 5.408880444999966,
+          "values": [
+            null,
+            null,
+            null,
+            0.09253939623475499,
+            0.04383420020878605,
+            -0.15360986173263025
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.09253939623475194,
+              0.09253939623475804
+            ],
+            [
+              0.04383420020878458,
+              0.04383420020878752
+            ],
+            [
+              -0.1536098617326379,
+              -0.1536098617326226
+            ]
+          ],
+          "rows": [
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 41,
+              "detail": [
+                "separator width, work or live cap"
+              ],
+              "candidate_plans": 8
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 42,
+              "detail": [
+                "separator width, work or live cap"
+              ],
+              "candidate_plans": 8
+            },
+            {
+              "admitted": false,
+              "reason": "separator cap",
+              "branches": 45,
+              "detail": [
+                "separator width, work or live cap"
+              ],
+              "candidate_plans": 8
+            },
+            {
+              "admitted": true,
+              "estimate": 0.09253939623475499,
+              "lower": 0.09253939623475194,
+              "upper": 0.09253939623475804,
+              "imaginary": 0.0,
+              "error_bound": 3.0452817950257178e-15,
+              "variables": 4,
+              "elimination_steps": 4,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 86,
+              "estimated_ring_products": 239,
+              "input_factors": 18,
+              "elimination": "degree",
+              "branches": 19,
+              "free": 4,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "4ea67b48545b9bca95dfc7fa82becf0fa5ee019fb2eb27c02d556b34d6eb5488"
+            },
+            {
+              "admitted": true,
+              "estimate": 0.04383420020878605,
+              "lower": 0.04383420020878458,
+              "upper": 0.04383420020878752,
+              "imaginary": 0.0,
+              "error_bound": 1.4641119462545492e-15,
+              "variables": 4,
+              "elimination_steps": 4,
+              "peak_table_entries": 16,
+              "peak_separator_width": 4,
+              "peak_live_entries": 90,
+              "estimated_ring_products": 225,
+              "input_factors": 18,
+              "elimination": "degree",
+              "branches": 18,
+              "free": 4,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "aea8d66f13ef4e5d89bc5f01010411881f36eaf7a70bee54b265c8f68d0ea2b3"
+            },
+            {
+              "admitted": true,
+              "estimate": -0.15360986173263025,
+              "lower": -0.1536098617326379,
+              "upper": -0.1536098617326226,
+              "imaginary": 0.0,
+              "error_bound": 7.634591379490318e-15,
+              "variables": 10,
+              "elimination_steps": 10,
+              "peak_table_entries": 128,
+              "peak_separator_width": 7,
+              "peak_live_entries": 674,
+              "estimated_ring_products": 5087,
+              "input_factors": 43,
+              "elimination": "degree",
+              "branches": 26,
+              "free": 10,
+              "auxiliaries": 0,
+              "chart": "terminal-high",
+              "local_width": 7,
+              "mode": "global",
+              "candidate_plans": 1,
+              "certificate": "bb9789bb8eab90257e46733930f20caf5ddc5abe5a5d2c495149a68cd48d5759"
+            }
+          ],
+          "max_live": 674,
+          "max_table": 128
+        }
+      }
+    },
+    {
+      "seed": 38011,
+      "n": 20,
+      "family": "dense-connected",
+      "native_ops": 274,
+      "routes": {
+        "refined": {
+          "status": "timeout",
+          "cap_seconds": 18
+        }
+      }
+    }
+  ]
+}

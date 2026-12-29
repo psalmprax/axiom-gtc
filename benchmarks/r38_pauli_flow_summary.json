@@ -1,0 +1,572 @@
+{
+  "first_baselines": {
+    "flow": {
+      "cases": 12,
+      "complete": 5,
+      "admitted": 49,
+      "timeouts": 0
+    },
+    "r37": {
+      "cases": 12,
+      "complete": 4,
+      "admitted": 42,
+      "timeouts": 0
+    }
+  },
+  "first_refined": {
+    "cases": 12,
+    "complete": 7,
+    "admitted": 51,
+    "timeouts": 2,
+    "matched_reference_comparisons": 183,
+    "max_external_error": 2.372743113099318e-10,
+    "widest_interval": 4.3520742565306136e-14,
+    "fastest_external": {
+      "matched": 7,
+      "wins": 4,
+      "median": 1.3777873298998742
+    },
+    "tree_reference": {
+      "matched": 5,
+      "wins": 3,
+      "median": 1.7422706288128256
+    },
+    "r37": {
+      "matched": 4,
+      "wins": 1,
+      "median": 0.360803228855208
+    },
+    "cases_detail": [
+      {
+        "seed": 38000,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.06992978299996366,
+        "best_external": "aer-mps-dfs",
+        "ratio": 1.3777873298998742,
+        "matched_values": 30,
+        "max_error": 9.16874909329124e-12,
+        "max_table": 512,
+        "max_live": 771
+      },
+      {
+        "seed": 38001,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 1.920512293999991,
+        "best_external": "aer-mps-dfs",
+        "ratio": 0.03157862367735203,
+        "matched_values": 30,
+        "max_error": 3.6761104577065495e-11,
+        "max_table": 1024,
+        "max_live": 2019
+      },
+      {
+        "seed": 38002,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.07819732900003373,
+        "best_external": "tree",
+        "ratio": 3.710953221942767,
+        "matched_values": 30,
+        "max_error": 2.372743113099318e-10,
+        "max_table": 512,
+        "max_live": 1211
+      },
+      {
+        "seed": 38003,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 4.543700209999997,
+        "best_external": "tree",
+        "ratio": 0.21827083943991035,
+        "matched_values": 18,
+        "max_error": 2.617540136463231e-11,
+        "max_table": 512,
+        "max_live": 3056
+      },
+      {
+        "seed": 38004,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.15955659000002242,
+        "best_external": "tree",
+        "ratio": 5.196597144623951,
+        "matched_values": 12,
+        "max_error": 2.7094992915976945e-12,
+        "max_table": 2048,
+        "max_live": 2477
+      },
+      {
+        "seed": 38005,
+        "status": "timeout",
+        "admitted": null,
+        "seconds": null,
+        "best_external": null,
+        "ratio": null,
+        "matched_values": 0,
+        "max_error": 0.0,
+        "max_table": null,
+        "max_live": null
+      },
+      {
+        "seed": 38006,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.23660001300004296,
+        "best_external": "aer-mps-dfs",
+        "ratio": 0.579117829549623,
+        "matched_values": 24,
+        "max_error": 7.793905798525458e-11,
+        "max_table": 2048,
+        "max_live": 3176
+      },
+      {
+        "seed": 38007,
+        "status": "refused",
+        "admitted": 3,
+        "seconds": 6.830594472999962,
+        "best_external": null,
+        "ratio": null,
+        "matched_values": 12,
+        "max_error": 4.0238160026184744e-11,
+        "max_table": 1024,
+        "max_live": 1537
+      },
+      {
+        "seed": 38008,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 1.7831054970000082,
+        "best_external": "aer-mps",
+        "ratio": 1.561937124688243,
+        "matched_values": 18,
+        "max_error": 9.200210038251555e-11,
+        "max_table": 16384,
+        "max_live": 13607
+      },
+      {
+        "seed": 38009,
+        "status": "refused",
+        "admitted": 3,
+        "seconds": 10.131114418000038,
+        "best_external": null,
+        "ratio": null,
+        "matched_values": 0,
+        "max_error": 0.0,
+        "max_table": 128,
+        "max_live": 502
+      },
+      {
+        "seed": 38010,
+        "status": "refused",
+        "admitted": 3,
+        "seconds": 5.408880444999966,
+        "best_external": null,
+        "ratio": null,
+        "matched_values": 9,
+        "max_error": 1.320509535052139e-10,
+        "max_table": 128,
+        "max_live": 674
+      },
+      {
+        "seed": 38011,
+        "status": "timeout",
+        "admitted": null,
+        "seconds": null,
+        "best_external": null,
+        "ratio": null,
+        "matched_values": 0,
+        "max_error": 0.0,
+        "max_table": null,
+        "max_live": null
+      }
+    ]
+  },
+  "first_portfolio": {
+    "cases": 12,
+    "complete": 7,
+    "admitted": 56,
+    "timeouts": 0,
+    "matched_reference_comparisons": 186,
+    "max_external_error": 2.372743113099318e-10,
+    "widest_interval": 4.3520742565306136e-14,
+    "fastest_external": {
+      "matched": 7,
+      "wins": 6,
+      "median": 1.7985198652323233
+    },
+    "tree_reference": {
+      "matched": 6,
+      "wins": 6,
+      "median": 1.7886238166556923
+    },
+    "r37": {
+      "matched": 4,
+      "wins": 1,
+      "median": 0.529503712736067
+    },
+    "cases_detail": [
+      {
+        "seed": 38000,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.06849648899992644,
+        "best_external": "aer-mps-dfs",
+        "ratio": 1.4066176297021737,
+        "matched_values": 30,
+        "max_error": 9.16874909329124e-12,
+        "max_table": 512,
+        "max_live": 771
+      },
+      {
+        "seed": 38001,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.19656711499999346,
+        "best_external": "aer-mps-dfs",
+        "ratio": 0.308531439757641,
+        "matched_values": 30,
+        "max_error": 3.6761104577065495e-11,
+        "max_table": 1024,
+        "max_live": 2019
+      },
+      {
+        "seed": 38002,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.1613474700000097,
+        "best_external": "tree",
+        "ratio": 1.7985198652323233,
+        "matched_values": 30,
+        "max_error": 2.372743113099318e-10,
+        "max_table": 512,
+        "max_live": 1211
+      },
+      {
+        "seed": 38003,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.54617513900007,
+        "best_external": "tree",
+        "ratio": 1.815822779512982,
+        "matched_values": 18,
+        "max_error": 2.617540136463231e-11,
+        "max_table": 512,
+        "max_live": 3056
+      },
+      {
+        "seed": 38004,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.22606238200000917,
+        "best_external": "tree",
+        "ratio": 3.667798740614957,
+        "matched_values": 12,
+        "max_error": 2.7094992915976945e-12,
+        "max_table": 64,
+        "max_live": 2718
+      },
+      {
+        "seed": 38005,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 1.8885082900000043,
+        "best_external": "tree",
+        "ratio": 1.0891040711291138,
+        "matched_values": 6,
+        "max_error": 6.106226635438361e-15,
+        "max_table": 2048,
+        "max_live": 5840
+      },
+      {
+        "seed": 38006,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.06251445199995942,
+        "best_external": "aer-mps-dfs",
+        "ratio": 2.1918017612965146,
+        "matched_values": 24,
+        "max_error": 7.793905798525458e-11,
+        "max_table": 2048,
+        "max_live": 3176
+      },
+      {
+        "seed": 38007,
+        "status": "refused",
+        "admitted": 3,
+        "seconds": 0.7300740230000429,
+        "best_external": null,
+        "ratio": null,
+        "matched_values": 12,
+        "max_error": 4.0238160026184744e-11,
+        "max_table": 1024,
+        "max_live": 1537
+      },
+      {
+        "seed": 38008,
+        "status": "refused",
+        "admitted": 5,
+        "seconds": 0.4391008119999924,
+        "best_external": null,
+        "ratio": null,
+        "matched_values": 15,
+        "max_error": 9.200210038251555e-11,
+        "max_table": 16384,
+        "max_live": 13378
+      },
+      {
+        "seed": 38009,
+        "status": "refused",
+        "admitted": 3,
+        "seconds": 0.9373397090000708,
+        "best_external": null,
+        "ratio": null,
+        "matched_values": 0,
+        "max_error": 0.0,
+        "max_table": 128,
+        "max_live": 502
+      },
+      {
+        "seed": 38010,
+        "status": "refused",
+        "admitted": 3,
+        "seconds": 0.5210938230000011,
+        "best_external": null,
+        "ratio": null,
+        "matched_values": 9,
+        "max_error": 1.320509535052139e-10,
+        "max_table": 128,
+        "max_live": 674
+      },
+      {
+        "seed": 38011,
+        "status": "refused",
+        "admitted": 0,
+        "seconds": 5.011053562000029,
+        "best_external": null,
+        "ratio": null,
+        "matched_values": 0,
+        "max_error": 0.0,
+        "max_table": 0,
+        "max_live": 0
+      }
+    ]
+  },
+  "holdout_baselines": {
+    "flow": {
+      "cases": 6,
+      "complete": 4,
+      "admitted": 30,
+      "timeouts": 0
+    },
+    "refined": {
+      "cases": 6,
+      "complete": 5,
+      "admitted": 30,
+      "timeouts": 1
+    },
+    "r37": {
+      "cases": 6,
+      "complete": 2,
+      "admitted": 24,
+      "timeouts": 0
+    }
+  },
+  "holdout_portfolio": {
+    "cases": 6,
+    "complete": 6,
+    "admitted": 36,
+    "timeouts": 0,
+    "matched_reference_comparisons": 114,
+    "max_external_error": 1.4696175526518473e-10,
+    "widest_interval": 3.3306690738754696e-14,
+    "fastest_external": {
+      "matched": 6,
+      "wins": 5,
+      "median": 1.203649781719193
+    },
+    "tree_reference": {
+      "matched": 6,
+      "wins": 6,
+      "median": 2.2687178204563656
+    },
+    "r37": {
+      "matched": 2,
+      "wins": 0,
+      "median": 0.6262082411055313
+    },
+    "cases_detail": [
+      {
+        "seed": 38100,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.03220129499993618,
+        "best_external": "aer-mps",
+        "ratio": 2.141003490700625,
+        "matched_values": 30,
+        "max_error": 1.9843404697184042e-11,
+        "max_table": 256,
+        "max_live": 928
+      },
+      {
+        "seed": 38101,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.12160507500004769,
+        "best_external": "aer-dense",
+        "ratio": 0.7570749904970404,
+        "matched_values": 30,
+        "max_error": 4.364288097580271e-11,
+        "max_table": 512,
+        "max_live": 1424
+      },
+      {
+        "seed": 38102,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.07354176299998016,
+        "best_external": "aer-mps-dfs",
+        "ratio": 1.1603829649834017,
+        "matched_values": 30,
+        "max_error": 1.4696175526518473e-10,
+        "max_table": 256,
+        "max_live": 1088
+      },
+      {
+        "seed": 38103,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.4407406010000159,
+        "best_external": "tree",
+        "ratio": 1.2469165984549841,
+        "matched_values": 12,
+        "max_error": 1.942890293094024e-16,
+        "max_table": 1024,
+        "max_live": 3055
+      },
+      {
+        "seed": 38104,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.3334587519999559,
+        "best_external": "tree",
+        "ratio": 1.7258428592695743,
+        "matched_values": 6,
+        "max_error": 3.885780586188048e-15,
+        "max_table": 64,
+        "max_live": 2631
+      },
+      {
+        "seed": 38105,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 1.0536758900000223,
+        "best_external": "tree",
+        "ratio": 1.1197594879009598,
+        "matched_values": 6,
+        "max_error": 6.217248937900877e-15,
+        "max_table": 2048,
+        "max_live": 5957
+      }
+    ]
+  },
+  "fresh_portfolio": {
+    "cases": 6,
+    "complete": 6,
+    "admitted": 36,
+    "timeouts": 0,
+    "matched_reference_comparisons": 36,
+    "max_external_error": 2.886579864025407e-15,
+    "widest_interval": 4.3298697960381105e-14,
+    "fastest_external": {
+      "matched": 6,
+      "wins": 5,
+      "median": 1.9899223031434223
+    },
+    "tree_reference": {
+      "matched": 6,
+      "wins": 5,
+      "median": 1.9899223031434223
+    },
+    "r37": {
+      "matched": 0,
+      "wins": 0,
+      "median": null
+    },
+    "cases_detail": [
+      {
+        "seed": 38200,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.04937424199999896,
+        "best_external": "tree",
+        "ratio": 2.4585684576191307,
+        "matched_values": 6,
+        "max_error": 1.6653345369377348e-16,
+        "max_table": 64,
+        "max_live": 401
+      },
+      {
+        "seed": 38201,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.34206426599996576,
+        "best_external": "tree",
+        "ratio": 0.9900511940641363,
+        "matched_values": 6,
+        "max_error": 1.7763568394002505e-15,
+        "max_table": 512,
+        "max_live": 1411
+      },
+      {
+        "seed": 38202,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.07588329100008195,
+        "best_external": "tree",
+        "ratio": 2.815387316290268,
+        "matched_values": 6,
+        "max_error": 1.2212453270876722e-15,
+        "max_table": 4096,
+        "max_live": 3860
+      },
+      {
+        "seed": 38203,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.26545649199999843,
+        "best_external": "tree",
+        "ratio": 2.400975437436528,
+        "matched_values": 6,
+        "max_error": 8.326672684688674e-16,
+        "max_table": 4096,
+        "max_live": 4119
+      },
+      {
+        "seed": 38204,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 0.3579963109999653,
+        "best_external": "tree",
+        "ratio": 1.5788691688503165,
+        "matched_values": 6,
+        "max_error": 2.886579864025407e-15,
+        "max_table": 128,
+        "max_live": 2820
+      },
+      {
+        "seed": 38205,
+        "status": "ok",
+        "admitted": 6,
+        "seconds": 1.095914635999975,
+        "best_external": "tree",
+        "ratio": 1.1274963226241663,
+        "matched_values": 6,
+        "max_error": 2.463307335887066e-16,
+        "max_table": 4096,
+        "max_live": 6080
+      }
+    ]
+  }
+}
