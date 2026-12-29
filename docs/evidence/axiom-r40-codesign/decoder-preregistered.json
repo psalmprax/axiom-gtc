@@ -1,0 +1,7 @@
+{
+  "scope": "R40 target-syndrome exact path exchange and conditional-likelihood selection. No holdout outcome used to choose mode.",
+  "modes": ["split", "r39-conditional", "r40-conditional-path", "r40-tempered-path"],
+  "candidate_generation": "Split Tesseract original error path under same R34 bounded settings, and R39 opposite-BP conditional candidate with exact packed completion. Map split path to projected target mechanism signatures; refuse invalid path and retain raw split logical baseline. Every R40 path checked against observed target syndrome.",
+  "exchange": "At most two iterations of one/two-mechanism replacement by zero/one/two mechanisms carrying identical XOR detector signature. For nonzero pair signature, enumerate exact complement lookup using the least-incident fired detector, consider at most 16 high-cost selected mechanisms per path. Choose strictly lower log-odds path; no hidden logical truth used. Compare exact signed dynamic conditional log odds and a fixed 0.5 mixture with unconditional log odds to temper conditional dependence. Both remain model-approximate, not full joint posterior.",
+  "selection": "On frozen development, choose decoder mode minimizing total block failures across candidate architectures and controls, tie prefers earlier mode. Holdout report every mode on identical samples; retain statistically unsupported effects as experimental, no default promotion."
+}
