@@ -1,0 +1,281 @@
+{
+  "scope": "actual disjoint-bank convolution; widths exclude other live registers; no complete decoder admission",
+  "rows": [
+    {
+      "d": 12,
+      "left": 2,
+      "right": 35,
+      "actual": {
+        "width": 876,
+        "clean_scratch": 0,
+        "compute_ccx": 1512,
+        "compute_cx": 1241208,
+        "coherent_uncompute_ccx": 1512,
+        "coherent_uncompute_cx": 1241208,
+        "clean_measured_uncompute_ccx": 0,
+        "clean_measured_uncompute_cx": 650226,
+        "hmr": 432,
+        "pcz": 1512,
+        "computed_product_scope": "disjoint arbitrary-target XOR; measured cleanup requires clean target at entry"
+      },
+      "direct": {
+        "width": 876,
+        "clean_scratch": 0,
+        "compute_ccx": 2940,
+        "compute_cx": 92540,
+        "coherent_uncompute_ccx": 2940,
+        "coherent_uncompute_cx": 92540,
+        "clean_measured_uncompute_ccx": 0,
+        "clean_measured_uncompute_cx": 61600,
+        "hmr": 432,
+        "pcz": 2940,
+        "computed_product_scope": "disjoint arbitrary-target XOR; measured cleanup requires clean target at entry"
+      },
+      "actual_emitted_count": {
+        "CX": 1241208,
+        "CCX": 1512
+      },
+      "actual_compute_measured_cleanup": {
+        "CX": 1891434,
+        "CCX": 1512,
+        "HMR": 432,
+        "PCZ": 1512
+      },
+      "arbitrary_target_cases": 24,
+      "clean_measured_roundtrip_cases": 24,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "elapsed_s": 1.4675921660000313
+    },
+    {
+      "d": 12,
+      "left": 18,
+      "right": 18,
+      "actual": {
+        "width": 852,
+        "clean_scratch": 0,
+        "compute_ccx": 1470,
+        "compute_cx": 1176862,
+        "coherent_uncompute_ccx": 1470,
+        "coherent_uncompute_cx": 1176862,
+        "clean_measured_uncompute_ccx": 0,
+        "clean_measured_uncompute_cx": 614684,
+        "hmr": 420,
+        "pcz": 1470,
+        "computed_product_scope": "disjoint arbitrary-target XOR; measured cleanup requires clean target at entry"
+      },
+      "direct": {
+        "width": 852,
+        "clean_scratch": 0,
+        "compute_ccx": 13608,
+        "compute_cx": 428328,
+        "coherent_uncompute_ccx": 13608,
+        "coherent_uncompute_cx": 428328,
+        "clean_measured_uncompute_ccx": 0,
+        "clean_measured_uncompute_cx": 285120,
+        "hmr": 420,
+        "pcz": 13608,
+        "computed_product_scope": "disjoint arbitrary-target XOR; measured cleanup requires clean target at entry"
+      },
+      "actual_emitted_count": {
+        "CX": 1176862,
+        "CCX": 1470
+      },
+      "actual_compute_measured_cleanup": {
+        "CX": 1791546,
+        "CCX": 1470,
+        "HMR": 420,
+        "PCZ": 1470
+      },
+      "arbitrary_target_cases": 24,
+      "clean_measured_roundtrip_cases": 24,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "elapsed_s": 1.4504570040001
+    },
+    {
+      "d": 12,
+      "left": 35,
+      "right": 35,
+      "actual": {
+        "width": 1668,
+        "clean_scratch": 0,
+        "compute_ccx": 2898,
+        "compute_cx": 4634706,
+        "coherent_uncompute_ccx": 2898,
+        "coherent_uncompute_cx": 4634706,
+        "clean_measured_uncompute_ccx": 0,
+        "clean_measured_uncompute_cx": 2395004,
+        "hmr": 828,
+        "pcz": 2898,
+        "computed_product_scope": "disjoint arbitrary-target XOR; measured cleanup requires clean target at entry"
+      },
+      "direct": {
+        "width": 1668,
+        "clean_scratch": 0,
+        "compute_ccx": 51450,
+        "compute_cx": 1619450,
+        "coherent_uncompute_ccx": 51450,
+        "coherent_uncompute_cx": 1619450,
+        "clean_measured_uncompute_ccx": 0,
+        "clean_measured_uncompute_cx": 1078000,
+        "hmr": 828,
+        "pcz": 51450,
+        "computed_product_scope": "disjoint arbitrary-target XOR; measured cleanup requires clean target at entry"
+      },
+      "actual_emitted_count": {
+        "CX": 4634706,
+        "CCX": 2898
+      },
+      "actual_compute_measured_cleanup": {
+        "CX": 7029710,
+        "CCX": 2898,
+        "HMR": 828,
+        "PCZ": 2898
+      },
+      "arbitrary_target_cases": 24,
+      "clean_measured_roundtrip_cases": 24,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "elapsed_s": 7.051145752999901
+    },
+    {
+      "d": 24,
+      "left": 2,
+      "right": 6,
+      "actual": {
+        "width": 360,
+        "clean_scratch": 0,
+        "compute_ccx": 693,
+        "compute_cx": 208966,
+        "coherent_uncompute_ccx": 693,
+        "coherent_uncompute_cx": 208966,
+        "clean_measured_uncompute_ccx": 0,
+        "clean_measured_uncompute_cx": 112880,
+        "hmr": 168,
+        "pcz": 693,
+        "computed_product_scope": "disjoint arbitrary-target XOR; measured cleanup requires clean target at entry"
+      },
+      "direct": {
+        "width": 360,
+        "clean_scratch": 0,
+        "compute_ccx": 1188,
+        "compute_cx": 76776,
+        "coherent_uncompute_ccx": 1188,
+        "coherent_uncompute_cx": 76776,
+        "clean_measured_uncompute_ccx": 0,
+        "clean_measured_uncompute_cx": 51120,
+        "hmr": 168,
+        "pcz": 1188,
+        "computed_product_scope": "disjoint arbitrary-target XOR; measured cleanup requires clean target at entry"
+      },
+      "actual_emitted_count": {
+        "CX": 208966,
+        "CCX": 693
+      },
+      "actual_compute_measured_cleanup": {
+        "CX": 321846,
+        "CCX": 693,
+        "HMR": 168,
+        "PCZ": 693
+      },
+      "arbitrary_target_cases": 24,
+      "clean_measured_roundtrip_cases": 24,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "elapsed_s": 0.5078699309999593
+    },
+    {
+      "d": 24,
+      "left": 6,
+      "right": 6,
+      "actual": {
+        "width": 552,
+        "clean_scratch": 0,
+        "compute_ccx": 1089,
+        "compute_cx": 520250,
+        "coherent_uncompute_ccx": 1089,
+        "coherent_uncompute_cx": 520250,
+        "clean_measured_uncompute_ccx": 0,
+        "clean_measured_uncompute_cx": 277284,
+        "hmr": 264,
+        "pcz": 1089,
+        "computed_product_scope": "disjoint arbitrary-target XOR; measured cleanup requires clean target at entry"
+      },
+      "direct": {
+        "width": 552,
+        "clean_scratch": 0,
+        "compute_ccx": 3564,
+        "compute_cx": 230328,
+        "coherent_uncompute_ccx": 3564,
+        "coherent_uncompute_cx": 230328,
+        "clean_measured_uncompute_ccx": 0,
+        "clean_measured_uncompute_cx": 153360,
+        "hmr": 264,
+        "pcz": 3564,
+        "computed_product_scope": "disjoint arbitrary-target XOR; measured cleanup requires clean target at entry"
+      },
+      "actual_emitted_count": {
+        "CX": 520250,
+        "CCX": 1089
+      },
+      "actual_compute_measured_cleanup": {
+        "CX": 797534,
+        "CCX": 1089,
+        "HMR": 264,
+        "PCZ": 1089
+      },
+      "arbitrary_target_cases": 24,
+      "clean_measured_roundtrip_cases": 24,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "elapsed_s": 1.3743964399998276
+    },
+    {
+      "d": 24,
+      "left": 12,
+      "right": 12,
+      "actual": {
+        "width": 1128,
+        "clean_scratch": 0,
+        "compute_ccx": 2277,
+        "compute_cx": 2331162,
+        "coherent_uncompute_ccx": 2277,
+        "coherent_uncompute_cx": 2331162,
+        "clean_measured_uncompute_ccx": 0,
+        "clean_measured_uncompute_cx": 1200460,
+        "hmr": 552,
+        "pcz": 2277,
+        "computed_product_scope": "disjoint arbitrary-target XOR; measured cleanup requires clean target at entry"
+      },
+      "direct": {
+        "width": 1128,
+        "clean_scratch": 0,
+        "compute_ccx": 14256,
+        "compute_cx": 921312,
+        "coherent_uncompute_ccx": 14256,
+        "coherent_uncompute_cx": 921312,
+        "clean_measured_uncompute_ccx": 0,
+        "clean_measured_uncompute_cx": 613440,
+        "hmr": 552,
+        "pcz": 14256,
+        "computed_product_scope": "disjoint arbitrary-target XOR; measured cleanup requires clean target at entry"
+      },
+      "actual_emitted_count": {
+        "CX": 2331162,
+        "CCX": 2277
+      },
+      "actual_compute_measured_cleanup": {
+        "CX": 3531622,
+        "CCX": 2277,
+        "HMR": 552,
+        "PCZ": 2277
+      },
+      "arbitrary_target_cases": 24,
+      "clean_measured_roundtrip_cases": 24,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "elapsed_s": 4.894702689000042
+    }
+  ]
+}

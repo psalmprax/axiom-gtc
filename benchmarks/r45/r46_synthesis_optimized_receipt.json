@@ -1,0 +1,35 @@
+{
+  "scope": "generic full-weight 35-head scaled polynomial synthesis and exact inverse only, not KMB or normalized evaluator",
+  "optimized": true,
+  "cases": 64,
+  "attempts": 64,
+  "refusal_reasons": [],
+  "width": 889,
+  "forward": {
+    "CX": 14601412,
+    "CCX": 42447,
+    "SWAP": 3710,
+    "HMR": 3966,
+    "PCZ": 6552,
+    "PZ": 1551,
+    "PCX": 137088,
+    "CZ": 680,
+    "PCZB": 3366
+  },
+  "reverse": {
+    "CX": 14623172,
+    "CCX": 42447,
+    "SWAP": 4526,
+    "HMR": 4374,
+    "PCZ": 12774,
+    "PZ": 1551
+  },
+  "total_CCX": 84894,
+  "phase_errors": 0,
+  "value_errors": 0,
+  "restoration_errors": 0,
+  "elapsed_seconds": 17.70171398100001,
+  "source_core_CCX": 232407,
+  "source_R39plus_static": 317207,
+  "root_and_extraction_plus_synthesis_CCX": 317301
+}

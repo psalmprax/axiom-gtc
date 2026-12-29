@@ -1,0 +1,102 @@
+{
+  "scope": "64 matched generic full-weight extraction + nontrivial diagonal marker + restore; deferred phase only admitted on full paired composition; no KMB export or complete decoder",
+  "cases": 64,
+  "attempts": 64,
+  "refused": 0,
+  "seed": 471864,
+  "mark": [
+    [
+      "PZ",
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    [
+      "CZ",
+      [
+        12,
+        24
+      ],
+      []
+    ],
+    [
+      "PZ",
+      [
+        27
+      ],
+      [
+        0
+      ]
+    ],
+    [
+      "CZ",
+      [
+        311,
+        839
+      ],
+      []
+    ]
+  ],
+  "arms": {
+    "R46_exact_per_scale": {
+      "width": 889,
+      "counts": {
+        "CX": 10971080,
+        "SWAP": 29334,
+        "X": 2,
+        "CCX": 187362,
+        "HMR": 16560,
+        "PCZ": 38295,
+        "PZ": 6212,
+        "PCX": 278208,
+        "CZ": 1382,
+        "PCZB": 6831
+      },
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "classical_bit_count": 16562,
+      "elapsed_seconds": 9.694730368000137
+    },
+    "R47_paired_debt": {
+      "width": 889,
+      "counts": {
+        "CX": 10606872,
+        "SWAP": 26546,
+        "X": 2,
+        "CCX": 173592,
+        "HMR": 13500,
+        "PCZ": 31971,
+        "PZ": 5498,
+        "CZ": 702,
+        "PCX": 141120,
+        "PCZB": 3465
+      },
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "classical_bit_count": 13502,
+      "elapsed_seconds": 7.805866875999982
+    },
+    "R47_paired_division_credit": {
+      "width": 889,
+      "counts": {
+        "CX": 10439082,
+        "SWAP": 24796,
+        "X": 2,
+        "CCX": 166872,
+        "HMR": 11820,
+        "PZ": 5813,
+        "CZ": 702,
+        "PCZ": 22521,
+        "PCX": 141120,
+        "PCZB": 3465
+      },
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "classical_bit_count": 11822,
+      "elapsed_seconds": 7.013015995999922
+    }
+  }
+}

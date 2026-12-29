@@ -1,0 +1,207 @@
+{
+  "scope": "normalized evaluator root stage only, not whole decoder or KMB export",
+  "field_degree": 12,
+  "locator_degree_padded": 35,
+  "seed": 470500,
+  "cases": 64,
+  "weights": [
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "basis": [
+    191,
+    2496,
+    2205,
+    3853,
+    1346,
+    2252,
+    705,
+    1043,
+    2204,
+    2422,
+    2238,
+    2320
+  ],
+  "basis_search": {
+    "tested_bases": 514,
+    "full_conversion_candidates": 18,
+    "standard": {
+      "CX": 3330940,
+      "SWAP": 580,
+      "CCX": 45045
+    },
+    "reversed": {
+      "CX": 3345528,
+      "SWAP": 664,
+      "CCX": 45045
+    },
+    "winner": {
+      "CX": 3294484,
+      "SWAP": 632,
+      "CCX": 45045
+    },
+    "seed": 47051,
+    "optimize_linear": false
+  },
+  "optimized_basis": [
+    2786,
+    1256,
+    658,
+    2138,
+    195,
+    6,
+    648,
+    3593,
+    1232,
+    2713,
+    2122,
+    3561
+  ],
+  "optimized_basis_search": {
+    "tested_bases": 514,
+    "full_conversion_candidates": 18,
+    "standard": {
+      "CX": 2750634,
+      "SWAP": 580,
+      "CCX": 45045
+    },
+    "reversed": {
+      "CX": 2764160,
+      "SWAP": 664,
+      "CCX": 45045
+    },
+    "winner": {
+      "CX": 2733106,
+      "SWAP": 460,
+      "CCX": 45045
+    },
+    "seed": 47051,
+    "optimize_linear": true
+  },
+  "rows": [
+    {
+      "name": "R45-multiplicative",
+      "width": 851,
+      "counts": {
+        "CX": 21318570,
+        "X": 149240,
+        "CCX": 45045,
+        "PCZ": 94185,
+        "HMR": 45045,
+        "SWAP": 1466010
+      },
+      "seconds": 5.243080618000022,
+      "restoration_errors": 0,
+      "phase_errors": 0
+    },
+    {
+      "name": "R47-additive-standard",
+      "width": 851,
+      "counts": {
+        "CX": 3330940,
+        "SWAP": 580,
+        "X": 149240,
+        "CCX": 45045,
+        "PCZ": 94185,
+        "HMR": 45045
+      },
+      "seconds": 2.9199716110001646,
+      "restoration_errors": 0,
+      "phase_errors": 0
+    },
+    {
+      "name": "R47-additive-search",
+      "width": 851,
+      "counts": {
+        "CX": 3294484,
+        "SWAP": 632,
+        "X": 149240,
+        "CCX": 45045,
+        "PCZ": 94185,
+        "HMR": 45045
+      },
+      "seconds": 3.17460779299995,
+      "restoration_errors": 0,
+      "phase_errors": 0
+    },
+    {
+      "name": "R47-additive-optimized",
+      "width": 851,
+      "counts": {
+        "CX": 2733106,
+        "SWAP": 460,
+        "X": 149240,
+        "CCX": 45045,
+        "PCZ": 94185,
+        "HMR": 45045
+      },
+      "seconds": 3.955569682000032,
+      "restoration_errors": 0,
+      "phase_errors": 0
+    }
+  ],
+  "ccx_unchanged": true,
+  "warning": "The basis search minimizes gate count, not physical hardware time or logical error. No default changes."
+}

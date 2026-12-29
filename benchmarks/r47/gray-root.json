@@ -1,0 +1,100 @@
+{
+  "scope": "normalized evaluator root phase only; 64 matched full-weight synthetic inputs, runtime masks, signed primitive replay; not complete decoder or official KMB",
+  "seed": 4714546,
+  "cases": 64,
+  "degree": 35,
+  "field_degree": 12,
+  "basis": [
+    1,
+    77,
+    2,
+    145,
+    2063,
+    4,
+    2420,
+    621,
+    2089,
+    154,
+    2186,
+    1886
+  ],
+  "translation_costs": [
+    [
+      2040,
+      3
+    ],
+    [
+      5306,
+      9
+    ],
+    [
+      5478,
+      8
+    ],
+    [
+      5962,
+      8
+    ],
+    [
+      6582,
+      21
+    ],
+    [
+      7190,
+      6
+    ],
+    [
+      7190,
+      17
+    ],
+    [
+      7482,
+      10
+    ],
+    [
+      7508,
+      18
+    ],
+    [
+      7982,
+      12
+    ],
+    [
+      8114,
+      17
+    ],
+    [
+      8900,
+      19
+    ]
+  ],
+  "arms": {
+    "R45_multiplicative": {
+      "width": 851,
+      "counts": {
+        "CX": 21318570,
+        "X": 149240,
+        "CCX": 45045,
+        "PCZ": 94185,
+        "HMR": 45045,
+        "SWAP": 1466010
+      },
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "elapsed_seconds": 5.729080827999951
+    },
+    "R47_additive_gray": {
+      "width": 851,
+      "counts": {
+        "CX": 15720740,
+        "X": 123824,
+        "CCX": 45045,
+        "PCZ": 94185,
+        "HMR": 45045
+      },
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "elapsed_seconds": 3.67150545100003
+    }
+  }
+}

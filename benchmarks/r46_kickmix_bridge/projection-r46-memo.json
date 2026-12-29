@@ -1,0 +1,58 @@
+{
+  "name": "projection-r46-memo",
+  "policy": "memo",
+  "quantum_width_declared": 61,
+  "classical_offset": 66,
+  "cache_slots": 64,
+  "cache_hits": 2016,
+  "cache_misses": 2016,
+  "helper_bits_used": 64,
+  "max_original_classical_id": 23,
+  "ir_counts": {
+    "CX": 1764,
+    "PCX": 4032,
+    "CCX": 84
+  },
+  "native_counts": {
+    "CX": 5796,
+    "BIT_STORE0": 2080,
+    "BIT_INVERT": 15278,
+    "CCX": 84
+  },
+  "native_instructions": 23238,
+  "kmx_sha256": "2a770dc11a8c54a3448b087d3b22db1b0049af9f1241a135ad7d1c62f92600f4",
+  "official_kmb_sha256": "cc188cd681bfe8e50afa57cac0120db0091658ef4543600b3431989f27cb4469",
+  "official_kmb_bytes": 217574,
+  "official_qubits": 61,
+  "official_classical_bits": 90,
+  "official_native_instructions": 23238,
+  "official_toffoli_like": 84,
+  "official_native_counts": {
+    "BIT_INVERT": 15278,
+    "BIT_STORE0": 2080,
+    "CX": 5796,
+    "CCX": 84
+  },
+  "official_reaction_depth": 1,
+  "official_reaction_depth_error": null,
+  "export_seconds": 0.06715883600008965,
+  "replay": {
+    "shots": 128,
+    "seed": 464811,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "observed_phase_mask": "0x0",
+    "expected_phase_mask": "0x0",
+    "runtime_masks_preserved": true,
+    "helper_bits_restored": true,
+    "active_toffoli_like": 10752,
+    "active_native_counts": {
+      "BIT_INVERT": 955592,
+      "BIT_STORE0": 266240,
+      "CX": 480652,
+      "CCX": 10752
+    },
+    "seconds": 0.00019789900011346617,
+    "output_sha256": "4d87a6cd2c44721d69d6a7272280f674fbd2567888a4d824a15192a1373d8b90"
+  }
+}

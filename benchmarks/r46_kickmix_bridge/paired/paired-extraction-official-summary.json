@@ -1,0 +1,135 @@
+{
+  "name": "paired-extraction-division-credit",
+  "policy": "memo",
+  "quantum_width_declared": 889,
+  "classical_offset": 66,
+  "cache_slots": 64,
+  "cache_hits": 70905,
+  "cache_misses": 95925,
+  "delta_reuses": 0,
+  "delta_inverts_saved": 0,
+  "helper_bits_used": 65,
+  "max_original_classical_id": 11821,
+  "ir_counts": {
+    "CX": 10439082,
+    "SWAP": 24796,
+    "X": 2,
+    "CCX": 166872,
+    "HMR": 11820,
+    "PZ": 5813,
+    "CZ": 702,
+    "PCZ": 22521,
+    "PCX": 141120,
+    "PCZB": 3465
+  },
+  "native_counts": {
+    "CX": 10580202,
+    "SWAP": 24796,
+    "X": 2,
+    "CCX": 166872,
+    "HMR": 11820,
+    "Z": 5813,
+    "CZ": 26688,
+    "BIT_STORE0": 137570,
+    "BIT_INVERT": 1205056,
+    "PUSH_CONDITION": 41580,
+    "POP_CONDITION": 41580
+  },
+  "native_instructions": 12241979,
+  "kmx_sha256": "d3d58e014f49fa3b9652a575bacadce93fb24346ca74bdaf0c4a1c82a1c4ccf6",
+  "official_kmb_sha256": "d3a1f3be359be0365eb0d660f0e0262b6ef92bb7f55e3b83dc648d9a5c9a36ce",
+  "official_kmb_bytes": 110464763,
+  "official_qubits": 889,
+  "official_classical_bits": 11888,
+  "official_native_instructions": 12241979,
+  "official_toffoli_like": 166872,
+  "official_native_counts": {
+    "BIT_INVERT": 1205056,
+    "BIT_STORE0": 137570,
+    "X": 2,
+    "Z": 5813,
+    "HMR": 11820,
+    "CX": 10580202,
+    "CZ": 26688,
+    "SWAP": 24796,
+    "CCX": 166872,
+    "POP_CONDITION": 41580,
+    "PUSH_CONDITION": 41580
+  },
+  "official_reaction_depth": 1364,
+  "official_reaction_depth_error": null,
+  "export_seconds": 45.79508144200008,
+  "replay": {
+    "shots": 64,
+    "seed": 472164,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "observed_phase_mask": "0xf1ab240c24243723",
+    "expected_phase_mask": "0xf1ab240c24243723",
+    "runtime_masks_preserved": true,
+    "helper_bits_restored": true,
+    "active_toffoli_like": 10679808,
+    "active_native_counts": {
+      "BIT_INVERT": 37696297,
+      "BIT_STORE0": 8804480,
+      "X": 128,
+      "Z": 185536,
+      "HMR": 756480,
+      "CX": 672618116,
+      "CZ": 876624,
+      "SWAP": 1586944,
+      "CCX": 10679808,
+      "POP_CONDITION": 2661120,
+      "PUSH_CONDITION": 2661120
+    },
+    "seconds": 0.07059740500017142,
+    "output_sha256": "f595c315f334e45a4ea36517b064663b0d6a0ad34b869099d3a07f1a5911fd9c"
+  },
+  "source_hashes": {
+    "r47_division_credit.py": "0fb1269d557f961798dd5bf63fdf2ebc26a421e3eddb56e3bf6b51da831fdd68",
+    "r47_extraction_debt.py": "70f24b29f694c0a0d84ee8f84d95b3b965675f0851104a0b4d948ec078eaec79",
+    "r45_projective.py": "aa765717417fac195c4a1201216f07c67dac150b62a03ba63c5ee0ea9965f1bf",
+    "r46_projected_tensor.py": "364a8bfb5ac344b79b23d75523be1acba08ecb394e58d91d5b061efdd37f4f1a"
+  },
+  "seed_panel": 471864,
+  "attempts": 64,
+  "refused": 0,
+  "mark": [
+    [
+      "PZ",
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    [
+      "CZ",
+      [
+        12,
+        24
+      ],
+      []
+    ],
+    [
+      "PZ",
+      [
+        27
+      ],
+      [
+        0
+      ]
+    ],
+    [
+      "CZ",
+      [
+        311,
+        839
+      ],
+      []
+    ]
+  ],
+  "kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "scope": "paired generic full-weight extraction + fixed nontrivial diagonal marker + restoration; not complete decoder"
+}

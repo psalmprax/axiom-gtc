@@ -1,0 +1,113 @@
+{
+  "scope": "generic in-place half-degree Bezout locator chart, untouched evaluator bank; not full normalization/root stage",
+  "valid_cases": 64,
+  "attempts": 64,
+  "refused": {},
+  "reference_root_values_checked": 2240,
+  "seed": 460126,
+  "results": [
+    {
+      "name": "naive_scalar",
+      "width": 876,
+      "forward": {
+        "CX": 660735,
+        "SWAP": 12470,
+        "X": 2,
+        "CCX": 58890,
+        "HMR": 7200,
+        "PCZ": 17400
+      },
+      "reverse": {
+        "CX": 659650,
+        "CCX": 58890,
+        "SWAP": 12715,
+        "HMR": 7200,
+        "PCZ": 17400,
+        "X": 2
+      },
+      "total_CCX": 117780,
+      "forward_sha256": "faa139d15f3bf4a1eb37fe9f2ce2b45f29f9c909075204b791b5ef2ab99157ec",
+      "reverse_sha256": "3c95bb9886b12a05057dd87c1a848fcab4d5a746885ef4a05325cb391faa8772",
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "elapsed_s": 2.7847500600000785
+    },
+    {
+      "name": "shared_inverse",
+      "width": 888,
+      "forward": {
+        "CX": 496630,
+        "SWAP": 2985,
+        "X": 2,
+        "CCX": 33705,
+        "HMR": 2460,
+        "PCZ": 6930,
+        "PZ": 735
+      },
+      "reverse": {
+        "CX": 495545,
+        "SWAP": 3230,
+        "CCX": 33705,
+        "HMR": 2460,
+        "PCZ": 6930,
+        "PZ": 735,
+        "X": 2
+      },
+      "total_CCX": 67410,
+      "forward_sha256": "f7fb1ce80f90ec9c0f1910310469db35b6274fd6b8b72f1da84afe609faf6b8d",
+      "reverse_sha256": "c93887f7b5e536e79b78d0be63ee9fa4f583820e9cbcee7077246579cc0cb511",
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "elapsed_s": 1.8880628309998428
+    },
+    {
+      "name": "interpolated_compact",
+      "width": 888,
+      "forward": {
+        "CX": 1019971,
+        "SWAP": 5090,
+        "X": 2,
+        "CCX": 24402,
+        "HMR": 2880,
+        "PCZ": 7875,
+        "PZ": 1155
+      },
+      "reverse": {
+        "CX": 1018886,
+        "SWAP": 5335,
+        "CCX": 24402,
+        "HMR": 2880,
+        "PCZ": 7875,
+        "PZ": 1155,
+        "X": 2
+      },
+      "total_CCX": 48804,
+      "forward_sha256": "016497c6cb37ce78e8c3927034fa8b43ad83b61b85ee330cda27edcf87392608",
+      "reverse_sha256": "b715479b8ff2142321e25acb1df390e5d68d1af39ef4f68e40ae20b9da9edc3c",
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "elapsed_s": 4.752879033999989
+    },
+    {
+      "name": "interpolated_compact_deferred",
+      "width": 888,
+      "combined": {
+        "CX": 2004312,
+        "SWAP": 9515,
+        "X": 4,
+        "CCX": 46074,
+        "HMR": 4920,
+        "PCZ": 13020,
+        "PZ": 1995
+      },
+      "total_CCX": 46074,
+      "combined_sha256": "0292a54cc16fe85a01e1bebf6d172c069807e9eb99eb4af1ebae7354eb431bbf",
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "standalone_forward_phase": false,
+      "elapsed_s": 3.0393239980001
+    }
+  ],
+  "elapsed_s": 16.201456146000055,
+  "complete_decoder": false
+}

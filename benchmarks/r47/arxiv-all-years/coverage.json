@@ -1,0 +1,68 @@
+{
+  "scope": "eight targeted arXiv API searches with no publication date restriction; exact result sets exhausted, not every arXiv article",
+  "queries": [
+    {
+      "track": "reversible_polynomial",
+      "query": "(all:reversible AND all:polynomial) AND (cat:quant-ph OR cat:cs.DS OR cat:math.NA OR cat:cs.IT)",
+      "total": 233,
+      "retrieved": 233,
+      "complete": true
+    },
+    {
+      "track": "quantum_arithmetic",
+      "query": "cat:quant-ph AND (abs:\"finite field\" OR abs:\"Galois field\" OR abs:\"polynomial multiplication\" OR abs:\"reversible arithmetic\" OR abs:\"reversible division\")",
+      "total": 298,
+      "retrieved": 298,
+      "complete": true
+    },
+    {
+      "track": "rs_decoding",
+      "query": "(abs:\"Reed-Solomon\" OR abs:\"Berlekamp-Massey\" OR abs:\"Welch-Berlekamp\") AND (abs:decoding OR abs:interpolation) AND (cat:cs.IT OR cat:math.IT OR cat:quant-ph OR cat:math.AC OR cat:cs.SC)",
+      "total": 431,
+      "retrieved": 431,
+      "complete": true
+    },
+    {
+      "track": "polynomial_algorithms",
+      "query": "(abs:\"half-gcd\" OR abs:\"half gcd\" OR abs:\"polynomial arithmetic\" OR abs:\"additive FFT\" OR abs:\"subspace polynomial\" OR abs:\"Pad\u00e9 approximation\") AND (cat:cs.SC OR cat:cs.DS OR cat:cs.IT OR cat:math.NA OR cat:math.IT OR cat:math.AC OR cat:quant-ph)",
+      "total": 176,
+      "retrieved": 176,
+      "complete": true
+    },
+    {
+      "track": "bilinear_complexity",
+      "query": "(abs:\"bilinear complexity\" OR abs:\"multiplication tensor\" OR abs:\"tensor rank\" OR abs:\"arithmetic circuit\") AND (abs:\"finite field\" OR abs:\"finite fields\" OR abs:\"characteristic two\" OR abs:\"reversible\")",
+      "total": 81,
+      "retrieved": 81,
+      "complete": true
+    },
+    {
+      "track": "uncompute_synthesis",
+      "query": "cat:quant-ph AND (abs:\"measurement-based uncomputation\" OR abs:\"quantum circuit synthesis\" OR abs:\"reversible pebbling\" OR abs:\"reversible synthesis\" OR abs:\"decoded quantum interferometry\")",
+      "total": 138,
+      "retrieved": 138,
+      "complete": true
+    },
+    {
+      "track": "polynomial_inversion",
+      "query": "(abs:\"polynomial inversion\" OR abs:\"extended Euclidean algorithm\" OR abs:\"Bezout coefficients\" OR abs:\"B\u00e9zout coefficients\" OR abs:\"rational interpolation\" OR abs:\"multipoint evaluation\") AND (cat:cs.SC OR cat:cs.DS OR cat:cs.IT OR cat:math.NA OR cat:math.IT OR cat:math.AC OR cat:quant-ph)",
+      "total": 112,
+      "retrieved": 112,
+      "complete": true
+    },
+    {
+      "track": "algebraic_geometry_q",
+      "query": "(abs:\"algebraic geometry codes\" OR abs:\"Hermitian codes\" OR abs:\"rank-metric\" OR abs:\"function field\") AND (cat:quant-ph OR cat:cs.IT OR cat:math.IT OR cat:math.AG) AND (abs:decoding OR abs:interferometry OR abs:complexity)",
+      "total": 303,
+      "retrieved": 303,
+      "complete": true
+    }
+  ],
+  "unique_ids": 1643,
+  "abstract_words": 262407,
+  "publication_year_range": [
+    "1993",
+    "2026"
+  ],
+  "ranking": "transparent keyword title weight3, abstract weight1, no validated recall"
+}
