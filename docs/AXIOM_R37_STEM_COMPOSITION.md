@@ -139,3 +139,36 @@ production route or general discovery claim. Exact symbolic verification
 is still the only route known here to return correct answers on all
 recorded fixtures. Neural-compositional routing is the meaningful R37
 improvement, not simply more qubits.
+
+## Stronger identical-warm initialization composition controls
+
+Additional exploratory follow-up controls for prior architecture/pretraining
+differences: exactly the same R6 source within each panel, same number of
+trainable parameters (17,355), same primitive-only optimizer schedule and
+sample sequence, same 23 residual channels and exact zero residual
+initialization. Train-only OMP selects individual geometry from the
+primitive answer gradient, with equal search protocol over all three graphs
+and identical 384/128 internal training split. No validation/test samples in
+feature selection; heldout panels already disclosed from earlier experiments.
+
+| Common-warm learned route | depth2 seed 0 | depth2 seed 1 | depth3 seed 0 | depth3 seed 1 |
+|---|---:|---:|---:|---:|
+| Quantum split | 96.68% | **90.20%** | 95.87% | **87.67%** |
+| Classical trig split | 93.06% | 89.89% | 90.18% | 87.36% |
+| Product-state split | **98.11%** | 88.08% | **97.07%** | 85.86% |
+
+This is a narrow positive quantum-vs-trig accuracy observation on both
+initializations but the product control wins seed0 at both depths, and the
+quantum-vs-trig margin on seed1 is only 4/1,326 and 16/5,184 predictions.
+A descriptive paired audit retains wins/losses: seed0 depth2 Q-vs-C
+55 vs 7 discordant correct predictions, depth3 329 vs 34; seed1
+77 vs 73 and 339 vs 323. Posthoc binomial p-values are not corrected for
+family dependence or repeated comparisons, therefore not a new significance
+or physical advantage claim. The preregistered quantum-specific criterion
+remains unmet. This result is consistent with selecting the best structured
+representation per workload instead of insisting on a quantum one.
+
+Six added saved checkpoints plus depth3 receipts and full replay:
+**32 actual trained checkpoints total**, all checkpoint hashes verified,
+full validation/test/OOD NLL and per-family metrics reproduced with zero
+discrepancy. No previous receipts changed.

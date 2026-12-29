@@ -9,7 +9,7 @@ def main():
     base=ROOT/'benchmarks/r37_stem';panels=json.load(gzip.open(ROOT/'benchmarks/coherent_residual_r33/adaptive.json.gz'))['rows']
     raw=dataset();ds=[arrays(q) for q in raw];rows=[]
     for panel_index,panel in enumerate(panels):
-        for kind in ('panel','composed'):
+        for kind in ('panel','composed','common-composed'):
             path=base/f'{kind}{panel_index}';rec=json.loads((path/'receipt.json').read_text());rr=rec['rows'][0]
             assert rr['folder']==panel['folder']
             for row in rr['arms']:
@@ -17,7 +17,7 @@ def main():
                 if arm.startswith('common-'):m,source,*_=from_common(panel,arm,rr['discovery'])
                 else:m,source,*_=from_archived(panel,arm)
                 assert sha(source)==row['source_sha256'];m.w=dict(np.load(checkpoint,allow_pickle=False));errs=[]
-                if kind=='composed':
+                if kind!='panel':
                     table,p=kernel(m);assert hashlib.sha256(table.astype('<f8').tobytes()).hexdigest()==row['kernel_sha256']
                 for name,d,r in zip(('validation','test','ood'),ds[1:],raw[1:]):
                     if kind=='panel':got=eval_model(m,d,r)[0];targets=[(got,row[name])]
