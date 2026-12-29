@@ -1,0 +1,219 @@
+{
+  "selected": "R38-cross2-60checks-fused",
+  "panel": [
+    {
+      "p": 0.002,
+      "arms": [
+        {
+          "arm": "R18-cross2-isolated",
+          "p": 0.002,
+          "failures": 18,
+          "shots": 4000,
+          "rate": 0.0045,
+          "wilson_95": [
+            0.0028484168010197756,
+            0.007102391499074396
+          ],
+          "decode_seconds": 14.734560566000027,
+          "resources": {
+            "extraction_ticks": 30,
+            "total_wires": 128,
+            "cnot": 1536,
+            "prep": 192,
+            "idle": 384,
+            "readout": 192,
+            "merge_read_reset": 0,
+            "final_data_readout": 64
+          }
+        },
+        {
+          "arm": "IBM-BB72-isolated",
+          "p": 0.002,
+          "failures": 4,
+          "shots": 4000,
+          "rate": 0.001,
+          "wilson_95": [
+            0.00038894703739082324,
+            0.0025685773657312607
+          ],
+          "decode_seconds": 8.218461531000003,
+          "resources": {
+            "extraction_ticks": 27,
+            "total_wires": 144,
+            "cnot": 1296,
+            "prep": 216,
+            "idle": 648,
+            "readout": 216,
+            "merge_read_reset": 0,
+            "final_data_readout": 72
+          }
+        },
+        {
+          "arm": "R38-BB72-fused",
+          "p": 0.002,
+          "failures": 9,
+          "shots": 4000,
+          "rate": 0.00225,
+          "wilson_95": [
+            0.0011842040470210458,
+            0.0042709217478767835
+          ],
+          "decode_seconds": 7.323665017999986,
+          "resources": {
+            "prep": 216,
+            "idle": 432,
+            "cnot": 1296,
+            "readout": 216,
+            "final_data_readout": 72,
+            "extraction_ticks": 25,
+            "total_wires": 144
+          }
+        },
+        {
+          "arm": "R38-cross2-60checks-fused",
+          "p": 0.002,
+          "failures": 10,
+          "shots": 4000,
+          "rate": 0.0025,
+          "wilson_95": [
+            0.0013585429450181778,
+            0.004596103128234802
+          ],
+          "decode_seconds": 13.613921426000047,
+          "resources": {
+            "prep": 180,
+            "idle": 288,
+            "cnot": 1440,
+            "readout": 180,
+            "merge_read_reset": 120,
+            "final_data_readout": 64,
+            "extraction_ticks": 28,
+            "total_wires": 124
+          }
+        }
+      ]
+    },
+    {
+      "p": 0.005,
+      "arms": [
+        {
+          "arm": "R18-cross2-isolated",
+          "p": 0.005,
+          "failures": 364,
+          "shots": 2000,
+          "rate": 0.182,
+          "wilson_95": [
+            0.16570477058207264,
+            0.19951447148880416
+          ],
+          "decode_seconds": 70.51004095200005,
+          "resources": {
+            "extraction_ticks": 30,
+            "total_wires": 128,
+            "cnot": 1536,
+            "prep": 192,
+            "idle": 384,
+            "readout": 192,
+            "merge_read_reset": 0,
+            "final_data_readout": 64
+          }
+        },
+        {
+          "arm": "IBM-BB72-isolated",
+          "p": 0.005,
+          "failures": 121,
+          "shots": 2000,
+          "rate": 0.0605,
+          "wilson_95": [
+            0.05086998931063991,
+            0.0718150952495814
+          ],
+          "decode_seconds": 23.10841640700005,
+          "resources": {
+            "extraction_ticks": 27,
+            "total_wires": 144,
+            "cnot": 1296,
+            "prep": 216,
+            "idle": 648,
+            "readout": 216,
+            "merge_read_reset": 0,
+            "final_data_readout": 72
+          }
+        },
+        {
+          "arm": "R38-BB72-fused",
+          "p": 0.005,
+          "failures": 110,
+          "shots": 2000,
+          "rate": 0.055,
+          "wilson_95": [
+            0.04583478836864504,
+            0.06587138371167006
+          ],
+          "decode_seconds": 25.49311723400001,
+          "resources": {
+            "prep": 216,
+            "idle": 432,
+            "cnot": 1296,
+            "readout": 216,
+            "final_data_readout": 72,
+            "extraction_ticks": 25,
+            "total_wires": 144
+          }
+        },
+        {
+          "arm": "R38-cross2-60checks-fused",
+          "p": 0.005,
+          "failures": 238,
+          "shots": 2000,
+          "rate": 0.119,
+          "wilson_95": [
+            0.10553480426223787,
+            0.13392598576607684
+          ],
+          "decode_seconds": 62.07196358800002,
+          "resources": {
+            "prep": 180,
+            "idle": 288,
+            "cnot": 1440,
+            "readout": 180,
+            "merge_read_reset": 120,
+            "final_data_readout": 64,
+            "extraction_ticks": 28,
+            "total_wires": 124
+          }
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "p": 0.002,
+      "candidate": "R38-cross2-60checks-fused",
+      "base": "R18-cross2-isolated",
+      "fisher_p": 0.184162547228609,
+      "holm_adjusted_p": 0.368325094457218
+    },
+    {
+      "p": 0.002,
+      "candidate": "R38-cross2-60checks-fused",
+      "base": "R38-BB72-fused",
+      "fisher_p": 1.0,
+      "holm_adjusted_p": 1.0
+    },
+    {
+      "p": 0.005,
+      "candidate": "R38-cross2-60checks-fused",
+      "base": "R18-cross2-isolated",
+      "fisher_p": 2.9531900144096157e-08,
+      "holm_adjusted_p": 8.859570043228847e-08
+    },
+    {
+      "p": 0.005,
+      "candidate": "R38-cross2-60checks-fused",
+      "base": "R38-BB72-fused",
+      "fisher_p": 6.047046649428032e-13,
+      "holm_adjusted_p": 2.4188186597712128e-12
+    }
+  ]
+}

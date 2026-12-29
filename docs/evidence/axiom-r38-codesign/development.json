@@ -1,0 +1,71 @@
+{
+  "rows": [
+    {
+      "arm": "R38-cross2-fused",
+      "p": 0.005,
+      "failures": 111,
+      "shots": 800,
+      "rate": 0.13875,
+      "wilson_95": [
+        0.1165170579037789,
+        0.16443568015482207
+      ],
+      "decode_seconds": 22.398880469999995,
+      "resources": {
+        "prep": 192,
+        "idle": 192,
+        "cnot": 1536,
+        "readout": 192,
+        "merge_read_reset": 128,
+        "final_data_readout": 64,
+        "extraction_ticks": 28,
+        "total_wires": 128
+      }
+    },
+    {
+      "arm": "R38-cross2-56checks-fused",
+      "p": 0.005,
+      "failures": 95,
+      "shots": 800,
+      "rate": 0.11875,
+      "wilson_95": [
+        0.09813489199686798,
+        0.14300900110996
+      ],
+      "decode_seconds": 20.36236545600002,
+      "resources": {
+        "prep": 168,
+        "idle": 384,
+        "cnot": 1344,
+        "readout": 168,
+        "merge_read_reset": 112,
+        "final_data_readout": 64,
+        "extraction_ticks": 28,
+        "total_wires": 120
+      }
+    },
+    {
+      "arm": "R38-cross2-60checks-fused",
+      "p": 0.005,
+      "failures": 82,
+      "shots": 800,
+      "rate": 0.1025,
+      "wilson_95": [
+        0.08334645066294645,
+        0.12545275592056604
+      ],
+      "decode_seconds": 20.021373081000092,
+      "resources": {
+        "prep": 180,
+        "idle": 288,
+        "cnot": 1440,
+        "readout": 180,
+        "merge_read_reset": 120,
+        "final_data_readout": 64,
+        "extraction_ticks": 28,
+        "total_wires": 124
+      }
+    }
+  ],
+  "selected": "R38-cross2-60checks-fused"
+}
