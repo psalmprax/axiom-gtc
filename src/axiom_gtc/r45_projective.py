@@ -315,6 +315,12 @@ def simulate_lanes(inputs,width,gates,seed=4511,initial_classical=None):
             x,y=q;mask=0
             for a,b in c:mask^=cb[a]&cb[b]
             phase^=mask&bits[x]&bits[y]
+        elif o in ('BIT_STORE0','BIT_STORE1','BIT_INVERT'):
+            if q or len(c) not in (1,2):raise ValueError('classical bit operation')
+            target=c[0];mask=allones if len(c)==1 else cb[c[1]]
+            if o=='BIT_INVERT':cb[target]=cb.get(target,0)^mask
+            elif o=='BIT_STORE0':cb[target]=cb.get(target,0)&~mask
+            else:cb[target]=cb.get(target,0)|mask
         elif o=='CZ':x,y=q;phase^=bits[x]&bits[y]
         else:raise ValueError(o)
     out=[sum(((v>>i)&1)<<j for j,v in enumerate(bits)) for i in range(len(inputs))]
