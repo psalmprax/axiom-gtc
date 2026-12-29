@@ -46,3 +46,37 @@ Admission requires certified interval width <=2e-8 and agreement within
 1e-8 of available independent references. Compare measured time, admitted
 readout count, logical entries and modeled factor operations. A slower or
 refused case is not a speedup. No universal superiority claim.
+
+## B: deterministic affine constraint quotient (after frozen A, before B)
+
+A preserves 128/144 frozen readouts and wins 16/19 jointly complete cases.
+Dense non-tree refusals remain. A rolling trace introduces deterministic
+XOR equations that can be solved symbolically before numeric contraction.
+B eliminates unary/binary equations and low-growth ternary/quaternary
+equations using a fixed structural table-cost rule. Verify the resulting
+affine substitution and independent rank of eliminated constraints; retained
+factor literals must reconstruct from the original trace. This is a true
+bijection of satisfying histories, not postselection. Try this chart first
+on groups with more than 32 genuine branch choices. Keep A for small groups
+and as fallback when B refuses; compare all original/new cases without
+discarding losses. Holdout seeds remain 39100..39105 untouched.
+
+B also uses an exact compact causal wire chart. For a group whose reduced
+wire domain is <=8, try the existing certified untruncated shared affine
+state/correlation algorithm first; for larger groups use it only after
+Pauli separator refusal (subject to the same table cap and aggregate
+per-query work allowance). This does not claim a new statevector method:
+it is a complementary existing certified representation. A limited
+coherent separator cutset (<=4 sliced history variables) may sum all
+2^k fixed-bit slices when a relaxed plan is near the cap. Total slice
+work is preflighted; there is no dropped history or stochastic approximation.
+
+Pre-panel B policy fixed from structural diagnostics (not holdout): compact
+wire charts <=12 may use the affine route only if rank <=10 and modeled
+work <=100,000. For larger/high-branch compact graphs (<=16 wires) with at
+least as many distinct native entangler edges as wires, use the bounded
+shared affine route before expensive separator planning. Tree-like groups
+keep sparse quotient priority. Report actual chosen representation and
+allocated logical coefficient entries separately, including the additional
+slice result storage. This prevents a cheap tree separator from being
+unconditionally replaced with a dense state chart.

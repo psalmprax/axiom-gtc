@@ -141,9 +141,7 @@ def verify_shared_chart(m,rows,repl,free,valid,B):
     # equations after substitutions on ALL original rows.
     bad=0
     for row in rows:bad|=_sub(row,repl)[1]
-    return len(rank)+len(free)==m_original(repl) and valid==((1<<B)-1)^bad
-
-def m_original(repl):return len(repl)
+    return len(rank)+len(free)==len(repl) and valid==(((1<<B)-1)^bad)
 
 def _chart(t,B,high):
     piv={};witness={};valid=(1<<B)-1
@@ -277,6 +275,7 @@ def _audit(g,p,max_live,max_work):
     active={i:(s.scope,s.labels) for i,s in enumerate(g.specs)}
     def size(sc,map):return (max(map)+1)*(1<<len(sc))
     live=sum(size(*v) for v in active.values());peak_live=live;peak_table=0;work=0;unshared=0
+    factor_peak=live;unshared_live=sum(g.B*(1<<len(sc)) for sc,_ in active.values());unshared_peak=unshared_live;unshared_factor_peak=unshared_live
     cert=[]
     for q,ids,output,union,out,_ in p.operations:
         joined=active[ids[0]][1]
@@ -284,9 +283,12 @@ def _audit(g,p,max_live,max_work):
             joined,_,_=_join_maps(joined,active[j][1])
         actual=size(union,joined);work+=actual*len(ids);unshared+=g.B*(1<<len(union))*len(ids)
         peak_table=max(peak_table,actual);peak_live=max(peak_live,live+actual+size(out,joined))
+        factor_peak=max(factor_peak,live+size(out,joined));unshared_factor_peak=max(unshared_factor_peak,unshared_live+g.B*(1<<len(out)))
+        unshared_peak=max(unshared_peak,unshared_live+g.B*((1<<len(union))+(1<<len(out))))
         if peak_live>max_live or work>max_work:raise SeparatorLimit("class-expanded live/work cap")
-        for j in ids:live-=size(*active.pop(j))
-        active[output]=(out,joined);live+=size(out,joined)
+        for j in ids:
+            item=active.pop(j);live-=size(*item);unshared_live-=g.B*(1<<len(item[0]))
+        active[output]=(out,joined);live+=size(out,joined);unshared_live+=g.B*(1<<len(out))
         cert.append((q,joined))
     joined=(0,)*g.B
     for j in p.residual:joined,_,_=_join_maps(joined,active[j][1])
@@ -297,7 +299,8 @@ def _audit(g,p,max_live,max_work):
         if any(s.signatures[s.labels[j]] != tuple((b>>j)&1 for _,b in s.lits)+((s.param[j],) if s.kind=="iphase" else ()) for j in range(g.B)):
             raise AssertionError("query-class certificate")
     return dict(peak_live_entries=peak_live,peak_table_entries=peak_table,estimated_ring_products=work,
-                independent_batch_products=unshared,classes_final=max(joined)+1,
+                independent_batch_products=unshared,peak_factor_entries=factor_peak,
+                independent_batch_peak_live=unshared_peak,independent_batch_peak_factors=unshared_factor_peak,classes_final=max(joined)+1,
                 partition_certificate=sha256(json.dumps(cert,separators=(",",":")).encode()).hexdigest())
 
 def _join_values(a,am,b,bm):
@@ -361,7 +364,7 @@ def _joint(n,norm,queries,basis,max_table,max_live,max_work,tolerance):
     return rows,metrics
 
 def observables_shared_flow(n,gates,observables,*,basis=0,max_table_entries=1<<16,
-                           max_live_entries=1<<19,max_work=12_000_000,tolerance=1e-8,max_group=12):
+                           max_live_entries=1<<19,max_work=12_000_000,tolerance=1e-8,max_group=12,_engine=None):
     """Bounded explicit shared route; each failed query falls back to R38.
 
     Work/live caps apply to each proposed joint group or fallback scalar,
@@ -384,9 +387,10 @@ def observables_shared_flow(n,gates,observables,*,basis=0,max_table_entries=1<<1
                          estimated_ring_products=v.get("estimated_ring_products",0)))
     def execute(group):
         nonlocal shared
-        if len(group)==1:scalar(group[0]);return
+        if len(group)==1 and _engine is None:scalar(group[0]);return
         union=reduce(int.__or__,(cones[j] for j in group),0);sub=tuple(norm[j] for j in _bits(union))
-        data,stats=_joint(n,sub,[ordered[j] for j in group],basis,max_table_entries,max_live_entries,max_work,tolerance)
+        engine=_joint if _engine is None else _engine
+        data,stats=engine(n,sub,[ordered[j] for j in group],basis,max_table_entries,max_live_entries,max_work,tolerance)
         attempts.append(dict(route="joint",queries=len(group),admitted=sum(r["admitted"] for r in data) if data else 0,
             retained_gates=len(sub),**{k:v for k,v in stats.items() if k!="queries"}))
         if data is None:
@@ -394,7 +398,9 @@ def observables_shared_flow(n,gates,observables,*,basis=0,max_table_entries=1<<1
             for j in group:scalar(j)
             return
         for j,v in zip(group,data):
-            if v["admitted"]:rows[j]=v;shared+=1
+            if v["admitted"]:
+                rows[j]=v
+                if len(group)>1:shared+=1
             else:scalar(j)
     for group in groups:execute(group)
     mapping={q:rows[j] for j,q in enumerate(ordered)}
