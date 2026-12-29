@@ -1,0 +1,1628 @@
+{
+  "panels": [
+    {
+      "panel": 0,
+      "weight_sha256": "6dbf71148dcd4b7aac8aebbe1b630617eab9e3778c681d0117f5549acf2059b9",
+      "holdout_sha256": "f23294e83b1e71862278ff071cc46411d6e45542a90ea22adc75ede374841a3b",
+      "dose": [
+        {
+          "eta": 1.0,
+          "metrics": {
+            "words": 1536,
+            "word_hits": 1333,
+            "bit_hits": 4400,
+            "nll_sum": 543.1109600804318,
+            "word_accuracy": 0.8678385416666666,
+            "bit_accuracy": 0.9548611111111112,
+            "nll": 0.3535878646356978
+          }
+        },
+        {
+          "eta": 0.9,
+          "metrics": {
+            "words": 1536,
+            "word_hits": 1297,
+            "bit_hits": 4360,
+            "nll_sum": 637.6390849114449,
+            "word_accuracy": 0.8444010416666666,
+            "bit_accuracy": 0.9461805555555556,
+            "nll": 0.41512961257255526
+          }
+        },
+        {
+          "eta": 0.75,
+          "metrics": {
+            "words": 1536,
+            "word_hits": 1202,
+            "bit_hits": 4220,
+            "nll_sum": 910.9773349239372,
+            "word_accuracy": 0.7825520833333334,
+            "bit_accuracy": 0.9157986111111112,
+            "nll": 0.5930842024244383
+          }
+        },
+        {
+          "eta": 0.5,
+          "metrics": {
+            "words": 1536,
+            "word_hits": 1003,
+            "bit_hits": 3904,
+            "nll_sum": 1365.9548491844175,
+            "word_accuracy": 0.6529947916666666,
+            "bit_accuracy": 0.8472222222222222,
+            "nll": 0.8892935216044385
+          }
+        },
+        {
+          "eta": 0.25,
+          "metrics": {
+            "words": 1536,
+            "word_hits": 926,
+            "bit_hits": 3810,
+            "nll_sum": 1591.486778046119,
+            "word_accuracy": 0.6028645833333334,
+            "bit_accuracy": 0.8268229166666666,
+            "nll": 1.0361242044571088
+          }
+        },
+        {
+          "eta": 0.0,
+          "metrics": {
+            "words": 1536,
+            "word_hits": 902,
+            "bit_hits": 3777,
+            "nll_sum": 1660.8025941460828,
+            "word_accuracy": 0.5872395833333334,
+            "bit_accuracy": 0.8196614583333334,
+            "nll": 1.0812516888971893
+          }
+        }
+      ],
+      "info": {
+        "E": [
+          {
+            "entropy_total": -6.406853007629837e-16,
+            "entropy_A": 0.5623482936359504,
+            "entropy_B": 0.562348293635951,
+            "purity_total": 1.0000000000000004,
+            "purity_A": 0.7771218709498321,
+            "mutual_information": 1.1246965872719021,
+            "logarithmic_negativity": 0.8382515291497619,
+            "min_partial_transpose_eigenvalue": -0.3317583002449647,
+            "correct_bit_probability": 0.9999143832672381
+          },
+          {
+            "entropy_total": 3.2034265038149176e-16,
+            "entropy_A": 0.31523346521799905,
+            "entropy_B": 0.31523346521800155,
+            "purity_total": 0.9999999999999997,
+            "purity_A": 0.9119483323047315,
+            "mutual_information": 0.6304669304360003,
+            "logarithmic_negativity": 0.7533708775719358,
+            "min_partial_transpose_eigenvalue": -0.16046903005785412,
+            "correct_bit_probability": 0.9999343615852834
+          },
+          {
+            "entropy_total": -9.610279511444756e-16,
+            "entropy_A": 0.2958064204058075,
+            "entropy_B": 0.2958064204058083,
+            "purity_total": 1.000000000000002,
+            "purity_A": 0.9032860507354089,
+            "mutual_information": 0.5916128408116168,
+            "logarithmic_negativity": 0.5973866020734262,
+            "min_partial_transpose_eigenvalue": -0.21830364493339222,
+            "correct_bit_probability": 0.9999927689083281
+          },
+          {
+            "entropy_total": 1.6017132519074586e-16,
+            "entropy_A": 0.7003936308102388,
+            "entropy_B": 0.7003936308102394,
+            "purity_total": 0.9999999999999988,
+            "purity_A": 0.7000059356445225,
+            "mutual_information": 1.400787261620478,
+            "logarithmic_negativity": 0.9303985555224746,
+            "min_partial_transpose_eigenvalue": -0.38544952983311426,
+            "correct_bit_probability": 0.9999652966279827
+          },
+          {
+            "entropy_total": -9.610279511444756e-16,
+            "entropy_A": 0.5891349726122338,
+            "entropy_B": 0.5891349726122339,
+            "purity_total": 1.0000000000000009,
+            "purity_A": 0.8090676122275333,
+            "mutual_information": 1.1782699452244687,
+            "logarithmic_negativity": 1.0498565311829937,
+            "min_partial_transpose_eigenvalue": -0.24867261066339777,
+            "correct_bit_probability": 0.9999600229448768
+          },
+          {
+            "entropy_total": 8.008566259537292e-16,
+            "entropy_A": 0.26005313227632354,
+            "entropy_B": 0.26005313227632376,
+            "purity_total": 0.9999999999999992,
+            "purity_A": 0.9160212003563731,
+            "mutual_information": 0.5201062645526465,
+            "logarithmic_negativity": 0.5020737457222904,
+            "min_partial_transpose_eigenvalue": -0.20490040316819638,
+            "correct_bit_probability": 0.9994146796337299
+          },
+          {
+            "entropy_total": 3.2034265038149176e-16,
+            "entropy_A": 0.30692209461736597,
+            "entropy_B": 0.3069220946173658,
+            "purity_total": 0.9999999999999994,
+            "purity_A": 0.8976466612031017,
+            "mutual_information": 0.6138441892347314,
+            "logarithmic_negativity": 0.5926782384278038,
+            "min_partial_transpose_eigenvalue": -0.22536394231893164,
+            "correct_bit_probability": 0.9372016638737244
+          },
+          {
+            "entropy_total": 1.601713251907458e-15,
+            "entropy_A": 0.2631590246458312,
+            "entropy_B": 0.2631590246458323,
+            "purity_total": 0.9999999999999987,
+            "purity_A": 0.9148237522799714,
+            "mutual_information": 0.5263180492916619,
+            "logarithmic_negativity": 0.5117428520499896,
+            "min_partial_transpose_eigenvalue": -0.2063165719822426,
+            "correct_bit_probability": 0.9995719471295912
+          },
+          {
+            "entropy_total": -3.2034265038149176e-16,
+            "entropy_A": 0.488635553619473,
+            "entropy_B": 0.48863555361947325,
+            "purity_total": 1.0000000000000004,
+            "purity_A": 0.8100169068156823,
+            "mutual_information": 0.9772711072389465,
+            "logarithmic_negativity": 0.6954795587798245,
+            "min_partial_transpose_eigenvalue": -0.3082055793498167,
+            "correct_bit_probability": 0.9371822518223718
+          },
+          {
+            "entropy_total": -9.610279511444756e-16,
+            "entropy_A": 0.11076300826562596,
+            "entropy_B": 0.11076300826562381,
+            "purity_total": 1.0000000000000002,
+            "purity_A": 0.9710183501160925,
+            "mutual_information": 0.22152601653125073,
+            "logarithmic_negativity": 0.3223421002413851,
+            "min_partial_transpose_eigenvalue": -0.1203139928868617,
+            "correct_bit_probability": 0.9995899311187187
+          },
+          {
+            "entropy_total": 3.2034265038149176e-16,
+            "entropy_A": 0.3096239383142755,
+            "entropy_B": 0.30962393831427515,
+            "purity_total": 0.9999999999999991,
+            "purity_A": 0.8950778890815532,
+            "mutual_information": 0.6192478766285503,
+            "logarithmic_negativity": 0.5523250279104259,
+            "min_partial_transpose_eigenvalue": -0.2290257057567297,
+            "correct_bit_probability": 0.999618194894319
+          },
+          {
+            "entropy_total": -6.406853007629837e-16,
+            "entropy_A": 0.39631049068954527,
+            "entropy_B": 0.3963104906895444,
+            "purity_total": 1.0000000000000013,
+            "purity_A": 0.8710026208338174,
+            "mutual_information": 0.7926209813790903,
+            "logarithmic_negativity": 0.7907989154911748,
+            "min_partial_transpose_eigenvalue": -0.23995131659263197,
+            "correct_bit_probability": 0.9977901647462808
+          },
+          {
+            "entropy_total": 6.406853007629834e-16,
+            "entropy_A": 0.26122034988819703,
+            "entropy_B": 0.2612203498881972,
+            "purity_total": 0.9999999999999993,
+            "purity_A": 0.9300481218568291,
+            "mutual_information": 0.5224406997763935,
+            "logarithmic_negativity": 0.6809729305299339,
+            "min_partial_transpose_eigenvalue": -0.13935675893466937,
+            "correct_bit_probability": 0.9999944224705987
+          },
+          {
+            "entropy_total": -6.406853007629837e-16,
+            "entropy_A": 0.7354687967654607,
+            "entropy_B": 0.7354687967654608,
+            "purity_total": 1.0000000000000009,
+            "purity_A": 0.6875933753696395,
+            "mutual_information": 1.4709375935309221,
+            "logarithmic_negativity": 0.9991369161640946,
+            "min_partial_transpose_eigenvalue": -0.3906147648787966,
+            "correct_bit_probability": 0.999896250652819
+          },
+          {
+            "entropy_total": 3.2034265038149176e-16,
+            "entropy_A": 0.20025235027200686,
+            "entropy_B": 0.20025235027200647,
+            "purity_total": 0.9999999999999993,
+            "purity_A": 0.9425883970589681,
+            "mutual_information": 0.400504700544013,
+            "logarithmic_negativity": 0.5150744573418201,
+            "min_partial_transpose_eigenvalue": -0.16539544792826621,
+            "correct_bit_probability": 0.9999528206145354
+          },
+          {
+            "entropy_total": 9.61027951144475e-16,
+            "entropy_A": 0.2111786230603468,
+            "entropy_B": 0.2111786230603464,
+            "purity_total": 0.9999999999999984,
+            "purity_A": 0.9439239350423444,
+            "mutual_information": 0.42235724612069225,
+            "logarithmic_negativity": 0.589214418491574,
+            "min_partial_transpose_eigenvalue": -0.14671491946377455,
+            "correct_bit_probability": 0.996086042510788
+          }
+        ],
+        "C": [
+          {
+            "entropy_total": 4.634937757715874,
+            "entropy_A": 1.6049203086190682,
+            "entropy_B": 3.0300174490968055,
+            "purity_total": 0.07110431688182327,
+            "purity_A": 0.41978641167456776,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": 3.203426503814917e-16,
+            "min_partial_transpose_eigenvalue": 3.973613828966464e-09,
+            "correct_bit_probability": 0.995284028907901
+          },
+          {
+            "entropy_total": 4.422416426038294,
+            "entropy_A": 1.9063207903056791,
+            "entropy_B": 2.5160956357326145,
+            "purity_total": 0.07892459553273905,
+            "purity_A": 0.2878254932581963,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -4.805139755722377e-16,
+            "min_partial_transpose_eigenvalue": 1.3333775681561964e-11,
+            "correct_bit_probability": 0.9993733145906962
+          },
+          {
+            "entropy_total": 5.21424188052726,
+            "entropy_A": 2.4418070839453363,
+            "entropy_B": 2.7724347965819227,
+            "purity_total": 0.05398625507558424,
+            "purity_A": 0.2670036115343244,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": 1.2813706015259665e-15,
+            "min_partial_transpose_eigenvalue": 4.801448672783324e-07,
+            "correct_bit_probability": 0.9999967381549619
+          },
+          {
+            "entropy_total": 5.644885804669359,
+            "entropy_A": 3.12007935943127,
+            "entropy_B": 2.524806445238089,
+            "purity_total": 0.03536719436369693,
+            "purity_A": 0.14418445323073362,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -8.008566259537297e-16,
+            "min_partial_transpose_eigenvalue": 1.0518289694455387e-06,
+            "correct_bit_probability": 0.9999512887534713
+          },
+          {
+            "entropy_total": 5.831910114457578,
+            "entropy_A": 2.730900379818752,
+            "entropy_B": 3.1010097346388252,
+            "purity_total": 0.035856263124543306,
+            "purity_A": 0.22022597882728845,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": 3.203426503814917e-16,
+            "min_partial_transpose_eigenvalue": 3.034803747722871e-06,
+            "correct_bit_probability": 0.9995789349356728
+          },
+          {
+            "entropy_total": 5.321765276772181,
+            "entropy_A": 2.9472810257124893,
+            "entropy_B": 2.374484251059692,
+            "purity_total": 0.04080402138696142,
+            "purity_A": 0.16885465246370263,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -9.610279511444756e-16,
+            "min_partial_transpose_eigenvalue": 7.829099949739372e-09,
+            "correct_bit_probability": 0.9961443706165085
+          },
+          {
+            "entropy_total": 4.871945046197554,
+            "entropy_A": 2.0192602415861676,
+            "entropy_B": 2.8526848046113873,
+            "purity_total": 0.06642634154053606,
+            "purity_A": 0.3332573035017686,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -4.805139755722377e-16,
+            "min_partial_transpose_eigenvalue": 3.27528678384418e-08,
+            "correct_bit_probability": 0.29233251884383354
+          },
+          {
+            "entropy_total": 4.949943586693638,
+            "entropy_A": 3.11662256774488,
+            "entropy_B": 1.8333210189487588,
+            "purity_total": 0.05469396328976041,
+            "purity_A": 0.14782950361308775,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": -1.1211992763352217e-15,
+            "min_partial_transpose_eigenvalue": 2.49488507146162e-08,
+            "correct_bit_probability": 0.9987713128478483
+          },
+          {
+            "entropy_total": 4.832995946145945,
+            "entropy_A": 2.619250042246917,
+            "entropy_B": 2.213745903899028,
+            "purity_total": 0.0631153103867561,
+            "purity_A": 0.22423653599086704,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": 3.203426503814917e-16,
+            "min_partial_transpose_eigenvalue": 6.53392624927454e-08,
+            "correct_bit_probability": 0.943635842837145
+          },
+          {
+            "entropy_total": 5.8847457682419995,
+            "entropy_A": 3.8875563615486155,
+            "entropy_B": 1.997189406693384,
+            "purity_total": 0.02612354439698228,
+            "purity_A": 0.07252882490367374,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": 0.0,
+            "min_partial_transpose_eigenvalue": 1.2152979845636633e-07,
+            "correct_bit_probability": 0.9991187630706424
+          },
+          {
+            "entropy_total": 4.606558502331511,
+            "entropy_A": 2.590493856407311,
+            "entropy_B": 2.0160646459242013,
+            "purity_total": 0.0680322430859562,
+            "purity_A": 0.20588874766762547,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": -8.008566259537297e-16,
+            "min_partial_transpose_eigenvalue": 4.1537168087397295e-10,
+            "correct_bit_probability": 0.9955804955806252
+          },
+          {
+            "entropy_total": 5.220147494030387,
+            "entropy_A": 2.043190376067936,
+            "entropy_B": 3.1769571179624503,
+            "purity_total": 0.05785499994667884,
+            "purity_A": 0.3654488495597784,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": 6.406853007629834e-16,
+            "min_partial_transpose_eigenvalue": 4.125300664855742e-07,
+            "correct_bit_probability": 0.8830769906913928
+          },
+          {
+            "entropy_total": 4.9395540660023265,
+            "entropy_A": 2.4280171984773804,
+            "entropy_B": 2.5115368675249465,
+            "purity_total": 0.06799924285834881,
+            "purity_A": 0.2743818608986065,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -6.406853007629837e-16,
+            "min_partial_transpose_eigenvalue": 1.6760352562075198e-07,
+            "correct_bit_probability": 0.9999906794845103
+          },
+          {
+            "entropy_total": 4.941357296196078,
+            "entropy_A": 1.7611426623263828,
+            "entropy_B": 3.180214633869694,
+            "purity_total": 0.05888429484308102,
+            "purity_A": 0.38397834792831637,
+            "mutual_information": -1.7763568394002505e-15,
+            "logarithmic_negativity": 3.203426503814917e-16,
+            "min_partial_transpose_eigenvalue": 5.276268802228383e-09,
+            "correct_bit_probability": 0.9965801784413304
+          },
+          {
+            "entropy_total": 4.192064493693587,
+            "entropy_A": 1.577198310360776,
+            "entropy_B": 2.6148661833328104,
+            "purity_total": 0.09486140544629507,
+            "purity_A": 0.4709601261154238,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -4.805139755722377e-16,
+            "min_partial_transpose_eigenvalue": 2.1844006650555596e-09,
+            "correct_bit_probability": 0.9911155095103767
+          },
+          {
+            "entropy_total": 5.624651455211437,
+            "entropy_A": 2.0606016506713667,
+            "entropy_B": 3.5640498045400717,
+            "purity_total": 0.03461178252489,
+            "purity_A": 0.3399213388696948,
+            "mutual_information": 1.7763568394002505e-15,
+            "logarithmic_negativity": -1.6017132519074597e-15,
+            "min_partial_transpose_eigenvalue": 1.1130905247649397e-06,
+            "correct_bit_probability": 0.9895637791850047
+          }
+        ],
+        "P": [
+          {
+            "entropy_total": -3.2034265038149176e-16,
+            "entropy_A": -1.2813706015259676e-15,
+            "entropy_B": -0.0,
+            "purity_total": 1.0000000000000004,
+            "purity_A": 1.0000000000000004,
+            "mutual_information": -9.61027951144476e-16,
+            "logarithmic_negativity": 1.8579873722126402e-14,
+            "min_partial_transpose_eigenvalue": -6.158280891458062e-16,
+            "correct_bit_probability": 0.9959033365737702
+          },
+          {
+            "entropy_total": -0.0,
+            "entropy_A": -3.2034265038149176e-16,
+            "entropy_B": 6.406853007629834e-16,
+            "purity_total": 0.9999999999999996,
+            "purity_A": 0.9999999999999993,
+            "mutual_information": 3.2034265038149167e-16,
+            "logarithmic_negativity": 2.0501929624415328e-14,
+            "min_partial_transpose_eigenvalue": -9.329455101920702e-16,
+            "correct_bit_probability": 0.9999497838854003
+          },
+          {
+            "entropy_total": -1.2813706015259676e-15,
+            "entropy_A": -1.2813706015259676e-15,
+            "entropy_B": -1.2813706015259676e-15,
+            "purity_total": 1.0000000000000018,
+            "purity_A": 1.0000000000000016,
+            "mutual_information": -1.2813706015259676e-15,
+            "logarithmic_negativity": 1.890021637250789e-14,
+            "min_partial_transpose_eigenvalue": -5.968046835836584e-16,
+            "correct_bit_probability": 0.9999972980066567
+          },
+          {
+            "entropy_total": 3.2034265038149176e-16,
+            "entropy_A": 1.2813706015259665e-15,
+            "entropy_B": 9.61027951144475e-16,
+            "purity_total": 0.9999999999999988,
+            "purity_A": 0.9999999999999984,
+            "mutual_information": 1.9220559022889496e-15,
+            "logarithmic_negativity": 2.1142614925178302e-14,
+            "min_partial_transpose_eigenvalue": -7.758918777180403e-16,
+            "correct_bit_probability": 0.9999117298399067
+          },
+          {
+            "entropy_total": -9.610279511444756e-16,
+            "entropy_A": -6.406853007629837e-16,
+            "entropy_B": -6.406853007629837e-16,
+            "purity_total": 1.0000000000000009,
+            "purity_A": 1.0000000000000007,
+            "mutual_information": -3.2034265038149186e-16,
+            "logarithmic_negativity": 2.0822272274796813e-14,
+            "min_partial_transpose_eigenvalue": -7.396357719850354e-16,
+            "correct_bit_probability": 0.9999862833727148
+          },
+          {
+            "entropy_total": 8.008566259537292e-16,
+            "entropy_A": 4.805139755722375e-16,
+            "entropy_B": 6.406853007629834e-16,
+            "purity_total": 0.9999999999999991,
+            "purity_A": 0.9999999999999989,
+            "mutual_information": 3.2034265038149176e-16,
+            "logarithmic_negativity": 1.6978160470218965e-14,
+            "min_partial_transpose_eigenvalue": -5.61524206570025e-16,
+            "correct_bit_probability": 0.999770285635099
+          },
+          {
+            "entropy_total": 1.121199276335221e-15,
+            "entropy_A": 3.2034265038149176e-16,
+            "entropy_B": 3.2034265038149176e-16,
+            "purity_total": 0.9999999999999994,
+            "purity_A": 0.9999999999999992,
+            "mutual_information": -4.805139755722374e-16,
+            "logarithmic_negativity": 1.6657817819837476e-14,
+            "min_partial_transpose_eigenvalue": -6.000920002963386e-16,
+            "correct_bit_probability": 0.3779925879602835
+          },
+          {
+            "entropy_total": 1.601713251907458e-15,
+            "entropy_A": 1.121199276335221e-15,
+            "entropy_B": 9.61027951144475e-16,
+            "purity_total": 0.9999999999999984,
+            "purity_A": 0.9999999999999987,
+            "mutual_information": 4.80513975572238e-16,
+            "logarithmic_negativity": 1.569678986869301e-14,
+            "min_partial_transpose_eigenvalue": -1.0077866966885141e-15,
+            "correct_bit_probability": 0.9990181398040251
+          },
+          {
+            "entropy_total": 3.2034265038149176e-16,
+            "entropy_A": -9.610279511444756e-16,
+            "entropy_B": -6.406853007629837e-16,
+            "purity_total": 1.0000000000000002,
+            "purity_A": 1.0000000000000002,
+            "mutual_information": -1.922055902288951e-15,
+            "logarithmic_negativity": 1.569678986869301e-14,
+            "min_partial_transpose_eigenvalue": -7.166762223628627e-16,
+            "correct_bit_probability": 0.8560917553570576
+          },
+          {
+            "entropy_total": -0.0,
+            "entropy_A": -3.2034265038149176e-16,
+            "entropy_B": -0.0,
+            "purity_total": 1.0000000000000002,
+            "purity_A": 1.0000000000000002,
+            "mutual_information": -3.2034265038149176e-16,
+            "logarithmic_negativity": 2.1783300225941276e-14,
+            "min_partial_transpose_eigenvalue": -9.435091732063316e-16,
+            "correct_bit_probability": 0.9987627484419317
+          },
+          {
+            "entropy_total": 3.2034265038149176e-16,
+            "entropy_A": 9.61027951144475e-16,
+            "entropy_B": 8.008566259537292e-16,
+            "purity_total": 0.9999999999999992,
+            "purity_A": 0.9999999999999991,
+            "mutual_information": 1.4415419267167122e-15,
+            "logarithmic_negativity": 1.8579873722126402e-14,
+            "min_partial_transpose_eigenvalue": -7.925441961153158e-16,
+            "correct_bit_probability": 0.999726046843773
+          },
+          {
+            "entropy_total": -6.406853007629837e-16,
+            "entropy_A": -3.2034265038149176e-16,
+            "entropy_B": -9.610279511444756e-16,
+            "purity_total": 1.0000000000000013,
+            "purity_A": 1.0000000000000009,
+            "mutual_information": -6.406853007629837e-16,
+            "logarithmic_negativity": 1.9540901673270865e-14,
+            "min_partial_transpose_eigenvalue": -6.655877870592055e-16,
+            "correct_bit_probability": 0.915476664798142
+          },
+          {
+            "entropy_total": 5.832944557097663e-14,
+            "entropy_A": 6.406853007629834e-16,
+            "entropy_B": 6.406853007629834e-16,
+            "purity_total": 0.9999999999999991,
+            "purity_A": 0.9999999999999993,
+            "mutual_information": -5.704807496945067e-14,
+            "logarithmic_negativity": 1.1211992763352168e-14,
+            "min_partial_transpose_eigenvalue": -7.334214861413848e-16,
+            "correct_bit_probability": 0.9999957589049395
+          },
+          {
+            "entropy_total": -1.2813706015259676e-15,
+            "entropy_A": -3.2034265038149176e-16,
+            "entropy_B": -6.406853007629837e-16,
+            "purity_total": 1.0000000000000007,
+            "purity_A": 1.0,
+            "mutual_information": 3.2034265038149206e-16,
+            "logarithmic_negativity": 2.1783300225941276e-14,
+            "min_partial_transpose_eigenvalue": -6.805807519106552e-16,
+            "correct_bit_probability": 0.9965269314739795
+          },
+          {
+            "entropy_total": 6.406853007629834e-16,
+            "entropy_A": 4.805139755722375e-16,
+            "entropy_B": 3.2034265038149176e-16,
+            "purity_total": 0.9999999999999991,
+            "purity_A": 0.9999999999999992,
+            "mutual_information": 1.6017132519074583e-16,
+            "logarithmic_negativity": 1.6978160470218965e-14,
+            "min_partial_transpose_eigenvalue": -7.425035533356442e-16,
+            "correct_bit_probability": 0.9971048775297465
+          },
+          {
+            "entropy_total": 1.601713251907458e-15,
+            "entropy_A": 1.4415419267167124e-15,
+            "entropy_B": 9.61027951144475e-16,
+            "purity_total": 0.9999999999999983,
+            "purity_A": 0.999999999999998,
+            "mutual_information": 8.008566259537295e-16,
+            "logarithmic_negativity": 1.4735761917548547e-14,
+            "min_partial_transpose_eigenvalue": -7.903398500314716e-16,
+            "correct_bit_probability": 0.9839284531963972
+          }
+        ],
+        "D": [
+          {
+            "entropy_total": 4.634937757715874,
+            "entropy_A": 1.6049203086190682,
+            "entropy_B": 3.0300174490968055,
+            "purity_total": 0.07110431688182327,
+            "purity_A": 0.41978641167456776,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": 3.203426503814917e-16,
+            "min_partial_transpose_eigenvalue": 3.973613828966464e-09,
+            "correct_bit_probability": 0.995284028907901
+          },
+          {
+            "entropy_total": 4.422416426038294,
+            "entropy_A": 1.9063207903056791,
+            "entropy_B": 2.5160956357326145,
+            "purity_total": 0.07892459553273905,
+            "purity_A": 0.2878254932581963,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -4.805139755722377e-16,
+            "min_partial_transpose_eigenvalue": 1.3333775681561964e-11,
+            "correct_bit_probability": 0.9993733145906962
+          },
+          {
+            "entropy_total": 5.21424188052726,
+            "entropy_A": 2.4418070839453363,
+            "entropy_B": 2.7724347965819227,
+            "purity_total": 0.05398625507558424,
+            "purity_A": 0.2670036115343244,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": 1.2813706015259665e-15,
+            "min_partial_transpose_eigenvalue": 4.801448672783324e-07,
+            "correct_bit_probability": 0.9999967381549619
+          },
+          {
+            "entropy_total": 5.644885804669359,
+            "entropy_A": 3.12007935943127,
+            "entropy_B": 2.524806445238089,
+            "purity_total": 0.03536719436369693,
+            "purity_A": 0.14418445323073362,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -8.008566259537297e-16,
+            "min_partial_transpose_eigenvalue": 1.0518289694455387e-06,
+            "correct_bit_probability": 0.9999512887534713
+          },
+          {
+            "entropy_total": 5.831910114457578,
+            "entropy_A": 2.730900379818752,
+            "entropy_B": 3.1010097346388252,
+            "purity_total": 0.035856263124543306,
+            "purity_A": 0.22022597882728845,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": 3.203426503814917e-16,
+            "min_partial_transpose_eigenvalue": 3.034803747722871e-06,
+            "correct_bit_probability": 0.9995789349356728
+          },
+          {
+            "entropy_total": 5.321765276772181,
+            "entropy_A": 2.9472810257124893,
+            "entropy_B": 2.374484251059692,
+            "purity_total": 0.04080402138696142,
+            "purity_A": 0.16885465246370263,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -9.610279511444756e-16,
+            "min_partial_transpose_eigenvalue": 7.829099949739372e-09,
+            "correct_bit_probability": 0.9961443706165085
+          },
+          {
+            "entropy_total": 4.871945046197554,
+            "entropy_A": 2.0192602415861676,
+            "entropy_B": 2.8526848046113873,
+            "purity_total": 0.06642634154053606,
+            "purity_A": 0.3332573035017686,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -4.805139755722377e-16,
+            "min_partial_transpose_eigenvalue": 3.27528678384418e-08,
+            "correct_bit_probability": 0.29233251884383354
+          },
+          {
+            "entropy_total": 4.949943586693638,
+            "entropy_A": 3.11662256774488,
+            "entropy_B": 1.8333210189487588,
+            "purity_total": 0.05469396328976041,
+            "purity_A": 0.14782950361308775,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": -1.1211992763352217e-15,
+            "min_partial_transpose_eigenvalue": 2.49488507146162e-08,
+            "correct_bit_probability": 0.9987713128478483
+          },
+          {
+            "entropy_total": 4.832995946145945,
+            "entropy_A": 2.619250042246917,
+            "entropy_B": 2.213745903899028,
+            "purity_total": 0.0631153103867561,
+            "purity_A": 0.22423653599086704,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": 3.203426503814917e-16,
+            "min_partial_transpose_eigenvalue": 6.53392624927454e-08,
+            "correct_bit_probability": 0.943635842837145
+          },
+          {
+            "entropy_total": 5.8847457682419995,
+            "entropy_A": 3.8875563615486155,
+            "entropy_B": 1.997189406693384,
+            "purity_total": 0.02612354439698228,
+            "purity_A": 0.07252882490367374,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": 0.0,
+            "min_partial_transpose_eigenvalue": 1.2152979845636633e-07,
+            "correct_bit_probability": 0.9991187630706424
+          },
+          {
+            "entropy_total": 4.606558502331511,
+            "entropy_A": 2.590493856407311,
+            "entropy_B": 2.0160646459242013,
+            "purity_total": 0.0680322430859562,
+            "purity_A": 0.20588874766762547,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": -8.008566259537297e-16,
+            "min_partial_transpose_eigenvalue": 4.1537168087397295e-10,
+            "correct_bit_probability": 0.9955804955806252
+          },
+          {
+            "entropy_total": 5.220147494030387,
+            "entropy_A": 2.043190376067936,
+            "entropy_B": 3.1769571179624503,
+            "purity_total": 0.05785499994667884,
+            "purity_A": 0.3654488495597784,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": 6.406853007629834e-16,
+            "min_partial_transpose_eigenvalue": 4.125300664855742e-07,
+            "correct_bit_probability": 0.8830769906913928
+          },
+          {
+            "entropy_total": 4.9395540660023265,
+            "entropy_A": 2.4280171984773804,
+            "entropy_B": 2.5115368675249465,
+            "purity_total": 0.06799924285834881,
+            "purity_A": 0.2743818608986065,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -6.406853007629837e-16,
+            "min_partial_transpose_eigenvalue": 1.6760352562075198e-07,
+            "correct_bit_probability": 0.9999906794845103
+          },
+          {
+            "entropy_total": 4.941357296196078,
+            "entropy_A": 1.7611426623263828,
+            "entropy_B": 3.180214633869694,
+            "purity_total": 0.05888429484308102,
+            "purity_A": 0.38397834792831637,
+            "mutual_information": -1.7763568394002505e-15,
+            "logarithmic_negativity": 3.203426503814917e-16,
+            "min_partial_transpose_eigenvalue": 5.276268802228383e-09,
+            "correct_bit_probability": 0.9965801784413304
+          },
+          {
+            "entropy_total": 4.192064493693587,
+            "entropy_A": 1.577198310360776,
+            "entropy_B": 2.6148661833328104,
+            "purity_total": 0.09486140544629507,
+            "purity_A": 0.4709601261154238,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -4.805139755722377e-16,
+            "min_partial_transpose_eigenvalue": 2.1844006650555596e-09,
+            "correct_bit_probability": 0.9911155095103767
+          },
+          {
+            "entropy_total": 5.624651455211437,
+            "entropy_A": 2.0606016506713667,
+            "entropy_B": 3.5640498045400717,
+            "purity_total": 0.03461178252489,
+            "purity_A": 0.3399213388696948,
+            "mutual_information": 1.7763568394002505e-15,
+            "logarithmic_negativity": -1.6017132519074597e-15,
+            "min_partial_transpose_eigenvalue": 1.1130905247649397e-06,
+            "correct_bit_probability": 0.9895637791850047
+          }
+        ]
+      },
+      "primitive_prompt_indices": [
+        159,
+        52,
+        418,
+        349,
+        21,
+        26,
+        978,
+        771,
+        984,
+        3,
+        1130,
+        1097,
+        914,
+        180,
+        620,
+        754
+      ],
+      "descriptive_entropy_vs_probability_delta_correlation": -0.09781316655905115
+    },
+    {
+      "panel": 1,
+      "weight_sha256": "d4944d3261b789d565133fa507d30523da22d9e826f2dcf31408dd5ab5991c38",
+      "holdout_sha256": "3f4c6c9260414c4400a2bb862447b39813d7954602ef7110ca766c1965afddaf",
+      "dose": [
+        {
+          "eta": 1.0,
+          "metrics": {
+            "words": 1536,
+            "word_hits": 810,
+            "bit_hits": 3873,
+            "nll_sum": 1224.6429863691772,
+            "word_accuracy": 0.52734375,
+            "bit_accuracy": 0.8404947916666666,
+            "nll": 0.797293610917433
+          }
+        },
+        {
+          "eta": 0.9,
+          "metrics": {
+            "words": 1536,
+            "word_hits": 799,
+            "bit_hits": 3828,
+            "nll_sum": 1297.2670081876133,
+            "word_accuracy": 0.5201822916666666,
+            "bit_accuracy": 0.8307291666666666,
+            "nll": 0.8445748751221441
+          }
+        },
+        {
+          "eta": 0.75,
+          "metrics": {
+            "words": 1536,
+            "word_hits": 777,
+            "bit_hits": 3795,
+            "nll_sum": 1411.9161971613764,
+            "word_accuracy": 0.505859375,
+            "bit_accuracy": 0.8235677083333334,
+            "nll": 0.9192162741936044
+          }
+        },
+        {
+          "eta": 0.5,
+          "metrics": {
+            "words": 1536,
+            "word_hits": 748,
+            "bit_hits": 3739,
+            "nll_sum": 1570.497658156831,
+            "word_accuracy": 0.4869791666666667,
+            "bit_accuracy": 0.8114149305555556,
+            "nll": 1.0224594128625202
+          }
+        },
+        {
+          "eta": 0.25,
+          "metrics": {
+            "words": 1536,
+            "word_hits": 735,
+            "bit_hits": 3721,
+            "nll_sum": 1664.7689358306914,
+            "word_accuracy": 0.478515625,
+            "bit_accuracy": 0.8075086805555556,
+            "nll": 1.0838339425981063
+          }
+        },
+        {
+          "eta": 0.0,
+          "metrics": {
+            "words": 1536,
+            "word_hits": 732,
+            "bit_hits": 3722,
+            "nll_sum": 1695.06589481492,
+            "word_accuracy": 0.4765625,
+            "bit_accuracy": 0.8077256944444444,
+            "nll": 1.1035585252701303
+          }
+        }
+      ],
+      "info": {
+        "E": [
+          {
+            "entropy_total": 4.805139755722375e-16,
+            "entropy_A": 0.06732172697560071,
+            "entropy_B": 0.0673217269756012,
+            "purity_total": 1.0,
+            "purity_A": 0.9841029331562118,
+            "mutual_information": 0.13464345395120145,
+            "logarithmic_negativity": 0.2392644992035739,
+            "min_partial_transpose_eigenvalue": -0.08915013539166394,
+            "correct_bit_probability": 0.999139193024622
+          },
+          {
+            "entropy_total": 3.2034265038149176e-16,
+            "entropy_A": 0.3078099856699359,
+            "entropy_B": 0.3078099856699352,
+            "purity_total": 0.9999999999999999,
+            "purity_A": 0.895968483446523,
+            "mutual_information": 0.6156199713398708,
+            "logarithmic_negativity": 0.5573599188825232,
+            "min_partial_transpose_eigenvalue": -0.22800714172186426,
+            "correct_bit_probability": 0.9989150748518386
+          },
+          {
+            "entropy_total": 1.6017132519074586e-16,
+            "entropy_A": 0.9015937229226575,
+            "entropy_B": 0.9015937229226583,
+            "purity_total": 0.9999999999999998,
+            "purity_A": 0.6872220662083945,
+            "mutual_information": 1.8031874458453154,
+            "logarithmic_negativity": 1.327920778413314,
+            "min_partial_transpose_eigenvalue": -0.27376044440610287,
+            "correct_bit_probability": 0.9980016796729606
+          },
+          {
+            "entropy_total": 6.406853007629834e-16,
+            "entropy_A": 0.5703050028012551,
+            "entropy_B": 0.570305002801255,
+            "purity_total": 0.9999999999999998,
+            "purity_A": 0.818276096505064,
+            "mutual_information": 1.1406100056025095,
+            "logarithmic_negativity": 1.0367358274719538,
+            "min_partial_transpose_eigenvalue": -0.23288794036976307,
+            "correct_bit_probability": 0.9985119586990755
+          },
+          {
+            "entropy_total": 6.406853007629834e-16,
+            "entropy_A": 0.8943088211693737,
+            "entropy_B": 0.8943088211693742,
+            "purity_total": 0.9999999999999993,
+            "purity_A": 0.6883083785682192,
+            "mutual_information": 1.7886176423387472,
+            "logarithmic_negativity": 1.319291227587751,
+            "min_partial_transpose_eigenvalue": -0.2919820587532801,
+            "correct_bit_probability": 0.9966153838067454
+          },
+          {
+            "entropy_total": 9.61027951144475e-16,
+            "entropy_A": 0.005904491907339524,
+            "entropy_B": 0.005904491907337971,
+            "purity_total": 0.9999999999999989,
+            "purity_A": 0.9990671100665285,
+            "mutual_information": 0.011808983814676533,
+            "logarithmic_negativity": 0.06931159110303592,
+            "min_partial_transpose_eigenvalue": -0.021373449882889965,
+            "correct_bit_probability": 0.3989635981795319
+          },
+          {
+            "entropy_total": 1.2813706015259665e-15,
+            "entropy_A": 0.8735253608199811,
+            "entropy_B": 0.8735253608199816,
+            "purity_total": 0.9999999999999992,
+            "purity_A": 0.5871353838610661,
+            "mutual_information": 1.7470507216399613,
+            "logarithmic_negativity": 0.979505498589496,
+            "min_partial_transpose_eigenvalue": -0.4540439603605696,
+            "correct_bit_probability": 0.9891696136979488
+          },
+          {
+            "entropy_total": 3.2034265038149176e-16,
+            "entropy_A": 1.0499898428009025,
+            "entropy_B": 1.0499898428009022,
+            "purity_total": 0.9999999999999984,
+            "purity_A": 0.6247143366207485,
+            "mutual_information": 2.0999796856018045,
+            "logarithmic_negativity": 1.437170879558233,
+            "min_partial_transpose_eigenvalue": -0.30549128682087207,
+            "correct_bit_probability": 0.9964052665554307
+          },
+          {
+            "entropy_total": 5.2736020877468995e-14,
+            "entropy_A": 0.04984481967629669,
+            "entropy_B": 0.04984481967629575,
+            "purity_total": 1.0000000000000013,
+            "purity_A": 0.9892805067674829,
+            "mutual_information": 0.0996896393525397,
+            "logarithmic_negativity": 0.23807867522138482,
+            "min_partial_transpose_eigenvalue": -0.07144907888957554,
+            "correct_bit_probability": 0.9992030011193563
+          },
+          {
+            "entropy_total": -6.406853007629837e-16,
+            "entropy_A": 0.16194766421806656,
+            "entropy_B": 0.16194766421806814,
+            "purity_total": 1.000000000000001,
+            "purity_A": 0.9571165669478695,
+            "mutual_information": 0.32389532843613533,
+            "logarithmic_negativity": 0.4799091775631097,
+            "min_partial_transpose_eigenvalue": -0.13929724287269768,
+            "correct_bit_probability": 0.9985475150124458
+          },
+          {
+            "entropy_total": -3.2034265038149176e-16,
+            "entropy_A": 0.13572353925038058,
+            "entropy_B": 0.1357235392503792,
+            "purity_total": 0.9999999999999998,
+            "purity_A": 0.9640881015828013,
+            "mutual_information": 0.2714470785007601,
+            "logarithmic_negativity": 0.4082091091549296,
+            "min_partial_transpose_eigenvalue": -0.13161089549726968,
+            "correct_bit_probability": 0.9906615548102822
+          },
+          {
+            "entropy_total": -6.406853007629837e-16,
+            "entropy_A": 0.004876759818011902,
+            "entropy_B": 0.004876759818012256,
+            "purity_total": 1.0000000000000013,
+            "purity_A": 0.9992802217810293,
+            "mutual_information": 0.009753519636024797,
+            "logarithmic_negativity": 0.07152035836050845,
+            "min_partial_transpose_eigenvalue": -0.01725515943822321,
+            "correct_bit_probability": 0.506827172512268
+          },
+          {
+            "entropy_total": 9.61027951144475e-16,
+            "entropy_A": 0.34062521498971826,
+            "entropy_B": 0.34062521498971815,
+            "purity_total": 0.9999999999999991,
+            "purity_A": 0.8828125641224406,
+            "mutual_information": 0.6812504299794354,
+            "logarithmic_negativity": 0.6231472099383661,
+            "min_partial_transpose_eigenvalue": -0.24128403726556602,
+            "correct_bit_probability": 0.9994303253608589
+          },
+          {
+            "entropy_total": -3.2034265038149176e-16,
+            "entropy_A": 0.8965935821998656,
+            "entropy_B": 0.8965935821998656,
+            "purity_total": 0.9999999999999999,
+            "purity_A": 0.6658209799342083,
+            "mutual_information": 1.7931871643997315,
+            "logarithmic_negativity": 1.2856573546017322,
+            "min_partial_transpose_eigenvalue": -0.3568327786712724,
+            "correct_bit_probability": 0.9998474230102598
+          },
+          {
+            "entropy_total": -6.406853007629837e-16,
+            "entropy_A": 0.013427269456758043,
+            "entropy_B": 0.01342726945675581,
+            "purity_total": 1.0000000000000004,
+            "purity_A": 0.9976645923506682,
+            "mutual_information": 0.026854538913514494,
+            "logarithmic_negativity": 0.1155908611068437,
+            "min_partial_transpose_eigenvalue": -0.03323556407105449,
+            "correct_bit_probability": 0.5757700203775517
+          },
+          {
+            "entropy_total": 6.406853007629834e-16,
+            "entropy_A": 0.4810198161306886,
+            "entropy_B": 0.4810198161306882,
+            "purity_total": 1.0,
+            "purity_A": 0.8148378014035069,
+            "mutual_information": 0.9620396322613762,
+            "logarithmic_negativity": 0.7225856026185532,
+            "min_partial_transpose_eigenvalue": -0.3039903543720171,
+            "correct_bit_probability": 0.9998851644729521
+          }
+        ],
+        "C": [
+          {
+            "entropy_total": 3.5720115515426665,
+            "entropy_A": 1.8435941009358103,
+            "entropy_B": 1.7284174506068903,
+            "purity_total": 0.15003435077711816,
+            "purity_A": 0.40326095912893856,
+            "mutual_information": 3.419486915845482e-14,
+            "logarithmic_negativity": -3.203426503814918e-16,
+            "min_partial_transpose_eigenvalue": 6.608180817383826e-16,
+            "correct_bit_probability": 0.9981332998678333
+          },
+          {
+            "entropy_total": 4.343252403168185,
+            "entropy_A": 2.481777426834479,
+            "entropy_B": 1.8614749763337062,
+            "purity_total": 0.09660557212951784,
+            "purity_A": 0.27142801805496247,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -3.203426503814918e-16,
+            "min_partial_transpose_eigenvalue": 4.276989155836971e-09,
+            "correct_bit_probability": 0.9977614935003385
+          },
+          {
+            "entropy_total": 4.7864830098094195,
+            "entropy_A": 2.460808334678807,
+            "entropy_B": 2.3256746751306134,
+            "purity_total": 0.08015241343086017,
+            "purity_A": 0.2660312943566712,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": -6.406853007629837e-16,
+            "min_partial_transpose_eigenvalue": 9.524620930334565e-08,
+            "correct_bit_probability": 0.9307150218749355
+          },
+          {
+            "entropy_total": 3.9597518274984926,
+            "entropy_A": 2.038720679759551,
+            "entropy_B": 1.9210311477389417,
+            "purity_total": 0.12873606985020086,
+            "purity_A": 0.3417657266277483,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -3.203426503814918e-16,
+            "min_partial_transpose_eigenvalue": 2.7699057099484743e-10,
+            "correct_bit_probability": 0.98208273424239
+          },
+          {
+            "entropy_total": 4.804431884824898,
+            "entropy_A": 2.4572311767888415,
+            "entropy_B": 2.3472007080360577,
+            "purity_total": 0.07771778303283759,
+            "purity_A": 0.2614268743221239,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": -4.805139755722377e-16,
+            "min_partial_transpose_eigenvalue": 8.803218996240098e-08,
+            "correct_bit_probability": 0.8881894707425894
+          },
+          {
+            "entropy_total": 4.16857297457445,
+            "entropy_A": 1.8752187452353644,
+            "entropy_B": 2.293354229339086,
+            "purity_total": 0.11792283909782826,
+            "purity_A": 0.3648656779244591,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": -8.008566259537297e-16,
+            "min_partial_transpose_eigenvalue": 4.779493945472586e-09,
+            "correct_bit_probability": 0.21800634357915585
+          },
+          {
+            "entropy_total": 5.887458121942069,
+            "entropy_A": 3.11104709728105,
+            "entropy_B": 2.77641102466102,
+            "purity_total": 0.02633483285482697,
+            "purity_A": 0.13579665130952953,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -6.406853007629837e-16,
+            "min_partial_transpose_eigenvalue": 2.612288744540381e-06,
+            "correct_bit_probability": 0.8885090697224479
+          },
+          {
+            "entropy_total": 4.976755435941791,
+            "entropy_A": 2.573992504587284,
+            "entropy_B": 2.4027629313545082,
+            "purity_total": 0.06704843396186348,
+            "purity_A": 0.23345299329450503,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": -1.2813706015259676e-15,
+            "min_partial_transpose_eigenvalue": 1.7901155556471985e-07,
+            "correct_bit_probability": 0.9566487275655269
+          },
+          {
+            "entropy_total": 5.385355896471711,
+            "entropy_A": 1.8447238639901689,
+            "entropy_B": 3.540632032481541,
+            "purity_total": 0.03555401548864862,
+            "purity_A": 0.35228588715405923,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": 6.406853007629834e-16,
+            "min_partial_transpose_eigenvalue": 2.451924954316571e-08,
+            "correct_bit_probability": 0.9988299617118351
+          },
+          {
+            "entropy_total": 4.120000582421729,
+            "entropy_A": 1.3801876555458292,
+            "entropy_B": 2.739812926875899,
+            "purity_total": 0.11464984579286017,
+            "purity_A": 0.5043114290132347,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": 6.406853007629834e-16,
+            "min_partial_transpose_eigenvalue": 2.217186991559885e-10,
+            "correct_bit_probability": 0.998678646373295
+          },
+          {
+            "entropy_total": 5.557861179778037,
+            "entropy_A": 1.9955536386889365,
+            "entropy_B": 3.5623075410891016,
+            "purity_total": 0.03342587895693423,
+            "purity_A": 0.33024367280364525,
+            "mutual_information": 1.7763568394002505e-15,
+            "logarithmic_negativity": -4.805139755722377e-16,
+            "min_partial_transpose_eigenvalue": 3.0008895247575897e-07,
+            "correct_bit_probability": 0.9869256785379391
+          },
+          {
+            "entropy_total": 4.235523050106985,
+            "entropy_A": 1.954546933780769,
+            "entropy_B": 2.280976116326215,
+            "purity_total": 0.09816660895269494,
+            "purity_A": 0.3474627521796361,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": 9.61027951144475e-16,
+            "min_partial_transpose_eigenvalue": 6.697377251845119e-09,
+            "correct_bit_probability": 0.43179550193986704
+          },
+          {
+            "entropy_total": 4.89511547461545,
+            "entropy_A": 2.135981841332733,
+            "entropy_B": 2.759133633282718,
+            "purity_total": 0.07160019218596488,
+            "purity_A": 0.35717330994233243,
+            "mutual_information": 1.7763568394002505e-15,
+            "logarithmic_negativity": -8.008566259537297e-16,
+            "min_partial_transpose_eigenvalue": 1.4769037756319299e-07,
+            "correct_bit_probability": 0.9993689466911103
+          },
+          {
+            "entropy_total": 5.3599722381616175,
+            "entropy_A": 3.094310505218891,
+            "entropy_B": 2.2656617329427258,
+            "purity_total": 0.04282753416600864,
+            "purity_A": 0.1526451789284027,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": -4.805139755722377e-16,
+            "min_partial_transpose_eigenvalue": 5.980687480999406e-08,
+            "correct_bit_probability": 0.9998948726460261
+          },
+          {
+            "entropy_total": 4.4636533046762015,
+            "entropy_A": 2.0123165308133477,
+            "entropy_B": 2.4513367738628533,
+            "purity_total": 0.07474135136423758,
+            "purity_A": 0.29176629244612506,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": 3.203426503814917e-16,
+            "min_partial_transpose_eigenvalue": 9.575499023792515e-10,
+            "correct_bit_probability": 0.4676752028016831
+          },
+          {
+            "entropy_total": 5.648965662159546,
+            "entropy_A": 3.3499424575898162,
+            "entropy_B": 2.2990232045697305,
+            "purity_total": 0.03148376164403926,
+            "purity_A": 0.13078924535529035,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": 0.0,
+            "min_partial_transpose_eigenvalue": 4.2746650872335384e-07,
+            "correct_bit_probability": 0.9999002564236925
+          }
+        ],
+        "P": [
+          {
+            "entropy_total": -6.406853007629837e-16,
+            "entropy_A": 4.805139755722375e-16,
+            "entropy_B": 1.6017132519074586e-16,
+            "purity_total": 0.9999999999999999,
+            "purity_A": 0.9999999999999993,
+            "mutual_information": 1.281370601525967e-15,
+            "logarithmic_negativity": 9.289936861063231e-15,
+            "min_partial_transpose_eigenvalue": -8.175471601011908e-16,
+            "correct_bit_probability": 0.998995417775757
+          },
+          {
+            "entropy_total": -6.406853007629837e-16,
+            "entropy_A": 3.2034265038149176e-16,
+            "entropy_B": -0.0,
+            "purity_total": 0.9999999999999999,
+            "purity_A": 0.9999999999999998,
+            "mutual_information": 9.610279511444756e-16,
+            "logarithmic_negativity": 1.1211992763352168e-14,
+            "min_partial_transpose_eigenvalue": -4.801498375119768e-16,
+            "correct_bit_probability": 0.9989037824850249
+          },
+          {
+            "entropy_total": 1.6017132519074586e-16,
+            "entropy_A": 3.2034265038149176e-16,
+            "entropy_B": -0.0,
+            "purity_total": 0.9999999999999997,
+            "purity_A": 0.9999999999999996,
+            "mutual_information": 1.601713251907459e-16,
+            "logarithmic_negativity": 1.4735761917548547e-14,
+            "min_partial_transpose_eigenvalue": -7.668134861859783e-16,
+            "correct_bit_probability": 0.9681817679825003
+          },
+          {
+            "entropy_total": -3.2034265038149176e-16,
+            "entropy_A": -0.0,
+            "entropy_B": 6.406853007629834e-16,
+            "purity_total": 0.9999999999999998,
+            "purity_A": 0.9999999999999998,
+            "mutual_information": 9.610279511444752e-16,
+            "logarithmic_negativity": 1.8259531071744916e-14,
+            "min_partial_transpose_eigenvalue": -1.1707432413569464e-15,
+            "correct_bit_probability": 0.9718511267254714
+          },
+          {
+            "entropy_total": 6.026583092786998e-14,
+            "entropy_A": 4.805139755722375e-16,
+            "entropy_B": 9.61027951144475e-16,
+            "purity_total": 0.9999999999999993,
+            "purity_A": 0.9999999999999994,
+            "mutual_information": -5.882428900115328e-14,
+            "logarithmic_negativity": 1.6657817819837476e-14,
+            "min_partial_transpose_eigenvalue": -7.269343287812462e-16,
+            "correct_bit_probability": 0.9454032910819044
+          },
+          {
+            "entropy_total": 9.61027951144475e-16,
+            "entropy_A": 8.008566259537292e-16,
+            "entropy_B": 8.008566259537292e-16,
+            "purity_total": 0.9999999999999989,
+            "purity_A": 0.9999999999999989,
+            "mutual_information": 6.406853007629833e-16,
+            "logarithmic_negativity": 1.4735761917548547e-14,
+            "min_partial_transpose_eigenvalue": -8.010754388379085e-16,
+            "correct_bit_probability": 0.4560440547291604
+          },
+          {
+            "entropy_total": 1.6017132519074586e-16,
+            "entropy_A": 4.805139755722375e-16,
+            "entropy_B": 3.2034265038149176e-16,
+            "purity_total": 0.9999999999999991,
+            "purity_A": 0.9999999999999991,
+            "mutual_information": 6.406853007629834e-16,
+            "logarithmic_negativity": 2.242398552670425e-14,
+            "min_partial_transpose_eigenvalue": -1.0745641978188717e-15,
+            "correct_bit_probability": 0.8825956688605318
+          },
+          {
+            "entropy_total": 1.601713251907458e-15,
+            "entropy_A": 1.4415419267167124e-15,
+            "entropy_B": 8.008566259537292e-16,
+            "purity_total": 0.9999999999999982,
+            "purity_A": 0.9999999999999982,
+            "mutual_information": 6.406853007629835e-16,
+            "logarithmic_negativity": 1.5056104567930036e-14,
+            "min_partial_transpose_eigenvalue": -7.408459321653169e-16,
+            "correct_bit_probability": 0.9507912476526996
+          },
+          {
+            "entropy_total": -3.2034265038149176e-16,
+            "entropy_A": -9.610279511444756e-16,
+            "entropy_B": -6.406853007629837e-16,
+            "purity_total": 1.000000000000001,
+            "purity_A": 1.000000000000001,
+            "mutual_information": -1.2813706015259675e-15,
+            "logarithmic_negativity": 1.7939188421363428e-14,
+            "min_partial_transpose_eigenvalue": -7.434443671076874e-16,
+            "correct_bit_probability": 0.9983221964919137
+          },
+          {
+            "entropy_total": -0.0,
+            "entropy_A": -6.406853007629837e-16,
+            "entropy_B": -6.406853007629837e-16,
+            "purity_total": 1.0000000000000009,
+            "purity_A": 1.0000000000000007,
+            "mutual_information": -1.2813706015259675e-15,
+            "logarithmic_negativity": 1.0571307462589189e-14,
+            "min_partial_transpose_eigenvalue": -7.272654716492951e-16,
+            "correct_bit_probability": 0.9979404769260246
+          },
+          {
+            "entropy_total": -3.2034265038149176e-16,
+            "entropy_A": 6.406853007629834e-16,
+            "entropy_B": 3.2034265038149176e-16,
+            "purity_total": 0.9999999999999996,
+            "purity_A": 0.9999999999999996,
+            "mutual_information": 1.281370601525967e-15,
+            "logarithmic_negativity": 1.7939188421363428e-14,
+            "min_partial_transpose_eigenvalue": -8.887829358959705e-16,
+            "correct_bit_probability": 0.9819363041254122
+          },
+          {
+            "entropy_total": -9.610279511444756e-16,
+            "entropy_A": -6.406853007629837e-16,
+            "entropy_B": -6.406853007629837e-16,
+            "purity_total": 1.0000000000000013,
+            "purity_A": 1.000000000000001,
+            "mutual_information": -3.2034265038149186e-16,
+            "logarithmic_negativity": 1.8259531071744916e-14,
+            "min_partial_transpose_eigenvalue": -6.387386760442294e-16,
+            "correct_bit_probability": 0.5508207494950814
+          },
+          {
+            "entropy_total": 4.805139755722375e-16,
+            "entropy_A": 9.61027951144475e-16,
+            "entropy_B": 8.008566259537292e-16,
+            "purity_total": 0.9999999999999989,
+            "purity_A": 0.9999999999999986,
+            "mutual_information": 1.2813706015259667e-15,
+            "logarithmic_negativity": 1.2493363364878124e-14,
+            "min_partial_transpose_eigenvalue": -8.198019708987799e-16,
+            "correct_bit_probability": 0.9989787418006555
+          },
+          {
+            "entropy_total": -3.2034265038149176e-16,
+            "entropy_A": 4.805139755722375e-16,
+            "entropy_B": 4.805139755722375e-16,
+            "purity_total": 0.9999999999999997,
+            "purity_A": 0.9999999999999997,
+            "mutual_information": 1.2813706015259667e-15,
+            "logarithmic_negativity": 1.60171325190745e-14,
+            "min_partial_transpose_eigenvalue": -6.904896511398472e-16,
+            "correct_bit_probability": 0.9997999007175037
+          },
+          {
+            "entropy_total": 1.6017132519074586e-16,
+            "entropy_A": -0.0,
+            "entropy_B": -3.2034265038149176e-16,
+            "purity_total": 1.0000000000000002,
+            "purity_A": 1.0000000000000002,
+            "mutual_information": -4.805139755722376e-16,
+            "logarithmic_negativity": 1.761884577098194e-14,
+            "min_partial_transpose_eigenvalue": -8.101042443473092e-16,
+            "correct_bit_probability": 0.6108838962327278
+          },
+          {
+            "entropy_total": -6.406853007629837e-16,
+            "entropy_A": 1.6017132519074586e-16,
+            "entropy_B": -3.2034265038149176e-16,
+            "purity_total": 1.0,
+            "purity_A": 1.0,
+            "mutual_information": 4.805139755722378e-16,
+            "logarithmic_negativity": 1.6657817819837476e-14,
+            "min_partial_transpose_eigenvalue": -8.235903949954411e-16,
+            "correct_bit_probability": 0.9999235166489896
+          }
+        ],
+        "D": [
+          {
+            "entropy_total": 3.5720115515426665,
+            "entropy_A": 1.8435941009358103,
+            "entropy_B": 1.7284174506068903,
+            "purity_total": 0.15003435077711816,
+            "purity_A": 0.40326095912893856,
+            "mutual_information": 3.419486915845482e-14,
+            "logarithmic_negativity": -3.203426503814918e-16,
+            "min_partial_transpose_eigenvalue": 6.608180817383826e-16,
+            "correct_bit_probability": 0.9981332998678333
+          },
+          {
+            "entropy_total": 4.343252403168185,
+            "entropy_A": 2.481777426834479,
+            "entropy_B": 1.8614749763337062,
+            "purity_total": 0.09660557212951784,
+            "purity_A": 0.27142801805496247,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -3.203426503814918e-16,
+            "min_partial_transpose_eigenvalue": 4.276989155836971e-09,
+            "correct_bit_probability": 0.9977614935003385
+          },
+          {
+            "entropy_total": 4.7864830098094195,
+            "entropy_A": 2.460808334678807,
+            "entropy_B": 2.3256746751306134,
+            "purity_total": 0.08015241343086017,
+            "purity_A": 0.2660312943566712,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": -6.406853007629837e-16,
+            "min_partial_transpose_eigenvalue": 9.524620930334565e-08,
+            "correct_bit_probability": 0.9307150218749355
+          },
+          {
+            "entropy_total": 3.9597518274984926,
+            "entropy_A": 2.038720679759551,
+            "entropy_B": 1.9210311477389417,
+            "purity_total": 0.12873606985020086,
+            "purity_A": 0.3417657266277483,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -3.203426503814918e-16,
+            "min_partial_transpose_eigenvalue": 2.7699057099484743e-10,
+            "correct_bit_probability": 0.98208273424239
+          },
+          {
+            "entropy_total": 4.804431884824898,
+            "entropy_A": 2.4572311767888415,
+            "entropy_B": 2.3472007080360577,
+            "purity_total": 0.07771778303283759,
+            "purity_A": 0.2614268743221239,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": -4.805139755722377e-16,
+            "min_partial_transpose_eigenvalue": 8.803218996240098e-08,
+            "correct_bit_probability": 0.8881894707425894
+          },
+          {
+            "entropy_total": 4.16857297457445,
+            "entropy_A": 1.8752187452353644,
+            "entropy_B": 2.293354229339086,
+            "purity_total": 0.11792283909782826,
+            "purity_A": 0.3648656779244591,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": -8.008566259537297e-16,
+            "min_partial_transpose_eigenvalue": 4.779493945472586e-09,
+            "correct_bit_probability": 0.21800634357915585
+          },
+          {
+            "entropy_total": 5.887458121942069,
+            "entropy_A": 3.11104709728105,
+            "entropy_B": 2.77641102466102,
+            "purity_total": 0.02633483285482697,
+            "purity_A": 0.13579665130952953,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": -6.406853007629837e-16,
+            "min_partial_transpose_eigenvalue": 2.612288744540381e-06,
+            "correct_bit_probability": 0.8885090697224479
+          },
+          {
+            "entropy_total": 4.976755435941791,
+            "entropy_A": 2.573992504587284,
+            "entropy_B": 2.4027629313545082,
+            "purity_total": 0.06704843396186348,
+            "purity_A": 0.23345299329450503,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": -1.2813706015259676e-15,
+            "min_partial_transpose_eigenvalue": 1.7901155556471985e-07,
+            "correct_bit_probability": 0.9566487275655269
+          },
+          {
+            "entropy_total": 5.385355896471711,
+            "entropy_A": 1.8447238639901689,
+            "entropy_B": 3.540632032481541,
+            "purity_total": 0.03555401548864862,
+            "purity_A": 0.35228588715405923,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": 6.406853007629834e-16,
+            "min_partial_transpose_eigenvalue": 2.451924954316571e-08,
+            "correct_bit_probability": 0.9988299617118351
+          },
+          {
+            "entropy_total": 4.120000582421729,
+            "entropy_A": 1.3801876555458292,
+            "entropy_B": 2.739812926875899,
+            "purity_total": 0.11464984579286017,
+            "purity_A": 0.5043114290132347,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": 6.406853007629834e-16,
+            "min_partial_transpose_eigenvalue": 2.217186991559885e-10,
+            "correct_bit_probability": 0.998678646373295
+          },
+          {
+            "entropy_total": 5.557861179778037,
+            "entropy_A": 1.9955536386889365,
+            "entropy_B": 3.5623075410891016,
+            "purity_total": 0.03342587895693423,
+            "purity_A": 0.33024367280364525,
+            "mutual_information": 1.7763568394002505e-15,
+            "logarithmic_negativity": -4.805139755722377e-16,
+            "min_partial_transpose_eigenvalue": 3.0008895247575897e-07,
+            "correct_bit_probability": 0.9869256785379391
+          },
+          {
+            "entropy_total": 4.235523050106985,
+            "entropy_A": 1.954546933780769,
+            "entropy_B": 2.280976116326215,
+            "purity_total": 0.09816660895269494,
+            "purity_A": 0.3474627521796361,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": 9.61027951144475e-16,
+            "min_partial_transpose_eigenvalue": 6.697377251845119e-09,
+            "correct_bit_probability": 0.43179550193986704
+          },
+          {
+            "entropy_total": 4.89511547461545,
+            "entropy_A": 2.135981841332733,
+            "entropy_B": 2.759133633282718,
+            "purity_total": 0.07160019218596488,
+            "purity_A": 0.35717330994233243,
+            "mutual_information": 1.7763568394002505e-15,
+            "logarithmic_negativity": -8.008566259537297e-16,
+            "min_partial_transpose_eigenvalue": 1.4769037756319299e-07,
+            "correct_bit_probability": 0.9993689466911103
+          },
+          {
+            "entropy_total": 5.3599722381616175,
+            "entropy_A": 3.094310505218891,
+            "entropy_B": 2.2656617329427258,
+            "purity_total": 0.04282753416600864,
+            "purity_A": 0.1526451789284027,
+            "mutual_information": -8.881784197001252e-16,
+            "logarithmic_negativity": -4.805139755722377e-16,
+            "min_partial_transpose_eigenvalue": 5.980687480999406e-08,
+            "correct_bit_probability": 0.9998948726460261
+          },
+          {
+            "entropy_total": 4.4636533046762015,
+            "entropy_A": 2.0123165308133477,
+            "entropy_B": 2.4513367738628533,
+            "purity_total": 0.07474135136423758,
+            "purity_A": 0.29176629244612506,
+            "mutual_information": 0.0,
+            "logarithmic_negativity": 3.203426503814917e-16,
+            "min_partial_transpose_eigenvalue": 9.575499023792515e-10,
+            "correct_bit_probability": 0.4676752028016831
+          },
+          {
+            "entropy_total": 5.648965662159546,
+            "entropy_A": 3.3499424575898162,
+            "entropy_B": 2.2990232045697305,
+            "purity_total": 0.03148376164403926,
+            "purity_A": 0.13078924535529035,
+            "mutual_information": 8.881784197001252e-16,
+            "logarithmic_negativity": 0.0,
+            "min_partial_transpose_eigenvalue": 4.2746650872335384e-07,
+            "correct_bit_probability": 0.9999002564236925
+          }
+        ]
+      },
+      "primitive_prompt_indices": [
+        521,
+        605,
+        131,
+        628,
+        137,
+        657,
+        466,
+        608,
+        528,
+        1127,
+        738,
+        168,
+        767,
+        25,
+        828,
+        112
+      ],
+      "descriptive_entropy_vs_probability_delta_correlation": 0.011512641903379127
+    }
+  ]
+}

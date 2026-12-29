@@ -1,0 +1,331 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "openblas_threads": "1"
+  },
+  "seed": 20261229,
+  "cases": [
+    {
+      "q": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "exact_value": 37.0,
+      "cycle_muls": 208,
+      "cycle_adds": 159,
+      "cycle_peak_logical_intermediate_elements": 32,
+      "optimal_einsum_muls": 208,
+      "optimal_einsum_adds": 159,
+      "multi_dot_best_cyclic_chain_muls": 256,
+      "fixed_chain_muls": 256,
+      "cycle_plan_ns": 396830,
+      "native_einsum_plan_ns": 545485,
+      "median_ns": {
+        "cycle_checked": 45610,
+        "native_einsum_optimal_preplanned": 71218,
+        "native_multi_dot_best_rotation": 27055,
+        "native_fixed_chain": 6539
+      },
+      "rank_finite_lower_conditional": 288,
+      "rank_finite_naive_upper": 1024,
+      "rank_asymptotic_lower_power12": "316912650057057350374175801344",
+      "rank_asymptotic_upper_power12": "316912650057057350374175801344"
+    },
+    {
+      "q": [
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "exact_value": 37669.0,
+      "cycle_muls": 99328,
+      "cycle_adds": 96255,
+      "cycle_peak_logical_intermediate_elements": 2048,
+      "optimal_einsum_muls": 99328,
+      "optimal_einsum_adds": 96255,
+      "multi_dot_best_cyclic_chain_muls": 131072,
+      "fixed_chain_muls": 131072,
+      "cycle_plan_ns": 292678,
+      "native_einsum_plan_ns": 1505207,
+      "median_ns": {
+        "cycle_checked": 63481,
+        "native_einsum_optimal_preplanned": 95880,
+        "native_multi_dot_best_rotation": 35230,
+        "native_fixed_chain": 12384
+      },
+      "rank_finite_lower_conditional": 1399682,
+      "rank_finite_naive_upper": 33554432,
+      "rank_asymptotic_lower_power12": "56539106072908298546665520023773392506479484700019806659891398441363832832",
+      "rank_asymptotic_upper_power12": "56539106072908298546665520023773392506479484700019806659891398441363832832"
+    },
+    {
+      "q": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "exact_value": 551833.0,
+      "cycle_muls": 6307840,
+      "cycle_adds": 6258687,
+      "cycle_peak_logical_intermediate_elements": 32768,
+      "optimal_einsum_muls": 6307840,
+      "optimal_einsum_adds": 6258687,
+      "multi_dot_best_cyclic_chain_muls": 8388608,
+      "fixed_chain_muls": 8388608,
+      "cycle_plan_ns": 268037,
+      "native_einsum_plan_ns": 560249,
+      "median_ns": {
+        "cycle_checked": 371507,
+        "native_einsum_optimal_preplanned": 413951,
+        "native_multi_dot_best_rotation": 356155,
+        "native_fixed_chain": 333688
+      },
+      "rank_finite_lower_conditional": 402198744,
+      "rank_finite_naive_upper": 34359738368,
+      "rank_asymptotic_lower_power12": "17917957937422433684459538244547554224973163977877196279199912807710334969441287563047019946172856926208",
+      "rank_asymptotic_upper_power12": "17917957937422433684459538244547554224973163977877196279199912807710334969441287563047019946172856926208"
+    },
+    {
+      "q": [
+        1,
+        128,
+        2,
+        128,
+        2
+      ],
+      "exact_value": -1700.0,
+      "cycle_muls": 770,
+      "cycle_adds": 637,
+      "cycle_peak_logical_intermediate_elements": 130,
+      "optimal_einsum_muls": 770,
+      "optimal_einsum_adds": 637,
+      "multi_dot_best_cyclic_chain_muls": 770,
+      "fixed_chain_muls": 1792,
+      "cycle_plan_ns": 307650,
+      "native_einsum_plan_ns": 373127,
+      "median_ns": {
+        "cycle_checked": 58824,
+        "native_einsum_optimal_preplanned": 81929,
+        "native_multi_dot_best_rotation": 31872,
+        "native_fixed_chain": 9497
+      },
+      "rank_finite_lower_conditional": 65536,
+      "rank_finite_naive_upper": 65536,
+      "rank_asymptotic_lower_power12": "6277101735386680763835789423207666416102355444464034512896",
+      "rank_asymptotic_upper_power12": "6277101735386680763835789423207666416102355444464034512896"
+    },
+    {
+      "q": [
+        4,
+        160,
+        8,
+        128,
+        16
+      ],
+      "exact_value": 1997.0,
+      "cycle_muls": 17440,
+      "cycle_adds": 16863,
+      "cycle_peak_logical_intermediate_elements": 544,
+      "optimal_einsum_muls": 17440,
+      "optimal_einsum_adds": 16863,
+      "multi_dot_best_cyclic_chain_muls": 17536,
+      "fixed_chain_muls": 79872,
+      "cycle_plan_ns": 326890,
+      "native_einsum_plan_ns": 240352,
+      "median_ns": {
+        "cycle_checked": 58044,
+        "native_einsum_optimal_preplanned": 87438,
+        "native_multi_dot_best_rotation": 32969,
+        "native_fixed_chain": 12802
+      },
+      "rank_finite_lower_conditional": 2621440,
+      "rank_finite_naive_upper": 10485760,
+      "rank_asymptotic_lower_power12": "105312291668557186697918027683670432318895095400549111254310977536000000000000",
+      "rank_asymptotic_upper_power12": "421249166674228746791672110734681729275580381602196445017243910144000000000000"
+    },
+    {
+      "q": [
+        192,
+        3,
+        192,
+        3,
+        192
+      ],
+      "exact_value": 23557.0,
+      "cycle_muls": 114057,
+      "cycle_adds": 113462,
+      "cycle_peak_logical_intermediate_elements": 585,
+      "optimal_einsum_muls": 114057,
+      "optimal_einsum_adds": 113462,
+      "multi_dot_best_cyclic_chain_muls": 114075,
+      "fixed_chain_muls": 442368,
+      "cycle_plan_ns": 567581,
+      "native_einsum_plan_ns": 642031,
+      "median_ns": {
+        "cycle_checked": 89146,
+        "native_einsum_optimal_preplanned": 111384,
+        "native_multi_dot_best_rotation": 48030,
+        "native_fixed_chain": 60466
+      },
+      "rank_finite_lower_conditional": 21233664,
+      "rank_finite_naive_upper": 63700992,
+      "rank_asymptotic_lower_power12": "8400386918674961905004149372609504699426914210717005060075813713852127599068137700458496",
+      "rank_asymptotic_upper_power12": "25201160756024885715012448117828514098280742632151015180227441141556382797204413101375488"
+    },
+    {
+      "q": [
+        96,
+        12,
+        48,
+        8,
+        64
+      ],
+      "exact_value": 7406.0,
+      "cycle_muls": 63072,
+      "cycle_adds": 62111,
+      "cycle_peak_logical_intermediate_elements": 864,
+      "optimal_einsum_muls": 63072,
+      "optimal_einsum_adds": 62111,
+      "multi_dot_best_cyclic_chain_muls": 63744,
+      "fixed_chain_muls": 167936,
+      "cycle_plan_ns": 580891,
+      "native_einsum_plan_ns": 623591,
+      "median_ns": {
+        "cycle_checked": 129377,
+        "native_einsum_optimal_preplanned": 232783,
+        "native_multi_dot_best_rotation": 67380,
+        "native_fixed_chain": 31959
+      },
+      "rank_finite_lower_conditional": 3538944,
+      "rank_finite_naive_upper": 28311552,
+      "rank_asymptotic_lower_power12": "3859084475166818840358390969876698181469860205038435712515729323637863073447936",
+      "rank_asymptotic_upper_power12": "30872675801334550722867127759013585451758881640307485700125834589102904587583488"
+    },
+    {
+      "q": [
+        64,
+        64,
+        8,
+        64,
+        64
+      ],
+      "exact_value": -46751.0,
+      "cycle_muls": 98816,
+      "cycle_adds": 97279,
+      "cycle_peak_logical_intermediate_elements": 1024,
+      "optimal_einsum_muls": 98816,
+      "optimal_einsum_adds": 97279,
+      "multi_dot_best_cyclic_chain_muls": 102400,
+      "fixed_chain_muls": 589824,
+      "cycle_plan_ns": 1096229,
+      "native_einsum_plan_ns": 623342,
+      "median_ns": {
+        "cycle_checked": 88097,
+        "native_einsum_optimal_preplanned": 118384,
+        "native_multi_dot_best_rotation": 41861,
+        "native_fixed_chain": 27248
+      },
+      "rank_finite_lower_conditional": 16777216,
+      "rank_finite_naive_upper": 134217728,
+      "rank_asymptotic_lower_power12": "497323236409786642155382248146820840100456150797347717440463976893159497012533375533056",
+      "rank_asymptotic_upper_power12": "3978585891278293137243057985174566720803649206378781739523711815145275976100267004264448"
+    },
+    {
+      "q": [
+        2,
+        2,
+        128,
+        128,
+        128
+      ],
+      "exact_value": -6455.0,
+      "cycle_muls": 66052,
+      "cycle_adds": 65535,
+      "cycle_peak_logical_intermediate_elements": 512,
+      "optimal_einsum_muls": 66052,
+      "optimal_einsum_adds": 65535,
+      "multi_dot_best_cyclic_chain_muls": 66056,
+      "fixed_chain_muls": 4227584,
+      "cycle_plan_ns": 398442,
+      "native_einsum_plan_ns": 528151,
+      "median_ns": {
+        "cycle_checked": 70514,
+        "native_einsum_optimal_preplanned": 99049,
+        "native_multi_dot_best_rotation": 38463,
+        "native_fixed_chain": 158991
+      },
+      "rank_finite_lower_conditional": 4194304,
+      "rank_finite_naive_upper": 8388608,
+      "rank_asymptotic_lower_power12": "29642774844752946028434172162224104410437116074403984394101141506025761187823616",
+      "rank_asymptotic_upper_power12": "59285549689505892056868344324448208820874232148807968788202283012051522375647232"
+    },
+    {
+      "q": [
+        2,
+        2,
+        2,
+        128,
+        128
+      ],
+      "exact_value": 485.0,
+      "cycle_muls": 33292,
+      "cycle_adds": 33027,
+      "cycle_peak_logical_intermediate_elements": 260,
+      "optimal_einsum_muls": 33292,
+      "optimal_einsum_adds": 33027,
+      "multi_dot_best_cyclic_chain_muls": 33296,
+      "fixed_chain_muls": 2130944,
+      "cycle_plan_ns": 293469,
+      "native_einsum_plan_ns": 766929,
+      "median_ns": {
+        "cycle_checked": 72650,
+        "native_einsum_optimal_preplanned": 117083,
+        "native_multi_dot_best_rotation": 39899,
+        "native_fixed_chain": 91705
+      },
+      "rank_finite_lower_conditional": 65536,
+      "rank_finite_naive_upper": 131072,
+      "rank_asymptotic_lower_power12": "6277101735386680763835789423207666416102355444464034512896",
+      "rank_asymptotic_upper_power12": "12554203470773361527671578846415332832204710888928069025792"
+    },
+    {
+      "q": [
+        24,
+        80,
+        40,
+        120,
+        32
+      ],
+      "exact_value": -56653.0,
+      "cycle_muls": 261888,
+      "cycle_adds": 258879,
+      "cycle_peak_logical_intermediate_elements": 3008,
+      "optimal_einsum_muls": 261888,
+      "optimal_einsum_adds": 258879,
+      "multi_dot_best_cyclic_chain_muls": 279552,
+      "fixed_chain_muls": 440320,
+      "cycle_plan_ns": 541419,
+      "native_einsum_plan_ns": 362589,
+      "median_ns": {
+        "cycle_checked": 69444,
+        "native_einsum_optimal_preplanned": 85252,
+        "native_multi_dot_best_rotation": 41517,
+        "native_fixed_chain": 20673
+      },
+      "rank_finite_lower_conditional": 12288000,
+      "rank_finite_naive_upper": 294912000,
+      "rank_asymptotic_lower_power12": "11851530329052312892960883654534517887099738259456000000000000000000000000000000000000",
+      "rank_asymptotic_upper_power12": "284436727897255509431061207708828429290393718226944000000000000000000000000000000000000"
+    }
+  ],
+  "note": "Exact represented integer fixture values in float64; execution comparison includes candidate validation and warm precomputed einsum path. Peak logical intermediate slots excludes backend scratch and input storage. Uniform rank exponent conditional on cited preprint; no finite decomposition constructed."
+}

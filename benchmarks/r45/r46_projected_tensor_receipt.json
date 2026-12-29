@@ -1,0 +1,103 @@
+{
+  "scope": "isolated trilinear rank projection, full R45 generic extraction and restoration, not complete KMB",
+  "basis_coefficients": 13824,
+  "random_mask_arbitrary_target_cases": 256,
+  "projection_baseline": {
+    "CX": 4260,
+    "CCX": 99,
+    "PCX": 1188,
+    "HMR": 99,
+    "PCZ": 99
+  },
+  "projection_candidate": {
+    "CX": 1764,
+    "PCX": 4032,
+    "CCX": 84
+  },
+  "full_weight_cases": 64,
+  "refused": 0,
+  "baseline": {
+    "forward": {
+      "CX": 5572922,
+      "SWAP": 13864,
+      "X": 1,
+      "CCX": 94191,
+      "HMR": 11652,
+      "PCZ": 22605,
+      "PZ": 3105,
+      "PCX": 40392,
+      "CZ": 680,
+      "PCZB": 3366
+    },
+    "reverse": {
+      "SWAP": 15470,
+      "CX": 5570382,
+      "CCX": 94206,
+      "HMR": 11739,
+      "PCZ": 22521,
+      "PCX": 41580,
+      "CZ": 700,
+      "PCZB": 3465,
+      "PZ": 3105,
+      "X": 1
+    },
+    "total": {
+      "CX": 11143304,
+      "SWAP": 29334,
+      "X": 2,
+      "CCX": 188397,
+      "HMR": 23391,
+      "PCZ": 45126,
+      "PZ": 6210,
+      "PCX": 81972,
+      "CZ": 1380,
+      "PCZB": 6831
+    },
+    "elapsed_seconds": 16.006891832999997,
+    "width": 889,
+    "phase_errors": 0,
+    "restoration_errors": 0
+  },
+  "candidate": {
+    "forward": {
+      "CX": 5488058,
+      "SWAP": 13864,
+      "X": 1,
+      "CCX": 93681,
+      "HMR": 8286,
+      "PCZ": 19239,
+      "PZ": 3105,
+      "PCX": 137088,
+      "CZ": 680,
+      "PCZB": 3366
+    },
+    "reverse": {
+      "SWAP": 15470,
+      "CX": 5483022,
+      "CCX": 93681,
+      "HMR": 8274,
+      "PCZ": 19056,
+      "PCX": 141120,
+      "CZ": 700,
+      "PCZB": 3465,
+      "PZ": 3105,
+      "X": 1
+    },
+    "total": {
+      "CX": 10971080,
+      "SWAP": 29334,
+      "X": 2,
+      "CCX": 187362,
+      "HMR": 16560,
+      "PCZ": 38295,
+      "PZ": 6210,
+      "PCX": 278208,
+      "CZ": 1380,
+      "PCZB": 6831
+    },
+    "elapsed_seconds": 11.464112620000037,
+    "width": 889,
+    "phase_errors": 0,
+    "restoration_errors": 0
+  }
+}

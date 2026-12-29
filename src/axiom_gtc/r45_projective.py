@@ -260,8 +260,12 @@ def scaleK(builder,a,b,scratch,divide=False):
 def chart_gates(m):
     return tuple(lin(chart_columns(m),tuple(range(24*m))))
 
-def extract_gates(m,builder,reverse=False,with_chart=True,fast=False):
+def extract_gates(m,builder,reverse=False,with_chart=True,fast=False,projector=None):
     base=24*m;carry=tuple(range(base,base+24));scratch=tuple(range(base+24,base+48+int(fast)));scale=scaleK_fast if fast else scaleK
+    if projector is not None:
+        if not fast:raise ValueError("custom projector requires fast R45 route")
+        from functools import partial
+        scale=partial(scaleK_fast,projector=projector)
     if not reverse:
         if with_chart:yield from chart_gates(m)
         yield 'X',(carry[0],),()
@@ -388,7 +392,7 @@ def trace_product12(a,b):
         yield 'CZ',(x,y),()
         for o,q in _linear(Y[::-1]+X[::-1]):yield o,q,()
 
-def scaleK_fast(builder,a,b,scratch,divide=False):
+def scaleK_fast(builder,a,b,scratch,divide=False,projector=None):
     N=tuple(scratch[:12]);tmp=tuple(scratch[12:24]);helper=scratch[24];u,v=b[:12],b[12:]
     if divide:
         yield from xor(v,u);m=yield from deferred(builder,24,a,b,scratch[:24]);yield from xor(v,u)
@@ -403,7 +407,7 @@ def scaleK_fast(builder,a,b,scratch,divide=False):
         m=yield from deferred(builder,24,a,b,scratch[:24])
         yield from norm(24,u,v,N,DELTA);yield from inverse_measured(builder,12,N,tmp)
         yield from xor(v,u)
-        yield from projected_product(builder,a,b,tmp,m,helper)
+        yield from (projector or projected_product)(builder,a,b,tmp,m,helper)
         yield from trace_product12(tmp,N)
         mW,g=builder.hmr(tmp);yield from g;yield from projected_phase(a,b,m,mW)
         yield from xor(v,u)

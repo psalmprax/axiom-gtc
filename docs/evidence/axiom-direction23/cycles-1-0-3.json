@@ -1,0 +1,43 @@
+{
+  "arm": "R38-cross2-60checks-fused",
+  "profile": {
+    "cnot": 0.005,
+    "prep": 0.005,
+    "readout": 0.005,
+    "idle": 0.005,
+    "correlated_idle": 0.0
+  },
+  "repeat_rounds": 3,
+  "shots": 300,
+  "seed": 450103,
+  "physical_resources_per_extraction": {
+    "cnot": 480,
+    "prep": 60,
+    "readout": 60,
+    "idle": 160,
+    "correlated_idle": 224
+  },
+  "extraction_ticks": 10,
+  "counts": [
+    {
+      "cycle": 1,
+      "shots": 300,
+      "unresolved": 283,
+      "confirmed_logical": 1,
+      "residual_nonzero": 17,
+      "any_decoder_abstain": 186,
+      "mean_correction_gates": 2.2933333333333334
+    },
+    {
+      "cycle": 4,
+      "shots": 300,
+      "unresolved": 300,
+      "confirmed_logical": 0,
+      "residual_nonzero": 0,
+      "any_decoder_abstain": 300,
+      "mean_correction_gates": 3.1533333333333333
+    }
+  ],
+  "sample_file": "cycles-1-0-3.npz",
+  "seconds": 1.812482526999986
+}

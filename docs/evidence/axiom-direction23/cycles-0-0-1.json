@@ -1,0 +1,43 @@
+{
+  "arm": "R40-116-layout0",
+  "profile": {
+    "cnot": 0.005,
+    "prep": 0.005,
+    "readout": 0.005,
+    "idle": 0.005,
+    "correlated_idle": 0.0
+  },
+  "repeat_rounds": 1,
+  "shots": 300,
+  "seed": 450001,
+  "physical_resources_per_extraction": {
+    "cnot": 416,
+    "prep": 52,
+    "readout": 52,
+    "idle": 224,
+    "correlated_idle": 254
+  },
+  "extraction_ticks": 10,
+  "counts": [
+    {
+      "cycle": 1,
+      "shots": 300,
+      "unresolved": 172,
+      "confirmed_logical": 4,
+      "residual_nonzero": 104,
+      "any_decoder_abstain": 13,
+      "mean_correction_gates": 3.12
+    },
+    {
+      "cycle": 4,
+      "shots": 300,
+      "unresolved": 292,
+      "confirmed_logical": 2,
+      "residual_nonzero": 6,
+      "any_decoder_abstain": 226,
+      "mean_correction_gates": 12.23
+    }
+  ],
+  "sample_file": "cycles-0-0-1.npz",
+  "seconds": 1.0003713710000284
+}

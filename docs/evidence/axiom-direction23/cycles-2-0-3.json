@@ -1,0 +1,43 @@
+{
+  "arm": "R38-BB72-fused",
+  "profile": {
+    "cnot": 0.005,
+    "prep": 0.005,
+    "readout": 0.005,
+    "idle": 0.005,
+    "correlated_idle": 0.0
+  },
+  "repeat_rounds": 3,
+  "shots": 300,
+  "seed": 450203,
+  "physical_resources_per_extraction": {
+    "cnot": 432,
+    "prep": 72,
+    "readout": 72,
+    "idle": 216,
+    "correlated_idle": 372
+  },
+  "extraction_ticks": 9,
+  "counts": [
+    {
+      "cycle": 1,
+      "shots": 300,
+      "unresolved": 263,
+      "confirmed_logical": 1,
+      "residual_nonzero": 36,
+      "any_decoder_abstain": 158,
+      "mean_correction_gates": 2.4133333333333336
+    },
+    {
+      "cycle": 4,
+      "shots": 300,
+      "unresolved": 300,
+      "confirmed_logical": 0,
+      "residual_nonzero": 0,
+      "any_decoder_abstain": 300,
+      "mean_correction_gates": 3.013333333333333
+    }
+  ],
+  "sample_file": "cycles-2-0-3.npz",
+  "seconds": 2.733480605000011
+}

@@ -1,0 +1,1360 @@
+{
+  "method": "bounded L2 [[36,16,4]] prime-qudit MHC, exact minimum-distance catalogue w<=2; uncapped L2 level-wise fallback and uniform ties over distinct labels",
+  "paper": "https://arxiv.org/abs/2610.11225",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "per_condition_shots": 10000,
+  "rows": [
+    {
+      "q": 2,
+      "validation": {
+        "n": 36,
+        "k": 16,
+        "hx_rank": 10,
+        "hz_rank": 10,
+        "commutes": true,
+        "logical_pairing_identity": true,
+        "z_to_x_signed_coordinate_equivalence": true,
+        "logical_x_witness_weight": 4,
+        "logical_z_witness_weight": 4
+      },
+      "exact_x_audit": {
+        "syndromes": 292,
+        "conditional_by_weight": [
+          {
+            "weight": 0,
+            "patterns": 1,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 1,
+            "patterns": 36,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 2,
+            "patterns": 630,
+            "ambiguous_patterns": 630,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "25/42",
+            "failure_probability": 0.5952380952380952
+          }
+        ],
+        "distance_lower_bound": 4
+      },
+      "exact_z_audit": {
+        "syndromes": 292,
+        "conditional_by_weight": [
+          {
+            "weight": 0,
+            "patterns": 1,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 1,
+            "patterns": 36,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 2,
+            "patterns": 630,
+            "ambiguous_patterns": 630,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "25/42",
+            "failure_probability": 0.5952380952380952
+          }
+        ],
+        "distance_lower_bound": 4
+      },
+      "single_SUM_audit": {
+        "basis_generator_action_checks": 16,
+        "logical_and_stabilizer_generator_images": 104,
+        "one_site_axis_checks": 72,
+        "post_SUM_single_location_pauli_fault_alternatives": 540,
+        "uncorrectable_alternatives_under_ideal_separate_axis_recovery": 0,
+        "scope": "transversal gate faults only; excludes preparation, measurement, extraction, recovery, idles and coherent hardware errors"
+      },
+      "logical_information_bits_equivalent": 16.0,
+      "physical_hilbert_dimension_log2": 36.0,
+      "qubit_emulation_upper_bits": 36,
+      "physical_carriers": 36,
+      "logical_carriers": 16,
+      "data_only_rate": 0.4444444444444444,
+      "exact_setup_seconds": 0.055061570000020765,
+      "same_physical_p": [
+        {
+          "shots": 10000,
+          "failure_count": 1072,
+          "failure_probability": 0.1072,
+          "wilson_95": [
+            0.10128663398903236,
+            0.11341503513097119
+          ],
+          "tie_averaged_failure_probability": 0.1069188373655914,
+          "p": 0.02,
+          "normalized_entropy": 0.14144054254182067,
+          "entropy_bits_per_carrier": 0.14144054254182067,
+          "mean_weight": 0.7164,
+          "typical_weight_over_half_distance": 0.36,
+          "fallback_calls": 287,
+          "seconds": 0.639547695000033,
+          "seed": 460100,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.0754706051966446,
+            0.11045313341554906
+          ]
+        },
+        {
+          "shots": 10000,
+          "failure_count": 4274,
+          "failure_probability": 0.4274,
+          "wilson_95": [
+            0.41773373537913777,
+            0.4371220211842844
+          ],
+          "tie_averaged_failure_probability": 0.42892254518653844,
+          "p": 0.05,
+          "normalized_entropy": 0.28639695711595625,
+          "entropy_bits_per_carrier": 0.28639695711595625,
+          "mean_weight": 1.817,
+          "typical_weight_over_half_distance": 0.9,
+          "fallback_calls": 2002,
+          "seconds": 4.464109168999983,
+          "seed": 460101,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.1638980763035597,
+            0.4318200021476596
+          ]
+        },
+        {
+          "shots": 10000,
+          "failure_count": 6824,
+          "failure_probability": 0.6824,
+          "wilson_95": [
+            0.6732069676953051,
+            0.6914529496990721
+          ],
+          "tie_averaged_failure_probability": 0.6840727124918315,
+          "p": 0.08,
+          "normalized_entropy": 0.4021791902022728,
+          "entropy_bits_per_carrier": 0.4021791902022728,
+          "mean_weight": 2.8734,
+          "typical_weight_over_half_distance": 1.44,
+          "fallback_calls": 3792,
+          "seconds": 10.761060611000005,
+          "seed": 460102,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.14092802688175676,
+            0.6988837825626464
+          ]
+        }
+      ],
+      "same_normalized_entropy": [
+        {
+          "shots": 10000,
+          "failure_count": 1111,
+          "failure_probability": 0.1111,
+          "wilson_95": [
+            0.10508940612398694,
+            0.1174092678087253
+          ],
+          "tie_averaged_failure_probability": 0.1092378696236559,
+          "p": 0.019999999999999997,
+          "normalized_entropy": 0.14144054254182067,
+          "entropy_bits_per_carrier": 0.14144054254182067,
+          "mean_weight": 0.7235,
+          "typical_weight_over_half_distance": 0.35999999999999993,
+          "fallback_calls": 297,
+          "seconds": 0.3265074739999818,
+          "seed": 460200,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.07547060519664459,
+            0.11045313341554916
+          ],
+          "qubit_reference_p": 0.02
+        },
+        {
+          "shots": 10000,
+          "failure_count": 4278,
+          "failure_probability": 0.4278,
+          "wilson_95": [
+            0.4181324351425624,
+            0.4375230142221632
+          ],
+          "tie_averaged_failure_probability": 0.4229777141255272,
+          "p": 0.05,
+          "normalized_entropy": 0.28639695711595625,
+          "entropy_bits_per_carrier": 0.28639695711595625,
+          "mean_weight": 1.791,
+          "typical_weight_over_half_distance": 0.9,
+          "fallback_calls": 1931,
+          "seconds": 3.757229187000007,
+          "seed": 460201,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.1638980763035597,
+            0.4318200021476596
+          ],
+          "qubit_reference_p": 0.05
+        }
+      ],
+      "same_entropy_bits_per_carrier": [
+        {
+          "shots": 10000,
+          "failure_count": 1120,
+          "failure_probability": 0.112,
+          "wilson_95": [
+            0.1059673135711643,
+            0.11833066916448072
+          ],
+          "tie_averaged_failure_probability": 0.11148734543010753,
+          "p": 0.019999999999999997,
+          "normalized_entropy": 0.14144054254182067,
+          "entropy_bits_per_carrier": 0.14144054254182067,
+          "mean_weight": 0.7332,
+          "typical_weight_over_half_distance": 0.35999999999999993,
+          "fallback_calls": 293,
+          "seconds": 0.4147050120000131,
+          "seed": 460300,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.07547060519664459,
+            0.11045313341554916
+          ],
+          "qubit_reference_p": 0.02
+        },
+        {
+          "shots": 10000,
+          "failure_count": 4233,
+          "failure_probability": 0.4233,
+          "wilson_95": [
+            0.4136474363584599,
+            0.4330114689916018
+          ],
+          "tie_averaged_failure_probability": 0.42374533992748004,
+          "p": 0.05,
+          "normalized_entropy": 0.28639695711595625,
+          "entropy_bits_per_carrier": 0.28639695711595625,
+          "mean_weight": 1.7939,
+          "typical_weight_over_half_distance": 0.9,
+          "fallback_calls": 1977,
+          "seconds": 3.337490338000009,
+          "seed": 460301,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.1638980763035597,
+            0.4318200021476596
+          ],
+          "qubit_reference_p": 0.05
+        }
+      ],
+      "transversal_SUM_gate_stress": [
+        {
+          "shots": 10000,
+          "failure_count": 79,
+          "failure_probability": 0.0079,
+          "wilson_95": [
+            0.006343878268779697,
+            0.00983405292764021
+          ],
+          "tie_averaged_failure_probability": 0.0077474537037037034,
+          "gate_fault_probability": 0.005,
+          "mean_faulty_gates": 0.1725,
+          "fallback_calls": 3,
+          "seconds": 0.5947830970000041,
+          "seed": 460400,
+          "noise": "independent post-gate two-carrier Pauli uniformly sampled excluding identity; ideal separate-axis recovery and independently sampled decoder ties"
+        },
+        {
+          "shots": 10000,
+          "failure_count": 957,
+          "failure_probability": 0.0957,
+          "wilson_95": [
+            0.09008845753592307,
+            0.101622043546606
+          ],
+          "tie_averaged_failure_probability": 0.09495344186648375,
+          "gate_fault_probability": 0.02,
+          "mean_faulty_gates": 0.7199,
+          "fallback_calls": 207,
+          "seconds": 0.890687770999989,
+          "seed": 460401,
+          "noise": "independent post-gate two-carrier Pauli uniformly sampled excluding identity; ideal separate-axis recovery and independently sampled decoder ties"
+        }
+      ]
+    },
+    {
+      "q": 3,
+      "validation": {
+        "n": 36,
+        "k": 16,
+        "hx_rank": 10,
+        "hz_rank": 10,
+        "commutes": true,
+        "logical_pairing_identity": true,
+        "z_to_x_signed_coordinate_equivalence": true,
+        "logical_x_witness_weight": 4,
+        "logical_z_witness_weight": 4
+      },
+      "exact_x_audit": {
+        "syndromes": 1843,
+        "conditional_by_weight": [
+          {
+            "weight": 0,
+            "patterns": 1,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 1,
+            "patterns": 72,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 2,
+            "patterns": 2520,
+            "ambiguous_patterns": 1260,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "25/84",
+            "failure_probability": 0.2976190476190476
+          }
+        ],
+        "distance_lower_bound": 4
+      },
+      "exact_z_audit": {
+        "syndromes": 1843,
+        "conditional_by_weight": [
+          {
+            "weight": 0,
+            "patterns": 1,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 1,
+            "patterns": 72,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 2,
+            "patterns": 2520,
+            "ambiguous_patterns": 1260,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "25/84",
+            "failure_probability": 0.2976190476190476
+          }
+        ],
+        "distance_lower_bound": 4
+      },
+      "single_SUM_audit": {
+        "basis_generator_action_checks": 36,
+        "logical_and_stabilizer_generator_images": 104,
+        "one_site_axis_checks": 144,
+        "post_SUM_single_location_pauli_fault_alternatives": 2880,
+        "uncorrectable_alternatives_under_ideal_separate_axis_recovery": 0,
+        "scope": "transversal gate faults only; excludes preparation, measurement, extraction, recovery, idles and coherent hardware errors"
+      },
+      "logical_information_bits_equivalent": 25.359400011538497,
+      "physical_hilbert_dimension_log2": 57.05865002596162,
+      "qubit_emulation_upper_bits": 72,
+      "physical_carriers": 36,
+      "logical_carriers": 16,
+      "data_only_rate": 0.4444444444444444,
+      "exact_setup_seconds": 0.09077303599997322,
+      "same_physical_p": [
+        {
+          "shots": 10000,
+          "failure_count": 632,
+          "failure_probability": 0.0632,
+          "wilson_95": [
+            0.05859666678182231,
+            0.06813879419480078
+          ],
+          "tie_averaged_failure_probability": 0.06315446825396825,
+          "p": 0.02,
+          "normalized_entropy": 0.10185764172235331,
+          "entropy_bits_per_carrier": 0.16144054254182066,
+          "mean_weight": 0.7164,
+          "typical_weight_over_half_distance": 0.36,
+          "fallback_calls": 313,
+          "seconds": 0.5453806279999753,
+          "seed": 460100,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.0377353025983223,
+            0.07271783081722677
+          ]
+        },
+        {
+          "shots": 10000,
+          "failure_count": 3160,
+          "failure_probability": 0.316,
+          "wilson_95": [
+            0.3069600061042923,
+            0.32518130529611655
+          ],
+          "tie_averaged_failure_probability": 0.313910397561905,
+          "p": 0.05,
+          "normalized_entropy": 0.21224284925535838,
+          "entropy_bits_per_carrier": 0.3363969571159562,
+          "mean_weight": 1.817,
+          "typical_weight_over_half_distance": 0.9,
+          "fallback_calls": 2417,
+          "seconds": 4.611857006000037,
+          "seed": 460101,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.08194903815177985,
+            0.34987096399587975
+          ]
+        },
+        {
+          "shots": 10000,
+          "failure_count": 5626,
+          "failure_probability": 0.5626,
+          "wilson_95": [
+            0.5528550886417275,
+            0.5722968347622638
+          ],
+          "tie_averaged_failure_probability": 0.5630218997544182,
+          "p": 0.08,
+          "normalized_entropy": 0.30422119765160494,
+          "entropy_bits_per_carrier": 0.48217919020227284,
+          "mean_weight": 2.8734,
+          "typical_weight_over_half_distance": 1.44,
+          "fallback_calls": 4904,
+          "seconds": 13.548895145000017,
+          "seed": 460102,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.07046401344087838,
+            0.628419769121768
+          ]
+        }
+      ],
+      "same_normalized_entropy": [
+        {
+          "shots": 10000,
+          "failure_count": 1371,
+          "failure_probability": 0.1371,
+          "wilson_95": [
+            0.13049785428319532,
+            0.14398085173424174
+          ],
+          "tie_averaged_failure_probability": 0.13638117243867245,
+          "p": 0.02996444351861588,
+          "normalized_entropy": 0.1414405425418207,
+          "entropy_bits_per_carrier": 0.2241779560104412,
+          "mean_weight": 1.0752,
+          "typical_weight_over_half_distance": 0.5393599833350858,
+          "fallback_calls": 794,
+          "seconds": 1.059685289000015,
+          "seed": 460200,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.05984032256724621,
+            0.152364930874957
+          ],
+          "qubit_reference_p": 0.02
+        },
+        {
+          "shots": 10000,
+          "failure_count": 5209,
+          "failure_probability": 0.5209,
+          "wilson_95": [
+            0.5111025963766601,
+            0.5306813524914457
+          ],
+          "tie_averaged_failure_probability": 0.5170409566989016,
+          "p": 0.07383900204603017,
+          "normalized_entropy": 0.2863969571159562,
+          "entropy_bits_per_carrier": 0.4539284373494356,
+          "mean_weight": 2.6406,
+          "typical_weight_over_half_distance": 1.329102036828543,
+          "fallback_calls": 4398,
+          "seconds": 8.536275218000014,
+          "seed": 460201,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.07532055461207608,
+            0.5776531373878165
+          ],
+          "qubit_reference_p": 0.05
+        }
+      ],
+      "same_entropy_bits_per_carrier": [
+        {
+          "shots": 10000,
+          "failure_count": 515,
+          "failure_probability": 0.0515,
+          "wilson_95": [
+            0.047337812436656745,
+            0.05600663410184015
+          ],
+          "tie_averaged_failure_probability": 0.050212554112554104,
+          "p": 0.017028154231378795,
+          "normalized_entropy": 0.08923904665092416,
+          "entropy_bits_per_carrier": 0.14144054254182067,
+          "mean_weight": 0.6212,
+          "typical_weight_over_half_distance": 0.3065067761648183,
+          "fallback_calls": 210,
+          "seconds": 0.22915258099999392,
+          "seed": 460300,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.030320272995248216,
+            0.05352751353683251
+          ],
+          "qubit_reference_p": 0.02
+        },
+        {
+          "shots": 10000,
+          "failure_count": 2270,
+          "failure_probability": 0.227,
+          "wilson_95": [
+            0.21889559482112755,
+            0.23531406828926185
+          ],
+          "tie_averaged_failure_probability": 0.22379838144838887,
+          "p": 0.0407367831123672,
+          "normalized_entropy": 0.1806963615767855,
+          "entropy_bits_per_carrier": 0.2863969571159562,
+          "mean_weight": 1.4506,
+          "typical_weight_over_half_distance": 0.7332620960226095,
+          "fallback_calls": 1540,
+          "seconds": 3.0318808029999786,
+          "seed": 460301,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.07565883526618285,
+            0.2556288587532924
+          ],
+          "qubit_reference_p": 0.05
+        }
+      ],
+      "transversal_SUM_gate_stress": [
+        {
+          "shots": 10000,
+          "failure_count": 66,
+          "failure_probability": 0.0066,
+          "wilson_95": [
+            0.005191478817931517,
+            0.008387450774252148
+          ],
+          "tie_averaged_failure_probability": 0.00643180765993266,
+          "gate_fault_probability": 0.005,
+          "mean_faulty_gates": 0.1725,
+          "fallback_calls": 8,
+          "seconds": 0.8396102840000026,
+          "seed": 460400,
+          "noise": "independent post-gate two-carrier Pauli uniformly sampled excluding identity; ideal separate-axis recovery and independently sampled decoder ties"
+        },
+        {
+          "shots": 10000,
+          "failure_count": 840,
+          "failure_probability": 0.084,
+          "wilson_95": [
+            0.07872173922489445,
+            0.08959774741950849
+          ],
+          "tie_averaged_failure_probability": 0.08316062264619235,
+          "gate_fault_probability": 0.02,
+          "mean_faulty_gates": 0.7199,
+          "fallback_calls": 409,
+          "seconds": 1.6531429990000106,
+          "seed": 460401,
+          "noise": "independent post-gate two-carrier Pauli uniformly sampled excluding identity; ideal separate-axis recovery and independently sampled decoder ties"
+        }
+      ]
+    },
+    {
+      "q": 5,
+      "validation": {
+        "n": 36,
+        "k": 16,
+        "hx_rank": 10,
+        "hz_rank": 10,
+        "commutes": true,
+        "logical_pairing_identity": true,
+        "z_to_x_signed_coordinate_equivalence": true,
+        "logical_x_witness_weight": 4,
+        "logical_z_witness_weight": 4
+      },
+      "exact_x_audit": {
+        "syndromes": 8725,
+        "conditional_by_weight": [
+          {
+            "weight": 0,
+            "patterns": 1,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 1,
+            "patterns": 144,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 2,
+            "patterns": 10080,
+            "ambiguous_patterns": 2520,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "25/168",
+            "failure_probability": 0.1488095238095238
+          }
+        ],
+        "distance_lower_bound": 4
+      },
+      "exact_z_audit": {
+        "syndromes": 8725,
+        "conditional_by_weight": [
+          {
+            "weight": 0,
+            "patterns": 1,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 1,
+            "patterns": 144,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 2,
+            "patterns": 10080,
+            "ambiguous_patterns": 2520,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "25/168",
+            "failure_probability": 0.1488095238095238
+          }
+        ],
+        "distance_lower_bound": 4
+      },
+      "single_SUM_audit": {
+        "basis_generator_action_checks": 100,
+        "logical_and_stabilizer_generator_images": 104,
+        "one_site_axis_checks": 288,
+        "post_SUM_single_location_pauli_fault_alternatives": 22464,
+        "uncorrectable_alternatives_under_ideal_separate_axis_recovery": 0,
+        "scope": "transversal gate faults only; excludes preparation, measurement, extraction, recovery, idles and coherent hardware errors"
+      },
+      "logical_information_bits_equivalent": 37.150849518197795,
+      "physical_hilbert_dimension_log2": 83.58941141594504,
+      "qubit_emulation_upper_bits": 108,
+      "physical_carriers": 36,
+      "logical_carriers": 16,
+      "data_only_rate": 0.4444444444444444,
+      "exact_setup_seconds": 0.11231636299999082,
+      "same_physical_p": [
+        {
+          "shots": 10000,
+          "failure_count": 383,
+          "failure_probability": 0.0383,
+          "wilson_95": [
+            0.034712283854238454,
+            0.0422423002412443
+          ],
+          "tie_averaged_failure_probability": 0.037572904040404045,
+          "p": 0.02,
+          "normalized_entropy": 0.07814218835688037,
+          "entropy_bits_per_carrier": 0.18144054254182065,
+          "mean_weight": 0.7164,
+          "typical_weight_over_half_distance": 0.36,
+          "fallback_calls": 335,
+          "seconds": 0.3161069420000331,
+          "seed": 460100,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.01886765129916115,
+            0.053850179518065616
+          ]
+        },
+        {
+          "shots": 10000,
+          "failure_count": 2219,
+          "failure_probability": 0.2219,
+          "wilson_95": [
+            0.21386352815979137,
+            0.2301500517339789
+          ],
+          "tie_averaged_failure_probability": 0.21844574106362524,
+          "p": 0.05,
+          "normalized_entropy": 0.1664121115407325,
+          "entropy_bits_per_carrier": 0.38639695711595623,
+          "mean_weight": 1.817,
+          "typical_weight_over_half_distance": 0.9,
+          "fallback_calls": 2588,
+          "seconds": 5.6169792040000175,
+          "seed": 460101,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.04097451907588993,
+            0.30889644491998985
+          ]
+        },
+        {
+          "shots": 10000,
+          "failure_count": 4508,
+          "failure_probability": 0.4508,
+          "wilson_95": [
+            0.4410684861750814,
+            0.46056929926459306
+          ],
+          "tie_averaged_failure_probability": 0.4506503470063446,
+          "p": 0.08,
+          "normalized_entropy": 0.24211739865680224,
+          "entropy_bits_per_carrier": 0.5621791902022728,
+          "mean_weight": 2.8734,
+          "typical_weight_over_half_distance": 1.44,
+          "fallback_calls": 5288,
+          "seconds": 11.958638694000001,
+          "seed": 460102,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.03523200672043919,
+            0.5931877624013289
+          ]
+        }
+      ],
+      "same_normalized_entropy": [
+        {
+          "shots": 10000,
+          "failure_count": 1511,
+          "failure_probability": 0.1511,
+          "wilson_95": [
+            0.1442145072357656,
+            0.15825344682729256
+          ],
+          "tie_averaged_failure_probability": 0.1506853626937386,
+          "p": 0.040932243114651184,
+          "normalized_entropy": 0.14144054254182065,
+          "entropy_bits_per_carrier": 0.32841476948396453,
+          "mean_weight": 1.46,
+          "typical_weight_over_half_distance": 0.7367803760637213,
+          "fallback_calls": 1672,
+          "seconds": 2.844345250999993,
+          "seed": 460200,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.037929598576049585,
+            0.219663296232499
+          ],
+          "qubit_reference_p": 0.02
+        },
+        {
+          "shots": 10000,
+          "failure_count": 5960,
+          "failure_probability": 0.596,
+          "wilson_95": [
+            0.5863474186778305,
+            0.6055788536349996
+          ],
+          "tie_averaged_failure_probability": 0.5937102070075977,
+          "p": 0.09922674908063422,
+          "normalized_entropy": 0.2863969571159562,
+          "entropy_bits_per_carrier": 0.6649931410177897,
+          "mean_weight": 3.5518,
+          "typical_weight_over_half_distance": 1.786081483451416,
+          "fallback_calls": 6726,
+          "seconds": 22.078680797000004,
+          "seed": 460201,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.026433529604236762,
+            0.7334191462060974
+          ],
+          "qubit_reference_p": 0.05
+        }
+      ],
+      "same_entropy_bits_per_carrier": [
+        {
+          "shots": 10000,
+          "failure_count": 222,
+          "failure_probability": 0.0222,
+          "wilson_95": [
+            0.01949052144308665,
+            0.0252764273999319
+          ],
+          "tie_averaged_failure_probability": 0.022649908910533912,
+          "p": 0.014885589565444338,
+          "normalized_entropy": 0.060915126033944646,
+          "entropy_bits_per_carrier": 0.14144054254182065,
+          "mean_weight": 0.5452,
+          "typical_weight_over_half_distance": 0.2679406121779981,
+          "fallback_calls": 161,
+          "seconds": 0.3172237130000326,
+          "seed": 460300,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.012475277265354325,
+            0.02880929794750239
+          ],
+          "qubit_reference_p": 0.02
+        },
+        {
+          "shots": 10000,
+          "failure_count": 1097,
+          "failure_probability": 0.1097,
+          "wilson_95": [
+            0.10372402664761456,
+            0.1159757224805356
+          ],
+          "tie_averaged_failure_probability": 0.11202416937695982,
+          "p": 0.03463480116625402,
+          "normalized_entropy": 0.12334445573339317,
+          "entropy_bits_per_carrier": 0.2863969571159562,
+          "mean_weight": 1.2326,
+          "typical_weight_over_half_distance": 0.6234264209925723,
+          "fallback_calls": 1179,
+          "seconds": 1.9158212739999954,
+          "seed": 460301,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.03392441637867467,
+            0.16173074242847923
+          ],
+          "qubit_reference_p": 0.05
+        }
+      ],
+      "transversal_SUM_gate_stress": [
+        {
+          "shots": 10000,
+          "failure_count": 43,
+          "failure_probability": 0.0043,
+          "wilson_95": [
+            0.003194074401536842,
+            0.005786621583151935
+          ],
+          "tie_averaged_failure_probability": 0.004369444444444445,
+          "gate_fault_probability": 0.005,
+          "mean_faulty_gates": 0.1725,
+          "fallback_calls": 14,
+          "seconds": 0.5985872459999655,
+          "seed": 460400,
+          "noise": "independent post-gate two-carrier Pauli uniformly sampled excluding identity; ideal separate-axis recovery and independently sampled decoder ties"
+        },
+        {
+          "shots": 10000,
+          "failure_count": 646,
+          "failure_probability": 0.0646,
+          "wilson_95": [
+            0.05994725911845423,
+            0.06958712666273098
+          ],
+          "tie_averaged_failure_probability": 0.06654294747356437,
+          "gate_fault_probability": 0.02,
+          "mean_faulty_gates": 0.7199,
+          "fallback_calls": 689,
+          "seconds": 1.5980636220000406,
+          "seed": 460401,
+          "noise": "independent post-gate two-carrier Pauli uniformly sampled excluding identity; ideal separate-axis recovery and independently sampled decoder ties"
+        }
+      ]
+    },
+    {
+      "q": 7,
+      "validation": {
+        "n": 36,
+        "k": 16,
+        "hx_rank": 10,
+        "hz_rank": 10,
+        "commutes": true,
+        "logical_pairing_identity": true,
+        "z_to_x_signed_coordinate_equivalence": true,
+        "logical_x_witness_weight": 4,
+        "logical_z_witness_weight": 4
+      },
+      "exact_x_audit": {
+        "syndromes": 20647,
+        "conditional_by_weight": [
+          {
+            "weight": 0,
+            "patterns": 1,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 1,
+            "patterns": 216,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 2,
+            "patterns": 22680,
+            "ambiguous_patterns": 3780,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "25/252",
+            "failure_probability": 0.0992063492063492
+          }
+        ],
+        "distance_lower_bound": 4
+      },
+      "exact_z_audit": {
+        "syndromes": 20647,
+        "conditional_by_weight": [
+          {
+            "weight": 0,
+            "patterns": 1,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 1,
+            "patterns": 216,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 2,
+            "patterns": 22680,
+            "ambiguous_patterns": 3780,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "25/252",
+            "failure_probability": 0.0992063492063492
+          }
+        ],
+        "distance_lower_bound": 4
+      },
+      "single_SUM_audit": {
+        "basis_generator_action_checks": 196,
+        "logical_and_stabilizer_generator_images": 104,
+        "one_site_axis_checks": 432,
+        "post_SUM_single_location_pauli_fault_alternatives": 86400,
+        "uncorrectable_alternatives_under_ideal_separate_axis_recovery": 0,
+        "scope": "transversal gate faults only; excludes preparation, measurement, extraction, recovery, idles and coherent hardware errors"
+      },
+      "logical_information_bits_equivalent": 44.91767875292167,
+      "physical_hilbert_dimension_log2": 101.06477719407376,
+      "qubit_emulation_upper_bits": 108,
+      "physical_carriers": 36,
+      "logical_carriers": 16,
+      "data_only_rate": 0.4444444444444444,
+      "exact_setup_seconds": 0.5243251950000172,
+      "same_physical_p": [],
+      "same_normalized_entropy": [],
+      "same_entropy_bits_per_carrier": [],
+      "transversal_SUM_gate_stress": []
+    },
+    {
+      "q": 11,
+      "validation": {
+        "n": 36,
+        "k": 16,
+        "hx_rank": 10,
+        "hz_rank": 10,
+        "commutes": true,
+        "logical_pairing_identity": true,
+        "z_to_x_signed_coordinate_equivalence": true,
+        "logical_x_witness_weight": 4,
+        "logical_z_witness_weight": 4
+      },
+      "exact_x_audit": {
+        "syndromes": 59611,
+        "conditional_by_weight": [
+          {
+            "weight": 0,
+            "patterns": 1,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 1,
+            "patterns": 360,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 2,
+            "patterns": 63000,
+            "ambiguous_patterns": 6300,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "5/84",
+            "failure_probability": 0.05952380952380952
+          }
+        ],
+        "distance_lower_bound": 4
+      },
+      "exact_z_audit": {
+        "syndromes": 59611,
+        "conditional_by_weight": [
+          {
+            "weight": 0,
+            "patterns": 1,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 1,
+            "patterns": 360,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 2,
+            "patterns": 63000,
+            "ambiguous_patterns": 6300,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "5/84",
+            "failure_probability": 0.05952380952380952
+          }
+        ],
+        "distance_lower_bound": 4
+      },
+      "single_SUM_audit": {
+        "basis_generator_action_checks": 484,
+        "logical_and_stabilizer_generator_images": 104,
+        "one_site_axis_checks": 720,
+        "post_SUM_single_location_pauli_fault_alternatives": 527040,
+        "uncorrectable_alternatives_under_ideal_separate_axis_recovery": 0,
+        "scope": "transversal gate faults only; excludes preparation, measurement, extraction, recovery, idles and coherent hardware errors"
+      },
+      "logical_information_bits_equivalent": 55.35090589819676,
+      "physical_hilbert_dimension_log2": 124.5395382709427,
+      "qubit_emulation_upper_bits": 144,
+      "physical_carriers": 36,
+      "logical_carriers": 16,
+      "data_only_rate": 0.4444444444444444,
+      "exact_setup_seconds": 1.2030680579999853,
+      "same_physical_p": [],
+      "same_normalized_entropy": [],
+      "same_entropy_bits_per_carrier": [],
+      "transversal_SUM_gate_stress": []
+    },
+    {
+      "q": 13,
+      "validation": {
+        "n": 36,
+        "k": 16,
+        "hx_rank": 10,
+        "hz_rank": 10,
+        "commutes": true,
+        "logical_pairing_identity": true,
+        "z_to_x_signed_coordinate_equivalence": true,
+        "logical_x_witness_weight": 4,
+        "logical_z_witness_weight": 4
+      },
+      "exact_x_audit": {
+        "syndromes": 86653,
+        "conditional_by_weight": [
+          {
+            "weight": 0,
+            "patterns": 1,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 1,
+            "patterns": 432,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 2,
+            "patterns": 90720,
+            "ambiguous_patterns": 7560,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "25/504",
+            "failure_probability": 0.0496031746031746
+          }
+        ],
+        "distance_lower_bound": 4
+      },
+      "exact_z_audit": {
+        "syndromes": 86653,
+        "conditional_by_weight": [
+          {
+            "weight": 0,
+            "patterns": 1,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 1,
+            "patterns": 432,
+            "ambiguous_patterns": 0,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "0",
+            "failure_probability": 0.0
+          },
+          {
+            "weight": 2,
+            "patterns": 90720,
+            "ambiguous_patterns": 7560,
+            "lower_weight_same_class_collisions": 0,
+            "failure_fraction": "25/504",
+            "failure_probability": 0.0496031746031746
+          }
+        ],
+        "distance_lower_bound": 4
+      },
+      "single_SUM_audit": {
+        "basis_generator_action_checks": 676,
+        "logical_and_stabilizer_generator_images": 104,
+        "one_site_axis_checks": 864,
+        "post_SUM_single_location_pauli_fault_alternatives": 1028160,
+        "uncorrectable_alternatives_under_ideal_separate_axis_recovery": 0,
+        "scope": "transversal gate faults only; excludes preparation, measurement, extraction, recovery, idles and coherent hardware errors"
+      },
+      "logical_information_bits_equivalent": 59.207035490257475,
+      "physical_hilbert_dimension_log2": 133.21582985307933,
+      "qubit_emulation_upper_bits": 144,
+      "physical_carriers": 36,
+      "logical_carriers": 16,
+      "data_only_rate": 0.4444444444444444,
+      "exact_setup_seconds": 1.541339487000016,
+      "same_physical_p": [
+        {
+          "shots": 10000,
+          "failure_count": 160,
+          "failure_probability": 0.016,
+          "wilson_95": [
+            0.013720046519002554,
+            0.018651663903812385
+          ],
+          "tie_averaged_failure_probability": 0.01650838564213564,
+          "p": 0.02,
+          "normalized_entropy": 0.0575985041754211,
+          "entropy_bits_per_carrier": 0.2131397925562438,
+          "mean_weight": 0.7164,
+          "typical_weight_over_half_distance": 0.36,
+          "fallback_calls": 345,
+          "seconds": 0.569016959999999,
+          "seed": 460100,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.006289217099720384,
+            0.04127174531862485
+          ]
+        },
+        {
+          "shots": 10000,
+          "failure_count": 1230,
+          "failure_probability": 0.123,
+          "wilson_95": [
+            0.11670712450661373,
+            0.12958241026487644
+          ],
+          "tie_averaged_failure_probability": 0.12394387999265996,
+          "p": 0.05,
+          "normalized_entropy": 0.12583506761891797,
+          "entropy_bits_per_carrier": 0.46564508215201406,
+          "mean_weight": 1.817,
+          "typical_weight_over_half_distance": 0.9,
+          "fallback_calls": 2697,
+          "seconds": 3.0799444079999603,
+          "seed": 460101,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.013658173025296642,
+            0.28158009886939656
+          ]
+        },
+        {
+          "shots": 10000,
+          "failure_count": 3112,
+          "failure_probability": 0.3112,
+          "wilson_95": [
+            0.30219962405160167,
+            0.3203453737331657
+          ],
+          "tie_averaged_failure_probability": 0.30876627224411757,
+          "p": 0.08,
+          "normalized_entropy": 0.18618765410021892,
+          "entropy_bits_per_carrier": 0.6889761902599653,
+          "mean_weight": 2.8734,
+          "typical_weight_over_half_distance": 1.44,
+          "fallback_calls": 5478,
+          "seconds": 12.360646313000018,
+          "seed": 460102,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.011744002240146397,
+            0.569699757921036
+          ]
+        }
+      ],
+      "same_normalized_entropy": [
+        {
+          "shots": 10000,
+          "failure_count": 1642,
+          "failure_probability": 0.1642,
+          "wilson_95": [
+            0.15706837271732133,
+            0.17158952058842508
+          ],
+          "tie_averaged_failure_probability": 0.16441093053594996,
+          "p": 0.05747598502951866,
+          "normalized_entropy": 0.14144054254182065,
+          "entropy_bits_per_carrier": 0.5233922013771779,
+          "mean_weight": 2.0528,
+          "typical_weight_over_half_distance": 1.0345677305313359,
+          "fallback_calls": 3307,
+          "seconds": 7.75051270199998,
+          "seed": 460200,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.01379638495510973,
+            0.35631070732249615
+          ],
+          "qubit_reference_p": 0.02
+        },
+        {
+          "shots": 10000,
+          "failure_count": 6695,
+          "failure_probability": 0.6695,
+          "wilson_95": [
+            0.6602169157535082,
+            0.6786529087988323
+          ],
+          "tie_averaged_failure_probability": 0.6688204172233118,
+          "p": 0.13577185649268325,
+          "normalized_entropy": 0.28639695711595625,
+          "entropy_bits_per_carrier": 1.0597946752666356,
+          "mean_weight": 4.8477,
+          "typical_weight_over_half_distance": 2.4438934168682986,
+          "fallback_calls": 8753,
+          "seconds": 42.87129096299998,
+          "seed": 460201,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.004034923482831684,
+            0.8878720354034563
+          ],
+          "qubit_reference_p": 0.05
+        }
+      ],
+      "same_entropy_bits_per_carrier": [
+        {
+          "shots": 10000,
+          "failure_count": 60,
+          "failure_probability": 0.006,
+          "wilson_95": [
+            0.0046645228934497195,
+            0.007714867496778757
+          ],
+          "tie_averaged_failure_probability": 0.006095909090909091,
+          "p": 0.01246804092961001,
+          "normalized_entropy": 0.038222631177700424,
+          "entropy_bits_per_carrier": 0.14144054254182067,
+          "mean_weight": 0.4536,
+          "typical_weight_over_half_distance": 0.2244247367329802,
+          "fallback_calls": 107,
+          "seconds": 0.2990224160000139,
+          "seed": 460300,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.0031709243442673085,
+            0.013353025045938112
+          ],
+          "qubit_reference_p": 0.02
+        },
+        {
+          "shots": 10000,
+          "failure_count": 349,
+          "failure_probability": 0.0349,
+          "wilson_95": [
+            0.03147780239685026,
+            0.03867939288755309
+          ],
+          "tie_averaged_failure_probability": 0.03530857566738817,
+          "p": 0.02820206947669976,
+          "normalized_entropy": 0.07739538512461626,
+          "entropy_bits_per_carrier": 0.28639695711595625,
+          "mean_weight": 1.0039,
+          "typical_weight_over_half_distance": 0.5076372505805957,
+          "fallback_calls": 777,
+          "seconds": 0.9637735740000153,
+          "seed": 460301,
+          "exact_failure_probability_bounds_from_weight_le_2": [
+            0.009397123921596627,
+            0.08986741982753742
+          ],
+          "qubit_reference_p": 0.05
+        }
+      ],
+      "transversal_SUM_gate_stress": [
+        {
+          "shots": 10000,
+          "failure_count": 19,
+          "failure_probability": 0.0019,
+          "wilson_95": [
+            0.0012167441596287053,
+            0.002965795017239319
+          ],
+          "tie_averaged_failure_probability": 0.002340972222222222,
+          "gate_fault_probability": 0.005,
+          "mean_faulty_gates": 0.1725,
+          "fallback_calls": 22,
+          "seconds": 0.42132059699997626,
+          "seed": 460400,
+          "noise": "independent post-gate two-carrier Pauli uniformly sampled excluding identity; ideal separate-axis recovery and independently sampled decoder ties"
+        },
+        {
+          "shots": 10000,
+          "failure_count": 400,
+          "failure_probability": 0.04,
+          "wilson_95": [
+            0.036332586849879514,
+            0.044020691651142946
+          ],
+          "tie_averaged_failure_probability": 0.03823084429463284,
+          "gate_fault_probability": 0.02,
+          "mean_faulty_gates": 0.7199,
+          "fallback_calls": 1049,
+          "seconds": 1.6322775139999521,
+          "seed": 460401,
+          "noise": "independent post-gate two-carrier Pauli uniformly sampled excluding identity; ideal separate-axis recovery and independently sampled decoder ties"
+        }
+      ]
+    }
+  ],
+  "axiom_r16_distance_selected_reference": {
+    "data_qubits": 64,
+    "logical_qubits": 12,
+    "distance_x": 8,
+    "distance_z": 8,
+    "rate": 0.1875,
+    "note": "Code parameters only from docs/AXIOM_R16_SPARSE_GEOMETRY_QEC.md. No direct error-rate comparison: its circuit/noise and k,n,d differ. No benchmark or production defaults changed."
+  },
+  "limitations": [
+    "No level-3 LLMD or level-2/3 crossing; no threshold estimate.",
+    "X-only memory model uses perfect preparation and readout; gate stress tests a single transversal SUM and ideal recovery.",
+    "No measured hardware cost, leakage, amplitude damping, coherent gate/control errors, or noisy syndrome extraction.",
+    "Higher local dimension changes information per carrier and noise entropy; equal p and equal entropy are different comparisons.",
+    "No end-to-end logical gate verification under physical hardware noise. Not a replacement for existing 64-data-qubit code."
+  ]
+}

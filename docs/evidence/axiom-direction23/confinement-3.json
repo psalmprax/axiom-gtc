@@ -1,0 +1,106 @@
+{
+  "arm": "R18-full",
+  "wires": 128,
+  "data": 64,
+  "logical": 12,
+  "checks": 64,
+  "confinement": [
+    {
+      "radius": 1,
+      "new_syndromes": 192,
+      "total_syndromes_including_zero": 193,
+      "enumerated_patterns_including_zero": 193,
+      "syndrome_weight_histogram": {
+        "4": 128,
+        "8": 64
+      },
+      "kappa": 0.25,
+      "witness": {
+        "sites": [
+          0
+        ],
+        "paulis": "X",
+        "syndrome": 108086391065281024,
+        "weight": 1,
+        "syndrome_weight": 4
+      }
+    },
+    {
+      "radius": 2,
+      "new_syndromes": 18144,
+      "total_syndromes_including_zero": 18337,
+      "enumerated_patterns_including_zero": 18337,
+      "syndrome_weight_histogram": {
+        "4": 192,
+        "6": 1408,
+        "8": 6944,
+        "10": 2816,
+        "12": 5376,
+        "14": 384,
+        "16": 1024
+      },
+      "kappa": 0.5,
+      "witness": {
+        "sites": [
+          0,
+          47
+        ],
+        "paulis": "XX",
+        "syndrome": 108086391056892048,
+        "weight": 2,
+        "syndrome_weight": 4
+      }
+    },
+    {
+      "radius": 3,
+      "new_syndromes": 1124928,
+      "total_syndromes_including_zero": 1143265,
+      "enumerated_patterns_including_zero": 1143265,
+      "syndrome_weight_histogram": {
+        "4": 384,
+        "6": 6144,
+        "8": 37824,
+        "10": 155392,
+        "12": 300672,
+        "14": 253696,
+        "16": 221504,
+        "18": 84224,
+        "20": 54784,
+        "22": 5376,
+        "24": 4928
+      },
+      "kappa": 0.75,
+      "witness": {
+        "sites": [
+          0,
+          2,
+          56
+        ],
+        "paulis": "XXX",
+        "syndrome": 180143985103216640,
+        "weight": 3,
+        "syndrome_weight": 4
+      }
+    }
+  ],
+  "adversarial": {
+    "counts": {
+      "cases": 12545,
+      "decoder_abstains": 0,
+      "confirmed_logical": 0,
+      "residual_0": 12545
+    },
+    "worst_residual_witness": {
+      "x": 0,
+      "z": 0,
+      "readout_flip": 0,
+      "observed": 0,
+      "correction_x": 0,
+      "correction_z": 0,
+      "resolved": true,
+      "logical": false,
+      "residual_split_weight": 0
+    }
+  },
+  "seconds": 1.2012479079999707
+}

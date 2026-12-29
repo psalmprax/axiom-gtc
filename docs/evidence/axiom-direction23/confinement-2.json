@@ -1,0 +1,109 @@
+{
+  "arm": "R38-BB72-fused",
+  "wires": 144,
+  "data": 72,
+  "logical": 12,
+  "checks": 72,
+  "confinement": [
+    {
+      "radius": 1,
+      "new_syndromes": 216,
+      "total_syndromes_including_zero": 217,
+      "enumerated_patterns_including_zero": 217,
+      "syndrome_weight_histogram": {
+        "3": 144,
+        "6": 72
+      },
+      "kappa": 0.3333333333333333,
+      "witness": {
+        "sites": [
+          0
+        ],
+        "paulis": "X",
+        "syndrome": 4198432,
+        "weight": 1,
+        "syndrome_weight": 3
+      }
+    },
+    {
+      "radius": 2,
+      "new_syndromes": 23004,
+      "total_syndromes_including_zero": 23221,
+      "enumerated_patterns_including_zero": 23221,
+      "syndrome_weight_histogram": {
+        "4": 1080,
+        "6": 9144,
+        "7": 2160,
+        "8": 324,
+        "9": 8064,
+        "10": 432,
+        "12": 1800
+      },
+      "kappa": 0.5,
+      "witness": {
+        "sites": [
+          0,
+          1
+        ],
+        "paulis": "ZZ",
+        "syndrome": 5066567834402816,
+        "weight": 2,
+        "syndrome_weight": 4
+      }
+    },
+    {
+      "radius": 3,
+      "new_syndromes": 1607952,
+      "total_syndromes_including_zero": 1631173,
+      "enumerated_patterns_including_zero": 1633501,
+      "syndrome_weight_histogram": {
+        "3": 48,
+        "5": 8784,
+        "6": 432,
+        "7": 126720,
+        "8": 46656,
+        "9": 354048,
+        "10": 275940,
+        "11": 59616,
+        "12": 400464,
+        "13": 130464,
+        "14": 16200,
+        "15": 153072,
+        "16": 15264,
+        "18": 20244
+      },
+      "kappa": 1.0,
+      "witness": {
+        "sites": [
+          0,
+          1,
+          20
+        ],
+        "paulis": "ZZZ",
+        "syndrome": 22548578304,
+        "weight": 3,
+        "syndrome_weight": 3
+      }
+    }
+  ],
+  "adversarial": {
+    "counts": {
+      "cases": 15841,
+      "decoder_abstains": 0,
+      "confirmed_logical": 0,
+      "residual_0": 15841
+    },
+    "worst_residual_witness": {
+      "x": 0,
+      "z": 0,
+      "readout_flip": 0,
+      "observed": 0,
+      "correction_x": 0,
+      "correction_z": 0,
+      "resolved": true,
+      "logical": false,
+      "residual_split_weight": 0
+    }
+  },
+  "seconds": 3.4816741729999876
+}

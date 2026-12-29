@@ -1,0 +1,280 @@
+{
+  "scope": "representative five-qubit code, exact density; noisy sequential controlled Pauli extraction, local target/control/prep/readout/recovery channels; no idle noise; one cycle then ideal terminal; not threshold",
+  "knill_laflamme": {
+    "single_error_pair_count": 256,
+    "maximum_nonscalar_residual": 2.220446049250313e-16,
+    "negative_control": {
+      "two_site_pauli": "XXIII",
+      "single_error_index": 12,
+      "nonscalar_residual": 1.0
+    }
+  },
+  "single_location_controls": [
+    {
+      "kind": "coherent",
+      "qubit": 0,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 2.3954934330007524e-16,
+      "trace_error": 2.220446049250313e-16,
+      "min_eigenvalue": -3.2936731554153906e-16
+    },
+    {
+      "kind": "coherent",
+      "qubit": 1,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 1.8831181134599857e-16,
+      "trace_error": 2.220446049250313e-16,
+      "min_eigenvalue": -2.63510042263718e-16
+    },
+    {
+      "kind": "coherent",
+      "qubit": 2,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 1.8833931441466545e-16,
+      "trace_error": 2.220446049250313e-16,
+      "min_eigenvalue": -2.3206189594165816e-16
+    },
+    {
+      "kind": "coherent",
+      "qubit": 3,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 2.3944226077480783e-16,
+      "trace_error": 2.220446049250313e-16,
+      "min_eigenvalue": -2.0394776048474852e-16
+    },
+    {
+      "kind": "coherent",
+      "qubit": 4,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 2.394409587512643e-16,
+      "trace_error": 2.220446049250313e-16,
+      "min_eigenvalue": -2.1825245350134863e-16
+    },
+    {
+      "kind": "damping",
+      "qubit": 0,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 2.873907724674998e-16,
+      "trace_error": 2.220446049250313e-16,
+      "min_eigenvalue": -2.933577978677835e-16
+    },
+    {
+      "kind": "damping",
+      "qubit": 1,
+      "entanglement_infidelity": 2.220446049250313e-16,
+      "bell_choi_trace_distance": 1.6104611933167426e-16,
+      "trace_error": 1.1102230246251565e-16,
+      "min_eigenvalue": -3.8137434780508745e-16
+    },
+    {
+      "kind": "damping",
+      "qubit": 2,
+      "entanglement_infidelity": 2.220446049250313e-16,
+      "bell_choi_trace_distance": 1.748418344815971e-16,
+      "trace_error": 2.220446049250313e-16,
+      "min_eigenvalue": -2.66244929654964e-16
+    },
+    {
+      "kind": "damping",
+      "qubit": 3,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 1.1223349036477783e-16,
+      "trace_error": 0.0,
+      "min_eigenvalue": -2.691252886096703e-16
+    },
+    {
+      "kind": "damping",
+      "qubit": 4,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 1.2075881916635268e-16,
+      "trace_error": 0.0,
+      "min_eigenvalue": -3.2384212539705683e-16
+    },
+    {
+      "kind": "depolarizing",
+      "qubit": 0,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 1.1497964039208812e-16,
+      "trace_error": 0.0,
+      "min_eigenvalue": -3.530109471425617e-16
+    },
+    {
+      "kind": "depolarizing",
+      "qubit": 1,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 2.1656340881832885e-16,
+      "trace_error": 0.0,
+      "min_eigenvalue": -2.0554531339266816e-16
+    },
+    {
+      "kind": "depolarizing",
+      "qubit": 2,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 1.5719560253557474e-16,
+      "trace_error": 0.0,
+      "min_eigenvalue": -2.8320113324049223e-16
+    },
+    {
+      "kind": "depolarizing",
+      "qubit": 3,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 2.2023761709339547e-16,
+      "trace_error": 0.0,
+      "min_eigenvalue": -1.549644290487732e-16
+    },
+    {
+      "kind": "depolarizing",
+      "qubit": 4,
+      "entanglement_infidelity": 0.0,
+      "bell_choi_trace_distance": 1.564522529045256e-16,
+      "trace_error": 0.0,
+      "min_eigenvalue": -2.589715668847852e-16
+    }
+  ],
+  "rows": [
+    {
+      "kind": "off",
+      "p": 0.005,
+      "cycles": 1,
+      "after_ideal_terminal": {
+        "entanglement_infidelity": 1.7763568394002505e-15,
+        "bell_choi_trace_distance": 8.314336859706145e-16,
+        "trace_error": 1.7763568394002505e-15,
+        "min_eigenvalue": -3.58666830143513e-16
+      },
+      "seconds": 0.17597575000002053
+    },
+    {
+      "kind": "coherent",
+      "p": 0.005,
+      "cycles": 1,
+      "after_ideal_terminal": {
+        "entanglement_infidelity": 0.03932537112199974,
+        "bell_choi_trace_distance": 0.04119995929084788,
+        "trace_error": 5.329070518200751e-15,
+        "min_eigenvalue": -6.977921260084796e-16
+      },
+      "seconds": 0.1564305840000202
+    },
+    {
+      "kind": "coherent_twirl",
+      "p": 0.005,
+      "cycles": 1,
+      "after_ideal_terminal": {
+        "entanglement_infidelity": 0.028057063444229313,
+        "bell_choi_trace_distance": 0.028057063444226937,
+        "trace_error": 5.10702591327572e-15,
+        "min_eigenvalue": -2.491208104365872e-16
+      },
+      "seconds": 0.25676619600000095
+    },
+    {
+      "kind": "damping",
+      "p": 0.005,
+      "cycles": 1,
+      "after_ideal_terminal": {
+        "entanglement_infidelity": 0.027860360013658214,
+        "bell_choi_trace_distance": 0.02786036001365654,
+        "trace_error": 3.3306690738754696e-15,
+        "min_eigenvalue": -2.1299757379205425e-16
+      },
+      "seconds": 0.25927497100002483
+    },
+    {
+      "kind": "damping_twirl",
+      "p": 0.005,
+      "cycles": 1,
+      "after_ideal_terminal": {
+        "entanglement_infidelity": 0.027978286632744043,
+        "bell_choi_trace_distance": 0.027978286632740035,
+        "trace_error": 7.216449660063518e-15,
+        "min_eigenvalue": -2.0604536233900745e-16
+      },
+      "seconds": 0.4632047499999885
+    },
+    {
+      "kind": "depolarizing",
+      "p": 0.005,
+      "cycles": 1,
+      "after_ideal_terminal": {
+        "entanglement_infidelity": 0.04720628566146856,
+        "bell_choi_trace_distance": 0.04720628566146616,
+        "trace_error": 4.6629367034256575e-15,
+        "min_eigenvalue": -2.180441974890898e-16
+      },
+      "seconds": 0.46082462499998655
+    },
+    {
+      "kind": "off",
+      "p": 0.02,
+      "cycles": 1,
+      "after_ideal_terminal": {
+        "entanglement_infidelity": 1.7763568394002505e-15,
+        "bell_choi_trace_distance": 8.314336859706145e-16,
+        "trace_error": 1.7763568394002505e-15,
+        "min_eigenvalue": -3.58666830143513e-16
+      },
+      "seconds": 0.16008191200000965
+    },
+    {
+      "kind": "coherent",
+      "p": 0.02,
+      "cycles": 1,
+      "after_ideal_terminal": {
+        "entanglement_infidelity": 0.24377995117489393,
+        "bell_choi_trace_distance": 0.24657555929726804,
+        "trace_error": 1.7763568394002505e-15,
+        "min_eigenvalue": -3.701620637176185e-16
+      },
+      "seconds": 0.18039462499996262
+    },
+    {
+      "kind": "coherent_twirl",
+      "p": 0.02,
+      "cycles": 1,
+      "after_ideal_terminal": {
+        "entanglement_infidelity": 0.1353436100034302,
+        "bell_choi_trace_distance": 0.13534361000343142,
+        "trace_error": 2.4424906541753444e-15,
+        "min_eigenvalue": -2.0432439425761718e-16
+      },
+      "seconds": 0.26800273599997126
+    },
+    {
+      "kind": "damping",
+      "p": 0.02,
+      "cycles": 1,
+      "after_ideal_terminal": {
+        "entanglement_infidelity": 0.11326644442098432,
+        "bell_choi_trace_distance": 0.11326644442098452,
+        "trace_error": 0.0,
+        "min_eigenvalue": -4.2536531807676836e-16
+      },
+      "seconds": 0.2505874120000158
+    },
+    {
+      "kind": "damping_twirl",
+      "p": 0.02,
+      "cycles": 1,
+      "after_ideal_terminal": {
+        "entanglement_infidelity": 0.11495523808100727,
+        "bell_choi_trace_distance": 0.11495523808100735,
+        "trace_error": 2.220446049250313e-16,
+        "min_eigenvalue": -2.4264734545717526e-16
+      },
+      "seconds": 0.44068274699998256
+    },
+    {
+      "kind": "depolarizing",
+      "p": 0.02,
+      "cycles": 1,
+      "after_ideal_terminal": {
+        "entanglement_infidelity": 0.19781995387944384,
+        "bell_choi_trace_distance": 0.19781995387944545,
+        "trace_error": 2.886579864025407e-15,
+        "min_eigenvalue": -2.423654763632651e-16
+      },
+      "seconds": 0.45738671099996964
+    }
+  ]
+}

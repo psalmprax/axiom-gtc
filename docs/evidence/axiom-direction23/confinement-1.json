@@ -1,0 +1,129 @@
+{
+  "arm": "R38-cross2-60checks-fused",
+  "wires": 124,
+  "data": 64,
+  "logical": 12,
+  "checks": 60,
+  "confinement": [
+    {
+      "radius": 1,
+      "new_syndromes": 192,
+      "total_syndromes_including_zero": 193,
+      "enumerated_patterns_including_zero": 193,
+      "syndrome_weight_histogram": {
+        "3": 32,
+        "4": 96,
+        "6": 6,
+        "7": 20,
+        "8": 38
+      },
+      "kappa": 0.3333333333333333,
+      "witness": {
+        "sites": [
+          0
+        ],
+        "paulis": "X",
+        "syndrome": 36028797027353088,
+        "weight": 1,
+        "syndrome_weight": 3
+      }
+    },
+    {
+      "radius": 2,
+      "new_syndromes": 18144,
+      "total_syndromes_including_zero": 18337,
+      "enumerated_patterns_including_zero": 18337,
+      "syndrome_weight_histogram": {
+        "2": 6,
+        "3": 36,
+        "4": 170,
+        "5": 494,
+        "6": 1292,
+        "7": 2680,
+        "8": 4178,
+        "9": 1210,
+        "10": 2174,
+        "11": 2200,
+        "12": 2376,
+        "13": 220,
+        "14": 374,
+        "15": 388,
+        "16": 346
+      },
+      "kappa": 1.0,
+      "witness": {
+        "sites": [
+          0,
+          56
+        ],
+        "paulis": "ZZ",
+        "syndrome": 72057628397666304,
+        "weight": 2,
+        "syndrome_weight": 2
+      }
+    },
+    {
+      "radius": 3,
+      "new_syndromes": 1124928,
+      "total_syndromes_including_zero": 1143265,
+      "enumerated_patterns_including_zero": 1143265,
+      "syndrome_weight_histogram": {
+        "3": 96,
+        "4": 465,
+        "5": 2058,
+        "6": 6178,
+        "7": 14952,
+        "8": 35942,
+        "9": 69369,
+        "10": 115256,
+        "11": 138859,
+        "12": 169550,
+        "13": 120859,
+        "14": 138798,
+        "15": 101561,
+        "16": 89016,
+        "17": 39395,
+        "18": 38252,
+        "19": 22125,
+        "20": 14341,
+        "21": 2679,
+        "22": 2674,
+        "23": 1651,
+        "24": 852
+      },
+      "kappa": 1.0,
+      "witness": {
+        "sites": [
+          0,
+          56
+        ],
+        "paulis": "ZZ",
+        "syndrome": 72057628397666304,
+        "weight": 2,
+        "syndrome_weight": 2
+      }
+    }
+  ],
+  "adversarial": {
+    "counts": {
+      "cases": 11773,
+      "decoder_abstains": 0,
+      "confirmed_logical": 0,
+      "residual_0": 11621,
+      "unresolved": 128,
+      "residual_2": 24
+    },
+    "worst_residual_witness": {
+      "x": 137438953472,
+      "z": 0,
+      "readout_flip": 1024,
+      "observed": 131136,
+      "correction_x": 32768,
+      "correction_z": 0,
+      "resolved": true,
+      "logical": false,
+      "residual_split_weight": 2
+    }
+  },
+  "seconds": 2.709700349000002
+}

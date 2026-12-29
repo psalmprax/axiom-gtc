@@ -1,0 +1,13 @@
+{
+  "base": "5dc8b0fcc00ad3379e2e8866f05147c63b0c2fc0",
+  "papers": ["https://arxiv.org/abs/2612.22323v1", "https://arxiv.org/abs/2610.03429v3"],
+  "direction2": {
+    "confinement": "Exact finite reduced weight minimum over all general Pauli patterns of support weight <=3, full measured syndrome on R38 124-wire, R40 116-wire, full 128-wire R18 cross2 and IBM72 comparator. Count reachable syndromes by minimum weight and syndrome weight; finite kappa(t) not an asymptotic confinement proof.",
+    "single_shot": "Observed-only bounded Hamming-shadow surrogate, split CSS lookup through weight3, syndrome repairs within Hamming2, deterministic tie by minimum data weight. Exact adversarial input Pauli + one readout bit controls; actual isolated physical extraction and noisy Pauli correction tick, independent heterogeneous and correlated idle noise; compare one round and simple three-round majority controls under same cycle count, both not paper's closeness-weight shadow decoder. Ideal terminal bounded syndrome recovery used only for evaluation; count unresolved separately from confirmed logical errors.",
+    "coherent": "Finite representative five-qubit perfect-code physical syndrome extraction/correction with exact small density matrix and local coherent rotation/amplitude damping/depolarizing controls, compare no-noise and ideal correction; not a qLDPC family threshold nor hardware result."
+  },
+  "direction3": {
+    "matrix": "Independent backward binary symplectic signatures on literal nonadaptive Clifford Stim memory circuits; explicit detector and basis-specific logical-effect matrices for all physical allowed fault alternatives and independent X/Z coordinates where applicable. Compare every nonzero single-fault signature against Stim explainer, preserve categorical-location constraints. Audit zero/single/two signature collisions for 1 and 3 rounds on frozen R38/R40 and IBM, uniform and correlated profiles; no claim complete arbitrary quantum-channel recovery.",
+    "controls": "Forward deterministic fault replay on fixed sampled physical alternatives, test malformed/unsupported circuits, distinguish actual compatible witness from expanded-set collision, retain losses."
+  }
+}
