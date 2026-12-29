@@ -1,0 +1,3834 @@
+{
+  "panel": "frozen",
+  "rows": [
+    {
+      "seed": 38000,
+      "n": 12,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 69,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.05202762800001892,
+          "values": [
+            0.0018894812149311971,
+            0.01031912070514936,
+            -0.0005608626292862417,
+            -0.015861124766916198,
+            0.09288957393051163,
+            0.0009087459325016513
+          ],
+          "intervals": [
+            [
+              0.0018894812149294774,
+              0.0018894812149329169
+            ],
+            [
+              0.010319120705144928,
+              0.010319120705153792
+            ],
+            [
+              -0.0005608626292863129,
+              -0.0005608626292861705
+            ],
+            [
+              -0.0158611247669181,
+              -0.015861124766914297
+            ],
+            [
+              0.09288957393051009,
+              0.09288957393051317
+            ],
+            [
+              0.0009087459324913823,
+              0.0009087459325119203
+            ]
+          ],
+          "peak_live_entries": 771,
+          "peak_table_entries": 512,
+          "estimated_ring_products": 17902,
+          "comparisons": 6,
+          "max_error": 3.469446951953614e-18
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.05255712999996831,
+          "values": [
+            0.0018894812149311984,
+            0.010319120705149357,
+            -0.0005608626292862417,
+            -0.015861124766916198,
+            0.09288957393051163,
+            0.0009087459325016513
+          ],
+          "intervals": [
+            [
+              0.0018894812149290892,
+              0.0018894812149333076
+            ],
+            [
+              0.010319120705144038,
+              0.010319120705154675
+            ],
+            [
+              -0.000560862629286392,
+              -0.0005608626292860914
+            ],
+            [
+              -0.0158611247669181,
+              -0.015861124766914297
+            ],
+            [
+              0.09288957393051009,
+              0.09288957393051317
+            ],
+            [
+              0.0009087459324913823,
+              0.0009087459325119203
+            ]
+          ],
+          "peak_live_entries": 7014,
+          "peak_table_entries": 3072,
+          "estimated_ring_products": 76759,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 69,
+              "peak_live_entries": 7014,
+              "peak_table_entries": 3072,
+              "estimated_ring_products": 76400,
+              "independent_batch_products": 79728,
+              "classes_final": 3,
+              "partition_certificate": "5b14b9f3c62545709d65f73293a9b165c1aec92b2bc16dccbd35571d545ef9c1",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 36,
+              "free": 24,
+              "auxiliaries": 18,
+              "candidate_plans": 1,
+              "separator_certificate": "d7c58945afc41eadbd27704eda9404cd126e4425c8e9b371cd94955d3073ed76",
+              "peak_separator_width": 10,
+              "input_factors": 69,
+              "shared_input_factors": 31
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 74,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 143
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 27,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 40
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 89,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 176
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 3.469446951953614e-18
+        }
+      }
+    },
+    {
+      "seed": 38001,
+      "n": 16,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 126,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.24689776100001382,
+          "values": [
+            3.115461134883045e-05,
+            0.00047656289767941353,
+            -5.686875014656407e-07,
+            -0.021545590403349885,
+            -0.022442458092568097,
+            -0.07054883721754371
+          ],
+          "intervals": [
+            [
+              3.115461134776929e-05,
+              3.1154611349891616e-05
+            ],
+            [
+              0.00047656289767749005,
+              0.000476562897681337
+            ],
+            [
+              -5.686875019370877e-07,
+              -5.686875009941937e-07
+            ],
+            [
+              -0.02154559040336057,
+              -0.0215455904033392
+            ],
+            [
+              -0.022442458092570398,
+              -0.022442458092565797
+            ],
+            [
+              -0.07054883721755588,
+              -0.07054883721753154
+            ]
+          ],
+          "peak_live_entries": 2019,
+          "peak_table_entries": 1024,
+          "estimated_ring_products": 104838,
+          "comparisons": 6,
+          "max_error": 9.486769009248164e-20
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.12131276300004856,
+          "values": [
+            3.115461134883041e-05,
+            0.0004765628976794135,
+            -5.686875014657356e-07,
+            -0.021545590403349885,
+            -0.022442458092568097,
+            -0.07054883721754371
+          ],
+          "intervals": [
+            [
+              3.115461134824117e-05,
+              3.1154611349419656e-05
+            ],
+            [
+              0.00047656289767736515,
+              0.0004765628976814618
+            ],
+            [
+              -5.686875020263059e-07,
+              -5.686875009051653e-07
+            ],
+            [
+              -0.02154559040336057,
+              -0.0215455904033392
+            ],
+            [
+              -0.022442458092570398,
+              -0.022442458092565797
+            ],
+            [
+              -0.07054883721755588,
+              -0.07054883721753154
+            ]
+          ],
+          "peak_live_entries": 3964,
+          "peak_table_entries": 1536,
+          "estimated_ring_products": 81527,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 126,
+              "peak_live_entries": 3964,
+              "peak_table_entries": 1536,
+              "estimated_ring_products": 78468,
+              "independent_batch_products": 88068,
+              "classes_final": 3,
+              "partition_certificate": "f85b569274ef423df179161145556d23f49de7434d5a891b0fa176622bf3a68a",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 64,
+              "free": 210,
+              "auxiliaries": 0,
+              "candidate_plans": 3,
+              "separator_certificate": "05ba76a4eedab404b05143b7ef296d880319c6f06b79fad2c5edcda99b8de23c",
+              "peak_separator_width": 9,
+              "input_factors": 262,
+              "shared_input_factors": 169
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 149,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 320
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 351,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 1495
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 281,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 1244
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 9.486769009248164e-20
+        }
+      }
+    },
+    {
+      "seed": 38002,
+      "n": 20,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 109,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.06979750699997567,
+          "values": [
+            8.435177741457799e-06,
+            0.00012330553814206074,
+            0.0,
+            -0.22867516632571605,
+            0.5786362197142098,
+            -0.16001368253655865
+          ],
+          "intervals": [
+            [
+              8.435177741441773e-06,
+              8.435177741473825e-06
+            ],
+            [
+              0.0001233055381418797,
+              0.00012330553814224177
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.2286751663257221,
+              -0.22867516632571
+            ],
+            [
+              0.5786362197142071,
+              0.5786362197142124
+            ],
+            [
+              -0.16001368253656262,
+              -0.16001368253655468
+            ]
+          ],
+          "peak_live_entries": 1211,
+          "peak_table_entries": 512,
+          "estimated_ring_products": 28496,
+          "comparisons": 6,
+          "max_error": 5.421010862427522e-20
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.06028262799998174,
+          "values": [
+            8.435177741457804e-06,
+            0.00012330553814206068,
+            0.0,
+            -0.22867516632571605,
+            0.5786362197142098,
+            -0.16001368253655865
+          ],
+          "intervals": [
+            [
+              8.435177741437882e-06,
+              8.435177741477726e-06
+            ],
+            [
+              0.00012330553814187897,
+              0.0001233055381422424
+            ],
+            [
+              -3.978e-319,
+              3.978e-319
+            ],
+            [
+              -0.2286751663257221,
+              -0.22867516632571
+            ],
+            [
+              0.5786362197142071,
+              0.5786362197142124
+            ],
+            [
+              -0.16001368253656262,
+              -0.16001368253655468
+            ]
+          ],
+          "peak_live_entries": 6836,
+          "peak_table_entries": 3072,
+          "estimated_ring_products": 87308,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 109,
+              "peak_live_entries": 6836,
+              "peak_table_entries": 3072,
+              "estimated_ring_products": 87164,
+              "independent_batch_products": 93564,
+              "classes_final": 3,
+              "partition_certificate": "5a9aab4b6f4507ad9a4813d132305b5af8246d1a5472e147ad34e10fe9529a50",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 60,
+              "free": 40,
+              "auxiliaries": 48,
+              "candidate_plans": 1,
+              "separator_certificate": "7c152845c7cadba7ba6356c7c65653927ac125469962aabcc65f0ab726f985d5",
+              "peak_separator_width": 10,
+              "input_factors": 130,
+              "shared_input_factors": 66
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 51,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 76
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 7,
+              "peak_table_entries": 2,
+              "estimated_ring_products": 7
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 47,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 61
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 5.421010862427522e-20
+        }
+      }
+    },
+    {
+      "seed": 38003,
+      "n": 32,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 260,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.24927996299999222,
+          "values": [
+            6.494341000331881e-07,
+            -3.2587771880657324e-07,
+            -9.733726130151011e-08,
+            0.012179485104276116,
+            -0.0005910869207070954,
+            0.2627432096389533
+          ],
+          "intervals": [
+            [
+              6.494341000256579e-07,
+              6.494341000407184e-07
+            ],
+            [
+              -3.2587771880847716e-07,
+              -3.258777188046693e-07
+            ],
+            [
+              -9.73372613310457e-08,
+              -9.733726127197452e-08
+            ],
+            [
+              0.01217948510427586,
+              0.01217948510427637
+            ],
+            [
+              -0.0005910869207073939,
+              -0.0005910869207067969
+            ],
+            [
+              0.26274320963893155,
+              0.2627432096389751
+            ]
+          ],
+          "peak_live_entries": 3056,
+          "peak_table_entries": 512,
+          "estimated_ring_products": 128821,
+          "comparisons": 6,
+          "max_error": 9.529120656610879e-22
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.23386244499999975,
+          "values": [
+            6.494341000331872e-07,
+            -3.2587771880657324e-07,
+            -9.733726130151e-08,
+            0.012179485104276116,
+            -0.0005910869207070954,
+            0.2627432096389533
+          ],
+          "intervals": [
+            [
+              6.494341000193516e-07,
+              6.494341000470227e-07
+            ],
+            [
+              -3.2587771880866245e-07,
+              -3.2587771880448403e-07
+            ],
+            [
+              -9.733726131016613e-08,
+              -9.733726129285386e-08
+            ],
+            [
+              0.01217948510427586,
+              0.01217948510427637
+            ],
+            [
+              -0.0005910869207073939,
+              -0.0005910869207067969
+            ],
+            [
+              0.26274320963893155,
+              0.2627432096389751
+            ]
+          ],
+          "peak_live_entries": 6724,
+          "peak_table_entries": 3072,
+          "estimated_ring_products": 190610,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 260,
+              "peak_live_entries": 6724,
+              "peak_table_entries": 3072,
+              "estimated_ring_products": 188872,
+              "independent_batch_products": 209904,
+              "classes_final": 3,
+              "partition_certificate": "87b9092b187dbab9f18c8f201d36e66b5afcf46ddd405a65ebc330f5cea0d2b4",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 125,
+              "free": 428,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "6ee0452dcfcd85b75cd6db415d6ca3c80d74bb6ecc74572b662cdf4438b9076b",
+              "peak_separator_width": 10,
+              "input_factors": 530,
+              "shared_input_factors": 363
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 14,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 17
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 235,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 1202
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 172,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 519
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 9.529120656610879e-22
+        }
+      }
+    },
+    {
+      "seed": 38004,
+      "n": 48,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 275,
+      "routes": {
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.09904564999999366,
+          "values": [
+            -6.092037994219464e-13,
+            2.7903789497431894e-12,
+            -3.6674097774351005e-12,
+            0.7272939183906652,
+            0.7272939183906652,
+            -3.9741439171408784e-05
+          ],
+          "intervals": [
+            [
+              -6.092037994257633e-13,
+              -6.092037994181295e-13
+            ],
+            [
+              2.7903789497302404e-12,
+              2.7903789497561383e-12
+            ],
+            [
+              -3.6674097774638725e-12,
+              -3.6674097774063285e-12
+            ],
+            [
+              0.7272939183906619,
+              0.7272939183906684
+            ],
+            [
+              0.7272939183906619,
+              0.7272939183906684
+            ],
+            [
+              -3.974143917141665e-05,
+              -3.974143917140092e-05
+            ]
+          ],
+          "peak_live_entries": 3696,
+          "peak_table_entries": 192,
+          "estimated_ring_products": 40057,
+          "shared_queries": 3,
+          "fallback_queries": 2,
+          "deduplicated": 1,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 275,
+              "peak_live_entries": 3696,
+              "peak_table_entries": 192,
+              "estimated_ring_products": 39656,
+              "independent_batch_products": 48192,
+              "classes_final": 3,
+              "partition_certificate": "56536b302d030fc42937706e65cead1d46fdb51e18f61f288b3f849db06b0496",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 140,
+              "free": 395,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "b7ec4de6deb39a9763ef143315f25072437a596ed0456ad1b1f0c3d5259e57a1",
+              "peak_separator_width": 6,
+              "input_factors": 494,
+              "shared_input_factors": 335
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 10,
+              "peak_table_entries": 2,
+              "estimated_ring_products": 10
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 154,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 391
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 4.0389678347315804e-27
+        },
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.33062901399995326,
+          "values": [
+            -6.092037994219473e-13,
+            2.7903789497431878e-12,
+            -3.6674097774350964e-12,
+            0.7272939183906652,
+            0.7272939183906652,
+            -3.9741439171408784e-05
+          ],
+          "intervals": [
+            [
+              -6.092037994256136e-13,
+              -6.09203799418281e-13
+            ],
+            [
+              2.7903789497026014e-12,
+              2.790378949783774e-12
+            ],
+            [
+              -3.667409777460079e-12,
+              -3.667409777410114e-12
+            ],
+            [
+              0.7272939183906619,
+              0.7272939183906684
+            ],
+            [
+              0.7272939183906619,
+              0.7272939183906684
+            ],
+            [
+              -3.974143917141665e-05,
+              -3.974143917140092e-05
+            ]
+          ],
+          "peak_live_entries": 2718,
+          "peak_table_entries": 64,
+          "estimated_ring_products": 36273,
+          "comparisons": 6,
+          "max_error": 4.0389678347315804e-27
+        }
+      }
+    },
+    {
+      "seed": 38005,
+      "n": 64,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 508,
+      "routes": {
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.32133442699995385,
+          "values": [
+            1.4507525756577527e-17,
+            1.5299450291260585e-14,
+            -1.0791429828751028e-15,
+            0.8044139199238498,
+            1.5459635432650893e-05,
+            0.003578297276705567
+          ],
+          "intervals": [
+            [
+              1.45074004101862e-17,
+              1.4507651102968855e-17
+            ],
+            [
+              1.529945028180965e-14,
+              1.529945030071152e-14
+            ],
+            [
+              -1.0791429833474919e-15,
+              -1.0791429824027138e-15
+            ],
+            [
+              0.8044139199238377,
+              0.8044139199238619
+            ],
+            [
+              1.5459635432387344e-05,
+              1.5459635432914442e-05
+            ],
+            [
+              0.003578297276703577,
+              0.0035782972767075573
+            ]
+          ],
+          "peak_live_entries": 14919,
+          "peak_table_entries": 6144,
+          "estimated_ring_products": 452707,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 508,
+              "peak_live_entries": 14919,
+              "peak_table_entries": 6144,
+              "estimated_ring_products": 439552,
+              "independent_batch_products": 471156,
+              "classes_final": 3,
+              "partition_certificate": "2b95553f65360b97b4c9f05bf292296b0a0efa7f5160cb5acfa2b0f652933319",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 253,
+              "free": 837,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "7fd81a6131e2c7e901cfdd2995028084f829c8e597940a37c8158d5342f1e874",
+              "peak_separator_width": 11,
+              "input_factors": 1028,
+              "shared_input_factors": 651
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 62,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 79
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 1334,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 8283
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 548,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 4793
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 5.679798517591285e-29
+        },
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 1.208853562999991,
+          "values": [
+            1.4507525756634325e-17,
+            1.5299450291260588e-14,
+            -1.0791429828751038e-15,
+            0.8044139199238498,
+            1.5459635432650893e-05,
+            0.003578297276705567
+          ],
+          "intervals": [
+            [
+              1.450744809931736e-17,
+              1.450760341395129e-17
+            ],
+            [
+              1.5299450281070938e-14,
+              1.529945030145024e-14
+            ],
+            [
+              -1.079142983979795e-15,
+              -1.0791429817704126e-15
+            ],
+            [
+              0.8044139199238377,
+              0.8044139199238619
+            ],
+            [
+              1.5459635432387344e-05,
+              1.5459635432914442e-05
+            ],
+            [
+              0.003578297276703577,
+              0.0035782972767075573
+            ]
+          ],
+          "peak_live_entries": 5840,
+          "peak_table_entries": 2048,
+          "estimated_ring_products": 334085,
+          "comparisons": 6,
+          "max_error": 5.679798517591285e-29
+        }
+      }
+    },
+    {
+      "seed": 38006,
+      "n": 12,
+      "family": "ring-ladder",
+      "queries": 6,
+      "native_ops": 74,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.07117811000000529,
+          "values": [
+            -0.001318707594326832,
+            -0.0015584711585607928,
+            -0.00048232622637425153,
+            0.11867948873128888,
+            0.00034884920375215006,
+            0.039601627570157255
+          ],
+          "intervals": [
+            [
+              -0.00131870759432724,
+              -0.0013187075943264241
+            ],
+            [
+              -0.0015584711585613937,
+              -0.001558471158560192
+            ],
+            [
+              -0.0004823262263743148,
+              -0.00048232622637418826
+            ],
+            [
+              0.11867948873128649,
+              0.11867948873129126
+            ],
+            [
+              0.00034884920375212724,
+              0.0003488492037521729
+            ],
+            [
+              0.03960162757015025,
+              0.03960162757016426
+            ]
+          ],
+          "peak_live_entries": 3176,
+          "peak_table_entries": 2048,
+          "estimated_ring_products": 103997,
+          "comparisons": 6,
+          "max_error": 4.163336342344337e-17
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.127143129999979,
+          "values": [
+            -0.0013187075943268324,
+            -0.0015584711585607924,
+            -0.0004823262263742517,
+            0.11867948873128888,
+            0.00034884920375215006,
+            0.0396016275701573
+          ],
+          "intervals": [
+            [
+              -0.001318707594327382,
+              -0.001318707594326283
+            ],
+            [
+              -0.0015584711585616199,
+              -0.001558471158559965
+            ],
+            [
+              -0.00048232622637434894,
+              -0.00048232622637415444
+            ],
+            [
+              0.11867948873128649,
+              0.11867948873129126
+            ],
+            [
+              0.00034884920375212724,
+              0.0003488492037521729
+            ],
+            [
+              0.03960162757013696,
+              0.039601627570177635
+            ]
+          ],
+          "peak_live_entries": 68466,
+          "peak_table_entries": 32768,
+          "estimated_ring_products": 718373,
+          "shared_queries": 4,
+          "fallback_queries": 2,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              5
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 4,
+              "admitted": 4,
+              "retained_gates": 74,
+              "peak_live_entries": 68466,
+              "peak_table_entries": 32768,
+              "estimated_ring_products": 717984,
+              "independent_batch_products": 751488,
+              "classes_final": 4,
+              "partition_certificate": "8ea4492cfb6ca7634a3214adffbd0136c6a08d16e7dd026589364bcbecf91c28",
+              "mode": "global",
+              "chart": "terminal-low",
+              "branches": 35,
+              "free": 23,
+              "auxiliaries": 44,
+              "candidate_plans": 4,
+              "separator_certificate": "442aca1e40443590cceab2cec7af94cdddc2f1c6cfb381e568992cc7a9a2dd0e",
+              "peak_separator_width": 13,
+              "input_factors": 101,
+              "shared_input_factors": 64
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 25,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 36
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 110,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 353
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 4.163336342344337e-17
+        }
+      }
+    },
+    {
+      "seed": 38007,
+      "n": 16,
+      "family": "ring-ladder",
+      "queries": 6,
+      "native_ops": 141,
+      "routes": {
+        "r38": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 0.29401737099999536,
+          "values": [
+            null,
+            null,
+            null,
+            0.6445922125926683,
+            0.11424814636241178,
+            -0.07327801123879316
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.6445922125926522,
+              0.6445922125926844
+            ],
+            [
+              0.11424814636240824,
+              0.11424814636241531
+            ],
+            [
+              -0.07327801123879997,
+              -0.07327801123878634
+            ]
+          ],
+          "peak_live_entries": 1537,
+          "peak_table_entries": 1024,
+          "estimated_ring_products": 34862,
+          "comparisons": 3,
+          "max_error": 0.0
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 0.7252313470000331,
+          "values": [
+            null,
+            null,
+            null,
+            0.6445922125926683,
+            0.11424814636241178,
+            -0.07327801123879316
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.6445922125926522,
+              0.6445922125926844
+            ],
+            [
+              0.11424814636240824,
+              0.11424814636241531
+            ],
+            [
+              -0.07327801123879997,
+              -0.07327801123878634
+            ]
+          ],
+          "peak_live_entries": 1537,
+          "peak_table_entries": 1024,
+          "estimated_ring_products": 34862,
+          "shared_queries": 0,
+          "fallback_queries": 6,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              5
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 4,
+              "admitted": 0,
+              "retained_gates": 141,
+              "reason": "joint separator cap",
+              "candidate_plans": 4
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 1537,
+              "peak_table_entries": 1024,
+              "estimated_ring_products": 34080
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 52,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 119
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 140,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 663
+            }
+          ],
+          "comparisons": 3,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38008,
+      "n": 24,
+      "family": "ring-ladder",
+      "queries": 6,
+      "native_ops": 153,
+      "routes": {
+        "r38": {
+          "status": "refused",
+          "admitted": 5,
+          "seconds": 0.281816909999975,
+          "values": [
+            null,
+            -1.3628008010432841e-05,
+            1.49694936807938e-06,
+            -0.03695483251947533,
+            0.6375081027542892,
+            0.1263779161517181
+          ],
+          "intervals": [
+            null,
+            [
+              -1.3628008010501439e-05,
+              -1.3628008010364243e-05
+            ],
+            [
+              1.496949368070656e-06,
+              1.496949368088104e-06
+            ],
+            [
+              -0.03695483251947621,
+              -0.03695483251947445
+            ],
+            [
+              0.6375081027542794,
+              0.6375081027542989
+            ],
+            [
+              0.12637791615170726,
+              0.12637791615172891
+            ]
+          ],
+          "peak_live_entries": 13378,
+          "peak_table_entries": 16384,
+          "estimated_ring_products": 761582,
+          "comparisons": 5,
+          "max_error": 0.0
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 5,
+          "seconds": 0.5774800730000038,
+          "values": [
+            null,
+            -1.3628008010432841e-05,
+            1.49694936807938e-06,
+            -0.03695483251947533,
+            0.6375081027542892,
+            0.1263779161517181
+          ],
+          "intervals": [
+            null,
+            [
+              -1.3628008010501439e-05,
+              -1.3628008010364243e-05
+            ],
+            [
+              1.496949368070656e-06,
+              1.496949368088104e-06
+            ],
+            [
+              -0.03695483251947621,
+              -0.03695483251947445
+            ],
+            [
+              0.6375081027542794,
+              0.6375081027542989
+            ],
+            [
+              0.12637791615170726,
+              0.12637791615172891
+            ]
+          ],
+          "peak_live_entries": 13378,
+          "peak_table_entries": 16384,
+          "estimated_ring_products": 761582,
+          "shared_queries": 0,
+          "fallback_queries": 6,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 0,
+              "retained_gates": 153,
+              "reason": "joint separator cap",
+              "candidate_plans": 4
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 13378,
+              "peak_table_entries": 16384,
+              "estimated_ring_products": 411017
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 13348,
+              "peak_table_entries": 16384,
+              "estimated_ring_products": 347207
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 34,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 43
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 19,
+              "peak_table_entries": 2,
+              "estimated_ring_products": 19
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 399,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 3296
+            }
+          ],
+          "comparisons": 5,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38009,
+      "n": 32,
+      "family": "ring-ladder",
+      "queries": 6,
+      "native_ops": 278,
+      "routes": {
+        "r38": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 1.6640555370000243,
+          "values": [
+            null,
+            null,
+            null,
+            -0.012987516289269732,
+            0.22711939077373164,
+            0.00045148813478432405
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              -0.012987516289270676,
+              -0.012987516289268789
+            ],
+            [
+              0.2271193907737131,
+              0.22711939077375018
+            ],
+            [
+              0.00045148813478426193,
+              0.0004514881347843862
+            ]
+          ],
+          "peak_live_entries": 502,
+          "peak_table_entries": 128,
+          "estimated_ring_products": 5879,
+          "comparisons": 3,
+          "max_error": 0.0
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 2.9664753639999617,
+          "values": [
+            null,
+            null,
+            null,
+            -0.012987516289269732,
+            0.22711939077373164,
+            0.00045148813478432405
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              -0.012987516289270676,
+              -0.012987516289268789
+            ],
+            [
+              0.2271193907737131,
+              0.22711939077375018
+            ],
+            [
+              0.00045148813478426193,
+              0.0004514881347843862
+            ]
+          ],
+          "peak_live_entries": 502,
+          "peak_table_entries": 128,
+          "estimated_ring_products": 5879,
+          "shared_queries": 0,
+          "fallback_queries": 6,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 0,
+              "retained_gates": 278,
+              "reason": "joint separator cap",
+              "candidate_plans": 4
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 445,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 1708
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 502,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 2639
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 433,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 1532
+            }
+          ],
+          "comparisons": 3,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38010,
+      "n": 16,
+      "family": "dense-connected",
+      "queries": 6,
+      "native_ops": 156,
+      "routes": {
+        "r38": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 0.530266139000048,
+          "values": [
+            null,
+            null,
+            null,
+            0.09253939623475499,
+            0.04383420020878605,
+            -0.15360986173263025
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.09253939623475194,
+              0.09253939623475804
+            ],
+            [
+              0.04383420020878458,
+              0.04383420020878752
+            ],
+            [
+              -0.1536098617326379,
+              -0.1536098617326226
+            ]
+          ],
+          "peak_live_entries": 674,
+          "peak_table_entries": 128,
+          "estimated_ring_products": 5551,
+          "comparisons": 3,
+          "max_error": 0.0
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 3,
+          "seconds": 0.715107837000005,
+          "values": [
+            null,
+            null,
+            null,
+            0.09253939623475499,
+            0.04383420020878605,
+            -0.15360986173263025
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            [
+              0.09253939623475194,
+              0.09253939623475804
+            ],
+            [
+              0.04383420020878458,
+              0.04383420020878752
+            ],
+            [
+              -0.1536098617326379,
+              -0.1536098617326226
+            ]
+          ],
+          "peak_live_entries": 674,
+          "peak_table_entries": 128,
+          "estimated_ring_products": 5551,
+          "shared_queries": 0,
+          "fallback_queries": 6,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 6,
+              "admitted": 0,
+              "retained_gates": 156,
+              "reason": "joint separator cap",
+              "candidate_plans": 4
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 86,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 239
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 90,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 225
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 674,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 5087
+            }
+          ],
+          "comparisons": 3,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38011,
+      "n": 20,
+      "family": "dense-connected",
+      "queries": 6,
+      "native_ops": 274,
+      "routes": {
+        "r38": {
+          "status": "refused",
+          "admitted": 0,
+          "seconds": 5.509832015000029,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "peak_live_entries": 0,
+          "peak_table_entries": 0,
+          "estimated_ring_products": 0,
+          "comparisons": 0,
+          "max_error": 0.0
+        },
+        "r39": {
+          "status": "refused",
+          "admitted": 0,
+          "seconds": 6.589036444000044,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "intervals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "peak_live_entries": 0,
+          "peak_table_entries": 0,
+          "estimated_ring_products": 0,
+          "shared_queries": 0,
+          "fallback_queries": 6,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 6,
+              "admitted": 0,
+              "retained_gates": 274,
+              "reason": "joint separator cap",
+              "candidate_plans": 4
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 0,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            }
+          ],
+          "comparisons": 0,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "seed": 38100,
+      "n": 12,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 65,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.06141666199999918,
+          "values": [
+            0.007272531950807718,
+            -0.0001218347114435231,
+            0.009796924559082772,
+            0.2818301571272196,
+            0.0,
+            0.07835735159897932
+          ],
+          "intervals": [
+            [
+              0.007272531950806933,
+              0.007272531950808503
+            ],
+            [
+              -0.00012183471144373108,
+              -0.00012183471144331512
+            ],
+            [
+              0.009796924559080968,
+              0.009796924559084576
+            ],
+            [
+              0.2818301571272188,
+              0.28183015712722037
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.07835735159897687,
+              0.07835735159898176
+            ]
+          ],
+          "peak_live_entries": 928,
+          "peak_table_entries": 256,
+          "estimated_ring_products": 13086,
+          "comparisons": 6,
+          "max_error": 1.734723475976807e-18
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.05582522899999276,
+          "values": [
+            0.007272531950807718,
+            -0.00012183471144352337,
+            0.009796924559082773,
+            0.2818301571272196,
+            0.0,
+            0.07835735159897932
+          ],
+          "intervals": [
+            [
+              0.0072725319508065624,
+              0.007272531950808873
+            ],
+            [
+              -0.0001218347114439136,
+              -0.00012183471144313314
+            ],
+            [
+              0.009796924559080284,
+              0.009796924559085263
+            ],
+            [
+              0.2818301571272188,
+              0.28183015712722037
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.07835735159897687,
+              0.07835735159898176
+            ]
+          ],
+          "peak_live_entries": 3592,
+          "peak_table_entries": 1536,
+          "estimated_ring_products": 32893,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 65,
+              "peak_live_entries": 3592,
+              "peak_table_entries": 1536,
+              "estimated_ring_products": 32748,
+              "independent_batch_products": 36396,
+              "classes_final": 3,
+              "partition_certificate": "dda60fccbefa64f6ec75af8ef94c85e28849f5f811915b1e48c4a46bb28e4606",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 36,
+              "free": 24,
+              "auxiliaries": 16,
+              "candidate_plans": 1,
+              "separator_certificate": "699e1310901fccebc994733dd7a0aa939748f309d3a7d2bb36f35eed298829ef",
+              "peak_separator_width": 9,
+              "input_factors": 68,
+              "shared_input_factors": 21
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 6,
+              "peak_table_entries": 2,
+              "estimated_ring_products": 6
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 0,
+              "peak_table_entries": 0,
+              "estimated_ring_products": 0
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 72,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 139
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 1.734723475976807e-18
+        }
+      }
+    },
+    {
+      "seed": 38101,
+      "n": 16,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 124,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.23274181599998656,
+          "values": [
+            -1.0467396799187954e-05,
+            -4.5888962733707484e-05,
+            0.00013706674787069737,
+            -0.09021608361129477,
+            0.7931346484178723,
+            -0.06439888679267118
+          ],
+          "intervals": [
+            [
+              -1.0467396799525646e-05,
+              -1.0467396798850262e-05
+            ],
+            [
+              -4.588896273380108e-05,
+              -4.588896273361389e-05
+            ],
+            [
+              0.0001370667478664611,
+              0.00013706674787493365
+            ],
+            [
+              -0.09021608361129786,
+              -0.09021608361129167
+            ],
+            [
+              0.7931346484178619,
+              0.7931346484178827
+            ],
+            [
+              -0.06439888679267676,
+              -0.0643988867926656
+            ]
+          ],
+          "peak_live_entries": 1424,
+          "peak_table_entries": 512,
+          "estimated_ring_products": 53455,
+          "comparisons": 6,
+          "max_error": 2.168404344971009e-19
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.14281023299997742,
+          "values": [
+            -1.0467396799187962e-05,
+            -4.5888962733707484e-05,
+            0.00013706674787069759,
+            -0.09021608361129477,
+            0.7931346484178723,
+            -0.06439888679267118
+          ],
+          "intervals": [
+            [
+              -1.0467396800053623e-05,
+              -1.0467396798322302e-05
+            ],
+            [
+              -4.588896273453724e-05,
+              -4.588896273287773e-05
+            ],
+            [
+              0.0001370667478645946,
+              0.00013706674787680056
+            ],
+            [
+              -0.09021608361129786,
+              -0.09021608361129167
+            ],
+            [
+              0.7931346484178619,
+              0.7931346484178827
+            ],
+            [
+              -0.06439888679267676,
+              -0.0643988867926656
+            ]
+          ],
+          "peak_live_entries": 3230,
+          "peak_table_entries": 768,
+          "estimated_ring_products": 64077,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 124,
+              "peak_live_entries": 3230,
+              "peak_table_entries": 768,
+              "estimated_ring_products": 60576,
+              "independent_batch_products": 70248,
+              "classes_final": 3,
+              "partition_certificate": "5d3a3474bbbd3a08869d3182836fb66a8dd4284a65e9f2ee0a3691a98f23307b",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 64,
+              "free": 213,
+              "auxiliaries": 0,
+              "candidate_plans": 3,
+              "separator_certificate": "5d1802feaa5b04caa1af14371eeb2327c6abb2fca6a7f010cf082f098a8e1661",
+              "peak_separator_width": 8,
+              "input_factors": 262,
+              "shared_input_factors": 170
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 138,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 759
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 30,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 55
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 424,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 2687
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 2.168404344971009e-19
+        }
+      }
+    },
+    {
+      "seed": 38102,
+      "n": 20,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 109,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.06867669299998624,
+          "values": [
+            2.25336248830664e-06,
+            -6.463275302584458e-07,
+            9.227653263999451e-05,
+            -0.021754888167805027,
+            -0.18753067289098763,
+            -0.5870993943307431
+          ],
+          "intervals": [
+            [
+              2.2533624882983794e-06,
+              2.2533624883149008e-06
+            ],
+            [
+              -6.463275302587603e-07,
+              -6.463275302581314e-07
+            ],
+            [
+              9.22765326399389e-05,
+              9.227653264005012e-05
+            ],
+            [
+              -0.02175488816781045,
+              -0.021754888167799604
+            ],
+            [
+              -0.18753067289099087,
+              -0.18753067289098438
+            ],
+            [
+              -0.5870993943307447,
+              -0.5870993943307415
+            ]
+          ],
+          "peak_live_entries": 1088,
+          "peak_table_entries": 256,
+          "estimated_ring_products": 21657,
+          "comparisons": 6,
+          "max_error": 1.3552527156068805e-20
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.06750906700000314,
+          "values": [
+            2.2533624883066426e-06,
+            -6.463275302584459e-07,
+            9.227653263999452e-05,
+            -0.021754888167805027,
+            -0.18753067289098763,
+            -0.5870993943307431
+          ],
+          "intervals": [
+            [
+              2.253362488297324e-06,
+              2.2533624883159613e-06
+            ],
+            [
+              -6.463275302589724e-07,
+              -6.463275302579195e-07
+            ],
+            [
+              9.227653263990794e-05,
+              9.227653264008111e-05
+            ],
+            [
+              -0.02175488816781045,
+              -0.021754888167799604
+            ],
+            [
+              -0.18753067289099162,
+              -0.18753067289098363
+            ],
+            [
+              -0.5870993943307546,
+              -0.5870993943307315
+            ]
+          ],
+          "peak_live_entries": 3667,
+          "peak_table_entries": 1536,
+          "estimated_ring_products": 65524,
+          "shared_queries": 5,
+          "fallback_queries": 1,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 109,
+              "peak_live_entries": 3667,
+              "peak_table_entries": 1536,
+              "estimated_ring_products": 65256,
+              "independent_batch_products": 69528,
+              "classes_final": 3,
+              "partition_certificate": "aec67f2727f05aba3888a780dbdd82005e796bd394ea1ba031fb90a4a0413c6e",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 59,
+              "free": 39,
+              "auxiliaries": 34,
+              "candidate_plans": 1,
+              "separator_certificate": "fb008e0a4bc99d174fef5448d44de8a7d9524b67484e495ad353a92975d9039c",
+              "peak_separator_width": 9,
+              "input_factors": 121,
+              "shared_input_factors": 47
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 69,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 174
+            },
+            {
+              "route": "joint",
+              "queries": 2,
+              "admitted": 2,
+              "retained_gates": 31,
+              "peak_live_entries": 57,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 94,
+              "independent_batch_products": 94,
+              "classes_final": 2,
+              "partition_certificate": "5542b60cc6011a85b706c327c2938c1651a34c785070e15cd3b46a7e1564eac0",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 11,
+              "free": 3,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "f28a9fe78bfaaa898da9f0baa97fb51f49df022461de9b085578d26ff1a0ab99",
+              "peak_separator_width": 2,
+              "input_factors": 13,
+              "shared_input_factors": 5
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 1.3552527156068805e-20
+        }
+      }
+    },
+    {
+      "seed": 38103,
+      "n": 32,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 249,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.4344111220000286,
+          "values": [
+            -3.783924136913438e-07,
+            -6.041224324328962e-09,
+            2.6644410042933283e-07,
+            -0.014167459330942952,
+            0.058792824120153395,
+            0.004147568524476114
+          ],
+          "intervals": [
+            [
+              -3.7839241374497893e-07,
+              -3.7839241363770867e-07
+            ],
+            [
+              -6.041224324691885e-09,
+              -6.041224323966039e-09
+            ],
+            [
+              2.6644410015416507e-07,
+              2.664441007045006e-07
+            ],
+            [
+              -0.014167459330943896,
+              -0.014167459330942008
+            ],
+            [
+              0.058792824120149835,
+              0.058792824120156954
+            ],
+            [
+              0.0041475685244753025,
+              0.004147568524476926
+            ]
+          ],
+          "peak_live_entries": 3055,
+          "peak_table_entries": 1024,
+          "estimated_ring_products": 135758,
+          "comparisons": 6,
+          "max_error": 3.705769144237564e-22
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.2366624079999724,
+          "values": [
+            -3.7839241369134417e-07,
+            -6.041224324328965e-09,
+            2.664441004293327e-07,
+            -0.014167459330942952,
+            0.058792824120153395,
+            0.004147568524476114
+          ],
+          "intervals": [
+            [
+              -3.7839241377071756e-07,
+              -3.783924136119708e-07
+            ],
+            [
+              -6.0412243247476074e-09,
+              -6.041224323910322e-09
+            ],
+            [
+              2.6644410024532117e-07,
+              2.664441006133443e-07
+            ],
+            [
+              -0.014167459330943896,
+              -0.014167459330942008
+            ],
+            [
+              0.058792824120149835,
+              0.058792824120156954
+            ],
+            [
+              0.0041475685244753025,
+              0.004147568524476926
+            ]
+          ],
+          "peak_live_entries": 21589,
+          "peak_table_entries": 12288,
+          "estimated_ring_products": 240643,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 249,
+              "peak_live_entries": 21589,
+              "peak_table_entries": 12288,
+              "estimated_ring_products": 237120,
+              "independent_batch_products": 256248,
+              "classes_final": 3,
+              "partition_certificate": "37e506c9fc9cd49d45447ad2790f5a8210e6f49420d37ed96d1574f7c460815c",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 126,
+              "free": 427,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "c0c25f43f0032bbdea1f207049f479de891d07fdda2aac27e69b738e34b9240e",
+              "peak_separator_width": 12,
+              "input_factors": 515,
+              "shared_input_factors": 344
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 249,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 872
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 166,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 522
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 406,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 2129
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 3.705769144237564e-22
+        }
+      }
+    },
+    {
+      "seed": 38104,
+      "n": 48,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 269,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.35783099700000776,
+          "values": [
+            2.027626055736675e-12,
+            2.138130048499009e-12,
+            -1.8335228794064885e-13,
+            0.6362834013349093,
+            0.05201531770173808,
+            -0.05056222233597957
+          ],
+          "intervals": [
+            [
+              2.0276260557323593e-12,
+              2.0276260557409906e-12
+            ],
+            [
+              2.1381300483176325e-12,
+              2.138130048680385e-12
+            ],
+            [
+              -1.8335228794151594e-13,
+              -1.8335228793978175e-13
+            ],
+            [
+              0.6362834013348994,
+              0.6362834013349193
+            ],
+            [
+              0.05201531770173612,
+              0.052015317701740046
+            ],
+            [
+              -0.05056222233598028,
+              -0.05056222233597885
+            ]
+          ],
+          "peak_live_entries": 2631,
+          "peak_table_entries": 64,
+          "estimated_ring_products": 32763,
+          "comparisons": 6,
+          "max_error": 4.8467614016778965e-27
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.2023697359999801,
+          "values": [
+            2.02762605573667e-12,
+            2.1381300484990064e-12,
+            -1.833522879406491e-13,
+            0.6362834013349093,
+            0.05201531770173808,
+            -0.05056222233597957
+          ],
+          "intervals": [
+            [
+              2.0276260557227797e-12,
+              2.0276260557505605e-12
+            ],
+            [
+              2.1381300477123467e-12,
+              2.138130049285666e-12
+            ],
+            [
+              -1.8335228794216192e-13,
+              -1.8335228793913628e-13
+            ],
+            [
+              0.6362834013348994,
+              0.6362834013349193
+            ],
+            [
+              0.05201531770173612,
+              0.052015317701740046
+            ],
+            [
+              -0.05056222233598028,
+              -0.05056222233597885
+            ]
+          ],
+          "peak_live_entries": 4172,
+          "peak_table_entries": 192,
+          "estimated_ring_products": 43665,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 269,
+              "peak_live_entries": 4172,
+              "peak_table_entries": 192,
+              "estimated_ring_products": 43528,
+              "independent_batch_products": 50328,
+              "classes_final": 3,
+              "partition_certificate": "0747d4d6473072b5f584bbfd89c71bb07135d6c39b5a362d9974afbc4da40fe0",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 144,
+              "free": 410,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "b914a922bc5b91d95890e799bb64aeda878bcaf4e0158a45f2a3ed43004ff325",
+              "peak_separator_width": 6,
+              "input_factors": 523,
+              "shared_input_factors": 300
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 30,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 45
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 47,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 80
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 12,
+              "peak_table_entries": 2,
+              "estimated_ring_products": 12
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 4.8467614016778965e-27
+        }
+      }
+    },
+    {
+      "seed": 38105,
+      "n": 64,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 511,
+      "routes": {
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.6103415709999922,
+          "values": [
+            -2.8324657746553693e-16,
+            -5.0350709777727575e-15,
+            -3.9008816775145255e-16,
+            -0.031125745345584554,
+            0.6136306667383058,
+            -0.2964154277411258
+          ],
+          "intervals": [
+            [
+              -2.8324657753415856e-16,
+              -2.832465773969153e-16
+            ],
+            [
+              -5.035070978923507e-15,
+              -5.035070976622008e-15
+            ],
+            [
+              -3.900881679199381e-16,
+              -3.90088167582967e-16
+            ],
+            [
+              -0.03112574534559464,
+              -0.031125745345574468
+            ],
+            [
+              0.6136306667382979,
+              0.6136306667383137
+            ],
+            [
+              -0.29641542774114243,
+              -0.2964154277411091
+            ]
+          ],
+          "peak_live_entries": 23847,
+          "peak_table_entries": 12288,
+          "estimated_ring_products": 687513,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 511,
+              "peak_live_entries": 23847,
+              "peak_table_entries": 12288,
+              "estimated_ring_products": 683984,
+              "independent_batch_products": 723600,
+              "classes_final": 3,
+              "partition_certificate": "696d3e6e939cbeb5dfdc606750500f3d1d018f84aa66583c3b7ea6f593190937",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 253,
+              "free": 867,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "616ca56eb934275b12b5a4a35a931afdcbb381511fd5c7ab5fa542bd5edc7fea",
+              "peak_separator_width": 12,
+              "input_factors": 1071,
+              "shared_input_factors": 701
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 581,
+              "peak_table_entries": 128,
+              "estimated_ring_products": 2856
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 44,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 75
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 227,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 598
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 8.67746995743113e-30
+        },
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 1.1588543370000366,
+          "values": [
+            -2.832465774655371e-16,
+            -5.035070977772749e-15,
+            -3.90088167751453e-16,
+            -0.031125745345584554,
+            0.6136306667383058,
+            -0.2964154277411258
+          ],
+          "intervals": [
+            [
+              -2.832465777543387e-16,
+              -2.8324657717673544e-16
+            ],
+            [
+              -5.0350709793575255e-15,
+              -5.035070976187972e-15
+            ],
+            [
+              -3.900881678435416e-16,
+              -3.900881676593644e-16
+            ],
+            [
+              -0.03112574534559464,
+              -0.031125745345574468
+            ],
+            [
+              0.6136306667382979,
+              0.6136306667383137
+            ],
+            [
+              -0.29641542774114243,
+              -0.2964154277411091
+            ]
+          ],
+          "peak_live_entries": 5957,
+          "peak_table_entries": 2048,
+          "estimated_ring_products": 363388,
+          "comparisons": 6,
+          "max_error": 8.67746995743113e-30
+        }
+      }
+    },
+    {
+      "seed": 38200,
+      "n": 12,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 63,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.059557670999993206,
+          "values": [
+            2.595319373263294e-05,
+            0.0014465344158290018,
+            0.00035833570201725405,
+            0.2703921209834394,
+            0.02985396271717805,
+            -7.763281306886495e-05
+          ],
+          "intervals": [
+            [
+              2.595319373263126e-05,
+              2.595319373263462e-05
+            ],
+            [
+              0.0014465344158288273,
+              0.0014465344158291764
+            ],
+            [
+              0.0003583357020172235,
+              0.0003583357020172846
+            ],
+            [
+              0.270392120983432,
+              0.2703921209834468
+            ],
+            [
+              0.02985396271717702,
+              0.02985396271717908
+            ],
+            [
+              -7.76328130689151e-05,
+              -7.763281306881481e-05
+            ]
+          ],
+          "peak_live_entries": 401,
+          "peak_table_entries": 64,
+          "estimated_ring_products": 4895,
+          "comparisons": 6,
+          "max_error": 2.168404344971009e-19
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.06195118799996635,
+          "values": [
+            2.5953193732632933e-05,
+            0.0014465344158290016,
+            0.000358335702017254,
+            0.2703921209834394,
+            0.02985396271717805,
+            -7.76328130688649e-05
+          ],
+          "intervals": [
+            [
+              2.5953193732630274e-05,
+              2.5953193732635593e-05
+            ],
+            [
+              0.001446534415828723,
+              0.0014465344158292803
+            ],
+            [
+              0.0003583357020172071,
+              0.0003583357020173009
+            ],
+            [
+              0.270392120983432,
+              0.2703921209834468
+            ],
+            [
+              0.02985396271717702,
+              0.02985396271717908
+            ],
+            [
+              -7.763281306897031e-05,
+              -7.763281306875949e-05
+            ]
+          ],
+          "peak_live_entries": 3022,
+          "peak_table_entries": 1024,
+          "estimated_ring_products": 34481,
+          "shared_queries": 4,
+          "fallback_queries": 2,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              5
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 4,
+              "admitted": 4,
+              "retained_gates": 63,
+              "peak_live_entries": 3022,
+              "peak_table_entries": 1024,
+              "estimated_ring_products": 34336,
+              "independent_batch_products": 36224,
+              "classes_final": 4,
+              "partition_certificate": "bccdf70a0c23976f2a008ffb37eb8d26251deacb32b2d5abaa8e840a7d8414ff",
+              "mode": "global",
+              "chart": "terminal-high",
+              "branches": 36,
+              "free": 24,
+              "auxiliaries": 16,
+              "candidate_plans": 1,
+              "separator_certificate": "c323fbca6d2a3bf7a7b3abcfe69b5cf2b3bd577dee97d2edb227d12ead62e0d6",
+              "peak_separator_width": 8,
+              "input_factors": 62,
+              "shared_input_factors": 17
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 68,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 115
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 25,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 30
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 2.168404344971009e-19
+        }
+      }
+    },
+    {
+      "seed": 38201,
+      "n": 16,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 131,
+      "routes": {
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.13217104699998572,
+          "values": [
+            -6.0454305030771015e-05,
+            -4.955415808626223e-05,
+            -0.0017424775736234826,
+            0.7546582457292232,
+            0.0015763405979244724,
+            -0.008949129890259538
+          ],
+          "intervals": [
+            [
+              -6.045430503220654e-05,
+              -6.045430502933549e-05
+            ],
+            [
+              -4.9554158090547415e-05,
+              -4.955415808197704e-05
+            ],
+            [
+              -0.0017424775736280822,
+              -0.001742477573618883
+            ],
+            [
+              0.7546582457292016,
+              0.7546582457292449
+            ],
+            [
+              0.0015763405979050775,
+              0.0015763405979438672
+            ],
+            [
+              -0.00894912989027683,
+              -0.008949129890242246
+            ]
+          ],
+          "peak_live_entries": 6283,
+          "peak_table_entries": 2560,
+          "estimated_ring_products": 116215,
+          "shared_queries": 5,
+          "fallback_queries": 1,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            [
+              3
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 5,
+              "admitted": 5,
+              "retained_gates": 131,
+              "peak_live_entries": 6283,
+              "peak_table_entries": 2560,
+              "estimated_ring_products": 115944,
+              "independent_batch_products": 139480,
+              "classes_final": 5,
+              "partition_certificate": "820312d3a63c161e4f0f78496ce30a15d88e26fa67179b6d6683f0e4c9a9bb14",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 62,
+              "free": 198,
+              "auxiliaries": 0,
+              "candidate_plans": 3,
+              "separator_certificate": "26440bc0edfb12f1951576da0dcbe69ef8218b53f5679b47b1ae0a5a35381816",
+              "peak_separator_width": 9,
+              "input_factors": 248,
+              "shared_input_factors": 139
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 100,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 271
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 5.204170427930421e-18
+        },
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.33355149300001585,
+          "values": [
+            -6.0454305030770974e-05,
+            -4.955415808626331e-05,
+            -0.001742477573623483,
+            0.7546582457292232,
+            0.0015763405979244724,
+            -0.008949129890259533
+          ],
+          "intervals": [
+            [
+              -6.045430503249441e-05,
+              -6.045430502904754e-05
+            ],
+            [
+              -4.955415808990232e-05,
+              -4.95541580826243e-05
+            ],
+            [
+              -0.0017424775736277754,
+              -0.0017424775736191906
+            ],
+            [
+              0.7546582457292016,
+              0.7546582457292449
+            ],
+            [
+              0.001576340597920889,
+              0.0015763405979280557
+            ],
+            [
+              -0.008949129890265733,
+              -0.008949129890253333
+            ]
+          ],
+          "peak_live_entries": 1411,
+          "peak_table_entries": 512,
+          "estimated_ring_products": 78903,
+          "comparisons": 6,
+          "max_error": 5.204170427930421e-18
+        }
+      }
+    },
+    {
+      "seed": 38202,
+      "n": 20,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 114,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.12126375799999778,
+          "values": [
+            -7.456941577627906e-06,
+            2.6095828656521143e-07,
+            1.9918097208371304e-05,
+            0.38564535660036103,
+            0.5370450656289701,
+            -0.10484227816719452
+          ],
+          "intervals": [
+            [
+              -7.4569415776297005e-06,
+              -7.456941577626111e-06
+            ],
+            [
+              2.609582865650851e-07,
+              2.6095828656533775e-07
+            ],
+            [
+              1.991809720834591e-05,
+              1.99180972083967e-05
+            ],
+            [
+              0.3856453566003568,
+              0.38564535660036525
+            ],
+            [
+              0.5370450656289577,
+              0.5370450656289826
+            ],
+            [
+              -0.10484227816720151,
+              -0.10484227816718752
+            ]
+          ],
+          "peak_live_entries": 3860,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 121392,
+          "comparisons": 6,
+          "max_error": 1.0164395367051604e-20
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.08650628699996332,
+          "values": [
+            -7.456941577627908e-06,
+            2.6095828656521143e-07,
+            1.9918097208371294e-05,
+            0.38564535660036103,
+            0.5370450656289701,
+            -0.10484227816719452
+          ],
+          "intervals": [
+            [
+              -7.456941577629471e-06,
+              -7.456941577626345e-06
+            ],
+            [
+              2.6095828656501714e-07,
+              2.609582865654057e-07
+            ],
+            [
+              1.9918097208350234e-05,
+              1.9918097208392355e-05
+            ],
+            [
+              0.3856453566003568,
+              0.38564535660036525
+            ],
+            [
+              0.5370450656289577,
+              0.5370450656289826
+            ],
+            [
+              -0.10484227816720151,
+              -0.10484227816718752
+            ]
+          ],
+          "peak_live_entries": 24538,
+          "peak_table_entries": 12288,
+          "estimated_ring_products": 170309,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 114,
+              "peak_live_entries": 24538,
+              "peak_table_entries": 12288,
+              "estimated_ring_products": 170000,
+              "independent_batch_products": 179040,
+              "classes_final": 3,
+              "partition_certificate": "4dd15a53bd2d2616e3d4650ad079abed394fa8ccdd28860f3f4f0abd5017671f",
+              "mode": "global",
+              "chart": "terminal-low",
+              "branches": 57,
+              "free": 37,
+              "auxiliaries": 30,
+              "candidate_plans": 2,
+              "separator_certificate": "f2bb39fe4939b35be3562dc3413e50db318ecf3120080792bbb2f04d96df64c9",
+              "peak_separator_width": 12,
+              "input_factors": 114,
+              "shared_input_factors": 59
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 40,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 63
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 41,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 68
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 77,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 178
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 1.0164395367051604e-20
+        }
+      }
+    },
+    {
+      "seed": 38203,
+      "n": 32,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 253,
+      "routes": {
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.2563953449999872,
+          "values": [
+            -2.257191608080845e-06,
+            -2.4839101466043227e-07,
+            4.3984773102119815e-07,
+            0.32367273446772005,
+            0.25901553827082274,
+            0.02694771004903082
+          ],
+          "intervals": [
+            [
+              -2.2571916082158213e-06,
+              -2.2571916079458685e-06
+            ],
+            [
+              -2.483910147607551e-07,
+              -2.483910145601094e-07
+            ],
+            [
+              4.398477310115212e-07,
+              4.398477310308751e-07
+            ],
+            [
+              0.32367273446770567,
+              0.3236727344677344
+            ],
+            [
+              0.2590155382708092,
+              0.2590155382708363
+            ],
+            [
+              0.026947710049028063,
+              0.02694771004903358
+            ]
+          ],
+          "peak_live_entries": 24621,
+          "peak_table_entries": 12288,
+          "estimated_ring_products": 374740,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 253,
+              "peak_live_entries": 24621,
+              "peak_table_entries": 12288,
+              "estimated_ring_products": 366336,
+              "independent_batch_products": 386064,
+              "classes_final": 3,
+              "partition_certificate": "af8cef8ae476807c6794d17c369654e1f8141eb9c6c4333d1f18935275dc806b",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 126,
+              "free": 426,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "5b7c2a2d98caf7c8778bab33b9f2d3438b05d4f1ec1e38dcd6e32f6d1082ffa0",
+              "peak_separator_width": 12,
+              "input_factors": 520,
+              "shared_input_factors": 333
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 128,
+              "peak_table_entries": 32,
+              "estimated_ring_products": 715
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 95,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 290
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 636,
+              "peak_table_entries": 256,
+              "estimated_ring_products": 7399
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 1.6940658945086007e-21
+        },
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.426354855999989,
+          "values": [
+            -2.257191608080843e-06,
+            -2.4839101466043237e-07,
+            4.398477310211981e-07,
+            0.32367273446772005,
+            0.25901553827082274,
+            0.02694771004903082
+          ],
+          "intervals": [
+            [
+              -2.2571916081934863e-06,
+              -2.2571916079682e-06
+            ],
+            [
+              -2.4839101473660594e-07,
+              -2.483910145842588e-07
+            ],
+            [
+              4.398477310161427e-07,
+              4.398477310262535e-07
+            ],
+            [
+              0.32367273446770567,
+              0.3236727344677344
+            ],
+            [
+              0.2590155382708092,
+              0.2590155382708363
+            ],
+            [
+              0.026947710049028063,
+              0.02694771004903358
+            ]
+          ],
+          "peak_live_entries": 4119,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 233953,
+          "comparisons": 6,
+          "max_error": 1.6940658945086007e-21
+        }
+      }
+    },
+    {
+      "seed": 38204,
+      "n": 48,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 267,
+      "routes": {
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.3395119980000345,
+          "values": [
+            -3.4744273389780736e-13,
+            -2.3008395443537286e-11,
+            1.7677680109423785e-13,
+            0.6102258393289387,
+            -0.21696313521286636,
+            -0.04409208790764358
+          ],
+          "intervals": [
+            [
+              -3.474427339060484e-13,
+              -3.474427338895663e-13
+            ],
+            [
+              -2.3008395443770925e-11,
+              -2.3008395443303646e-11
+            ],
+            [
+              1.7677680109347784e-13,
+              1.7677680109499786e-13
+            ],
+            [
+              0.6102258393289293,
+              0.6102258393289481
+            ],
+            [
+              -0.21696313521287172,
+              -0.216963135212861
+            ],
+            [
+              -0.04409208790764587,
+              -0.04409208790764129
+            ]
+          ],
+          "peak_live_entries": 2820,
+          "peak_table_entries": 128,
+          "estimated_ring_products": 46022,
+          "comparisons": 6,
+          "max_error": 9.693522803355793e-27
+        },
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.22338702700000113,
+          "values": [
+            -3.474427338978081e-13,
+            -2.3008395443537276e-11,
+            1.7677680109423765e-13,
+            0.6102258393289387,
+            -0.21696313521286636,
+            -0.04409208790764358
+          ],
+          "intervals": [
+            [
+              -3.474427338996946e-13,
+              -3.474427338959216e-13
+            ],
+            [
+              -2.3008395444141105e-11,
+              -2.3008395442933447e-11
+            ],
+            [
+              1.7677680108877108e-13,
+              1.767768010997042e-13
+            ],
+            [
+              0.6102258393289293,
+              0.6102258393289481
+            ],
+            [
+              -0.21696313521287172,
+              -0.216963135212861
+            ],
+            [
+              -0.04409208790764587,
+              -0.04409208790764129
+            ]
+          ],
+          "peak_live_entries": 4473,
+          "peak_table_entries": 384,
+          "estimated_ring_products": 65921,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 267,
+              "peak_live_entries": 4473,
+              "peak_table_entries": 384,
+              "estimated_ring_products": 65659,
+              "independent_batch_products": 75081,
+              "classes_final": 3,
+              "partition_certificate": "f3bbd4fcedf8f15348e6a7260c45e6586b42258bf4b0103d5af27e230e9bf3d3",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 143,
+              "free": 433,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "e80fd5a414036d3d4e9d37d387de7198e704ee308a885c83a087d1f62ca002fa",
+              "peak_separator_width": 7,
+              "input_factors": 545,
+              "shared_input_factors": 330
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 44,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 63
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 24,
+              "peak_table_entries": 4,
+              "estimated_ring_products": 27
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 98,
+              "peak_table_entries": 8,
+              "estimated_ring_products": 172
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 9.693522803355793e-27
+        }
+      }
+    },
+    {
+      "seed": 38205,
+      "n": 64,
+      "family": "tree",
+      "queries": 6,
+      "native_ops": 510,
+      "routes": {
+        "r39": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.5079027310000015,
+          "values": [
+            1.6396955555930492e-12,
+            -5.869221679975045e-14,
+            -1.7504812016668858e-14,
+            -0.029656402178338485,
+            -0.0009744335362272085,
+            -0.001579894240179228
+          ],
+          "intervals": [
+            [
+              1.6396955554384363e-12,
+              1.639695555747662e-12
+            ],
+            [
+              -5.869221689431356e-14,
+              -5.869221670518733e-14
+            ],
+            [
+              -1.750481211716253e-14,
+              -1.7504811916175185e-14
+            ],
+            [
+              -0.0296564021783406,
+              -0.02965640217833637
+            ],
+            [
+              -0.0009744335362276076,
+              -0.0009744335362268094
+            ],
+            [
+              -0.0015798942401793145,
+              -0.0015798942401791414
+            ]
+          ],
+          "peak_live_entries": 21813,
+          "peak_table_entries": 12288,
+          "estimated_ring_products": 531541,
+          "shared_queries": 3,
+          "fallback_queries": 3,
+          "deduplicated": 0,
+          "groups": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "attempts": [
+            {
+              "route": "joint",
+              "queries": 3,
+              "admitted": 3,
+              "retained_gates": 510,
+              "peak_live_entries": 21813,
+              "peak_table_entries": 12288,
+              "estimated_ring_products": 527432,
+              "independent_batch_products": 567816,
+              "classes_final": 3,
+              "partition_certificate": "2853939e26823050d9b631a6afaf2a7847da12c796fd71ab8d8dfbe456aee6e3",
+              "mode": "rolling-1",
+              "chart": "local",
+              "branches": 255,
+              "free": 860,
+              "auxiliaries": 0,
+              "candidate_plans": 1,
+              "separator_certificate": "cb9742509c01302af4895947db1bdf6ecf00c37d5ff56a7ec32a218611ac0810",
+              "peak_separator_width": 12,
+              "input_factors": 1042,
+              "shared_input_factors": 669
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 291,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 1282
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 539,
+              "peak_table_entries": 64,
+              "estimated_ring_products": 2503
+            },
+            {
+              "route": "r38",
+              "queries": 1,
+              "admitted": 1,
+              "peak_live_entries": 123,
+              "peak_table_entries": 16,
+              "estimated_ring_products": 324
+            }
+          ],
+          "comparisons": 6,
+          "max_error": 2.0194839173657902e-28
+        },
+        "r38": {
+          "status": "ok",
+          "admitted": 6,
+          "seconds": 0.8232904520000375,
+          "values": [
+            1.6396955555930494e-12,
+            -5.869221679975065e-14,
+            -1.7504812016668886e-14,
+            -0.029656402178338485,
+            -0.0009744335362272085,
+            -0.001579894240179228
+          ],
+          "intervals": [
+            [
+              1.639695555316467e-12,
+              1.6396955558696319e-12
+            ],
+            [
+              -5.869221686950946e-14,
+              -5.869221672999184e-14
+            ],
+            [
+              -1.750481204747119e-14,
+              -1.750481198586658e-14
+            ],
+            [
+              -0.0296564021783406,
+              -0.02965640217833637
+            ],
+            [
+              -0.0009744335362276076,
+              -0.0009744335362268094
+            ],
+            [
+              -0.0015798942401793145,
+              -0.0015798942401791414
+            ]
+          ],
+          "peak_live_entries": 6080,
+          "peak_table_entries": 4096,
+          "estimated_ring_products": 381492,
+          "comparisons": 6,
+          "max_error": 2.0194839173657902e-28
+        }
+      }
+    }
+  ]
+}
