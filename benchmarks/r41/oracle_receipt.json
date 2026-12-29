@@ -1,0 +1,54 @@
+{
+  "small_panel": {
+    "signed_oracle_passed": 882,
+    "outside_promise": 147
+  },
+  "small_gates": {
+    "CX": 4814,
+    "CCX": 3152,
+    "SWAP": 244,
+    "X": 84,
+    "CZ": 9
+  },
+  "full_count": {
+    "width": 894,
+    "transcript_compute_uncompute_CCX": 2769900,
+    "root_fixed_CCX_per_element": 146996,
+    "root_controlled_constant_CCX": 537326,
+    "total_CCX_exact": 605255846,
+    "scope": "generic full-weight d=1 coherent oracle; no complete KMB emitted"
+  },
+  "inverse_gf12": {
+    "width": 30,
+    "gates": {
+      "CX": 2281,
+      "SWAP": 80,
+      "CCX": 345
+    }
+  },
+  "qd": {
+    "width": 882,
+    "word_ops": {
+      "DIV": 1225,
+      "XOR": 4692,
+      "MUL": 3468,
+      "SWAP": 2312,
+      "INV": 1156
+    },
+    "gates": {
+      "CX": 42099348,
+      "SWAP": 1123420,
+      "CCX": 4876452
+    },
+    "compute_uncompute": {
+      "CX": 84198696,
+      "SWAP": 2246840,
+      "CCX": 9752904
+    },
+    "scope": "generic nonzero-controlled qd transcript only"
+  },
+  "qd_full_weight_panel": {
+    "exact": 25,
+    "zero_pivot": 7
+  }
+}
