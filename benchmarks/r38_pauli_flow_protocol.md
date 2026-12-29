@@ -1,0 +1,29 @@
+# R38 pre-evaluation protocol: affine Pauli-flow geometry
+
+Parent: R37 commit 54bc4016e04b73c33f0033234e55d47d1f455ea5.
+Hypothesis: exact Clifford affine transport of the two Pauli-coordinate bits,
+followed by constrained elimination of branch history variables, can avoid
+enumerating all coherent Pauli histories. Unlike R37's global state rank and
+coherent factor bridge count, local factor-graph separator width determines
+admission. Bound roundoff using complex L1 disks; never silently truncate.
+Native gate order and phase are preserved.
+
+Frozen evaluation before measurement:
+- 12 seeds 38000..38011, widths 12, 16, 20, 32, 48, 64, 12, 16, 24, 32, 16, 20.
+- 6 connected tree/path graphs (including randomized physical wire labels);
+  4 irregular ladder/ring graphs, 2 densely connected random controls.
+- Random independent non-Clifford rotations and native Clifford entanglers,
+  multiple layers; query batch includes dense/global and local signed Pauli
+  products. No latent factor labels or target values supplied.
+- Independent Qiskit Aer dense (<=20 wires) and MPS, threshold 0,
+  physical and graph-aware reordering. Existing R37 unified portfolio using
+  its ordinary bounded policy. All comparisons use actual same circuit,
+  same queries and one CPU thread; retain all timed-out/refused cases.
+- Candidate has a fixed resource cap and structurally selected plan only.
+  Admission requires numerical enclosure width <= 2e-8, and agreements
+  within 1e-8 from external references where available.
+- Report admission, wall time including planning/preparation/query, declared
+  live/peak tensor entries and exact semantic scope. Explicitly keep all losses.
+  A candidate that is slower is not a speedup, even if a useful new admission.
+- Separate holdout seeds 38100..38105, same graph generation policy with fresh
+  random wire labels/angles/queries, run unchanged after first panel.
