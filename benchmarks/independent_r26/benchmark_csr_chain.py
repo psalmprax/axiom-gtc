@@ -22,7 +22,12 @@ METHODS=('gtc_plan','gtc_projected','scipy_csr_i64','numpy_dense_f64','torch_csr
 THREAD_ENV={k:'1' for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','VECLIB_MAXIMUM_THREADS','NUMEXPR_NUM_THREADS','BLIS_NUM_THREADS')}
 
 def sha(path):
-    with open(path,'rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+    # The supported Python 3.10 runner predates hashlib.file_digest.
+    digest = hashlib.sha256()
+    with open(path, 'rb') as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 def make_fixture(case, out):
     import numpy as np
