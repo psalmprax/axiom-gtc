@@ -90,7 +90,7 @@ class JointRecovery:
     prediction is used only when no valid full-history candidate exists.
     """
     def __init__(self,dem):
-        from ldpc import BpDecoder
+        from .ldpc_compat import make_decoder
         self.n=dem.num_detectors;self.k=dem.num_observables
         self.cols=model_columns(dem);self.geometry=PathGeometry(self.cols)
         indices=[];ptr=[0]
@@ -105,10 +105,10 @@ class JointRecovery:
         # packed GF(2) integers. Avoid dense OSD matrices across 10k columns.
         self.rank=self._rank()
         self.decoders=[
-            BpDecoder(self.H,error_channel=probs,max_iter=20,bp_method="minimum_sum",ms_scaling_factor=.8,
-                      schedule="serial",input_vector_type="syndrome",omp_thread_count=1),
-            BpDecoder(self.H,error_channel=probs,max_iter=25,bp_method="product_sum",
-                      schedule="parallel",input_vector_type="syndrome",omp_thread_count=1)]
+            make_decoder(self.H,error_channel=probs,max_iter=20,bp_method="minimum_sum",ms_scaling_factor=.8,
+                      schedule="serial"),
+            make_decoder(self.H,error_channel=probs,max_iter=25,bp_method="product_sum",
+                      schedule="parallel")]
     def _rank(self):
         basis={}
         for d,_,_ in self.cols:
@@ -173,7 +173,7 @@ class ConditionalRecovery(JointRecovery):
     by the opposite measurements. All target path syndromes remain exact.
     """
     def __init__(self,joint_dem,split_columns,iterations=3):
-        from ldpc import BpDecoder
+        from .ldpc_compat import make_decoder
         self.joint_n=joint_dem.num_detectors;self.k=joint_dem.num_observables
         self.target=tuple(split_columns)
         if len(set(self.target))!=len(self.target) or any(not 0<=i<self.joint_n for i in self.target):
@@ -211,8 +211,8 @@ class ConditionalRecovery(JointRecovery):
             ptr.append(len(indices))
         self.H=csc_matrix((np.ones(len(indices),np.uint8),np.array(indices,np.int32),np.array(ptr,np.int32)),
             shape=(self.n,len(self.cols)))
-        self.decoder=BpDecoder(self.H,error_channel=[p for _,_,p in self.cols],max_iter=20,
-            bp_method="minimum_sum",ms_scaling_factor=.8,schedule="serial",input_vector_type="syndrome",omp_thread_count=1)
+        self.decoder=make_decoder(self.H,error_channel=[p for _,_,p in self.cols],max_iter=20,
+            bp_method="minimum_sum",ms_scaling_factor=.8,schedule="serial")
     def _aggregate(self,prob):
         v=1-2*prob[self.group_vars]
         log=np.bincount(self.group_ids,weights=np.log(np.maximum(np.abs(v),1e-15)),minlength=len(self.keys))

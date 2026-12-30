@@ -33,7 +33,7 @@ def _choose(paths,score,logical):
 
 class AdaptiveDetectorPortfolio:
     def __init__(self,s,response,axis,rounds,profile,*,policy="accurate",events=None):
-        from ldpc import BpOsdDecoder
+        from .ldpc_compat import make_decoder
         if policy not in ("accurate","fast"):raise ValueError("policy")
         if set(profile)!={"cnot","prep","idle","readout","correlated_idle"} or not any(profile.values()) or any(not isinstance(p,(int,float)) or not math.isfinite(p) or not 0<=p<.5 for p in profile.values()):raise ValueError("noise profile")
         self.policy=policy;self.stats=Counter()
@@ -44,8 +44,8 @@ class AdaptiveDetectorPortfolio:
         self.R=ParityPathRefiner(self.keys,self.cost,replacement_cap=4,cache_size=8192)
         self.extra=ExtraParityLikelihood(s,self.view,self.joint,profile,es,self.keys)
         configs=[("minimum_sum",1.,"serial",40,5),("minimum_sum",.625,"parallel",50,2),("product_sum",1.,"serial",50,2),("minimum_sum",.8,"serial",60,2)]
-        self.decoders=[BpOsdDecoder(self.H,error_channel=self.pr.tolist(),max_iter=it,bp_method=bp,ms_scaling_factor=scale,schedule=schedule,osd_method="OSD_CS",osd_order=order) for bp,scale,schedule,it,order in configs]
-        self.extra_decoder=BpOsdDecoder(self.H,error_channel=self.pr.tolist(),max_iter=36,bp_method="minimum_sum",ms_scaling_factor=.8,schedule="parallel",osd_method="OSD_CS",osd_order=2)
+        self.decoders=[make_decoder(self.H,error_channel=self.pr.tolist(),max_iter=it,bp_method=bp,ms_scaling_factor=scale,schedule=schedule,osd_order=order) for bp,scale,schedule,it,order in configs]
+        self.extra_decoder=make_decoder(self.H,error_channel=self.pr.tolist(),max_iter=36,bp_method="minimum_sum",ms_scaling_factor=.8,schedule="parallel",osd_order=2)
         # Exact projection map from the actually observed joint history.
         self.split_columns=tuple(t*self.joint.obs_width+i for t in range(rounds) for i in self.view.history_positions)+tuple(range(rounds*self.joint.obs_width,self.joint.width))
     def _path(self,dec,sy):
@@ -59,7 +59,8 @@ class AdaptiveDetectorPortfolio:
         if not d:self.stats["zero"]+=1;return 0,True,0
         sy=np.fromiter((d>>q&1 for q in range(self.view.width)),dtype=np.uint8,count=self.view.width)
         first=[self._path(dec,sy) for dec in self.decoders[:2]]
-        conv=[bool(dec.converge) for dec in self.decoders[:2]]
+        from .ldpc_compat import bp_converged
+        conv=[bp_converged(dec) for dec in self.decoders[:2]]
         firstset=tuple(set(p for p in first if p is not None))
         samepath=first[0] is not None and first[0]==first[1]
         samelog=all(p is not None for p in first) and R.logical(first[0])==R.logical(first[1])

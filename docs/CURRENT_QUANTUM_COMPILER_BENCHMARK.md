@@ -1,6 +1,6 @@
-# Current quantum-compiler benchmark: R30
+# Current quantum-compiler benchmark: R31
 
-**R30 is the canonical incumbent.** Its verified implementation is [297dd5d](https://github.com/psalmprax/axiom-gtc/commit/297dd5df8c47f64ce8800eaef71074ab50116791). R29 stays frozen as a historical comparator, not the next research starting point. Future compiler research starts from R30's portfolio and uses the best independently verified route per workload and primary objective; R29 fallbacks remain part of that portfolio when R30 has not improved or retested a case.
+**R31 is the observable portfolio incumbent.** Its [implementation](https://github.com/psalmprax/axiom-gtc/commit/a3a346547c58dd43e2f63ba2e2b221e616402a8d) retains verified specialist and full-unitary results from R30 and R29. Choose the best independently verified route per objective and respect the distinction between transported readouts and full-unitary equivalence.
 
 The machine-readable [current registry](../benchmarks/CURRENT_COMPILER_BENCHMARK.json) pins immutable receipt hashes, implementation commits, workload IDs, physical width, per-objective values and provenance, and explicit proof/admission status. Regenerate and validate it with:
 
@@ -18,10 +18,10 @@ This numeric gate refuses incomplete panels, duplicate workloads, invalid or mis
 
 ## Active research controls
 
-| Suite | R30 portfolio incumbent | Provenance |
+| Suite | R31 portfolio incumbent | Provenance |
 |---|---|---|
 | Complete-unitary broad 40 programs | 2,212 aggregate CNOT; 2,818 depth | R30 rechecked 14 selected ordinary families, 1 depth improvement; other results inherited from R29 |
-| Frozen 144 singles / 24 joint readouts | 129/144 CX wins, 144/144 depth wins; joint CX 2,985 at same 72 settings | Independently recompiled and replayed by R30 |
+| Frozen 144 singles / 24 joint readouts | 133 CX wins, 11 ties, 5,033 CX and 7,468 depth across singles, 2,788 joint CX at 72 settings | R31 conventional comparison |
 | 12 constrained topology programs | 1,164 CNOT; 1,288 depth | Inherited R29 |
 | 24 exact phase-grammar controls | 169 T; 382 CNOT; 489 depth | R30 re-proved all minima, one aggregate depth improvement |
 | 18 intrinsic-rank challenges | 301 T; 27,738 CNOT; 7,645 depth | R30 measured, structured cases; 17/18 exact minima including bounded extended proof, unresolved case retained as incumbent control |
@@ -29,8 +29,8 @@ This numeric gate refuses incomplete panels, duplicate workloads, invalid or mis
 
 Different objective winners may be different exact circuits. These rows are separate workloads, not a single combined score. For the new R30 intrinsic and hidden non-diagonal panels, earlier available R29 algorithms were comparison controls, not frozen prior R29 panels. Some wide comparison arms were refused or timed out; see the full [R30 results](AXIOM_R30_INTRINSIC_TENSOR_RANK.md).
 
-The **R30 general observable rating is independently measured at 9.340278/10**, equal to R29 on the unchanged rubric. See [R30 observable rating replay](R30_OBSERVABLE_RATING.md). The rubric does not award additional points for the new intrinsic-rank T-count proofs. R30's intrinsic exact minima, checker speed, linear-chart and ordinary replay results are the new measured performance controls. R29 topology and modeled-noise data are inherited unchanged. Real hardware, hosted CI and arbitrary dense quantum simulation are not verified by these receipts.
+The [R31 observable results](AXIOM_R31_OPEN_SYMPLECTIC.md) score **9.370833/10** on the fixed internal rubric. R30 scored 9.340278. The stronger terminal-trimmed comparison has a depth loss in one case. These measurements do not certify a hardware advantage.
 
 ## Hybrid quantum LLM
 
-R30 is the compiler baseline to use for the *next matched evaluation*, not a claim that the model has already been updated or trained with R30. The LLM remains a separate acceptance track. Preserve its frozen training/evaluation splits, parameters, training budget, exact gradient checks, accuracy/perplexity and end-to-end inference measurements. Compare the previous model/compiler and R30 on identical data; do not infer model-quality gains from phase counts alone.
+Preserve the frozen training splits, budget, gradients and end-to-end inference measurements. [R33](AXIOM_R33_COHERENT_DISCOVERY_AND_INFORMATION_INDEX.md) separately evaluates model quality and predictive memory.
