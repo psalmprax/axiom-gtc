@@ -1044,6 +1044,15 @@ extern "C" int gtc_neox_residual_stats(void*h,uint64_t*out,S n){
  if(!h||!out||n!=3)return 1;
  auto&e=*static_cast<Engine*>(h);out[0]=e.vnni?2:(e.avx?1:0);out[1]=e.residual_rows;out[2]=e.fallback_rows;return 0;
 }
+// Retain the first keep KV rows. Later rows are unreachable and overwritten
+// before attention can read them. Usage counters include discarded work.
+extern "C" int gtc_neox_rewind(void* h, S keep) {
+ if (!h) return 1;
+ auto& e = *static_cast<Engine*>(h);
+ if (keep > e.pos) return 1;
+ e.pos = keep;
+ return 0;
+}
 extern "C" int gtc_neox_reset(void*h){if(!h)return 1;static_cast<Engine*>(h)->pos=0;return 0;}
 namespace {
 int run_range(void*h,const int64_t*ids,S count,float*out,S out_n,S first,S emit_count,bool single){

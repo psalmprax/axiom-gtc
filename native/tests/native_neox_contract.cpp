@@ -22,6 +22,7 @@ int gtc_neox_run_range(void*,const int64_t*,size_t,float*,size_t,size_t,size_t);
 int gtc_neox_prune_final(void*,int);
 uint64_t gtc_neox_pruned_final_rows(void*);
 int gtc_neox_reset(void*);
+int gtc_neox_rewind(void*,size_t);
 int gtc_neox_windows(void*,const int64_t*,size_t,size_t,size_t,size_t,float*,size_t);
 int gtc_neox_residual(void*,double,int);
 int gtc_neox_buffer_capacity(void*,uint64_t*,size_t);
@@ -136,6 +137,20 @@ int main(){
    CHECK(gtc_neox_prune_final(b.get(),0)!=0);
    CHECK(gtc_neox_run(a.get(),&good,1,u.data(),u.size(),1)==0);
    CHECK(gtc_neox_run(b.get(),&good,1,v.data(),v.size(),1)==0);
+   CHECK(close(u,v));
+   CHECK(gtc_neox_rewind(nullptr,0)!=0);
+   CHECK(gtc_neox_rewind(b.get(),count+2)!=0);
+   CHECK(gtc_neox_rewind(b.get(),count+1)==0);
+   CHECK(gtc_neox_rewind(b.get(),63)==0);
+   CHECK(gtc_neox_rewind(b.get(),64)!=0);
+   ids[63]=13;
+   ids[64]=12;
+   CHECK(gtc_neox_reset(a.get())==0);
+   CHECK(gtc_neox_run(a.get(),ids.data(),65,u.data(),u.size(),1)==0);
+   CHECK(gtc_neox_run(b.get(),ids.data()+63,2,v.data(),v.size(),1)==0);
+   CHECK(close(u,v));
+   CHECK(gtc_neox_rewind(b.get(),0)==0);
+   CHECK(gtc_neox_run(b.get(),ids.data(),65,v.data(),v.size(),1)==0);
    CHECK(close(u,v));
   }
  }

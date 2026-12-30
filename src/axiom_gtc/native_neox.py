@@ -37,6 +37,9 @@ class NativeNeoX:
         lib.gtc_neox_packed_rows.argtypes=[C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_int];lib.gtc_neox_packed_rows.restype=C.c_int
         lib.gtc_neox_norm.argtypes=[C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t];lib.gtc_neox_norm.restype=C.c_int
         lib.gtc_neox_weight_bytes.argtypes=[C.c_void_p];lib.gtc_neox_weight_bytes.restype=C.c_size_t
+        if hasattr(lib, "gtc_neox_rewind"):
+            lib.gtc_neox_rewind.argtypes = [C.c_void_p, C.c_size_t]
+            lib.gtc_neox_rewind.restype = C.c_int
         lib.gtc_neox_reset.argtypes=[C.c_void_p];lib.gtc_neox_reset.restype=C.c_int
         lib.gtc_neox_run.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_int];lib.gtc_neox_run.restype=C.c_int
         if type(kv_budget) is not int or not 1 <= kv_budget <= 1 << 30:
@@ -293,6 +296,18 @@ class NativeNeoX:
             z=(C.c_uint64*3)()
             if self._lib.gtc_neox_residual_stats(self._handle,z,3):raise ValueError('residual stats')
             return dict(vnni_available=z[0]==2,integer_isa={0:'unavailable',1:'avx2',2:'avx512vnni'}[z[0]],integer_rows=int(z[1]),fallback_rows=int(z[2]))
+    def supports_rewind(self):
+        return hasattr(self._lib, "gtc_neox_rewind")
+
+    def rewind(self, keep):
+        """Keep exactly the specified prefix of the current native KV cache."""
+        with self._lock:
+            if not self._handle or type(keep) is not int or not 0 <= keep <= self.position:
+                raise ValueError("invalid prefix length or closed engine")
+            if not self.supports_rewind() or self._lib.gtc_neox_rewind(self._handle, keep):
+                raise ValueError("native cache rewind unavailable or rejected")
+            self.position = keep
+
     def reset(self):
         with self._lock:
             if not self._handle:raise ValueError('closed')
