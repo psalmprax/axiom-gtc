@@ -23,7 +23,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m compileall -q src tests
       - run: bash benchmarks/install_ci_deps.sh cmake g++ libgmp-dev
-      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pytest==8.4.2
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pytest==8.4.2 threadpoolctl==3.6.0
       - run: bash verify-local.sh
       - name: Verify wheel, sdist and installed native entry points
         if: matrix.python == '3.12'

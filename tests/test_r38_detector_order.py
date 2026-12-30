@@ -1,7 +1,12 @@
 import numpy as np
 import pytest
-stim=pytest.importorskip("stim")
-pytest.importorskip("tesseract_decoder")
+from importlib.util import find_spec
+from unittest import SkipTest
+if find_spec("stim") is None:
+    raise SkipTest("optional dependency stim unavailable")
+import stim
+if find_spec("tesseract_decoder") is None:
+    raise SkipTest("optional dependency tesseract_decoder unavailable")
 from axiom_gtc.r38_detector_order import detector_order,decode_order,ORDERS
 
 def test_full_permutations_and_equal_budget():

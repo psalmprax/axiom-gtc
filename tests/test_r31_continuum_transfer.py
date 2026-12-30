@@ -3,8 +3,12 @@ import sys
 from pathlib import Path
 import numpy as np
 import pytest
-pytest.importorskip('scipy')
-pytest.importorskip('qiskit')
+from importlib.util import find_spec
+from unittest import SkipTest
+if find_spec("scipy") is None:
+    raise SkipTest("optional dependency scipy unavailable")
+if find_spec("qiskit") is None:
+    raise SkipTest("optional dependency qiskit unavailable")
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from benchmark_r31_continuum_transfer import partitions,Transported,hand_expectation

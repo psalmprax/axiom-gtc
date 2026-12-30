@@ -1,5 +1,9 @@
 import pytest
-stim=pytest.importorskip("stim")
+from importlib.util import find_spec
+from unittest import SkipTest
+if find_spec("stim") is None:
+    raise SkipTest("optional dependency stim unavailable")
+import stim
 from axiom_gtc.external_bicycle_qec import translation_parallel_extraction,R18_CROSS2_ORDER,bb_native_extraction
 from axiom_gtc.r38_steady_memory import export_steady_memory,reduce_redundant_checks
 from axiom_gtc.independent_stim_memory import export_stim_memory,projected_dem_marginals
