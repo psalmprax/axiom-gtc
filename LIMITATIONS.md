@@ -6,6 +6,10 @@
 
 Verified reference baseline 0bbdcb9, ABI 10, all five jobs passed (49429609022). Integer sparse speed repair 333c6c7 exact-head CI passed (49431985712). Binary CSR candidate ee58b13 exact-head CI passed (49433930949). Adaptive row candidate ec58b09 has 121 local tests plus final focused checks; exact-head remote validation pending at recording. Follow-up sparse performance work is subject to the [finite G0 release gate](docs/G0_RELEASE_GATE.md). This register is not a claim that all future research is a release blocker.
 
+## NEXUS-QEC research additions
+
+See [R6–R14 scope and validation](docs/NEXUS_QEC_RESEARCH_SCOPE.md). The new native kernels are built and tested separately from the reference ABI. The R14 signed Walsh implementation is float64 and does not provide extreme-tail exact probability certificates. Exact-frame dispatch is bounded by representation resources and 256 qubits; MPS dispatch is bounded to 64 qubits and can truncate. No physical device or arbitrary ten-million-qubit state is validated by these components.
+
 ## Supported contract
 
 Linux, trusted callers and libraries, bounded exact rational/integer kernels. Dense and coordinate-sparse tensors: rank <=16; at most 100,000 stored entries; dimensions <=100,000. Coefficients <=4096 bits; Smith form <=32x32; chains <=128 matrices. Operation-specific budgets may reject otherwise valid mathematical inputs. Input/output byte ceilings count encoded coefficient payloads, not allocator usage. Joint planner minimises arithmetic work under a logical live-entry cap, then peak entries, only within the resident-input, whole-matrix, depth-first binary model and when search completes. Search exhaustion is not infeasibility. No partial result on rejection.
