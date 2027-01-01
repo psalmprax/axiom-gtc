@@ -18,3 +18,5 @@ add_test(NAME posterior_mass COMMAND ${Python3_EXECUTABLE}
 add_test(NAME terminal_transfer_small_tree COMMAND ${Python3_EXECUTABLE}
   ${CMAKE_CURRENT_SOURCE_DIR}/check_transfer.py $<TARGET_FILE:block_transfer>
   $<TARGET_FILE:terminal_norm>)
+add_test(NAME terminal_partition_optional_audit COMMAND ${Python3_EXECUTABLE}
+  ${CMAKE_CURRENT_SOURCE_DIR}/check_partition_audit.py $<TARGET_FILE:terminal_norm>)

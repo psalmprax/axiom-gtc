@@ -9,3 +9,41 @@ ctest --test-dir /tmp/nexus-r6 --output-on-failure
 ```
 
 The tests enumerate tiny categorical instances for one and two observables and independently check finite-tree transfer and terminal continuation norms. They do not certify large-distance graphs or device performance. The repository-level `scripts/check_qec_research.sh` is the explicit Python/native research gate.
+
+## Optional rounded-transfer partition audit (experimental)
+
+The default native kernels and benchmark registry are **unchanged**. The
+standalone Python audit checks an integer weighted equitable partition of the
+directed nonbacktracking matrix (M), with quotient (Q) and indicator
+matrix (P). It checks (MP=PQ) by exact row signatures and checks that
+both the terminal indicator and the all-ones vector are constant on classes.
+The per-state upward division by (10^9) thus preserves equality at every
+round. This is a finite terminal-continuation certificate only.
+
+Use a separately available sealed six-column NEXUS-QEC graph JSON (vertices,
+graph, boundary0; the last edge column is the integer weight):
+
+```sh
+python research/nexus-qec/partition_audit.py graph.json audit.json --steps 128
+# Optional independent state replay and comparison with unchanged native kernel:
+python research/nexus-qec/partition_audit.py graph.json audit.json --steps 128 \
+  --native /tmp/nexus-r6/terminal_norm
+```
+
+The checked witness includes a canonical graph and certificate SHA256, exact
+partition/quotient and terminal indicator, cost-proxy decision, and optional
+integer replay evidence. Call `revalidate_certificate` to rederive canonical
+fields for a stored witness; elapsed times and optional native observations
+are not trusted by the certificate verifier. Malformed graphs, stale/invalid
+partitions and work-budget overruns refuse. Admission requires at least a 10%
+reduction in a conservative operation proxy (materialization/refinement/
+certificate arc and successor visits, quotient row scans and weighted
+products) relative to native's per-arc weighted products; passing only means
+eligible for a separate benchmark, **never** automatic replacement. Native
+continues to be the incumbent on rejected, dense or budget-exhausted inputs.
+
+The approach is inspired by the OpenAI arithmetic tensor curve manuscript
+IV, Theorem 18.6 (cyclic intersection/trace identities), and VII.B p.1
+(weighted kernel/cokernel distinctions despite same rank); this implementation
+uses a direct finite intertwiner, not the global arithmetic theory or trace
+matching alone. See [evaluation and limitations](../../docs/NEXUS_QEC_RESEARCH_SCOPE.md#optional-transfer-certificate).

@@ -39,3 +39,48 @@ here. Any new implementation must pass explicit input-domain checks, matched
 current-head runtime/memory/accuracy holdouts across both axes and noise
 regimes, and an independent replay. Faster kernel timings alone are not a
 system-wide improvement or stronger physical error-rate certificate.
+
+## Optional transfer certificate
+
+OpenAI's arithmetic tensor curve research (December 30, 2026; pinned public
+release commit `a2bbc6fd79ca59f967fa6599169d1e688ca75185`) motivated
+a finite representation-aware audit. IV, Theorem 18.6 pp.148–149 uses cyclic
+trace identities; VII.B p.1 shows that equal rank can hide different weighted
+kernel/cokernel data. Here an exact marked weighted partition verifies
+(MP=PQ), not equality of traces or ranks. This is independent engineering;
+it does not implement or verify the general arithmetic tensor curve.
+
+The new optional audit is not wired into execution dispatch. Exact integer
+replay compares every arc state over the terminal rounds and 16 uniform norm
+rounds, and compares final norms to the unchanged compiled native
+`terminal_norm` executable. The CTest gate includes a new regular weighted
+graph, irregular graph, parallel/zero-weight edges, mutation controls,
+malformed interfaces, resource limits and a forged certificate decision.
+
+Two existing sealed optimized R5 distance-13 X/Z graph fixtures, replayed with
+the same R6 terminal convention and 128+16 rounds:
+
+| Quantity | X | Z |
+|---|---:|---:|
+| Directed arc states | 12,170 | 12,170 |
+| Exact quotient classes | 11,976 | 11,976 |
+| Independent state comparisons | 1,752,480 | 1,752,480 |
+| Native weighted multiplications | 1,752,480 | 1,752,480 |
+| Quotient weighted multiplications | 16,680,384 | 16,680,384 |
+| Conservative cost proxy | 19,684,988 | 19,684,988 |
+| Admission | Retain native | Retain native |
+
+The state compression is only 1.59% and quotient multiplication count is
+9.52 times the optimized native algorithm. The local experimental replay
+(including independent baseline and quotient) took roughly 4.54–4.73 seconds
+per basis, plus roughly 0.58–0.60 seconds setup; unchanged native took about
+0.46 seconds in this test environment. These are one-run observations,
+not a performance guarantee. Raw sealed graph fixtures are not committed;
+their source-file hashes are, respectively,
+`e66ce06e6ce9428275c6899169ad139cbf322fcd0f0bdb1a51c5473a8d7f055e` and
+`0749cdfac614bb2ba2db61ce00da684425a6c71fc04270a4c440e90f1c88040e`.
+Native output norms and every reconstructed state matched exactly. **No
+performance improvement or new logical-error bound is claimed.** The
+forward complete block-transfer recurrence with pair/triangle/quadrangle
+corrections is outside this audit's scope; physical hardware and other
+benchmark incumbents are unaffected.
