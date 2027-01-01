@@ -15,3 +15,6 @@ enable_testing()
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_test(NAME posterior_mass COMMAND ${Python3_EXECUTABLE}
   ${CMAKE_CURRENT_SOURCE_DIR}/check_posterior.py ${CMAKE_CURRENT_BINARY_DIR})
+add_test(NAME terminal_transfer_small_tree COMMAND ${Python3_EXECUTABLE}
+  ${CMAKE_CURRENT_SOURCE_DIR}/check_transfer.py $<TARGET_FILE:block_transfer>
+  $<TARGET_FILE:terminal_norm>)

@@ -29,6 +29,8 @@ ABI 10 is the reference-release interface. Compatible changes do not increment t
 
 ## Evidence and scope
 
+- [NEXUS-QEC R6–R14 research scope and explicit validation gate](docs/NEXUS_QEC_RESEARCH_SCOPE.md) — reproducible native QEC builds, bounded CSS and posterior checks, and exact-frame/MPS execution validation; not a physical quantum computer or universal large simulator.
+
 - **Current quantum-compiler incumbent: [R31 benchmark registry](benchmarks/CURRENT_COMPILER_BENCHMARK.json)** ([promotion and comparison policy](docs/CURRENT_QUANTUM_COMPILER_BENCHMARK.md)). R30 remains the previous incumbent for specialist comparisons. R29 is the frozen historical comparator. The registry identifies the inherited rubric and separate LLM validation.
 
 - [Frozen sparse comparison](docs/SPARSE_BENCHMARK.md) — certified int64, persistent binary CSR and adaptive row kernels; all six warm-process fixture medians improved, largest 27.46 → 17.54 ms conversion-inclusive and 3.45 → 2.13 ms prepared; exact oracle agreement and remaining competitive gaps documented. Latest isolated native CSR A/B improves eight fixture medians (up to 2.70x); certified direct output adds up to 1.28x on nonempty fixtures and 3.19x on an empty fixture in isolated native A/B; reusable fixed-pattern CSR plans now improve isolated repeated native execution by up to 2.78x, excluding preparation; symbolic preparation further improves up to 4.16x and planned execution up to 1.22x in a separate native A/B; full API comparison pending.
@@ -36,7 +38,7 @@ ABI 10 is the reference-release interface. Compatible changes do not increment t
 - [Architecture](docs/ARCHITECTURE.md), [mathematical scope](docs/MATHEMATICAL_SCOPE.md) and [limitations](LIMITATIONS.md).
 - [Backlog](TODO.md), [research roadmap](docs/PERFORMANCE_RESEARCH_ROADMAP.md), [progress and historical evidence](PROGRESS.md).
 
-Stable branch: master; integration: stage; active continuation: feature/native-transformer-continuation ([draft PR #2](https://github.com/psalmprax/axiom-gtc/pull/2)). The dev12 reference baseline and earlier foundation development are historical checkpoints. CI is required before further integration. This is a private research repository; no public distribution license has been selected.
+Stable branch: master; integration: stage; research changes should enter through a single reviewed feature PR to stage. The dev12 reference baseline and earlier foundation development are historical checkpoints. CI is required before further integration. No public distribution license has been selected.
 
 Specialized native CSR chain-vector action now evaluates right-associated chains without intermediate CSR objects; isolated prepared-ctypes A/B improves 3.46–9.59x on seven nonempty cases. See benchmark scope and remaining competitive evaluation in docs/SPARSE_BENCHMARK.md.
 

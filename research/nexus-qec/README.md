@@ -8,4 +8,4 @@ cmake --build /tmp/nexus-r6 -j2
 ctest --test-dir /tmp/nexus-r6 --output-on-failure
 ```
 
-The test enumerates tiny categorical instances for one and two observables. It does not certify large-distance graphs or device performance.
+The tests enumerate tiny categorical instances for one and two observables and independently check finite-tree transfer and terminal continuation norms. They do not certify large-distance graphs or device performance. The repository-level `scripts/check_qec_research.sh` is the explicit Python/native research gate.
