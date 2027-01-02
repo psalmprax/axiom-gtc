@@ -51,6 +51,18 @@ def _gate_tensor(kind,arg):
         return np.array([[h,h],[h,-h]],complex),np.full((2,2),rad)
     if kind=='X':return np.array([[0,1],[1,0]],complex),np.zeros((2,2))
     if kind=='Y':return np.array([[0,-1j],[1j,0]],complex),np.zeros((2,2))
+    if kind=='R_BRANCH':
+        a,phase=arg
+        C,S=certified_trig(_half(a));c,dc=_mid_radius(C);s,ds=_mid_radius(S)
+        return np.array([c,-1j*s*phase],complex),np.array([dc,ds],float)
+    if kind=='R_XOR':
+        z,=arg
+        v=np.zeros((2,2,2),complex)
+        for f,b in itertools.product((0,1),repeat=2):
+            v[b^f,b,f]=-1 if z and b and f else 1
+        return v,np.zeros_like(v,dtype=float)
+    if kind=='R_Z_PHASE':
+        return np.array([[1,1],[1,-1]],complex),np.zeros((2,2))
     if kind=='CX_ALIAS':
         # The control output is the very same binary index as its input.
         v=np.zeros((2,2,2),complex)
@@ -64,11 +76,11 @@ def _gate_tensor(kind,arg):
     raise ValueError('unsupported tensor gate')
 
 
-def native_network(n,program,obs,*,basis=0,wire_aliases=False):
+def native_network(n,program,obs,*,basis=0,wire_aliases=False,pauli_factors=False):
     """Two-copy expectation network with symbolic leaves, identity links
     merged at Z readout and fixed computational input indices eliminated.
     """
-    if type(wire_aliases) is not bool:raise ValueError('wire alias mode')
+    if type(wire_aliases) is not bool or type(pauli_factors) is not bool:raise ValueError('network representation mode')
     if type(n) is not int or not 1<=n<=256 or not 0<=basis<1<<n:raise ValueError('scope')
     if len(program)>10000:raise ValueError('gate cap')
     x,z=obs
@@ -85,6 +97,20 @@ def native_network(n,program,obs,*,basis=0,wire_aliases=False):
             if op=='R':
                 px,pz,a=w;ws=[i for i in range(n) if (px|pz)>>i&1]
                 if not ws:continue
+                if pauli_factors and (len(ws)>2 or (len(ws)==2 and px)):
+                    # exp(-i a P/2) is a rank-two sum of product operators.
+                    # Share one binary branch flag across local XOR/phase
+                    # factors, rather than materializing a dense 2k tensor.
+                    flag=edge()
+                    angle=a if isinstance(a,PhaseAngle) else PhaseAngle.radians(a)
+                    add([flag],'R_BRANCH',(angle,1j**((px&pz).bit_count()%4)),conj)
+                    for q in ws:
+                        zq=(pz>>q)&1
+                        if px>>q&1:
+                            new=edge();add([new,wires[q],flag],'R_XOR',(zq,),conj);wires[q]=new
+                        else:
+                            add([wires[q],flag],'R_Z_PHASE',(),conj)
+                    continue
                 if len(ws)>2:
                     root,gates,shape=min(rotation_charts(px,pz),key=lambda p:len(p[1]));ops=gates+(('R',0,1<<root,a),)+_undo(gates)
                 else:ops=(row,)
