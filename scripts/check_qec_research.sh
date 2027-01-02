@@ -10,6 +10,7 @@ python3 -m pytest -q \
     tests/test_hardware_joint_r11.py \
     tests/test_hardware_posterior.py \
     tests/test_qwp_gtc_r14.py \
+    tests/test_exact_logical_mass.py \
     tests/test_qwp_research_oracles.py
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
