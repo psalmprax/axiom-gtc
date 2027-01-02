@@ -1,0 +1,44 @@
+name: R21 detector portfolio replay
+on:
+  pull_request:
+    paths: ['scripts/r21.py', 'scripts/benchmark_detector_search_r21.py', '.github/workflows/r21-detectors.yml', 'src/axiom_gtc/exact_logical_mass.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir -p isolated/axiom_gtc
+          cp src/axiom_gtc/exact_logical_mass.py isolated/axiom_gtc/
+          PYTHONPATH=isolated python3 scripts/r21.py ${{ matrix.shard }} > shard-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r21-${{ matrix.shard }}
+          path: shard-*.jsonl
+  verify:
+    needs: replay
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r21-*
+          merge-multiple: true
+      - run: |
+          python3 - shard-0.jsonl shard-1.jsonl <<'PY'
+          import json,sys,hashlib
+          from fractions import Fraction
+          rows=sorted([json.loads(l) for f in sys.argv[1:] for l in open(f)],key=lambda x:x['seed'])
+          assert [r['seed'] for r in rows]==list(range(256,512))
+          assert all(Fraction(r['risk'])<=Fraction(r['baseline']) for r in rows)
+          data=[[r[k] for k in ('seed','ids','risk','baseline')] for r in rows]
+          assert hashlib.sha256(json.dumps(data,separators=(',',':')).encode()).hexdigest()=='f4305044d6507e7a1c856a34a66e1fcb649b6104b5216841ae7bb0f6c53b6344'
+          print('256 verified, wins',sum(r['risk']!=r['baseline'] for r in rows))
+          PY
