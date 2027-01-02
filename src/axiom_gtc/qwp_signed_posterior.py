@@ -10,6 +10,7 @@ from fractions import Fraction
 import math
 import numpy as np
 from .hardware_posterior import fwht
+from .exact_logical_mass import exact_logical_mass
 
 def canonical(loc,bits):
     merged={}
@@ -90,6 +91,15 @@ class IncrementalWalsh:
         if not np.isfinite(a).all() or np.sum(np.abs(a))>1+1e-7:raise ValueError("signed mass")
         if not logical and (abs(float(a.sum())-1)>1e-7 or a.min()<-1e-9):raise ValueError("syndrome mass")
         return a
+    def exact_decision(self, selected=None, **budgets):
+        """Independent bounded rational certificate, without Walsh subtraction.
+
+        The exact path may refuse a model that the numerical path accepts.
+        It never returns a truncated, underflowed or rounded failure value.
+        """
+        locations = (key for key, count in self.counts.items() for _ in range(count))
+        return exact_logical_mass(locations, self.n, selected, **budgets)
+
     def decision(self,selected=None):
         d=self.transform(1,selected)
         return (d<0).astype(np.uint8),max(0.,(1.-float(np.abs(d).sum()))/2)

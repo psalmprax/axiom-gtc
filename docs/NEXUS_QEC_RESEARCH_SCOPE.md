@@ -84,3 +84,22 @@ performance improvement or new logical-error bound is claimed.** The
 forward complete block-transfer recurrence with pair/triangle/quadrangle
 corrections is outside this audit's scope; physical hardware and other
 benchmark incumbents are unaffected.
+
+### Bounded exact logical-mass certificate
+
+`axiom_gtc.exact_logical_mass.exact_logical_mass` computes the
+one-observable MAP failure directly as
+`sum_s min(P(s,0), P(s,1))` using exact rational categorical XOR
+convolution, avoiding the float64 subtraction `(1 - sum(abs(d))) / 2`
+that can round a nonzero 1e-23 probability to zero. The same independent
+path is available via `IncrementalWalsh.exact_decision()` for a committed
+fault multiset (including after a patch). The original numerical decision
+method and published benchmarks are unchanged. Float inputs mean exact
+binary probabilities; provide Fraction inputs to specify exact decimals.
+The verifier returns sparse decisions and an exact Fraction probability;
+there is no truncation, discarded mass, or rounding. It refuses above its
+explicit support, update, location or denominator budgets instead of
+claiming a bound. It supports a single observable and up to 24 detector
+bits, including projections, and certifies independent categorical XOR
+models only. It does not certify correlated locations, physical hardware,
+large distance circuit-level models or the NEXUS-QOS hardware target.
