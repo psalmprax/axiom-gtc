@@ -33,7 +33,7 @@ def exact_logical_mass(
     if any(type(i) is not int or not 0 <= i < n for i in ids) or len(set(ids)) != len(ids):
         raise ValueError("projection")
     logical_bit = 1 << len(ids)
-    dist = {0: Fraction(1)}
+    dist = {0: 1}
     denominator_bound = 1
     updates = 0
     for i, loc in enumerate(locations, 1):
@@ -79,22 +79,27 @@ def exact_logical_mass(
         updates += len(dist) * len(factor)
         if updates > max_updates:
             raise ExactMassBudgetExceeded("update budget")
+        # All paths share the product denominator. Convert each factor once
+        # and accumulate integer numerators without per-edge fraction GCDs.
+        weights = {k: v.numerator * (local_denominator // v.denominator)
+                   for k, v in factor.items()}
         new = {}
         for a, p in dist.items():
-            for b, q in factor.items():
+            for b, q in weights.items():
                 k = a ^ b
-                new[k] = new.get(k, Fraction()) + p * q
+                new[k] = new.get(k, 0) + p * q
                 if len(new) > max_states:
                     raise ExactMassBudgetExceeded("state budget")
         dist = new
     syndromes = {k & (logical_bit - 1) for k in dist}
     decisions = {}
-    failure = Fraction()
+    failure_mass = 0
     for s in syndromes:
-        p0 = dist.get(s, Fraction())
-        p1 = dist.get(s | logical_bit, Fraction())
+        p0 = dist.get(s, 0)
+        p1 = dist.get(s | logical_bit, 0)
         decisions[s] = int(p1 > p0)
-        failure += min(p0, p1)
-    if sum(dist.values()) != 1 or not 0 <= failure <= Fraction(1, 2):
+        failure_mass += min(p0, p1)
+    failure = Fraction(failure_mass, denominator_bound)
+    if sum(dist.values()) != denominator_bound or not 0 <= failure <= Fraction(1, 2):
         raise ArithmeticError("exact posterior invariants")
     return decisions, failure
