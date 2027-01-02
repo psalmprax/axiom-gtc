@@ -51,6 +51,11 @@ def _gate_tensor(kind,arg):
         return np.array([[h,h],[h,-h]],complex),np.full((2,2),rad)
     if kind=='X':return np.array([[0,1],[1,0]],complex),np.zeros((2,2))
     if kind=='Y':return np.array([[0,-1j],[1j,0]],complex),np.zeros((2,2))
+    if kind=='CX_ALIAS':
+        # The control output is the very same binary index as its input.
+        v=np.zeros((2,2,2),complex)
+        for a,b in itertools.product((0,1),repeat=2):v[b^a,a,b]=1
+        return v,np.zeros_like(v,dtype=float)
     if kind in ('CX','CNOT','SWAP'):
         v=np.zeros((2,2,2,2),complex)
         for a,b in itertools.product((0,1),repeat=2):
@@ -59,10 +64,11 @@ def _gate_tensor(kind,arg):
     raise ValueError('unsupported tensor gate')
 
 
-def native_network(n,program,obs,*,basis=0):
+def native_network(n,program,obs,*,basis=0,wire_aliases=False):
     """Two-copy expectation network with symbolic leaves, identity links
     merged at Z readout and fixed computational input indices eliminated.
     """
+    if type(wire_aliases) is not bool:raise ValueError('wire alias mode')
     if type(n) is not int or not 1<=n<=256 or not 0<=basis<1<<n:raise ValueError('scope')
     if len(program)>10000:raise ValueError('gate cap')
     x,z=obs
@@ -88,6 +94,13 @@ def native_network(n,program,obs,*,basis=0):
                     px,pz,a=w;ws=[i for i in range(n) if (px|pz)>>i&1];pack=lambda m:sum(1<<j for j,i in enumerate(ws) if m>>i&1);arg=pack(px),pack(pz),a if isinstance(a,PhaseAngle) else PhaseAngle.radians(a),len(ws);diag=not px
                 else:ws=w;arg=();diag=op in ('S','SDG','Z','CZ')
                 if not ws:continue
+                if wire_aliases and op in ('CX','CNOT'):
+                    c,t=ws
+                    new=edge();add([new,wires[c],wires[t]],'CX_ALIAS',(),conj);wires[t]=new
+                    continue
+                if wire_aliases and op=='SWAP':
+                    a,b=ws;wires[a],wires[b]=wires[b],wires[a]
+                    continue
                 if diag:add([wires[i] for i in ws],op,arg,conj);continue
                 new=[edge() for i in ws];add(new+[wires[i] for i in ws],op,arg,conj)
                 for i,e in zip(ws,new):wires[i]=e
@@ -161,12 +174,24 @@ def _plan_metadata(tree,leaves):
     return {'sliced':sliced,'children':children,'indices':indices,'order':order,'root':tree.root,'peak_slots':peak,'leaf_count':len(leaves)}
 
 
-def plan_network(leaves,*,coefficient_cap=512,max_flops=100_000_000,max_slices=65536,methods=('greedy','random-greedy'),target_sizes=(256,128,64,32)):
+def plan_network(leaves,*,coefficient_cap=512,max_flops=100_000_000,max_slices=65536,methods=('greedy','random-greedy'),target_sizes=(256,128,64,32),optimizer_seed=None):
+    if optimizer_seed is not None and type(optimizer_seed) is not int:raise ValueError("optimizer seed")
+    # A fully fixed scalar leaf does not need a path planner. Cotengra's
+    # singleton root convention differs from its ordinary leaf numbering.
+    if len(leaves)==1 and not leaves[0].inds:
+        peak=(1<<len(leaves[0].full_inds))+1
+        if peak>coefficient_cap or max_flops<0 or max_slices<1:
+            return {'admitted':False,'reason':'no bounded scalar plan','attempts':[]}
+        return {'admitted':True,'sliced':(),'children':{},'indices':{0:()},
+                'order':{},'root':0,'leaf_count':1,'peak_slots':peak,
+                'estimated_flops':0,'slice_count':1,'attempts':[]}
     try:import cotengra as ctg
     except ImportError:return {"admitted":False,"reason":"optional cotengra planner unavailable","attempts":[]}
     inputs=[l.inds for l in leaves];sizes={i:2 for row in inputs for i in row};best=None;attempts=[]
     for method in methods:
-        try:tree=ctg.array_contract_tree(inputs,(),sizes,optimize=method)
+        try:
+            opt=ctg.RandomGreedyOptimizer(seed=optimizer_seed,parallel=False) if method=='random-greedy' and optimizer_seed is not None else method
+            tree=ctg.array_contract_tree(inputs,(),sizes,optimize=opt)
         except Exception as e:attempts.append({'method':method,'error':str(e)[:200]});continue
         for target in target_sizes:
             try:
@@ -200,9 +225,9 @@ def execute_network(leaves,plan,*,tolerance=1e-6):
     return {'admitted':hi-lo<=tolerance,'lower':lo,'upper':hi,'estimate':lo+(hi-lo)/2,'diameter':_up(hi-lo) if hi!=lo else 0.,'imaginary_interval':(ilo,ihi),'peak_coefficient_slots':plan['peak_slots'],'slices':plan['slice_count'],'estimated_flops':plan['estimated_flops'],'attempts':plan['attempts'],'plan_certificate':{k:plan[k] for k in ('sliced','children','indices','order','root','leaf_count','peak_slots')}}
 
 
-def certified_sliced_expectation(n,program,obs,*,basis=0,coefficient_cap=512,tolerance=1e-6,max_flops=100_000_000):
+def certified_sliced_expectation(n,program,obs,*,basis=0,coefficient_cap=512,tolerance=1e-6,max_flops=100_000_000,wire_aliases=False):
     if type(coefficient_cap) is not int or not 1<=coefficient_cap<=1<<20:raise ValueError('coefficient cap')
-    leaves=native_network(n,program,obs,basis=basis)
+    leaves=native_network(n,program,obs,basis=basis,wire_aliases=wire_aliases)
     if leaves is None:return {'admitted':True,'lower':0.,'upper':0.,'estimate':0.,'diameter':0.,'peak_coefficient_slots':0,'slices':0,'reason':'incompatible fixed wire'}
     if not leaves:return {'admitted':True,'lower':1.,'upper':1.,'estimate':1.,'diameter':0.,'peak_coefficient_slots':0,'slices':0}
     plan=plan_network(leaves,coefficient_cap=coefficient_cap,max_flops=max_flops);return execute_network(leaves,plan,tolerance=tolerance)
