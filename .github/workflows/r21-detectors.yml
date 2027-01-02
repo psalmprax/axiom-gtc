@@ -1,7 +1,7 @@
 name: R21 detector portfolio replay
 on:
   pull_request:
-    paths: ['scripts/r21.py', 'scripts/benchmark_detector_search_r21.py', '.github/workflows/r21-detectors.yml', 'src/axiom_gtc/exact_logical_mass.py']
+    paths: ['scripts/r22_oracle.rs', 'scripts/r21.py', 'scripts/benchmark_detector_search_r21.py', '.github/workflows/r21-detectors.yml', 'src/axiom_gtc/exact_logical_mass.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +19,23 @@ jobs:
           mkdir -p isolated/axiom_gtc
           cp src/axiom_gtc/exact_logical_mass.py isolated/axiom_gtc/
           PYTHONPATH=isolated python3 scripts/r21.py ${{ matrix.shard }} > shard-${{ matrix.shard }}.jsonl
+          rustc --edition=2021 -O scripts/r22_oracle.rs -o oracle
+          PYTHONPATH=isolated:scripts python3 - ${{ matrix.shard }} <<'PY'
+          import random, subprocess, sys
+          from fractions import Fraction
+          from r21 import portfolio
+          models = []
+          for seed in range(256 + int(sys.argv[1]), 512, 2):
+              rng = random.Random(seed)
+              models.append([(rng.randrange(1,512), rng.randrange(1,20)) for _ in range(10)])
+          models.extend([[(511, p)] * 10 for p in (0, 50, 100)])
+          data = ''.join(' '.join(str(v) for pair in m for v in pair)+'\n' for m in models)
+          rows = subprocess.check_output(['./oracle'],input=data,text=True).splitlines()
+          assert len(rows)==len(models)
+          for model,row in zip(models,rows):
+              assert [Fraction(int(x),100**10) for x in row.split()]==list(portfolio(model).values())
+          print('Rust exhaustive parity',len(rows)*56)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: r21-${{ matrix.shard }}
